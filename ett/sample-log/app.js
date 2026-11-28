@@ -27,7 +27,7 @@
     planFolder: 'e9428a8984a0468b9f5137894b7521c5',
     dailyUrl: SVC + 'survey123_de52e203fb8f4910a02c81194d7b2607/FeatureServer/0',
     rockSvc: SVC + 'service_e2a62e28a59f48c0a380402e682d994d/FeatureServer',
-    imagery: 'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer',
+    imageryTiles: 'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
     tzOffsetH: 8,
     refreshMin: 15
   };
@@ -460,7 +460,7 @@
     document.body.classList.toggle('pv-mode', name === 'plan');
     if (!noHash) writeHash();
     tipHide(); renderTab();
-    if (name === 'overview' && MAP.view) setTimeout(() => { try { MAP.view.resize && MAP.view.resize(); } catch (e) { /* */ } }, 50);
+    if (name === 'overview' && MAP.map) setTimeout(() => { MAP.map.invalidateSize(); if (MAP.needFit) refreshMap(false); }, 60);
   }
   function renderTab() {
     if (!HOLES.length) return;
@@ -609,42 +609,42 @@
     });
   }
 
-  /* ---------------- Газрын зураг ---------------- */
-  const MAP = { view: null, holes: null, mods: null, failed: false, building: false };
+  /* ---------------- Газрын зураг (Leaflet + хиймэл дагуулын зураг) ---------------- */
+  const MAP = { map: null, layer: null, overlays: null, failed: false, needFit: true };
   function renderMapLegend() {
     const lg = $('mapLegend'); lg.innerHTML = '';
     ST_ORDER.filter((k) => FH.some((h) => h.status === k)).forEach((k) => { const s = el('span', null, lg); el('i', { style: 'background:' + ST_COLOR[k] }, s); s.appendChild(document.createTextNode(stLbl(k))); });
-    if (MAP.view) { const a = el('span', null, lg); a.innerHTML = '<svg width="11" height="11" viewBox="0 0 12 12" style="vertical-align:-1px;margin-right:5px"><circle cx="6" cy="6" r="5" fill="#9aa4ad"/></svg>'; a.appendChild(document.createTextNode(t('lg.withPlan'))); const b = el('span', null, lg); b.innerHTML = '<svg width="11" height="11" viewBox="0 0 12 12" style="vertical-align:-1px;margin-right:5px"><path d="M6 0.5L11.5 6 6 11.5 0.5 6z" fill="#9aa4ad"/></svg>'; b.appendChild(document.createTextNode(t('lg.noPlan'))); }
-    if (MAP.view) CONFIG.overlays.forEach((o) => { const s = el('span', null, lg); el('i', { class: 'ln', style: 'border-top:2px ' + (o.style === 'solid' ? 'solid' : 'dashed') + ' rgb(' + (o.id === 'lic' ? '120,130,140' : o.color.join(',')) + ')' }, s); s.appendChild(document.createTextNode(t('lg.' + o.id))); });
+    if (!MAP.map) return;
+    const a = el('span', null, lg); a.innerHTML = '<svg width="11" height="11" viewBox="0 0 12 12" style="vertical-align:-1px;margin-right:5px"><circle cx="6" cy="6" r="5" fill="#9aa4ad"/></svg>'; a.appendChild(document.createTextNode(t('lg.withPlan')));
+    const b = el('span', null, lg); b.innerHTML = '<svg width="11" height="11" viewBox="0 0 12 12" style="vertical-align:-1px;margin-right:5px"><path d="M6 0.5L11.5 6 6 11.5 0.5 6z" fill="#9aa4ad"/></svg>'; b.appendChild(document.createTextNode(t('lg.noPlan')));
+    if (MAP.overlays) CONFIG.overlays.filter((o) => MAP.overlays[o.id]).forEach((o) => { const s = el('span', null, lg); el('i', { class: 'ln', style: 'background:transparent;border-top:2px ' + (o.style === 'solid' ? 'solid' : 'dashed') + ' rgb(' + (o.id === 'lic' ? '120,130,140' : o.color.join(',')) + ')' }, s); s.appendChild(document.createTextNode(t('lg.' + o.id))); });
   }
   function buildMap() {
-    if (MAP.view || MAP.building || MAP.failed) return;
+    if (MAP.map || MAP.failed) return;
     const box = $('mapBox');
-    if (typeof window.require !== 'function' || window.SL_FIXTURE) { MAP.failed = true; svgMap(); return; }
-    MAP.building = true; $('mapMsg').textContent = t('map.loading');
-    window.require(['esri/Map', 'esri/views/MapView', 'esri/layers/FeatureLayer', 'esri/layers/GraphicsLayer', 'esri/Graphic', 'esri/layers/TileLayer', 'esri/Basemap'], (EMap, MapView, FeatureLayer, GraphicsLayer, Graphic, TileLayer, Basemap) => {
+    if (!window.L || !window.L.map) { MAP.failed = true; svgMap(); return; }
+    try {
+      box.innerHTML = '';
+      const map = window.L.map(box, { zoomControl: true, attributionControl: true, scrollWheelZoom: true });
+      map.attributionControl.setPrefix(false);
+      window.L.tileLayer(CONFIG.imageryTiles, { maxZoom: 19, maxNativeZoom: 18, attribution: 'Imagery © Esri' }).addTo(map);
+      MAP.map = map; MAP.layer = window.L.layerGroup().addTo(map);
+      refreshMap(true); renderMapLegend();
+      loadOverlays();
+    } catch (e) { console.warn(e); MAP.failed = true; MAP.map = null; svgMap(); }
+  }
+  async function loadOverlays() {
+    const L = window.L, g = L.layerGroup(), have = {};
+    await Promise.all(CONFIG.overlays.map(async (o) => {
       try {
-        MAP.mods = { Graphic };
-        const basemap = new Basemap({ baseLayers: [new TileLayer({ url: CONFIG.imagery })] });
-        const overlays = CONFIG.overlays.map((o) => new FeatureLayer({ url: o.url, outFields: [], popupEnabled: false, renderer: { type: 'simple', symbol: { type: 'simple-line', color: o.color.concat([0.95]), width: o.width, style: o.style } } }));
-        MAP.holes = new GraphicsLayer();
-        const map = new EMap({ basemap, layers: overlays.concat([MAP.holes]) });
-        const view = new MapView({ container: box, map, ui: { components: ['zoom'] }, constraints: { snapToZoom: false }, popupEnabled: false, background: { color: '#0c2131' } });
-        MAP.view = view; $('mapMsg').remove();
-        view.on('click', (e) => view.hitTest(e).then((r) => { const g = r.results.find((x) => x.graphic && x.graphic.attributes && x.graphic.attributes.hole); if (g) selectHole(g.graphic.attributes.hole); }));
-        let raf = 0;
-        view.on('pointer-move', (e) => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => view.hitTest(e).then((r) => {
-          const g = r.results.find((x) => x.graphic && x.graphic.attributes && x.graphic.attributes.hole);
-          box.style.cursor = g ? 'pointer' : '';
-          if (!g) { tipHide(); return; }
-          const h = BYH.get(g.graphic.attributes.hole), rect = box.getBoundingClientRect();
-          tipShow(rect.left + e.x, rect.top + e.y, (T) => mapTip(T, h));
-        })); });
-        view.on('pointer-leave', tipHide);
-        refreshMap(true); renderMapLegend();
-      } catch (e) { MAP.failed = true; svgMap(); }
-      finally { MAP.building = false; }
-    }, () => { MAP.building = false; MAP.failed = true; svgMap(); });
+        const d = await API.get(o.url + '/query', { f: 'geojson', where: '1=1', outFields: 'FID', returnGeometry: true, outSR: 4326 });
+        if (d && d.features && d.features.length) {
+          L.geoJSON(d, { interactive: false, style: { color: 'rgb(' + o.color.join(',') + ')', weight: o.width, opacity: 0.95, fill: false, dashArray: o.style === 'solid' ? null : (o.style === 'dash' ? '8 6' : '4 4') } }).addTo(g);
+          have[o.id] = true;
+        }
+      } catch (e) { /* давхаргагүй үргэлжилнэ */ }
+    }));
+    if (MAP.map && Object.keys(have).length) { g.addTo(MAP.map); MAP.overlays = have; renderMapLegend(); }
   }
   function mapTip(T, h) {
     tipHead(T, h.hole); tipRow(T, ST_COLOR[h.status], stLbl(h.status), pgLbl(h.prog) + (h.group ? ' · ' + h.group : ''));
@@ -654,26 +654,30 @@
   }
   function refreshMap(fit) {
     if (MAP.failed) { svgMap(); return; }
-    if (!MAP.view || !MAP.holes || !MAP.mods) return;
-    const G = MAP.mods.Graphic, gs = [];
-    const fs = new Set(FH.map((h) => h.hole));
+    if (!MAP.map) return;
+    const L = window.L, box = $('mapBox');
+    MAP.layer.clearLayers();
+    const fs = new Set(FH.map((h) => h.hole)), pts = [];
     HOLES.filter((h) => h.lon != null && fs.has(h.hole)).sort((a, b) => ST_ORDER.indexOf(a.status) - ST_ORDER.indexOf(b.status)).forEach((h) => {
-      const sel = h.hole === SEL;
-      gs.push(new G({ geometry: { type: 'point', longitude: h.lon, latitude: h.lat }, attributes: { hole: h.hole },
-        symbol: { type: 'simple-marker', style: h.plan ? 'circle' : 'diamond', size: sel ? 16 : 11, color: ST_COLOR[h.status], outline: { color: sel ? [255, 255, 0] : [255, 255, 255], width: sel ? 3 : 1.5 } } }));
-      if (sel || STARTED.has(h.status)) gs.push(new G({ geometry: { type: 'point', longitude: h.lon, latitude: h.lat }, attributes: { hole: h.hole },
-        symbol: { type: 'text', text: h.hole, color: 'white', haloColor: [12, 33, 49, 0.9], haloSize: 1.5, yoffset: 11, font: { size: sel ? 10.5 : 8.5, weight: 'bold', family: 'sans-serif' } } }));
+      const sel = h.hole === SEL, sz = sel ? 18 : 13;
+      const icon = L.divIcon({ className: 'hmk', iconSize: [sz, sz], html: '<span class="' + (h.plan ? 'c' : 'd') + (sel ? ' sel' : '') + '" style="background:' + ST_COLOR[h.status] + '"></span>' });
+      const m = L.marker([h.lat, h.lon], { icon, zIndexOffset: sel ? 1000 : ST_ORDER.indexOf(h.status) * 10, riseOnHover: true }).addTo(MAP.layer);
+      if (sel || STARTED.has(h.status)) m.bindTooltip(h.hole, { permanent: true, direction: 'top', offset: [0, -sz / 2], className: 'hlabel' + (sel ? ' sel' : '') });
+      m.on('click', () => selectHole(h.hole));
+      m.on('mouseover', (e) => tipShow(e.originalEvent.clientX, e.originalEvent.clientY, (T) => mapTip(T, h)));
+      m.on('mouseout', tipHide);
+      pts.push([h.lat, h.lon]);
     });
-    MAP.holes.removeAll(); MAP.holes.addMany(gs);
-    if (fit && gs.length) MAP.view.when(() => MAP.view.goTo(gs.filter((g) => g.symbol.type === 'simple-marker'), { animate: false }).then(() => { MAP.view.zoom = Math.max(MAP.view.zoom - 0.4, 1); }).catch(() => {}));
+    if (fit) MAP.needFit = true;
+    if (MAP.needFit && pts.length && box.clientWidth > 0) { MAP.map.invalidateSize(); MAP.map.fitBounds(L.latLngBounds(pts).pad(0.12), { maxZoom: 15, animate: false }); MAP.needFit = false; }
   }
-  function highlightMap() { if (MAP.view) refreshMap(false); else if (MAP.failed) svgMap(); }
+  function highlightMap() { if (MAP.map) refreshMap(false); else if (MAP.failed) svgMap(); }
   // ArcGIS ачаалагдахгүй үед — энгийн SVG цэгэн зураг
   function svgMap() {
     const box = $('mapBox'); if (!box) return;
     box.innerHTML = '';
     const pts = FH.filter((h) => h.lon != null);
-    if (!pts.length) { el('div', { class: 'mapmsg' }, box, MAP.failed && typeof window.require === 'function' && !window.SL_FIXTURE ? t('map.err') : t('map.noGeo')); return; }
+    if (!pts.length) { el('div', { class: 'mapmsg' }, box, t('map.noGeo')); return; }
     const W = box.clientWidth || 640, H = box.clientHeight || 470, pad = 30;
     const xs = pts.map((h) => h.lon), ys = pts.map((h) => h.lat);
     const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);

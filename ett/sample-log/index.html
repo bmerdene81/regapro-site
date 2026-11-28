@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://js.arcgis.com/4.32/esri/themes/light/main.css">
+<link rel="stylesheet" href="../shared/lib/leaflet/leaflet.css">
 <link rel="stylesheet" href="../shared/ett.css?v=20261129a">
 <link rel="stylesheet" href="../shared/tool.css?v=20261128b">
 <style>
@@ -18,7 +18,15 @@
 .kpi .sub2{font-size:12.5px;color:var(--ink-2)}
 .row-m{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);margin-top:14px}
 .mapbox{position:relative;height:470px;border-radius:10px;overflow:hidden;background:#0c2131}
-.mapbox .esri-view{border-radius:10px}
+.mapbox .leaflet-container{background:#0c2131;font-family:var(--font);border-radius:10px;height:100%}
+.hmk span{display:block;width:100%;height:100%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);box-sizing:border-box}
+.hmk span.c{border-radius:50%}
+.hmk span.d{transform:rotate(45deg) scale(.84);border-radius:2px}
+.hmk span.sel{border-color:#ffeb3b;border-width:3px}
+.leaflet-tooltip.hlabel{background:rgba(12,33,49,.86);color:#fff;border:0;box-shadow:none;font:700 10.5px/1.2 Inter,system-ui,sans-serif;padding:2px 5px;border-radius:4px}
+.leaflet-tooltip.hlabel.sel{background:#ffeb3b;color:#0c2131}
+.leaflet-tooltip.hlabel:before{display:none}
+.mapbox .leaflet-control-attribution{font-size:10px;background:rgba(255,255,255,.7)}
 .mapbox .mapmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#cfe0ec;font-size:13px;text-align:center;padding:20px}
 .maplg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--ink-2);margin-top:8px}
 .maplg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
@@ -256,7 +264,8 @@
 
 <script src="../shared/tools.js?v=20261129b"></script>
 <script src="../shared/ett.js?v=20261129a"></script>
-<script src="app.js?v=20261129a"></script>
+<script src="../shared/lib/leaflet/leaflet.js"></script>
+<script src="app.js?v=20261129b"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'sample-log', base: '../' }); SL.boot();</script>
 </body>
