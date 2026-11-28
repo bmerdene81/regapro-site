@@ -56,14 +56,14 @@
       'dq.attr': 'Хатуулаг, өгөршил эсвэл бүтэн байдал бичигдээгүй', 'dq.attr.w': 'Геотехникийн гол үзүүлэлт дутуу.',
       'dq.lith': 'Чулуулгийн төрөл бичигдээгүй', 'dq.lith.w': 'Rock / Coaly rock / Coal аль нь ч сонгогдоогүй.',
       'dq.seq': 'Дээжийн дугаарын дараалал тасарсан', 'dq.seq.w': 'Цооногийн GT дугаарын дунд алга болсон дугаар бий.',
-      'dq.photo': 'Зураггүй дээж', 'dq.photo.w': 'Survey123-д дээжийн зураг хавсаргаагүй.',
+      'dq.photo': 'Зураггүй дээж', 'dq.photo.w': 'Маягтад дээжийн зураг хавсаргаагүй.',
       'dq.mark': 'Чиглэлийн тэмдэглэгээгүй', 'dq.mark.w': '«Clear marking» = No эсвэл хоосон.',
       'dq.missing': 'Алга: {0}',
       'exp.btn': 'Тайлан татах', 'exp.title': 'Тайлан татах', 'exp.fmt': 'Файлын төрөл', 'exp.xlsx': 'Дээж, цооног, сав, чанарын шалгалт — тусдаа хуудсаар', 'exp.csv': 'Дээжийн жагсаалт, бусад программд',
       'exp.scope': 'Одоогийн шүүлтүүрээр: {0} дээж, {1} цооног, {2} – {3}.', 'exp.go': 'Татах', cancel: 'Болих', 'exp.busy': 'Бэлтгэж байна…', 'exp.done': 'Татаж авлаа ✓', 'exp.err': 'Алдаа: {0}',
       'sh.samples': 'Дээж', 'sh.holes': 'Цооног', 'sh.coolers': 'Сав', 'sh.dq': 'Чанар',
-      'signin.h': 'Нэвтрэх шаардлагатай', 'signin.p': 'Өгөгдөл ArcGIS Online дээр хамгаалагдсан. Байгууллагын бүртгэлээрээ нэвтэрнэ үү.', 'signin.btn': 'ArcGIS-ээр нэвтрэх',
-      'err.lib': 'ArcGIS сан ачаалагдсангүй. Интернэт холболтоо шалгаад дахин ачаална уу.', 'err.load': 'Өгөгдөл ачаалж чадсангүй: {0}', 'err.signin': 'Нэвтэрч чадсангүй: {0}',
+      'signin.h': 'Нэвтрэх шаардлагатай', 'signin.p': '', 'signin.btn': 'Нэвтрэх',
+      'err.lib': 'Шаардлагатай сан ачаалагдсангүй. Интернэт холболтоо шалгаад дахин ачаална уу.', 'err.load': 'Өгөгдөл ачаалж чадсангүй: {0}', 'err.signin': 'Нэвтэрч чадсангүй: {0}',
       'u.m': 'м', 'u.cm': 'см', 'u.pcs': 'ш', wd: ['Ня', 'Да', 'Мя', 'Лх', 'Пү', 'Ба', 'Бя']
     },
     en: {
@@ -99,14 +99,14 @@
       'dq.attr': 'Strength, weathering or condition missing', 'dq.attr.w': 'Key geotechnical attributes are missing.',
       'dq.lith': 'Rock type not recorded', 'dq.lith.w': 'None of Rock / Coaly rock / Coal was chosen.',
       'dq.seq': 'Gap in sample ID sequence', 'dq.seq.w': 'Numbers are missing in a hole’s GT sequence.',
-      'dq.photo': 'Sample without photo', 'dq.photo.w': 'No photo attached in Survey123.',
+      'dq.photo': 'Sample without photo', 'dq.photo.w': 'No photo attached in the form.',
       'dq.mark': 'No orientation marking', 'dq.mark.w': 'Clear marking = No or empty.',
       'dq.missing': 'Missing: {0}',
       'exp.btn': 'Download report', 'exp.title': 'Download report', 'exp.fmt': 'File type', 'exp.xlsx': 'Samples, holes, coolers, data checks — one sheet each', 'exp.csv': 'Sample list for other software',
       'exp.scope': 'Current filters: {0} samples, {1} holes, {2} – {3}.', 'exp.go': 'Download', cancel: 'Cancel', 'exp.busy': 'Preparing…', 'exp.done': 'Downloaded ✓', 'exp.err': 'Error: {0}',
       'sh.samples': 'Samples', 'sh.holes': 'Holes', 'sh.coolers': 'Coolers', 'sh.dq': 'Data quality',
-      'signin.h': 'Sign-in required', 'signin.p': 'The data is protected in ArcGIS Online. Sign in with your organisation account.', 'signin.btn': 'Sign in with ArcGIS',
-      'err.lib': 'The ArcGIS library did not load. Check the connection and reload.', 'err.load': 'Could not load the data: {0}', 'err.signin': 'Sign-in failed: {0}',
+      'signin.h': 'Sign-in required', 'signin.p': '', 'signin.btn': 'Sign in',
+      'err.lib': 'A required library did not load. Check the connection and reload.', 'err.load': 'Could not load the data: {0}', 'err.signin': 'Sign-in failed: {0}',
       'u.m': 'm', 'u.cm': 'cm', 'u.pcs': '', wd: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
     }
   };
