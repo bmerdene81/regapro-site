@@ -12,7 +12,7 @@
     appId: 'nZpUBgxKIR0dSIDO',
     legacyDashboard: 'https://indi2435f4406830.maps.arcgis.com/apps/dashboards/a30d0161c39640cbab65400e4e4a224a',
     survey123: 'https://survey123.arcgis.com/surveys',
-    appVer: '20261127c'
+    appVer: '20261129a'
   };
 
   /* ---------- Хэл: тайлантай ижил хадгалалт (dr_lang) ---------- */
@@ -22,54 +22,52 @@
 
   const STR = {
     mn: {
-      docTitle: 'ЭТТ хэрэгслийн төв · RegaPro', hubTitle: 'ЭТТ Геотех — Хэрэгслийн төв', hubSub: 'regapro.com/ett · Зөвхөн эрх бүхий хэрэглэгчид',
+      docTitle: 'ЭТТ хэрэгслийн төв · RegaPro', hubTitle: 'ЭТТ Геотех — Хэрэгслийн төв', hubSub: 'regapro.com/ett',
       checking: 'Нэвтрэлт шалгаж байна…', gateKick: 'ЭТТ ГЕОТЕХ', gateTitle: 'Хэрэгслийн төв',
-      gateLead: 'Өрөмдлөг, дээжлэлт, лабораторийн ажлын хэрэгслүүд нэг дор. Өгөгдөл Survey123 / ArcGIS-ээс шууд татагдана.',
+      gateLead: 'Өрөмдлөг, дээжлэлт, лабораторийн ажлын хэрэгслүүд нэг дор.',
       gateB1: 'Өдөр тутмын өрөмдлөгийн тайлан', gateB2: 'Удахгүй: чулуулгийн дээжлэлт, дээж тээвэрлэлт, дээжийн жагсаалт…',
-      signinH: 'Нэвтрэх', signinP: 'Энэ хэсэг зөвхөн ArcGIS байгууллагын эрхтэй хэрэглэгчдэд нээлттэй. Нэг удаа нэвтэрвэл бүх хэрэгсэлд нэвтэрсэн хэвээр байна.',
-      signinBtn: 'ArcGIS-ээр нэвтрэх', signinNote: 'Зөвхөн ArcGIS байгууллагын эрхтэй хэрэглэгчид. Нууц үгийг RegaPro хадгалахгүй.',
+      signinH: 'Нэвтрэх', signinP: 'Нэг удаа нэвтэрвэл бүх хэрэгсэлд нэвтэрсэн хэвээр байна.',
+      signinBtn: 'Нэвтрэх',
       hello: 'Сайн байна уу, {0}', helloAnon: 'Сайн байна уу', asof: 'Мэдээллийн огноо: {0} · Улаанбаатарын цаг (UTC+8)',
-      search: 'Хэрэгсэл хайх…', today: 'Сүүлийн өдрийн товч', todaySrc: 'Survey123-аас шууд', openDaily: 'Дэлгэрэнгүй тайлан →',
+      search: 'Хэрэгсэл хайх…', today: 'Сүүлийн өдрийн товч', todaySrc: 'бодит цагаар', openDaily: 'Дэлгэрэнгүй тайлан →',
       kMetres: 'Өрөмдсөн', kSamples: 'Авсан дээж', kActive: 'Идэвхтэй цооног', kSent: 'Лаб руу илгээсэн',
       vsPrev: '{0} өмнөх өдрөөс', sentSub: '{0} хоногт · сүүлд {1} · {2} ш', sentNone: '{0} хоногт илгээгээгүй', noActive: 'Тухайн өдөр өрөмдлөггүй',
       loadingSum: 'Товч мэдээ ачаалж байна…', errSum: 'Товч мэдээ ачаалж чадсангүй: {0}', noData: 'Өгөгдөл алга',
       tools: 'Хэрэгслүүд', 'st.ready': 'Бэлэн', 'st.soon': 'Удахгүй', 'st.planned': 'Төлөвлөгөө',
       legacyNow: 'Одоогоор: хуучин dashboard ↗', legacyShort: 'Хуучин dashboard ↗', noTools: 'Хайлтад тохирох хэрэгсэл алга.',
-      news: 'Сүүлийн шинэчлэлт', links: 'Шуурхай холбоос', lS123: 'Survey123 маягтууд ↗', lAgol: 'ArcGIS Online ↗', lLegacy: 'Хуучин ArcGIS dashboard ↗', lSite: 'RegaPro сайт',
-      foot: 'Өгөгдөл ArcGIS-д хадгалагдана, зөвхөн байгууллагын эрхтэй хүнд харагдана · Хайлтын системд индекслэгдэхгүй',
+      news: 'Сүүлийн шинэчлэлт', links: 'Шуурхай холбоос', lS123: 'Маягтууд ↗', lAgol: 'Өгөгдлийн портал ↗', lLegacy: 'Хуучин dashboard ↗', lSite: 'RegaPro сайт',
       signout: 'Гарах', navHome: 'ЭТТ', navHub: 'Төв', navAll: 'Бүгд', navLabel: 'ЭТТ хэрэгслүүд', crumb: 'ЭТТ хэрэгслийн төв',
-      errLib: 'ArcGIS сан ачаалагдсангүй. Интернэт холболтоо шалгаад дахин ачаална уу.', errSignin: 'Нэвтэрч чадсангүй: {0}',
+      errLib: 'Шаардлагатай сан ачаалагдсангүй. Интернэт холболтоо шалгаад дахин ачаална уу.', errSignin: 'Нэвтэрч чадсангүй: {0}',
       uM: 'м', uPcs: 'ш',
       crumbHub: 'ЭТТ Геотех', eyebrow: 'Хэрэгслийн төв', heroA: 'Өрөмдлөг, дээжлэлтийн мэдээлэл —', heroB: 'нэг дор, бодит цагаар',
-      heroLead: 'Survey123-аар хээрээс ирсэн мэдээлэл тайлан, график, газрын зураг болж шууд харагдана. Бүх хэрэгсэл нэг нэвтрэлтээр.',
+      heroLead: 'Хээрээс ирсэн мэдээлэл тайлан, график, газрын зураг болж шууд харагдана. Бүх хэрэгсэл нэг нэвтрэлтээр.',
       ctaDaily: 'Өдөр тутмын тайлан', ctaTools: 'Бүх хэрэгсэл', toolsEyebrow: 'Хэрэгслүүд', toolsTitle: 'Ажлын хэсэг бүрт — нэг хэрэгсэл',
       toolsLead: 'Бэлэн болсон хэрэгсэл шууд нээгдэнэ. Бусад нь шинээр хийгдэх хүртэл хуучин dashboard-оор ажиллана.',
-      open: 'Нээх →', asofShort: '{0}-ны мэдээ', heroSignin: 'Зөвхөн ArcGIS байгууллагын эрхтэй хэрэглэгчид. Нууц үгийг RegaPro хадгалахгүй.'
+      open: 'Нээх →', asofShort: '{0}-ны мэдээ'
     },
     en: {
-      docTitle: 'ETT tools hub · RegaPro', hubTitle: 'ETT Geotech — Tools hub', hubSub: 'regapro.com/ett · Authorised users only',
+      docTitle: 'ETT tools hub · RegaPro', hubTitle: 'ETT Geotech — Tools hub', hubSub: 'regapro.com/ett',
       checking: 'Checking sign-in…', gateKick: 'ETT GEOTECH', gateTitle: 'Tools hub',
-      gateLead: 'Drilling, sampling and laboratory tools in one place. Data comes live from Survey123 / ArcGIS.',
+      gateLead: 'Drilling, sampling and laboratory tools in one place.',
       gateB1: 'Daily drilling report', gateB2: 'Coming: rock sampling, sample transport, sample list…',
-      signinH: 'Sign in', signinP: 'This area is open only to users of the ArcGIS organisation. Sign in once and every tool stays signed in.',
-      signinBtn: 'Sign in with ArcGIS', signinNote: 'ArcGIS organisation members only. RegaPro never stores your password.',
+      signinH: 'Sign in', signinP: 'Sign in once and every tool stays signed in.',
+      signinBtn: 'Sign in',
       hello: 'Hello, {0}', helloAnon: 'Hello', asof: 'Data as of {0} · Ulaanbaatar time (UTC+8)',
-      search: 'Search tools…', today: 'Latest day', todaySrc: 'live from Survey123', openDaily: 'Full report →',
+      search: 'Search tools…', today: 'Latest day', todaySrc: 'live', openDaily: 'Full report →',
       kMetres: 'Drilled', kSamples: 'Samples', kActive: 'Active holes', kSent: 'Sent to lab',
       vsPrev: '{0} vs previous day', sentSub: 'in {0} days · last {1} · {2}', sentNone: 'none in {0} days', noActive: 'No drilling that day',
       loadingSum: 'Loading the summary…', errSum: 'Could not load the summary: {0}', noData: 'No data',
       tools: 'Tools', 'st.ready': 'Ready', 'st.soon': 'Soon', 'st.planned': 'Planned',
       legacyNow: 'For now: old dashboard ↗', legacyShort: 'Old dashboard ↗', noTools: 'No tools match your search.',
-      news: 'Recent updates', links: 'Quick links', lS123: 'Survey123 forms ↗', lAgol: 'ArcGIS Online ↗', lLegacy: 'Old ArcGIS dashboard ↗', lSite: 'RegaPro website',
-      foot: 'Data stays in ArcGIS and is visible only to organisation members · Not indexed by search engines',
+      news: 'Recent updates', links: 'Quick links', lS123: 'Forms ↗', lAgol: 'Data portal ↗', lLegacy: 'Old dashboard ↗', lSite: 'RegaPro website',
       signout: 'Sign out', navHome: 'ETT', navHub: 'Hub', navAll: 'All', navLabel: 'ETT tools', crumb: 'ETT tools hub',
-      errLib: 'The ArcGIS library did not load. Check the connection and reload.', errSignin: 'Sign-in failed: {0}',
+      errLib: 'A required library did not load. Check the connection and reload.', errSignin: 'Sign-in failed: {0}',
       uM: 'm', uPcs: '',
       crumbHub: 'ETT Geotech', eyebrow: 'Tools hub', heroA: 'Drilling and sampling data —', heroB: 'in one place, in real time',
-      heroLead: 'Field data captured in Survey123 shows up straight away as reports, charts and maps. Every tool with one sign-in.',
+      heroLead: 'Field data shows up straight away as reports, charts and maps. Every tool with one sign-in.',
       ctaDaily: 'Daily report', ctaTools: 'All tools', toolsEyebrow: 'Tools', toolsTitle: 'One tool for each part of the work',
       toolsLead: 'Ready tools open straight away. The rest keep running on the old dashboard until they are rebuilt.',
-      open: 'Open →', asofShort: 'data as of {0}', heroSignin: 'ArcGIS organisation members only. RegaPro never stores your password.'
+      open: 'Open →', asofShort: 'data as of {0}'
     }
   };
   const t = (k, ...a) => String(STR[LANG] && k in STR[LANG] ? STR[LANG][k] : (k in STR.mn ? STR.mn[k] : k)).replace(/\{(\d)\}/g, (m, i) => (a[i] != null ? a[i] : ''));
