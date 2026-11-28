@@ -25,6 +25,7 @@
       { id: 'fault', url: SVC + 'Faults/FeatureServer/0', color: [255, 90, 90], width: 1.4, style: 'short-dash' }
     ],
     planFolder: 'e9428a8984a0468b9f5137894b7521c5',
+    logTitle: 'ETT_log_data',   // лог багануудын өгөгдөл (Excel) — байгууллагын хаалттай файл
     dailyUrl: SVC + 'survey123_de52e203fb8f4910a02c81194d7b2607/FeatureServer/0',
     rockSvc: SVC + 'service_e2a62e28a59f48c0a380402e682d994d/FeatureServer',
     imageryTiles: 'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
@@ -95,7 +96,27 @@
       'exp.page': '{0} / {1}', 'exp.footer': 'RegaPro · ЭТТ Геотех · Дээжийн бүртгэл', 'exp.summarySheet': 'Хураангуй', 'exp.records': 'Цооног', 'exp.charts': 'График',
       'exp.statusT': 'Төлөвөөр', 'exp.progT': 'Хөтөлбөр ба бүлгээр', 'exp.unitT': 'Дээжлэлтийн хэсгээр', 'exp.nothing': 'Мэдээлэл алга.',
       'signin.h': 'Нэвтрэх шаардлагатай', 'signin.btn': 'Нэвтрэх',
-      'err.lib': 'Шаардлагатай сан ачаалагдсангүй. Интернэт холболтоо шалгаад дахин ачаална уу.', 'err.load': 'Өгөгдөл ачаалж чадсангүй: {0}', 'err.signin': 'Нэвтэрч чадсангүй: {0}', 'err.part': 'Зарим өгөгдөл ачаалагдсангүй ({0}). Бусад нь хэвийн.'
+      'err.lib': 'Шаардлагатай сан ачаалагдсангүй. Интернэт холболтоо шалгаад дахин ачаална уу.', 'err.load': 'Өгөгдөл ачаалж чадсангүй: {0}', 'err.signin': 'Нэвтэрч чадсангүй: {0}', 'err.part': 'Зарим өгөгдөл ачаалагдсангүй ({0}). Бусад нь хэвийн.',
+      'lg.log': 'Лог', 'lg.pdf': 'PDF', 'pf.log': 'Логтой',
+      'lg.loading': 'Лог өгөгдөл ачаалж байна…', 'lg.none': 'Лог өгөгдлийн файл хараахан холбогдоогүй байна. PDF төлөвлөгөөг харна уу.', 'lg.err': 'Лог өгөгдөл ачаалагдсангүй: {0}', 'lg.noHole': 'Энэ цооногт лог өгөгдөл алга.',
+      'lg.zoomIn': 'Томруулах', 'lg.zoomOut': 'Жижигрүүлэх', 'lg.fit': 'Бүтнээр', 'lg.scale': '1 м = {0} px',
+      'lc.depth': 'Гүн', 'lc.depthS': 'м', 'lc.lith': 'Lith', 'lc.lithS': 'төлөвлөлт', 'lc.zone': 'ZONE', 'lc.zoneS': 'бүс · давхарга', 'lc.trig': 'Trigtek', 'lc.trigS': 'лог', 'lc.gt': 'GT дээж', 'lc.gtS': 'дугаар · lith',
+      'lc.plt': 'PLT хийсэн', 'lc.pltS': 'A · D, кН', 'lc.pplt': 'PLT хийх', 'lc.ppltS': 'хийсэн / төл.', 'lc.pty': 'ТҮ дээж', 'lc.ptyS': 'авсан / төл.', 'lc.note': 'Тэмдэглэл',
+      'lg.meta': 'ТҮ дээж {0} / {1} · PLT {2} / {3}', 'lg.metaNoPlan': 'Интервалын төлөвлөгөө алга · PLT {0} · GT дээж {1}', 'lg.drilled': 'өрөмдсөн {0} м',
+      'lg.thk': 'Зузаан', 'lg.depthR': 'Гүн', 'lg.seam': 'Давхарга', 'lg.grain': 'Ширхэглэл', 'lg.taken': 'Авсан', 'lg.planned': 'Төлөвлөсөн', 'lg.done': 'Хийсэн',
+      'lg.A': 'Тэнхлэгийн (A)', 'lg.D': 'Диаметрийн (D)', 'lg.is50': 'Is(50) ≈ {0} МПа', 'lg.fail': 'Эвдрэл', 'lg.wth': 'Өгөршил', 'lg.str': 'Бат бөх', 'lg.unit': 'Хэсэг', 'lg.calc': 'Is(50)-ийг диаметр, хэмжээгээр тооцоолсон (ойролцоо).',
+      'lg.st.done': 'Бүрэн', 'lg.st.part': 'Дутуу', 'lg.st.miss': 'Хийгдээгүй', 'lg.st.cur': 'Өрөмдөж буй', 'lg.st.todo': 'Хүрээгүй', 'lg.st.na': 'Төлөвлөөгүй',
+      'lg.shortTy': 'ТҮ −{0}', 'lg.shortPlt': 'PLT −{0}', 'lg.src.live': 'GT дээж: шууд бүртгэлээс', 'lg.src.xl': 'GT дээж: Strater хүснэгтээс', 'lg.status': 'Интервалын гүйцэтгэл', 'lg.drillLine': 'Өрөмдсөн гүн',
+      'i.log': 'Дээжлэлтийн гүйцэтгэл', 'i.ty': 'ТҮ дээж', 'i.plt': 'PLT туршилт', 'i.ints': 'Интервал', 'i.intsV': '{0} бүрэн · {1} дутуу · {2} хийгдээгүй · {3} хүрээгүй',
+      'i.logSrc': 'Эх файл', 'i.logUpd': 'Лог өгөгдөл шинэчилсэн', 'i.noLog': 'Лог өгөгдөл алга.', 'i.ofPlan': '{0} / {1}',
+      'col.ty': 'ТҮ дээж', 'col.pltc': 'PLT',
+      'dq.logMissing': 'Дээжлэлт хоцорсон интервал', 'dq.logMissing.w': 'Өрөмдлөг давж гарсан интервалд төлөвлөсөн ТҮ дээж эсвэл PLT туршилт дутуу байна.',
+      'dq.logNoPlan': 'Логтой ч интервалын төлөвлөгөөгүй', 'dq.logNoPlan.w': 'Trigtek лог байгаа ч ТҮ дээж, PLT-ийн интервалын төлөвлөгөө алга.',
+      'dq.logData': 'Лог өгөгдлийн алдаа', 'dq.logData.w': 'Эх Excel файлд интервал давхцсан, буруу (дуусах гүн эхлэхээсээ бага) эсвэл давхардсан мөр илэрсэн. Алдаатай мөрийг логт харуулаагүй.',
+      'dq.logGtDiff': 'GT дээжийн тоо зөрсөн', 'dq.logGtDiff.w': 'Strater хүснэгт дэх GT дээжийн тоо шууд бүртгэлийнхээс 10%-иас илүү зөрүүтэй.',
+      'm.logMissing': '{0} интервал · ТҮ −{1} · PLT −{2}', 'm.logGt': 'Strater {0} · шууд {1}', 'm.logNoPlan': 'Trigtek {0} интервал',
+      'exp.s.log': 'Дээжлэлтийн гүйцэтгэл (лог)', 'exp.logT': 'Цооногоор', 'exp.logI': 'Интервалаар · {0}', 'exp.logImg': 'Лог · {0}',
+      'col.from': 'Эхлэх, м', 'col.to': 'Дуусах, м', 'col.tyPlan': 'ТҮ төл.', 'col.tyDone': 'ТҮ авсан', 'col.pltPlan': 'PLT төл.', 'col.pltDone': 'PLT хийсэн', 'col.state': 'Төлөв', 'col.note': 'Тэмдэглэл', 'col.lith': 'Литологи', 'col.ints': 'Бүрэн интервал'
     },
     en: {
       docTitle: 'Sample log · RegaPro', crumb: 'ETT Geotech', title: 'Sample log',
@@ -155,7 +176,27 @@
       'exp.page': '{0} / {1}', 'exp.footer': 'RegaPro · ETT Geotech · Sample log', 'exp.summarySheet': 'Summary', 'exp.records': 'Holes', 'exp.charts': 'Charts',
       'exp.statusT': 'By status', 'exp.progT': 'By programme and group', 'exp.unitT': 'By sampling unit', 'exp.nothing': 'Nothing to show.',
       'signin.h': 'Sign-in required', 'signin.btn': 'Sign in',
-      'err.lib': 'A required library did not load. Check the connection and reload.', 'err.load': 'Could not load the data: {0}', 'err.signin': 'Sign-in failed: {0}', 'err.part': 'Some data did not load ({0}). The rest works.'
+      'err.lib': 'A required library did not load. Check the connection and reload.', 'err.load': 'Could not load the data: {0}', 'err.signin': 'Sign-in failed: {0}', 'err.part': 'Some data did not load ({0}). The rest works.',
+      'lg.log': 'Log', 'lg.pdf': 'PDF', 'pf.log': 'With log',
+      'lg.loading': 'Loading log data…', 'lg.none': 'The log data file is not connected yet. See the PDF plan.', 'lg.err': 'The log data did not load: {0}', 'lg.noHole': 'No log data for this hole.',
+      'lg.zoomIn': 'Zoom in', 'lg.zoomOut': 'Zoom out', 'lg.fit': 'Fit', 'lg.scale': '1 m = {0} px',
+      'lc.depth': 'Depth', 'lc.depthS': 'm', 'lc.lith': 'Lith', 'lc.lithS': 'plan', 'lc.zone': 'ZONE', 'lc.zoneS': 'zone · seam', 'lc.trig': 'Trigtek', 'lc.trigS': 'log', 'lc.gt': 'GT sample', 'lc.gtS': 'no. · lith',
+      'lc.plt': 'PLT done', 'lc.pltS': 'A · D, kN', 'lc.pplt': 'PLT to do', 'lc.ppltS': 'done / plan', 'lc.pty': 'Lab samples', 'lc.ptyS': 'taken / plan', 'lc.note': 'Notes',
+      'lg.meta': 'Lab samples {0} / {1} · PLT {2} / {3}', 'lg.metaNoPlan': 'No interval plan · PLT {0} · GT samples {1}', 'lg.drilled': 'drilled {0} m',
+      'lg.thk': 'Thickness', 'lg.depthR': 'Depth', 'lg.seam': 'Seam', 'lg.grain': 'Grain size', 'lg.taken': 'Taken', 'lg.planned': 'Planned', 'lg.done': 'Done',
+      'lg.A': 'Axial (A)', 'lg.D': 'Diametral (D)', 'lg.is50': 'Is(50) ≈ {0} MPa', 'lg.fail': 'Failure', 'lg.wth': 'Weathering', 'lg.str': 'Strength', 'lg.unit': 'Unit', 'lg.calc': 'Is(50) estimated from the specimen size.',
+      'lg.st.done': 'Complete', 'lg.st.part': 'Short', 'lg.st.miss': 'Not done', 'lg.st.cur': 'Being drilled', 'lg.st.todo': 'Not reached', 'lg.st.na': 'Not planned',
+      'lg.shortTy': 'Lab −{0}', 'lg.shortPlt': 'PLT −{0}', 'lg.src.live': 'GT samples: live register', 'lg.src.xl': 'GT samples: Strater table', 'lg.status': 'Interval progress', 'lg.drillLine': 'Drilled depth',
+      'i.log': 'Sampling progress', 'i.ty': 'Lab samples', 'i.plt': 'PLT tests', 'i.ints': 'Intervals', 'i.intsV': '{0} complete · {1} short · {2} not done · {3} not reached',
+      'i.logSrc': 'Source file', 'i.logUpd': 'Log data updated', 'i.noLog': 'No log data.', 'i.ofPlan': '{0} / {1}',
+      'col.ty': 'Lab samples', 'col.pltc': 'PLT',
+      'dq.logMissing': 'Sampling behind in drilled intervals', 'dq.logMissing.w': 'Intervals already drilled through are short of planned lab samples or PLT tests.',
+      'dq.logNoPlan': 'Log without an interval plan', 'dq.logNoPlan.w': 'A Trigtek log exists but there is no interval plan for lab samples and PLT.',
+      'dq.logData': 'Log data errors', 'dq.logData.w': 'The source Excel has overlapping, inverted (end above start) or duplicated rows. Faulty rows are left out of the log.',
+      'dq.logGtDiff': 'GT sample count differs', 'dq.logGtDiff.w': 'The Strater table and the live register differ by more than 10% in GT samples.',
+      'm.logMissing': '{0} intervals · lab −{1} · PLT −{2}', 'm.logGt': 'Strater {0} · live {1}', 'm.logNoPlan': 'Trigtek {0} intervals',
+      'exp.s.log': 'Sampling progress (log)', 'exp.logT': 'By hole', 'exp.logI': 'By interval · {0}', 'exp.logImg': 'Log · {0}',
+      'col.from': 'From, m', 'col.to': 'To, m', 'col.tyPlan': 'Lab plan', 'col.tyDone': 'Lab taken', 'col.pltPlan': 'PLT plan', 'col.pltDone': 'PLT done', 'col.state': 'State', 'col.note': 'Notes', 'col.lith': 'Lithology', 'col.ints': 'Complete intervals'
     }
   };
   const store = {
@@ -262,12 +303,22 @@
   const unitColor = (u) => UNIT_COLOR[u] || GRAY;
   const UNIT_NAME = {};
   const unitLbl = (u) => (u && UNIT_NAME[u] ? UNIT_NAME[u][LANG] : (u || t('unknown')));
+  // Литологийн код → нэр (маягтын домэйнээс нөхөгдөнө) ба Strater-ийн хээ, өнгө
+  const LITH_NAME = {
+    SO: { en: 'Soil', mn: 'Хөрс' }, LO: { en: 'Loam', mn: 'Шавранцар' }, CL: { en: 'Clay', mn: 'Шавар' }, SD: { en: 'Sand', mn: 'Элс' },
+    SS: { en: 'Sandstone', mn: 'Элсэн чулуу' }, ST: { en: 'Siltstone', mn: 'Алевролит' }, MS: { en: 'Mudstone', mn: 'Аргиллит' },
+    CG: { en: 'Conglomerate', mn: 'Конгломерат' }, GV: { en: 'Gravel', mn: 'Хайрга' }, TF: { en: 'Tuff', mn: 'Туф' },
+    CO: { en: 'Coal', mn: 'Нүүрс' }, WE: { en: 'Weathered coal', mn: 'Өгөршсөн нүүрс' }, ZM: { en: 'Carbonaceous mudstone', mn: 'Нүүрслэг аргиллит' },
+    XM: { en: 'Carb. siltstone', mn: 'Нүүрслэг алевролит' }, AND: { en: 'Andesite', mn: 'Андезит' }, RH: { en: 'Rhyolite', mn: 'Риолит' }, RHY: { en: 'Rhyolite', mn: 'Риолит' },
+    BR: { en: 'Breccia', mn: 'Брекчи' }, 'CO-PY': { en: 'Coal with pyrite', mn: 'Пириттэй нүүрс' }
+  };
+  const lithName = (c) => { if (!c) return t('unknown'); return String(c).split('/').map((x) => (LITH_NAME[x] ? LITH_NAME[x][LANG] : x)).join(' / '); };
 
   /* ---------------- Төлөв ---------------- */
   let API = null, HOLES = [], BYH = new Map(), PLANS = new Map(), PLAN_DUPS = new Map(), ORPHAN_PDFS = [], LAST = 0, USER = '', PARTIAL = [];
   let FH = [];
   const F = { exStatus: new Set(), exProg: new Set(), exGroup: new Set(), exPdf: new Set() };
-  let TAB = 'overview', SEL = null, PLANF = 'all';
+  let TAB = 'overview', SEL = null, PLANF = 'all', WANT = null;   // WANT: hash-аар ирсэн, лог ачаалагдсаны дараа л жагсаалтад орж болох цооног
   const HS = { key: 'status', dir: 1, q: '' };
 
   /* ---------------- Өгөгдөл ---------------- */
@@ -353,17 +404,18 @@
       if (from != null && to != null && to > from) s.len += to - from;
       if (date) { if (!s.first || date < s.first) s.first = date; if (!s.last || date > s.last) s.last = date; }
       const u = a.sampling_unit || '__none'; s.units.set(u, (s.units.get(u) || 0) + 1);
-      s.recs.push({ from, to, unit: a.sampling_unit || null, zone: a.zone == null ? null : String(a.zone) });
+      s.recs.push({ from, to, unit: a.sampling_unit || null, zone: a.zone == null ? null : String(a.zone), id: a.sample_id || null, lith: a.lith_rock || a.lith_coal_rock || a.lith_coal || null, str: a.strenght || null, wth: a.weathering || null });
     });
     return m;
   }
   function loadUnitNames(fields) {
     (fields || []).forEach((f) => {
-      if (f.name !== 'sampling_unit' || !f.domain || !f.domain.codedValues) return;
+      const tgt = f.name === 'sampling_unit' ? UNIT_NAME : /^lith_(rock|coal_rock|coal)$/.test(f.name) ? LITH_NAME : null;
+      if (!tgt || !f.domain || !f.domain.codedValues) return;
       f.domain.codedValues.forEach((c) => {
         const s = String(c.name || c.code); const mm = /\((.*?)\/\s*(.*?)\)+\s*$/.exec(s);
         const en = mm ? mm[1].trim() : s, mn = mm ? mm[2].trim() : s;
-        UNIT_NAME[c.code] = { en: en.charAt(0).toUpperCase() + en.slice(1), mn: mn.charAt(0).toUpperCase() + mn.slice(1) };
+        tgt[tgt === LITH_NAME ? String(c.code).toUpperCase() : c.code] = { en: en.charAt(0).toUpperCase() + en.slice(1), mn: mn.charAt(0).toUpperCase() + mn.slice(1) };
       });
     });
   }
@@ -396,7 +448,7 @@
       const dailyP = part('daily', queryAll(CONFIG.dailyUrl, { outFields: 'objectid,_date,CreationDate,drillholes,drillholes_other,drilled_m_per_day,drilled_m_day,drilled_m_night,total_depth_m,is_transport' }));
       const rockP = part('rock', Promise.all([
         queryAll(CONFIG.rockSvc + '/0', { outFields: 'objectid,globalid,sample_date,drillhole_id,drillhole_id_other' }),
-        queryAll(CONFIG.rockSvc + '/1', { outFields: 'objectid,parentglobalid,hole_id,hole_id_other,_from,_to,zone,sampling_unit,CreationDate' }),
+        queryAll(CONFIG.rockSvc + '/1', { outFields: 'objectid,parentglobalid,hole_id,hole_id_other,sample_id,_from,_to,zone,sampling_unit,lith_rock,lith_coal_rock,lith_coal,strenght,weathering,CreationDate' }),
         API.get(CONFIG.rockSvc + '/1').catch(() => null)
       ]));
       const [progs, plans, daily, rock] = await Promise.all([progP, planP, dailyP, rockP]);
@@ -409,7 +461,8 @@
       $('loading').style.display = 'none';
       renderFilters(); update();
       buildMap();
-      const h = parseHash(); if (h.hole && BYH.has(h.hole)) selectHole(h.hole, false);
+      const hh = WANT || parseHash().hole; if (hh && BYH.has(hh)) selectHole(hh, false);
+      loadLog(isRefresh);
     } catch (e) { showError(t('err.load', (e && e.message) || e)); }
     finally { main.classList.remove('busy'); $('refreshBtn').disabled = false; }
   }
@@ -470,7 +523,7 @@
     else if (TAB === 'dq') renderDQ();
   }
   function selectHole(hole, goPlan) {
-    SEL = hole;
+    SEL = hole; WANT = null;
     if (goPlan !== false) setTab('plan'); else { writeHash(); if (TAB === 'plan') renderPlan(); }
     highlightMap();
   }
@@ -701,6 +754,7 @@
     { k: 'status', h: 'col.status', v: (h) => ST_ORDER.indexOf(h.status) }, { k: 'planned', h: 'col.planned', num: 1, v: (h) => h.planned == null ? -1 : h.planned },
     { k: 'drilled', h: 'col.drilled', num: 1, v: (h) => h.drilled == null ? -1 : h.drilled }, { k: 'pct', h: 'col.pct', v: (h) => h.pct == null ? -1 : h.pct },
     { k: 'samples', h: 'col.samples', num: 1, v: (h) => h.samp ? h.samp.n : 0 }, { k: 'sampled', h: 'col.sampled', num: 1, v: (h) => h.samp && h.samp.max != null ? h.samp.max : -1 },
+    { k: 'ty', h: 'col.ty', v: (h) => { const x = logInfo(h); return x && x.tyPlan ? x.tyDone / x.tyPlan : -1; } }, { k: 'pltc', h: 'col.pltc', v: (h) => { const x = logInfo(h); return x && x.pltPlan ? x.pltDone / x.pltPlan : -1; } },
     { k: 'last', h: 'col.last', v: (h) => h.lastAct || '' }, { k: 'plan', h: 'col.plan', v: (h) => h.plan ? h.plan.date || '0' : '' }, { k: 'issues', h: 'col.issues', num: 1, v: (h) => (issues().byHole.get(h.hole) || []).length }
   ];
   function holeRows() {
@@ -723,7 +777,7 @@
     HCOLS.forEach((c) => {
       const th = el('th', { class: c.num ? 'num' : null, scope: 'col', 'aria-sort': HS.key === c.k ? (HS.dir > 0 ? 'ascending' : 'descending') : null }, thr);
       const b = el('button', { class: 'sortb', type: 'button' }, th, t(c.h) + (HS.key === c.k ? (HS.dir > 0 ? ' ▲' : ' ▼') : ''));
-      b.addEventListener('click', () => { if (HS.key === c.k) HS.dir = -HS.dir; else { HS.key = c.k; HS.dir = ['last', 'plan', 'pct', 'samples', 'drilled', 'issues'].includes(c.k) ? -1 : 1; } renderHoles(); });
+      b.addEventListener('click', () => { if (HS.key === c.k) HS.dir = -HS.dir; else { HS.key = c.k; HS.dir = ['last', 'plan', 'pct', 'samples', 'drilled', 'issues', 'ty', 'pltc'].includes(c.k) ? -1 : 1; } renderHoles(); });
     });
     const body = el('tbody', null, tb);
     rows.forEach((h) => {
@@ -736,6 +790,12 @@
       const tc = el('td', { style: 'white-space:nowrap' }, tr); if (h.pct != null) { pbar(tc, h.pct); tc.appendChild(document.createTextNode(Math.round(h.pct * 100) + '%')); } else tc.textContent = '–';
       const ts = el('td', { class: 'num' }, tr, h.samp ? fmtI(h.samp.n) : '–'); if (h.samp && h.samp.crit) el('span', { class: 'sub' }, ts, t('col.crit') + ' ' + fmtI(h.samp.crit));
       el('td', { class: 'num' }, tr, h.samp && h.samp.min != null ? fmt2(h.samp.min) + ' – ' + fmt2(h.samp.max) : '–');
+      const lgi = logInfo(h);
+      [['tyDone', 'tyPlan', 'shortTy'], ['pltDone', 'pltPlan', 'shortPl']].forEach(([a, b, c]) => {
+        const tdl = el('td', { style: 'white-space:nowrap' }, tr);
+        if (lgi && lgi[b]) { el('span', null, tdl, fmtI(lgi[a]) + ' / ' + fmtI(lgi[b])); const sb = el('span', { class: 'sub' }, tdl, Math.round(lgi[a] / lgi[b] * 100) + '%'); if (lgi[c]) el('b', { style: 'color:#a1261c;font-weight:700' }, sb, ' · −' + fmtI(lgi[c])); }
+        else tdl.textContent = '–';
+      });
       el('td', { style: 'white-space:nowrap' }, tr, fmtDateAuto(h.lastAct));
       const tpdf = el('td', { style: 'white-space:nowrap' }, tr);
       if (h.plan) { el('span', { class: 'pdfok' }, tpdf, '✓ ' + fmtDateAuto(h.plan.date)); if (h.plan.size) el('span', { class: 'sub' }, tpdf, fmtSize(h.plan.size)); } else el('span', { class: 'pdfno' }, tpdf, '–');
@@ -750,8 +810,9 @@
   const PV_RANK = ['drill', 'wo', 'done', 'lab', 'plan', 'other', 'rej'];
   function planList() {
     const q = ($('planSearch').value || '').trim().toUpperCase();
-    return FH.filter((h) => (!q || h.hole.includes(q)) && (PLANF === 'all' || (PLANF === 'pdf' ? !!h.plan : ACTIVE.has(h.status))))
-      .sort((a, b) => (!!b.plan - !!a.plan) || PV_RANK.indexOf(a.status) - PV_RANK.indexOf(b.status) || a.hole.localeCompare(b.hole));
+    const has = (h) => !!h.plan || !!logInfo(h);
+    return FH.filter((h) => (!q || h.hole.includes(q)) && (PLANF === 'all' || (PLANF === 'pdf' ? !!h.plan : PLANF === 'log' ? !!logInfo(h) : ACTIVE.has(h.status))))
+      .sort((a, b) => (has(b) - has(a)) || PV_RANK.indexOf(a.status) - PV_RANK.indexOf(b.status) || a.hole.localeCompare(b.hole));
   }
   function renderPlan() {
     document.querySelectorAll('#planFilter button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === PLANF)));
@@ -759,18 +820,18 @@
     const fn = $('planFnote'), act = F.exStatus.size || F.exProg.size || F.exGroup.size || F.exPdf.size;
     fn.hidden = !act; fn.innerHTML = '';
     if (act) { fn.appendChild(document.createTextNode(t('pv.filtered', fmtI(FH.length), fmtI(HOLES.length)) + ' · ')); const b = el('button', { type: 'button' }, fn, t('clear')); b.addEventListener('click', () => $('clearAll').click()); }
-    if (!SEL || !BYH.has(SEL)) { const first = list.find((h) => h.plan) || list[0]; SEL = first ? first.hole : null; if (SEL) writeHash(); }
+    if (!SEL || !BYH.has(SEL)) { const first = list.find((h) => h.plan || logInfo(h)) || list[0]; SEL = first ? first.hole : null; if (SEL) writeHash(); }
     list.forEach((h) => {
-      const li = el('li', null, ul);
-      const b = el('button', { type: 'button', 'aria-current': String(h.hole === SEL), class: h.plan ? null : 'nopdf' }, li);
+      const li = el('li', null, ul), lg = logInfo(h);
+      const b = el('button', { type: 'button', 'aria-current': String(h.hole === SEL), class: h.plan || lg ? null : 'nopdf' }, li);
       el('i', { style: 'background:' + ST_COLOR[h.status] }, b);
       const mid = el('span', null, b, h.hole); el('small', { style: 'display:block' }, mid, stLbl(h.status) + (h.group ? ' · ' + h.group : ''));
-      el('small', null, b, h.plan ? 'PDF' : '–');
-      b.addEventListener('click', () => { SEL = h.hole; writeHash(); renderPlan(); highlightMap(); });
+      el('small', { style: 'text-align:right' }, b, [lg ? t('lg.log') : '', h.plan ? 'PDF' : ''].filter(Boolean).join(' · ') || '–');
+      b.addEventListener('click', () => { SEL = h.hole; WANT = null; writeHash(); renderPlan(); highlightMap(); });
     });
     const cur = ul.querySelector('[aria-current="true"]'); if (cur && cur.scrollIntoViewIfNeeded) cur.scrollIntoViewIfNeeded(false);
     const h = SEL ? BYH.get(SEL) : null;
-    renderInfo(h); showPdf(h);
+    renderInfo(h); showView(h);
   }
   const PDF = { cache: new Map(), cur: null, seq: 0 };
   function setVmsg(html, prog) {
@@ -842,6 +903,20 @@
       const lg = el('div', { class: 'legend' }, box); order.forEach((k) => { const s = el('span', null, lg); el('i', { style: 'background:' + unitColor(k) }, s); s.appendChild(document.createTextNode((k === '__none' ? '?' : k) + ' ' + fmtI(h.samp.units.get(k)))); });
       el('a', { href: '../rock-sampling/#holes', style: 'display:inline-block;margin-top:8px;font-size:12.5px;font-weight:600' }, box, t('i.rock'));
     } else el('p', { class: 'hint' }, box, t('i.noSamp'));
+    el('h3', null, box, t('i.log'));
+    const lg = logInfo(h);
+    if (lg && lg.ints.length) {
+      const d = el('dl', null, box);
+      [[t('i.ty'), lg.tyDone, lg.tyPlan], [t('i.plt'), lg.pltDone, lg.pltPlan]].forEach(([k, a, b]) => { el('dt', null, d, k); const dd = el('dd', { style: 'white-space:nowrap' }, d); pbar(dd, b ? a / b : 0); dd.appendChild(document.createTextNode(t('i.ofPlan', fmtI(a), fmtI(b)))); });
+      el('dt', null, d, t('i.ints')); el('dd', { style: 'font-weight:500;font-size:12px' }, d, t('i.intsV', fmtI(lg.cnt.done), fmtI(lg.cnt.part), fmtI(lg.cnt.miss), fmtI(lg.cnt.todo)));
+      const comp = el('div', { class: 'comp' }, box), tot = lg.cnt.done + lg.cnt.part + lg.cnt.miss + lg.cnt.todo;
+      [['done', lg.cnt.done], ['part', lg.cnt.part], ['miss', lg.cnt.miss], ['todo', lg.cnt.todo]].forEach(([k, n]) => { if (!n) return; const sp = el('span', null, comp); sp.style.width = (n / tot * 100) + '%'; sp.style.background = k === 'todo' ? '#dfe5ea' : LST[k][1]; bindTip(sp, (T) => { tipHead(T, t('lg.st.' + k)); tipRow(T, k === 'todo' ? '#dfe5ea' : LST[k][1], fmtI(n), t('i.ints')); }); });
+    } else if (lg) el('p', { class: 'hint' }, box, t('lg.metaNoPlan', fmtI(lg.pltDone), fmtI(lg.gt.recs.length)));
+    else el('p', { class: 'hint' }, box, LOG.state === 'ok' ? t('i.noLog') : LOG.state === 'none' ? t('lg.none') : LOG.state === 'err' ? t('lg.err', LOG.err) : t('lg.loading'));
+    if (lg) {
+      const L = lg.L, files = [...new Set(L.src.map((x) => (x.file || '').split('›')[0].trim().split('/').pop()).filter(Boolean))];
+      dl(box, [[t('i.logSrc'), files.length ? files.join(', ') : null], [t('i.logUpd'), LOG.item && LOG.item.modified ? fmtDate(ubDate(LOG.item.modified)) : null]]);
+    }
     el('h3', null, box, t('i.plan'));
     if (h.plan) dl(box, [[t('i.updated'), fmtDate(h.plan.date)], [t('i.size'), fmtSize(h.plan.size)], [t('i.pages'), h.plan.pages ? fmtI(h.plan.pages) : '…'],
       [t('i.access'), h.plan.access === 'public' ? t('i.public') : h.plan.access === 'org' || h.plan.access === 'shared' ? t('i.org') : t('i.private')]]);
@@ -873,6 +948,409 @@
     return svg;
   }
 
+  /* ---------------- 3б. Лог баганууд (Strater маягаар) ----------------
+     Өгөгдөл: байгууллагын хаалттай Excel файл (CONFIG.logTitle) — LITH, ZONE, TRIG, GT, PLT, PLAN, SOURCES, WARNINGS.
+     GT дээжийг шууд бүртгэлээс (байвал) авна, үгүй бол Excel-ийн GT хүснэгтээс. */
+  const LOG = { state: 'idle', by: new Map(), warn: [], item: null, err: '', seq: 0 };
+  const xv = (v) => { if (v == null) return null; if (typeof v === 'object' && !(v instanceof Date)) { if (v.result != null) return v.result; if (v.richText) return v.richText.map((r) => r.text).join(''); if (v.text != null) return v.text; return null; } return v; };
+  const xs = (v) => { v = xv(v); if (v == null) return null; const s = String(v).trim(); return s || null; };
+  const xn = (v) => num(xv(v));
+  const xc = (v) => { const s = xs(v); return s ? s.toUpperCase().replace(/\s+/g, '/').replace(/\/+/g, '/').replace(/^\/|\/$/g, '') || null : null; };
+  function logBlank() { return { lith: [], zone: [], trig: [], gt: [], plt: [], plan: [], src: [], warn: [] }; }
+  async function parseLogXlsx(buf) {
+    await loadLib('exceljs');
+    const wb = new window.ExcelJS.Workbook(); await wb.xlsx.load(buf);
+    const by = new Map(), warn = [];
+    const get = (h) => { let L = by.get(h); if (!L) { L = logBlank(); by.set(h, L); } return L; };
+    const each = (name, fn) => { const ws = wb.getWorksheet(name); if (!ws) return; ws.eachRow((r, i) => { if (i > 1) fn(r.values); }); };
+    const iv = (r, fn) => { const h = normHole(xs(r[1])), f = xn(r[2]), tt = xn(r[3]); if (!h || f == null || tt == null || tt < f) return; fn(get(h), f, tt); };
+    each('LITH', (r) => iv(r, (L, f, tt) => L.lith.push({ f, t: tt, c: xc(r[4]), seam: xs(r[5]), grain: xs(r[6]) })));
+    each('ZONE', (r) => iv(r, (L, f, tt) => { const z = xs(r[4]); if (z) L.zone.push({ f, t: tt, z }); }));
+    each('TRIG', (r) => iv(r, (L, f, tt) => L.trig.push({ f, t: tt, c: xc(r[4]) })));
+    each('GT', (r) => iv(r, (L, f, tt) => L.gt.push({ f, t: tt, id: xs(r[4]), c: xc(r[5]) })));
+    each('PLT', (r) => iv(r, (L, f, tt) => L.plt.push({ f, t: tt, id: xs(r[4]), c: xc(r[5]), wth: xs(r[6]), A: xn(r[7]), D: xn(r[8]), Ad: xn(r[9]), Aw: xn(r[10]), Dd: xn(r[11]), Dw: xn(r[12]), Am: xs(r[13]), Dm: xs(r[14]) })));
+    each('PLAN', (r) => iv(r, (L, f, tt) => L.plan.push({ f, t: tt, ty: Math.max(0, xn(r[4]) || 0), plt: Math.max(0, xn(r[5]) || 0), note: xs(r[6]) })));
+    each('SOURCES', (r) => { const h = normHole(xs(r[1])); if (h) get(h).src.push({ tbl: xs(r[2]), file: xs(r[3]), n: xn(r[4]), mod: xs(r[5]) }); });
+    each('WARNINGS', (r) => { const h = normHole(xs(r[1])), m = xs(r[2]); if (!m) return; if (h) get(h).warn.push(m); else warn.push(m); });
+    by.forEach((L) => ['lith', 'zone', 'trig', 'gt', 'plt', 'plan'].forEach((k) => L[k].sort((a, b) => a.f - b.f || a.t - b.t)));
+    return { by, warn };
+  }
+  async function loadLog(isRefresh) {
+    if (!API || !API.findLog) return;
+    const seq = ++LOG.seq;
+    if (LOG.state !== 'ok') { LOG.state = 'loading'; refreshLogUI(); }
+    try {
+      const item = await API.findLog(CONFIG.logTitle);
+      if (seq !== LOG.seq) return;
+      if (!item) { LOG.state = 'none'; LOG.by = new Map(); LOG.item = null; }
+      else if (!(isRefresh && LOG.state === 'ok' && LOG.item && LOG.item.id === item.id && LOG.item.modified === item.modified)) {
+        const res = await parseLogXlsx(await API.file(item));
+        if (seq !== LOG.seq) return;
+        LOG.by = res.by; LOG.warn = res.warn; LOG.item = item; LOG.state = 'ok';
+      }
+    } catch (e) { if (seq !== LOG.seq) return; console.warn('log', e); LOG.state = 'err'; LOG.err = (e && e.message) || String(e); }
+    if (LOG.state === 'ok') {   // лог өгөгдөлтэй ч жагсаалтад байхгүй цооногийг нэмнэ
+      let added = 0;
+      LOG.by.forEach((L, hole) => { if (BYH.has(hole) || !(L.trig.length || L.plan.length || L.lith.length)) return; const b = blank(hole); b.drilled = null; b.pct = null; b.lastAct = null; b.started = false; BYH.set(hole, b); added++; });
+      if (added) { HOLES = [...BYH.values()].sort((a, b) => a.hole.localeCompare(b.hole)); renderFilters(); compute(); }
+    }
+    if (WANT && BYH.has(WANT)) { SEL = WANT; writeHash(); }
+    WANT = null;
+    LOG.seq2 = (LOG.seq2 || 0) + 1; ISSUES = null; refreshLogUI();
+  }
+  function refreshLogUI() { if (!HOLES.length) return; ISSUES = null; renderTab(); }
+  function gtRecs(h, L) {
+    const live = h.samp ? h.samp.recs.filter((r) => r.from != null) : [];
+    if (live.length) return { src: 'live', recs: live.map((r) => ({ f: r.from, t: r.to != null && r.to > r.from ? r.to : r.from, id: r.id, c: r.lith ? String(r.lith).toUpperCase() : null, unit: r.unit, zone: r.zone, str: r.str, wth: r.wth })).sort((a, b) => a.f - b.f) };
+    return { src: 'xl', recs: L ? L.gt : [] };
+  }
+  const midD = (r) => (r.f + r.t) / 2;
+  const ST_RANK = ['miss', 'part', 'cur', 'todo', 'done', 'na'];
+  const worstSt = (a, b) => (ST_RANK.indexOf(a) <= ST_RANK.indexOf(b) ? a : b);
+  function logInfo(h) {
+    if (!h || LOG.state !== 'ok') return null;
+    const L = LOG.by.get(h.hole); if (!L || !(L.trig.length || L.plan.length || L.lith.length || L.plt.length)) return null;
+    const n = h.samp ? h.samp.n : 0;
+    if (h._lg && h._lg.seq === LOG.seq2 && h._lg.n === n && h._lg.d === h.drilled) return h._lg.v;
+    const gt = gtRecs(h, L);
+    const maxT = (a) => a.reduce((m, r) => Math.max(m, r.t), 0);
+    const reach = Math.max(h.drilled || 0, maxT(L.trig), maxT(L.plt), maxT(gt.recs));
+    const bottom = Math.max(10, reach, maxT(L.lith), maxT(L.zone), maxT(L.plan));
+    const cnt = (arr, f, tt) => { let c = 0; for (const r of arr) { const m = midD(r); if (m >= f && m < tt) c++; } return c; };
+    const state = (plan, done, f, tt) => plan <= 0 ? 'na' : done >= plan ? 'done' : reach < f + 0.01 ? 'todo' : reach < tt - 0.01 ? 'cur' : done > 0 ? 'part' : 'miss';
+    const ints = L.plan.map((p, i) => {
+      const tyD = cnt(gt.recs, p.f, i === L.plan.length - 1 ? p.t + 1e-6 : p.t), plD = cnt(L.plt, p.f, i === L.plan.length - 1 ? p.t + 1e-6 : p.t);
+      const sTy = state(p.ty, tyD, p.f, p.t), sPl = state(p.plt, plD, p.f, p.t);
+      return Object.assign({}, p, { tyD, plD, sTy, sPl, st: worstSt(sTy, sPl) });
+    });
+    const bad = (s) => s === 'part' || s === 'miss';
+    const c = { done: 0, part: 0, miss: 0, todo: 0 };
+    ints.forEach((x) => { if (x.st === 'na') return; c[x.st === 'cur' ? 'todo' : x.st]++; });
+    const v = { L, gt, reach, bottom, ints, cnt: c,
+      tyPlan: ints.reduce((a, x) => a + x.ty, 0), pltPlan: ints.reduce((a, x) => a + x.plt, 0), tyDone: gt.recs.length, pltDone: L.plt.length,
+      shortTy: ints.reduce((a, x) => a + (bad(x.sTy) ? x.ty - x.tyD : 0), 0), shortPl: ints.reduce((a, x) => a + (bad(x.sPl) ? x.plt - x.plD : 0), 0),
+      shortN: ints.filter((x) => bad(x.sTy) || bad(x.sPl)).length };
+    h._lg = { seq: LOG.seq2, n, d: h.drilled, v };
+    return v;
+  }
+  function domLith(arr, f, tt) {
+    const m = new Map(); arr.forEach((r) => { const o = Math.min(tt, r.t) - Math.max(f, r.f); if (o > 0 && r.c) m.set(r.c, (m.get(r.c) || 0) + o); });
+    return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 2).map((x) => x[0]).join(', ');
+  }
+  // Point load: Is(50) ойролцоо (ISRM): D — De²=D², A — De²=4·W·D/π; F=(De/50)^0.45
+  function is50(type, P, diam, w) {
+    if (!(P > 0) || !(diam > 0)) return null;
+    let De2;
+    if (type === 'D') De2 = diam * diam; else { if (!(w > 0)) return null; De2 = 4 * diam * w / Math.PI; }
+    return P * 1000 / De2 * Math.pow(Math.sqrt(De2) / 50, 0.45);
+  }
+
+  // Strater-ийн литологийн өнгө, хээ (PDF-ээс авсан)
+  const LSTY = {
+    SO: ['#996633', 'dots'], 'SC-OM': ['#996633', 'dots'], LO: ['#4b00d2'], CL: ['#ff2a2a'], KL: ['#ffccff'], SD: ['#fff2b3', 'dots'], SA: ['#fff2b3', 'dots'],
+    SS: ['#ffff99', 'dots'], ST: ['#99cccc', 'dash'], MS: ['#c8c8c8', 'hline'], MD: ['#c8c8c8', 'dash'], BMS: ['#f2f2f2', 'hline'],
+    CG: ['#ff80ff', 'circ'], GV: ['#ff9933', 'dots'], CO: ['#111111'], 'CO-PY': ['#111111', 'ydots'], WE: ['#4d4d4d', 'dots'],
+    ZM: ['#ffffff', 'diag'], ZT: ['#d6ecec', 'diag'], ZC: ['#bdbdbd', 'diag'], XM: ['#606060'], XT: ['#4f7f7f'], XS: ['#a3a35c'],
+    TF: ['#b8e08a', 'vee'], AND: ['#88c830'], RH: ['#f4a6a6', 'vee'], RHY: ['#f4a6a6', 'vee'], EW: ['#d9c29a', 'dots'],
+    GAS: ['#cfe3f3'], GT: ['#d8b48c', 'dots'], FT: ['#e57373', 'diag'], BR: ['#c8a2c8', 'circ'], SI: ['#c98a4b'], OB: ['#bfa58a']
+  };
+  const lsty = (c) => (!c ? ['#f1f3f5'] : LSTY[c] || LSTY[c.replace(/[^A-Z-]/g, '')] || ['#e3e7eb']);
+  const isDark = (hex) => { const n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) < 110; };
+  let LGID = 0;
+  function patFill(P, code) {
+    const [c, p] = lsty(code);
+    if (!p) return c;
+    const id = P.pre + code.replace(/[^A-Za-z0-9]/g, '_');
+    if (!P.done.has(id)) {
+      P.done.add(id);
+      const ink = p === 'ydots' ? '#ffd400' : isDark(c) ? 'rgba(255,255,255,.7)' : 'rgba(0,0,0,.55)';
+      const pat = (w, hh) => { const pt = S('pattern', { id, patternUnits: 'userSpaceOnUse', width: w, height: hh }, P.defs); S('rect', { width: w, height: hh, fill: c }, pt); return pt; };
+      let pt;
+      if (p === 'dots' || p === 'ydots') { pt = pat(6, 6); S('circle', { cx: 1.5, cy: 1.5, r: 0.75, fill: ink }, pt); S('circle', { cx: 4.5, cy: 4.5, r: 0.75, fill: ink }, pt); }
+      else if (p === 'dash') { pt = pat(10, 6); S('path', { d: 'M1 1.5h4M6 4.5h4', stroke: ink, 'stroke-width': 0.9 }, pt); }
+      else if (p === 'hline') { pt = pat(6, 4); S('path', { d: 'M0 2h6', stroke: ink, 'stroke-width': 0.7 }, pt); }
+      else if (p === 'circ') { pt = pat(10, 10); S('circle', { cx: 3, cy: 3, r: 1.8, fill: 'none', stroke: ink, 'stroke-width': 0.7 }, pt); S('circle', { cx: 8, cy: 8, r: 1.8, fill: 'none', stroke: ink, 'stroke-width': 0.7 }, pt); }
+      else if (p === 'diag') { pt = pat(6, 6); S('path', { d: 'M-1 7L7 -1M-1 1L1 -1M5 7L7 5', stroke: '#000', 'stroke-width': 1.2 }, pt); }
+      else if (p === 'vee') { pt = pat(10, 8); S('path', { d: 'M2 2l2 3 2-3', fill: 'none', stroke: ink, 'stroke-width': 0.8 }, pt); }
+    }
+    return 'url(#' + id + ')';
+  }
+  const LST = { done: ['#e3f1e6', '#1d6f42'], part: ['#fff1cc', '#8a5a00'], miss: ['#fde2df', '#a1261c'], cur: ['#e3eefb', '#1f5fbf'], todo: ['#ffffff', '#8a949d'], na: ['#f4f6f8', '#8a949d'] };
+  const PLT_C = '#7b2fbe', TY_C = '#1f5fbf', GT_C = '#e53935';
+  const LCOLS = [['depth', 46], ['lith', 40], ['zone', 54], ['trig', 52], ['gt', 66], ['plt', 70], ['pplt', 62], ['pty', 62], ['note', 96]];
+  function logLayout(W) {
+    const base = LCOLS.reduce((a, c) => a + c[1], 0); let extra = Math.max(0, W - base);
+    const note = Math.min(extra * 0.45, 240); extra -= note;
+    const share = { lith: 0.2, trig: 0.3, zone: 0.12, gt: 0.14, plt: 0.12, pplt: 0.06, pty: 0.06 };
+    const C = {}; let x = 0;
+    LCOLS.forEach(([k, w]) => { const ww = Math.floor(w + (k === 'note' ? note : 0) + (share[k] || 0) * extra); C[k] = { x, w: ww }; x += ww; });
+    C.W = x; return C;
+  }
+  function tickStep(ppm) { for (const s of [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500]) if (s * ppm >= 34) return s; return 1000; }
+  const shortId = (id) => { if (!id) return ''; const m = /(\d+)\s*$/.exec(String(id)); return m ? m[1].slice(-3).padStart(3, '0') : String(id).slice(-4); };
+  const f1 = (v) => (v == null || !isFinite(v) ? '–' : Number(v).toFixed(1));
+  const wrapTxt = (s, cw) => { const out = []; let ln = ''; String(s).split(/\s+/).forEach((w) => { const nx = ln ? ln + ' ' + w : w; if (nx.length > cw && ln) { out.push(ln); ln = w; } else ln = nx; }); if (ln) out.push(ln); return out; };
+  function txt(parent, x, yy, s, a) { return S('text', Object.assign({ x, y: yy }, a || {}), parent, s); }
+
+  // Лог зурах: part = 'head' | 'body' | 'all'
+  function logSvg(h, info, o) {
+    const C = logLayout(o.W), W = C.W, ppm = o.ppm, HDR = o.hdr || 58, pad = 10;
+    const top = o.part === 'all' ? HDR : 0;
+    const bodyH = o.part === 'head' ? 0 : Math.ceil(info.bottom * ppm) + pad + 22;
+    const H = o.part === 'head' ? HDR : top + bodyH;
+    const svg = S('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, class: o.part === 'body' ? 'lgb' : null, 'font-family': "Inter, 'Segoe UI', Arial, sans-serif", role: 'img', 'aria-label': h.hole });
+    const items = [], P = { defs: S('defs', null, svg), pre: 'lg' + (++LGID) + '-', done: new Set() };
+    const hit = (node, build) => { node.setAttribute('data-k', items.length); items.push(build); return node; };
+    if (o.part === 'body') S('rect', { width: W, height: H, fill: '#fff' }, svg);
+    else S('rect', { width: W, height: H, fill: '#fff' }, svg);
+    // ---- толгой
+    if (o.part !== 'body') {
+      const hd = [['depth', 'lc.depth', 'lc.depthS'], ['lith', 'lc.lith', 'lc.lithS'], ['zone', 'lc.zone', 'lc.zoneS'], ['trig', 'lc.trig', 'lc.trigS'], ['gt', 'lc.gt', 'lc.gtS'], ['plt', 'lc.plt', 'lc.pltS'], ['pplt', 'lc.pplt', 'lc.ppltS'], ['pty', 'lc.pty', 'lc.ptyS'], ['note', 'lc.note', null]];
+      hd.forEach(([k, a, b]) => {
+        const c = C[k], cx = c.x + c.w / 2, col = k === 'pplt' ? PLT_C : k === 'pty' ? TY_C : '#0c2839';
+        txt(svg, cx, b ? 24 : 32, t(a), { 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: col });
+        if (b) txt(svg, cx, 40, t(b), { 'text-anchor': 'middle', 'font-size': 9.5, fill: '#5b6670' });
+        if (c.x > 0) S('line', { x1: c.x + 0.5, x2: c.x + 0.5, y1: 6, y2: HDR, stroke: '#c9d2da' }, svg);
+      });
+      S('line', { x1: C.plt.x + C.plt.w / 2 + 0.5, x2: C.plt.x + C.plt.w / 2 + 0.5, y1: 46, y2: HDR, stroke: '#e4e9ee' }, svg);
+      txt(svg, C.plt.x + C.plt.w / 4, 54, 'A', { 'text-anchor': 'middle', 'font-size': 9, fill: PLT_C, 'font-weight': 700 });
+      txt(svg, C.plt.x + C.plt.w * 3 / 4, 54, 'D', { 'text-anchor': 'middle', 'font-size': 9, fill: PLT_C, 'font-weight': 700 });
+      S('line', { x1: 0, x2: W, y1: HDR - 0.5, y2: HDR - 0.5, stroke: '#8d99a4' }, svg);
+      if (o.part === 'head') return { svg, items };
+    }
+    const y = (d) => top + pad + d * ppm;
+    const yb = y(info.bottom);
+    // ---- тор, гүний тэнхлэг
+    const st = tickStep(ppm), minor = st * ppm / 5 >= 6 ? st / 5 : st * ppm / 2 >= 6 ? st / 2 : 0;
+    const gGrid = S('g', null, svg);
+    if (minor) for (let d = 0; d <= info.bottom + 1e-6; d += minor) { const yy = Math.round(y(d)) + 0.5; S('line', { x1: C.depth.w - 4, x2: C.depth.w, y1: yy, y2: yy, stroke: '#9aa4ad' }, gGrid); }
+    for (let d = 0; d <= info.bottom + 1e-6; d += st) {
+      const yy = Math.round(y(d)) + 0.5;
+      S('line', { x1: C.depth.w - 7, x2: C.depth.w, y1: yy, y2: yy, stroke: '#5b6670' }, gGrid);
+      S('line', { x1: C.lith.x, x2: W, y1: yy, y2: yy, stroke: '#eef1f4' }, gGrid);
+      txt(gGrid, C.depth.w - 10, yy + 3.5, fmtI(d), { 'text-anchor': 'end', 'font-size': 10.5, fill: '#33404a' });
+    }
+    // ---- төлөвлөгөөний интервал (PLT хийх, ТҮ, тэмдэглэл)
+    const gPlan = S('g', null, svg);
+    info.ints.forEach((p) => {
+      const y0 = y(p.f), y1 = y(p.t), hh = y1 - y0;
+      const g = S('g', null, gPlan);
+      [['pplt', p.sPl, p.plt, p.plD, PLT_C], ['pty', p.sTy, p.ty, p.tyD, TY_C]].forEach(([k, s, plan, done, col]) => {
+        const c = C[k];
+        S('rect', { x: c.x + 1, y: y0, width: c.w - 1, height: Math.max(0.5, hh), fill: LST[s][0] }, g);
+        if (s === 'na') { if (hh >= 13) txt(g, c.x + c.w / 2, y0 + hh / 2 + 4, '–', { 'text-anchor': 'middle', 'font-size': 11, fill: '#9aa4ad' }); return; }
+        const cx = c.x + c.w / 2, cy = y0 + hh / 2;
+        if (hh >= 32) {
+          txt(g, cx, cy + 1, fmtI(plan), { 'text-anchor': 'middle', 'font-size': 15, 'font-style': 'italic', fill: col });
+          txt(g, cx, cy + 15, (s === 'done' ? '✓ ' : '') + fmtI(done) + '/' + fmtI(plan), { 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: LST[s][1] });
+        } else if (hh >= 12) txt(g, cx, cy + 3.5, fmtI(done) + '/' + fmtI(plan), { 'text-anchor': 'middle', 'font-size': Math.min(10.5, hh - 2), 'font-weight': 700, fill: LST[s][1] });
+      });
+      // тэмдэглэл: Excel-ийн тэмдэглэл + дутагдал
+      const nx = C.note.x + 6, lines = [];
+      const shTy = (p.sTy === 'part' || p.sTy === 'miss') ? p.ty - p.tyD : 0, shPl = (p.sPl === 'part' || p.sPl === 'miss') ? p.plt - p.plD : 0;
+      if (shTy || shPl) lines.push({ s: [shTy ? t('lg.shortTy', shTy) : '', shPl ? t('lg.shortPlt', shPl) : ''].filter(Boolean).join(' · '), c: LST.miss[1], b: 1 });
+      if (p.note) wrapTxt(p.note, Math.max(8, Math.floor((C.note.w - 10) / 5.6))).forEach((ln) => lines.push({ s: ln, c: '#33404a' }));
+      const maxL = Math.floor((hh - 4) / 12.5);
+      lines.slice(0, Math.max(0, maxL)).forEach((l, i) => txt(g, nx, y0 + 13 + i * 12.5, l.s, { 'font-size': 10, fill: l.c, 'font-weight': l.b ? 700 : 400 }));
+      S('line', { x1: C.pplt.x, x2: W, y1: Math.round(y0) + 0.5, y2: Math.round(y0) + 0.5, stroke: '#8d99a4', 'stroke-width': 0.8 }, g);
+      S('line', { x1: C.pplt.x, x2: W, y1: Math.round(y1) + 0.5, y2: Math.round(y1) + 0.5, stroke: '#8d99a4', 'stroke-width': 0.8 }, g);
+      hit(S('rect', { x: C.pplt.x, y: y0, width: W - C.pplt.x, height: Math.max(3, hh), fill: 'rgba(0,0,0,0)' }, g), (T) => {
+        tipHead(T, fmt2(p.f) + ' – ' + fmt2(p.t) + ' ' + t('u.m'));
+        tipRow(T, LST[p.sTy][0] === '#ffffff' ? '#dfe5ea' : LST[p.sTy][1], fmtI(p.tyD) + ' / ' + fmtI(p.ty), t('lc.pty') + ' · ' + t('lg.st.' + p.sTy));
+        tipRow(T, LST[p.sPl][0] === '#ffffff' ? '#dfe5ea' : LST[p.sPl][1], fmtI(p.plD) + ' / ' + fmtI(p.plt), 'PLT · ' + t('lg.st.' + p.sPl));
+        const dl_ = domLith(info.L.trig, p.f, p.t); if (dl_) tipRow(T, null, dl_, t('col.lith'));
+        if (p.note) el('div', { class: 'tr' }, T, p.note);
+      });
+    });
+    // ---- литологийн багана (Lith, Trigtek)
+    const intervals = (arr, c, opt) => {
+      const g = S('g', null, svg);
+      arr.forEach((r) => {
+        const y0 = y(r.f), hh = Math.max(0.6, y(r.t) - y0), codes = (r.c || '').split('/').filter(Boolean);
+        const gg = S('g', null, g);
+        if (codes.length > 1) codes.slice(0, 2).forEach((cd, i) => S('rect', { x: c.x + 1 + i * (c.w - 1) / 2, y: y0, width: (c.w - 1) / 2, height: hh, fill: patFill(P, cd) }, gg));
+        else S('rect', { x: c.x + 1, y: y0, width: c.w - 1, height: hh, fill: patFill(P, codes[0] || '') }, gg);
+        if (hh >= 3) S('rect', { x: c.x + 1, y: y0, width: c.w - 1, height: hh, fill: 'none', stroke: 'rgba(0,0,0,.35)', 'stroke-width': 0.5 }, gg);
+        if (hh >= 11 && r.c && c.w >= 26) {
+          const dk = isDark(lsty(codes[0])[0]);
+          txt(gg, c.x + c.w / 2, y0 + hh / 2 + 3.8, r.c.length > 6 && c.w < 50 ? codes[0] : r.c, { 'text-anchor': 'middle', 'font-size': Math.min(11, hh - 1), fill: dk ? '#fff' : '#111', stroke: dk ? '#000' : '#fff', 'stroke-width': 2.2, 'paint-order': 'stroke', 'stroke-linejoin': 'round' });
+        }
+        hit(gg, (T) => {
+          tipHead(T, (opt.name ? opt.name + ' · ' : '') + (r.c || '?') + ' — ' + lithName(r.c));
+          tipRow(T, lsty(codes[0])[0], fmt2(r.f) + ' – ' + fmt2(r.t), t('lg.depthR') + ', ' + t('u.m'));
+          tipRow(T, null, fmt2(r.t - r.f), t('lg.thk') + ', ' + t('u.m'));
+          if (r.seam) tipRow(T, null, r.seam, t('lg.seam'));
+          if (r.grain) tipRow(T, null, r.grain, t('lg.grain'));
+        });
+      });
+      return g;
+    };
+    intervals(info.L.lith, C.lith, { name: t('lc.lith') });
+    intervals(info.L.trig, C.trig, { name: t('lc.trig') });
+    // ---- ZONE: бүсийн тууз + давхаргын (seam) нэр
+    const gz = S('g', null, svg);
+    info.L.zone.forEach((r) => {
+      const s = r.z.trim(), u = s.toUpperCase(), first = u.split(/\s+/)[0];
+      const k = ['MR', 'IR', 'IF', 'MF', 'IB'].includes(first) ? first : /^(OB|OVERBURDEN|COVER)$/.test(first) ? 'OV' : /^(S\d|SEAM)/.test(u) ? 'CO' : null;
+      const col = k ? unitColor(k) : GRAY, y0 = y(r.f), hh = Math.max(0.6, y(r.t) - y0);
+      const gg = S('g', null, gz);
+      S('rect', { x: C.zone.x + 1, y: y0, width: C.zone.w - 1, height: hh, fill: col, 'fill-opacity': 0.2 }, gg);
+      S('rect', { x: C.zone.x + 1, y: y0, width: 4, height: hh, fill: col }, gg);
+      if (hh >= 11) txt(gg, C.zone.x + 8, y0 + Math.min(hh / 2, 16) + 3.5, k && k !== 'CO' ? k : s.replace(/^SEAM\s*/i, 'S'), { 'font-size': 10, 'font-weight': 700, fill: '#0c2839' });
+      hit(gg, (T) => { tipHead(T, s); if (k) tipRow(T, col, k, unitLbl(k)); tipRow(T, null, fmt2(r.f) + ' – ' + fmt2(r.t), t('lg.depthR') + ', ' + t('u.m')); tipRow(T, null, fmt2(r.t - r.f), t('lg.thk') + ', ' + t('u.m')); });
+    });
+    let lastSeam = -1e9;
+    info.L.lith.forEach((r) => {
+      if (!r.seam) return; const y0 = y(r.f), y1 = y(r.t), cy = (y0 + y1) / 2;
+      if (y1 - y0 < 4 || cy - lastSeam < 12) return; lastSeam = cy;
+      txt(gz, C.zone.x + C.zone.w - 3, cy + 3.5, r.seam, { 'text-anchor': 'end', 'font-size': 9.5, 'font-weight': 700, fill: '#111', stroke: '#fff', 'stroke-width': 2, 'paint-order': 'stroke' });
+    });
+    // ---- GT дээж
+    const gg2 = S('g', null, svg); let lastG = -1e9;
+    info.gt.recs.forEach((r) => {
+      const y0 = y(r.f), hh = Math.max(2.5, y(r.t) - y0), cy = y0 + hh / 2;
+      const g = S('g', null, gg2);
+      S('rect', { x: C.gt.x + 4, y: y0, width: 7, height: hh, fill: GT_C, stroke: '#7f1d1d', 'stroke-width': 0.4 }, g);
+      if (cy - lastG >= 10.5) { lastG = cy; txt(g, C.gt.x + 14, cy + 3.4, shortId(r.id) + (r.c ? ' ' + r.c : ''), { 'font-size': 9.5, fill: '#33404a' }); }
+      S('rect', { x: C.gt.x + 1, y: Math.min(y0, cy - 4), width: C.gt.w - 2, height: Math.max(8, hh), fill: 'rgba(0,0,0,0)' }, g);
+      hit(g, (T) => {
+        tipHead(T, (r.id || t('lc.gt')));
+        tipRow(T, GT_C, fmt2(r.f) + ' – ' + fmt2(r.t), t('lg.depthR') + ', ' + t('u.m'));
+        if (r.c) tipRow(T, lsty(r.c)[0], r.c, lithName(r.c));
+        if (r.unit) tipRow(T, unitColor(r.unit), r.unit, unitLbl(r.unit));
+        if (r.str) tipRow(T, null, r.str, t('lg.str'));
+        if (r.wth) tipRow(T, null, r.wth, t('lg.wth'));
+      });
+    });
+    // ---- PLT (A, D эвдрэлийн ачаалал, кН)
+    const gp = S('g', null, svg); let lastP = -1e9; const half = C.plt.w / 2;
+    info.L.plt.forEach((r) => {
+      const yy = y(midD(r)), g = S('g', null, gp);
+      S('line', { x1: C.plt.x + 1, x2: C.plt.x + 6, y1: yy, y2: yy, stroke: PLT_C, 'stroke-width': 1 }, g);
+      if (yy - lastP >= 9.5) {
+        lastP = yy;
+        txt(g, C.plt.x + 9, yy + 3.3, f1(r.A), { 'font-size': 9.5, fill: PLT_C });
+        txt(g, C.plt.x + half + 5, yy + 3.3, f1(r.D), { 'font-size': 9.5, fill: PLT_C });
+      } else { S('circle', { cx: C.plt.x + 11, cy: yy, r: 1.3, fill: PLT_C, 'fill-opacity': 0.6 }, g); S('circle', { cx: C.plt.x + half + 7, cy: yy, r: 1.3, fill: PLT_C, 'fill-opacity': 0.6 }, g); }
+      S('rect', { x: C.plt.x + 1, y: yy - 4, width: C.plt.w - 2, height: 8, fill: 'rgba(0,0,0,0)' }, g);
+      hit(g, (T) => {
+        tipHead(T, 'PLT' + (r.id ? ' · ' + r.id : '') + ' · ' + fmt2(r.f) + '–' + fmt2(r.t) + ' ' + t('u.m'));
+        const iA = is50('A', r.A, r.Ad, r.Aw), iD = is50('D', r.D, r.Dd, r.Dw);
+        tipRow(T, PLT_C, r.A != null ? f1(r.A) + ' kN' : '–', t('lg.A') + (iA != null ? ' · ' + t('lg.is50', fmt2(iA)) : '') + (r.Am ? ' · ' + t('lg.fail') + ' ' + r.Am : ''));
+        tipRow(T, PLT_C, r.D != null ? f1(r.D) + ' kN' : '–', t('lg.D') + (iD != null ? ' · ' + t('lg.is50', fmt2(iD)) : '') + (r.Dm ? ' · ' + t('lg.fail') + ' ' + r.Dm : ''));
+        if (r.c) tipRow(T, lsty(r.c)[0], r.c, lithName(r.c));
+        if (r.wth) tipRow(T, null, r.wth, t('lg.wth'));
+        if (iA != null || iD != null) { el('div', { class: 'sepl' }, T); el('div', { style: 'font-size:11px;color:#5b6670' }, T, t('lg.calc')); }
+      });
+    });
+    // ---- баганын хүрээ
+    Object.keys(C).forEach((k) => { if (k === 'W' || !C[k].x) return; S('line', { x1: C[k].x + 0.5, x2: C[k].x + 0.5, y1: top, y2: yb + 6, stroke: k === 'pplt' ? '#8d99a4' : '#c9d2da' }, svg); });
+    S('line', { x1: C.plt.x + half + 0.5, x2: C.plt.x + half + 0.5, y1: top, y2: yb + 6, stroke: '#f0f2f4' }, svg);
+    S('line', { x1: C.lith.x, x2: W, y1: Math.round(yb) + 0.5, y2: Math.round(yb) + 0.5, stroke: '#5b6670' }, svg);
+    // ---- өрөмдсөн гүн
+    if (h.drilled > 0) {
+      const yy = Math.round(y(h.drilled)) + 0.5;
+      S('line', { x1: C.lith.x, x2: W, y1: yy, y2: yy, stroke: '#257de0', 'stroke-width': 1.6, 'stroke-dasharray': '6 3' }, svg);
+      txt(svg, W - 5, yy - 4, '▼ ' + t('lg.drilled', fmt(h.drilled, 1)), { 'text-anchor': 'end', 'font-size': 10, 'font-weight': 700, fill: '#257de0', stroke: '#fff', 'stroke-width': 2.5, 'paint-order': 'stroke' });
+    }
+    // ---- курсорын шугам
+    let cross = null;
+    if (o.part === 'body') {
+      cross = S('g', { style: 'display:none', 'pointer-events': 'none' }, svg);
+      S('line', { x1: C.lith.x, x2: W, y1: 0, y2: 0, stroke: '#0c2839', 'stroke-opacity': 0.55, 'stroke-dasharray': '2 2' }, cross);
+      S('rect', { x: 1, y: -8, width: C.depth.w - 3, height: 16, rx: 3, fill: '#0c2839' }, cross);
+      txt(cross, C.depth.w / 2, 3.5, '', { 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#fff' });
+    }
+    return { svg, items, cross, y0: top + pad, ppm, C };
+  }
+
+  /* ---------- Лог харагч ---------- */
+  let VIEW = store.get('sl_pv_view', 'log') === 'pdf' ? 'pdf' : 'log';
+  const LV = { ppm: +store.get('sl_log_ppm', 0) || 0, hole: null, used: 0, y0: 0 };
+  const ZOOMS = [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48];
+  function viewMode(h) {
+    const hasLog = !!logInfo(h), logPending = LOG.state === 'idle' || LOG.state === 'loading';
+    let m = VIEW;
+    if (h && m === 'log' && !hasLog && !logPending && h.plan) m = 'pdf';
+    if (h && m === 'pdf' && !h.plan && (hasLog || logPending)) m = 'log';
+    return m;
+  }
+  function showView(h) {
+    const m = viewMode(h);
+    document.querySelectorAll('#pvMode button').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.v === m)); b.disabled = b.dataset.v === 'pdf' ? !(h && h.plan) : false; });
+    $('pvPdfActs').hidden = m !== 'pdf'; $('pvLogActs').hidden = m !== 'log';
+    $('viewer').classList.toggle('lg', m === 'log');
+    if (m === 'log') { const old = $('viewer').querySelector('iframe'); if (old) old.remove(); PDF.cur = null; PDF.seq++; showLog(h); }
+    else { clearLog(); showPdf(h); }
+  }
+  function clearLog() { const w = $('viewer').querySelector('.lgs'); if (w) w.remove(); $('lgLegend').hidden = true; LV.hole = null; }
+  function showLog(h, anchor) {
+    const v = $('viewer');
+    $('pvTitle').textContent = h ? h.hole : '–';
+    const msg = (m) => { clearLog(); $('pvMeta').textContent = ''; $('lgScale').textContent = ''; setVmsg(m); };
+    if (!h) return msg(t('pv.pick'));
+    if (LOG.state === 'idle' || LOG.state === 'loading') return msg(t('lg.loading'));
+    if (LOG.state === 'none') return msg(t('lg.none'));
+    if (LOG.state === 'err') return msg(t('lg.err', LOG.err));
+    const info = logInfo(h);
+    if (!info) return msg(t('lg.noHole') + (h.plan ? '' : ' ' + t('pv.none')));
+    setVmsg(null);
+    $('pvMeta').textContent = info.ints.length ? t('lg.meta', fmtI(info.tyDone), fmtI(info.tyPlan), fmtI(info.pltDone), fmtI(info.pltPlan)) : t('lg.metaNoPlan', fmtI(info.pltDone), fmtI(info.gt.recs.length));
+    let wrap = v.querySelector('.lgs');
+    if (!anchor && wrap && LV.hole === h.hole && LV.used) anchor = { d: (wrap.scrollTop + wrap.clientHeight / 2 - LV.y0) / LV.used, off: wrap.clientHeight / 2 };
+    if (!wrap) wrap = el('div', { class: 'lgs' }, v);
+    const HDR = 58, W = Math.max(620, v.clientWidth - 2);
+    const fit = Math.max(0.1, (v.clientHeight - HDR - 40) / info.bottom);
+    const ppm = LV.ppm > 0 ? LV.ppm : fit;
+    wrap.innerHTML = '';
+    const hd = el('div', { class: 'lghd' }, wrap); hd.appendChild(logSvg(h, info, { W, ppm, part: 'head', hdr: HDR }).svg);
+    const body = logSvg(h, info, { W, ppm, part: 'body' });
+    wrap.appendChild(body.svg);
+    LV.hole = h.hole; LV.used = ppm; LV.y0 = HDR + body.y0;
+    $('lgScale').textContent = t('lg.scale', ppm < 1 ? fmt2(ppm) : fmt(ppm, 1));
+    $('lgFit').setAttribute('aria-pressed', String(!(LV.ppm > 0)));
+    wrap.scrollTop = anchor ? Math.max(0, anchor.d * ppm + LV.y0 - anchor.off) : 0;
+    const svg = body.svg, cross = body.cross, ctext = cross.querySelector('text');
+    svg.addEventListener('pointermove', (e) => {
+      const b = svg.getBoundingClientRect(), yy = e.clientY - b.top, d = (yy - body.y0) / ppm;
+      if (d >= 0 && d <= info.bottom) { cross.style.display = ''; cross.setAttribute('transform', 'translate(0,' + yy + ')'); ctext.textContent = d < 100 ? d.toFixed(2) : d.toFixed(1); } else cross.style.display = 'none';
+      const k = e.target.closest ? e.target.closest('[data-k]') : null;
+      if (k) tipShow(e.clientX, e.clientY, body.items[+k.getAttribute('data-k')]); else tipHide();
+    });
+    svg.addEventListener('pointerleave', () => { cross.style.display = 'none'; tipHide(); });
+    renderLogLegend(h, info);
+  }
+  function zoomLog(dir, clientY) {
+    const h = SEL && BYH.get(SEL), wrap = $('viewer').querySelector('.lgs'); if (!h || !wrap || !LV.used) return;
+    const r = wrap.getBoundingClientRect(), off = clientY != null ? clientY - r.top : wrap.clientHeight / 2;
+    const d = (wrap.scrollTop + off - LV.y0) / LV.used;
+    let next;
+    if (dir === 0) next = 0;
+    else if (dir > 0) next = ZOOMS.find((z) => z > LV.used * 1.01) || ZOOMS[ZOOMS.length - 1];
+    else { next = [...ZOOMS].reverse().find((z) => z < LV.used * 0.99) || ZOOMS[0]; const info = logInfo(h); const fit = info ? ($('viewer').clientHeight - 98) / info.bottom : 0; if (next <= fit) next = 0; }
+    LV.ppm = next; store.set('sl_log_ppm', next);
+    showLog(h, next ? { d, off } : null);
+  }
+  function renderLogLegend(h, info) {
+    const box = $('lgLegend'); box.innerHTML = ''; box.hidden = false;
+    const thk = new Map();
+    [...info.L.trig, ...info.L.lith].forEach((r) => (r.c || '').split('/').filter(Boolean).forEach((c) => thk.set(c, (thk.get(c) || 0) + (r.t - r.f))));
+    [...thk.entries()].sort((a, b) => b[1] - a[1]).slice(0, 18).forEach(([c]) => {
+      const s = el('span', { title: lithName(c) }, box);
+      const sv = S('svg', { width: 16, height: 11, viewBox: '0 0 16 11' }, s);
+      const P = { defs: S('defs', null, sv), pre: 'lgs' + (++LGID) + '-', done: new Set() };
+      S('rect', { width: 16, height: 11, fill: patFill(P, c) }, sv);
+      el('b', null, s, c); s.appendChild(document.createTextNode(LITH_NAME[c] ? LITH_NAME[c][LANG] : ''));
+    });
+    if (info.ints.length) {
+      const s0 = el('span', { style: 'margin-left:8px;font-weight:600' }, box, t('lg.status') + ':');
+      s0.setAttribute('aria-hidden', 'true');
+      ['done', 'part', 'miss', 'cur', 'todo'].forEach((k) => { const s = el('span', null, box); el('i', { class: 'sw', style: 'background:' + LST[k][0] + ';border-color:' + LST[k][1] }, s); s.appendChild(document.createTextNode(t('lg.st.' + k))); });
+    }
+    const s = el('span', null, box); el('i', { class: 'sw', style: 'background:' + GT_C }, s); s.appendChild(document.createTextNode(t(info.gt.src === 'live' ? 'lg.src.live' : 'lg.src.xl')));
+    if (h.drilled > 0) { const s2 = el('span', null, box); el('i', { class: 'sw', style: 'height:0;border:0;border-top:2px dashed #257de0;vertical-align:3px' }, s2); s2.appendChild(document.createTextNode(t('lg.drillLine'))); }
+  }
+
   /* ---------------- 4. Өгөгдлийн чанар ---------------- */
   let ISSUES = null, DQ_OPEN = null;
   function runChecks(holes) {
@@ -891,6 +1369,13 @@
     add('publicPdf', 'warning', holes.filter((h) => h.plan && h.plan.access === 'public').map((h) => ({ h, msg: fmtDate(h.plan.date) })));
     add('noPlan', 'info', prog.filter((h) => h.status === 'plan' && !h.plan).map((h) => ({ h, msg: '' })));
     add('noDepth', 'info', prog.filter((h) => h.planned == null && h.status !== 'rej').map((h) => ({ h, msg: pgLbl(h.prog) })));
+    if (LOG.state === 'ok') {
+      const LI = new Map(holes.map((h) => [h.hole, logInfo(h)]));
+      add('logMissing', 'warning', holes.filter((h) => LI.get(h.hole) && LI.get(h.hole).shortN).map((h) => { const x = LI.get(h.hole); return { h, msg: t('m.logMissing', fmtI(x.shortN), fmtI(x.shortTy), fmtI(x.shortPl)) }; }));
+      add('logData', 'warning', holes.filter((h) => { const L = LOG.by.get(h.hole); return L && L.warn.length; }).map((h) => { const w = LOG.by.get(h.hole).warn; return { h, msg: w.slice(0, 3).join(' · ') + (w.length > 3 ? ' … (+' + (w.length - 3) + ')' : '') }; }));
+      add('logNoPlan', 'info', holes.filter((h) => { const x = LI.get(h.hole); return x && !x.ints.length && x.L.trig.length; }).map((h) => ({ h, msg: t('m.logNoPlan', fmtI(LI.get(h.hole).L.trig.length)) })));
+      add('logGtDiff', 'info', holes.filter((h) => { const L = LOG.by.get(h.hole), n = h.samp ? h.samp.n : 0; return L && L.gt.length && n && Math.abs(L.gt.length - n) > 0.1 * Math.max(L.gt.length, n); }).map((h) => ({ h, msg: t('m.logGt', fmtI(LOG.by.get(h.hole).gt.length), fmtI(h.samp.n)) })));
+    }
     return C;
   }
   function issues() {
@@ -1059,7 +1544,23 @@
     }
     return out;
   }
-  const EXP_SECS = ['summary', 'register', 'progress', 'details', 'samples', 'plans', 'dq'];
+  function logTables(holes, one) {
+    const out = [], hs = holes.map((h) => [h, logInfo(h)]).filter(([, x]) => x && x.ints.length);
+    if (!hs.length) return out;
+    const sumT = { title: t('exp.logT'), cols: normW([{ t: t('col.hole'), w: 0.11 }, { t: t('col.status'), w: 0.11 }, { t: t('col.tyPlan'), type: 'int', w: 0.07 }, { t: t('col.tyDone'), type: 'int', w: 0.07 }, { t: '%', type: 'pct', w: 0.05 },
+      { t: t('col.pltPlan'), type: 'int', w: 0.07 }, { t: t('col.pltDone'), type: 'int', w: 0.07 }, { t: '%', type: 'pct', w: 0.05 }, { t: t('col.ints'), w: 0.1 }, { t: t('lg.st.part') + ' / ' + t('lg.st.miss').toLowerCase(), type: 'int', w: 0.1 }, { t: t('col.detail'), w: 0.2 }]),
+    rows: hs.map(([h, x]) => [h.hole, stLbl(h.status), x.tyPlan, x.tyDone, x.tyPlan ? x.tyDone / x.tyPlan : null, x.pltPlan, x.pltDone, x.pltPlan ? x.pltDone / x.pltPlan : null,
+      fmtI(x.cnt.done) + ' / ' + fmtI(x.ints.filter((i) => i.st !== 'na').length), x.shortN || null, x.shortN ? t('lg.shortTy', x.shortTy) + ' · ' + t('lg.shortPlt', x.shortPl) : ''] ) };
+    out.push(sumT);
+    if (one) {
+      const [h, x] = hs[0];
+      out.push({ title: t('exp.logI', h.hole), cols: normW([{ t: t('col.from'), type: 'num', d: 2, w: 0.08 }, { t: t('col.to'), type: 'num', d: 2, w: 0.08 }, { t: t('col.lith'), w: 0.1 }, { t: t('col.tyPlan'), type: 'int', w: 0.07 }, { t: t('col.tyDone'), type: 'int', w: 0.07 },
+        { t: t('col.pltPlan'), type: 'int', w: 0.07 }, { t: t('col.pltDone'), type: 'int', w: 0.07 }, { t: t('col.state'), w: 0.12 }, { t: t('col.note'), w: 0.34 }]),
+      rows: x.ints.map((p) => [p.f, p.t, domLith(x.L.trig, p.f, p.t), p.ty, p.tyD, p.plt, p.plD, t('lg.st.' + p.st), p.note || ''] ) });
+    }
+    return out;
+  }
+  const EXP_SECS = ['summary', 'register', 'progress', 'details', 'log', 'samples', 'plans', 'dq'];
   async function buildModel(sel, holes, lang, oneHole) {
     const prevLang = LANG; LANG = lang;
     const scopeTxt = oneHole ? holes[0].hole : t('exp.scAll', fmtI(holes.length));
@@ -1098,6 +1599,15 @@
           bs.forEach((b) => blocks.push(b.type ? b : Object.assign({ type: 'table' }, b)));
         }
         M.sections.push({ key: 'details', title: t('exp.s.details'), blocks: blocks.length ? blocks : [{ type: 'text', text: t('exp.nothing') }] });
+      }
+      if (sel.log) {
+        const tbs = logTables(holes, oneHole), blocks = tbs.map((tb) => Object.assign({ type: 'table' }, tb));
+        if (oneHole && tbs.length) {
+          const h = holes[0], x = logInfo(h);
+          const img = await png(logSvg(h, x, { W: 900, ppm: Math.min(6, 1500 / x.bottom), part: 'all' }).svg);
+          if (img) blocks.push({ type: 'chart', title: t('exp.logImg', h.hole), img, w: 0.6 });
+        }
+        M.sections.push({ key: 'log', title: t('exp.s.log'), blocks: blocks.length ? blocks : [{ type: 'text', text: LOG.state === 'ok' ? t('exp.nothing') : t('lg.none') }] });
       }
       if (sel.samples) { const um = unitMatrix(holes); M.sections.push({ key: 'samples', title: t('exp.s.samples'), blocks: [um.rows.length ? Object.assign({ type: 'table' }, um) : { type: 'text', text: t('exp.nothing') }] }); }
       if (sel.plans) { const pt = plansTable(holes); M.sections.push({ key: 'plans', title: t('exp.s.plans'), blocks: [pt.rows.length ? Object.assign({ type: 'table' }, pt) : { type: 'text', text: t('exp.nothing') }] }); }
@@ -1375,6 +1885,7 @@
     document.documentElement.lang = LANG; document.title = t('docTitle');
     document.querySelectorAll('[data-i18n]').forEach((n) => { n.textContent = t(n.dataset.i18n); });
     document.querySelectorAll('[data-i18n-ph]').forEach((n) => { n.placeholder = t(n.dataset.i18nPh); });
+    document.querySelectorAll('[data-i18n-title]').forEach((n) => { n.title = t(n.dataset.i18nTitle); n.setAttribute('aria-label', t(n.dataset.i18nTitle)); });
     document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
     if (USER) $('userBtn').textContent = USER + ' · ' + t('signout');
     if (window.ETT) window.ETT.setLang(LANG);
@@ -1385,6 +1896,9 @@
     let sq = null; $('holeSearch').addEventListener('input', (e) => { clearTimeout(sq); sq = setTimeout(() => { HS.q = e.target.value; renderHoles(); }, 140); });
     let pq = null; $('planSearch').addEventListener('input', () => { clearTimeout(pq); pq = setTimeout(renderPlan, 140); });
     $('planFilter').addEventListener('click', (e) => { const b = e.target.closest('button[data-f]'); if (!b) return; PLANF = b.dataset.f; renderPlan(); });
+    $('pvMode').addEventListener('click', (e) => { const b = e.target.closest('button[data-v]'); if (!b || b.disabled) return; VIEW = b.dataset.v; store.set('sl_pv_view', VIEW); showView(SEL ? BYH.get(SEL) : null); });
+    $('lgIn').addEventListener('click', () => zoomLog(1)); $('lgOut').addEventListener('click', () => zoomLog(-1)); $('lgFit').addEventListener('click', () => zoomLog(0));
+    $('viewer').addEventListener('wheel', (e) => { if (!(e.ctrlKey || e.metaKey) || !LV.hole) return; e.preventDefault(); zoomLog(e.deltaY < 0 ? 1 : -1, e.clientY); }, { passive: false });
     $('refreshBtn').addEventListener('click', () => { if (API) loadAll(true); });
     $('filterToggle').addEventListener('click', () => { const f = $('filters'); const o = !f.classList.contains('open'); f.classList.toggle('open', o); $('filterToggle').setAttribute('aria-expanded', String(o)); });
     document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => { LANG = b.dataset.lang; store.set('lang', LANG); ISSUES = null; applyI18n(); if (HOLES.length) { renderFilters(); update(); } }));
@@ -1392,21 +1906,23 @@
     $('expClose').addEventListener('click', () => $('expDlg').close()); $('expCancel').addEventListener('click', () => $('expDlg').close()); $('expGo').addEventListener('click', runExport);
     document.querySelectorAll('input[name=expFmt]').forEach((r) => r.addEventListener('change', syncExp)); $('expScopeSel').addEventListener('change', syncExp);
     window.addEventListener('hashchange', () => { const h = parseHash(); if (h.hole && h.hole !== SEL && BYH.has(h.hole)) SEL = h.hole; if (h.tab && h.tab !== TAB) setTab(h.tab, true); else if (TAB === 'plan') renderPlan(); });
-    let rt = null, lw = 0; new ResizeObserver(() => { const w = $('main').clientWidth; if (Math.abs(w - lw) < 4) return; lw = w; clearTimeout(rt); rt = setTimeout(() => { if (TAB !== 'plan') renderTab(); if (MAP.failed) svgMap(); }, 160); }).observe($('main'));
+    let rt = null, lw = 0; new ResizeObserver(() => { const w = $('main').clientWidth; if (Math.abs(w - lw) < 4) return; lw = w; clearTimeout(rt); rt = setTimeout(() => { if (TAB !== 'plan') renderTab(); else if (LV.hole && SEL) showLog(BYH.get(SEL)); if (MAP.failed) svgMap(); }, 160); }).observe($('main'));
     setInterval(() => { if (!document.hidden && API && HOLES.length && TAB !== 'plan') loadAll(true); }, CONFIG.refreshMin * 60e3);
   }
 
   /* ---------------- Эхлэл ---------------- */
   function boot() {
     applyI18n(); wire();
-    const h0 = parseHash(); if (h0.hole) SEL = h0.hole; if (h0.tab) setTab(h0.tab, true);
+    const h0 = parseHash(); if (h0.hole) SEL = WANT = h0.hole; if (h0.tab) setTab(h0.tab, true);
     if (window.SL_FIXTURE) { // зөвхөн локал туршилтад
       const fx = window.SL_FIXTURE;
       API = {
         query: (url) => { const key = Object.keys(fx.layers).find((k) => url.indexOf(k) >= 0); return Promise.resolve({ features: key ? fx.layers[key] : [] }); },
         get: (url) => Promise.resolve(/FeatureServer\/1$/.test(url) ? { fields: fx.unitFields || [] } : {}),
         search: () => Promise.resolve(fx.plans),
-        pdf: (p, onProg) => fetch(fx.pdf).then((r) => r.arrayBuffer()).then((b) => { onProg && onProg(b.byteLength, b.byteLength); return b; })
+        pdf: (p, onProg) => fetch(fx.pdf).then((r) => r.arrayBuffer()).then((b) => { onProg && onProg(b.byteLength, b.byteLength); return b; }),
+        findLog: () => Promise.resolve(fx.log ? { id: 'log', title: 'ETT_log_data', modified: fx.logModified || Date.now() } : null),
+        file: () => fetch(fx.log).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
       };
       USER = fx.user || ''; if (USER) { $('userBtn').hidden = false; $('userBtn').textContent = USER + ' · ' + t('signout'); }
       loadAll(false);
@@ -1442,7 +1958,13 @@
             } catch (e) { /* доорх замаар */ }
           }
           return esriRequest(url, { responseType: 'array-buffer' }).then((r) => r.data);
-        }
+        },
+        // Лог өгөгдлийн Excel: байгууллагын хаалттай файл, нэрээр нь хайна (хамгийн сүүлд шинэчлэгдсэн)
+        findLog: async (title) => {
+          const d = (await esriRequest(sharing + '/rest/search', { query: { f: 'json', q: 'title:"' + title + '" AND type:"Microsoft Excel"', num: 20, sortField: 'modified', sortOrder: 'desc' }, responseType: 'json' })).data;
+          return (d.results || []).find((it) => String(it.title || '').replace(/\.xlsx$/i, '').toLowerCase() === title.toLowerCase()) || null;
+        },
+        file: (it) => esriRequest(sharing + '/rest/content/items/' + it.id + '/data', { responseType: 'array-buffer' }).then((r) => r.data)
       };
       let started = false;
       const start = () => {

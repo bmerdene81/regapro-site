@@ -80,6 +80,7 @@
 .vbar h2{font-size:17px!important;margin-right:auto!important}
 .vbar a,.vbar button{font-size:12.5px;font-weight:600;min-height:32px;display:inline-flex;align-items:center;padding:4px 10px;border:1px solid #cfd8e0;border-radius:8px;background:#fff;color:var(--ink);text-decoration:none;cursor:pointer}
 .vbar a[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.vbar #lgFit[aria-pressed="true"]{background:#eef4f8;border-color:#9fb3c4}
 .info dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:8px 0 0;font-size:13px}
 .info dt{color:var(--ink-2)}
 .info dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
@@ -93,6 +94,27 @@
 .hint{font-size:12.5px;color:var(--ink-2);margin:0 0 8px}
 .secs .chk{padding:4px 2px}
 @media (min-width:901px){body.pv-mode .layout{grid-template-columns:minmax(0,1fr)}body.pv-mode .filters{display:none}}
+/* Лог харагч */
+.seg{display:inline-flex;border:1px solid #cfd8e0;border-radius:8px;overflow:hidden;background:#fff}
+.vbar .seg button{border:0;border-radius:0;min-height:30px;padding:3px 12px}
+.vbar .seg button+button{border-left:1px solid #cfd8e0}
+.vbar .seg button[aria-pressed="true"]{background:var(--navy-800);color:#fff}
+.vbar .seg button:disabled{opacity:.4;cursor:default}
+.vgrp{display:inline-flex;align-items:center;gap:6px}
+.vgrp[hidden]{display:none}
+.vbar #lgOut,.vbar #lgIn{min-width:32px;justify-content:center;font-size:15px;padding:2px 8px}
+#lgScale{font-size:11.5px;color:var(--ink-2);min-width:62px;text-align:center;font-variant-numeric:tabular-nums}
+.viewer.lg{background:#fff;box-shadow:inset 0 0 0 1px #dfe5ea}
+.viewer.lg .vmsg{color:var(--ink-2)}
+.lgs{position:absolute;inset:1px;overflow:auto;overscroll-behavior:contain;border-radius:9px}
+.lghd{position:sticky;top:0;z-index:2;background:#fff}
+.lgs svg{display:block}
+.lgs svg.lgb{cursor:crosshair}
+.lglg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--ink-2);margin-top:8px;align-items:center}
+.lglg[hidden]{display:none}
+.lglg svg{vertical-align:-2px;margin-right:4px;outline:1px solid rgba(0,0,0,.25)}
+.lglg b{font-weight:600;color:var(--ink);margin-right:3px}
+.lglg .sw{display:inline-block;width:14px;height:10px;border:1px solid transparent;margin-right:5px;vertical-align:-1px;border-radius:2px}
 .fnote{font-size:12px;color:var(--ink-2);margin-top:8px}
 .fnote button{background:none;border:0;padding:0;color:var(--navy-700);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
 @media (max-width:1280px){.pv{grid-template-columns:230px minmax(0,1fr)}.pv .info{grid-column:1 / -1}}
@@ -199,6 +221,7 @@
           <div class="hlf" id="planFilter">
             <button type="button" data-f="all" aria-pressed="true" data-i18n="pf.all">Бүгд</button>
             <button type="button" data-f="pdf" aria-pressed="false" data-i18n="pf.pdf">Төлөвлөгөөтэй</button>
+            <button type="button" data-f="log" aria-pressed="false" data-i18n="pf.log">Логтой</button>
             <button type="button" data-f="active" aria-pressed="false" data-i18n="pf.active">Ажил явагдаж буй</button>
           </div>
           <div class="fnote" id="planFnote" hidden></div>
@@ -208,10 +231,13 @@
           <div class="vbar">
             <h2 id="pvTitle">–</h2>
             <span id="pvMeta" class="hint" style="margin:0"></span>
-            <a id="pvOpen" href="#" target="_blank" rel="noopener" aria-disabled="true" data-i18n="pv.open">Шинэ цонхонд ↗</a>
-            <a id="pvDl" href="#" aria-disabled="true" data-i18n="pv.dl">PDF татах</a>
+            <div class="seg" id="pvMode" role="group" aria-label="Лог / PDF"><button type="button" data-v="log" aria-pressed="true" data-i18n="lg.log">Лог</button><button type="button" data-v="pdf" aria-pressed="false" data-i18n="lg.pdf">PDF</button></div>
+            <span class="vgrp" id="pvLogActs"><button type="button" id="lgOut" data-i18n-title="lg.zoomOut">−</button><span id="lgScale"></span><button type="button" id="lgIn" data-i18n-title="lg.zoomIn">+</button><button type="button" id="lgFit" data-i18n="lg.fit">Бүтнээр</button></span>
+            <span class="vgrp" id="pvPdfActs" hidden><a id="pvOpen" href="#" target="_blank" rel="noopener" aria-disabled="true" data-i18n="pv.open">Шинэ цонхонд ↗</a>
+            <a id="pvDl" href="#" aria-disabled="true" data-i18n="pv.dl">PDF татах</a></span>
           </div>
           <div class="viewer" id="viewer"><div class="vmsg" id="vmsg"></div></div>
+          <div class="lglg" id="lgLegend" hidden></div>
         </div>
         <div class="card info" id="pvInfo"></div>
       </div>
@@ -262,10 +288,10 @@
   </div>
 </dialog>
 
-<script src="../shared/tools.js?v=20261129b"></script>
+<script src="../shared/tools.js?v=20261129c"></script>
 <script src="../shared/ett.js?v=20261129a"></script>
 <script src="../shared/lib/leaflet/leaflet.js"></script>
-<script src="app.js?v=20261129c"></script>
+<script src="app.js?v=20261129d"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'sample-log', base: '../' }); SL.boot();</script>
 </body>
