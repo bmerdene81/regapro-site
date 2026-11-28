@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Дээжийн бүртгэл · RegaPro</title>
+<link rel="icon" href="../../images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://js.arcgis.com/4.32/esri/themes/light/main.css">
+<link rel="stylesheet" href="../shared/ett.css?v=20261129a">
+<link rel="stylesheet" href="../shared/tool.css?v=20261128b">
+<style>
+/* Дээжийн бүртгэлд зориулсан нэмэлт */
+.kpi .sub2{font-size:12.5px;color:var(--ink-2)}
+.row-m{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);margin-top:14px}
+.mapbox{position:relative;height:470px;border-radius:10px;overflow:hidden;background:#0c2131}
+.mapbox .esri-view{border-radius:10px}
+.mapbox .mapmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#cfe0ec;font-size:13px;text-align:center;padding:20px}
+.maplg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--ink-2);margin-top:8px}
+.maplg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.maplg i.ln{width:16px;height:0;border:0;border-top:2px solid;border-radius:0;box-shadow:none;vertical-align:3px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:7px 0;border-bottom:1px solid #eef1f4;align-items:baseline}
+.plist li:last-child{border-bottom:0}
+.plist b{font-weight:700}
+.plist small{color:var(--ink-3);font-size:12px}
+.plist a,.plist button.lk{font-size:12.5px;font-weight:600;color:var(--navy-700);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.attn{list-style:none;margin:0;padding:0}
+.attn li{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #eef1f4;font-size:13px}
+.attn li:last-child{border-bottom:0}
+.attn li b{margin-left:auto;font-variant-numeric:tabular-nums}
+.attn svg{width:15px;height:15px;flex:none}
+.st{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:12.5px;font-weight:600}
+.st i{width:9px;height:9px;border-radius:50%;flex:none}
+.pbar{position:relative;display:inline-block;width:86px;height:8px;border-radius:4px;background:#e9eef2;vertical-align:middle;margin-right:8px;overflow:hidden}
+.pbar span{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.htbl tr{cursor:pointer}
+.htbl tr:hover td{background:#eef4f8}
+.htbl tr.sel td{background:#e8f2e8!important}
+.htbl td .sub{display:block;font-size:11px;color:var(--ink-3);white-space:nowrap}
+.sortb{background:none;border:0;padding:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;white-space:nowrap}
+.srch{width:100%;max-width:320px;min-height:36px;border:1px solid #cfd8e0;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px}
+.tbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.tbar .sp{flex:1}
+.pdfok{color:#1d6f42;font-weight:600}
+.pdfno{color:var(--ink-3)}
+.flag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:999px;background:#fdecea;color:#8c1d18;margin-left:6px}
+/* Төлөвлөгөө харагч */
+.pv{display:grid;grid-template-columns:250px minmax(0,1fr) 330px;gap:14px;align-items:start}
+.pv .card{padding:12px}
+.hl{list-style:none;margin:8px 0 0;padding:0;max-height:calc(100vh - 250px);min-height:420px;overflow:auto}
+.hl li button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:7px 8px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.hl li button:hover{background:#f3f6f8}
+.hl li button[aria-current="true"]{background:#e8f2e8;font-weight:700}
+.hl li i{width:9px;height:9px;border-radius:50%}
+.hl li small{font-size:11px;color:var(--ink-3)}
+.hl li .nopdf{opacity:.55}
+.hlf{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.hlf button{border:1px solid #cfd8e0;background:#fff;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:600;color:var(--ink-2);cursor:pointer}
+.hlf button[aria-pressed="true"]{background:var(--navy-800);border-color:var(--navy-800);color:#fff}
+.viewer{position:relative;height:calc(100vh - 170px);min-height:560px;border-radius:10px;background:#525659;overflow:hidden}
+.viewer iframe{width:100%;height:100%;border:0;display:block;background:#525659}
+.viewer .vmsg{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;color:#e6edf2;font-size:14px;text-align:center;padding:24px}
+.viewer .vmsg .prog{width:220px;height:6px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+.viewer .vmsg .prog span{display:block;height:100%;width:0;background:#7bd389;transition:width .2s}
+.vbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.vbar h2{font-size:17px!important;margin-right:auto!important}
+.vbar a,.vbar button{font-size:12.5px;font-weight:600;min-height:32px;display:inline-flex;align-items:center;padding:4px 10px;border:1px solid #cfd8e0;border-radius:8px;background:#fff;color:var(--ink);text-decoration:none;cursor:pointer}
+.vbar a[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.info dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:8px 0 0;font-size:13px}
+.info dt{color:var(--ink-2)}
+.info dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.info h3{font:700 12px/1.3 var(--font);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);margin:16px 0 4px}
+.info .comp{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#eef1f4;margin:6px 0 4px}
+.info .comp span{display:block;height:100%;border-right:2px solid #fff}
+.colwrap{display:flex;gap:12px;align-items:flex-start;margin-top:6px}
+.colwrap svg{display:block;flex:none}
+.colwrap .legend{flex-direction:column;align-items:flex-start;gap:4px}
+.dqk{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.hint{font-size:12.5px;color:var(--ink-2);margin:0 0 8px}
+.secs .chk{padding:4px 2px}
+@media (min-width:901px){body.pv-mode .layout{grid-template-columns:minmax(0,1fr)}body.pv-mode .filters{display:none}}
+.fnote{font-size:12px;color:var(--ink-2);margin-top:8px}
+.fnote button{background:none;border:0;padding:0;color:var(--navy-700);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+@media (max-width:1280px){.pv{grid-template-columns:230px minmax(0,1fr)}.pv .info{grid-column:1 / -1}}
+@media (max-width:1100px){.row-m{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.pv{grid-template-columns:minmax(0,1fr)}.hl{max-height:260px;min-height:0}.viewer{height:70vh;min-height:420px}.mapbox{height:360px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../" aria-label="ЭТТ хэрэгслийн төв · RegaPro"><img class="logo-w" src="../../images/logo-horizontal-white.png" alt="RegaPro" width="150" height="30"><img class="logo-d" src="../../images/logo-horizontal.png" alt="" width="150" height="30"></a>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="ttl">
+    <h1><a class="ett-crumb" href="../" data-i18n="crumb">ЭТТ Геотех</a><span class="ett-crumb-sep" aria-hidden="true">›</span><span data-i18n="title">Дээжийн бүртгэл</span></h1>
+    <div class="sub" id="asof"></div>
+  </div>
+  <div class="acts">
+    <span id="updated" aria-live="polite"></span>
+    <button class="tbtn dl" id="expBtnTop" type="button"><span aria-hidden="true">⤓</span> <span data-i18n="exp.btn">Тайлан татах</span></button>
+    <button class="tbtn" id="refreshBtn" type="button"><span aria-hidden="true">↻</span> <span data-i18n="refresh">Шинэчлэх</span></button>
+    <div class="lang" role="group" aria-label="Хэл / Language">
+      <button type="button" data-lang="mn" aria-pressed="true">MN</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="tbtn" id="userBtn" type="button" hidden></button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Хэсгүүд">
+  <button role="tab" id="t-overview" aria-controls="p-overview" aria-selected="true" data-i18n="tab.overview">Тойм</button>
+  <button role="tab" id="t-holes" aria-controls="p-holes" aria-selected="false" data-i18n="tab.holes">Цооногийн бүртгэл</button>
+  <button role="tab" id="t-plan" aria-controls="p-plan" aria-selected="false" data-i18n="tab.plan">Дээжлэлтийн төлөвлөгөө</button>
+  <button role="tab" id="t-dq" aria-controls="p-dq" aria-selected="false" data-i18n="tab.dq">Өгөгдлийн чанар</button>
+  <button class="btn fbtn" type="button" id="filterToggle" aria-expanded="false" data-i18n="filters">Шүүлтүүр</button>
+</nav>
+
+<div class="layout">
+  <aside class="filters" id="filters" aria-label="Шүүлтүүр">
+    <div class="fhead"><strong data-i18n="filters">Шүүлтүүр</strong><button class="linkbtn" id="clearAll" type="button" data-i18n="clear">Цэвэрлэх</button></div>
+    <div class="fsec"><h3 data-i18n="f.status">Төлөв</h3><div id="statusList"></div></div>
+    <div class="fsec"><h3 data-i18n="f.program">Хөтөлбөр</h3><div id="progList"></div></div>
+    <div class="fsec"><h3 data-i18n="f.group">Бүлэг</h3><div id="groupList"></div></div>
+    <div class="fsec"><h3 data-i18n="f.plan">Төлөвлөгөө (PDF)</h3><div id="pdfList"></div></div>
+    <div class="fsec fbtns">
+      <button class="btn primary" id="expBtn" type="button"><span aria-hidden="true">⤓</span> <span data-i18n="exp.btn">Тайлан татах</span></button>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div id="errbox" role="alert"></div>
+    <div id="loading"><span class="spin" aria-hidden="true"></span> <span data-i18n="loading">Өгөгдөл ачаалж байна…</span></div>
+
+    <!-- 1. Тойм -->
+    <section class="panel on" id="p-overview" role="tabpanel" aria-labelledby="t-overview">
+      <div class="grid kpis" id="kpis"></div>
+      <div class="grid row-m">
+        <div class="card">
+          <div class="hd"><h2 data-i18n="c.map">Цооногийн байршил</h2><small class="hint" style="margin:0" data-i18n="c.mapHint">Цэг дээр дарж төлөвлөгөөг нь нээнэ.</small></div>
+          <div class="mapbox" id="mapBox"><div class="mapmsg" id="mapMsg"></div></div>
+          <div class="maplg" id="mapLegend"></div>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <div class="hd"><h2 data-i18n="c.status">Төлөвөөр</h2></div>
+            <div class="chart" id="statusChart"></div>
+          </div>
+          <div class="card">
+            <div class="hd"><h2 data-i18n="c.program">Хөтөлбөр ба бүлгээр</h2><div class="legend" id="progLegend"></div></div>
+            <div class="chart" id="progChart"></div>
+          </div>
+        </div>
+      </div>
+      <div class="card mt">
+        <div class="hd"><h2><span data-i18n="c.depth">Гүний гүйцэтгэл</span> <small id="depthSub"></small></h2><div class="legend" id="depthLegend"></div></div>
+        <p class="hint" data-i18n="c.depthHint">Төлөвлөсөн гүн, өдөр тутмын мэдээгээр өрөмдсөн гүн, хамгийн гүн авсан дээж. Ажил эхэлсэн цооногууд.</p>
+        <div class="chart" id="depthChart"></div>
+      </div>
+      <div class="grid row-2">
+        <div class="card">
+          <div class="hd"><h2 data-i18n="c.recent">Сүүлд шинэчлэгдсэн төлөвлөгөө</h2></div>
+          <ul class="plist" id="recentPlans"></ul>
+        </div>
+        <div class="card">
+          <div class="hd"><h2 data-i18n="c.attn">Анхаарах зүйлс</h2></div>
+          <ul class="attn" id="attnList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Цооногийн бүртгэл -->
+    <section class="panel" id="p-holes" role="tabpanel" aria-labelledby="t-holes">
+      <div class="card">
+        <div class="hd"><h2><span data-i18n="h.title">Цооногийн бүртгэл</span> <small id="holesSub"></small></h2></div>
+        <p class="hint" data-i18n="h.hint">Мөр дээр дарж тухайн цооногийн дээжлэлтийн төлөвлөгөөг нээнэ.</p>
+        <div class="tbar"><input class="srch" id="holeSearch" type="search" data-i18n-ph="h.search" placeholder="Цооног хайх"></div>
+        <div class="tblwrap" id="holesTbl" style="max-height:calc(100vh - 250px);min-height:420px"></div>
+      </div>
+    </section>
+
+    <!-- 3. Дээжлэлтийн төлөвлөгөө -->
+    <section class="panel" id="p-plan" role="tabpanel" aria-labelledby="t-plan">
+      <div class="pv">
+        <div class="card">
+          <input class="srch" id="planSearch" type="search" data-i18n-ph="h.search" placeholder="Цооног хайх" style="max-width:none">
+          <div class="hlf" id="planFilter">
+            <button type="button" data-f="all" aria-pressed="true" data-i18n="pf.all">Бүгд</button>
+            <button type="button" data-f="pdf" aria-pressed="false" data-i18n="pf.pdf">Төлөвлөгөөтэй</button>
+            <button type="button" data-f="active" aria-pressed="false" data-i18n="pf.active">Ажил явагдаж буй</button>
+          </div>
+          <div class="fnote" id="planFnote" hidden></div>
+          <ul class="hl" id="planHoles"></ul>
+        </div>
+        <div class="card">
+          <div class="vbar">
+            <h2 id="pvTitle">–</h2>
+            <span id="pvMeta" class="hint" style="margin:0"></span>
+            <a id="pvOpen" href="#" target="_blank" rel="noopener" aria-disabled="true" data-i18n="pv.open">Шинэ цонхонд ↗</a>
+            <a id="pvDl" href="#" aria-disabled="true" data-i18n="pv.dl">PDF татах</a>
+          </div>
+          <div class="viewer" id="viewer"><div class="vmsg" id="vmsg"></div></div>
+        </div>
+        <div class="card info" id="pvInfo"></div>
+      </div>
+    </section>
+
+    <!-- 4. Өгөгдлийн чанар -->
+    <section class="panel" id="p-dq" role="tabpanel" aria-labelledby="t-dq">
+      <div class="grid kpis dqk" id="dqKpis"></div>
+      <div id="dqList"></div>
+    </section>
+  </main>
+</div>
+
+<div id="tip" role="tooltip"></div>
+
+<div id="signin" role="dialog" aria-modal="true" aria-labelledby="signinH">
+  <div class="box">
+    <img src="../../images/logo-horizontal.png" alt="RegaPro">
+    <h2 id="signinH" data-i18n="signin.h">Нэвтрэх шаардлагатай</h2>
+    <button class="btn primary" id="signinBtn" type="button" data-i18n="signin.btn">Нэвтрэх</button>
+  </div>
+</div>
+
+<dialog id="expDlg" aria-labelledby="expH">
+  <div class="dlg">
+    <header><h2 id="expH" data-i18n="exp.title">Тайлан татах</h2><button type="button" id="expClose" aria-label="Хаах">×</button></header>
+    <div class="body">
+      <fieldset>
+        <legend data-i18n="exp.format">Формат</legend>
+        <div class="fmts">
+          <label class="fmt"><input type="radio" name="expFmt" value="docx" checked><i style="background:#1f5fbf"></i><b>Word</b><span data-i18n="exp.docx">Засварлаж болно (.docx)</span></label>
+          <label class="fmt"><input type="radio" name="expFmt" value="xlsx"><i style="background:#1d7a3e"></i><b>Excel</b><span data-i18n="exp.xlsx">Хүснэгт, тооцоолол (.xlsx)</span></label>
+          <label class="fmt"><input type="radio" name="expFmt" value="pdf"><i style="background:#c62828"></i><b>PDF</b><span data-i18n="exp.pdf">Хэвлэх, илгээхэд</span></label>
+          <label class="fmt"><input type="radio" name="expFmt" value="csv"><i style="background:#8a949d"></i><b>CSV</b><span data-i18n="exp.csv">Цооногийн бүртгэл (.csv)</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend data-i18n="exp.sections">Хэсгүүд</legend>
+        <div class="secs" id="expSecs"></div>
+      </fieldset>
+      <div class="exprow">
+        <label><span data-i18n="exp.scopeL">Хамрах хүрээ</span> <select id="expScopeSel"></select></label>
+        <label><span data-i18n="exp.lang">Тайлангийн хэл</span> <select id="expLang"><option value="mn">Монгол</option><option value="en">English</option></select></label>
+      </div>
+      <p class="scope" id="expScope"></p>
+    </div>
+    <footer><span id="expStatus" role="status" aria-live="polite"></span><button class="btn" type="button" id="expCancel" data-i18n="cancel">Болих</button><button class="btn primary" type="button" id="expGo" data-i18n="exp.go">Татах</button></footer>
+  </div>
+</dialog>
+
+<script src="../shared/tools.js?v=20261129b"></script>
+<script src="../shared/ett.js?v=20261129a"></script>
+<script src="app.js?v=20261129a"></script>
+<script src="https://js.arcgis.com/4.32/"></script>
+<script>if (window.ETT) ETT.mountNav({ active: 'sample-log', base: '../' }); SL.boot();</script>
+</body>
+</html>
