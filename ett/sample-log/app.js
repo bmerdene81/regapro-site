@@ -185,7 +185,7 @@
     return style === 'short' ? String(m).padStart(2, '0') + '.' + String(d).padStart(2, '0') : y + '.' + String(m).padStart(2, '0') + '.' + String(d).padStart(2, '0');
   }
   const fmtDateAuto = (s) => (s && s.slice(0, 4) === TODAY().slice(0, 4)) ? fmtDate(s, 'short') : fmtDate(s);
-  const fmtSize = (b) => b == null || b < 0 ? '–' : b >= 1048576 ? fmt(b / 1048576, 1) + ' ' + t('u.mb') : fmt(b / 1024, 0) + ' ' + t('u.kb');
+  const fmtSize = (b) => b == null || !(b > 0) ? '–' : b >= 1048576 ? fmt(b / 1048576, 1) + ' ' + t('u.mb') : fmt(b / 1024, 0) + ' ' + t('u.kb');
   function el(tag, attrs, parent, text) {
     const e = document.createElement(tag);
     if (attrs) for (const k in attrs) { if (attrs[k] == null) continue; if (k === 'class') e.className = attrs[k]; else if (k === 'style') e.style.cssText = attrs[k]; else e.setAttribute(k, attrs[k]); }
@@ -301,7 +301,7 @@
         if (first) {   // эхний (хамгийн шинэ) давхарга нь гол эх сурвалж
           h.prog = pg.id; h.status = st; h.statusRaw = a.GT_status || ''; h.planned = planned;
           h.group = pg.id === 'aug26' ? (a.BH_status || null) : null;
-          h.elev = num(a.ElevM != null ? a.ElevM : a.Elevation); h.az = num(a.AZI); h.dip = num(a.DIP);
+          h.elev = num(a.ElevM != null ? a.ElevM : a.Elevation); if (!(h.elev > 0)) h.elev = null; h.az = num(a.AZI); h.dip = num(a.DIP);
         }
         if (h.planned == null && planned != null) h.planned = planned;
         if (pg.id === 'gt' && num(a.Completed_Depth) != null) h.layerDone = num(a.Completed_Depth);
@@ -313,7 +313,7 @@
     PLANS = new Map(); PLAN_DUPS = new Map(); ORPHAN_PDFS = [];
     items.filter((it) => it.type === 'PDF').forEach((it) => {
       const hole = normHole(it.title); if (!hole) return;
-      const p = { id: it.id, title: it.title, hole, modified: it.modified, date: it.modified ? ubDate(it.modified) : null, size: it.size, access: it.access, pages: null };
+      const p = { id: it.id, title: it.title, hole, modified: it.modified, date: it.modified ? ubDate(it.modified) : null, size: it.size > 0 ? it.size : null, access: it.access, pages: null };
       const ex = PLANS.get(hole);
       if (ex) { PLAN_DUPS.set(hole, (PLAN_DUPS.get(hole) || 1) + 1); if ((p.modified || 0) > (ex.modified || 0)) PLANS.set(hole, p); }
       else PLANS.set(hole, p);
@@ -593,7 +593,7 @@
     ps.forEach((p) => {
       const h = BYH.get(p.hole), li = el('li', null, ul);
       const l = el('div', null, li); el('b', null, l, p.hole); l.appendChild(document.createTextNode('  ')); stChip(l, h.status);
-      el('small', { style: 'display:block' }, l, fmtDate(p.date) + ' · ' + fmtSize(p.size));
+      el('small', { style: 'display:block' }, l, fmtDate(p.date) + (p.size ? ' · ' + fmtSize(p.size) : ''));
       const b = el('button', { type: 'button', class: 'lk' }, li, t('open'));
       b.addEventListener('click', () => selectHole(p.hole));
     });
@@ -738,7 +738,7 @@
       el('td', { class: 'num' }, tr, h.samp && h.samp.min != null ? fmt2(h.samp.min) + ' – ' + fmt2(h.samp.max) : '–');
       el('td', { style: 'white-space:nowrap' }, tr, fmtDateAuto(h.lastAct));
       const tpdf = el('td', { style: 'white-space:nowrap' }, tr);
-      if (h.plan) { el('span', { class: 'pdfok' }, tpdf, '✓ ' + fmtDateAuto(h.plan.date)); el('span', { class: 'sub' }, tpdf, fmtSize(h.plan.size)); } else el('span', { class: 'pdfno' }, tpdf, '–');
+      if (h.plan) { el('span', { class: 'pdfok' }, tpdf, '✓ ' + fmtDateAuto(h.plan.date)); if (h.plan.size) el('span', { class: 'sub' }, tpdf, fmtSize(h.plan.size)); } else el('span', { class: 'pdfno' }, tpdf, '–');
       const n = (iss.get(h.hole) || []).length;
       el('td', { class: 'num', style: n ? 'color:#b3261e;font-weight:700' : null, title: n ? (iss.get(h.hole) || []).map((x) => t('dq.' + x.id)).join(' · ') : null }, tr, n ? fmtI(n) : '–');
       const go = () => selectHole(h.hole);
@@ -804,6 +804,7 @@
       try {
         const buf = await API.pdf(p, (got, total) => { if (seq === PDF.seq) setVmsg(t('pv.loading', total ? Math.round(got / total * 100) + '%' : fmtSize(got)), total ? got / total : null); });
         const u8 = new Uint8Array(buf);
+        if (!(p.size > 0)) p.size = u8.byteLength;
         try { const head = new TextDecoder('latin1').decode(u8.subarray(0, 5)); if (head !== '%PDF-') throw new Error('PDF'); } catch (e) { throw new Error('PDF'); }
         try { const txt = new TextDecoder('latin1').decode(u8); p.pages = (txt.match(/\/Type\s*\/Page[^s]/g) || []).length || null; } catch (e) { /* */ }
         url = URL.createObjectURL(new Blob([u8], { type: 'application/pdf' }));
