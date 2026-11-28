@@ -31,13 +31,14 @@ window.ETT_TOOLS = [
   { id: 'drilling-map', path: 'drilling-map/', status: 'planned', icon: 'map', legacy: 'Drilling Map',
     mn: { name: 'Өрөмдлөгийн зураг', short: 'Газрын зураг', desc: 'Цооногийн байршил газрын зураг дээр.' },
     en: { name: 'Drilling map', short: 'Map', desc: 'Drillhole locations on a map.' } },
-  { id: 'sample-log', path: 'sample-log/', status: 'planned', icon: 'log', legacy: 'Sample Log',
-    mn: { name: 'Дээжийн бүртгэл', short: 'Дээжийн лог', desc: 'Дээжийн лог, түүх.' },
-    en: { name: 'Sample log', short: 'Sample log', desc: 'Sample log and history.' } }
+  { id: 'sample-log', path: 'sample-log/', status: 'ready', icon: 'log', legacy: 'Sample Log',
+    mn: { name: 'Дээжийн бүртгэл', short: 'Дээжийн бүртгэл', desc: 'Цооног бүрийн дээжлэлтийн төлөвлөгөө, гүний гүйцэтгэл, газрын зураг. Word · Excel · PDF тайлан.', tabs: ['Тойм', 'Цооногийн бүртгэл', 'Дээжлэлтийн төлөвлөгөө', 'Өгөгдлийн чанар'] },
+    en: { name: 'Sample log', short: 'Sample log', desc: 'Sampling plan (PDF), status, depth progress and map for every hole. Word · Excel · PDF reports.', tabs: ['Overview', 'Hole register', 'Sampling plan', 'Data quality'] } }
 ];
 
 /* Сүүлийн шинэчлэлтүүд (шинэ нь дээрээ) */
 window.ETT_NEWS = [
+  { date: '2026-11-29', tool: 'sample-log', mn: 'Шинэ хэрэгсэл: цооног бүрийн дээжлэлтийн төлөвлөгөө, гүний гүйцэтгэл, газрын зураг, Word · Excel · PDF тайлан', en: 'New tool: sampling plan per hole, depth progress, map, Word · Excel · PDF reports' },
   { date: '2026-11-28', tool: 'rock-sampling', mn: 'Шинэ хэрэгсэл: цооногийн дээжийн багана, сав, зураг, 13 төрлийн шалгалт', en: 'New tool: hole sample column, coolers, photos, 13 data checks' },
   { date: '2026-11-27', tool: '', mn: 'ЭТТ хэрэгслийн төв нээгдлээ — бүх хэрэгсэл нэг дор, нэг нэвтрэлтээр', en: 'ETT tools hub opened — all tools in one place, one sign-in' },
   { date: '2026-11-26', tool: 'dailyreport', mn: 'Метр, дээж нэг графикт; ээлжийн график Бүтээмж табд', en: 'Metres and samples in one chart; shift chart in the Productivity tab' },
