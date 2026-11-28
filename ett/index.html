@@ -17,7 +17,7 @@
 <header class="top">
   <a class="brand" href="../" aria-label="RegaPro"><img src="../images/logo-horizontal-white.png" alt="RegaPro" width="150" height="30"></a>
   <span class="sep" aria-hidden="true"></span>
-  <div class="ttl"><span data-t="hubTitle">ЭТТ Геотех — Хэрэгслийн төв</span><small data-t="hubSub">regapro.com/ett · Зөвхөн эрх бүхий хэрэглэгчид</small></div>
+  <div class="ttl"><span data-t="hubTitle">ЭТТ Геотех — Хэрэгслийн төв</span><small data-t="hubSub">regapro.com/ett</small></div>
   <div class="acts">
     <div class="lang" role="group" aria-label="Хэл / Language">
       <button type="button" data-lang="mn" aria-pressed="true">MN</button>
@@ -35,12 +35,11 @@
         <p class="hello" id="hello" hidden><i aria-hidden="true"></i><b id="helloName">Сайн байна уу</b><span id="asof"></span></p>
         <p class="eyebrow" data-t="eyebrow">Хэрэгслийн төв</p>
         <h1 class="hero-title" id="heroTitle"><span data-t="heroA">Өрөмдлөг, дээжлэлтийн мэдээлэл —</span> <span class="accent" data-t="heroB">нэг дор, бодит цагаар</span></h1>
-        <p class="hero-lead" data-t="heroLead">Survey123-аар хээрээс ирсэн мэдээлэл тайлан, график, газрын зураг болж шууд харагдана. Бүх хэрэгсэл нэг нэвтрэлтээр.</p>
+        <p class="hero-lead" data-t="heroLead">Хээрээс ирсэн мэдээлэл тайлан, график, газрын зураг болж шууд харагдана. Бүх хэрэгсэл нэг нэвтрэлтээр.</p>
         <div class="hero-actions checking" id="checking" role="status" data-t="checking">Нэвтрэлт шалгаж байна…</div>
         <div class="hero-actions" id="gate" hidden>
           <div class="err" id="gateErr" role="alert" hidden></div>
-          <button class="btn btn-primary" id="signinBtn" type="button" data-t="signinBtn">ArcGIS-ээр нэвтрэх</button>
-          <p class="hero-note" data-t="signinNote">Зөвхөн ArcGIS байгууллагын эрхтэй хэрэглэгчид. Нууц үгийг RegaPro хадгалахгүй.</p>
+          <button class="btn btn-primary" id="signinBtn" type="button" data-t="signinBtn">Нэвтрэх</button>
         </div>
         <div class="hero-actions" id="hubActions" hidden>
           <a class="btn btn-primary" href="dailyreport/" data-t="ctaDaily">Өдөр тутмын тайлан</a>
@@ -50,7 +49,7 @@
       <figure class="hero-3d svc-hero-3d--clear" data-rp3d="ett-hub" aria-hidden="true"><div class="svc-hero-3d__stage"></div></figure>
     </div>
     <div class="hero-stats" id="heroStats" hidden aria-labelledby="sumH">
-      <div class="hd"><span><b id="sumH" data-t="today">Сүүлийн өдрийн товч</b> · <span data-t="todaySrc">Survey123-аас шууд</span></span><a href="dailyreport/" data-t="openDaily">Дэлгэрэнгүй тайлан →</a></div>
+      <div class="hd"><span><b id="sumH" data-t="today">Сүүлийн өдрийн товч</b> · <span data-t="todaySrc">бодит цагаар</span></span><a href="dailyreport/" data-t="openDaily">Дэлгэрэнгүй тайлан →</a></div>
       <div id="sumBody" aria-live="polite"></div>
     </div>
   </div>
@@ -81,20 +80,18 @@
       <section class="box gb" aria-labelledby="linksH">
         <h3 id="linksH" data-t="links">Шуурхай холбоос</h3>
         <div class="links">
-          <a id="lS123" href="#" target="_blank" rel="noopener" data-t="lS123">Survey123 маягтууд ↗</a>
-          <a id="lAgol" href="#" target="_blank" rel="noopener" data-t="lAgol">ArcGIS Online ↗</a>
-          <a id="lLegacy" href="#" target="_blank" rel="noopener" data-t="lLegacy">Хуучин ArcGIS dashboard ↗</a>
+          <a id="lS123" href="#" target="_blank" rel="noopener" data-t="lS123">Маягтууд ↗</a>
+          <a id="lAgol" href="#" target="_blank" rel="noopener" data-t="lAgol">Өгөгдлийн портал ↗</a>
+          <a id="lLegacy" href="#" target="_blank" rel="noopener" data-t="lLegacy">Хуучин dashboard ↗</a>
           <a href="../" data-t="lSite">RegaPro сайт</a>
         </div>
       </section>
     </div>
-
-    <div class="foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span data-t="foot"></span></div>
   </div>
 </main>
 
 <script src="shared/tools.js?v=20261128a"></script>
-<script src="shared/ett.js?v=20261127c"></script>
+<script src="shared/ett.js?v=20261129a"></script>
 <!-- 3D: three.js ба сайтын нийтлэг хөдөлгүүр — ArcGIS-ийн AMD ачаалагчаас ӨМНӨ ачаална -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="../js/regapro-3d-base.js"></script>
