@@ -165,26 +165,18 @@
   function renderTools() {
     const q = ($('toolSearch').value || '').trim().toLowerCase();
     const list = tools().filter((x) => !q || [x.mn.name, x.en.name, x.legacy, x.mn.desc, x.en.desc].join(' ').toLowerCase().includes(q));
-    const ready = list.filter((x) => x.status === 'ready'), rest = list.filter((x) => x.status !== 'ready');
-    const fg = $('featGrid');
-    fg.className = 'feats' + (ready.length > 1 ? ' n2' : '');
-    fg.hidden = !ready.length;
-    fg.innerHTML = ready.map((x) => {
-      const n = tx(x);
-      return '<a class="feat" href="' + esc(x.path) + '"><div class="fi">' + icon(x.icon) + '</div><div class="fb">' +
-        '<div class="ft1"><span class="fn">' + esc(n.name) + '</span><span class="badge ready">● ' + esc(t('st.ready')) + '</span></div>' +
-        '<div class="fd">' + esc(n.desc) + '</div>' +
-        ((n.tabs || []).length ? '<div class="chips">' + n.tabs.map((c) => '<span>' + esc(c) + '</span>').join('') + '</div>' : '') +
-        '</div><span class="fgo">' + esc(t('open')) + '</span></a>';
-    }).join('');
-    $('toolGrid').hidden = !rest.length;
-    $('toolGrid').innerHTML = rest.map((x) => {
-      const n = tx(x);
-      return '<div class="tool gb"><div class="ic">' + icon(x.icon) + '</div><div class="tb">' +
-        '<div class="row"><span class="nm">' + esc(n.name) + '</span><span class="badge ' + x.status + '">' + esc(t('st.' + x.status)) + '</span></div>' +
-        '<div class="ds">' + esc(n.desc) + '</div>' +
-        '<div class="ft"><span>' + esc(x.legacy) + '</span><a href="' + esc(CFG.legacyDashboard) + '" target="_blank" rel="noopener">' + esc(t('legacyShort')) + '</a></div>' +
-        '</div></div>';
+    // Бэлэн болон төлөвлөгдсөн бүх хэрэгсэл нэг ижил хэмжээтэй картаар, бэлэн нь эхэндээ
+    const rank = { ready: 0, soon: 1, planned: 2 };
+    const all = list.slice().sort((a, b) => (rank[a.status] ?? 3) - (rank[b.status] ?? 3));
+    $('featGrid').hidden = true; $('featGrid').innerHTML = '';
+    $('toolGrid').hidden = !all.length;
+    $('toolGrid').innerHTML = all.map((x) => {
+      const n = tx(x), rd = x.status === 'ready';
+      const inner = '<div class="ic">' + icon(x.icon) + '</div><div class="tb">' +
+        '<div class="row"><span class="nm">' + esc(n.name) + '</span><span class="badge ' + x.status + '">' + (rd ? '● ' : '') + esc(t('st.' + x.status)) + '</span></div>' +
+        '<div class="ds" title="' + esc(n.desc) + '">' + esc(n.desc) + '</div>' +
+        '<div class="ft"><span>' + esc(x.legacy) + '</span>' + (rd ? '<span class="go">' + esc(t('open')) + '</span>' : '<a href="' + esc(CFG.legacyDashboard) + '" target="_blank" rel="noopener">' + esc(t('legacyShort')) + '</a>') + '</div></div>';
+      return rd ? '<a class="tool gb rdy" href="' + esc(x.path) + '">' + inner + '</a>' : '<div class="tool gb">' + inner + '</div>';
     }).join('');
     if (!list.length) { $('toolGrid').hidden = false; $('toolGrid').innerHTML = '<div class="empty">' + esc(t('noTools')) + '</div>'; }
   }

@@ -124,6 +124,15 @@
 .tool .ft{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:.75rem;color:rgba(224,246,255,.55)}
 .tool .ft a{color:#7dd3fc;font-weight:600;text-decoration:none}
 .tool .ft a:hover{color:#fff;text-decoration:underline}
+.tool .ds{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+a.tool{text-decoration:none;transition:transform .2s,box-shadow .2s}
+.tool.rdy{background:linear-gradient(rgba(16,42,36,.68),rgba(14,30,48,.62)) padding-box,linear-gradient(135deg,rgba(108,192,74,.9),rgba(56,189,248,.35) 60%,rgba(108,192,74,.25)) border-box;box-shadow:0 0 28px -10px rgba(108,192,74,.5),0 20px 40px -26px rgba(0,0,0,.8)}
+.tool.rdy:hover{transform:translateY(-2px);box-shadow:0 0 36px -6px rgba(108,192,74,.6),0 20px 40px -26px rgba(0,0,0,.8)}
+.tool.rdy:focus-visible{outline:3px solid #6cc04a;outline-offset:3px}
+.tool.rdy .ic{color:#b5f09a;background:rgba(108,192,74,.14);border-color:rgba(108,192,74,.55);box-shadow:0 0 18px rgba(108,192,74,.3)}
+.tool .badge.ready{font-size:.72rem;padding:3px 9px}
+.tool .ft .go{color:#b5f09a;font-weight:700}
+.tool.rdy:hover .ft .go{color:#fff}
 .badge{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}
 .badge.ready{background:rgba(108,192,74,.22);color:#c6f0b4;border:1px solid rgba(108,192,74,.55);font-size:.75rem;padding:4px 11px}
 .badge.soon{background:rgba(251,191,36,.14);color:#fde68a;border:1px solid rgba(251,191,36,.4)}
