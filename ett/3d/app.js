@@ -606,9 +606,10 @@ window.V3 = (function () {
   }
   const lightBm = () => ['topo', 'otm', 'relief'].includes(SF.bm);
   function ctRenderer() {
-    const lt = lightBm(), c0 = lt ? [150, 95, 40, 0.75] : [255, 236, 200, 0.7], c1 = lt ? [120, 70, 25, 1] : [255, 214, 150, 1];
-    return { type: 'unique-value', field: 'idx', defaultSymbol: { type: 'simple-line', color: c0, width: 0.8 },
-      uniqueValueInfos: [{ value: 0, symbol: { type: 'simple-line', color: c0, width: 0.8 } }, { value: 1, symbol: { type: 'simple-line', color: c1, width: 1.8 } }] };
+    // Сансрын/бараан зураг дээр шар-улбар, цайвар зураг дээр хүрэн
+    const lt = lightBm(), c0 = lt ? [150, 95, 40, 0.85] : [255, 200, 90, 0.95], c1 = lt ? [115, 65, 20, 1] : [255, 160, 40, 1];
+    return { type: 'unique-value', field: 'idx', defaultSymbol: { type: 'simple-line', color: c0, width: 1.2 },
+      uniqueValueInfos: [{ value: 0, symbol: { type: 'simple-line', color: c0, width: 1.2 } }, { value: 1, symbol: { type: 'simple-line', color: c1, width: 2.4 } }] };
   }
   async function buildContours() {
     if (!SF.ct) { if (CT.layer) CT.layer.visible = false; renderSurface(); return; }
