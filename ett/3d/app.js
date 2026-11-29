@@ -247,7 +247,7 @@ window.V3 = (function () {
     const W = Math.max((Math.max(...xs) - Math.min(...xs)) * kx, (Math.max(...ys) - Math.min(...ys)) * 111320, 600);
     const top = Math.max(...vh.map((h) => h.gz || 0)), bot = Math.min(...vh.map((h) => (h.gz || 0) - Math.max(h.drilled || 0, h.planned || 0)));
     const T = tilt == null ? 60 : tilt, H = T === 0 ? 0 : VIEW.camera.heading, cz = T > 70 ? (top + bot) / 2 : top - (top - bot) * 0.25;
-    const D = Math.max(W * 0.95, T > 70 ? (top - bot) * 1.9 : 0), tr = T * Math.PI / 180, hr = H * Math.PI / 180;
+    const D = Math.max(W * 1.35, T > 70 ? (top - bot) * 1.9 : 0), tr = T * Math.PI / 180, hr = H * Math.PI / 180;
     const dh = D * Math.sin(tr), dz = D * Math.cos(tr);
     const pos = { x: cLon - dh * Math.sin(hr) / kx, y: cLat - dh * Math.cos(hr) / 111320, z: cz + dz, spatialReference: { wkid: 4326 } };
     return VIEW.goTo({ position: pos, heading: H, tilt: T }, { duration: 1400 }).catch(() => {});
