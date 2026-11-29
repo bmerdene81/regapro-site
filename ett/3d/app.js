@@ -365,9 +365,24 @@ window.V3 = (function () {
     }
   }
 
+  // AMD ачаалагч зарим хөтөч/өргөтгөлтэй үед script оруулах цэгээ алдаж «insertBefore of null» өгдөг —
+  // тэр үед модулийн script-ийг head-д шууд нэмнэ (3D орчин олон модулийг сүүлд ачаалдаг)
+  function patchLoader() {
+    const r = window.require; if (!r || !r.injectUrl || r.injectUrl.__v3) return;
+    const orig = r.injectUrl;
+    const fixed = function (url, cb, owner) {
+      try { return orig.apply(this, arguments); } catch (e) {
+        const n = owner && owner.node;
+        if (n && !n.parentNode) { (document.head || document.documentElement).appendChild(n); return n; }
+        throw e;
+      }
+    };
+    fixed.__v3 = true; r.injectUrl = fixed;
+  }
   function boot() {
     applyI18n(); wire();
     if (typeof window.require !== 'function') { showMsg(t('err.lib')); return; }
+    patchLoader();
     window.require([
       'esri/identity/OAuthInfo', 'esri/identity/IdentityManager', 'esri/request', 'esri/portal/Portal',
       'esri/Map', 'esri/views/SceneView', 'esri/layers/FeatureLayer', 'esri/Basemap', 'esri/layers/TileLayer', 'esri/layers/ElevationLayer', 'esri/Ground',
