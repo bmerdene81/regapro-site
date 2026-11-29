@@ -357,9 +357,12 @@
   const SOIL_RE = /bucket|хөрс|шурф|soil|test ?pit/i;
   const ID_IN_TEXT = /[A-ZА-Я]{2,6}[_-]\d{4,6}[A-Z]?/gi;
 
+  // Лабын нэмэлт шинжилгээний тусдаа ажлын цооногууд — цооногийн жагсаалт, тайланд оруулахгүй (../shared/tools.js)
+  const LAB_ONLY = new Set((window.ETT_LAB_ONLY_HOLES || []).map((x) => String(x).trim().toUpperCase().replace(/-/g, '_')));
+  const isLabOnly = (s) => LAB_ONLY.has(String(s || '').trim().toUpperCase().replace(/\s+/g, '').replace(/-/g, '_'));
   function normHole(s) {
     const h = String(s || '').trim().toUpperCase().replace(/\s+/g, '').replace(/-/g, '_');
-    return HOLE_RE.test(h) ? h : null;
+    return HOLE_RE.test(h) && !LAB_ONLY.has(h) ? h : null;
   }
   const num = (v) => (v == null || v === '' || !isFinite(+v)) ? null : +v;
 
@@ -368,11 +371,12 @@
     const isOther = !raw || raw.toLowerCase() === 'other';
     const src = isOther ? String(a.drillholes_other || '') : raw;
     const holes = [];
-    src.split(/[,;/]+/).forEach((p) => { const h = normHole(p); if (h && !holes.includes(h)) holes.push(h); });
+    let labOnly = false;
+    src.split(/[,;/]+/).forEach((p) => { if (isLabOnly(p)) labOnly = true; const h = normHole(p); if (h && !holes.includes(h)) holes.push(h); });
     const ms = a._date != null ? a._date : a.CreationDate;
     const r = {
       oid: a.objectid, date: ubDate(ms), created: a.CreationDate || null,
-      raw, other: isOther ? String(a.drillholes_other || '').trim() : '', isOther, holes, hole: holes[0] || null,
+      raw, other: isOther ? String(a.drillholes_other || '').trim() : '', isOther, holes, hole: holes[0] || null, labOnly,
       m: num(a.drilled_m_per_day), mDay: num(a.drilled_m_day), mNight: num(a.drilled_m_night),
       s: num(a.sample_per_day), sDay: num(a.sample_day), sNight: num(a.sample_night),
       depth: num(a.total_depth_m), tsamp: num(a.total_sample),
@@ -1379,7 +1383,8 @@
       if (r.hasSplit && r.m != null && Math.abs((r.mDay || 0) + (r.mNight || 0) - r.m) > 0.05) add('shiftSum', 'warning', { r, msg: t('m.shift', fmt(r.mDay || 0), fmt(r.mNight || 0), fmt((r.mDay || 0) + (r.mNight || 0)), fmt(r.m), t('m.metres')) });
       if (r.sSplit && r.s != null && Math.abs((r.sDay || 0) + (r.sNight || 0) - r.s) > 0.01) add('shiftSum', 'warning', { r, msg: t('m.shift', fmtI(r.sDay || 0), fmtI(r.sNight || 0), fmtI((r.sDay || 0) + (r.sNight || 0)), fmtI(r.s), t('m.samples')) });
       if (r.drillRec && r.hole && r.mTot == null && r.depth != null && r.depth > 0) add('nullM', 'warning', { r, msg: fmtDate(r.date) });
-      if (r.drillRec && (r.holes.length !== 1)) add('holeId', 'warning', { r, msg: t('m.holeId', r.raw === 'other' || !r.raw ? 'other → ' + (r.other || '—') : r.raw) });
+      if (r.labOnly && !r.holes.length) { /* лабын нэмэлт шинжилгээний тусдаа ажил */ }
+      else if (r.drillRec && (r.holes.length !== 1)) add('holeId', 'warning', { r, msg: t('m.holeId', r.raw === 'other' || !r.raw ? 'other → ' + (r.other || '—') : r.raw) });
       else if (r.transport && (r.holes.length !== 1) && !r.soilFix) add('holeId', 'warning', { r, msg: t('m.holeId', r.raw === 'other' || !r.raw ? 'other → ' + (r.other || '—') : r.raw) });
       if (r.soilFix) add('soil', 'warning', { r, msg: t('m.soilFix', fmtI(r.soil), r.other) });
       else if (r.soilNote) add('soil', 'warning', { r, msg: t('m.soilNote') });
