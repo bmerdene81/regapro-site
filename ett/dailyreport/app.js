@@ -20,6 +20,8 @@
     rockUrl: 'https://services6.arcgis.com/kXYSrbCkSfymtsXt/arcgis/rest/services/service_e2a62e28a59f48c0a380402e682d994d/FeatureServer/1',
     // Сонголттой: төлөвлөсөн гүнгийн hosted table (талбар: hole_id, planned_depth). Хоосон бол хөтчийн хадгалалтыг ашиглана.
     planTableUrl: '',
+    // Лабораторид хүлээн авсан дээж (Sample Inspection) — өдөр тутмын мэдээгүй цооногийн илгээсэн тоо, төлөвт (уншигдахгүй бол алгасна)
+    labRecvUrl: 'https://services6.arcgis.com/kXYSrbCkSfymtsXt/arcgis/rest/services/service_810a15df63ab45f48b17368b74562228/FeatureServer/1',
     // Өрөмдлөгийн хөтөлбөр — өдөр тутмын мэдээгүй цооногийн төлөвлөсөн/гүйцэтгэсэн гүн, төлөвт ашиглана (уншигдахгүй бол алгасна)
     programs: [
       { url: 'https://services6.arcgis.com/kXYSrbCkSfymtsXt/arcgis/rest/services/GT_planned/FeatureServer/0', plan: 'Planned_Depth', done: 'Completed_Depth', st: 'GT_status' },
@@ -95,12 +97,11 @@
       'dq.nullM': 'Өрөмдсөн метр хоосон', 'dq.nullM.why': 'Өрөмдлөгийн мэдээнд өдөрт өрөмдсөн метрийг бөглөөгүй (0 ч биш).',
       'dq.soil': 'Хөрсний дээжийн бүртгэл', 'dq.soil.why': 'Хөрсний дээжийг чулуулгийн талбарт бүртгэсэн, эсвэл тэмдэглэлд дурдсан ч хөрсний талбар хоосон. Тайланд хөрс гэж тооцсон.',
       'dq.sentOver': 'Илгээсэн дээж авснаасаа их', 'dq.sentOver.why': 'Тээврийн мэдээнүүдийн нийлбэр тухайн цооногт авсан нийт дээжээс их. Олон цооногийн дээжийг нэг бичлэгт оруулсан байж болно.',
-      'x.title': 'Өдөр тутмын мэдээнд ороогүй цооног', 'x.sub': '· {0} цооног',
-      'x.note': 'Эдгээр цооногоос дээж авсан боловч өдөр тутмын мэдээ бөглөгдөөгүй тул тайлангийн тоо, графикт ороогүй. Мэдээллийг дээжийн бүртгэл, өрөмдлөгийн хөтөлбөрөөс харуулав. Өдөр тутмын мэдээ {0}-ний өдрөөс эхэлсэн.',
-      'x.ov': 'Өдөр тутмын мэдээнд ороогүй {0} цооног бий: {1}.', 'x.ovLink': 'Дэлгэрэнгүй',
-      'xc.period': 'Дээж бүртгэсэн хугацаа', 'xc.dmax': 'Хамгийн гүн дээж, м', 'xc.done': 'Гүйцэтгэсэн гүн, м', 'xc.plan': 'Төлөвлөсөн гүн, м', 'xc.n': 'Дээж, ш', 'xc.pst': 'Хөтөлбөрийн төлөв', 'xc.why': 'Шалтгаан',
+      'x.tag': 'Өдөр тутмын мэдээгүй', 'x.tagShort': 'мэдээгүй', 'x.sentLab': 'Лабд хүлээн авсан',
+      'x.tip': 'Өдөр тутмын мэдээ бөглөгдөөгүй цооног. Гүн, дээжийг дээжийн бүртгэл, өрөмдлөгийн хөтөлбөр, лабораторийн хүлээн авалтаас авав.',
+      'x.curve': 'дээжийн гүнээр, доод хязгаар',
+      'x.note': '«мэдээгүй» — {0}: өдөр тутмын мэдээ бөглөгдөөгүй ({1}-нөөс өмнө өрөмдсөн) тул гүн, дээжийг дээжийн бүртгэл, хөтөлбөрөөс; илгээсэн дээжийг лабораторийн хүлээн авалтаас авав. Өдрийн өрөмдлөг, бүтээмжийн тоонд ороогүй.',
       'xw.before': 'Мэдээ эхлэхээс өмнө өрөмдсөн', 'xw.none': 'Мэдээ бөглөгдөөгүй',
-      'pst.plan': 'Төлөвлөсөн', 'pst.wo': 'Ажлын захиалга', 'pst.drill': 'Өрөмдөж байна', 'pst.done': 'Дууссан', 'pst.lab': 'Лабораторид', 'pst.rej': 'Цуцалсан',
       'dq.noDaily': 'Өдөр тутмын мэдээгүй цооног', 'dq.noDaily.why': 'Rock Sampling маягтад дээж бүртгэгдсэн боловч өдөр тутмын мэдээнд энэ цооног огт байхгүй. Өрөмдлөгийн мэдээг нөхөж оруулах эсэхийг шийднэ үү.',
       'm.noDaily': 'Дээж {0} ш ({1}), хамгийн гүн дээж {2}',
       'dq.rockLog': 'Rock Sampling бүртгэлтэй тулгалт', 'dq.rockLog.why': 'Өдөр тутмын мэдээний нийт дээж Rock Sampling маягтад бүртгэсэн дээжийн тоотой таарахгүй байна. Rock Sampling-ийг сүүлийн мэдээний дараа өдрийн 12:00 хүртэлх бүртгэлээр тоолсон.',
@@ -193,12 +194,11 @@
       'dq.nullM': 'Metres left blank', 'dq.nullM.why': 'A drilling report with the metres-drilled field left empty (not even 0).',
       'dq.soil': 'Soil sample recording', 'dq.soil.why': 'Soil samples were recorded in the rock field, or the note mentions soil samples while the soil field is empty. Counted as soil in this report.',
       'dq.sentOver': 'More samples sent than taken', 'dq.sentOver.why': 'Shipments recorded for the hole add up to more than its total samples. Samples of several holes may be in one record.',
-      'x.title': 'Holes missing from the daily report', 'x.sub': '· {0} holes',
-      'x.note': 'Samples were taken from these holes but no daily report was filed, so they are not counted in this report\'s figures or charts. Details come from the sample log and the drilling programme. Daily reporting started on {0}.',
-      'x.ov': '{0} holes are missing from the daily report: {1}.', 'x.ovLink': 'Details',
-      'xc.period': 'Samples logged', 'xc.dmax': 'Deepest sample, m', 'xc.done': 'Completed depth, m', 'xc.plan': 'Planned depth, m', 'xc.n': 'Samples', 'xc.pst': 'Programme status', 'xc.why': 'Reason',
+      'x.tag': 'No daily report', 'x.tagShort': 'no report', 'x.sentLab': 'Received at lab',
+      'x.tip': 'No daily report was filed for this hole. Depth and samples come from the sample log, the drilling programme and lab receipts.',
+      'x.curve': 'from sample depths, lower bound',
+      'x.note': '“no report” — {0}: no daily report was filed (drilled before {1}), so depth and samples come from the sample log and drilling programme, and sent samples from lab receipts. Not counted in daily drilling or productivity figures.',
       'xw.before': 'Drilled before daily reporting began', 'xw.none': 'No daily report filed',
-      'pst.plan': 'Planned', 'pst.wo': 'Work order', 'pst.drill': 'Drilling', 'pst.done': 'Completed', 'pst.lab': 'At lab', 'pst.rej': 'Rejected',
       'dq.noDaily': 'Holes with no daily report', 'dq.noDaily.why': 'Samples are logged in the Rock Sampling form, but this hole never appears in the daily report. Decide whether the drilling records should be back-filled.',
       'm.noDaily': '{0} samples ({1}), deepest sample {2}',
       'dq.rockLog': 'Check against Rock Sampling log', 'dq.rockLog.why': 'Total samples in the daily report differ from the number of samples logged in the Rock Sampling form (counted up to 12:00 on the day after the latest report).',
@@ -399,7 +399,7 @@
      --------------------------------------------------------------- */
   let RECS = [], BY_HOLE = new Map(), DATA_MAX = null, DATA_MIN = null;
   let ROCK = null, ROCK_ERR = false, PLAN_TABLE = {}, LAST_LOAD = null;
-  let EXTRA = [];   // өдөр тутмын мэдээгүй боловч дээж авсан цооногууд
+  let EXTRA = [], EXTRA_MAP = new Map(), PROG_PLAN = {};   // өдөр тутмын мэдээгүй боловч дээж авсан цооногууд; хөтөлбөрийн төлөвлөсөн гүн
   let ATT = new Map(), ATT_READY = false, ATT_ERR = '';
   const BLOBS = new Map();
   const F = { from: null, to: null, preset: String(CONFIG.defaultDays), repDay: null, exHoles: new Set(), exTypes: new Set(), day: true, night: true };
@@ -407,7 +407,8 @@
   let FREC = [], AGG = new Map(), TOTC = new Map();
   let API = null;
 
-  const plans = () => Object.assign({}, PLAN_TABLE, store.get('plans_v1', {}));
+  const planBase = () => Object.assign({}, PROG_PLAN, PLAN_TABLE);
+  const plans = () => Object.assign(planBase(), store.get('plans_v1', {}));
   const typeOf = (k) => k === '__other' ? '__other' : k.split('_')[0];
   const keysOf = (r) => r.holes.length ? r.holes : ['__other'];
   const passHole = (r) => keysOf(r).some((k) => !F.exHoles.has(k) && !F.exTypes.has(typeOf(k)));
@@ -447,7 +448,22 @@
   const recsInRange = () => FREC.filter((r) => r.date >= F.from && r.date <= F.to);
 
   // Цооногийн мэдээлэл (тухайн өдрийн байдлаар)
+  // Өдөр тутмын мэдээгүй цооног: дээжийн бүртгэл, хөтөлбөр, лабын хүлээн авалтаас
+  function extraInfo(e, D) {
+    if (!e.from || e.from > D) return null;
+    const plan = plans()[e.hole] || null;
+    const depth = e.done != null ? e.done : (e.dmax || 0);
+    const status = e.lab > 0 ? 'lab' : 'done';
+    const last = e.lastDrill || e.to;
+    return {
+      hole: e.hole, type: typeOf(e.hole), first: e.from, last, firstDrill: e.from, lastDrill: last,
+      depth, tsamp: e.n, sent: e.lab || 0, ships: [], plan, status, closed: true, rate: 0, eta: null, activeDays: 0,
+      pct: plan ? depth / plan : null, lastNote: null, recs: [], extra: true, curve: e.curve || []
+    };
+  }
+  const extrasShown = () => !!(EXTRA.length && DATA_MIN && F.from && F.from <= DATA_MIN);
   function holeInfo(h, D) {
+    if (!BY_HOLE.has(h)) { const e = EXTRA_MAP.get(h); return e ? extraInfo(e, D) : null; }
     const all = (BY_HOLE.get(h) || []).filter((r) => r.date <= D);
     if (!all.length) return null;
     const drill = all.filter((r) => r.drillRec);
@@ -492,39 +508,24 @@
   }
   const xPeriod = (e) => !e.from ? '–' : e.from === e.to ? fmtDate(e.from) : fmtDate(e.from) + ' – ' + fmtDate(e.to);
   const xWhy = (e) => (DATA_MIN && e.from && e.from < DATA_MIN) ? t('xw.before') : t('xw.none');
-  function renderExtra() {
-    const card = $('xCard'); if (!card) return;
-    card.hidden = !EXTRA.length; if (!EXTRA.length) return;
-    $('xSub').textContent = t('x.sub', EXTRA.length);
-    const host = $('xTbl'); host.innerHTML = '';
-    const tb = el('table', { class: 'tbl wrap' }, host);
-    const hr = el('tr', null, el('thead', null, tb));
-    [['col.hole'], ['xc.why'], ['xc.period'], ['xc.dmax', 'num'], ['xc.done', 'num'], ['xc.plan', 'num'], ['xc.n', 'num'], ['xc.pst']].forEach(([k, c]) => el('th', { class: c || null }, hr, t(k)));
-    const body = el('tbody', null, tb);
-    EXTRA.forEach((e) => {
-      const tr = el('tr', null, body);
-      el('td', { class: 'hole' }, tr, e.hole);
-      el('td', null, tr, xWhy(e));
-      el('td', { style: 'white-space:nowrap' }, tr, xPeriod(e));
-      el('td', { class: 'num', style: 'font-weight:600' }, tr, e.dmax != null ? fmt(e.dmax) : '–');
-      el('td', { class: 'num' }, tr, e.done != null ? fmt(e.done) : '–');
-      el('td', { class: 'num' }, tr, e.plan ? fmt(e.plan, 0) : '–');
-      el('td', { class: 'num' }, tr, fmtI(e.n));
-      el('td', null, tr, progStatus(e.pst));
-    });
-    $('xNote').textContent = t('x.note', fmtDate(DATA_MIN));
+  // Өдөр тутмын мэдээгүй цооногийн тэмдэглэгээ: судалтай дүүргэлт (тооцоолсон/өөр эх сурвалжийн өгөгдөл)
+  const stripeCss = (c) => `repeating-linear-gradient(135deg, ${c} 0 3px, ${c}55 3px 6px)`;
+  let PAT_N = 0;
+  function stripePat(svg, color) {
+    const id = 'xs' + (++PAT_N);
+    let defs = svg.querySelector('defs'); if (!defs) defs = S('defs', null, svg);
+    const p = S('pattern', { id, patternUnits: 'userSpaceOnUse', width: 6, height: 6, patternTransform: 'rotate(45)' }, defs);
+    S('rect', { width: 6, height: 6, fill: color, 'fill-opacity': 0.35 }, p);
+    S('rect', { width: 3, height: 6, fill: color }, p);
+    return 'url(#' + id + ')';
   }
-  function renderExtraOv() {
-    const box = $('xOv'); if (!box) return;
-    box.innerHTML = ''; box.hidden = !EXTRA.length; if (!EXTRA.length) return;
-    box.appendChild(document.createTextNode(t('x.ov', EXTRA.length, EXTRA.map((e) => e.hole).join(', ')) + ' '));
-    const a = el('a', { href: '#holes' }, box, t('x.ovLink'));
-    a.addEventListener('click', (ev) => { ev.preventDefault(); setTab('holes'); setTimeout(() => { const c = $('xCard'); if (c && !c.hidden) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); });
-  }
+  function xTag(parent) { const s = el('span', { class: 'xtag', title: t('x.tip') }, parent, t('x.tagShort')); return s; }
   const STATUS_ORDER = { drill: 0, prep: 1, done: 2, lab: 3 };
   function holesInRange() {
     const set = new Set();
     recsInRange().forEach((r) => r.holes.forEach((h) => { if (!F.exHoles.has(h) && !F.exTypes.has(typeOf(h))) set.add(h); }));
+    // Өдөр тутмын мэдээгүй цооногууд — «Бүгд» буюу эхнээс нь харуулах үед
+    if (extrasShown()) EXTRA.forEach((e) => { if (!F.exHoles.has(e.hole) && !F.exTypes.has(typeOf(e.hole))) set.add(e.hole); });
     const D = repDay();
     return [...set].map((h) => holeInfo(h, D)).filter(Boolean)
       .sort((a, b) => (STATUS_ORDER[a.status] - STATUS_ORDER[b.status]) || (b.last < a.last ? -1 : b.last > a.last ? 1 : 0) || a.hole.localeCompare(b.hole));
@@ -551,6 +552,7 @@
     // Цооногийн жагсаалт: хугацаанд бичлэгтэй цооногууд
     const keys = new Map();
     RECS.filter((r) => r.date >= F.from && r.date <= F.to).forEach((r) => keysOf(r).forEach((k) => keys.set(k, (keys.get(k) || '') < r.date ? r.date : keys.get(k))));
+    if (extrasShown()) EXTRA.forEach((e) => keys.set(e.hole, e.lastDrill || e.to || ''));
     const D = repDay();
     const list = $('holeList'); list.innerHTML = '';
     const sorted = [...keys.keys()].sort((a, b) => a === '__other' ? 1 : b === '__other' ? -1 : (keys.get(b).localeCompare(keys.get(a)) || a.localeCompare(b)));
@@ -561,6 +563,7 @@
       const info = k === '__other' ? null : holeInfo(k, D);
       const dot = el('span', { class: 'dot' }, lab); dot.style.background = info ? statusColor(info.status) : 'transparent';
       if (!info) dot.style.border = '1px solid #c3cbd3';
+      if (info && info.extra) { dot.style.background = stripeCss(statusColor(info.status)); lab.title = t('x.tip'); }
       el('span', null, lab, k === '__other' ? t('other') : k);
       if (info) el('span', { class: 'meta' }, lab, fmt(info.depth) + ' ' + t('u.m'));
     });
@@ -743,10 +746,12 @@
 
   let shiftFocus = -1;
   function svgLegend(svg, items, x, y) {
-    let cx = x;
+    let cx = x; const maxX = (+svg.getAttribute('width') || 1e9) - 8;
     items.forEach((it) => {
+      const estW = (it.line ? 19 : 15) + it.label.length * 6.5;
+      if (cx > x && cx + estW > maxX) { cx = x; y += 18; }
       if (it.line) S('line', { x1: cx, x2: cx + 14, y1: y, y2: y, stroke: it.color, 'stroke-width': 2, 'stroke-linecap': 'round' }, svg);
-      else S('rect', { x: cx, y: y - 5, width: 10, height: 10, rx: 2, fill: it.color }, svg);
+      else S('rect', { x: cx, y: y - 5, width: 10, height: 10, rx: 2, fill: it.svgFill ? it.svgFill() : it.color }, svg);
       const off = it.line ? 19 : 15;
       const tx = S('text', { x: cx + off, y: y + 4, 'font-size': 11.5, fill: '#5b6670' }, svg, it.label);
       let w = 0; try { w = tx.getComputedTextLength(); } catch (e) { w = 0; }
@@ -852,7 +857,7 @@
     const rows = holes.filter((h) => h.depth > 0 || h.plan);
     if (!rows.length) { el('div', { class: 'empty' }, host, t('noData')); return null; }
     const W = Math.max(280, host.clientWidth || 400), narrow = W < 460;
-    const lw = narrow ? 92 : 104, rw = narrow ? 118 : 168, rowH = 30, m = { t: opts.exp ? 30 : 4, b: 22 };
+    const lw = Math.max(narrow ? 92 : 104, Math.max(...rows.map((h) => h.hole.length)) * 8.6 + 10), rw = narrow ? 118 : 168, rowH = 30, m = { t: opts.exp ? (rows.some((h) => h.extra) ? 48 : 30) : 4, b: 22 };
     const H = m.t + rows.length * rowH + m.b, pw = W - lw - rw - 6;
     const max = Math.max(...rows.map((h) => Math.max(h.depth, h.plan || 0))) * 1.02;
     const { top, ticks } = nice(max, narrow ? 3 : 4);
@@ -868,7 +873,7 @@
       S('rect', { x: 0, y: yc - rowH / 2, width: W, height: rowH, fill: 'transparent' }, g);
       S('text', { x: lw - 8, y: yc + 4, 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': 700, fill: '#191919' }, g, h.hole);
       if (h.plan) S('path', { d: hbarPath(x(0), yc - bh / 2, x(h.plan) - x(0), bh, 4), fill: '#eef1f4' }, g);
-      S('path', { d: hbarPath(x(0), yc - bh / 2, Math.max(1.5, x(h.depth) - x(0)), bh, 4), fill: statusColor(h.status) }, g);
+      S('path', { d: hbarPath(x(0), yc - bh / 2, Math.max(1.5, x(h.depth) - x(0)), bh, 4), fill: h.extra ? stripePat(svg, statusColor(h.status)) : statusColor(h.status) }, g);
       if (h.plan) S('line', { x1: x(h.plan), x2: x(h.plan), y1: yc - 11, y2: yc + 11, stroke: COLORS.avg, 'stroke-width': 2 }, g);
       const lab = S('text', { x: W - rw + 6, y: yc + 4, 'font-size': 12, fill: '#191919', style: 'font-variant-numeric:tabular-nums' }, g);
       if (h.plan) {
@@ -880,16 +885,18 @@
       }
       bindTip(g, (T) => {
         tipHead(T, h.hole + ' · ' + t('status.' + h.status));
+        if (h.extra) tipRow(T, null, '', t('x.tag'));
         tipRow(T, statusColor(h.status), mtr(h.depth), t('col.depth').replace(/, ?m$|, ?м$/, ''), true);
         if (h.plan) { tipRow(T, COLORS.avg, mtr(h.plan), t('plan')); tipRow(T, null, Math.round(h.pct * 100) + '%', t('col.pct')); }
         tipRow(T, null, pcs(h.tsamp), t('col.samples'));
-        if (h.sent) tipRow(T, null, pcs(h.sent), t('col.sent'));
+        if (h.sent) tipRow(T, null, pcs(h.sent), h.extra ? t('x.sentLab') : t('col.sent'));
         if (h.eta) tipRow(T, null, etaText(h.eta), t('col.eta'));
         tipSep(T); tipRow(T, null, fmtDate(h.last, 'short'), t('col.last'));
       });
     });
     const legItems = ['drill', 'done', 'lab'].concat(holes.some((h) => h.status === 'prep') ? ['prep'] : []).map((s) => ({ color: statusColor(s), label: t('status.' + s) }))
-      .concat(holes.some((h) => h.plan) ? [{ color: COLORS.avg, label: t('plan'), line: true }] : []);
+      .concat(holes.some((h) => h.plan) ? [{ color: COLORS.avg, label: t('plan'), line: true }] : [])
+      .concat(rows.some((h) => h.extra) ? [{ color: stripeCss('#8a949d'), svgFill: () => stripePat(svg, '#8a949d'), label: t('x.tag') }] : []);
     if (opts.exp) { svgLegend(svg, legItems, 8, 11); return svg; }
     if (!opts.noLegend) legend($('statusLegend'), legItems);
     return svg;
@@ -1020,9 +1027,9 @@
     const body = el('tbody', null, tb);
     holes.forEach(({ h, left }) => {
       const tr = el('tr', null, body);
-      el('td', { class: 'hole' }, tr, h.hole);
+      const hc = el('td', { class: 'hole' }, tr, h.hole); if (h.extra) xTag(hc);
       el('td', { class: 'num' }, tr, fmtI(h.tsamp));
-      el('td', { class: 'num' }, tr, fmtI(h.sent));
+      el('td', { class: 'num', title: h.extra ? t('x.sentLab') : '' }, tr, fmtI(h.sent));
       el('td', { class: 'num', style: left > 0 ? 'font-weight:700' : 'color:var(--ink-3)' }, tr, fmtI(left));
       const td = el('td', { style: 'width:58px;padding-left:2px;padding-right:2px' }, tr);
       const bar = el('span', { class: 'bar-mini', style: 'width:50px', title: Math.round(Math.min(1, h.sent / h.tsamp) * 100) + '%' }, td);
@@ -1034,7 +1041,6 @@
      2. ЦООНОГИЙН ЯВЦ
      --------------------------------------------------------------- */
   function renderHoles() {
-    renderExtra();
     const holes = holesInRange();
     const host = $('holeTbl'); host.innerHTML = '';
     if (!holes.length) { el('div', { class: 'empty' }, host, t('noData')); $('multiples').innerHTML = ''; return; }
@@ -1044,8 +1050,8 @@
     cols.forEach(([k, c]) => el('th', { class: c || null }, hr, t(k)));
     const body = el('tbody', null, tb);
     holes.forEach((h) => {
-      const tr = el('tr', null, body);
-      el('td', { class: 'hole' }, tr, h.hole);
+      const tr = el('tr', h.extra ? { class: 'xrow' } : null, body);
+      const hc = el('td', { class: 'hole' }, tr, h.hole); if (h.extra) xTag(hc);
       chip(el('td', null, tr), h.status);
       el('td', { style: 'white-space:nowrap' }, tr, fmtDateAuto(h.firstDrill || h.first));
       el('td', { style: 'white-space:nowrap' }, tr, fmtDateAuto(h.last));
@@ -1061,26 +1067,27 @@
       el('td', { class: 'num' }, tr, h.activeDays ? fmt(h.depth / h.activeDays) : '–');
       el('td', { class: 'num' }, tr, fmtI(h.tsamp));
       el('td', { class: 'num' }, tr, h.depth > 0 ? fmt(h.tsamp / h.depth * 10) : '–');
-      el('td', { class: 'num' }, tr, h.sent ? fmtI(h.sent) : '–');
+      el('td', { class: 'num', title: h.extra && h.sent ? t('x.sentLab') : '' }, tr, h.sent ? fmtI(h.sent) : '–');
       el('td', { style: 'white-space:nowrap', title: h.eta ? etaText(h.eta) : '' }, tr, h.status === 'drill' ? (h.plan ? etaShort(h.eta) : t('noPlan')) : '–');
     });
+    const xn = $('xNoteH'); if (xn) { const xs = holes.filter((h) => h.extra); xn.hidden = !xs.length; xn.textContent = xs.length ? t('x.note', xs.map((h) => h.hole).join(', '), fmtDate(DATA_MIN)) : ''; }
     // Жижиг графикууд
     const mh = $('multiples'); mh.innerHTML = '';
     const D = repDay();
     holes.filter((h) => h.depth > 0).forEach((h) => {
       const card = el('div', { class: 'mcard' }, mh);
       const head = el('div', { class: 'mh' }, card);
-      const left = el('div', null, head); el('b', null, left, h.hole); left.appendChild(document.createTextNode(' ')); chip(left, h.status);
+      const left = el('div', null, head); const hb = el('b', null, left, h.hole); if (h.extra) xTag(hb); left.appendChild(document.createTextNode(' ')); chip(left, h.status);
       el('span', null, head, fmt(h.depth) + (h.plan ? ' / ' + fmt(h.plan, 0) : '') + ' ' + t('u.m'));
       const host2 = el('div', { class: 'chart' }, card);
-      const pts = []; let lastD = null;
+      const pts = h.extra ? h.curve.map((p) => p.slice()) : []; let lastD = null;
       h.recs.forEach((r) => { if (r.depth != null && r.date !== lastD) { pts.push([r.date, r.depth]); lastD = r.date; } else if (r.depth != null) pts[pts.length - 1] = [r.date, Math.max(pts[pts.length - 1][1], r.depth)]; });
       const start = h.firstDrill ? addDays(h.firstDrill, -1) : h.first, end = D > h.last ? h.last : D;
       const data = pts.filter((p) => p[0] >= start && p[0] <= end);
       if (data.length < 1) return;
       const W = Math.max(240, card.clientWidth - 24), H = 118, m = { l: 34, r: 8, t: 10, b: 20 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
       const span = Math.max(1, diffDays(start, end));
-      const { top, ticks } = nice(Math.max(h.depth, h.plan || 0) * 1.05, 3);
+      const { top, ticks } = nice(Math.max(h.depth, h.plan || 0, ...data.map((p) => p[1])) * 1.05, 3);
       const x = (d) => m.l + diffDays(start, d) / span * pw, y = (v) => m.t + ph - v / top * ph;
       const svg = S('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': h.hole + ' ' + t('h.curves') }, host2);
       ticks.forEach((v) => {
@@ -1095,7 +1102,7 @@
       const c = statusColor(h.status);
       const line = data.map((p) => x(p[0]).toFixed(1) + ',' + y(p[1]).toFixed(1));
       S('path', { d: 'M' + x(data[0][0]) + ',' + y(0) + 'L' + line.join('L') + 'L' + x(data[data.length - 1][0]) + ',' + y(0) + 'Z', fill: c, 'fill-opacity': 0.1 }, svg);
-      S('path', { d: 'M' + line.join('L'), fill: 'none', stroke: c, 'stroke-width': 2, 'stroke-linejoin': 'round' }, svg);
+      S('path', { d: 'M' + line.join('L'), fill: 'none', stroke: c, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-dasharray': h.extra ? '5 3' : null }, svg);
       const lp = data[data.length - 1];
       S('circle', { cx: x(lp[0]), cy: y(lp[1]), r: 4, fill: c, stroke: '#fff', 'stroke-width': 2 }, svg);
       S('text', { x: m.l, y: H - 5, 'font-size': 10.5, fill: '#5b6670' }, svg, fmtDate(start, 'short'));
@@ -1107,7 +1114,7 @@
         const b = svg.getBoundingClientRect(), sx = (e.clientX - b.left) * (W / b.width);
         let best = data[0]; data.forEach((p) => { if (Math.abs(x(p[0]) - sx) < Math.abs(x(best[0]) - sx)) best = p; });
         cross.setAttribute('x1', x(best[0])); cross.setAttribute('x2', x(best[0])); cross.setAttribute('visibility', 'visible');
-        tipShow(e.clientX, e.clientY, (T) => { tipHead(T, h.hole + ' · ' + fmtDateWd(best[0])); tipRow(T, c, mtr(best[1]), t('col.depth').replace(/, ?(m|м)$/, '')); });
+        tipShow(e.clientX, e.clientY, (T) => { tipHead(T, h.hole + ' · ' + fmtDateWd(best[0])); tipRow(T, c, mtr(best[1]), t('col.depth').replace(/, ?(m|м)$/, '') + (h.extra ? ' (' + t('x.curve') + ')' : '')); });
       });
       hit.addEventListener('pointerleave', () => { cross.setAttribute('visibility', 'hidden'); tipHide(); });
     });
@@ -1689,7 +1696,7 @@
     return { title: t('exp.shipments'), cols: normW([{ t: t('col.date'), type: 'date', w: 0.1 }, { t: t('col.hole'), w: 0.17 }, { t: t('rock'), type: 'int', w: 0.08 }, { t: t('soil'), type: 'int', w: 0.08 }, { t: t('col.note'), w: 0.57 }]), rows };
   }
   function holesTable() {
-    const rows = holesInRange().map((h) => [h.hole, t('status.' + h.status), h.firstDrill || h.first, h.last,
+    const rows = holesInRange().map((h) => [h.hole, t('status.' + h.status) + (h.extra ? ' · ' + t('x.tag') : ''), h.firstDrill || h.first, h.last,
       h.firstDrill ? diffDays(h.firstDrill, h.lastDrill || h.firstDrill) + 1 : null, h.depth, h.plan || null, h.plan ? h.pct : null,
       h.activeDays ? h.depth / h.activeDays : null, h.tsamp, h.depth > 0 ? h.tsamp / h.depth * 10 : null, h.sent || null,
       h.status === 'drill' ? (h.plan ? etaShort(h.eta) : t('noPlan')) : '–']);
@@ -2191,7 +2198,8 @@
   function openPlans() {
     const dlg = $('planDlg'), rowsBox = $('planRows'); rowsBox.innerHTML = '';
     const P = plans(), D = repDay();
-    const holes = [...BY_HOLE.keys()].map((h) => holeInfo(h, D)).filter((h) => h && h.recs.some((r) => r.drillRec && r.hole === h.hole)).sort((a, b) => b.last.localeCompare(a.last));
+    const holes = [...BY_HOLE.keys()].map((h) => holeInfo(h, D)).filter((h) => h && h.recs.some((r) => r.drillRec && r.hole === h.hole))
+      .concat(EXTRA.map((e) => holeInfo(e.hole, D)).filter(Boolean)).sort((a, b) => b.last.localeCompare(a.last));
     holes.forEach((h) => {
       const row = el('div', { class: 'prow' }, rowsBox);
       el('b', null, row, h.hole);
@@ -2203,7 +2211,7 @@
   }
   function savePlans() {
     const local = {};
-    document.querySelectorAll('#planRows input').forEach((inp) => { const v = parseFloat(inp.value); if (isFinite(v) && v > 0 && PLAN_TABLE[inp.dataset.hole] !== v) local[inp.dataset.hole] = v; });
+    document.querySelectorAll('#planRows input').forEach((inp) => { const v = parseFloat(inp.value); if (isFinite(v) && v > 0 && planBase()[inp.dataset.hole] !== v) local[inp.dataset.hole] = v; });
     store.set('plans_v1', local);
     $('planDlg').close(); update();
   }
@@ -2219,7 +2227,7 @@
     tipHide();
     if (!RECS.length) return;
     if (TAB === 'overview') {
-      renderKpis(); renderShiftChart(); renderProgress($('progressChart'), holesInRange()); renderExtraOv(); renderRecs(); renderNotes(); renderSent();
+      renderKpis(); renderShiftChart(); renderProgress($('progressChart'), holesInRange()); renderRecs(); renderNotes(); renderSent();
     } else if (TAB === 'holes') renderHoles();
     else if (TAB === 'prod') renderProd();
     else if (TAB === 'dq') renderDQ();
@@ -2290,8 +2298,11 @@
       PLAN_TABLE = m;
     } catch (e) { /* төлөвлөгөөний хүснэгт уншигдсангүй */ }
   }
-  // Өдөр тутмын мэдээнд огт ороогүй боловч дээжийн бүртгэлтэй цооногууд (жишээ нь мэдээ бөглөж эхлэхээс өмнө өрөмдсөн)
+  // Өдөр тутмын мэдээнд огт ороогүй боловч дээжийн бүртгэлтэй цооногууд (жишээ нь мэдээ бөглөж эхлэхээс өмнө өрөмдсөн),
+  // мөн бүх цооногийн хөтөлбөрийн төлөвлөсөн гүн. Аль нэг эх сурвалж уншигдахгүй бол түүнийг алгасна.
   async function loadExtra() {
+    const lc = (o) => { const r = {}; Object.keys(o || {}).forEach((k) => { r[k.toLowerCase()] = o[k]; }); return r; };
+    const m = {};
     try {
       const stats = JSON.stringify([
         { statisticType: 'count', onStatisticField: 'objectid', outStatisticFieldName: 'n' },
@@ -2304,38 +2315,54 @@
         q("hole_id = 'other' AND hole_id_other IS NOT NULL", 'hole_id_other').catch(() => ({}))
       ]);
       if (a.error) throw new Error(a.error.message);
-      const lc = (o) => { const r = {}; Object.keys(o || {}).forEach((k) => { r[k.toLowerCase()] = o[k]; }); return r; };
-      const m = {};
       [].concat(a.features || [], (b && !b.error && b.features) || []).forEach((f) => {
         const x = lc(f.attributes); const h = normHole(x.hole_id && x.hole_id !== 'other' ? x.hole_id : x.hole_id_other);
         if (!h || BY_HOLE.has(h)) return;
-        const e = m[h] || (m[h] = { hole: h, n: 0, d1: Infinity, d2: 0, dmax: null, plan: null, done: null, pst: '' });
+        const e = m[h] || (m[h] = { hole: h, n: 0, d1: Infinity, d2: 0, dmax: null, done: null, pst: '', lab: 0, curve: [] });
         e.n += +x.n || 0;
         if (x.d1 != null) e.d1 = Math.min(e.d1, +x.d1);
         if (x.d2 != null) e.d2 = Math.max(e.d2, +x.d2);
         if (x.dmax != null && isFinite(+x.dmax)) e.dmax = Math.max(e.dmax || 0, +x.dmax);
       });
-      const holes = Object.keys(m);
-      if (holes.length) {
-        const inList = holes.map((h) => "'" + h + "'").join(',');
-        await Promise.all((CONFIG.programs || []).map((pg) => API.query(pg.url, { where: 'Label IN (' + inList + ')', outFields: ['Label', pg.plan, pg.done, pg.st].filter(Boolean).join(','), returnGeometry: false }).then((d) => {
-          (d.features || []).forEach((f) => {
-            const x = f.attributes || {}; const e = m[normHole(x.Label)]; if (!e) return;
-            const pl = parseFloat(x[pg.plan]), dn = pg.done ? parseFloat(x[pg.done]) : NaN;
-            if (e.plan == null && pl > 0) e.plan = pl;
-            if (e.done == null && dn > 0) e.done = dn;
-            if (!e.pst && x[pg.st]) e.pst = String(x[pg.st]).trim();
-          });
-        }).catch(() => {})));
-      }
-      EXTRA = holes.map((h) => { const e = m[h]; e.from = isFinite(e.d1) ? ubDate(e.d1) : null; e.to = e.d2 ? ubDate(e.d2) : e.from; e.plan = plans()[h] || e.plan; return e; })
-        .sort((x, y) => String(x.from).localeCompare(String(y.from)) || x.hole.localeCompare(y.hole));
-    } catch (e) { EXTRA = []; }
-  }
-  function progStatus(s) {
-    const v = String(s || '').trim(); if (!v) return '–';
-    const k = /^plan/i.test(v) ? 'plan' : /^work/i.test(v) ? 'wo' : /^dril/i.test(v) ? 'drill' : /^(comp|done|finish)/i.test(v) ? 'done' : /^lab/i.test(v) ? 'lab' : /^(rej|canc)/i.test(v) ? 'rej' : null;
-    return k ? t('pst.' + k) : v;
+    } catch (e) { /* дээжийн бүртгэл уншигдсангүй */ }
+    const holes = Object.keys(m);
+    const tasks = [];
+    // Хөтөлбөр: бүх цооногийн төлөвлөсөн гүн (өдөр тутмын мэдээтэй цооногт ч), мэдээгүй цооногийн гүйцэтгэсэн гүн, төлөв
+    const prog = {};
+    (CONFIG.programs || []).forEach((pg, pi) => tasks.push(queryAll(pg.url, { outFields: ['Label', pg.plan, pg.done, pg.st].filter(Boolean).join(','), orderByFields: '' }).then((rows) => {
+      rows.forEach((x) => {
+        const h = normHole(x.Label); if (!h) return;
+        const pl = parseFloat(x[pg.plan]), dn = pg.done ? parseFloat(x[pg.done]) : NaN;
+        const o = prog[h] || (prog[h] = {});
+        if (pl > 0 && (o.pi == null || pi < o.pi)) { o.plan = pl; o.pi = pi; }
+        if (dn > 0 && o.done == null) o.done = dn;
+        if (x[pg.st] && !o.pst) o.pst = String(x[pg.st]).trim();
+      });
+    }).catch(() => {})));
+    if (holes.length) {
+      const inList = holes.map((h) => "'" + h + "'").join(',');
+      // Дээжийн гүнээр гүний өсөлтийн доод хязгаар: тухайн өдөр хүртэл бүртгэсэн хамгийн гүн дээж
+      tasks.push(queryAll(CONFIG.rockUrl, { where: 'hole_id IN (' + inList + ')', outFields: 'hole_id,CreationDate,_from' }).then((rows) => {
+        const by = {};
+        rows.forEach((x) => { const h = normHole(x.hole_id); const v = parseFloat(x._from); if (!m[h] || !isFinite(v) || x.CreationDate == null) return; const d = ubDate(x.CreationDate); const o = by[h] || (by[h] = {}); o[d] = Math.max(o[d] || 0, v); });
+        Object.keys(by).forEach((h) => {
+          let run = 0; const pts = [];
+          Object.keys(by[h]).sort().forEach((d) => { if (by[h][d] > run) { run = by[h][d]; pts.push([d, run]); } });
+          m[h].curve = pts; if (pts.length) m[h].lastDrill = pts[pts.length - 1][0];
+        });
+      }).catch(() => {}));
+      // Лабораторид хүлээн авсан дээж
+      if (CONFIG.labRecvUrl) tasks.push(API.query(CONFIG.labRecvUrl, { where: 'hole_id IN (' + inList + ')', groupByFieldsForStatistics: 'hole_id', outStatistics: JSON.stringify([{ statisticType: 'count', onStatisticField: 'objectid', outStatisticFieldName: 'n' }]), returnGeometry: false }).then((d) => {
+        (d.features || []).forEach((f) => { const x = lc(f.attributes); const h = normHole(x.hole_id); if (m[h]) m[h].lab += +x.n || 0; });
+      }).catch(() => {}));
+    }
+    await Promise.all(tasks);
+    const pp = {}; Object.keys(prog).forEach((h) => { if (prog[h].plan) pp[h] = prog[h].plan; });
+    PROG_PLAN = pp;
+    holes.forEach((h) => { const o = prog[h]; if (o) { m[h].done = o.done != null ? o.done : null; m[h].pst = o.pst || ''; } });
+    EXTRA = holes.map((h) => { const e = m[h]; e.from = isFinite(e.d1) ? ubDate(e.d1) : null; e.to = e.d2 ? ubDate(e.d2) : e.from; return e; })
+      .sort((x, y) => String(x.from).localeCompare(String(y.from)) || x.hole.localeCompare(y.hole));
+    EXTRA_MAP = new Map(EXTRA.map((e) => [e.hole, e]));
   }
   function ingest(attrs) {
     RECS = attrs.map(parseRecord).filter((r) => r.date).sort((a, b) => a.date.localeCompare(b.date) || a.oid - b.oid);

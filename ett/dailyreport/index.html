@@ -80,10 +80,8 @@ main.busy{opacity:.55;transition:opacity .2s}
 .card h2 small{font-weight:500;color:var(--ink-2);font-size:13px}
 .card .hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .card .note{font-size:12px;color:var(--ink-3);margin-top:6px}
-.card .note.xov{margin-top:8px;padding:7px 10px;border-radius:8px;background:#fff7e6;border:1px solid #f3dfb3;color:#6b5320;font-size:12.5px}
-.card .note.xov a{color:#7a4f00;font-weight:600}
-.xcard{border-color:#f3dfb3}
-.xcard .hd h2 span{color:#6b5320}
+.xtag{display:inline-block;margin-left:6px;padding:0 6px;border-radius:9px;background:#eef1f4;color:#5b6670;font:500 10.5px/17px var(--font);vertical-align:1px;white-space:nowrap;cursor:help}
+.mcard .mh .xtag{margin-left:4px}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--ink-2);align-items:center}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .legend i.ln{height:2px;width:14px;border-radius:1px;vertical-align:3px}
@@ -404,7 +402,6 @@ dialog#expDlg::backdrop{background:rgba(8,28,41,.5)}
           <div class="hd"><h2><span data-i18n="c.progress">Цооногийн явц</span> <small data-i18n="c.progressSub">· одоогийн ба төлөвлөсөн гүн</small></h2>
             <div class="legend" id="statusLegend"></div></div>
           <div class="chart" id="progressChart"></div>
-          <div class="note xov" id="xOv" hidden></div>
         </div>
       </div>
       <!-- Өдөр тутмын мэдээ (графикийн доор) -->
@@ -440,12 +437,8 @@ dialog#expDlg::backdrop{background:rgba(8,28,41,.5)}
         <div class="hd"><h2 data-i18n="h.table">Цооногийн дэлгэрэнгүй</h2>
           <button class="btn noprint" type="button" id="planBtn2" data-i18n="plan.edit">Төлөвлөсөн гүн</button></div>
         <div class="tblwrap" id="holeTbl"></div>
+        <div class="note" id="xNoteH" hidden></div>
         <div class="note" data-i18n="h.etaNote">Дуусах таамаг: сүүлийн 7 хоногийн дундаж хурдаар үлдсэн гүнийг өрөмдөх хугацаа.</div>
-      </div>
-      <div class="card mt xcard" id="xCard" hidden>
-        <div class="hd"><h2><span data-i18n="x.title">Өдөр тутмын мэдээнд ороогүй цооног</span> <small id="xSub"></small></h2></div>
-        <div class="tblwrap" id="xTbl"></div>
-        <div class="note" id="xNote"></div>
       </div>
       <div class="card mt">
         <div class="hd"><h2><span data-i18n="h.curves">Гүний өсөлт</span> <small data-i18n="h.curvesSub">· цооног бүрийн нийт гүн хугацаагаар</small></h2></div>
@@ -551,7 +544,7 @@ dialog#expDlg::backdrop{background:rgba(8,28,41,.5)}
 
 <script src="../shared/tools.js?v=20261128a"></script>
 <script src="../shared/ett.js?v=20261129a"></script>
-<script src="app.js?v=20261129d"></script>
+<script src="app.js?v=20261129e"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'dailyreport', base: '../' }); DR.boot();</script>
 </body>
