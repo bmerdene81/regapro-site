@@ -239,14 +239,18 @@ window.V3 = (function () {
     L_COLLAR.definitionExpression = w;
     L_TRACE.definitionExpression = w + ($('lyPlan').checked ? '' : " AND kind <> 'plan'");
   }
+  // Бүх цооногийг багтаасан камер: төвөөс өнцгөөр, хүрээний өргөн ба гүнээр зай тооцно
   function frameAll(tilt) {
     const vh = visibleHoles().filter((h) => h.lon != null); if (!vh.length || !VIEW) return;
     const xs = vh.map((h) => h.lon), ys = vh.map((h) => h.lat);
-    const pad = 0.004, maxD = Math.max(...vh.map((h) => Math.max(h.drilled || 0, h.planned || 0)), 300);
-    const zs = vh.map((h) => h.gz || 0);
-    const [, , , , , , , , , Point] = ESRI;
-    const tgt = [new Point({ x: Math.min(...xs) - pad, y: Math.min(...ys) - pad, z: Math.min(...zs) - maxD, spatialReference: { wkid: 4326 } }), new Point({ x: Math.max(...xs) + pad, y: Math.max(...ys) + pad, z: Math.max(...zs), spatialReference: { wkid: 4326 } })];
-    return VIEW.goTo({ target: tgt, tilt: tilt == null ? 62 : tilt, heading: tilt === 0 ? 0 : VIEW.camera.heading }, { duration: 1400 }).catch(() => {});
+    const cLon = (Math.min(...xs) + Math.max(...xs)) / 2, cLat = (Math.min(...ys) + Math.max(...ys)) / 2, kx = 111320 * Math.cos(cLat * Math.PI / 180);
+    const W = Math.max((Math.max(...xs) - Math.min(...xs)) * kx, (Math.max(...ys) - Math.min(...ys)) * 111320, 600);
+    const top = Math.max(...vh.map((h) => h.gz || 0)), bot = Math.min(...vh.map((h) => (h.gz || 0) - Math.max(h.drilled || 0, h.planned || 0)));
+    const T = tilt == null ? 60 : tilt, H = T === 0 ? 0 : VIEW.camera.heading, cz = T > 70 ? (top + bot) / 2 : top - (top - bot) * 0.25;
+    const D = Math.max(W * 0.95, T > 70 ? (top - bot) * 1.9 : 0), tr = T * Math.PI / 180, hr = H * Math.PI / 180;
+    const dh = D * Math.sin(tr), dz = D * Math.cos(tr);
+    const pos = { x: cLon - dh * Math.sin(hr) / kx, y: cLat - dh * Math.cos(hr) / 111320, z: cz + dz, spatialReference: { wkid: 4326 } };
+    return VIEW.goTo({ position: pos, heading: H, tilt: T }, { duration: 1400 }).catch(() => {});
   }
   function flyTo(h) {
     if (!VIEW || h.lon == null) return;
