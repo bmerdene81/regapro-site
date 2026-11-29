@@ -227,7 +227,8 @@ dialog#photoDlg::backdrop{background:rgba(4,12,18,.8)}
 .rtbl td.num{font-weight:600}
 .rtbl td.miss{color:#b3261e}
 .rtbl tr.ship td{background:#f3fbf8}
-.rtbl tr.totrow td{background:#eef4ef;font-weight:700;border-bottom:2px solid #cfe5cf}
+.rtbl tr.totrow td{background:#eef4ef;font-weight:700;border-top:2px solid #cfe5cf;border-bottom:0}
+.rtbl tfoot tr.totrow td{position:sticky;bottom:0;z-index:1;box-shadow:0 -2px 0 #cfe5cf}
 .rtbl .clamp{max-width:420px}
 .sortb{border:0;background:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;padding:0;white-space:normal;text-align:inherit;line-height:1.25}
 .rtbl th.num .sortb{text-align:right}
@@ -538,7 +539,7 @@ dialog#expDlg::backdrop{background:rgba(8,28,41,.5)}
 
 <script src="../shared/tools.js?v=20261128a"></script>
 <script src="../shared/ett.js?v=20261129a"></script>
-<script src="app.js?v=20261129a"></script>
+<script src="app.js?v=20261129b"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'dailyreport', base: '../' }); DR.boot();</script>
 </body>

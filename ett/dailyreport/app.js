@@ -1446,8 +1446,8 @@
       b.addEventListener('click', () => { if (REC.key === c.k) REC.dir = -REC.dir; else { REC.key = c.k; REC.dir = c.k === 'hole' ? 1 : -1; } renderRecs(); });
     });
     const body = el('tbody', null, tb);
-    // Нийт мөр
-    const tot = el('tr', { class: 'totrow' }, body);
+    // Нийт мөр — хүснэгтийн хамгийн доор (tfoot), гүйлгэхэд доод талдаа харагдсаар байна
+    const tot = el('tr', { class: 'totrow' }, el('tfoot', null, tb));
     el('td', { colspan: 2 }, tot, t('r.total', fmtI(rows.length)));
     el('td', { class: 'num' }, tot, '');
     el('td', { class: 'num' }, tot, fmt(sumM));
