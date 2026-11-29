@@ -20,6 +20,12 @@
     rockUrl: 'https://services6.arcgis.com/kXYSrbCkSfymtsXt/arcgis/rest/services/service_e2a62e28a59f48c0a380402e682d994d/FeatureServer/1',
     // Сонголттой: төлөвлөсөн гүнгийн hosted table (талбар: hole_id, planned_depth). Хоосон бол хөтчийн хадгалалтыг ашиглана.
     planTableUrl: '',
+    // Өрөмдлөгийн хөтөлбөр — өдөр тутмын мэдээгүй цооногийн төлөвлөсөн/гүйцэтгэсэн гүн, төлөвт ашиглана (уншигдахгүй бол алгасна)
+    programs: [
+      { url: 'https://services6.arcgis.com/kXYSrbCkSfymtsXt/arcgis/rest/services/GT_planned/FeatureServer/0', plan: 'Planned_Depth', done: 'Completed_Depth', st: 'GT_status' },
+      { url: 'https://services6.arcgis.com/kXYSrbCkSfymtsXt/arcgis/rest/services/Aug_2026/FeatureServer/0', plan: 'PLANNED_DE', done: null, st: 'GT_status' },
+      { url: 'https://services6.arcgis.com/kXYSrbCkSfymtsXt/arcgis/rest/services/july_2026_Phase2/FeatureServer/0', plan: 'Final_Dept', done: null, st: 'GT_status' }
+    ],
     tzOffsetH: 8,            // Улаанбаатар (UTC+8)
     defaultDays: 30,
     refreshMin: 5,
@@ -89,6 +95,14 @@
       'dq.nullM': 'Өрөмдсөн метр хоосон', 'dq.nullM.why': 'Өрөмдлөгийн мэдээнд өдөрт өрөмдсөн метрийг бөглөөгүй (0 ч биш).',
       'dq.soil': 'Хөрсний дээжийн бүртгэл', 'dq.soil.why': 'Хөрсний дээжийг чулуулгийн талбарт бүртгэсэн, эсвэл тэмдэглэлд дурдсан ч хөрсний талбар хоосон. Тайланд хөрс гэж тооцсон.',
       'dq.sentOver': 'Илгээсэн дээж авснаасаа их', 'dq.sentOver.why': 'Тээврийн мэдээнүүдийн нийлбэр тухайн цооногт авсан нийт дээжээс их. Олон цооногийн дээжийг нэг бичлэгт оруулсан байж болно.',
+      'x.title': 'Өдөр тутмын мэдээнд ороогүй цооног', 'x.sub': '· {0} цооног',
+      'x.note': 'Эдгээр цооногоос дээж авсан боловч өдөр тутмын мэдээ бөглөгдөөгүй тул тайлангийн тоо, графикт ороогүй. Мэдээллийг дээжийн бүртгэл, өрөмдлөгийн хөтөлбөрөөс харуулав. Өдөр тутмын мэдээ {0}-ний өдрөөс эхэлсэн.',
+      'x.ov': 'Өдөр тутмын мэдээнд ороогүй {0} цооног бий: {1}.', 'x.ovLink': 'Дэлгэрэнгүй',
+      'xc.period': 'Дээж бүртгэсэн хугацаа', 'xc.dmax': 'Хамгийн гүн дээж, м', 'xc.done': 'Гүйцэтгэсэн гүн, м', 'xc.plan': 'Төлөвлөсөн гүн, м', 'xc.n': 'Дээж, ш', 'xc.pst': 'Хөтөлбөрийн төлөв', 'xc.why': 'Шалтгаан',
+      'xw.before': 'Мэдээ эхлэхээс өмнө өрөмдсөн', 'xw.none': 'Мэдээ бөглөгдөөгүй',
+      'pst.plan': 'Төлөвлөсөн', 'pst.wo': 'Ажлын захиалга', 'pst.drill': 'Өрөмдөж байна', 'pst.done': 'Дууссан', 'pst.lab': 'Лабораторид', 'pst.rej': 'Цуцалсан',
+      'dq.noDaily': 'Өдөр тутмын мэдээгүй цооног', 'dq.noDaily.why': 'Rock Sampling маягтад дээж бүртгэгдсэн боловч өдөр тутмын мэдээнд энэ цооног огт байхгүй. Өрөмдлөгийн мэдээг нөхөж оруулах эсэхийг шийднэ үү.',
+      'm.noDaily': 'Дээж {0} ш ({1}), хамгийн гүн дээж {2}',
       'dq.rockLog': 'Rock Sampling бүртгэлтэй тулгалт', 'dq.rockLog.why': 'Өдөр тутмын мэдээний нийт дээж Rock Sampling маягтад бүртгэсэн дээжийн тоотой таарахгүй байна. Rock Sampling-ийг сүүлийн мэдээний дараа өдрийн 12:00 хүртэлх бүртгэлээр тоолсон.',
       'dq.late': 'Хоцорч оруулсан мэдээ', 'dq.late.why': 'Тайлангийн өдрөөс 2-оос дээш хоногийн дараа оруулсан мэдээ.',
       'm.depthDrop': '{0} м → {1} м', 'm.seq': 'Байх ёстой {0}, бичигдсэн {1} (өмнөх {2} + {3})', 'm.dup': '{0} бичлэг',
@@ -179,6 +193,14 @@
       'dq.nullM': 'Metres left blank', 'dq.nullM.why': 'A drilling report with the metres-drilled field left empty (not even 0).',
       'dq.soil': 'Soil sample recording', 'dq.soil.why': 'Soil samples were recorded in the rock field, or the note mentions soil samples while the soil field is empty. Counted as soil in this report.',
       'dq.sentOver': 'More samples sent than taken', 'dq.sentOver.why': 'Shipments recorded for the hole add up to more than its total samples. Samples of several holes may be in one record.',
+      'x.title': 'Holes missing from the daily report', 'x.sub': '· {0} holes',
+      'x.note': 'Samples were taken from these holes but no daily report was filed, so they are not counted in this report\'s figures or charts. Details come from the sample log and the drilling programme. Daily reporting started on {0}.',
+      'x.ov': '{0} holes are missing from the daily report: {1}.', 'x.ovLink': 'Details',
+      'xc.period': 'Samples logged', 'xc.dmax': 'Deepest sample, m', 'xc.done': 'Completed depth, m', 'xc.plan': 'Planned depth, m', 'xc.n': 'Samples', 'xc.pst': 'Programme status', 'xc.why': 'Reason',
+      'xw.before': 'Drilled before daily reporting began', 'xw.none': 'No daily report filed',
+      'pst.plan': 'Planned', 'pst.wo': 'Work order', 'pst.drill': 'Drilling', 'pst.done': 'Completed', 'pst.lab': 'At lab', 'pst.rej': 'Rejected',
+      'dq.noDaily': 'Holes with no daily report', 'dq.noDaily.why': 'Samples are logged in the Rock Sampling form, but this hole never appears in the daily report. Decide whether the drilling records should be back-filled.',
+      'm.noDaily': '{0} samples ({1}), deepest sample {2}',
       'dq.rockLog': 'Check against Rock Sampling log', 'dq.rockLog.why': 'Total samples in the daily report differ from the number of samples logged in the Rock Sampling form (counted up to 12:00 on the day after the latest report).',
       'dq.late': 'Late entries', 'dq.late.why': 'Reports entered more than 2 days after the report date.',
       'm.depthDrop': '{0} m → {1} m', 'm.seq': 'Expected {0}, recorded {1} (previous {2} + {3})', 'm.dup': '{0} records',
@@ -377,6 +399,7 @@
      --------------------------------------------------------------- */
   let RECS = [], BY_HOLE = new Map(), DATA_MAX = null, DATA_MIN = null;
   let ROCK = null, ROCK_ERR = false, PLAN_TABLE = {}, LAST_LOAD = null;
+  let EXTRA = [];   // өдөр тутмын мэдээгүй боловч дээж авсан цооногууд
   let ATT = new Map(), ATT_READY = false, ATT_ERR = '';
   const BLOBS = new Map();
   const F = { from: null, to: null, preset: String(CONFIG.defaultDays), repDay: null, exHoles: new Set(), exTypes: new Set(), day: true, night: true };
@@ -466,6 +489,37 @@
       depth, tsamp, sent, ships, plan, status, closed, rate, eta, activeDays,
       pct: plan ? depth / plan : null, lastNote, recs: all
     };
+  }
+  const xPeriod = (e) => !e.from ? '–' : e.from === e.to ? fmtDate(e.from) : fmtDate(e.from) + ' – ' + fmtDate(e.to);
+  const xWhy = (e) => (DATA_MIN && e.from && e.from < DATA_MIN) ? t('xw.before') : t('xw.none');
+  function renderExtra() {
+    const card = $('xCard'); if (!card) return;
+    card.hidden = !EXTRA.length; if (!EXTRA.length) return;
+    $('xSub').textContent = t('x.sub', EXTRA.length);
+    const host = $('xTbl'); host.innerHTML = '';
+    const tb = el('table', { class: 'tbl wrap' }, host);
+    const hr = el('tr', null, el('thead', null, tb));
+    [['col.hole'], ['xc.why'], ['xc.period'], ['xc.dmax', 'num'], ['xc.done', 'num'], ['xc.plan', 'num'], ['xc.n', 'num'], ['xc.pst']].forEach(([k, c]) => el('th', { class: c || null }, hr, t(k)));
+    const body = el('tbody', null, tb);
+    EXTRA.forEach((e) => {
+      const tr = el('tr', null, body);
+      el('td', { class: 'hole' }, tr, e.hole);
+      el('td', null, tr, xWhy(e));
+      el('td', { style: 'white-space:nowrap' }, tr, xPeriod(e));
+      el('td', { class: 'num', style: 'font-weight:600' }, tr, e.dmax != null ? fmt(e.dmax) : '–');
+      el('td', { class: 'num' }, tr, e.done != null ? fmt(e.done) : '–');
+      el('td', { class: 'num' }, tr, e.plan ? fmt(e.plan, 0) : '–');
+      el('td', { class: 'num' }, tr, fmtI(e.n));
+      el('td', null, tr, progStatus(e.pst));
+    });
+    $('xNote').textContent = t('x.note', fmtDate(DATA_MIN));
+  }
+  function renderExtraOv() {
+    const box = $('xOv'); if (!box) return;
+    box.innerHTML = ''; box.hidden = !EXTRA.length; if (!EXTRA.length) return;
+    box.appendChild(document.createTextNode(t('x.ov', EXTRA.length, EXTRA.map((e) => e.hole).join(', ')) + ' '));
+    const a = el('a', { href: '#holes' }, box, t('x.ovLink'));
+    a.addEventListener('click', (ev) => { ev.preventDefault(); setTab('holes'); setTimeout(() => { const c = $('xCard'); if (c && !c.hidden) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); });
   }
   const STATUS_ORDER = { drill: 0, prep: 1, done: 2, lab: 3 };
   function holesInRange() {
@@ -980,6 +1034,7 @@
      2. ЦООНОГИЙН ЯВЦ
      --------------------------------------------------------------- */
   function renderHoles() {
+    renderExtra();
     const holes = holesInRange();
     const host = $('holeTbl'); host.innerHTML = '';
     if (!holes.length) { el('div', { class: 'empty' }, host, t('noData')); $('multiples').innerHTML = ''; return; }
@@ -1356,6 +1411,8 @@
       // Rock Sampling
       if (ROCK && info && info.tsamp > 0 && ROCK[h] != null && ROCK[h] !== info.tsamp) add('rockLog', 'warning', { r: { hole: h, date: info.last, oid: null }, msg: t('m.rock', fmtI(info.tsamp), fmtI(ROCK[h])) });
     });
+    // Өдөр тутмын мэдээнд огт ороогүй, дээжийн бүртгэлтэй цооног
+    EXTRA.forEach((e) => add('noDaily', 'info', { r: { hole: e.hole, date: e.to || DATA_MIN, oid: null }, msg: t('m.noDaily', fmtI(e.n), xPeriod(e), e.dmax != null ? mtr(e.dmax) : '–') + ' · ' + xWhy(e) }));
     return SEV_ORDER.flatMap((s) => Object.values(out).filter((c) => c.sev === s)).map((c) => { c.rows.sort((a, b) => b.r.date.localeCompare(a.r.date)); return c; });
   }
   function editUrl(oid) { return `https://survey123.arcgis.com/share/${CONFIG.surveyItemId}?mode=edit&objectId=${oid}`; }
@@ -2162,7 +2219,7 @@
     tipHide();
     if (!RECS.length) return;
     if (TAB === 'overview') {
-      renderKpis(); renderShiftChart(); renderProgress($('progressChart'), holesInRange()); renderRecs(); renderNotes(); renderSent();
+      renderKpis(); renderShiftChart(); renderProgress($('progressChart'), holesInRange()); renderExtraOv(); renderRecs(); renderNotes(); renderSent();
     } else if (TAB === 'holes') renderHoles();
     else if (TAB === 'prod') renderProd();
     else if (TAB === 'dq') renderDQ();
@@ -2233,6 +2290,53 @@
       PLAN_TABLE = m;
     } catch (e) { /* төлөвлөгөөний хүснэгт уншигдсангүй */ }
   }
+  // Өдөр тутмын мэдээнд огт ороогүй боловч дээжийн бүртгэлтэй цооногууд (жишээ нь мэдээ бөглөж эхлэхээс өмнө өрөмдсөн)
+  async function loadExtra() {
+    try {
+      const stats = JSON.stringify([
+        { statisticType: 'count', onStatisticField: 'objectid', outStatisticFieldName: 'n' },
+        { statisticType: 'min', onStatisticField: 'CreationDate', outStatisticFieldName: 'd1' },
+        { statisticType: 'max', onStatisticField: 'CreationDate', outStatisticFieldName: 'd2' },
+        { statisticType: 'max', onStatisticField: '_from', outStatisticFieldName: 'dmax' }]);
+      const q = (where, by) => API.query(CONFIG.rockUrl, { where, groupByFieldsForStatistics: by, outStatistics: stats, returnGeometry: false });
+      const [a, b] = await Promise.all([
+        q("hole_id IS NOT NULL AND hole_id <> 'other'", 'hole_id'),
+        q("hole_id = 'other' AND hole_id_other IS NOT NULL", 'hole_id_other').catch(() => ({}))
+      ]);
+      if (a.error) throw new Error(a.error.message);
+      const lc = (o) => { const r = {}; Object.keys(o || {}).forEach((k) => { r[k.toLowerCase()] = o[k]; }); return r; };
+      const m = {};
+      [].concat(a.features || [], (b && !b.error && b.features) || []).forEach((f) => {
+        const x = lc(f.attributes); const h = normHole(x.hole_id && x.hole_id !== 'other' ? x.hole_id : x.hole_id_other);
+        if (!h || BY_HOLE.has(h)) return;
+        const e = m[h] || (m[h] = { hole: h, n: 0, d1: Infinity, d2: 0, dmax: null, plan: null, done: null, pst: '' });
+        e.n += +x.n || 0;
+        if (x.d1 != null) e.d1 = Math.min(e.d1, +x.d1);
+        if (x.d2 != null) e.d2 = Math.max(e.d2, +x.d2);
+        if (x.dmax != null && isFinite(+x.dmax)) e.dmax = Math.max(e.dmax || 0, +x.dmax);
+      });
+      const holes = Object.keys(m);
+      if (holes.length) {
+        const inList = holes.map((h) => "'" + h + "'").join(',');
+        await Promise.all((CONFIG.programs || []).map((pg) => API.query(pg.url, { where: 'Label IN (' + inList + ')', outFields: ['Label', pg.plan, pg.done, pg.st].filter(Boolean).join(','), returnGeometry: false }).then((d) => {
+          (d.features || []).forEach((f) => {
+            const x = f.attributes || {}; const e = m[normHole(x.Label)]; if (!e) return;
+            const pl = parseFloat(x[pg.plan]), dn = pg.done ? parseFloat(x[pg.done]) : NaN;
+            if (e.plan == null && pl > 0) e.plan = pl;
+            if (e.done == null && dn > 0) e.done = dn;
+            if (!e.pst && x[pg.st]) e.pst = String(x[pg.st]).trim();
+          });
+        }).catch(() => {})));
+      }
+      EXTRA = holes.map((h) => { const e = m[h]; e.from = isFinite(e.d1) ? ubDate(e.d1) : null; e.to = e.d2 ? ubDate(e.d2) : e.from; e.plan = plans()[h] || e.plan; return e; })
+        .sort((x, y) => String(x.from).localeCompare(String(y.from)) || x.hole.localeCompare(y.hole));
+    } catch (e) { EXTRA = []; }
+  }
+  function progStatus(s) {
+    const v = String(s || '').trim(); if (!v) return '–';
+    const k = /^plan/i.test(v) ? 'plan' : /^work/i.test(v) ? 'wo' : /^dril/i.test(v) ? 'drill' : /^(comp|done|finish)/i.test(v) ? 'done' : /^lab/i.test(v) ? 'lab' : /^(rej|canc)/i.test(v) ? 'rej' : null;
+    return k ? t('pst.' + k) : v;
+  }
   function ingest(attrs) {
     RECS = attrs.map(parseRecord).filter((r) => r.date).sort((a, b) => a.date.localeCompare(b.date) || a.oid - b.oid);
     BY_HOLE = new Map();
@@ -2254,6 +2358,7 @@
       showError('');
       afterLoad();
       loadAttachments().then(() => { if (TAB === 'overview' || TAB === 'dq') renderTab(); });
+      loadExtra().then(() => { if (TAB !== 'prod') renderTab(); });
     } catch (e) {
       showError(t('err.load', (e && e.message) || e));
     } finally {
@@ -2327,7 +2432,7 @@
     if (window.DR_FIXTURE) {
       const fx = window.DR_FIXTURE;
       API = {
-        query: () => Promise.reject(new Error('fixture')),
+        query: (url, q) => { const r = typeof fx.query === 'function' ? fx.query(url, q) : null; return r ? Promise.resolve(r) : Promise.reject(new Error('fixture')); },
         get: (url) => {
           if (/queryAttachments$/.test(url)) return Promise.resolve({ attachmentGroups: Object.keys(fx.attachments || {}).map((oid) => ({ parentObjectId: +oid, attachmentInfos: fx.attachments[oid] })) });
           return Promise.reject(new Error('fixture'));
@@ -2338,6 +2443,7 @@
       USER = fx.user || ''; if (USER) { $('userBtn').hidden = false; $('userBtn').textContent = USER + ' · ' + t('signout'); }
       ingest(fx.daily); setPreset(String(CONFIG.defaultDays)); afterLoad(); setAdmin(fx.admin !== false);
       loadAttachments().then(() => renderTab());
+      loadExtra().then(() => renderTab());
       return;
     }
     if (typeof window.require !== 'function') { showError(t('err.lib')); return; }
