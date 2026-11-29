@@ -27,6 +27,11 @@
 .leaflet-tooltip.hlabel.sel{background:#ffeb3b;color:#0c2131}
 .leaflet-tooltip.hlabel:before{display:none}
 .mapbox .leaflet-control-attribution{font-size:10px;background:rgba(255,255,255,.7)}
+.minimap{height:200px;border-radius:9px;overflow:hidden;margin:10px 0 2px;background:#0c2131;font-family:var(--font)}
+.minimap.leaflet-container{background:#0c2131}
+.minimap .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.6);padding:0 3px}
+.minimap .leaflet-control-zoom a{width:24px;height:24px;line-height:24px;font-size:15px}
+.minimap .leaflet-interactive{cursor:pointer}
 .mapbox .mapmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#cfe0ec;font-size:13px;text-align:center;padding:20px}
 .maplg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--ink-2);margin-top:8px}
 .maplg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
@@ -115,11 +120,15 @@
 .lghd{position:sticky;top:0;z-index:2;background:#fff}
 .lgs svg{display:block}
 .lgs svg.lgb{cursor:crosshair}
-.lglg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--ink-2);margin-top:8px;align-items:center}
+.lglg{display:flex;flex-wrap:wrap;gap:10px 26px;margin:0 0 8px;padding:10px 14px;border:1px solid #e4e9ee;border-radius:10px;background:#fbfcfd;font-size:12px;color:var(--ink-2)}
 .lglg[hidden]{display:none}
-.lglg svg{vertical-align:-2px;margin-right:4px;outline:1px solid rgba(0,0,0,.25)}
-.lglg b{font-weight:600;color:var(--ink);margin-right:3px}
-.lglg .sw{display:inline-block;width:14px;height:10px;border:1px solid transparent;margin-right:5px;vertical-align:-1px;border-radius:2px}
+.lglg .lgg.wide{flex:1 1 100%}
+.lglg h4{margin:0 0 6px;font:700 10.5px/1.2 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.lglg .lgi{display:flex;flex-wrap:wrap;gap:5px 14px}
+.lglg .it{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.lglg .it b{font-weight:700;color:var(--ink)}
+.lglg svg.swv{flex:none;display:block}
+.vbar #lgLeg[aria-pressed="true"]{background:#eef4f8;border-color:#9fb3c4}
 .fnote{font-size:12px;color:var(--ink-2);margin-top:8px}
 .fnote button{background:none;border:0;padding:0;color:var(--navy-700);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
 @media (max-width:1280px){.pv{grid-template-columns:230px minmax(0,1fr)}.pv .info{grid-column:1 / -1}}
@@ -237,12 +246,12 @@
             <h2 id="pvTitle">–</h2>
             <span id="pvMeta" class="hint" style="margin:0"></span>
             <div class="seg" id="pvMode" role="group" aria-label="Лог / PDF"><button type="button" data-v="log" aria-pressed="true" data-i18n="lg.log">Лог</button><button type="button" data-v="pdf" aria-pressed="false" data-i18n="lg.pdf">PDF</button></div>
-            <span class="vgrp" id="pvLogActs"><button type="button" id="lgOut" data-i18n-title="lg.zoomOut">−</button><span id="lgScale"></span><button type="button" id="lgIn" data-i18n-title="lg.zoomIn">+</button><button type="button" id="lgFit" data-i18n="lg.fit">Бүтнээр</button></span>
+            <span class="vgrp" id="pvLogActs"><button type="button" id="lgOut" data-i18n-title="lg.zoomOut">−</button><span id="lgScale"></span><button type="button" id="lgIn" data-i18n-title="lg.zoomIn">+</button><button type="button" id="lgFit" data-i18n="lg.fit">Бүтнээр</button><button type="button" id="lgLeg" aria-pressed="true" aria-controls="lgLegend" data-i18n="lg.leg">Тайлбар</button></span>
             <span class="vgrp" id="pvPdfActs" hidden><a id="pvOpen" href="#" target="_blank" rel="noopener" aria-disabled="true" data-i18n="pv.open">Шинэ цонхонд ↗</a>
             <a id="pvDl" href="#" aria-disabled="true" data-i18n="pv.dl">PDF татах</a></span>
           </div>
-          <div class="viewer" id="viewer"><div class="vmsg" id="vmsg"></div></div>
           <div class="lglg" id="lgLegend" hidden></div>
+          <div class="viewer" id="viewer"><div class="vmsg" id="vmsg"></div></div>
         </div>
         <div class="card info" id="pvInfo"></div>
       </div>
@@ -296,7 +305,7 @@
 <script src="../shared/tools.js?v=20261129c"></script>
 <script src="../shared/ett.js?v=20261129a"></script>
 <script src="../shared/lib/leaflet/leaflet.js"></script>
-<script src="app.js?v=20261129f"></script>
+<script src="app.js?v=20261129h"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'sample-log', base: '../' }); SL.boot();</script>
 </body>

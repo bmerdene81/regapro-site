@@ -99,7 +99,7 @@
       'err.lib': 'Шаардлагатай сан ачаалагдсангүй. Интернэт холболтоо шалгаад дахин ачаална уу.', 'err.load': 'Өгөгдөл ачаалж чадсангүй: {0}', 'err.signin': 'Нэвтэрч чадсангүй: {0}', 'err.part': 'Зарим өгөгдөл ачаалагдсангүй ({0}). Бусад нь хэвийн.',
       'lg.log': 'Лог', 'lg.pdf': 'PDF', 'pf.log': 'Логтой',
       'lg.loading': 'Лог өгөгдөл ачаалж байна…', 'lg.none': 'Лог өгөгдлийн файл хараахан холбогдоогүй байна. PDF төлөвлөгөөг харна уу.', 'lg.err': 'Лог өгөгдөл ачаалагдсангүй: {0}', 'lg.noHole': 'Энэ цооногт лог өгөгдөл алга.',
-      'lg.zoomIn': 'Томруулах', 'lg.zoomOut': 'Жижигрүүлэх', 'lg.fit': 'Бүтнээр', 'lg.parts': 'Бүсээр', 'lg.nav': 'Цооногийн тойм', 'lg.navHint': 'Дарж эсвэл чирж тухайн гүн рүү шилжинэ',
+      'lg.zoomIn': 'Томруулах', 'lg.zoomOut': 'Жижигрүүлэх', 'lg.fit': 'Бүтнээр', 'lg.parts': 'Бүсээр', 'lg.leg': 'Тайлбар', 'lg.legLith': 'Литологи', 'lg.legZone': 'Бүс, давхарга', 'lg.legSym': 'Тэмдэглэгээ', 'lg.legGt': 'GT дээж (дугаар · литологи)', 'lg.legPlt': 'PLT цэг — A, D эвдрэлийн ачаалал, кН', 'lg.legSeam': 'Нүүрсний давхаргын нэр', 'lg.legNum': 'хийсэн / төлөвлөсөн', 'lg.nav': 'Цооногийн тойм', 'lg.navHint': 'Дарж эсвэл чирж тухайн гүн рүү шилжинэ',
       'lc.depth': 'Гүн', 'lc.depthS': 'м', 'lc.lith': 'Lith', 'lc.lithS': 'төл.', 'lc.zone': 'ZONE', 'lc.zoneS': 'бүс · давх.', 'lc.trig': 'Trigtek', 'lc.trigS': 'лог', 'lc.gt': 'GT дээж', 'lc.gtS': 'дугаар · lith',
       'lc.plt': 'PLT хийсэн', 'lc.pltS': 'A · D, кН', 'lc.pplt': 'PLT хийх', 'lc.ppltS': 'хийсэн / төл.', 'lc.pty': 'ТҮ дээж', 'lc.ptyS': 'авсан / төл.', 'lc.note': 'Тэмдэглэл',
       'lg.meta': 'ТҮ дээж {0} / {1} · PLT {2} / {3}', 'lg.metaNoPlan': 'Интервалын төлөвлөгөө алга · PLT {0} · GT дээж {1}', 'lg.drilled': 'өрөмдсөн {0} м',
@@ -107,7 +107,7 @@
       'lg.A': 'Тэнхлэгийн (A)', 'lg.D': 'Диаметрийн (D)', 'lg.is50': 'Is(50) ≈ {0} МПа', 'lg.fail': 'Эвдрэл', 'lg.wth': 'Өгөршил', 'lg.str': 'Бат бөх', 'lg.unit': 'Хэсэг', 'lg.calc': 'Is(50)-ийг диаметр, хэмжээгээр тооцоолсон (ойролцоо).',
       'lg.st.done': 'Бүрэн', 'lg.st.part': 'Дутуу', 'lg.st.miss': 'Хийгдээгүй', 'lg.st.cur': 'Өрөмдөж буй', 'lg.st.todo': 'Хүрээгүй', 'lg.st.na': 'Төлөвлөөгүй',
       'lg.shortTy': 'ТҮ −{0}', 'lg.shortPlt': 'PLT −{0}', 'lg.src.live': 'GT дээж: шууд бүртгэлээс', 'lg.src.xl': 'GT дээж: Strater хүснэгтээс', 'lg.status': 'Интервалын гүйцэтгэл', 'lg.drillLine': 'Өрөмдсөн гүн',
-      'i.log': 'Дээжлэлтийн гүйцэтгэл', 'i.ty': 'ТҮ дээж', 'i.plt': 'PLT туршилт', 'i.ints': 'Интервал', 'i.intsV': '{0} бүрэн · {1} дутуу · {2} хийгдээгүй · {3} хүрээгүй',
+      'i.loc': 'Цооногийн байршил', 'i.noLoc': 'Байршлын солбицол алга.', 'i.log': 'Дээжлэлтийн гүйцэтгэл', 'i.ty': 'ТҮ дээж', 'i.plt': 'PLT туршилт', 'i.ints': 'Интервал', 'i.intsV': '{0} бүрэн · {1} дутуу · {2} хийгдээгүй · {3} хүрээгүй',
       'i.logSrc': 'Эх файл', 'i.logUpd': 'Лог өгөгдөл шинэчилсэн', 'i.noLog': 'Лог өгөгдөл алга.', 'i.ofPlan': '{0} / {1}',
       'col.ty': 'ТҮ дээж', 'col.pltc': 'PLT',
       'dq.logMissing': 'Дээжлэлт хоцорсон интервал', 'dq.logMissing.w': 'Өрөмдлөг давж гарсан интервалд төлөвлөсөн ТҮ дээж эсвэл PLT туршилт дутуу байна.',
@@ -179,7 +179,7 @@
       'err.lib': 'A required library did not load. Check the connection and reload.', 'err.load': 'Could not load the data: {0}', 'err.signin': 'Sign-in failed: {0}', 'err.part': 'Some data did not load ({0}). The rest works.',
       'lg.log': 'Log', 'lg.pdf': 'PDF', 'pf.log': 'With log',
       'lg.loading': 'Loading log data…', 'lg.none': 'The log data file is not connected yet. See the PDF plan.', 'lg.err': 'The log data did not load: {0}', 'lg.noHole': 'No log data for this hole.',
-      'lg.zoomIn': 'Zoom in', 'lg.zoomOut': 'Zoom out', 'lg.fit': 'Fit', 'lg.parts': 'By zone', 'lg.nav': 'Hole overview', 'lg.navHint': 'Click or drag to jump to that depth',
+      'lg.zoomIn': 'Zoom in', 'lg.zoomOut': 'Zoom out', 'lg.fit': 'Fit', 'lg.parts': 'By zone', 'lg.leg': 'Legend', 'lg.legLith': 'Lithology', 'lg.legZone': 'Zones, seams', 'lg.legSym': 'Symbols', 'lg.legGt': 'GT sample (no. · lith)', 'lg.legPlt': 'PLT point — A, D failure load, kN', 'lg.legSeam': 'Coal seam name', 'lg.legNum': 'done / planned', 'lg.nav': 'Hole overview', 'lg.navHint': 'Click or drag to jump to that depth',
       'lc.depth': 'Depth', 'lc.depthS': 'm', 'lc.lith': 'Lith', 'lc.lithS': 'plan', 'lc.zone': 'ZONE', 'lc.zoneS': 'zone · seam', 'lc.trig': 'Trigtek', 'lc.trigS': 'log', 'lc.gt': 'GT sample', 'lc.gtS': 'no. · lith',
       'lc.plt': 'PLT done', 'lc.pltS': 'A · D, kN', 'lc.pplt': 'PLT to do', 'lc.ppltS': 'done / plan', 'lc.pty': 'Lab samples', 'lc.ptyS': 'taken / plan', 'lc.note': 'Notes',
       'lg.meta': 'Lab samples {0} / {1} · PLT {2} / {3}', 'lg.metaNoPlan': 'No interval plan · PLT {0} · GT samples {1}', 'lg.drilled': 'drilled {0} m',
@@ -187,7 +187,7 @@
       'lg.A': 'Axial (A)', 'lg.D': 'Diametral (D)', 'lg.is50': 'Is(50) ≈ {0} MPa', 'lg.fail': 'Failure', 'lg.wth': 'Weathering', 'lg.str': 'Strength', 'lg.unit': 'Unit', 'lg.calc': 'Is(50) estimated from the specimen size.',
       'lg.st.done': 'Complete', 'lg.st.part': 'Short', 'lg.st.miss': 'Not done', 'lg.st.cur': 'Being drilled', 'lg.st.todo': 'Not reached', 'lg.st.na': 'Not planned',
       'lg.shortTy': 'Lab −{0}', 'lg.shortPlt': 'PLT −{0}', 'lg.src.live': 'GT samples: live register', 'lg.src.xl': 'GT samples: Strater table', 'lg.status': 'Interval progress', 'lg.drillLine': 'Drilled depth',
-      'i.log': 'Sampling progress', 'i.ty': 'Lab samples', 'i.plt': 'PLT tests', 'i.ints': 'Intervals', 'i.intsV': '{0} complete · {1} short · {2} not done · {3} not reached',
+      'i.loc': 'Hole location', 'i.noLoc': 'No coordinates for this hole.', 'i.log': 'Sampling progress', 'i.ty': 'Lab samples', 'i.plt': 'PLT tests', 'i.ints': 'Intervals', 'i.intsV': '{0} complete · {1} short · {2} not done · {3} not reached',
       'i.logSrc': 'Source file', 'i.logUpd': 'Log data updated', 'i.noLog': 'No log data.', 'i.ofPlan': '{0} / {1}',
       'col.ty': 'Lab samples', 'col.pltc': 'PLT',
       'dq.logMissing': 'Sampling behind in drilled intervals', 'dq.logMissing.w': 'Intervals already drilled through are short of planned lab samples or PLT tests.',
@@ -686,18 +686,47 @@
       loadOverlays();
     } catch (e) { console.warn(e); MAP.failed = true; MAP.map = null; svgMap(); }
   }
+  // Талбай, лиценз, хагарлын давхаргыг нэг удаа татаж, том ба жижиг газрын зурагт хуваалцана
+  function overlayData() {
+    if (!MAP.ovP) MAP.ovP = Promise.all(CONFIG.overlays.map(async (o) => {
+      try { const d = await API.get(o.url + '/query', { f: 'geojson', where: '1=1', outFields: 'FID', returnGeometry: true, outSR: 4326 }); return d && d.features && d.features.length ? { o, d } : null; } catch (e) { return null; }
+    })).then((a) => a.filter(Boolean));
+    return MAP.ovP;
+  }
+  const ovStyle = (o, w) => ({ color: 'rgb(' + o.color.join(',') + ')', weight: w || o.width, opacity: 0.95, fill: false, dashArray: o.style === 'solid' ? null : (o.style === 'dash' ? '8 6' : '4 4') });
   async function loadOverlays() {
     const L = window.L, g = L.layerGroup(), have = {};
-    await Promise.all(CONFIG.overlays.map(async (o) => {
-      try {
-        const d = await API.get(o.url + '/query', { f: 'geojson', where: '1=1', outFields: 'FID', returnGeometry: true, outSR: 4326 });
-        if (d && d.features && d.features.length) {
-          L.geoJSON(d, { interactive: false, style: { color: 'rgb(' + o.color.join(',') + ')', weight: o.width, opacity: 0.95, fill: false, dashArray: o.style === 'solid' ? null : (o.style === 'dash' ? '8 6' : '4 4') } }).addTo(g);
-          have[o.id] = true;
-        }
-      } catch (e) { /* давхаргагүй үргэлжилнэ */ }
-    }));
+    (await overlayData()).forEach(({ o, d }) => { L.geoJSON(d, { interactive: false, style: ovStyle(o) }).addTo(g); have[o.id] = true; });
     if (MAP.map && Object.keys(have).length) { g.addTo(MAP.map); MAP.overlays = have; renderMapLegend(); }
+  }
+  // Дээжлэлтийн төлөвлөгөөний мэдээллийн картанд: сонгосон цооногийн байршлын жижиг зураг
+  const MINI = { map: null, el: null, layer: null, failed: false, z: 13 };
+  function miniMap(host, h) {
+    const L = window.L;
+    if (!L || !L.map || MINI.failed) return false;
+    if (!MINI.el) MINI.el = el('div', { class: 'minimap', role: 'application', 'aria-label': t('i.loc') });
+    host.appendChild(MINI.el);
+    if (!MINI.map) {
+      try {
+        const m = L.map(MINI.el, { zoomControl: true, attributionControl: true, scrollWheelZoom: 'center', zoomSnap: 0.5 });
+        m.attributionControl.setPrefix(false);
+        L.tileLayer(CONFIG.imageryTiles, { maxZoom: 19, maxNativeZoom: 18, attribution: 'Esri' }).addTo(m);
+        MINI.layer = L.layerGroup().addTo(m); MINI.map = m;
+        m.on('zoomend', () => { MINI.z = m.getZoom(); });
+        overlayData().then((list) => { const g = L.layerGroup(); list.forEach(({ o, d }) => L.geoJSON(d, { interactive: false, style: ovStyle(o, Math.max(1.2, o.width * 0.8)) }).addTo(g)); g.addTo(m); });
+      } catch (e) { console.warn(e); MINI.failed = true; MINI.el.remove(); return false; }
+    }
+    MINI.layer.clearLayers();
+    HOLES.filter((x) => x.lon != null && x.hole !== h.hole).forEach((x) => {
+      const c = L.circleMarker([x.lat, x.lon], { radius: 4.5, color: '#fff', weight: 1.2, fillColor: ST_COLOR[x.status], fillOpacity: 0.95 }).addTo(MINI.layer);
+      c.on('click', () => selectHole(x.hole));
+      c.on('mouseover', (e) => tipShow(e.originalEvent.clientX, e.originalEvent.clientY, (T) => mapTip(T, x)));
+      c.on('mouseout', tipHide);
+    });
+    const icon = L.divIcon({ className: 'hmk', iconSize: [18, 18], html: '<span class="c sel" style="background:' + ST_COLOR[h.status] + '"></span>' });
+    L.marker([h.lat, h.lon], { icon, zIndexOffset: 1000, keyboard: false }).addTo(MINI.layer).bindTooltip(h.hole, { permanent: true, direction: 'top', offset: [0, -10], className: 'hlabel sel' });
+    setTimeout(() => { if (!MINI.map) return; MINI.map.invalidateSize(); MINI.map.setView([h.lat, h.lon], MINI.z, { animate: false }); }, 0);
+    return true;
   }
   function mapTip(T, h) {
     tipHead(T, h.hole); tipRow(T, ST_COLOR[h.status], stLbl(h.status), pgLbl(h.prog) + (h.group ? ' · ' + h.group : ''));
@@ -884,6 +913,8 @@
     const box = $('pvInfo'); box.innerHTML = '';
     if (!h) { el('div', { class: 'empty' }, box, t('pv.pick')); return; }
     const hd = el('div', { class: 'hd' }, box); el('h2', null, hd, h.hole); stChip(hd, h.status);
+    if (h.lat != null && h.lon != null) miniMap(box, h);
+    else el('p', { class: 'hint', style: 'margin:6px 0 0' }, box, t('i.noLoc'));
     dl(box, [[t('i.program'), pgLbl(h.prog)], [t('i.group'), h.group || null], [t('i.planned'), h.planned != null ? fmt(h.planned, 0) + ' ' + t('u.m') : '–'],
       [t('i.drilled'), h.drilled != null ? fmt(h.drilled, 1) + ' ' + t('u.m') : '–'], [t('i.pct'), h.pct != null ? Math.round(h.pct * 100) + '%' : '–'],
       [t('i.elev'), h.elev != null ? fmt(h.elev, 0) + ' ' + t('u.m') : null], [t('i.azdip'), h.az != null || h.dip != null ? fmt(h.az, 0) + '° / ' + fmt(h.dip, 0) + '°' : null],
@@ -1202,7 +1233,10 @@
         if (hh >= 12 && r.c && cy - lastL >= 13) {
           lastL = cy;
           const dk = isDark(lsty(codes[0])[0]), lbl = r.c.length * 6.4 > c.w - 6 ? codes[0] : r.c;
-          txt(gg, c.x + c.w / 2, cy + 3.8, lbl, Object.assign({ 'text-anchor': 'middle', 'font-size': Math.min(11, hh - 1), 'font-weight': 600, fill: dk ? '#fff' : '#111' }, HALO(dk)));
+          const nm = hh >= 34 && codes.length === 1 && LITH_NAME[codes[0]] ? LITH_NAME[codes[0]][LANG] : '';
+          const nmFit = nm && nm.length * 5.4 <= c.w - 6 ? nm : nm && c.w >= 40 ? nm.slice(0, Math.max(3, Math.floor((c.w - 10) / 5.4))) + '.' : '';
+          txt(gg, c.x + c.w / 2, cy + (nmFit ? -1 : 3.8), lbl, Object.assign({ 'text-anchor': 'middle', 'font-size': Math.min(11, hh - 1), 'font-weight': 600, fill: dk ? '#fff' : '#111' }, HALO(dk)));
+          if (nmFit) txt(gg, c.x + c.w / 2, cy + 11, nmFit, Object.assign({ 'text-anchor': 'middle', 'font-size': 9, fill: dk ? '#fff' : '#33404a' }, HALO(dk)));
         }
         hit(gg, (T) => {
           tipHead(T, (opt.name ? opt.name + ' · ' : '') + (r.c || '?') + ' — ' + lithName(r.c));
@@ -1244,7 +1278,13 @@
       const y0 = y(r.f), hh = Math.max(2.5, y(r.t) - y0), cy = y0 + hh / 2;
       const g = S('g', null, gg2), lab = cy - lastG >= 12;
       S('rect', { x: C.gt.x + 5, y: y0, width: 8, height: hh, rx: 1, fill: GT_C, stroke: '#7f1d1d', 'stroke-width': 0.4 }, g);
-      if (lab) { lastG = cy; S('line', { x1: C.gt.x + 13, x2: C.gt.x + 16, y1: cy, y2: cy, stroke: '#9aa4ad' }, g); txt(g, C.gt.x + 18, cy + 3.4, shortId(r.id), { 'font-size': 9.5, 'font-weight': 600, fill: '#33404a' }); if (r.c) txt(g, C.gt.x + 41, cy + 3.4, r.c, { 'font-size': 9.5, fill: '#5b6670' }); }
+      if (lab) {
+        const two = hh >= 26;   // томруулсан үед гүнийг нэмж бичнэ
+        lastG = cy + (two ? 6 : 0);
+        S('line', { x1: C.gt.x + 13, x2: C.gt.x + 16, y1: cy, y2: cy, stroke: '#9aa4ad' }, g);
+        txt(g, C.gt.x + 18, cy + (two ? -1.5 : 3.4), shortId(r.id), { 'font-size': 9.5, 'font-weight': 600, fill: '#33404a' }); if (r.c) txt(g, C.gt.x + 41, cy + (two ? -1.5 : 3.4), r.c, { 'font-size': 9.5, fill: '#5b6670' });
+        if (two) txt(g, C.gt.x + 18, cy + 9.5, fmt2(r.f) + '–' + fmt2(r.t), { 'font-size': 8.5, fill: '#5b6670' });
+      }
       S('rect', { x: C.gt.x + 1, y: Math.min(y0, cy - 4), width: C.gt.w - 2, height: Math.max(8, hh), fill: 'rgba(0,0,0,0)' }, g);
       hit(g, (T) => {
         tipHead(T, (r.id || t('lc.gt')));
@@ -1300,7 +1340,8 @@
 
   /* ---------- Лог харагч: масштаб, тойм зураг (navigator) ---------- */
   let VIEW = store.get('sl_pv_view', 'log') === 'pdf' ? 'pdf' : 'log';
-  const SCALES = [100, 200, 250, 500, 1000, 2000, 5000];   // 1:N, 96 dpi дэлгэц
+  const SCALES = [10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000];   // 1:N, 96 dpi дэлгэц
+  let LGLEG = store.get('sl_log_leg', '1') !== '0';   // тайлбар нээлттэй эсэх
   const PX_M = 3779.5;                                   // 1 м = 3779.5 px (1:1)
   const LV = { sc: (() => { const v = +store.get('sl_log_sc2', 200); return v === 0 || SCALES.includes(v) ? v : 200; })(), hole: null, used: 0, y0: 0, hdr: 58, onScroll: null };
   function viewMode(h) {
@@ -1408,23 +1449,36 @@
     showLog(h, next ? { d, off } : null);
   }
   function renderLogLegend(h, info) {
-    const box = $('lgLegend'); box.innerHTML = ''; box.hidden = false;
+    const box = $('lgLegend'); box.innerHTML = '';
+    $('lgLeg').setAttribute('aria-pressed', String(LGLEG));
+    box.hidden = !LGLEG; if (!LGLEG) return;
+    const grp = (title, wide) => { const g = el('div', { class: 'lgg' + (wide ? ' wide' : '') }, box); el('h4', null, g, title); return el('div', { class: 'lgi' }, g); };
+    const item = (host, sw, code, name) => { const s = el('span', { class: 'it' }, host); s.appendChild(sw); if (code) el('b', null, s, code); if (name) s.appendChild(document.createTextNode(name)); return s; };
+    const swSvg = (draw) => { const sv = S('svg', { width: 24, height: 14, viewBox: '0 0 24 14', class: 'swv' }); draw(sv); return sv; };
+    // Литологи — энэ цооногт байгаа бүх код, зузаанаар эрэмбэлж
     const thk = new Map();
     [...info.L.trig, ...info.L.lith].forEach((r) => (r.c || '').split('/').filter(Boolean).forEach((c) => thk.set(c, (thk.get(c) || 0) + (r.t - r.f))));
-    [...thk.entries()].sort((a, b) => b[1] - a[1]).slice(0, 18).forEach(([c]) => {
-      const s = el('span', { title: lithName(c) }, box);
-      const sv = S('svg', { width: 16, height: 11, viewBox: '0 0 16 11' }, s);
-      const P = { defs: S('defs', null, sv), pre: 'lgs' + (++LGID) + '-', done: new Set() };
-      S('rect', { width: 16, height: 11, fill: patFill(P, c) }, sv);
-      el('b', null, s, c); s.appendChild(document.createTextNode(LITH_NAME[c] ? LITH_NAME[c][LANG] : ''));
-    });
-    if (info.ints.length) {
-      const s0 = el('span', { style: 'margin-left:8px;font-weight:600' }, box, t('lg.status') + ':');
-      s0.setAttribute('aria-hidden', 'true');
-      ['done', 'part', 'miss', 'cur', 'todo'].forEach((k) => { const s = el('span', null, box); el('i', { class: 'sw', style: 'background:' + LST[k][0] + ';border-color:' + LST[k][1] }, s); s.appendChild(document.createTextNode(t('lg.st.' + k))); });
+    const g1 = grp(t('lg.legLith'), true);
+    [...thk.entries()].sort((a, b) => b[1] - a[1]).slice(0, 30).forEach(([c]) => item(g1, swSvg((sv) => { const P = { defs: S('defs', null, sv), pre: 'lgs' + (++LGID) + '-', done: new Set() }; S('rect', { width: 24, height: 14, fill: patFill(P, c), stroke: 'rgba(0,0,0,.35)' }, sv); }), c, LITH_NAME[c] ? LITH_NAME[c][LANG] : ''));
+    // Бүс
+    const zk = new Set(), seams = info.L.lith.some((r) => r.seam);
+    info.L.zone.forEach((r) => (r.zs || [r.z]).forEach((z) => { const k = zoneKey(z).k; if (k) zk.add(k); }));
+    if (zk.size || seams) {
+      const g2 = grp(t('lg.legZone'));
+      ['OV', 'MR', 'IR', 'CO', 'IF', 'MF', 'IB'].filter((k) => zk.has(k)).forEach((k) => item(g2, swSvg((sv) => { S('rect', { width: 24, height: 14, fill: unitColor(k), 'fill-opacity': 0.2 }, sv); S('rect', { width: 4, height: 14, fill: unitColor(k) }, sv); }), k, unitLbl(k)));
+      if (seams) item(g2, swSvg((sv) => txt(sv, 12, 10.5, 'S9A', { 'text-anchor': 'middle', 'font-size': 8.5, 'font-weight': 700, fill: '#111' })), null, t('lg.legSeam'));
     }
-    const s = el('span', null, box); el('i', { class: 'sw', style: 'background:' + GT_C }, s); s.appendChild(document.createTextNode(t(info.gt.src === 'live' ? 'lg.src.live' : 'lg.src.xl')));
-    if (h.drilled > 0) { const s2 = el('span', null, box); el('i', { class: 'sw', style: 'height:0;border:0;border-top:2px dashed #257de0;vertical-align:3px' }, s2); s2.appendChild(document.createTextNode(t('lg.drillLine'))); }
+    // Гүйцэтгэл
+    if (info.ints.length) {
+      const g3 = grp(t('lg.status'));
+      ['done', 'part', 'miss', 'cur', 'todo'].forEach((k) => item(g3, swSvg((sv) => S('rect', { x: 0.5, y: 0.5, width: 23, height: 13, rx: 2, fill: LST[k][0], stroke: LST[k][1] }, sv)), null, t('lg.st.' + k)));
+      item(g3, swSvg((sv) => txt(sv, 12, 10.5, '3/4', { 'text-anchor': 'middle', 'font-size': 9, 'font-weight': 700, fill: '#33404a' })), null, t('lg.legNum'));
+    }
+    // Тэмдэглэгээ
+    const g4 = grp(t('lg.legSym'));
+    item(g4, swSvg((sv) => { S('rect', { x: 2, y: 2, width: 7, height: 10, rx: 1, fill: GT_C, stroke: '#7f1d1d', 'stroke-width': 0.4 }, sv); txt(sv, 12, 10, '001', { 'font-size': 7.5, fill: '#33404a' }); }), null, t('lg.legGt') + ' — ' + t(info.gt.src === 'live' ? 'lg.src.live' : 'lg.src.xl').replace(/^[^:]*:\s*/, ''));
+    item(g4, swSvg((sv) => { S('line', { x1: 0, x2: 5, y1: 7, y2: 7, stroke: PLT_C, 'stroke-width': 1.4 }, sv); txt(sv, 23, 10, '1.2', { 'text-anchor': 'end', 'font-size': 8.5, fill: PLT_C }); }), null, t('lg.legPlt'));
+    if (h.drilled > 0) item(g4, swSvg((sv) => S('line', { x1: 0, x2: 24, y1: 7, y2: 7, stroke: '#257de0', 'stroke-width': 1.6, 'stroke-dasharray': '5 3' }, sv)), null, t('lg.drillLine'));
   }
 
   /* ---------------- 4. Өгөгдлийн чанар ---------------- */
@@ -1973,6 +2027,7 @@
     let pq = null; $('planSearch').addEventListener('input', () => { clearTimeout(pq); pq = setTimeout(renderPlan, 140); });
     $('planFilter').addEventListener('click', (e) => { const b = e.target.closest('button[data-f]'); if (!b) return; PLANF = b.dataset.f; renderPlan(); });
     $('pvMode').addEventListener('click', (e) => { const b = e.target.closest('button[data-v]'); if (!b || b.disabled) return; VIEW = b.dataset.v; store.set('sl_pv_view', VIEW); showView(SEL ? BYH.get(SEL) : null); });
+    $('lgLeg').addEventListener('click', () => { LGLEG = !LGLEG; store.set('sl_log_leg', LGLEG ? '1' : '0'); const h = SEL && BYH.get(SEL), x = logInfo(h); if (h && x && LV.hole) renderLogLegend(h, x); else $('lgLeg').setAttribute('aria-pressed', String(LGLEG)); });
     $('lgIn').addEventListener('click', () => zoomLog(1)); $('lgOut').addEventListener('click', () => zoomLog(-1)); $('lgFit').addEventListener('click', () => zoomLog(0));
     $('viewer').addEventListener('wheel', (e) => { if (!(e.ctrlKey || e.metaKey) || !LV.hole) return; e.preventDefault(); zoomLog(e.deltaY < 0 ? 1 : -1, e.clientY); }, { passive: false });
     $('refreshBtn').addEventListener('click', () => { if (API) loadAll(true); });
