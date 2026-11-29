@@ -2,6 +2,7 @@
    RegaPro · ЭТТ Геотех — Цооногийн 3D орчин
    1-р алхам: газрын гадарга, хил, бүх цооногийн аман хэсэг ба гүн (төлвөөр)
    2-р алхам: цооногийг лог өгөгдлөөр өнгөлөх (Литологи · Trigtek · Геотех бүс), тайлбар, шүүлтүүр
+   3-р алхам: гадарга — газрын зураг солих, рельеф (сүүдэр, изохипс, босоо өсгөлт), координат, хэмжилт
    ===================================================================== */
 window.V3 = (function () {
   'use strict';
@@ -21,6 +22,7 @@ window.V3 = (function () {
     ],
     dailyUrl: SVC + 'survey123_de52e203fb8f4910a02c81194d7b2607/FeatureServer/0',
     imagery: 'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer',
+    ago: 'https://services.arcgisonline.com/ArcGIS/rest/services/',
     elevation: 'https://elevation3d.arcgis.com/arcgis/rest/services/WorldElevation3D/Terrain3D/ImageServer',
     logTitle: 'ETT_log_data',   // лог багануудын өгөгдөл (Excel) — байгууллагын хаалттай файл
     tubeWidth: 9, planWidth: 3, thinWidth: 4, logWidth: 12
@@ -48,6 +50,12 @@ window.V3 = (function () {
       'lg.holes': '{0} цооногт өгөгдөл байна · {1} м', 'lg.fade': 'Цайвар хэсэг — өрөмдөөгүй гүн (төлөвлөгөө)', 'lg.thin': 'Нимгэн шугам — энэ баганын өгөгдөлгүй цооног',
       'lg.allOn': 'Бүгдийг харуулах', 'lg.allOff': 'Бүгдийг нуух', 'lg.other': 'Бусад', 'lg.unk': 'Тодорхойгүй',
       'c.log': '{0} · гүнээр', 'c.noLog': 'Энэ цооногт {0} өгөгдөл алга', 'tip.drill': 'өрөмдсөн', 'tip.plan': 'төлөвлөсөн',
+      's.bm': 'Газрын зураг', 'bm.img': 'Сансрын зураг', 'bm.imgl': 'Сансар + нэр', 'bm.topo': 'Топограф', 'bm.otm': 'Изохипстэй топо', 'bm.relief': 'Рельеф', 'bm.dark': 'Бараан',
+      's.relief': 'Рельеф', 's.exag': 'Босоо өсгөлт', 's.hs': 'Рельефийн сүүдэр', 's.ct': 'Изохипс', 's.layers': 'Давхарга',
+      'ct.busy': 'тооцоолж байна…', 'ct.done': '{0}–{1} м', 'ct.err': 'тооцоолж чадсангүй', 'exag.note': 'Өндрийг ×{0} өсгөсөн (цооногийн гүн ч мөн адил)',
+      'b.meas': 'Хэмжих', 'm.title': 'Хэмжилт', 'm.hint': 'Газар дээр дарж цэг нэмнэ. 2 цэгээр зай, 3 ба түүнээс дээш цэгээр талбай гарна. Esc — дуусгах.',
+      'm.h2': 'Хэвтээ зай', 'm.h3': 'Налуу зай', 'm.dz': 'Өндрийн зөрүү', 'm.slope': 'Дундаж налуу', 'm.az': 'Азимут', 'm.area': 'Талбай', 'm.per': 'Периметр', 'm.n': 'Цэг',
+      'm.undo': 'Буцаах', 'm.clear': 'Арилгах', 'm.done': 'Дуусгах', 'm.close': 'Хаах', 'u.km': 'км', 'u.ha': 'га', 'u.m2': 'м²',
       'z.OV': 'Хучаас', 'z.MR': 'Үндсэн тааз', 'z.IR': 'Гол тааз', 'z.CO': 'Нүүрсний давхарга', 'z.IF': 'Гол суурь', 'z.MF': 'Үндсэн суурь', 'z.IB': 'Хоорондын чулуулаг'
     },
     en: {
@@ -68,6 +76,12 @@ window.V3 = (function () {
       'lg.holes': 'Data for {0} holes · {1} m', 'lg.fade': 'Pale part — not yet drilled (plan)', 'lg.thin': 'Thin line — hole without data for this column',
       'lg.allOn': 'Show all', 'lg.allOff': 'Hide all', 'lg.other': 'Other', 'lg.unk': 'Unknown',
       'c.log': '{0} · by depth', 'c.noLog': 'No {0} data for this hole', 'tip.drill': 'drilled', 'tip.plan': 'planned',
+      's.bm': 'Basemap', 'bm.img': 'Imagery', 'bm.imgl': 'Imagery + labels', 'bm.topo': 'Topographic', 'bm.otm': 'Topo with contours', 'bm.relief': 'Relief', 'bm.dark': 'Dark',
+      's.relief': 'Relief', 's.exag': 'Vertical exaggeration', 's.hs': 'Hillshade', 's.ct': 'Contours', 's.layers': 'Layers',
+      'ct.busy': 'calculating…', 'ct.done': '{0}–{1} m', 'ct.err': 'could not be calculated', 'exag.note': 'Heights exaggerated ×{0} (hole depths too)',
+      'b.meas': 'Measure', 'm.title': 'Measurement', 'm.hint': 'Click the ground to add points. 2 points give a distance, 3 or more give an area. Esc — finish.',
+      'm.h2': 'Horizontal distance', 'm.h3': 'Slope distance', 'm.dz': 'Height difference', 'm.slope': 'Average slope', 'm.az': 'Azimuth', 'm.area': 'Area', 'm.per': 'Perimeter', 'm.n': 'Points',
+      'm.undo': 'Undo', 'm.clear': 'Clear', 'm.done': 'Finish', 'm.close': 'Close', 'u.km': 'km', 'u.ha': 'ha', 'u.m2': 'm²',
       'z.OV': 'Overburden', 'z.MR': 'Main roof', 'z.IR': 'Immediate roof', 'z.CO': 'Coal seam', 'z.IF': 'Immediate floor', 'z.MF': 'Main floor', 'z.IB': 'Interburden'
     }
   };
@@ -263,7 +277,7 @@ window.V3 = (function () {
   // Баганын давхарга: интервал бүр нэг хоолой. Өрөмдөөгүй гүнийх (төлөвлөгөө) цайвар.
   function buildLogLayer(col) {
     if (L_LOG[col]) return L_LOG[col];
-    const [, , FeatureLayer, , , , , Graphic, Polyline] = ESRI;
+    const { FeatureLayer, Graphic, Polyline } = ESRI;
     const feats = [], keys = new Map(), soft = col !== 'trig';
     let oid = 1;
     HOLES.forEach((h) => {
@@ -319,24 +333,67 @@ window.V3 = (function () {
   }
 
   /* ---------------- 3D орчин ---------------- */
-  // Налуу цооногийн ёроолын байршил (одоогоор бүгд босоо)
+  let EX = [1, 1.5, 2, 3].includes(store.get('ex', 1)) ? store.get('ex', 1) : 1;   // босоо өсгөлт
+  let BASE_EL = null, ExagElev = null, HS = null;
+  const BM = {};
+  const SF = { bm: store.get('bm', 'img'), hs: !!store.get('hs', false), ct: !!store.get('ct', false), ctInt: [2, 5, 10, 20].includes(store.get('ctInt', 10)) ? store.get('ctInt', 10) : 10 };
+  const BASEMAPS = ['img', 'imgl', 'topo', 'otm', 'relief', 'dark'];
+  // Налуу цооногийн ёроолын байршил (одоогоор бүгд босоо). Өндрийг босоо өсгөлтөөр үржүүлнэ.
   function endPoint(h, depth) {
     const dip = h.dip != null && h.dip < 0 && h.dip >= -90 ? h.dip : -90, az = (h.az || 0) * Math.PI / 180, di = dip * Math.PI / 180;
     const horiz = depth * Math.cos(di), dz = depth * Math.sin(di);
     const dE = horiz * Math.sin(az), dN = horiz * Math.cos(az);
     const lat = h.lat + dN / 111320, lon = h.lon + dE / (111320 * Math.cos(h.lat * Math.PI / 180));
-    return [lon, lat, h.gz + dz];
+    return [lon, lat, (h.gz + dz) * EX];
   }
   const tube = (rgb, w, op) => ({ type: 'line-3d', symbolLayers: [{ type: 'path', profile: 'circle', width: w, height: w, cap: 'round', join: 'round', material: { color: rgb.concat([op == null ? 1 : op]) } }] });
+  function basemapOf(id) {
+    if (!BASEMAPS.includes(id)) id = 'img';
+    if (BM[id]) return BM[id];
+    const { Basemap, TileLayer, WebTileLayer, TileInfo } = ESRI, A = CONFIG.ago;
+    const tl = (u) => new TileLayer({ url: A + u });
+    const L = {
+      img: () => ({ baseLayers: [new TileLayer({ url: CONFIG.imagery })] }),
+      imgl: () => ({ baseLayers: [new TileLayer({ url: CONFIG.imagery })], referenceLayers: [tl('Reference/World_Boundaries_and_Places/MapServer')] }),
+      topo: () => ({ baseLayers: [tl('World_Topo_Map/MapServer')] }),
+      otm: () => ({ baseLayers: [new WebTileLayer({ urlTemplate: 'https://{subDomain}.tile.opentopomap.org/{level}/{col}/{row}.png', subDomains: ['a', 'b', 'c'], tileInfo: TileInfo.create({ size: 256, numLODs: 18, spatialReference: { wkid: 3857 } }), copyright: '© OpenStreetMap contributors, SRTM · © OpenTopoMap (CC-BY-SA)' })] }),
+      relief: () => ({ baseLayers: [tl('Elevation/World_Hillshade/MapServer')] }),
+      dark: () => ({ baseLayers: [tl('Canvas/World_Dark_Gray_Base/MapServer')] })
+    };
+    BM[id] = new Basemap(Object.assign({ id: 'bm-' + id }, L[id]()));
+    return BM[id];
+  }
+  // Босоо өсгөлттэй өндрийн давхарга (×1 үед энгийн давхарга)
+  function makeElevation() {
+    const { BaseElevationLayer, ElevationLayer } = ESRI;
+    if (EX === 1) return new ElevationLayer({ url: CONFIG.elevation });
+    if (!ExagElev) {
+      ExagElev = BaseElevationLayer.createSubclass({
+        properties: { exaggeration: 1 },
+        load() {
+          this._e = new ElevationLayer({ url: CONFIG.elevation });
+          this.addResolvingPromise(this._e.load().then(() => { this.tileInfo = this._e.tileInfo; this.spatialReference = this._e.spatialReference; this.fullExtent = this._e.fullExtent; }));
+        },
+        fetchTile(level, row, col, options) {
+          return this._e.fetchTile(level, row, col, options).then((d) => {
+            const ex = this.exaggeration, nd = d.noDataValue, v = d.values;
+            for (let i = 0; i < v.length; i++) if (v[i] !== nd) v[i] *= ex;
+            return d;
+          });
+        }
+      });
+    }
+    return new ExagElev({ exaggeration: EX });
+  }
   function buildScene() {
-    const [Map, SceneView, FeatureLayer, Basemap, TileLayer, ElevationLayer, Ground, Graphic, Polyline, Point, Multipoint] = ESRI;
-    MAP = new Map({
-      basemap: new Basemap({ baseLayers: [new TileLayer({ url: CONFIG.imagery })] }),
-      ground: new Ground({ layers: [new ElevationLayer({ url: CONFIG.elevation })] })
-    });
+    const { Map, SceneView, FeatureLayer, Ground, TileLayer, ElevationLayer } = ESRI;
+    BASE_EL = new ElevationLayer({ url: CONFIG.elevation });
+    MAP = new Map({ basemap: basemapOf(SF.bm), ground: new Ground({ layers: [makeElevation()] }) });
     MAP.ground.navigationConstraint = { type: 'none' };
     MAP.ground.opacity = store.get('groundOp', 55) / 100;
     $('groundOp').value = Math.round(MAP.ground.opacity * 100); $('groundOut').textContent = $('groundOp').value + '%';
+    HS = new TileLayer({ url: CONFIG.ago + 'Elevation/World_Hillshade/MapServer', opacity: 0.42, visible: SF.hs });
+    MAP.add(HS);
     CONFIG.overlays.forEach((o) => {
       const line = { type: 'line-3d', symbolLayers: [{ type: 'line', size: o.width, material: { color: o.color } }] };
       const fill = { type: 'polygon-3d', symbolLayers: [{ type: 'fill', material: { color: o.color.concat([0]) }, outline: { color: o.color, size: o.width } }] };
@@ -352,24 +409,31 @@ window.V3 = (function () {
     return VIEW.when();
   }
   async function placeHoles() {
-    const [, , FeatureLayer, , , , , Graphic, Polyline, Point, Multipoint] = ESRI;
+    const { Multipoint } = ESRI;
     const loc = HOLES.filter((h) => h.lon != null);
-    // Газрын гадаргын өндөр (аман хэсгийг гадарга дээр яг байрлуулна)
+    // Газрын гадаргын жинхэнэ өндөр (өсгөлтгүй) — аман хэсгийг гадарга дээр яг байрлуулна
     try {
       const mp = new Multipoint({ points: loc.map((h) => [h.lon, h.lat]), spatialReference: { wkid: 4326 } });
-      const r = await MAP.ground.queryElevation(mp, { returnSampleInfo: false });
+      const r = await BASE_EL.queryElevation(mp, { returnSampleInfo: false });
       r.geometry.points.forEach((p, i) => { loc[i].gz = p[2]; });
     } catch (e) { /* */ }
     loc.forEach((h) => { if (h.gz == null) h.gz = h.z || 0; });
+    await buildHoleLayers();
+    wireView();
+    if (SF.ct) buildContours();
+  }
+  async function buildHoleLayers() {
+    const { FeatureLayer, Graphic, Polyline, Point } = ESRI;
+    const loc = HOLES.filter((h) => h.lon != null);
     let oid = 1;
     const collars = [], traces = [];
     loc.forEach((h) => {
-      h.oidC = oid; collars.push(new Graphic({ geometry: new Point({ x: h.lon, y: h.lat, z: h.gz, spatialReference: { wkid: 4326 } }), attributes: { oid: oid++, hole: h.hole, status: h.status, kind: 'collar' } }));
+      h.oidC = oid; collars.push(new Graphic({ geometry: new Point({ x: h.lon, y: h.lat, z: h.gz * EX, spatialReference: { wkid: 4326 } }), attributes: { oid: oid++, hole: h.hole, status: h.status, kind: 'collar' } }));
       h.oidT = [];
-      const d = h.drilled || 0, p = h.planned || 0;
-      if (d > 0) { h.oidT.push(oid); traces.push(new Graphic({ geometry: new Polyline({ paths: [[[h.lon, h.lat, h.gz], endPoint(h, d)]], spatialReference: { wkid: 4326 }, hasZ: true }), attributes: { oid: oid++, hole: h.hole, status: h.status, kind: 'drill' } })); }
+      const d = h.drilled || 0, p = h.planned || 0, top = [h.lon, h.lat, h.gz * EX];
+      if (d > 0) { h.oidT.push(oid); traces.push(new Graphic({ geometry: new Polyline({ paths: [[top, endPoint(h, d)]], spatialReference: { wkid: 4326 }, hasZ: true }), attributes: { oid: oid++, hole: h.hole, status: h.status, kind: 'drill' } })); }
       if (p > d) {
-        const a = d > 0 ? endPoint(h, d) : [h.lon, h.lat, h.gz];
+        const a = d > 0 ? endPoint(h, d) : top;
         h.oidT.push(oid); traces.push(new Graphic({ geometry: new Polyline({ paths: [[a, endPoint(h, p)]], spatialReference: { wkid: 4326 }, hasZ: true }), attributes: { oid: oid++, hole: h.hole, status: h.status, kind: 'plan' } }));
       }
     });
@@ -390,23 +454,282 @@ window.V3 = (function () {
     L_TRACE = new FeatureLayer({
       source: traces, objectIdField: 'oid', fields, geometryType: 'polyline', hasZ: true, spatialReference: { wkid: 4326 },
       elevationInfo: { mode: 'absolute-height' }, popupEnabled: false, outFields: ['*'],
-      renderer: traceRenderer(false)
+      renderer: traceRenderer(COLOR_BY !== 'status' && LOG.state === 'ok')
     });
     MAP.addMany([L_TRACE, L_COLLAR]);
     [LV.c, LV.t] = await Promise.all([VIEW.whenLayerView(L_COLLAR), VIEW.whenLayerView(L_TRACE)]);
     applyFilter();
+  }
+  // Босоо өсгөлт солигдоход цооногийн бүх давхаргыг шинээр байгуулна
+  async function rebuildHoles() {
+    HL.forEach((x) => x.remove()); HL = [];
+    const old = [L_COLLAR, L_TRACE].concat(LOG_COLS.map((c) => L_LOG[c]));
+    LOG_COLS.forEach((c) => { delete L_LOG[c]; delete LV[c]; });
+    old.forEach((l) => { if (l) { MAP.remove(l); l.destroy(); } });
+    await buildHoleLayers();
+    if (COLOR_BY !== 'status' && LOG.state === 'ok') await setColorBy(COLOR_BY, true); else select(SEL, false);
+  }
+  async function setExag(v) {
+    if (v === EX) return;
+    EX = v; store.set('ex', v); renderSurface();
+    if (!MAP || !L_COLLAR) return;
+    showMsg(t('scene.loading'), true);
+    MAP.ground.layers.removeAll(); MAP.ground.layers.add(makeElevation());
+    await rebuildHoles();
+    showMsg('');
+  }
+  function setBasemap(id) {
+    SF.bm = id; store.set('bm', id);
+    if (MAP) MAP.basemap = basemapOf(id);
+    if (CT.layer) CT.layer.renderer = ctRenderer();
+    renderSurface();
+  }
+  function wireView() {
     const hitLayers = () => [L_COLLAR, L_TRACE].concat(LOG_COLS.filter((c) => L_LOG[c] && L_LOG[c].visible).map((c) => L_LOG[c]));
     const hitOf = (r) => { const x = r.results.find((y) => y.graphic && y.graphic.attributes && y.graphic.attributes.hole); return x ? x.graphic : null; };
     VIEW.on('click', async (e) => {
+      if (M.on) { e.stopPropagation(); addMeasurePoint(e); return; }
       const g = hitOf(await VIEW.hitTest(e, { include: hitLayers() }));
       if (g) select(g.attributes.hole, true); else select(null);
     });
+    VIEW.on('double-click', (e) => { if (M.on) e.stopPropagation(); });
     VIEW.on('pointer-move', debounce(async (e) => {
+      readCoord(e);
+      if (M.on) { showTip(null); return; }
       const g = hitOf(await VIEW.hitTest(e, { include: hitLayers() }));
       $('view').style.cursor = g ? 'pointer' : '';
       showTip(g, e.x, e.y);
     }, 40));
-    VIEW.on('pointer-leave', () => showTip(null));
+    VIEW.on('pointer-leave', () => { showTip(null); $('coord').hidden = true; });
+  }
+
+  /* ---------------- Координат (WGS84 · UTM) ба өндөр ---------------- */
+  function toUtm(lat, lon) {
+    const zone = Math.floor((lon + 180) / 6) + 1, l0 = ((zone - 1) * 6 - 177) * Math.PI / 180;
+    const a = 6378137, f = 1 / 298.257223563, k0 = 0.9996, e2 = f * (2 - f), ep2 = e2 / (1 - e2);
+    const ph = lat * Math.PI / 180, lm = lon * Math.PI / 180, sp = Math.sin(ph), cp = Math.cos(ph), tp = Math.tan(ph);
+    const N = a / Math.sqrt(1 - e2 * sp * sp), T = tp * tp, C = ep2 * cp * cp, A = cp * (lm - l0);
+    const M = a * ((1 - e2 / 4 - 3 * e2 * e2 / 64 - 5 * e2 ** 3 / 256) * ph - (3 * e2 / 8 + 3 * e2 * e2 / 32 + 45 * e2 ** 3 / 1024) * Math.sin(2 * ph)
+      + (15 * e2 * e2 / 256 + 45 * e2 ** 3 / 1024) * Math.sin(4 * ph) - (35 * e2 ** 3 / 3072) * Math.sin(6 * ph));
+    const E = k0 * N * (A + (1 - T + C) * A ** 3 / 6 + (5 - 18 * T + T * T + 72 * C - 58 * ep2) * A ** 5 / 120) + 500000;
+    let Nn = k0 * (M + N * tp * (A * A / 2 + (5 - T + 9 * C + 4 * C * C) * A ** 4 / 24 + (61 - 58 * T + T * T + 600 * C - 330 * ep2) * A ** 6 / 720));
+    if (lat < 0) Nn += 10000000;
+    return { zone, e: E, n: Nn };
+  }
+  let coordSeq = 0;
+  const readCoord = debounce(async (e) => {
+    const box = $('coord'); if (!VIEW) return;
+    const p = VIEW.toMap({ x: e.x, y: e.y }); if (!p || p.longitude == null) { box.hidden = true; return; }
+    const seq = ++coordSeq, lon = p.longitude, lat = p.latitude;
+    let z = null;
+    try { const r = await MAP.ground.queryElevation(new ESRI.Point({ longitude: lon, latitude: lat })); z = r.geometry.z / EX; } catch (er) { /* */ }
+    if (seq !== coordSeq) return;
+    const u = toUtm(lat, lon);
+    box.textContent = lat.toFixed(5) + '°, ' + lon.toFixed(5) + '° · UTM ' + u.zone + 'N  ' + nf0.format(u.e) + ' E  ' + nf0.format(u.n) + ' N' + (z != null && isFinite(z) ? ' · ' + nf0.format(z) + ' ' + t('u.masl') : '');
+    box.hidden = false;
+  }, 60);
+
+  /* ---------------- Изохипс (газрын өндрийн загвараас тооцно) ---------------- */
+  const CT = { grid: null, gridP: null, layer: null, iv: null, busy: false, msg: '' };
+  async function sampleGrid() {
+    const loc = HOLES.filter((h) => h.lon != null); if (!loc.length) return null;
+    const lats = loc.map((h) => h.lat), lons = loc.map((h) => h.lon);
+    const cLat = (Math.min(...lats) + Math.max(...lats)) / 2 * Math.PI / 180;
+    const ky = 111132.95 - 559.82 * Math.cos(2 * cLat), kx = 111412.84 * Math.cos(cLat) - 93.5 * Math.cos(3 * cLat), pad = 1500;
+    const x0 = Math.min(...lons) - pad / kx, x1 = Math.max(...lons) + pad / kx, y0 = Math.min(...lats) - pad / ky, y1 = Math.max(...lats) + pad / ky;
+    const Wm = (x1 - x0) * kx, Hm = (y1 - y0) * ky, step = Math.max(20, Math.max(Wm, Hm) / 260);
+    const nx = Math.ceil(Wm / step) + 1, ny = Math.ceil(Hm / step) + 1, dx = (x1 - x0) / (nx - 1), dy = (y1 - y0) / (ny - 1);
+    const pts = []; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) pts.push([x0 + i * dx, y0 + j * dy]);
+    const z = new Float64Array(nx * ny).fill(NaN);
+    await BASE_EL.load();
+    for (let s = 0; s < pts.length; s += 8000) {
+      const r = await BASE_EL.queryElevation(new ESRI.Multipoint({ points: pts.slice(s, s + 8000), spatialReference: { wkid: 4326 } }), { demResolution: 'finest-contiguous', returnSampleInfo: false });
+      r.geometry.points.forEach((q, k) => { z[s + k] = q[2]; });
+    }
+    return { nx, ny, x0, y0, dx, dy, z };
+  }
+  // Marching squares: нэг түвшний шугамуудыг холбосон зам болгон буцаана (торын координатаар)
+  function contourPaths(G, L) {
+    const { nx, ny, z } = G, at = (i, j) => z[j * nx + i];
+    const H = (i, j) => (j * nx + i) * 2, V = (i, j) => (j * nx + i) * 2 + 1;
+    const pos = new Map(), adj = new Map(), segs = [];
+    const P = (key, i, j, horiz) => {
+      if (!pos.has(key)) {
+        const a = at(i, j), b = horiz ? at(i + 1, j) : at(i, j + 1);
+        let tt = (L - a) / (b - a); if (!isFinite(tt)) tt = 0.5; tt = Math.min(1, Math.max(0, tt));
+        pos.set(key, horiz ? [i + tt, j] : [i, j + tt]);
+      }
+      return key;
+    };
+    const add = (a, b) => { const k = segs.length; segs.push([a, b]); [a, b].forEach((x) => { let l = adj.get(x); if (!l) adj.set(x, (l = [])); l.push(k); }); };
+    for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+      const z0 = at(i, j), z1 = at(i + 1, j), z2 = at(i + 1, j + 1), z3 = at(i, j + 1);
+      if (!(isFinite(z0) && isFinite(z1) && isFinite(z2) && isFinite(z3))) continue;
+      const c = (z0 >= L ? 1 : 0) | (z1 >= L ? 2 : 0) | (z2 >= L ? 4 : 0) | (z3 >= L ? 8 : 0);
+      if (c === 0 || c === 15) continue;
+      const e0 = () => P(H(i, j), i, j, true), e1 = () => P(V(i + 1, j), i + 1, j, false), e2 = () => P(H(i, j + 1), i, j + 1, true), e3 = () => P(V(i, j), i, j, false);
+      switch (c) {
+        case 1: case 14: add(e3(), e0()); break;
+        case 2: case 13: add(e0(), e1()); break;
+        case 3: case 12: add(e3(), e1()); break;
+        case 4: case 11: add(e1(), e2()); break;
+        case 6: case 9: add(e0(), e2()); break;
+        case 7: case 8: add(e2(), e3()); break;
+        default: {   // 5, 10 — эмээлэн хэлбэр: төвийн утгаар шийднэ
+          const ctr = (z0 + z1 + z2 + z3) / 4 >= L;
+          if ((c === 5) === ctr) { add(e0(), e1()); add(e2(), e3()); } else { add(e3(), e0()); add(e1(), e2()); }
+        }
+      }
+    }
+    const used = new Uint8Array(segs.length), paths = [];
+    const other = (k, key) => (segs[k][0] === key ? segs[k][1] : segs[k][0]);
+    const next = (key) => (adj.get(key) || []).find((k) => !used[k]);
+    for (let s0 = 0; s0 < segs.length; s0++) {
+      if (used[s0]) continue; used[s0] = 1;
+      const fwd = [segs[s0][0], segs[s0][1]], back = [];
+      let cur = segs[s0][1], k;
+      while ((k = next(cur)) != null) { used[k] = 1; cur = other(k, cur); fwd.push(cur); }
+      cur = segs[s0][0];
+      while ((k = next(cur)) != null) { used[k] = 1; cur = other(k, cur); back.push(cur); }
+      const keys = back.reverse().concat(fwd);
+      if (keys.length >= 4) paths.push(keys.map((x) => pos.get(x)));
+    }
+    return paths;
+  }
+  function chaikin(p) {
+    if (p.length < 4) return p;
+    const closed = Math.abs(p[0][0] - p[p.length - 1][0]) < 1e-9 && Math.abs(p[0][1] - p[p.length - 1][1]) < 1e-9;
+    const out = closed ? [] : [p[0]];
+    for (let i = 0; i < p.length - 1; i++) { const a = p[i], b = p[i + 1]; out.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25], [a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]); }
+    if (closed) out.push(out[0]); else out.push(p[p.length - 1]);
+    return out;
+  }
+  const lightBm = () => ['topo', 'otm', 'relief'].includes(SF.bm);
+  function ctRenderer() {
+    const lt = lightBm(), c0 = lt ? [150, 95, 40, 0.75] : [255, 236, 200, 0.7], c1 = lt ? [120, 70, 25, 1] : [255, 214, 150, 1];
+    return { type: 'unique-value', field: 'idx', defaultSymbol: { type: 'simple-line', color: c0, width: 0.8 },
+      uniqueValueInfos: [{ value: 0, symbol: { type: 'simple-line', color: c0, width: 0.8 } }, { value: 1, symbol: { type: 'simple-line', color: c1, width: 1.8 } }] };
+  }
+  async function buildContours() {
+    if (!SF.ct) { if (CT.layer) CT.layer.visible = false; renderSurface(); return; }
+    if (!MAP || !BASE_EL) return;
+    if (CT.layer && CT.iv === SF.ctInt) { CT.layer.visible = true; renderSurface(); return; }
+    if (CT.busy) return;
+    CT.busy = true; CT.msg = t('ct.busy'); renderSurface();
+    try {
+      if (!CT.gridP) CT.gridP = sampleGrid();
+      const G = CT.grid || (CT.grid = await CT.gridP);
+      if (!G) throw new Error('grid');
+      const iv = SF.ctInt;
+      let mn = Infinity, mx = -Infinity; G.z.forEach((v) => { if (isFinite(v)) { if (v < mn) mn = v; if (v > mx) mx = v; } });
+      const { FeatureLayer, Graphic, Polyline } = ESRI, feats = [];
+      let oid = 1;
+      for (let L = Math.ceil(mn / iv) * iv; L <= mx; L += iv) {
+        contourPaths(G, L).forEach((gp) => {
+          const path = chaikin(gp).map((q) => [G.x0 + q[0] * G.dx, G.y0 + q[1] * G.dy]);
+          feats.push(new Graphic({ geometry: new Polyline({ paths: [path], spatialReference: { wkid: 4326 } }), attributes: { oid: oid++, elev: L, idx: L % (iv * 5) === 0 ? 1 : 0 } }));
+        });
+      }
+      if (CT.layer) { MAP.remove(CT.layer); CT.layer.destroy(); }
+      CT.layer = new FeatureLayer({
+        source: feats, objectIdField: 'oid', geometryType: 'polyline', spatialReference: { wkid: 4326 },
+        fields: [{ name: 'oid', type: 'oid' }, { name: 'elev', type: 'double' }, { name: 'idx', type: 'integer' }],
+        elevationInfo: { mode: 'on-the-ground' }, popupEnabled: false, renderer: ctRenderer(), visible: SF.ct,
+        labelingInfo: [{ where: 'idx = 1', labelExpressionInfo: { expression: "Text($feature.elev, '#,##0')" },
+          symbol: { type: 'label-3d', symbolLayers: [{ type: 'text', material: { color: [255, 240, 210] }, halo: { color: [45, 28, 8, 0.85], size: 1 }, size: 9 }] } }]
+      });
+      MAP.add(CT.layer, MAP.layers.indexOf(HS) + 1);
+      CT.iv = iv; CT.msg = t('ct.done', fmt(Math.ceil(mn / iv) * iv, 0), fmt(Math.floor(mx / iv) * iv, 0));
+    } catch (e) { console.warn('contours', e); CT.msg = t('ct.err'); CT.gridP = null; }
+    CT.busy = false; renderSurface();
+    if (SF.ct && CT.iv !== SF.ctInt) buildContours();
+  }
+
+  /* ---------------- Хэмжилт: зай, азимут, налуу, талбай ---------------- */
+  const M = { on: false, pts: [], layer: null };
+  function toggleMeasure(on) {
+    M.on = on == null ? !M.on : !!on;
+    if (M.on) { select(null); showTip(null); }
+    $('btnMeas').setAttribute('aria-pressed', String(M.on));
+    $('view').style.cursor = M.on ? 'crosshair' : '';
+    renderMeasure();
+  }
+  async function addMeasurePoint(e) {
+    const p = VIEW.toMap({ x: e.x, y: e.y }); if (!p || p.longitude == null) return;
+    let z = null;
+    try { z = (await MAP.ground.queryElevation(new ESRI.Point({ longitude: p.longitude, latitude: p.latitude }))).geometry.z / EX; } catch (er) { /* */ }
+    M.pts.push([p.longitude, p.latitude, z]);
+    drawMeasure(); renderMeasure();
+  }
+  function drawMeasure() {
+    const { GraphicsLayer, Graphic, Polyline, Polygon, Point } = ESRI;
+    if (!M.layer) { M.layer = new GraphicsLayer({ elevationInfo: { mode: 'on-the-ground' } }); MAP.add(M.layer); }
+    M.layer.removeAll();
+    const sr = { wkid: 4326 }, pts = M.pts.map((q) => [q[0], q[1]]);
+    if (pts.length >= 3) M.layer.add(new Graphic({ geometry: new Polygon({ rings: [pts.concat([pts[0]])], spatialReference: sr }), symbol: { type: 'simple-fill', color: [255, 196, 0, 0.2], outline: { color: [255, 196, 0, 0.6], width: 1, style: 'dash' } } }));
+    if (pts.length >= 2) M.layer.add(new Graphic({ geometry: new Polyline({ paths: [pts], spatialReference: sr }), symbol: { type: 'simple-line', color: [255, 196, 0, 1], width: 2.5 } }));
+    pts.forEach((q, i) => M.layer.add(new Graphic({ geometry: new Point({ x: q[0], y: q[1], spatialReference: sr }), symbol: { type: 'simple-marker', color: i === 0 ? [255, 255, 255] : [255, 196, 0], size: 8, outline: { color: [20, 20, 20], width: 1.2 } } })));
+  }
+  function measStats() {
+    const P = M.pts; if (P.length < 2) return null;
+    const lat0 = P[0][1], lon0 = P[0][0], la = lat0 * Math.PI / 180;
+    const ky = 111132.95 - 559.82 * Math.cos(2 * la), kx = 111412.84 * Math.cos(la) - 93.5 * Math.cos(3 * la);
+    const xy = P.map((q) => [(q[0] - lon0) * kx, (q[1] - lat0) * ky, q[2]]);
+    let h2 = 0, h3 = 0;
+    for (let i = 1; i < xy.length; i++) {
+      const dx = xy[i][0] - xy[i - 1][0], dy = xy[i][1] - xy[i - 1][1], dz = xy[i][2] != null && xy[i - 1][2] != null ? xy[i][2] - xy[i - 1][2] : 0, d = Math.hypot(dx, dy);
+      h2 += d; h3 += Math.hypot(d, dz);
+    }
+    const a = xy[xy.length - 2], b = xy[xy.length - 1];
+    let az = Math.atan2(b[0] - a[0], b[1] - a[1]) * 180 / Math.PI; if (az < 0) az += 360;
+    const z0 = P[0][2], z1 = P[P.length - 1][2], dz = z0 != null && z1 != null ? z1 - z0 : null;
+    let area = null, per = null;
+    if (xy.length >= 3) { let s = 0; for (let i = 0; i < xy.length; i++) { const p = xy[i], q = xy[(i + 1) % xy.length]; s += p[0] * q[1] - q[0] * p[1]; } area = Math.abs(s) / 2; per = h2 + Math.hypot(xy[0][0] - b[0], xy[0][1] - b[1]); }
+    return { h2, h3, az, dz, slope: dz != null && h2 > 0 ? Math.atan2(dz, h2) * 180 / Math.PI : null, area, per, n: P.length };
+  }
+  const fmtLen = (m) => (m >= 1000 ? (m / 1000).toFixed(2) + ' ' + t('u.km') : fmt(m) + ' ' + t('u.m'));
+  const fmtArea = (a) => (a >= 10000 ? (a / 10000).toFixed(2) + ' ' + t('u.ha') + ' · ' + nf0.format(a) + ' ' + t('u.m2') : nf0.format(a) + ' ' + t('u.m2'));
+  function renderMeasure() {
+    const box = $('meas'); if (!box) return;
+    box.innerHTML = '';
+    if (!M.on && !M.pts.length) { box.hidden = true; return; }
+    box.hidden = false;
+    el('h4', null, box, t('m.title'));
+    const st = measStats();
+    if (M.on && M.pts.length < 2) el('p', { class: 'mh' }, box, t('m.hint'));
+    if (st) {
+      const dl = el('dl', null, box);
+      const row = (k, v) => { if (v == null) return; el('dt', null, dl, t(k)); el('dd', null, dl, v); };
+      row('m.h2', fmtLen(st.h2));
+      row('m.h3', fmtLen(st.h3));
+      row('m.dz', st.dz != null ? (st.dz > 0 ? '+' : '') + fmt(st.dz) + ' ' + t('u.m') : null);
+      row('m.slope', st.slope != null ? fmt(st.slope) + '° · ' + fmt(Math.tan(st.slope * Math.PI / 180) * 100) + '%' : null);
+      row('m.az', fmt(st.az) + '°');
+      if (st.area != null) { row('m.area', fmtArea(st.area)); row('m.per', fmtLen(st.per)); }
+      row('m.n', String(st.n));
+    }
+    const bt = el('div', { class: 'mb' }, box);
+    const b = (k, fn) => { const x = el('button', { type: 'button' }, bt, t(k)); x.addEventListener('click', fn); return x; };
+    if (M.pts.length) { b('m.undo', () => { M.pts.pop(); drawMeasure(); renderMeasure(); }); b('m.clear', () => { M.pts = []; drawMeasure(); renderMeasure(); }); }
+    if (M.on) b('m.done', () => toggleMeasure(false));
+    else b('m.close', () => { M.pts = []; if (M.layer) M.layer.removeAll(); renderMeasure(); });
+  }
+
+  // Газрын зураг ба рельефийн удирдлага
+  function renderSurface() {
+    const g = $('bmGrid'); if (!g) return;
+    g.innerHTML = '';
+    BASEMAPS.forEach((id) => {
+      const b = el('button', { type: 'button', class: 'bm bm-' + id, role: 'radio', 'aria-checked': String(id === SF.bm) }, g);
+      el('i', null, b); el('span', null, b, t('bm.' + id));
+      b.addEventListener('click', () => setBasemap(id));
+    });
+    const ex = $('exSeg'); ex.innerHTML = '';
+    [1, 1.5, 2, 3].forEach((v) => { const b = el('button', { type: 'button', role: 'radio', 'aria-checked': String(v === EX) }, ex, '×' + v); b.addEventListener('click', () => setExag(v)); });
+    $('exNote').hidden = EX === 1; $('exNote').textContent = t('exag.note', EX);
+    $('lyHs').checked = SF.hs; $('lyCt').checked = SF.ct; $('ctInt').value = String(SF.ctInt);
+    $('ctMsg').textContent = SF.ct ? CT.msg : '';
+    $('ctMsg').classList.toggle('busy', CT.busy);
   }
   // Хулганы доорх хэсгийн товч мэдээлэл
   function showTip(g, x, y) {
@@ -453,7 +776,7 @@ window.V3 = (function () {
     const xs = vh.map((h) => h.lon), ys = vh.map((h) => h.lat);
     const cLon = (Math.min(...xs) + Math.max(...xs)) / 2, cLat = (Math.min(...ys) + Math.max(...ys)) / 2, kx = 111320 * Math.cos(cLat * Math.PI / 180);
     const W = Math.max((Math.max(...xs) - Math.min(...xs)) * kx, (Math.max(...ys) - Math.min(...ys)) * 111320, 600);
-    const top = Math.max(...vh.map((h) => h.gz || 0)), bot = Math.min(...vh.map((h) => (h.gz || 0) - Math.max(h.drilled || 0, h.planned || 0)));
+    const top = Math.max(...vh.map((h) => h.gz || 0)) * EX, bot = Math.min(...vh.map((h) => (h.gz || 0) - Math.max(h.drilled || 0, h.planned || 0))) * EX;
     const T = tilt == null ? 60 : tilt, H = T === 0 ? 0 : VIEW.camera.heading, cz = T > 70 ? (top + bot) / 2 : top - (top - bot) * 0.25;
     const D = Math.max(W * 1.35, T > 70 ? (top - bot) * 1.9 : 0), tr = T * Math.PI / 180, hr = H * Math.PI / 180;
     const dh = D * Math.sin(tr), dz = D * Math.cos(tr);
@@ -462,10 +785,10 @@ window.V3 = (function () {
   }
   function flyTo(h) {
     if (!VIEW || h.lon == null) return;
-    const [, , , , , , , , , Point] = ESRI;
+    const { Point } = ESRI;
     const d = Math.max(h.drilled || 0, h.planned || 0, 150);
     const b = endPoint(h, d);
-    VIEW.goTo({ target: [new Point({ x: h.lon, y: h.lat, z: h.gz, spatialReference: { wkid: 4326 } }), new Point({ x: b[0], y: b[1], z: b[2], spatialReference: { wkid: 4326 } })], tilt: 72 }, { duration: 1500 }).catch(() => {});
+    VIEW.goTo({ target: [new Point({ x: h.lon, y: h.lat, z: h.gz * EX, spatialReference: { wkid: 4326 } }), new Point({ x: b[0], y: b[1], z: b[2], spatialReference: { wkid: 4326 } })], tilt: 72 }, { duration: 1500 }).catch(() => {});
   }
   function select(hole, fly) {
     SEL = hole && BYH.has(hole) ? hole : null;
@@ -605,13 +928,23 @@ window.V3 = (function () {
     if (USER) $('userBtn').textContent = USER + ' · ' + t('signout');
     if (window.ETT) window.ETT.setLang(LANG);
   }
-  function renderAll() { applyI18n(); renderHeader(); renderLegend(); renderStatus(); renderList(); renderCard(); }
+  function renderAll() { applyI18n(); renderHeader(); renderSurface(); renderLegend(); renderStatus(); renderList(); renderCard(); renderMeasure(); }
   function showMsg(s, spin) { const m = $('msg'); m.innerHTML = ''; if (!s) { m.style.display = 'none'; return; } m.style.display = 'flex'; if (spin) el('span', { class: 'spin', 'aria-hidden': 'true' }, m); el('span', null, m, s); }
 
   function wire() {
     document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => { LANG = b.dataset.lang; store.set('lang', LANG); renderAll(); }));
     $('groundOp').addEventListener('input', (e) => { const v = +e.target.value; $('groundOut').textContent = v + '%'; if (MAP) MAP.ground.opacity = v / 100; store.set('groundOp', v); });
     $('lyLabels').addEventListener('change', (e) => { if (L_COLLAR) L_COLLAR.labelsVisible = e.target.checked; });
+    $('lyHs').addEventListener('change', (e) => { SF.hs = e.target.checked; store.set('hs', SF.hs); if (HS) HS.visible = SF.hs; });
+    $('lyCt').addEventListener('change', (e) => { SF.ct = e.target.checked; store.set('ct', SF.ct); buildContours(); });
+    $('ctInt').addEventListener('change', (e) => { SF.ctInt = +e.target.value; store.set('ctInt', SF.ctInt); if (!SF.ct) { SF.ct = true; store.set('ct', true); } buildContours(); });
+    $('btnMeas').addEventListener('click', () => toggleMeasure());
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && M.on) toggleMeasure(false); });
+    // Хэсгүүдийг нээж/хааж байсныг санана
+    document.querySelectorAll('details[data-k]').forEach((d) => {
+      const v = store.get('open_' + d.dataset.k, null); if (v != null) d.open = !!v;
+      d.addEventListener('toggle', () => store.set('open_' + d.dataset.k, d.open));
+    });
     $('lyPlan').addEventListener('change', applyFilter);
     CONFIG.overlays.forEach((o) => $(o.chk).addEventListener('change', (e) => { if (OVL[o.id]) OVL[o.id].visible = e.target.checked; }));
     let tq = null; $('hSearch').addEventListener('input', (e) => { clearTimeout(tq); tq = setTimeout(() => { F.q = e.target.value; renderList(); }, 120); });
@@ -666,9 +999,12 @@ window.V3 = (function () {
     window.require([
       'esri/identity/OAuthInfo', 'esri/identity/IdentityManager', 'esri/request', 'esri/portal/Portal',
       'esri/Map', 'esri/views/SceneView', 'esri/layers/FeatureLayer', 'esri/Basemap', 'esri/layers/TileLayer', 'esri/layers/ElevationLayer', 'esri/Ground',
-      'esri/Graphic', 'esri/geometry/Polyline', 'esri/geometry/Point', 'esri/geometry/Multipoint'
+      'esri/Graphic', 'esri/geometry/Polyline', 'esri/geometry/Point', 'esri/geometry/Multipoint',
+      'esri/layers/BaseElevationLayer', 'esri/layers/WebTileLayer', 'esri/layers/support/TileInfo', 'esri/layers/GraphicsLayer', 'esri/geometry/Polygon'
     ], (OAuthInfo, esriId, esriRequest, Portal, ...rest) => {
-      ESRI = rest;
+      ESRI = {};
+      ['Map', 'SceneView', 'FeatureLayer', 'Basemap', 'TileLayer', 'ElevationLayer', 'Ground', 'Graphic', 'Polyline', 'Point', 'Multipoint',
+        'BaseElevationLayer', 'WebTileLayer', 'TileInfo', 'GraphicsLayer', 'Polygon'].forEach((n, i) => { ESRI[n] = rest[i]; });
       const sharing = CONFIG.portalUrl + '/sharing';
       esriId.registerOAuthInfos([new OAuthInfo({ appId: CONFIG.appId, portalUrl: CONFIG.portalUrl, popup: false, flowType: 'auto', redirectUri: location.origin + location.pathname })]);
       API = {
