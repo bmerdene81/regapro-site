@@ -860,7 +860,7 @@ window.V3 = (function () {
   }
   function seamGraphics() {
     const { Mesh, Graphic, Point } = ESRI, out = [];
-    SEAM.models.forEach((M) => {
+    SEAM.models.forEach((M, k) => {
       const nv = M.pts.length, pos = [], faces = [];
       M.pts.forEach((p) => { const [x, y] = merc(p.lon, p.lat); pos.push(x, y, p.top * EX); });
       M.pts.forEach((p) => { const [x, y] = merc(p.lon, p.lat); pos.push(x, y, p.bot * EX); });
@@ -871,8 +871,8 @@ window.V3 = (function () {
       const mesh = new Mesh({ spatialReference: { wkid: 3857 }, vertexAttributes: { position: new Float64Array(pos) }, components: [{ faces: new Uint32Array(faces), shading: 'flat' }] });
       out.push(new Graphic({ geometry: mesh, attributes: { seam: M.s, n: M.n },
         symbol: { type: 'mesh-3d', symbolLayers: [{ type: 'fill', material: { color: hexRgb(col).concat([1]), colorMixMode: 'replace' }, edges: { type: 'solid', color: [15, 20, 25, 0.45], size: 0.6 } }] } }));
-      // Давхаргын нэр — хамгийн баруун талын цооногийн тааз дээр
-      const lp = M.pts.reduce((a, p) => (p.lon < a.lon ? p : a));
+      // Давхаргын нэр — давхарга бүрийг өөр цооног дээр (баруунаас зүүн тийш тараана), давхцахгүйн тулд
+      const byLon = M.pts.slice().sort((a, b) => a.lon - b.lon), lp = byLon[Math.floor(((k * 0.618034) % 1) * byLon.length)];
       out.push(new Graphic({ geometry: new Point({ x: lp.lon, y: lp.lat, z: lp.top * EX, spatialReference: { wkid: 4326 } }), attributes: { seam: M.s, n: M.n, label: 1 },
         symbol: { type: 'point-3d', symbolLayers: [{ type: 'text', text: M.s, size: 11, material: { color: col }, halo: { color: [10, 18, 24, 0.95], size: 1.6 }, font: { weight: 'bold' } }],
           verticalOffset: { screenLength: 22, maxWorldLength: 400, minWorldLength: 5 }, callout: { type: 'line', size: 1, color: hexRgb(col).concat([0.9]) } } }));
