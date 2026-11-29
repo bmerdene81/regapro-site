@@ -107,6 +107,11 @@
 .viewer.lg{background:#fff;box-shadow:inset 0 0 0 1px #dfe5ea}
 .viewer.lg .vmsg{color:var(--ink-2)}
 .lgs{position:absolute;inset:1px;overflow:auto;overscroll-behavior:contain;border-radius:9px}
+.lgs:focus-visible{outline:2px solid #2c7be5;outline-offset:-2px}
+.viewer.lg.nav .lgs{right:61px;border-radius:9px 0 0 9px}
+.lgnav{position:absolute;top:1px;right:1px;bottom:1px;width:60px;border-left:1px solid #dfe5ea;background:#fafbfc;border-radius:0 9px 9px 0;cursor:ns-resize;touch-action:none;user-select:none}
+.lgnav svg{display:block}
+.vbar button:disabled{opacity:.4;cursor:default}
 .lghd{position:sticky;top:0;z-index:2;background:#fff}
 .lgs svg{display:block}
 .lgs svg.lgb{cursor:crosshair}
@@ -291,7 +296,7 @@
 <script src="../shared/tools.js?v=20261129c"></script>
 <script src="../shared/ett.js?v=20261129a"></script>
 <script src="../shared/lib/leaflet/leaflet.js"></script>
-<script src="app.js?v=20261129d"></script>
+<script src="app.js?v=20261129e"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'sample-log', base: '../' }); SL.boot();</script>
 </body>

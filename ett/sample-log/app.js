@@ -99,8 +99,8 @@
       'err.lib': 'Шаардлагатай сан ачаалагдсангүй. Интернэт холболтоо шалгаад дахин ачаална уу.', 'err.load': 'Өгөгдөл ачаалж чадсангүй: {0}', 'err.signin': 'Нэвтэрч чадсангүй: {0}', 'err.part': 'Зарим өгөгдөл ачаалагдсангүй ({0}). Бусад нь хэвийн.',
       'lg.log': 'Лог', 'lg.pdf': 'PDF', 'pf.log': 'Логтой',
       'lg.loading': 'Лог өгөгдөл ачаалж байна…', 'lg.none': 'Лог өгөгдлийн файл хараахан холбогдоогүй байна. PDF төлөвлөгөөг харна уу.', 'lg.err': 'Лог өгөгдөл ачаалагдсангүй: {0}', 'lg.noHole': 'Энэ цооногт лог өгөгдөл алга.',
-      'lg.zoomIn': 'Томруулах', 'lg.zoomOut': 'Жижигрүүлэх', 'lg.fit': 'Бүтнээр', 'lg.scale': '1 м = {0} px',
-      'lc.depth': 'Гүн', 'lc.depthS': 'м', 'lc.lith': 'Lith', 'lc.lithS': 'төлөвлөлт', 'lc.zone': 'ZONE', 'lc.zoneS': 'бүс · давхарга', 'lc.trig': 'Trigtek', 'lc.trigS': 'лог', 'lc.gt': 'GT дээж', 'lc.gtS': 'дугаар · lith',
+      'lg.zoomIn': 'Томруулах', 'lg.zoomOut': 'Жижигрүүлэх', 'lg.fit': 'Бүтнээр', 'lg.parts': 'Бүсээр', 'lg.nav': 'Цооногийн тойм', 'lg.navHint': 'Дарж эсвэл чирж тухайн гүн рүү шилжинэ',
+      'lc.depth': 'Гүн', 'lc.depthS': 'м', 'lc.lith': 'Lith', 'lc.lithS': 'төл.', 'lc.zone': 'ZONE', 'lc.zoneS': 'бүс · давх.', 'lc.trig': 'Trigtek', 'lc.trigS': 'лог', 'lc.gt': 'GT дээж', 'lc.gtS': 'дугаар · lith',
       'lc.plt': 'PLT хийсэн', 'lc.pltS': 'A · D, кН', 'lc.pplt': 'PLT хийх', 'lc.ppltS': 'хийсэн / төл.', 'lc.pty': 'ТҮ дээж', 'lc.ptyS': 'авсан / төл.', 'lc.note': 'Тэмдэглэл',
       'lg.meta': 'ТҮ дээж {0} / {1} · PLT {2} / {3}', 'lg.metaNoPlan': 'Интервалын төлөвлөгөө алга · PLT {0} · GT дээж {1}', 'lg.drilled': 'өрөмдсөн {0} м',
       'lg.thk': 'Зузаан', 'lg.depthR': 'Гүн', 'lg.seam': 'Давхарга', 'lg.grain': 'Ширхэглэл', 'lg.taken': 'Авсан', 'lg.planned': 'Төлөвлөсөн', 'lg.done': 'Хийсэн',
@@ -179,7 +179,7 @@
       'err.lib': 'A required library did not load. Check the connection and reload.', 'err.load': 'Could not load the data: {0}', 'err.signin': 'Sign-in failed: {0}', 'err.part': 'Some data did not load ({0}). The rest works.',
       'lg.log': 'Log', 'lg.pdf': 'PDF', 'pf.log': 'With log',
       'lg.loading': 'Loading log data…', 'lg.none': 'The log data file is not connected yet. See the PDF plan.', 'lg.err': 'The log data did not load: {0}', 'lg.noHole': 'No log data for this hole.',
-      'lg.zoomIn': 'Zoom in', 'lg.zoomOut': 'Zoom out', 'lg.fit': 'Fit', 'lg.scale': '1 m = {0} px',
+      'lg.zoomIn': 'Zoom in', 'lg.zoomOut': 'Zoom out', 'lg.fit': 'Fit', 'lg.parts': 'By zone', 'lg.nav': 'Hole overview', 'lg.navHint': 'Click or drag to jump to that depth',
       'lc.depth': 'Depth', 'lc.depthS': 'm', 'lc.lith': 'Lith', 'lc.lithS': 'plan', 'lc.zone': 'ZONE', 'lc.zoneS': 'zone · seam', 'lc.trig': 'Trigtek', 'lc.trigS': 'log', 'lc.gt': 'GT sample', 'lc.gtS': 'no. · lith',
       'lc.plt': 'PLT done', 'lc.pltS': 'A · D, kN', 'lc.pplt': 'PLT to do', 'lc.ppltS': 'done / plan', 'lc.pty': 'Lab samples', 'lc.ptyS': 'taken / plan', 'lc.note': 'Notes',
       'lg.meta': 'Lab samples {0} / {1} · PLT {2} / {3}', 'lg.metaNoPlan': 'No interval plan · PLT {0} · GT samples {1}', 'lg.drilled': 'drilled {0} m',
@@ -413,7 +413,7 @@
       const tgt = f.name === 'sampling_unit' ? UNIT_NAME : /^lith_(rock|coal_rock|coal)$/.test(f.name) ? LITH_NAME : null;
       if (!tgt || !f.domain || !f.domain.codedValues) return;
       f.domain.codedValues.forEach((c) => {
-        const s = String(c.name || c.code); const mm = /\((.*?)\/\s*(.*?)\)+\s*$/.exec(s);
+        const s = String(c.name || c.code); const mm = /\((.*?)\/\s*(.*?)\)+\s*$/.exec(s) || /^([^/()]+)\/\s*([^/()]+)$/.exec(s);
         const en = mm ? mm[1].trim() : s, mn = mm ? mm[2].trim() : s;
         tgt[tgt === LITH_NAME ? String(c.code).toUpperCase() : c.code] = { en: en.charAt(0).toUpperCase() + en.slice(1), mn: mn.charAt(0).toUpperCase() + mn.slice(1) };
       });
@@ -889,8 +889,7 @@
       [t('i.elev'), h.elev != null ? fmt(h.elev, 0) + ' ' + t('u.m') : null], [t('i.azdip'), h.az != null || h.dip != null ? fmt(h.az, 0) + '° / ' + fmt(h.dip, 0) + '°' : null],
       [t('i.coord'), h.lat != null ? h.lat.toFixed(5) + ', ' + h.lon.toFixed(5) : null],
       [t('i.sources'), h.sources.length > 1 ? h.sources.map((s) => pgLbl(s.prog) + ': ' + stLbl(s.status)).join(' · ') : null]]);
-    el('h3', null, box, t('i.col'));
-    const cw = el('div', { class: 'colwrap' }, box); holeColumn(cw, h);
+    if (h.planned || h.drilled || (h.samp && h.samp.n)) { el('h3', null, box, t('i.col')); const cw = el('div', { class: 'colwrap' }, box); holeColumn(cw, h); }
     el('h3', null, box, t('i.drill'));
     if (h.drill) dl(box, [[t('i.first'), fmtDate(h.drill.first)], [t('i.last'), fmtDate(h.drill.last)], [t('i.days'), fmtI(h.drill.days.size)], [t('i.metres'), fmt(h.drill.metres, 1) + ' ' + t('u.m')]]);
     else el('p', { class: 'hint' }, box, t('i.noDrill'));
@@ -972,7 +971,19 @@
     each('PLAN', (r) => iv(r, (L, f, tt) => L.plan.push({ f, t: tt, ty: Math.max(0, xn(r[4]) || 0), plt: Math.max(0, xn(r[5]) || 0), note: xs(r[6]) })));
     each('SOURCES', (r) => { const h = normHole(xs(r[1])); if (h) get(h).src.push({ tbl: xs(r[2]), file: xs(r[3]), n: xn(r[4]), mod: xs(r[5]) }); });
     each('WARNINGS', (r) => { const h = normHole(xs(r[1])), m = xs(r[2]); if (!m) return; if (h) get(h).warn.push(m); else warn.push(m); });
-    by.forEach((L) => ['lith', 'zone', 'trig', 'gt', 'plt', 'plan'].forEach((k) => L[k].sort((a, b) => a.f - b.f || a.t - b.t)));
+    const same = (a, b) => a && Math.abs(a.f - b.f) < 1e-6 && Math.abs(a.t - b.t) < 1e-6;
+    by.forEach((L) => {
+      ['lith', 'zone', 'trig', 'gt', 'plt', 'plan'].forEach((k) => L[k].sort((a, b) => a.f - b.f || a.t - b.t));
+      // Strater: нэг интервал хоёр бүсэд хуваагдсан бол ижил гүнтэй хоёр мөр байдаг — нэгтгэнэ
+      const plan = [];
+      L.plan.forEach((p) => { const last = plan[plan.length - 1]; if (same(last, p)) { last.ty += p.ty; last.plt += p.plt; last.parts.push(p); if (p.note && last.note !== p.note) last.note = last.note ? last.note + ' · ' + p.note : p.note; } else plan.push(Object.assign({}, p, { parts: [p] })); });
+      L.plan = plan;
+      const zone = [];
+      L.zone.forEach((z) => { const last = zone[zone.length - 1]; if (same(last, z)) { if (!last.zs.includes(z.z)) last.zs.push(z.z); } else zone.push({ f: z.f, t: z.t, z: z.z, zs: [z.z] }); });
+      L.zone = zone;
+      let pe = -1e9, ov = 0; L.plan.forEach((p) => { if (p.f < pe - 1e-6) ov++; pe = Math.max(pe, p.t); });
+      if (ov) L.warn.push('PLAN: ' + ov + (LANG === 'en' ? ' partly overlapping intervals' : ' интервал хэсэгчлэн давхцсан'));
+    });
     return { by, warn };
   }
   async function loadLog(isRefresh) {
@@ -1075,105 +1086,123 @@
     }
     return 'url(#' + id + ')';
   }
-  const LST = { done: ['#e3f1e6', '#1d6f42'], part: ['#fff1cc', '#8a5a00'], miss: ['#fde2df', '#a1261c'], cur: ['#e3eefb', '#1f5fbf'], todo: ['#ffffff', '#8a949d'], na: ['#f4f6f8', '#8a949d'] };
+  const LST = { done: ['#e6f3e9', '#1d6f42'], part: ['#fff3d6', '#8a5a00'], miss: ['#fde4e1', '#a1261c'], cur: ['#e6f0fb', '#1f5fbf'], todo: ['#ffffff', '#8a949d'], na: ['#f6f7f9', '#9aa4ad'] };
   const PLT_C = '#7b2fbe', TY_C = '#1f5fbf', GT_C = '#e53935';
-  const LCOLS = [['depth', 46], ['lith', 40], ['zone', 54], ['trig', 52], ['gt', 66], ['plt', 70], ['pplt', 62], ['pty', 62], ['note', 96]];
+  const LCOLS = [['depth', 50], ['lith', 46], ['zone', 60], ['trig', 58], ['gt', 74], ['plt', 78], ['pplt', 66], ['pty', 66], ['note', 104]];
   function logLayout(W) {
     const base = LCOLS.reduce((a, c) => a + c[1], 0); let extra = Math.max(0, W - base);
-    const note = Math.min(extra * 0.45, 240); extra -= note;
+    const note = Math.min(extra * 0.45, 220); extra -= note;
     const share = { lith: 0.2, trig: 0.3, zone: 0.12, gt: 0.14, plt: 0.12, pplt: 0.06, pty: 0.06 };
     const C = {}; let x = 0;
     LCOLS.forEach(([k, w]) => { const ww = Math.floor(w + (k === 'note' ? note : 0) + (share[k] || 0) * extra); C[k] = { x, w: ww }; x += ww; });
     C.W = x; return C;
   }
-  function tickStep(ppm) { for (const s of [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500]) if (s * ppm >= 34) return s; return 1000; }
+  function tickStep(ppm) { for (const s of [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500]) if (s * ppm >= 40) return s; return 1000; }
   const shortId = (id) => { if (!id) return ''; const m = /(\d+)\s*$/.exec(String(id)); return m ? m[1].slice(-3).padStart(3, '0') : String(id).slice(-4); };
   const f1 = (v) => (v == null || !isFinite(v) ? '–' : Number(v).toFixed(1));
   const wrapTxt = (s, cw) => { const out = []; let ln = ''; String(s).split(/\s+/).forEach((w) => { const nx = ln ? ln + ' ' + w : w; if (nx.length > cw && ln) { out.push(ln); ln = w; } else ln = nx; }); if (ln) out.push(ln); return out; };
   function txt(parent, x, yy, s, a) { return S('text', Object.assign({ x, y: yy }, a || {}), parent, s); }
+  const HALO = (dk) => ({ stroke: dk ? '#000' : '#fff', 'stroke-width': 2.4, 'paint-order': 'stroke', 'stroke-linejoin': 'round' });
+  function zoneKey(z) {
+    const s = String(z).trim(), u = s.toUpperCase(), first = u.split(/\s+/)[0];
+    if (['MR', 'IR', 'IF', 'MF', 'IB'].includes(first)) return { k: first, lbl: first };
+    if (/^(OB|OVERBURDEN|COVER)$/.test(first)) return { k: 'OV', lbl: first === 'OB' ? 'OB' : s };
+    if (/^(S\d|SEAM)/.test(u)) return { k: 'CO', lbl: s.replace(/^SEAM\s*/i, 'S') };
+    return { k: null, lbl: s };
+  }
 
   // Лог зурах: part = 'head' | 'body' | 'all'
   function logSvg(h, info, o) {
-    const C = logLayout(o.W), W = C.W, ppm = o.ppm, HDR = o.hdr || 58, pad = 10;
+    const C = logLayout(o.W), W = C.W, ppm = o.ppm, HDR = o.hdr || 58, pad = 12;
     const top = o.part === 'all' ? HDR : 0;
-    const bodyH = o.part === 'head' ? 0 : Math.ceil(info.bottom * ppm) + pad + 22;
+    const bodyH = o.part === 'head' ? 0 : Math.ceil(info.bottom * ppm) + pad + 26;
     const H = o.part === 'head' ? HDR : top + bodyH;
     const svg = S('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, class: o.part === 'body' ? 'lgb' : null, 'font-family': "Inter, 'Segoe UI', Arial, sans-serif", role: 'img', 'aria-label': h.hole });
     const items = [], P = { defs: S('defs', null, svg), pre: 'lg' + (++LGID) + '-', done: new Set() };
     const hit = (node, build) => { node.setAttribute('data-k', items.length); items.push(build); return node; };
-    if (o.part === 'body') S('rect', { width: W, height: H, fill: '#fff' }, svg);
-    else S('rect', { width: W, height: H, fill: '#fff' }, svg);
+    S('rect', { width: W, height: H, fill: '#fff' }, svg);
     // ---- толгой
     if (o.part !== 'body') {
       const hd = [['depth', 'lc.depth', 'lc.depthS'], ['lith', 'lc.lith', 'lc.lithS'], ['zone', 'lc.zone', 'lc.zoneS'], ['trig', 'lc.trig', 'lc.trigS'], ['gt', 'lc.gt', 'lc.gtS'], ['plt', 'lc.plt', 'lc.pltS'], ['pplt', 'lc.pplt', 'lc.ppltS'], ['pty', 'lc.pty', 'lc.ptyS'], ['note', 'lc.note', null]];
+      S('rect', { x: C.pplt.x, y: 0, width: C.pty.x + C.pty.w - C.pplt.x, height: HDR, fill: '#f7f8fb' }, svg);
       hd.forEach(([k, a, b]) => {
         const c = C[k], cx = c.x + c.w / 2, col = k === 'pplt' ? PLT_C : k === 'pty' ? TY_C : '#0c2839';
-        txt(svg, cx, b ? 24 : 32, t(a), { 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: col });
-        if (b) txt(svg, cx, 40, t(b), { 'text-anchor': 'middle', 'font-size': 9.5, fill: '#5b6670' });
+        txt(svg, cx, b ? 23 : 32, t(a), { 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: col });
+        if (b) txt(svg, cx, 38, t(b), { 'text-anchor': 'middle', 'font-size': 9.5, fill: '#5b6670' });
         if (c.x > 0) S('line', { x1: c.x + 0.5, x2: c.x + 0.5, y1: 6, y2: HDR, stroke: '#c9d2da' }, svg);
       });
-      S('line', { x1: C.plt.x + C.plt.w / 2 + 0.5, x2: C.plt.x + C.plt.w / 2 + 0.5, y1: 46, y2: HDR, stroke: '#e4e9ee' }, svg);
-      txt(svg, C.plt.x + C.plt.w / 4, 54, 'A', { 'text-anchor': 'middle', 'font-size': 9, fill: PLT_C, 'font-weight': 700 });
-      txt(svg, C.plt.x + C.plt.w * 3 / 4, 54, 'D', { 'text-anchor': 'middle', 'font-size': 9, fill: PLT_C, 'font-weight': 700 });
+      S('line', { x1: C.plt.x + C.plt.w / 2 + 0.5, x2: C.plt.x + C.plt.w / 2 + 0.5, y1: 44, y2: HDR, stroke: '#e4e9ee' }, svg);
+      txt(svg, C.plt.x + C.plt.w / 4, 53, 'A', { 'text-anchor': 'middle', 'font-size': 9, fill: PLT_C, 'font-weight': 700 });
+      txt(svg, C.plt.x + C.plt.w * 3 / 4, 53, 'D', { 'text-anchor': 'middle', 'font-size': 9, fill: PLT_C, 'font-weight': 700 });
       S('line', { x1: 0, x2: W, y1: HDR - 0.5, y2: HDR - 0.5, stroke: '#8d99a4' }, svg);
       if (o.part === 'head') return { svg, items };
     }
     const y = (d) => top + pad + d * ppm;
     const yb = y(info.bottom);
-    // ---- тор, гүний тэнхлэг
-    const st = tickStep(ppm), minor = st * ppm / 5 >= 6 ? st / 5 : st * ppm / 2 >= 6 ? st / 2 : 0;
+    // ---- тор, гүний тэнхлэг (тууз ээлжлэн)
+    const st = tickStep(ppm), minor = st * ppm / 5 >= 7 ? st / 5 : st * ppm / 2 >= 7 ? st / 2 : 0;
     const gGrid = S('g', null, svg);
+    for (let d = 0, i = 0; d < info.bottom; d += st, i++) if (i % 2) S('rect', { x: 0, y: y(d), width: C.depth.w, height: Math.min(st, info.bottom - d) * ppm, fill: '#f4f6f8' }, gGrid);
     if (minor) for (let d = 0; d <= info.bottom + 1e-6; d += minor) { const yy = Math.round(y(d)) + 0.5; S('line', { x1: C.depth.w - 4, x2: C.depth.w, y1: yy, y2: yy, stroke: '#9aa4ad' }, gGrid); }
     for (let d = 0; d <= info.bottom + 1e-6; d += st) {
       const yy = Math.round(y(d)) + 0.5;
-      S('line', { x1: C.depth.w - 7, x2: C.depth.w, y1: yy, y2: yy, stroke: '#5b6670' }, gGrid);
-      S('line', { x1: C.lith.x, x2: W, y1: yy, y2: yy, stroke: '#eef1f4' }, gGrid);
-      txt(gGrid, C.depth.w - 10, yy + 3.5, fmtI(d), { 'text-anchor': 'end', 'font-size': 10.5, fill: '#33404a' });
+      S('line', { x1: C.depth.w - 8, x2: C.depth.w, y1: yy, y2: yy, stroke: '#5b6670' }, gGrid);
+      S('line', { x1: C.lith.x, x2: C.pplt.x, y1: yy, y2: yy, stroke: '#eef1f4' }, gGrid);
+      txt(gGrid, C.depth.w - 11, yy + 3.6, fmtI(d), { 'text-anchor': 'end', 'font-size': 11, 'font-weight': d % (st * 5) === 0 ? 700 : 400, fill: '#33404a' });
     }
     // ---- төлөвлөгөөний интервал (PLT хийх, ТҮ, тэмдэглэл)
-    const gPlan = S('g', null, svg);
-    info.ints.forEach((p) => {
-      const y0 = y(p.f), y1 = y(p.t), hh = y1 - y0;
+    const gPlan = S('g', null, svg), gLines = S('g', null, svg);
+    let prevEnd = -1e9, lastNote = -1e9;
+    const hline = (yy, strong) => {
+      const r = Math.round(yy) + 0.5;
+      S('line', { x1: C.pplt.x, x2: C.note.x, y1: r, y2: r, stroke: strong ? '#8d99a4' : '#c9d2da', 'stroke-width': 0.8 }, gLines);
+      S('line', { x1: C.note.x, x2: W, y1: r, y2: r, stroke: '#e4e9ee', 'stroke-width': 0.8 }, gLines);
+    };
+    info.ints.forEach((p, i) => {
+      const f = Math.max(p.f, prevEnd); prevEnd = Math.max(prevEnd, p.t);
+      if (p.t - f <= 1e-6) return;
+      const y0 = y(f), y1 = y(p.t), hh = y1 - y0;
       const g = S('g', null, gPlan);
       [['pplt', p.sPl, p.plt, p.plD, PLT_C], ['pty', p.sTy, p.ty, p.tyD, TY_C]].forEach(([k, s, plan, done, col]) => {
-        const c = C[k];
+        const c = C[k], cx = c.x + c.w / 2, cy = y0 + hh / 2;
         S('rect', { x: c.x + 1, y: y0, width: c.w - 1, height: Math.max(0.5, hh), fill: LST[s][0] }, g);
-        if (s === 'na') { if (hh >= 13) txt(g, c.x + c.w / 2, y0 + hh / 2 + 4, '–', { 'text-anchor': 'middle', 'font-size': 11, fill: '#9aa4ad' }); return; }
-        const cx = c.x + c.w / 2, cy = y0 + hh / 2;
-        if (hh >= 32) {
-          txt(g, cx, cy + 1, fmtI(plan), { 'text-anchor': 'middle', 'font-size': 15, 'font-style': 'italic', fill: col });
-          txt(g, cx, cy + 15, (s === 'done' ? '✓ ' : '') + fmtI(done) + '/' + fmtI(plan), { 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: LST[s][1] });
-        } else if (hh >= 12) txt(g, cx, cy + 3.5, fmtI(done) + '/' + fmtI(plan), { 'text-anchor': 'middle', 'font-size': Math.min(10.5, hh - 2), 'font-weight': 700, fill: LST[s][1] });
+        if (s === 'na') { if (hh >= 14) txt(g, cx, cy + 4, '–', { 'text-anchor': 'middle', 'font-size': 11, fill: '#b5bec6' }); return; }
+        if (hh >= 36) {
+          txt(g, cx, cy + 1, fmtI(plan), { 'text-anchor': 'middle', 'font-size': 16, 'font-style': 'italic', fill: col });
+          txt(g, cx, cy + 16, (s === 'done' ? '✓ ' : '') + fmtI(done) + ' / ' + fmtI(plan), { 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: LST[s][1] });
+        } else if (hh >= 13) txt(g, cx, cy + 3.6, fmtI(done) + ' / ' + fmtI(plan), { 'text-anchor': 'middle', 'font-size': Math.min(10.5, hh - 2.5), 'font-weight': 700, fill: LST[s][1] });
       });
-      // тэмдэглэл: Excel-ийн тэмдэглэл + дутагдал
-      const nx = C.note.x + 6, lines = [];
+      // тэмдэглэл: дутагдал + Excel-ийн тэмдэглэл — интервалынхаа дотор, давхцахгүй
+      const lines = [];
       const shTy = (p.sTy === 'part' || p.sTy === 'miss') ? p.ty - p.tyD : 0, shPl = (p.sPl === 'part' || p.sPl === 'miss') ? p.plt - p.plD : 0;
       if (shTy || shPl) lines.push({ s: [shTy ? t('lg.shortTy', shTy) : '', shPl ? t('lg.shortPlt', shPl) : ''].filter(Boolean).join(' · '), c: LST.miss[1], b: 1 });
-      if (p.note) wrapTxt(p.note, Math.max(8, Math.floor((C.note.w - 10) / 5.6))).forEach((ln) => lines.push({ s: ln, c: '#33404a' }));
-      const maxL = Math.floor((hh - 4) / 12.5);
-      lines.slice(0, Math.max(0, maxL)).forEach((l, i) => txt(g, nx, y0 + 13 + i * 12.5, l.s, { 'font-size': 10, fill: l.c, 'font-weight': l.b ? 700 : 400 }));
-      S('line', { x1: C.pplt.x, x2: W, y1: Math.round(y0) + 0.5, y2: Math.round(y0) + 0.5, stroke: '#8d99a4', 'stroke-width': 0.8 }, g);
-      S('line', { x1: C.pplt.x, x2: W, y1: Math.round(y1) + 0.5, y2: Math.round(y1) + 0.5, stroke: '#8d99a4', 'stroke-width': 0.8 }, g);
+      if (p.note) wrapTxt(p.note, Math.max(8, Math.floor((C.note.w - 12) / 5.7))).forEach((ln) => lines.push({ s: ln, c: '#33404a' }));
+      let ly = Math.max(y0 + 13, lastNote + 13);
+      for (const l of lines) { if (ly > y1 - 3) break; txt(g, C.note.x + 7, ly, l.s, { 'font-size': 10, fill: l.c, 'font-weight': l.b ? 700 : 400 }); lastNote = ly; ly += 12.5; }
+      hline(y0, true); if (i === info.ints.length - 1 || p.t >= info.bottom - 1e-6) hline(y1, true);
       hit(S('rect', { x: C.pplt.x, y: y0, width: W - C.pplt.x, height: Math.max(3, hh), fill: 'rgba(0,0,0,0)' }, g), (T) => {
-        tipHead(T, fmt2(p.f) + ' – ' + fmt2(p.t) + ' ' + t('u.m'));
-        tipRow(T, LST[p.sTy][0] === '#ffffff' ? '#dfe5ea' : LST[p.sTy][1], fmtI(p.tyD) + ' / ' + fmtI(p.ty), t('lc.pty') + ' · ' + t('lg.st.' + p.sTy));
-        tipRow(T, LST[p.sPl][0] === '#ffffff' ? '#dfe5ea' : LST[p.sPl][1], fmtI(p.plD) + ' / ' + fmtI(p.plt), 'PLT · ' + t('lg.st.' + p.sPl));
+        tipHead(T, fmt2(p.f) + ' – ' + fmt2(p.t) + ' ' + t('u.m') + ' · ' + fmt(p.t - p.f, 1) + ' ' + t('u.m'));
+        tipRow(T, LST[p.sTy][1], fmtI(p.tyD) + ' / ' + fmtI(p.ty), t('lc.pty') + ' · ' + t('lg.st.' + p.sTy));
+        tipRow(T, LST[p.sPl][1], fmtI(p.plD) + ' / ' + fmtI(p.plt), 'PLT · ' + t('lg.st.' + p.sPl));
+        if (p.parts && p.parts.length > 1) tipRow(T, null, p.parts.map((x) => x.ty + '/' + x.plt).join(' + '), t('lg.parts'));
         const dl_ = domLith(info.L.trig, p.f, p.t); if (dl_) tipRow(T, null, dl_, t('col.lith'));
         if (p.note) el('div', { class: 'tr' }, T, p.note);
       });
     });
     // ---- литологийн багана (Lith, Trigtek)
     const intervals = (arr, c, opt) => {
-      const g = S('g', null, svg);
+      const g = S('g', null, svg); let lastL = -1e9;
       arr.forEach((r) => {
         const y0 = y(r.f), hh = Math.max(0.6, y(r.t) - y0), codes = (r.c || '').split('/').filter(Boolean);
         const gg = S('g', null, g);
         if (codes.length > 1) codes.slice(0, 2).forEach((cd, i) => S('rect', { x: c.x + 1 + i * (c.w - 1) / 2, y: y0, width: (c.w - 1) / 2, height: hh, fill: patFill(P, cd) }, gg));
         else S('rect', { x: c.x + 1, y: y0, width: c.w - 1, height: hh, fill: patFill(P, codes[0] || '') }, gg);
-        if (hh >= 3) S('rect', { x: c.x + 1, y: y0, width: c.w - 1, height: hh, fill: 'none', stroke: 'rgba(0,0,0,.35)', 'stroke-width': 0.5 }, gg);
-        if (hh >= 11 && r.c && c.w >= 26) {
-          const dk = isDark(lsty(codes[0])[0]);
-          txt(gg, c.x + c.w / 2, y0 + hh / 2 + 3.8, r.c.length > 6 && c.w < 50 ? codes[0] : r.c, { 'text-anchor': 'middle', 'font-size': Math.min(11, hh - 1), fill: dk ? '#fff' : '#111', stroke: dk ? '#000' : '#fff', 'stroke-width': 2.2, 'paint-order': 'stroke', 'stroke-linejoin': 'round' });
+        if (hh >= 2.5) S('line', { x1: c.x + 1, x2: c.x + c.w, y1: y0 + 0.25, y2: y0 + 0.25, stroke: 'rgba(0,0,0,.45)', 'stroke-width': 0.5 }, gg);
+        const cy = y0 + hh / 2;
+        if (hh >= 12 && r.c && cy - lastL >= 13) {
+          lastL = cy;
+          const dk = isDark(lsty(codes[0])[0]), lbl = r.c.length * 6.4 > c.w - 6 ? codes[0] : r.c;
+          txt(gg, c.x + c.w / 2, cy + 3.8, lbl, Object.assign({ 'text-anchor': 'middle', 'font-size': Math.min(11, hh - 1), 'font-weight': 600, fill: dk ? '#fff' : '#111' }, HALO(dk)));
         }
         hit(gg, (T) => {
           tipHead(T, (opt.name ? opt.name + ' · ' : '') + (r.c || '?') + ' — ' + lithName(r.c));
@@ -1183,35 +1212,39 @@
           if (r.grain) tipRow(T, null, r.grain, t('lg.grain'));
         });
       });
+      S('line', { x1: c.x + c.w - 0.5, x2: c.x + c.w - 0.5, y1: y(0), y2: yb, stroke: '#5b6670', 'stroke-width': 0.6 }, g);
       return g;
     };
     intervals(info.L.lith, C.lith, { name: t('lc.lith') });
     intervals(info.L.trig, C.trig, { name: t('lc.trig') });
     // ---- ZONE: бүсийн тууз + давхаргын (seam) нэр
-    const gz = S('g', null, svg);
+    const gz = S('g', null, svg); let lastZ = -1e9;
     info.L.zone.forEach((r) => {
-      const s = r.z.trim(), u = s.toUpperCase(), first = u.split(/\s+/)[0];
-      const k = ['MR', 'IR', 'IF', 'MF', 'IB'].includes(first) ? first : /^(OB|OVERBURDEN|COVER)$/.test(first) ? 'OV' : /^(S\d|SEAM)/.test(u) ? 'CO' : null;
-      const col = k ? unitColor(k) : GRAY, y0 = y(r.f), hh = Math.max(0.6, y(r.t) - y0);
-      const gg = S('g', null, gz);
-      S('rect', { x: C.zone.x + 1, y: y0, width: C.zone.w - 1, height: hh, fill: col, 'fill-opacity': 0.2 }, gg);
-      S('rect', { x: C.zone.x + 1, y: y0, width: 4, height: hh, fill: col }, gg);
-      if (hh >= 11) txt(gg, C.zone.x + 8, y0 + Math.min(hh / 2, 16) + 3.5, k && k !== 'CO' ? k : s.replace(/^SEAM\s*/i, 'S'), { 'font-size': 10, 'font-weight': 700, fill: '#0c2839' });
-      hit(gg, (T) => { tipHead(T, s); if (k) tipRow(T, col, k, unitLbl(k)); tipRow(T, null, fmt2(r.f) + ' – ' + fmt2(r.t), t('lg.depthR') + ', ' + t('u.m')); tipRow(T, null, fmt2(r.t - r.f), t('lg.thk') + ', ' + t('u.m')); });
+      const zs = (r.zs || [r.z]).map(zoneKey), y0 = y(r.f), hh = Math.max(0.6, y(r.t) - y0);
+      const gg = S('g', null, gz), w = (C.zone.w - 1) / zs.length;
+      zs.forEach((z, i) => {
+        const col = z.k ? unitColor(z.k) : GRAY;
+        S('rect', { x: C.zone.x + 1 + i * w, y: y0, width: w, height: hh, fill: col, 'fill-opacity': 0.18 }, gg);
+        S('rect', { x: C.zone.x + 1 + i * w, y: y0, width: 3.5, height: hh, fill: col }, gg);
+      });
+      if (hh >= 3) S('line', { x1: C.zone.x + 1, x2: C.zone.x + C.zone.w, y1: y0 + 0.25, y2: y0 + 0.25, stroke: 'rgba(0,0,0,.25)', 'stroke-width': 0.5 }, gg);
+      const ly = y0 + Math.min(hh / 2, 18) + 3.6;
+      if (hh >= 11 && ly - lastZ >= 13) { lastZ = ly; txt(gg, C.zone.x + 8, ly, zs.map((z) => z.lbl).join('/'), { 'font-size': 10, 'font-weight': 700, fill: '#0c2839' }); }
+      hit(gg, (T) => { tipHead(T, (r.zs || [r.z]).join(' · ')); zs.forEach((z) => { if (z.k) tipRow(T, unitColor(z.k), z.k, unitLbl(z.k)); }); tipRow(T, null, fmt2(r.f) + ' – ' + fmt2(r.t), t('lg.depthR') + ', ' + t('u.m')); tipRow(T, null, fmt2(r.t - r.f), t('lg.thk') + ', ' + t('u.m')); });
     });
     let lastSeam = -1e9;
     info.L.lith.forEach((r) => {
       if (!r.seam) return; const y0 = y(r.f), y1 = y(r.t), cy = (y0 + y1) / 2;
-      if (y1 - y0 < 4 || cy - lastSeam < 12) return; lastSeam = cy;
-      txt(gz, C.zone.x + C.zone.w - 3, cy + 3.5, r.seam, { 'text-anchor': 'end', 'font-size': 9.5, 'font-weight': 700, fill: '#111', stroke: '#fff', 'stroke-width': 2, 'paint-order': 'stroke' });
+      if (y1 - y0 < 4 || cy - lastSeam < 13) return; lastSeam = cy;
+      txt(gz, C.zone.x + C.zone.w - 4, cy + 3.6, r.seam, Object.assign({ 'text-anchor': 'end', 'font-size': 9.5, 'font-weight': 700, fill: '#111' }, HALO(false)));
     });
     // ---- GT дээж
     const gg2 = S('g', null, svg); let lastG = -1e9;
     info.gt.recs.forEach((r) => {
       const y0 = y(r.f), hh = Math.max(2.5, y(r.t) - y0), cy = y0 + hh / 2;
-      const g = S('g', null, gg2);
-      S('rect', { x: C.gt.x + 4, y: y0, width: 7, height: hh, fill: GT_C, stroke: '#7f1d1d', 'stroke-width': 0.4 }, g);
-      if (cy - lastG >= 10.5) { lastG = cy; txt(g, C.gt.x + 14, cy + 3.4, shortId(r.id) + (r.c ? ' ' + r.c : ''), { 'font-size': 9.5, fill: '#33404a' }); }
+      const g = S('g', null, gg2), lab = cy - lastG >= 12;
+      S('rect', { x: C.gt.x + 5, y: y0, width: 8, height: hh, rx: 1, fill: GT_C, stroke: '#7f1d1d', 'stroke-width': 0.4 }, g);
+      if (lab) { lastG = cy; S('line', { x1: C.gt.x + 13, x2: C.gt.x + 16, y1: cy, y2: cy, stroke: '#9aa4ad' }, g); txt(g, C.gt.x + 18, cy + 3.4, shortId(r.id), { 'font-size': 9.5, 'font-weight': 600, fill: '#33404a' }); if (r.c) txt(g, C.gt.x + 41, cy + 3.4, r.c, { 'font-size': 9.5, fill: '#5b6670' }); }
       S('rect', { x: C.gt.x + 1, y: Math.min(y0, cy - 4), width: C.gt.w - 2, height: Math.max(8, hh), fill: 'rgba(0,0,0,0)' }, g);
       hit(g, (T) => {
         tipHead(T, (r.id || t('lc.gt')));
@@ -1226,12 +1259,12 @@
     const gp = S('g', null, svg); let lastP = -1e9; const half = C.plt.w / 2;
     info.L.plt.forEach((r) => {
       const yy = y(midD(r)), g = S('g', null, gp);
-      S('line', { x1: C.plt.x + 1, x2: C.plt.x + 6, y1: yy, y2: yy, stroke: PLT_C, 'stroke-width': 1 }, g);
-      if (yy - lastP >= 9.5) {
+      S('line', { x1: C.plt.x + 1, x2: C.plt.x + 5, y1: yy, y2: yy, stroke: PLT_C, 'stroke-width': 1.2 }, g);
+      if (yy - lastP >= 11.5) {
         lastP = yy;
-        txt(g, C.plt.x + 9, yy + 3.3, f1(r.A), { 'font-size': 9.5, fill: PLT_C });
-        txt(g, C.plt.x + half + 5, yy + 3.3, f1(r.D), { 'font-size': 9.5, fill: PLT_C });
-      } else { S('circle', { cx: C.plt.x + 11, cy: yy, r: 1.3, fill: PLT_C, 'fill-opacity': 0.6 }, g); S('circle', { cx: C.plt.x + half + 7, cy: yy, r: 1.3, fill: PLT_C, 'fill-opacity': 0.6 }, g); }
+        txt(g, C.plt.x + half - 6, yy + 3.4, f1(r.A), { 'text-anchor': 'end', 'font-size': 9.5, fill: PLT_C, 'font-variant-numeric': 'tabular-nums' });
+        txt(g, C.plt.x + C.plt.w - 6, yy + 3.4, f1(r.D), { 'text-anchor': 'end', 'font-size': 9.5, fill: PLT_C, 'font-variant-numeric': 'tabular-nums' });
+      } else S('circle', { cx: C.plt.x + 9, cy: yy, r: 1.2, fill: PLT_C, 'fill-opacity': 0.55 }, g);
       S('rect', { x: C.plt.x + 1, y: yy - 4, width: C.plt.w - 2, height: 8, fill: 'rgba(0,0,0,0)' }, g);
       hit(g, (T) => {
         tipHead(T, 'PLT' + (r.id ? ' · ' + r.id : '') + ' · ' + fmt2(r.f) + '–' + fmt2(r.t) + ' ' + t('u.m'));
@@ -1244,30 +1277,32 @@
       });
     });
     // ---- баганын хүрээ
-    Object.keys(C).forEach((k) => { if (k === 'W' || !C[k].x) return; S('line', { x1: C[k].x + 0.5, x2: C[k].x + 0.5, y1: top, y2: yb + 6, stroke: k === 'pplt' ? '#8d99a4' : '#c9d2da' }, svg); });
-    S('line', { x1: C.plt.x + half + 0.5, x2: C.plt.x + half + 0.5, y1: top, y2: yb + 6, stroke: '#f0f2f4' }, svg);
-    S('line', { x1: C.lith.x, x2: W, y1: Math.round(yb) + 0.5, y2: Math.round(yb) + 0.5, stroke: '#5b6670' }, svg);
+    Object.keys(C).forEach((k) => { if (k === 'W' || !C[k].x) return; S('line', { x1: C[k].x + 0.5, x2: C[k].x + 0.5, y1: top, y2: yb + 8, stroke: k === 'pplt' ? '#8d99a4' : '#c9d2da' }, svg); });
+    S('line', { x1: C.plt.x + half + 0.5, x2: C.plt.x + half + 0.5, y1: top, y2: yb + 8, stroke: '#f0f2f4' }, svg);
+    S('line', { x1: 0, x2: W, y1: Math.round(yb) + 0.5, y2: Math.round(yb) + 0.5, stroke: '#5b6670' }, svg);
+    txt(svg, C.depth.w - 11, Math.round(yb) + 15, fmt(info.bottom, 1), { 'text-anchor': 'end', 'font-size': 10, 'font-weight': 700, fill: '#0c2839' });
     // ---- өрөмдсөн гүн
     if (h.drilled > 0) {
       const yy = Math.round(y(h.drilled)) + 0.5;
       S('line', { x1: C.lith.x, x2: W, y1: yy, y2: yy, stroke: '#257de0', 'stroke-width': 1.6, 'stroke-dasharray': '6 3' }, svg);
-      txt(svg, W - 5, yy - 4, '▼ ' + t('lg.drilled', fmt(h.drilled, 1)), { 'text-anchor': 'end', 'font-size': 10, 'font-weight': 700, fill: '#257de0', stroke: '#fff', 'stroke-width': 2.5, 'paint-order': 'stroke' });
+      txt(svg, W - 6, yy - 5, '▼ ' + t('lg.drilled', fmt(h.drilled, 1)), Object.assign({ 'text-anchor': 'end', 'font-size': 10.5, 'font-weight': 700, fill: '#257de0' }, HALO(false)));
     }
     // ---- курсорын шугам
     let cross = null;
     if (o.part === 'body') {
       cross = S('g', { style: 'display:none', 'pointer-events': 'none' }, svg);
       S('line', { x1: C.lith.x, x2: W, y1: 0, y2: 0, stroke: '#0c2839', 'stroke-opacity': 0.55, 'stroke-dasharray': '2 2' }, cross);
-      S('rect', { x: 1, y: -8, width: C.depth.w - 3, height: 16, rx: 3, fill: '#0c2839' }, cross);
-      txt(cross, C.depth.w / 2, 3.5, '', { 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#fff' });
+      S('rect', { x: 1, y: -9, width: C.depth.w - 3, height: 18, rx: 4, fill: '#0c2839' }, cross);
+      txt(cross, C.depth.w / 2, 3.8, '', { 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700, fill: '#fff' });
     }
     return { svg, items, cross, y0: top + pad, ppm, C };
   }
 
-  /* ---------- Лог харагч ---------- */
+  /* ---------- Лог харагч: масштаб, тойм зураг (navigator) ---------- */
   let VIEW = store.get('sl_pv_view', 'log') === 'pdf' ? 'pdf' : 'log';
-  const LV = { ppm: +store.get('sl_log_ppm', 0) || 0, hole: null, used: 0, y0: 0 };
-  const ZOOMS = [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48];
+  const SCALES = [100, 200, 250, 500, 1000, 2000, 5000];   // 1:N, 96 dpi дэлгэц
+  const PX_M = 3779.5;                                   // 1 м = 3779.5 px (1:1)
+  const LV = { sc: (() => { const v = +store.get('sl_log_sc', 500); return v === 0 || SCALES.includes(v) ? v : 500; })(), hole: null, used: 0, y0: 0, hdr: 58, onScroll: null };
   function viewMode(h) {
     const hasLog = !!logInfo(h), logPending = LOG.state === 'idle' || LOG.state === 'loading';
     let m = VIEW;
@@ -1283,7 +1318,7 @@
     if (m === 'log') { const old = $('viewer').querySelector('iframe'); if (old) old.remove(); PDF.cur = null; PDF.seq++; showLog(h); }
     else { clearLog(); showPdf(h); }
   }
-  function clearLog() { const w = $('viewer').querySelector('.lgs'); if (w) w.remove(); $('lgLegend').hidden = true; LV.hole = null; }
+  function clearLog() { const v = $('viewer'); v.querySelectorAll('.lgs,.lgnav').forEach((n) => n.remove()); v.classList.remove('nav'); $('lgLegend').hidden = true; LV.hole = null; }
   function showLog(h, anchor) {
     const v = $('viewer');
     $('pvTitle').textContent = h ? h.hole : '–';
@@ -1298,17 +1333,21 @@
     $('pvMeta').textContent = info.ints.length ? t('lg.meta', fmtI(info.tyDone), fmtI(info.tyPlan), fmtI(info.pltDone), fmtI(info.pltPlan)) : t('lg.metaNoPlan', fmtI(info.pltDone), fmtI(info.gt.recs.length));
     let wrap = v.querySelector('.lgs');
     if (!anchor && wrap && LV.hole === h.hole && LV.used) anchor = { d: (wrap.scrollTop + wrap.clientHeight / 2 - LV.y0) / LV.used, off: wrap.clientHeight / 2 };
-    if (!wrap) wrap = el('div', { class: 'lgs' }, v);
-    const HDR = 58, W = Math.max(620, v.clientWidth - 2);
-    const fit = Math.max(0.1, (v.clientHeight - HDR - 40) / info.bottom);
-    const ppm = LV.ppm > 0 ? LV.ppm : fit;
+    const HDR = LV.hdr, fit = Math.max(0.1, (v.clientHeight - HDR - 44) / info.bottom);
+    const ppm = LV.sc > 0 ? PX_M / LV.sc : fit;
+    const useNav = ppm > fit * 1.15 && v.clientWidth >= 560;
+    v.classList.toggle('nav', useNav);
+    if (!wrap) { wrap = el('div', { class: 'lgs', tabindex: '0' }, v); }
+    const W = Math.max(600, v.clientWidth - 2 - (useNav ? 60 : 0));
     wrap.innerHTML = '';
     const hd = el('div', { class: 'lghd' }, wrap); hd.appendChild(logSvg(h, info, { W, ppm, part: 'head', hdr: HDR }).svg);
     const body = logSvg(h, info, { W, ppm, part: 'body' });
     wrap.appendChild(body.svg);
+    wrap.setAttribute('aria-label', h.hole + ' · ' + t('lg.log'));
     LV.hole = h.hole; LV.used = ppm; LV.y0 = HDR + body.y0;
-    $('lgScale').textContent = t('lg.scale', ppm < 1 ? fmt2(ppm) : fmt(ppm, 1));
-    $('lgFit').setAttribute('aria-pressed', String(!(LV.ppm > 0)));
+    $('lgScale').textContent = LV.sc > 0 ? '1:' + fmtI(LV.sc) : '≈1:' + fmtI(Math.round(PX_M / ppm / 10) * 10);
+    $('lgFit').setAttribute('aria-pressed', String(!(LV.sc > 0)));
+    $('lgIn').disabled = LV.sc === SCALES[0];
     wrap.scrollTop = anchor ? Math.max(0, anchor.d * ppm + LV.y0 - anchor.off) : 0;
     const svg = body.svg, cross = body.cross, ctext = cross.querySelector('text');
     svg.addEventListener('pointermove', (e) => {
@@ -1318,17 +1357,54 @@
       if (k) tipShow(e.clientX, e.clientY, body.items[+k.getAttribute('data-k')]); else tipHide();
     });
     svg.addEventListener('pointerleave', () => { cross.style.display = 'none'; tipHide(); });
+    let nav = v.querySelector('.lgnav');
+    if (useNav) { if (!nav) nav = el('div', { class: 'lgnav' }, v); buildNav(nav, h, info, wrap, ppm); } else if (nav) nav.remove();
     renderLogLegend(h, info);
+  }
+  // Тойм зураг: бүх цооног нэг дор (литологи, интервалын гүйцэтгэл), харагдаж буй хэсэг; дарж/чирж шилжинэ
+  function buildNav(nav, h, info, wrap, ppm) {
+    nav.innerHTML = '';
+    const Wn = nav.clientWidth, Hn = nav.clientHeight, top = 18, bot = 20, k = (Hn - top - bot) / info.bottom;
+    const svg = S('svg', { width: Wn, height: Hn, viewBox: `0 0 ${Wn} ${Hn}`, role: 'img', 'aria-label': t('lg.nav') }, nav);
+    const ny = (d) => top + d * k;
+    const src = info.L.trig.length ? info.L.trig : info.L.lith;
+    src.forEach((r) => S('rect', { x: 8, y: ny(r.f), width: 18, height: Math.max(0.6, (r.t - r.f) * k), fill: lsty((r.c || '').split('/')[0])[0] }, svg));
+    S('rect', { x: 8, y: ny(0), width: 18, height: info.bottom * k, fill: 'none', stroke: '#8d99a4', 'stroke-width': 0.6 }, svg);
+    info.ints.forEach((p) => { if (p.st === 'na') return; S('rect', { x: 29, y: ny(p.f), width: 8, height: Math.max(0.8, (p.t - p.f) * k), fill: p.st === 'todo' ? '#dfe5ea' : LST[p.st][1], 'fill-opacity': p.st === 'done' ? 0.55 : 0.95 }, svg); });
+    const gt = S('g', null, svg); info.gt.recs.forEach((r) => S('line', { x1: 40, x2: 46, y1: ny(midD(r)), y2: ny(midD(r)), stroke: GT_C, 'stroke-width': 0.6 }, gt));
+    const pl = S('g', null, svg); info.L.plt.forEach((r) => S('line', { x1: 47, x2: 52, y1: ny(midD(r)), y2: ny(midD(r)), stroke: PLT_C, 'stroke-width': 0.6 }, pl));
+    if (h.drilled > 0) S('line', { x1: 4, x2: Wn - 4, y1: ny(h.drilled), y2: ny(h.drilled), stroke: '#257de0', 'stroke-width': 1.4, 'stroke-dasharray': '3 2' }, svg);
+    txt(svg, Wn / 2, 12, '0', { 'text-anchor': 'middle', 'font-size': 9.5, fill: '#5b6670' });
+    txt(svg, Wn / 2, Hn - 6, fmtI(info.bottom), { 'text-anchor': 'middle', 'font-size': 9.5, 'font-weight': 700, fill: '#33404a' });
+    const vp = S('rect', { x: 3, width: Wn - 6, rx: 3, fill: 'rgba(12,40,57,.10)', stroke: '#0c2839', 'stroke-width': 1.2 }, svg);
+    const upd = () => {
+      const d0 = Math.max(0, (wrap.scrollTop + LV.hdr - LV.y0) / ppm), d1 = Math.min(info.bottom, (wrap.scrollTop + wrap.clientHeight - LV.y0) / ppm);
+      vp.setAttribute('y', ny(d0)); vp.setAttribute('height', Math.max(6, (d1 - d0) * k));
+    };
+    if (LV.onScroll) wrap.removeEventListener('scroll', LV.onScroll);
+    LV.onScroll = upd; wrap.addEventListener('scroll', upd, { passive: true }); upd();
+    const go = (e) => { const r = svg.getBoundingClientRect(), d = Math.max(0, Math.min(info.bottom, (e.clientY - r.top - top) / k)); wrap.scrollTop = Math.max(0, d * ppm + LV.y0 - (wrap.clientHeight + LV.hdr) / 2); return d; };
+    let drag = false;
+    svg.addEventListener('pointerdown', (e) => { drag = true; svg.setPointerCapture(e.pointerId); go(e); e.preventDefault(); });
+    svg.addEventListener('pointerup', (e) => { drag = false; try { svg.releasePointerCapture(e.pointerId); } catch (_) {} });
+    svg.addEventListener('pointermove', (e) => {
+      if (drag) go(e);
+      const r = svg.getBoundingClientRect(), d = (e.clientY - r.top - top) / k;
+      if (d < 0 || d > info.bottom) return tipHide();
+      const iv = info.ints.find((p) => d >= p.f && d < p.t), tr = src.find((x) => d >= x.f && d < x.t);
+      tipShow(e.clientX, e.clientY, (T) => { tipHead(T, fmt(d, 1) + ' ' + t('u.m')); if (tr) tipRow(T, lsty((tr.c || '').split('/')[0])[0], tr.c || '?', lithName(tr.c)); if (iv && iv.st !== 'na') tipRow(T, iv.st === 'todo' ? '#dfe5ea' : LST[iv.st][1], fmtI(iv.tyD) + '/' + fmtI(iv.ty) + ' · ' + fmtI(iv.plD) + '/' + fmtI(iv.plt), t('lg.st.' + iv.st)); el('div', { style: 'font-size:11px;color:#5b6670;margin-top:4px' }, T, t('lg.navHint')); });
+    });
+    svg.addEventListener('pointerleave', () => { drag = false; tipHide(); });
   }
   function zoomLog(dir, clientY) {
     const h = SEL && BYH.get(SEL), wrap = $('viewer').querySelector('.lgs'); if (!h || !wrap || !LV.used) return;
-    const r = wrap.getBoundingClientRect(), off = clientY != null ? clientY - r.top : wrap.clientHeight / 2;
+    const r = wrap.getBoundingClientRect(), off = clientY != null ? clientY - r.top : (wrap.clientHeight + LV.hdr) / 2;
     const d = (wrap.scrollTop + off - LV.y0) / LV.used;
     let next;
     if (dir === 0) next = 0;
-    else if (dir > 0) next = ZOOMS.find((z) => z > LV.used * 1.01) || ZOOMS[ZOOMS.length - 1];
-    else { next = [...ZOOMS].reverse().find((z) => z < LV.used * 0.99) || ZOOMS[0]; const info = logInfo(h); const fit = info ? ($('viewer').clientHeight - 98) / info.bottom : 0; if (next <= fit) next = 0; }
-    LV.ppm = next; store.set('sl_log_ppm', next);
+    else if (dir > 0) { const cur = LV.sc > 0 ? LV.sc : PX_M / LV.used; next = [...SCALES].reverse().find((s) => s < cur * 0.99) || SCALES[0]; }
+    else { if (!(LV.sc > 0)) return; next = SCALES.find((s) => s > LV.sc * 1.01) || 0; const info = logInfo(h); if (next && info && PX_M / next <= ($('viewer').clientHeight - LV.hdr - 44) / info.bottom) next = 0; }
+    LV.sc = next; store.set('sl_log_sc', next);
     showLog(h, next ? { d, off } : null);
   }
   function renderLogLegend(h, info) {
