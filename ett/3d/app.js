@@ -4,6 +4,7 @@
    2-р алхам: цооногийг лог өгөгдлөөр өнгөлөх (Литологи · Trigtek · Геотех бүс), тайлбар, шүүлтүүр
    3-р алхам: гадарга — газрын зураг солих, рельеф (сүүдэр, изохипс, босоо өсгөлт), координат, хэмжилт
    4-р алхам: нүүрсний давхаргын загвар (үе давхарга бүрийн тааз/суурийг TIN гадаргуугаар)
+   5-р алхам: зүсэлт — шугамын дагуух гадарга, давхарга, цооног, хагарал (PNG/SVG)
    ===================================================================== */
 window.V3 = (function () {
   'use strict';
@@ -64,6 +65,12 @@ window.V3 = (function () {
       'sm.rules': 'Давхаргын нэрийг хэрхэн нэгтгэсэн бэ',
       'sm.rulesTx': 'Дарааллыг гүнээр нь тогтоосон: дээрээс доош S13 → S12 → S11 → S10 → S9 → S8 → S7 → S4 → S3 → S0.|Тоон үеийг үсэгтэй дүйцүүлсэн: S91–S94 = S9A–S9D, S81–S83 = S8A–S8C, S41–S43 = S4A–S4C (1→A, 2→B, 3→C, 4→D).|Дэд үеийг үндсэн үед нь нийлүүлсэн: S8A1, S8A2 → S8A; S941, S942 → S9D; S4B1–S4B3 → S4B.|S0 ба S3-ын бүх үеийг нэг давхарга болгосон (нягт, нимгэн завсартай).|S101/S102 → S10, S111/S112 → S11.|Нэг цооногт нэг үе олон интервалтай бол 10 м-ээс бага завсартайг нийлүүлж, хамгийн их нүүрстэй хэсгийг авсан.',
       'c.seams': 'Нүүрсний давхарга · гүн (м)',
+      'b.sec': 'Зүсэлт', 'sec.title': 'Зүсэлт {0}', 'sec.draw': 'Зүсэлтийн шугам',
+      'sec.hint': 'Газар эсвэл цооног дээр дарж шугамын цэгүүдийг нэмнэ (цооног дээр дарвал яг тэр цооногоор дайруулна). 2 ба түүнээс дээш цэг нэмээд «Зүсэлт гаргах» дарна (эсвэл Enter, давхар товшилт). Esc — болих.',
+      'sec.make': 'Зүсэлт гаргах', 'sec.cancel': 'Болих', 'sec.meta': '{0} · {1} цооног · зурвас ±{2} м', 'sec.buf': 'Зурвас', 'sec.ve': 'Босоо өсгөлт', 'sec.auto': 'Авто',
+      'sec.col': 'Багана: {0}', 'sec.busy': 'Зүсэлт тооцоолж байна…', 'sec.err': 'Зүсэлт гаргаж чадсангүй: {0}', 'sec.dist': 'Зай', 'sec.elev': 'Өндөр', 'sec.fault': 'Хагарал',
+      'sec.terrain': 'Газрын гадарга', 'sec.off': 'шугамаас {0} м', 'sec.noHoles': 'Зурваст цооног алга — зурвасыг өргөсгөнө үү', 'sec.date': 'Огноо', 'sec.scale': 'Босоо өсгөлт ×{0}',
+      'sec.axisX': 'Зай (м)', 'sec.axisZ': 'Өндөр (м, д.т.д)', 'sec.note': 'Нүүрсний давхаргын загвар ойролцоо (цооногуудын хооронд TIN); хагарлын шилжилтийг тооцоогүй. Цайвар хэсэг — өрөмдөөгүй гүн.',
       'z.OV': 'Хучаас', 'z.MR': 'Үндсэн тааз', 'z.IR': 'Гол тааз', 'z.CO': 'Нүүрсний давхарга', 'z.IF': 'Гол суурь', 'z.MF': 'Үндсэн суурь', 'z.IB': 'Хоорондын чулуулаг'
     },
     en: {
@@ -97,6 +104,12 @@ window.V3 = (function () {
       'sm.rules': 'How seam names were merged',
       'sm.rulesTx': 'Order set by depth: top to bottom S13 → S12 → S11 → S10 → S9 → S8 → S7 → S4 → S3 → S0.|Numbered plies matched to lettered ones: S91–S94 = S9A–S9D, S81–S83 = S8A–S8C, S41–S43 = S4A–S4C (1→A, 2→B, 3→C, 4→D).|Sub-plies merged into their ply: S8A1, S8A2 → S8A; S941, S942 → S9D; S4B1–S4B3 → S4B.|All plies of S0 and S3 merged into one seam each (compact, thin partings).|S101/S102 → S10, S111/S112 → S11.|Where a ply has several intervals in one hole, intervals less than 10 m apart are joined and the part with the most coal is used.',
       'c.seams': 'Coal seams · depth (m)',
+      'b.sec': 'Section', 'sec.title': 'Section {0}', 'sec.draw': 'Section line',
+      'sec.hint': 'Click the ground or a hole to add line points (clicking a hole runs the line exactly through it). Add 2 or more points, then press “Make section” (or Enter, or double-click). Esc — cancel.',
+      'sec.make': 'Make section', 'sec.cancel': 'Cancel', 'sec.meta': '{0} · {1} holes · corridor ±{2} m', 'sec.buf': 'Corridor', 'sec.ve': 'Vertical exaggeration', 'sec.auto': 'Auto',
+      'sec.col': 'Column: {0}', 'sec.busy': 'Calculating the section…', 'sec.err': 'The section could not be made: {0}', 'sec.dist': 'Distance', 'sec.elev': 'Elevation', 'sec.fault': 'Fault',
+      'sec.terrain': 'Ground surface', 'sec.off': '{0} m off the line', 'sec.noHoles': 'No holes in the corridor — widen it', 'sec.date': 'Date', 'sec.scale': 'Vertical exaggeration ×{0}',
+      'sec.axisX': 'Distance (m)', 'sec.axisZ': 'Elevation (m a.s.l.)', 'sec.note': 'The coal seam model is approximate (TIN between holes); fault offsets are not modelled. Pale part — not yet drilled.',
       'z.OV': 'Overburden', 'z.MR': 'Main roof', 'z.IR': 'Immediate roof', 'z.CO': 'Coal seam', 'z.IF': 'Immediate floor', 'z.MF': 'Main floor', 'z.IB': 'Interburden'
     }
   };
@@ -346,6 +359,7 @@ window.V3 = (function () {
       applyFilter(); select(SEL, false);
     }
     renderLegend();
+    if (SEC.data) renderSection();
   }
 
   /* ---------------- 3D орчин ---------------- */
@@ -493,6 +507,7 @@ window.V3 = (function () {
     MAP.ground.layers.removeAll(); MAP.ground.layers.add(makeElevation());
     await rebuildHoles();
     if (SEAM.state === 'ok') drawSeams();
+    if (SEC.data) drawSectionWall();
     showMsg('');
   }
   function setBasemap(id) {
@@ -502,17 +517,17 @@ window.V3 = (function () {
     renderSurface();
   }
   function wireView() {
-    const hitLayers = () => [L_COLLAR, L_TRACE].concat(LOG_COLS.filter((c) => L_LOG[c] && L_LOG[c].visible).map((c) => L_LOG[c]));
-    const hitOf = (r) => { const x = r.results.find((y) => y.graphic && y.graphic.attributes && y.graphic.attributes.hole); return x ? x.graphic : null; };
+    const hitLayers = hitLayersAll, hitOf = holeHit;
     VIEW.on('click', async (e) => {
       if (M.on) { e.stopPropagation(); addMeasurePoint(e); return; }
+      if (SEC.drawing) { e.stopPropagation(); addSectionPoint(e); return; }
       const g = hitOf(await VIEW.hitTest(e, { include: hitLayers() }));
       if (g) select(g.attributes.hole, true); else select(null);
     });
-    VIEW.on('double-click', (e) => { if (M.on) e.stopPropagation(); });
+    VIEW.on('double-click', (e) => { if (M.on) e.stopPropagation(); if (SEC.drawing) { e.stopPropagation(); setTimeout(() => { if (SEC.pts.length >= 2) finishSection(); }, 250); } });
     VIEW.on('pointer-move', debounce(async (e) => {
       readCoord(e);
-      if (M.on) { showTip(null); return; }
+      if (M.on || SEC.drawing) { showTip(null); return; }
       const r = await VIEW.hitTest(e, { include: hitLayers().concat(SEAM.layer && SEAM.layer.visible ? [SEAM.layer] : []) });
       const g = hitOf(r);
       $('view').style.cursor = g ? 'pointer' : '';
@@ -670,7 +685,7 @@ window.V3 = (function () {
   const M = { on: false, pts: [], layer: null };
   function toggleMeasure(on) {
     M.on = on == null ? !M.on : !!on;
-    if (M.on) { select(null); showTip(null); }
+    if (M.on) { if (SEC.drawing) toggleSection(false); select(null); showTip(null); }
     $('btnMeas').setAttribute('aria-pressed', String(M.on));
     $('view').style.cursor = M.on ? 'crosshair' : '';
     renderMeasure();
@@ -890,6 +905,7 @@ window.V3 = (function () {
     if (!SEAM.layer) return;
     SEAM.layer.visible = SEAM.on; SEAM.layer.opacity = SEAM.op / 100;
     SEAM.layer.graphics.forEach((g) => { g.visible = !SEAM.ex.has(g.attributes.seam); });
+    if (SEC.data) renderSection();
   }
   function initSeams() {
     if (LOG.state !== 'ok') { SEAM.state = LOG.state === 'loading' || LOG.state === 'idle' ? 'wait' : 'nolog'; renderSeams(); return; }
@@ -928,6 +944,365 @@ window.V3 = (function () {
     if (SEAM.unknown.length) el('p', null, nt, t('sm.unk', SEAM.unknown.join(', ')));
     const det = el('details', null, nt); el('summary', null, det, t('sm.rules'));
     const ul = el('ul', null, det); t('sm.rulesTx').split('|').forEach((x) => el('li', null, ul, x));
+  }
+
+
+  /* ---------------- Зүсэлт ----------------
+     Газар эсвэл цооног дээр дарж шугам зурна → шугамын дагуух газрын гадарга, нүүрсний давхаргын загвар,
+     зурвас доторх цооногууд (идэвхтэй лог баганаар), хагарлын огтлолцлыг 2D зүсэлтээр харуулна. */
+  const SEC = { drawing: false, pts: [], layer: null, wall: null, data: null, busy: false, faults: null,
+    buf: [100, 250, 500, 1000].includes(+store.get('secBuf', 250)) ? +store.get('secBuf', 250) : 250,
+    ve: store.get('secVe', 'auto'), h: Math.min(0.75, Math.max(0.25, +store.get('secH', 0.44) || 0.44)), view: null };
+  const hitLayersAll = () => [L_COLLAR, L_TRACE].concat(LOG_COLS.filter((c) => L_LOG[c] && L_LOG[c].visible).map((c) => L_LOG[c]));
+  const holeHit = (r) => { const x = r.results.find((y) => y.graphic && y.graphic.attributes && y.graphic.attributes.hole); return x ? x.graphic : null; };
+  function toggleSection(on) {
+    SEC.drawing = on == null ? !SEC.drawing : !!on;
+    if (SEC.drawing) { if (M.on) toggleMeasure(false); select(null); showTip(null); if (!SEC.data) SEC.pts = []; else { SEC.pts = []; closeSectionPanel(true); } }
+    $('btnSec').setAttribute('aria-pressed', String(SEC.drawing));
+    $('view').style.cursor = SEC.drawing ? 'crosshair' : '';
+    drawSectionLine(); renderSecDraw();
+  }
+  async function addSectionPoint(e) {
+    let lon, lat, hole = null;
+    try { const g = holeHit(await VIEW.hitTest(e, { include: [L_COLLAR, L_TRACE] })); if (g) { const h = BYH.get(g.attributes.hole); if (h && h.lon != null) { lon = h.lon; lat = h.lat; hole = h.hole; } } } catch (er) { /* */ }
+    if (lon == null) { const p = VIEW.toMap({ x: e.x, y: e.y }); if (!p || p.longitude == null) return; lon = p.longitude; lat = p.latitude; }
+    const last = SEC.pts[SEC.pts.length - 1];
+    if (last && Math.abs(last[0] - lon) < 2e-5 && Math.abs(last[1] - lat) < 2e-5) return;   // давхар товшилт
+    SEC.pts.push([lon, lat, hole]);
+    drawSectionLine(); renderSecDraw();
+  }
+  const secLetter = (i, n) => (i === 0 ? 'A' : i === n - 1 ? 'A′' : String(i));
+  function drawSectionLine() {
+    if (!MAP) return;
+    const { GraphicsLayer, Graphic, Polyline, Point } = ESRI;
+    if (!SEC.layer) { SEC.layer = new GraphicsLayer({ elevationInfo: { mode: 'on-the-ground' } }); MAP.add(SEC.layer); }
+    SEC.layer.removeAll();
+    const P = SEC.pts, sr = { wkid: 4326 };
+    if (P.length >= 2) SEC.layer.add(new Graphic({ geometry: new Polyline({ paths: [P.map((p) => [p[0], p[1]])], spatialReference: sr }), symbol: { type: 'simple-line', color: [255, 214, 0, 1], width: 3 } }));
+    P.forEach((p, i) => {
+      SEC.layer.add(new Graphic({ geometry: new Point({ x: p[0], y: p[1], spatialReference: sr }), symbol: { type: 'simple-marker', color: [255, 214, 0], size: 9, outline: { color: [20, 20, 20], width: 1.2 } } }));
+      if (i === 0 || i === P.length - 1 || P.length > 2) SEC.layer.add(new Graphic({ geometry: new Point({ x: p[0], y: p[1], spatialReference: sr }),
+        symbol: { type: 'point-3d', symbolLayers: [{ type: 'text', text: P.length >= 2 ? secLetter(i, P.length) : 'A', size: 13, material: { color: [255, 214, 0] }, halo: { color: [10, 18, 24, 0.95], size: 1.8 }, font: { weight: 'bold' } }],
+          verticalOffset: { screenLength: 34, maxWorldLength: 1500, minWorldLength: 10 }, callout: { type: 'line', size: 1.2, color: [255, 214, 0, 0.9] } } }));
+    });
+  }
+  function renderSecDraw() {
+    const box = $('secDraw'); if (!box) return;
+    box.innerHTML = '';
+    if (!SEC.drawing) { box.hidden = true; return; }
+    box.hidden = false;
+    el('h4', null, box, t('sec.draw'));
+    el('p', { class: 'mh' }, box, t('sec.hint'));
+    if (SEC.pts.length) {
+      const dl = el('dl', null, box);
+      el('dt', null, dl, t('m.n')); el('dd', null, dl, String(SEC.pts.length));
+      const L = secLength(SEC.pts); if (L > 0) { el('dt', null, dl, t('m.h2')); el('dd', null, dl, fmtLen(L)); }
+      const hs = SEC.pts.filter((p) => p[2]).map((p) => p[2]); if (hs.length) { el('dt', null, dl, t('s.holes')); el('dd', null, dl, hs.join(', ')); }
+    }
+    const bt = el('div', { class: 'mb' }, box);
+    const b = (k, fn, primary, dis) => { const x = el('button', { type: 'button', class: primary ? 'pri' : null, disabled: dis ? true : null }, bt, t(k)); x.addEventListener('click', fn); };
+    b('sec.make', finishSection, true, SEC.pts.length < 2);
+    if (SEC.pts.length) b('m.undo', () => { SEC.pts.pop(); drawSectionLine(); renderSecDraw(); });
+    b('sec.cancel', () => { SEC.pts = []; toggleSection(false); });
+  }
+  function secFrame(P) {
+    const lat0 = P.reduce((a, p) => a + p[1], 0) / P.length, la = lat0 * Math.PI / 180, lon0 = P[0][0];
+    const kx = 111412.84 * Math.cos(la) - 93.5 * Math.cos(3 * la), ky = 111132.95 - 559.82 * Math.cos(2 * la);
+    const toXY = (lon, lat) => [(lon - lon0) * kx, (lat - lat0) * ky], toLL = (x, y) => [lon0 + x / kx, lat0 + y / ky];
+    const V = P.map((p) => toXY(p[0], p[1])), segs = []; let cum = 0;
+    for (let i = 0; i < V.length - 1; i++) { const len = Math.hypot(V[i + 1][0] - V[i][0], V[i + 1][1] - V[i][1]); segs.push({ a: V[i], b: V[i + 1], len, c0: cum }); cum += len; }
+    const project = (x, y) => {
+      let best = null;
+      segs.forEach((g) => {
+        const dx = g.b[0] - g.a[0], dy = g.b[1] - g.a[1], l2 = dx * dx + dy * dy || 1;
+        const tt = Math.max(0, Math.min(1, ((x - g.a[0]) * dx + (y - g.a[1]) * dy) / l2));
+        const px = g.a[0] + tt * dx, py = g.a[1] + tt * dy, d = Math.hypot(x - px, y - py);
+        if (!best || d < best.d) best = { d, s: g.c0 + tt * g.len, side: Math.sign(dx * (y - g.a[1]) - dy * (x - g.a[0])) };
+      });
+      return best;
+    };
+    const at = (s) => { let g = segs[segs.length - 1]; for (const q of segs) { if (s <= q.c0 + q.len) { g = q; break; } } const tt = g.len ? Math.max(0, Math.min(1, (s - g.c0) / g.len)) : 0; return [g.a[0] + tt * (g.b[0] - g.a[0]), g.a[1] + tt * (g.b[1] - g.a[1])]; };
+    return { toXY, toLL, V, segs, L: cum, project, at };
+  }
+  const secLength = (P) => (P.length < 2 ? 0 : secFrame(P).L);
+  async function loadFaults() {
+    if (SEC.faults) return SEC.faults;
+    try {
+      const r = await OVL.fault.queryFeatures({ where: '1=1', returnGeometry: true, outSpatialReference: { wkid: 4326 }, outFields: [] });
+      SEC.faults = r.features.map((f) => (f.geometry && f.geometry.paths) || []).flat();
+    } catch (e) { SEC.faults = []; }
+    return SEC.faults;
+  }
+  async function finishSection() {
+    if (SEC.pts.length < 2 || SEC.busy) return;
+    SEC.drawing = false; $('btnSec').setAttribute('aria-pressed', 'false'); $('view').style.cursor = ''; renderSecDraw();
+    SEC.busy = true; openSectionPanel(); $('secBody').innerHTML = ''; el('div', { class: 'lgmsg sp-wait' }, $('secBody'), t('sec.busy'));
+    try { SEC.data = await computeSection(SEC.pts); drawSectionWall(); renderSection(); }
+    catch (e) { console.warn('section', e); $('secBody').innerHTML = ''; el('div', { class: 'lgmsg sp-wait' }, $('secBody'), t('sec.err', (e && e.message) || e)); }
+    SEC.busy = false;
+  }
+  async function computeSection(P) {
+    const F0 = secFrame(P), L = F0.L; if (!(L > 1)) throw new Error('length');
+    const n = Math.min(900, Math.max(80, Math.ceil(L / 4)));
+    const samples = [];
+    for (let k = 0; k < n; k++) { const s = L * k / (n - 1), [x, y] = F0.at(s), [lon, lat] = F0.toLL(x, y); samples.push({ s, x, y, lon, lat, z: null }); }
+    await BASE_EL.load();
+    const r = await BASE_EL.queryElevation(new ESRI.Multipoint({ points: samples.map((q) => [q.lon, q.lat]), spatialReference: { wkid: 4326 } }), { demResolution: 'finest-contiguous', returnSampleInfo: false });
+    r.geometry.points.forEach((q, k) => { samples[k].z = q[2]; });
+    // Давхаргын загварыг (TIN) шугамын дагуу огтолно
+    const seams = [];
+    SEAM.models.forEach((M) => {
+      const Q = M.pts.map((p) => F0.toXY(p.lon, p.lat)), runs = []; let cur = null;
+      samples.forEach((q) => {
+        let hit = null;
+        for (const [a, b, c] of M.tris) {
+          const [ax, ay] = Q[a], [bx, by] = Q[b], [cx, cy] = Q[c], D = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy);
+          const w1 = ((by - cy) * (q.x - cx) + (cx - bx) * (q.y - cy)) / D, w2 = ((cy - ay) * (q.x - cx) + (ax - cx) * (q.y - cy)) / D, w3 = 1 - w1 - w2;
+          if (w1 >= -1e-9 && w2 >= -1e-9 && w3 >= -1e-9) { hit = { s: q.s, top: w1 * M.pts[a].top + w2 * M.pts[b].top + w3 * M.pts[c].top, bot: w1 * M.pts[a].bot + w2 * M.pts[b].bot + w3 * M.pts[c].bot }; break; }
+        }
+        if (hit) { if (!cur) runs.push((cur = [])); cur.push(hit); } else cur = null;
+      });
+      if (runs.length) seams.push({ s: M.s, runs });
+    });
+    // Цооногууд: шугам хүртэлх зай, зүсэлт дээрх байрлал
+    const holes = [];
+    HOLES.forEach((h) => {
+      if (h.lon == null || h.gz == null) return;
+      const pr = F0.project(...F0.toXY(h.lon, h.lat));
+      if (pr.d > 1000) return;
+      const depth = Math.max(h.drilled || 0, h.planned || 0, (() => { const Lg = LOG.by.get(h.hole); return Lg ? Math.max(0, ...LOG_COLS.map((c) => (Lg[c].length ? Lg[c][Lg[c].length - 1].t : 0))) : 0; })());
+      const xz = (d) => { const e = endPoint(h, d); return [F0.project(...F0.toXY(e[0], e[1])).s, e[2] / EX]; };
+      holes.push({ h, s: pr.s, d: pr.d, side: pr.side, depth, xz });
+    });
+    // Хагарлын огтлолцол
+    const faults = [];
+    (await loadFaults()).forEach((path) => {
+      for (let i = 0; i < path.length - 1; i++) {
+        const [px, py] = F0.toXY(path[i][0], path[i][1]), [qx, qy] = F0.toXY(path[i + 1][0], path[i + 1][1]);
+        F0.segs.forEach((g) => {
+          const rx = g.b[0] - g.a[0], ry = g.b[1] - g.a[1], sx = qx - px, sy = qy - py, den = rx * sy - ry * sx; if (Math.abs(den) < 1e-9) return;
+          const u = ((px - g.a[0]) * sy - (py - g.a[1]) * sx) / den, v = ((px - g.a[0]) * ry - (py - g.a[1]) * rx) / den;
+          if (u >= 0 && u <= 1 && v >= 0 && v <= 1) faults.push(g.c0 + u * g.len);
+        });
+      }
+    });
+    const bends = F0.segs.slice(1).map((g) => g.c0);
+    return { P: P.slice(), L, samples, seams, holes, faults: faults.sort((a, b) => a - b), bends, F0 };
+  }
+  function drawSectionWall() {
+    const D = SEC.data; if (!D || !MAP) return;
+    const { GraphicsLayer, Graphic, Mesh } = ESRI;
+    if (!SEC.wall) { SEC.wall = new GraphicsLayer({ elevationInfo: { mode: 'absolute-height' } }); MAP.add(SEC.wall); }
+    SEC.wall.removeAll();
+    const zb = secRange(D).zBot, pos = [], faces = [];
+    const zAt = (s) => { let best = D.samples[0]; D.samples.forEach((q) => { if (Math.abs(q.s - s) < Math.abs(best.s - s)) best = q; }); return best.z; };
+    const stations = [0].concat(D.bends, [D.L]);
+    stations.forEach((s) => { const [x, y] = D.F0.at(s), [lon, lat] = D.F0.toLL(x, y), [X, Y] = merc(lon, lat); pos.push(X, Y, (zAt(s) + 2) * EX, X, Y, zb * EX); });
+    for (let i = 0; i < stations.length - 1; i++) { const t0 = 2 * i, b0 = t0 + 1, t1 = t0 + 2, b1 = t0 + 3; faces.push(t0, b0, t1, t1, b0, b1, t0, t1, b0, t1, b1, b0); }
+    SEC.wall.add(new Graphic({ geometry: new Mesh({ spatialReference: { wkid: 3857 }, vertexAttributes: { position: new Float64Array(pos) }, components: [{ faces: new Uint32Array(faces), shading: 'flat' }] }),
+      symbol: { type: 'mesh-3d', symbolLayers: [{ type: 'fill', material: { color: [255, 214, 0, 0.16], colorMixMode: 'replace' }, edges: { type: 'solid', color: [255, 214, 0, 0.85], size: 1 } }] } }));
+  }
+  function secRange(D) {
+    const hs = D.holes.filter((o) => o.d <= SEC.buf);
+    let zTop = -Infinity, zBot = Infinity;
+    D.samples.forEach((q) => { if (q.z != null) { zTop = Math.max(zTop, q.z); zBot = Math.min(zBot, q.z); } });
+    hs.forEach((o) => { zTop = Math.max(zTop, o.h.gz); zBot = Math.min(zBot, o.xz(o.depth)[1]); });
+    D.seams.forEach((sm) => { if (!SEAM.on || SEAM.ex.has(sm.s)) return; sm.runs.forEach((r) => r.forEach((q) => { zBot = Math.min(zBot, q.bot); })); });
+    if (!isFinite(zTop)) { zTop = 0; zBot = -100; }
+    if (zTop - zBot < 50) zBot = zTop - 50;
+    const pad = (zTop - zBot) * 0.04;
+    return { zTop: zTop + pad + 10, zBot: zBot - pad };
+  }
+  const niceStep = (range, target) => { const raw = range / Math.max(1, target), p = Math.pow(10, Math.floor(Math.log10(raw))); for (const m of [1, 2, 2.5, 5, 10]) if (m * p >= raw) return m * p; return 10 * p; };
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const S = (tag, attrs, parent, text) => { const n = document.createElementNS(SVGNS, tag); if (attrs) Object.keys(attrs).forEach((k) => { if (attrs[k] != null) n.setAttribute(k, attrs[k]); }); if (text != null) n.textContent = text; if (parent) parent.appendChild(n); return n; };
+  function secColumn() { return COLOR_BY !== 'status' && LOG.state === 'ok' ? COLOR_BY : 'status'; }
+  // Зүсэлтийн SVG. opts: { W, availH, exp } — exp=true бол гарчиг, тайлбартай (татаж авах)
+  function sectionSvg(opts) {
+    const D = SEC.data, W = opts.W, exp = !!opts.exp;
+    const head = exp ? 70 : 0, m = { l: 66, r: 30, t: head + 88, b: 44 };
+    const { zTop, zBot } = secRange(D), plotW = Math.max(200, W - m.l - m.r), xs = plotW / D.L;
+    let ve = SEC.ve === 'auto' ? null : +SEC.ve;
+    if (!ve) { const fit = Math.max(60, (opts.availH || 300) - m.t - m.b) / ((zTop - zBot) * xs); ve = [50, 40, 25, 20, 15, 10, 8, 5, 4, 3, 2.5, 2, 1.5, 1].find((v) => v <= fit) || 1; }
+    const zs = xs * ve, plotH = (zTop - zBot) * zs;
+    const legH = exp ? 70 : 0, H = Math.ceil(m.t + plotH + m.b + legH);
+    const X = (s) => m.l + s * xs, Z = (z) => m.t + (zTop - z) * zs;
+    const svg = S('svg', { xmlns: SVGNS, width: W, height: H, viewBox: `0 0 ${W} ${H}`, 'font-family': "Inter, 'Segoe UI', Arial, sans-serif", class: 'secsvg' });
+    SEC.view = { X, Z, xs, zs, m, zTop, zBot, ve, W, H };
+    S('rect', { width: W, height: H, fill: '#fff' }, svg);
+    const defs = S('defs', null, svg), clip = S('clipPath', { id: 'secClip' }, defs); S('rect', { x: m.l, y: m.t, width: plotW, height: plotH }, clip);
+    // Сүлжээ
+    const g0 = S('g', { 'font-size': 11, fill: '#5b6670' }, svg);
+    const zStep = niceStep(zTop - zBot, Math.max(3, plotH / 46)), sStep = niceStep(D.L, Math.max(3, plotW / 110));
+    for (let z = Math.ceil(zBot / zStep) * zStep; z <= zTop; z += zStep) { S('line', { x1: m.l, x2: m.l + plotW, y1: Z(z), y2: Z(z), stroke: '#eef1f4' }, g0); S('text', { x: m.l - 7, y: Z(z) + 4, 'text-anchor': 'end' }, g0, nf0.format(z)); }
+    for (let s = 0; s <= D.L + 1e-6; s += sStep) { S('line', { x1: X(s), x2: X(s), y1: m.t, y2: m.t + plotH, stroke: '#f1f3f6' }, g0); S('text', { x: X(s), y: m.t + plotH + 16, 'text-anchor': 'middle' }, g0, nf0.format(s)); }
+    S('text', { x: m.l + plotW / 2, y: m.t + plotH + 34, 'text-anchor': 'middle', 'font-size': 11.5, fill: '#33404a', 'font-weight': 600 }, g0, t('sec.axisX'));
+    const ya = S('text', { x: 16, y: m.t + plotH / 2, 'text-anchor': 'middle', 'font-size': 11.5, fill: '#33404a', 'font-weight': 600, transform: `rotate(-90 16 ${m.t + plotH / 2})` }, g0, t('sec.axisZ'));
+    void ya;
+    const gp = S('g', { 'clip-path': 'url(#secClip)' }, svg);
+    // Газар доорх хэсэг
+    const terr = D.samples.filter((q) => q.z != null);
+    S('path', { d: 'M' + terr.map((q) => X(q.s).toFixed(1) + ',' + Z(q.z).toFixed(1)).join('L') + `L${X(D.L)},${m.t + plotH}L${X(0)},${m.t + plotH}Z`, fill: '#f5f0e6' }, gp);
+    // Нүүрсний давхарга
+    const seamsShown = [];
+    D.seams.forEach((Sm) => {
+      if (!SEAM.on || SEAM.ex.has(Sm.s)) return;
+      const col = SEAM_COLOR[Sm.s] || '#9aa4ad'; seamsShown.push(Sm.s);
+      Sm.runs.forEach((run) => {
+        if (run.length < 2) return;
+        const d = 'M' + run.map((q) => X(q.s).toFixed(1) + ',' + Z(q.top).toFixed(1)).join('L') + 'L' + run.slice().reverse().map((q) => X(q.s).toFixed(1) + ',' + Z(q.bot).toFixed(1)).join('L') + 'Z';
+        S('path', { d, fill: col, 'fill-opacity': 0.9, stroke: '#1d262d', 'stroke-opacity': 0.45, 'stroke-width': 0.7, 'data-tip': t('sm.tipH', Sm.s) }, gp);
+      });
+      const big = Sm.runs.reduce((a, r) => (r.length > a.length ? r : a), []);
+      if (big.length > 2 && (big[big.length - 1].s - big[0].s) * xs > 34) {
+        const q = big[Math.floor(big.length / 2)], yy = (Z(q.top) + Z(q.bot)) / 2;
+        S('text', { x: X(q.s), y: yy + 4, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700, fill: '#0c1820', stroke: '#fff', 'stroke-width': 2.4, 'paint-order': 'stroke', 'pointer-events': 'none' }, gp, Sm.s);
+      }
+    });
+    // Хагарал
+    D.faults.forEach((s) => {
+      let zt = zTop; let best = Infinity; D.samples.forEach((q) => { if (Math.abs(q.s - s) < best && q.z != null) { best = Math.abs(q.s - s); zt = q.z; } });
+      S('line', { x1: X(s), x2: X(s), y1: Z(zt), y2: m.t + plotH, stroke: '#e53935', 'stroke-width': 1.6, 'stroke-dasharray': '7 5', 'data-tip': t('sec.fault') }, gp);
+      S('text', { x: X(s) + 4, y: Z(zt) + 14, 'font-size': 10.5, fill: '#c62828', 'font-weight': 700 }, gp, t('sec.fault'));
+    });
+    // Цооногууд
+    const col = secColumn(), cw = Math.max(5, Math.min(12, plotW / 90));
+    const hs = D.holes.filter((o) => o.d <= SEC.buf).sort((a, b) => a.s - b.s);
+    hs.forEach((o) => {
+      const h = o.h, Lg = LOG.by.get(h.hole), rows = col !== 'status' && Lg ? Lg[col] : [];
+      const g = S('g', { class: 'shole', 'data-hole': h.hole }, gp);
+      const top = o.xz(0), bot = o.xz(o.depth || 1);
+      S('line', { x1: X(top[0]), y1: Z(top[1]), x2: X(bot[0]), y2: Z(bot[1]), stroke: '#8d99a4', 'stroke-width': 1, 'stroke-dasharray': '3 2' }, g);
+      const tip0 = h.hole + ' · ' + t('sec.off', nf0.format(o.d));
+      if (rows.length) {
+        const reach = reachOf(h);
+        rows.forEach((rw) => {
+          const a = o.xz(rw.f), b = o.xz(rw.t), x = (X(a[0]) + X(b[0])) / 2, y0 = Z(a[1]), y1 = Z(b[1]);
+          const below = col !== 'trig' && rw.f >= reach - 1e-6;
+          S('rect', { x: (x - cw / 2).toFixed(1), y: y0.toFixed(1), width: cw, height: Math.max(0.6, y1 - y0).toFixed(1), fill: grpColor(col, rw.g), 'fill-opacity': below ? 0.4 : 1,
+            'data-tip': tip0 + '\n' + (rw.c || '?') + (col !== 'zone' && lname(rw.g) ? ' — ' + lname(rw.g) : '') + ' · ' + fmt(rw.f) + '–' + fmt(rw.t) + ' ' + t('u.m') }, g);
+        });
+        S('rect', { x: X(top[0]) - cw / 2, y: Z(top[1]), width: cw, height: Math.max(1, Z(o.xz(rows[rows.length - 1].t)[1]) - Z(top[1])), fill: 'none', stroke: '#1d262d', 'stroke-width': 0.6, 'pointer-events': 'none' }, g);
+      } else {
+        const d = h.drilled || 0, p = h.planned || 0;
+        if (d > 0) { const b2 = o.xz(d); S('line', { x1: X(top[0]), y1: Z(top[1]), x2: X(b2[0]), y2: Z(b2[1]), stroke: ST_COLOR[h.status], 'stroke-width': Math.max(3, cw * 0.6), 'data-tip': tip0 + '\n' + t('st.' + h.status) + ' · ' + fmt(d) + ' ' + t('u.m') }, g); }
+        if (p > d) { const a2 = o.xz(d), b2 = o.xz(p); S('line', { x1: X(a2[0]), y1: Z(a2[1]), x2: X(b2[0]), y2: Z(b2[1]), stroke: '#b9c2ca', 'stroke-width': 2.4, 'data-tip': tip0 + '\n' + t('tip.plan') + ' ' + fmt(p, 0) + ' ' + t('u.m') }, g); }
+      }
+      S('circle', { cx: X(top[0]), cy: Z(top[1]), r: 4, fill: ST_COLOR[h.status], stroke: '#fff', 'stroke-width': 1.4, 'data-tip': tip0 }, g);
+    });
+    // Газрын гадаргын шугам
+    S('path', { d: 'M' + terr.map((q) => X(q.s).toFixed(1) + ',' + Z(q.z).toFixed(1)).join('L'), fill: 'none', stroke: '#7a5a2b', 'stroke-width': 1.8, 'data-tip': t('sec.terrain') }, gp);
+    // Цооногийн нэр (гадаргаас дээш, босоо)
+    const gl = S('g', { 'font-size': 10.5, 'font-weight': 600, fill: '#0c2839' }, svg);
+    let lastX = -1e9;
+    hs.forEach((o) => {
+      const top = o.xz(0), x = X(top[0]), y = Z(top[1]) - 8;
+      if (x - lastX < 11) return; lastX = x;
+      S('text', { x, y, transform: `rotate(-90 ${x} ${y})`, 'dominant-baseline': 'middle' }, gl, o.h.hole);
+    });
+    // A, A′ ба нугалаа
+    const gt = S('g', { 'font-size': 14, 'font-weight': 800, fill: '#0c2839' }, svg);
+    S('text', { x: X(0), y: head + 18, 'text-anchor': 'start' }, gt, 'A');
+    S('text', { x: X(D.L), y: head + 18, 'text-anchor': 'end' }, gt, 'A′');
+    D.bends.forEach((s, i) => { S('path', { d: `M${X(s) - 5},${head + 8}L${X(s) + 5},${head + 8}L${X(s)},${head + 16}Z`, fill: '#0c2839' }, gt); S('text', { x: X(s), y: head + 30, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 600 }, gt, String(i + 1)); S('line', { x1: X(s), x2: X(s), y1: m.t, y2: m.t + plotH, stroke: '#c9d2da', 'stroke-dasharray': '2 3' }, svg); });
+    S('rect', { x: m.l, y: m.t, width: plotW, height: plotH, fill: 'none', stroke: '#8d99a4' }, svg);
+    S('text', { x: m.l + plotW, y: m.t + plotH + 34, 'text-anchor': 'end', 'font-size': 11, fill: '#5b6670' }, svg, t('sec.scale', ve));
+    if (exp) {
+      S('text', { x: m.l, y: 26, 'font-size': 18, 'font-weight': 800, fill: '#0c2839' }, svg, t('sec.title', 'A–A′'));
+      S('text', { x: m.l, y: 48, 'font-size': 12, fill: '#5b6670' }, svg, secMeta() + ' · ' + t('sec.date') + ' ' + new Date().toISOString().slice(0, 10) + ' · ' + t('sec.col', t('cb.' + col)));
+      S('text', { x: W - m.r, y: 26, 'font-size': 12, 'text-anchor': 'end', fill: '#5b6670' }, svg, 'RegaPro · ' + t('crumb'));
+      const gy = m.t + plotH + m.b + 12; let x = m.l;
+      const item = (c, label, op) => { S('rect', { x, y: gy, width: 14, height: 12, fill: c, 'fill-opacity': op || 1, stroke: 'rgba(0,0,0,.35)' }, svg); const tx = S('text', { x: x + 19, y: gy + 10, 'font-size': 11, fill: '#33404a' }, svg, label); x += 26 + label.length * 6.3; if (x > W - 160) { x = m.l; } void tx; };
+      seamsShown.forEach((s) => item(SEAM_COLOR[s], s));
+      secLegendItems(col, hs).forEach(([c, l]) => item(c, l));
+      S('text', { x: m.l, y: gy + 36, 'font-size': 10.5, fill: '#8a949d' }, svg, t('sec.note'));
+    }
+    return { svg, seamsShown, holes: hs, col };
+  }
+  function secLegendItems(col, hs) {
+    if (col === 'status') return [...new Set(hs.map((o) => o.h.status))].map((k) => [ST_COLOR[k], t('st.' + k)]);
+    const m = new Map();
+    hs.forEach((o) => { const Lg = LOG.by.get(o.h.hole); (Lg ? Lg[col] : []).forEach((r) => m.set(r.g, (m.get(r.g) || 0) + r.t - r.f)); });
+    return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([g]) => [grpColor(col, g), (col === 'zone' ? grpName(col, g) : g + (lname(g) ? ' ' + lname(g) : ''))]);
+  }
+  function secMeta() {
+    const D = SEC.data; if (!D) return '';
+    return t('sec.meta', fmtLen(D.L), D.holes.filter((o) => o.d <= SEC.buf).length, SEC.buf);
+  }
+  function openSectionPanel() {
+    const p = $('secPanel'); p.hidden = false;
+    $('view').parentNode.classList.add('has-sec'); $('view').parentNode.style.setProperty('--sech', Math.round(SEC.h * 100) + '%');
+    $('secBuf').value = String(SEC.buf); $('secVe').value = String(SEC.ve);
+  }
+  function closeSectionPanel(keepLine) {
+    $('secPanel').hidden = true; $('view').parentNode.classList.remove('has-sec');
+    SEC.data = null; if (SEC.wall) SEC.wall.removeAll();
+    if (!keepLine) { SEC.pts = []; drawSectionLine(); }
+  }
+  function renderSection() {
+    const D = SEC.data, body = $('secBody'); if (!D || !body) return;
+    $('secTtl').textContent = t('sec.title', 'A–A′'); $('secMeta').textContent = secMeta();
+    body.innerHTML = '';
+    const r = sectionSvg({ W: Math.max(320, body.clientWidth - 2), availH: body.clientHeight - 4 });
+    body.appendChild(r.svg);
+    const lg = $('secLeg'); lg.innerHTML = '';
+    if (!r.holes.length) el('span', { class: 'warn' }, lg, t('sec.noHoles'));
+    r.seamsShown.forEach((s) => { const c = el('span', null, lg); el('i', { style: 'background:' + SEAM_COLOR[s] }, c); c.appendChild(document.createTextNode(s)); });
+    if (r.seamsShown.length) el('span', { class: 'sep' }, lg);
+    el('span', { class: 'cap' }, lg, t('sec.col', t('cb.' + r.col)));
+    secLegendItems(r.col, r.holes).forEach(([c, l]) => { const x = el('span', null, lg); el('i', { style: 'background:' + c }, x); x.appendChild(document.createTextNode(l)); });
+    if (D.faults.length) { const x = el('span', null, lg); el('i', { class: 'flt' }, x); x.appendChild(document.createTextNode(t('sec.fault'))); }
+  }
+  function secPointer(e) {
+    const tip = $('secTip'), V = SEC.view, svg = e.currentTarget.querySelector('svg'); if (!V || !svg) return;
+    const rc = svg.getBoundingClientRect(), x = e.clientX - rc.left, y = e.clientY - rc.top;
+    if (x < V.m.l || y < V.m.t || x > V.W - V.m.r || y > V.H - V.m.b) { tip.hidden = true; return; }
+    const s = (x - V.m.l) / V.xs, z = V.zTop - (y - V.m.t) / V.zs;
+    const tg = e.target.closest && e.target.closest('[data-tip]');
+    tip.innerHTML = '';
+    if (tg) tg.getAttribute('data-tip').split('\n').forEach((ln, i) => el(i ? 'div' : 'b', null, tip, ln));
+    el('div', { class: 'd' }, tip, t('sec.dist') + ' ' + nf0.format(s) + ' ' + t('u.m') + ' · ' + t('sec.elev') + ' ' + nf0.format(z) + ' ' + t('u.m'));
+    tip.hidden = false;
+    const pr = $('secPanel').getBoundingClientRect(), tw = tip.offsetWidth;
+    tip.style.left = Math.min(e.clientX - pr.left + 14, pr.width - tw - 8) + 'px'; tip.style.top = Math.max(4, e.clientY - pr.top - tip.offsetHeight - 10) + 'px';
+  }
+  function saveBlob(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
+  function exportSection(fmtType) {
+    if (!SEC.data) return;
+    const keep = SEC.view, body = $('secBody');
+    const r = sectionSvg({ W: 1600, availH: Math.max(520, body.clientHeight * 1600 / Math.max(320, body.clientWidth)), exp: true });
+    SEC.view = keep;
+    const xml = new XMLSerializer().serializeToString(r.svg), name = 'zuselt_' + new Date().toISOString().slice(0, 10);
+    if (fmtType === 'svg') { saveBlob(new Blob([xml], { type: 'image/svg+xml' }), name + '.svg'); return; }
+    const img = new Image();
+    img.onload = () => {
+      const sc = 2, cv = document.createElement('canvas'); cv.width = r.svg.getAttribute('width') * sc; cv.height = r.svg.getAttribute('height') * sc;
+      const cx = cv.getContext('2d'); cx.scale(sc, sc); cx.drawImage(img, 0, 0);
+      cv.toBlob((b) => saveBlob(b, name + '.png'), 'image/png');
+    };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+  }
+  function wireSection() {
+    $('btnSec').addEventListener('click', () => toggleSection());
+    $('secClose').addEventListener('click', () => closeSectionPanel(false));
+    $('secBuf').addEventListener('change', (e) => { SEC.buf = +e.target.value; store.set('secBuf', SEC.buf); renderSection(); });
+    $('secVe').addEventListener('change', (e) => { SEC.ve = e.target.value; store.set('secVe', SEC.ve); renderSection(); });
+    $('secPng').addEventListener('click', () => exportSection('png'));
+    $('secSvg').addEventListener('click', () => exportSection('svg'));
+    const body = $('secBody');
+    body.addEventListener('mousemove', secPointer);
+    body.addEventListener('mouseleave', () => { $('secTip').hidden = true; });
+    body.addEventListener('click', (e) => { const g = e.target.closest && e.target.closest('[data-hole]'); if (g) select(g.getAttribute('data-hole'), false); });
+    if (window.ResizeObserver) new ResizeObserver(debounce(() => { const sp = $('secPanel'); if (SEC.data && sp && !sp.hidden) renderSection(); }, 120)).observe(body);
+    // Самбарын өндрийг чирж өөрчилнө
+    const grip = $('secGrip'), sc = $('view').parentNode;
+    grip.addEventListener('pointerdown', (e) => {
+      e.preventDefault(); grip.setPointerCapture(e.pointerId);
+      const rc = sc.getBoundingClientRect();
+      const mv = (ev) => { SEC.h = Math.min(0.75, Math.max(0.25, (rc.bottom - ev.clientY) / rc.height)); sc.style.setProperty('--sech', Math.round(SEC.h * 100) + '%'); };
+      const up = () => { grip.removeEventListener('pointermove', mv); grip.removeEventListener('pointerup', up); store.set('secH', SEC.h); };
+      grip.addEventListener('pointermove', mv); grip.addEventListener('pointerup', up);
+    });
   }
 
   // Газрын зураг ба рельефийн удирдлага
@@ -1174,7 +1549,8 @@ window.V3 = (function () {
     $('lyCt').addEventListener('change', (e) => { SF.ct = e.target.checked; store.set('ct', SF.ct); buildContours(); });
     $('ctInt').addEventListener('change', (e) => { SF.ctInt = +e.target.value; store.set('ctInt', SF.ctInt); if (!SF.ct) { SF.ct = true; store.set('ct', true); } buildContours(); });
     $('btnMeas').addEventListener('click', () => toggleMeasure());
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && M.on) toggleMeasure(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && M.on) toggleMeasure(false); if (e.key === 'Escape' && SEC.drawing) { SEC.pts = []; toggleSection(false); } if (e.key === 'Enter' && SEC.drawing && SEC.pts.length >= 2) finishSection(); });
+    wireSection();
     // Хэсгүүдийг нээж/хааж байсныг санана
     document.querySelectorAll('details[data-k]').forEach((d) => {
       const v = store.get('open_' + d.dataset.k, null); if (v != null) d.open = !!v;
