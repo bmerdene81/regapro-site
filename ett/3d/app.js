@@ -419,7 +419,8 @@ window.V3 = (function () {
     if (a.g != null && a.f != null) {
       const col = LOG_COLS.find((c) => L_LOG[c] && L_LOG[c].visible) || COLOR_BY;
       el('i', { style: 'background:' + grpColor(col, a.g) }, row);
-      const nm = col === 'zone' ? a.code : (a.code || '?') + (lname(a.g) ? ' — ' + a.code.split('/').map((c) => lname(c) || c).join(' / ') : '');
+      const nm = col === 'zone' ? a.code + (a.g !== 'OT' && a.code.toUpperCase() === a.g ? ' — ' + grpName(col, a.g) : '')
+        : (a.code || '?') + (lname(a.g) ? ' — ' + a.code.split('/').map((c) => lname(c) || c).join(' / ') : '');
       row.appendChild(document.createTextNode(nm));
       el('div', { class: 'd' }, tip, fmt(a.f) + '–' + fmt(a.t) + ' ' + t('u.m') + ' · ' + fmt(a.t - a.f) + ' ' + t('u.m') + (a.below ? ' · ' + t('tip.plan') : ''));
     } else {
