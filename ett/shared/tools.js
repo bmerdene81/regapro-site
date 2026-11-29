@@ -37,6 +37,10 @@ window.ETT_TOOLS = [
 ];
 
 /* Сүүлийн шинэчлэлтүүд (шинэ нь дээрээ) */
+// Лабын нэмэлт шинжилгээний тусдаа ажил (өөр цооногоос лаб руу цөөн дээж нэмж оруулсан).
+// Эдгээрийг өрөмдлөгийн цооногийн жагсаалт, тайланд оруулахгүй — дараа «Лаб» хэсэгт харуулна.
+window.ETT_LAB_ONLY_HOLES = ['WTSBH_26229', 'WTSBH_26238', 'WTSBH_26231'];
+
 window.ETT_NEWS = [
   { date: '2026-11-29', tool: 'sample-log', mn: 'Дээжийн бүртгэлд лог баганууд: Lith, ZONE, Trigtek, GT дээж, PLT A/D, интервал бүрийн төлөвлөгөө ба гүйцэтгэл', en: 'Log columns in Sample log: Lith, Zone, Trigtek, GT samples, PLT A/D, plan vs done per interval' },
   { date: '2026-11-29', tool: 'sample-log', mn: 'Шинэ хэрэгсэл: цооног бүрийн дээжлэлтийн төлөвлөгөө, гүний гүйцэтгэл, газрын зураг, Word · Excel · PDF тайлан', en: 'New tool: sampling plan per hole, depth progress, map, Word · Excel · PDF reports' },
