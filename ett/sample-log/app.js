@@ -462,6 +462,7 @@
       renderFilters(); update();
       buildMap();
       const hh = WANT || parseHash().hole; if (hh && BYH.has(hh)) selectHole(hh, false);
+      if (ADMIN && WANT_DQ) setTab('dq');
       loadLog(isRefresh);
     } catch (e) { showError(t('err.load', (e && e.message) || e)); }
     finally { main.classList.remove('busy'); $('refreshBtn').disabled = false; }
@@ -505,8 +506,16 @@
   const TABS = ['overview', 'holes', 'plan', 'dq'];
   function parseHash() { const [tab, hole] = decodeURIComponent(location.hash.slice(1)).split(':'); return { tab: TABS.includes(tab) ? tab : null, hole: normHole(hole) }; }
   function writeHash() { history.replaceState(null, '', '#' + TAB + (TAB === 'plan' && SEL ? ':' + SEL : '')); }
+  // Эрх: «Өгөгдлийн чанар» таб болон асуудлын мэдээлэл зөвхөн байгууллагын Administrator-т (body.is-admin)
+  let ADMIN = false, WANT_DQ = false;
+  function setAdmin(v) {
+    ADMIN = !!v; document.body.classList.toggle('is-admin', ADMIN);
+    if (ADMIN && WANT_DQ && HOLES.length) { setTab('dq'); return; }
+    if (!ADMIN && TAB === 'dq') setTab('overview');
+  }
   function setTab(name, noHash) {
     if (!TABS.includes(name)) name = 'overview';
+    if (name === 'dq' && !ADMIN) { WANT_DQ = true; name = 'overview'; noHash = true; } else WANT_DQ = false;
     TAB = name;
     document.querySelectorAll('.tabs [role=tab]').forEach((b) => b.setAttribute('aria-selected', String(b.id === 't-' + name)));
     document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('on', p.id === 'p-' + name));
@@ -804,7 +813,7 @@
     if (!rows.length) { el('div', { class: 'empty' }, wrap, t('noData')); return; }
     const tb = el('table', { class: 'tbl htbl' }, wrap), thr = el('tr', null, el('thead', null, tb));
     HCOLS.forEach((c) => {
-      const th = el('th', { class: c.num ? 'num' : null, scope: 'col', 'aria-sort': HS.key === c.k ? (HS.dir > 0 ? 'ascending' : 'descending') : null }, thr);
+      const th = el('th', { class: ((c.num ? 'num' : '') + (c.k === 'issues' ? ' adm' : '')) || null, scope: 'col', 'aria-sort': HS.key === c.k ? (HS.dir > 0 ? 'ascending' : 'descending') : null }, thr);
       const b = el('button', { class: 'sortb', type: 'button' }, th, t(c.h) + (HS.key === c.k ? (HS.dir > 0 ? ' ▲' : ' ▼') : ''));
       b.addEventListener('click', () => { if (HS.key === c.k) HS.dir = -HS.dir; else { HS.key = c.k; HS.dir = ['last', 'plan', 'pct', 'samples', 'drilled', 'issues', 'ty', 'pltc'].includes(c.k) ? -1 : 1; } renderHoles(); });
     });
@@ -829,7 +838,7 @@
       const tpdf = el('td', { style: 'white-space:nowrap' }, tr);
       if (h.plan) { el('span', { class: 'pdfok' }, tpdf, '✓ ' + fmtDateAuto(h.plan.date)); if (h.plan.size) el('span', { class: 'sub' }, tpdf, fmtSize(h.plan.size)); } else el('span', { class: 'pdfno' }, tpdf, '–');
       const n = (iss.get(h.hole) || []).length;
-      el('td', { class: 'num', style: n ? 'color:#b3261e;font-weight:700' : null, title: n ? (iss.get(h.hole) || []).map((x) => t('dq.' + x.id)).join(' · ') : null }, tr, n ? fmtI(n) : '–');
+      el('td', { class: 'num adm', style: n ? 'color:#b3261e;font-weight:700' : null, title: n ? (iss.get(h.hole) || []).map((x) => t('dq.' + x.id)).join(' · ') : null }, tr, n ? fmtI(n) : '–');
       const go = () => selectHole(h.hole);
       tr.addEventListener('click', go); tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
     });
@@ -951,10 +960,11 @@
     if (h.plan) dl(box, [[t('i.updated'), fmtDate(h.plan.date)], [t('i.size'), fmtSize(h.plan.size)], [t('i.pages'), h.plan.pages ? fmtI(h.plan.pages) : '…'],
       [t('i.access'), h.plan.access === 'public' ? t('i.public') : h.plan.access === 'org' || h.plan.access === 'shared' ? t('i.org') : t('i.private')]]);
     else el('p', { class: 'hint' }, box, t('pv.none'));
-    el('h3', null, box, t('i.issues'));
+    const ib = el('div', { class: 'adm' }, box);
+    el('h3', null, ib, t('i.issues'));
     const is = issues().byHole.get(h.hole) || [];
-    if (!is.length) el('p', { class: 'hint ok' }, box, '✓ ' + t('i.noIssues'));
-    else { const ul = el('ul', { class: 'attn' }, box); is.forEach((x) => { const li = el('li', null, ul); li.innerHTML = sevIcon(x.sev); el('span', null, li, t('dq.' + x.id) + (x.msg ? ' — ' + x.msg : '')); }); }
+    if (!is.length) el('p', { class: 'hint ok' }, ib, '✓ ' + t('i.noIssues'));
+    else { const ul = el('ul', { class: 'attn' }, ib); is.forEach((x) => { const li = el('li', null, ul); li.innerHTML = sevIcon(x.sev); el('span', null, li, t('dq.' + x.id) + (x.msg ? ' — ' + x.msg : '')); }); }
   }
   // Цооногийн багана: төлөвлөсөн гүн (хүрээ), өрөмдсөн (дүүргэлт), дээж (хэсгийн өнгөөр)
   function holeColumn(host, h, size) {
@@ -1613,6 +1623,12 @@
 
   /* ---------- Тайлангийн хүснэгтүүд ---------- */
   function registerTable(holes) {
+    const tb = registerTableAll(holes);
+    if (ADMIN) return tb;
+    const k = tb.cols.length - 1;   // «Асуудал» багана — зөвхөн Administrator
+    return { cols: normW(tb.cols.slice(0, k)), rows: tb.rows.map((r) => r.slice(0, k)) };
+  }
+  function registerTableAll(holes) {
     const iss = issues().byHole;
     return { cols: normW([{ t: t('col.hole'), w: 0.1 }, { t: t('col.program'), w: 0.1 }, { t: t('col.group'), w: 0.05 }, { t: t('col.status'), w: 0.1 }, { t: t('col.planned'), type: 'num', d: 0, w: 0.07 },
       { t: t('col.drilled'), type: 'num', w: 0.07 }, { t: t('col.pct'), type: 'pct', w: 0.06 }, { t: t('col.samples'), type: 'int', w: 0.05 }, { t: t('col.crit'), type: 'int', w: 0.05 },
@@ -1664,7 +1680,7 @@
       [t('i.range'), h.samp && h.samp.min != null ? fmt2(h.samp.min) + ' – ' + fmt2(h.samp.max) + ' ' + t('u.m') : '–'], [t('i.lastS'), h.samp ? fmtDate(h.samp.last) : '–'],
       [t('i.plan'), h.plan ? fmtDate(h.plan.date) + ' · ' + fmtSize(h.plan.size) : '–'],
       [t('i.coord'), h.lat != null ? h.lat.toFixed(5) + ', ' + h.lon.toFixed(5) + (h.elev != null ? ' · ' + fmt(h.elev, 0) + ' ' + t('u.m') : '') : '–'],
-      [t('i.issues'), (issues().byHole.get(h.hole) || []).map((x) => t('dq.' + x.id)).join('; ') || t('i.noIssues')]].filter((r, i) => i < 2 || r[1] !== '–') };
+      ADMIN ? [t('i.issues'), (issues().byHole.get(h.hole) || []).map((x) => t('dq.' + x.id)).join('; ') || t('i.noIssues')] : [null, '–']].filter((r, i) => i < 2 || r[1] !== '–') };
     const out = [kv];
     if (h.samp && h.samp.n) {
       const order = [...UNIT_ORDER, ...[...h.samp.units.keys()].filter((k) => !UNIT_ORDER.includes(k))].filter((k) => h.samp.units.get(k));
@@ -1741,7 +1757,7 @@
       }
       if (sel.samples) { const um = unitMatrix(holes); M.sections.push({ key: 'samples', title: t('exp.s.samples'), blocks: [um.rows.length ? Object.assign({ type: 'table' }, um) : { type: 'text', text: t('exp.nothing') }] }); }
       if (sel.plans) { const pt = plansTable(holes); M.sections.push({ key: 'plans', title: t('exp.s.plans'), blocks: [pt.rows.length ? Object.assign({ type: 'table' }, pt) : { type: 'text', text: t('exp.nothing') }] }); }
-      if (sel.dq) { const dq = dqTable(holes); M.sections.push({ key: 'dq', title: t('exp.s.dq'), blocks: [dq.rows.length ? Object.assign({ type: 'table' }, dq) : { type: 'text', text: t('dq.ok') }] }); }
+      if (sel.dq && ADMIN) { const dq = dqTable(holes); M.sections.push({ key: 'dq', title: t('exp.s.dq'), blocks: [dq.rows.length ? Object.assign({ type: 'table' }, dq) : { type: 'text', text: t('dq.ok') }] }); }
       M.records = registerTable(holes);
       return M;
     } finally { host.remove(); LANG = prevLang; ISSUES = null; }
@@ -1973,7 +1989,7 @@
     if (!HOLES.length) return;
     const saved = store.get('sl_exp_secs', null);
     const box = $('expSecs'); box.innerHTML = '';
-    EXP_SECS.forEach((k) => { const lab = el('label', { class: 'chk' }, box); const cb = el('input', { type: 'checkbox', value: k }, lab); cb.checked = saved ? saved.includes(k) : true; el('span', null, lab, t('exp.s.' + k)); });
+    EXP_SECS.forEach((k) => { const lab = el('label', { class: 'chk' + (k === 'dq' ? ' adm' : '') }, box); const cb = el('input', { type: 'checkbox', value: k }, lab); cb.checked = saved ? saved.includes(k) : true; el('span', null, lab, t('exp.s.' + k)); });
     const fs = store.get('sl_exp_fmt', 'docx');
     document.querySelectorAll('input[name=expFmt]').forEach((r) => { r.checked = r.value === fs; });
     $('expLang').value = LANG;
@@ -2056,6 +2072,7 @@
         file: () => fetch(fx.log).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
       };
       USER = fx.user || ''; if (USER) { $('userBtn').hidden = false; $('userBtn').textContent = USER + ' · ' + t('signout'); }
+      ADMIN = fx.admin !== false; document.body.classList.toggle('is-admin', ADMIN);
       loadAll(false);
       return;
     }
@@ -2102,6 +2119,7 @@
         if (started) return; started = true; $('signin').style.display = 'none';
         new Portal({ url: CONFIG.portalUrl, authMode: 'immediate' }).load().then((p) => {
           USER = (p.user && (p.user.fullName || p.user.username)) || ''; const ub = $('userBtn'); ub.hidden = !USER; ub.textContent = USER + ' · ' + t('signout');
+          setAdmin(!!(p.user && p.user.role === 'org_admin'));
           ub.onclick = () => { esriId.destroyCredentials(); location.reload(); };
         }).catch(() => {});
         loadAll(false);

@@ -14,6 +14,8 @@
 <link rel="stylesheet" href="../shared/ett.css?v=20261129a">
 <link rel="stylesheet" href="../shared/tool.css?v=20261128b">
 <style>
+/* Administrator-т л харагдах хэсэг */
+body:not(.is-admin) .adm{display:none !important}
 /* Дээжийн бүртгэлд зориулсан нэмэлт */
 .kpi .sub2{font-size:12.5px;color:var(--ink-2)}
 .row-m{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);margin-top:14px}
@@ -160,7 +162,7 @@
   <button role="tab" id="t-overview" aria-controls="p-overview" aria-selected="true" data-i18n="tab.overview">Тойм</button>
   <button role="tab" id="t-holes" aria-controls="p-holes" aria-selected="false" data-i18n="tab.holes">Цооногийн бүртгэл</button>
   <button role="tab" id="t-plan" aria-controls="p-plan" aria-selected="false" data-i18n="tab.plan">Дээжлэлтийн төлөвлөгөө</button>
-  <button role="tab" id="t-dq" aria-controls="p-dq" aria-selected="false" data-i18n="tab.dq">Өгөгдлийн чанар</button>
+  <button role="tab" id="t-dq" class="adm" aria-controls="p-dq" aria-selected="false" data-i18n="tab.dq">Өгөгдлийн чанар</button>
   <button class="btn fbtn" type="button" id="filterToggle" aria-expanded="false" data-i18n="filters">Шүүлтүүр</button>
 </nav>
 
@@ -210,7 +212,7 @@
           <div class="hd"><h2 data-i18n="c.recent">Сүүлд шинэчлэгдсэн төлөвлөгөө</h2></div>
           <ul class="plist" id="recentPlans"></ul>
         </div>
-        <div class="card">
+        <div class="card adm">
           <div class="hd"><h2 data-i18n="c.attn">Анхаарах зүйлс</h2></div>
           <ul class="attn" id="attnList"></ul>
         </div>
@@ -258,7 +260,7 @@
     </section>
 
     <!-- 4. Өгөгдлийн чанар -->
-    <section class="panel" id="p-dq" role="tabpanel" aria-labelledby="t-dq">
+    <section class="panel adm" id="p-dq" role="tabpanel" aria-labelledby="t-dq">
       <div class="grid kpis dqk" id="dqKpis"></div>
       <div id="dqList"></div>
     </section>
@@ -305,7 +307,7 @@
 <script src="../shared/tools.js?v=20261129c"></script>
 <script src="../shared/ett.js?v=20261129a"></script>
 <script src="../shared/lib/leaflet/leaflet.js"></script>
-<script src="app.js?v=20261129h"></script>
+<script src="app.js?v=20261129i"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'sample-log', base: '../' }); SL.boot();</script>
 </body>
