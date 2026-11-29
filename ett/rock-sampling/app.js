@@ -43,7 +43,7 @@
       'hd.who': 'Бүртгэсэн: {0}', 'hd.pick': 'Цооног сонгоно уу',
       's.title': 'Дээжийн жагсаалт', 's.search': 'Дээж, цооног, сав, тэмдэглэлээр хайх', 's.count': '{0} дээж', 's.page': '{0}–{1} / {2}', 'prev': '‹ Өмнөх', 'next': 'Дараах ›',
       'k.title': 'Сав (cooler) тус бүр', 'k.hint': 'Дээж бүр аль саванд хийгдсэн — цооног, сав тус бүрийн дээжийн тоо, гүний болон огнооны хүрээ.', 'k.sub': '{0} сав · {1} цооног', 'k.badName': 'нэр буруу',
-      'edit': 'Засах ↗', 'photo': 'Зураг', 'ph.loading': 'Ачаалж байна…', 'ph.err': 'Зураг ачаалагдсангүй', 'ph.open': 'Бүтэн хэмжээгээр татах', 'ph.n': '{0} / {1}', 'ph.none': '–',
+      'edit': 'Засах ↗', 'photo': 'Зураг', 'ph.loading': 'Ачаалж байна…', 'ph.err': 'Зураг ачаалагдсангүй', 'ph.open': 'Бүтэн хэмжээгээр татах', 'ph.size': 'Зураг', 'ph.s': 'Жижиг', 'ph.m': 'Дунд', 'ph.l': 'Том', 'ph.n': '{0} / {1}', 'ph.none': '–',
       'dq.total': 'Нийт асуудал', 'dq.ok': 'Асуудал илрээгүй', 'sev.critical': 'Ноцтой', 'sev.serious': 'Чухал', 'sev.warning': 'Анхааруулга', 'sev.info': 'Мэдээлэл',
       'dq.interval': 'Гүний интервал буруу (хүртэл ≤ эхлэх)', 'dq.interval.w': 'Дээжийн «To» гүн «From»-оос их байх ёстой.',
       'dq.dup': 'Давхардсан дээжийн дугаар', 'dq.dup.w': 'Нэг дугаар хоёр ба түүнээс олон удаа бүртгэгдсэн.',
@@ -86,7 +86,7 @@
       'hd.who': 'Logged by: {0}', 'hd.pick': 'Pick a hole',
       's.title': 'Sample list', 's.search': 'Search sample, hole, cooler, note', 's.count': '{0} samples', 's.page': '{0}–{1} of {2}', 'prev': '‹ Previous', 'next': 'Next ›',
       'k.title': 'By cooler', 'k.hint': 'Which cooler each sample went into — samples, depth and date range per hole and cooler.', 'k.sub': '{0} coolers · {1} holes', 'k.badName': 'bad name',
-      'edit': 'Edit ↗', 'photo': 'Photo', 'ph.loading': 'Loading…', 'ph.err': 'Photo did not load', 'ph.open': 'Download full size', 'ph.n': '{0} of {1}', 'ph.none': '–',
+      'edit': 'Edit ↗', 'photo': 'Photo', 'ph.loading': 'Loading…', 'ph.err': 'Photo did not load', 'ph.open': 'Download full size', 'ph.size': 'Photo', 'ph.s': 'Small', 'ph.m': 'Medium', 'ph.l': 'Large', 'ph.n': '{0} of {1}', 'ph.none': '–',
       'dq.total': 'Total issues', 'dq.ok': 'No issues found', 'sev.critical': 'Critical', 'sev.serious': 'Serious', 'sev.warning': 'Warning', 'sev.info': 'Info',
       'dq.interval': 'Invalid depth interval (To ≤ From)', 'dq.interval.w': 'A sample’s To depth must be greater than its From depth.',
       'dq.dup': 'Duplicate sample ID', 'dq.dup.w': 'The same ID was logged more than once.',
@@ -681,12 +681,14 @@
     const pr = API.blob(url).then((b) => { if (b && b.type && !/^image\//i.test(b.type)) throw new Error('not image'); return URL.createObjectURL(b); });
     pr.catch(() => BLOBS.delete(url)); BLOBS.set(url, pr); return pr;
   }
-  const thumbUrl = (p) => p.url + (p.url.includes('?') ? '&' : '?') + 'w=320';
+  const thumbUrl = (p, w) => p.url + (p.url.includes('?') ? '&' : '?') + 'w=' + (w || 320);
+  // Дээжийн жагсаалтын зургийн хэмжээ: s · m · l (хөтөчид хадгална)
+  let PHSZ = ['s', 'm', 'l'].includes(store.get('rs_phsz', 'l')) ? store.get('rs_phsz', 'l') : 'l';
   let lazyObs = null;
-  function lazyImg(box, p) {
+  function lazyImg(box, p, w) {
     const ph = el('div', { class: 'ph-ph' }, box, '…');
     const load = () => {
-      blobUrl(thumbUrl(p)).catch(() => blobUrl(p.url)).then((u) => {
+      blobUrl(thumbUrl(p, w)).catch(() => blobUrl(p.url)).then((u) => {
         const img = el('img', { alt: p.name || '', decoding: 'async' }); img.onload = () => ph.remove(); img.onerror = () => { img.remove(); ph.textContent = '×'; }; img.src = u; box.appendChild(img);
       }).catch(() => { ph.textContent = '×'; });
     };
@@ -694,12 +696,13 @@
     if (!lazyObs) lazyObs = new IntersectionObserver((ents) => ents.forEach((e) => { if (e.isIntersecting) { lazyObs.unobserve(e.target); if (e.target.__load) e.target.__load(); } }), { rootMargin: '300px' });
     box.__load = load; lazyObs.observe(box);
   }
-  function photoCell(tr, r, list) {
+  function photoCell(tr, r, list, w) {
     const td = el('td', { class: 'photocell' }, tr);
     const ps = ATT.get(r.oid) || [];
     if (!ps.length) { td.textContent = ATT_DONE ? '–' : '…'; return; }
-    const b = el('button', { class: 'thumb', type: 'button', 'aria-label': t('photo') + ' ' + r.id }, td);
-    lazyImg(b, ps[0]);
+    const b = el('button', { class: 'thumb', type: 'button', 'aria-label': t('photo') + ' ' + r.id, title: ps.length > 1 ? t('ph.n', 1, ps.length) : null }, td);
+    lazyImg(b, ps[0], w);
+    if (ps.length > 1) el('span', { class: 'n' }, b, String(ps.length));
     b.addEventListener('click', () => {
       const items = []; list.forEach((x) => (ATT.get(x.oid) || []).forEach((p) => items.push({ p, r: x })));
       openPhotos(items, Math.max(0, items.findIndex((it) => it.r === r)));
@@ -727,6 +730,8 @@
     { k: 'str', h: 'col.sw', v: (r) => (r.str || 'Z') + (WTH_ORDER.indexOf(r.wth) + 1 || 9) }, { k: 'cond', h: 'col.cond', v: (r) => r.cond || '~' },
     { k: 'cooler', h: 'col.cooler', v: (r) => r.hole + '|' + String(r.coolerNo == null ? 999 : r.coolerNo).padStart(4, '0') }, { k: 'note', h: 'col.note', v: (r) => r.note || '~' }, { k: 'photo', h: 'photo', v: (r) => (ATT.get(r.oid) || []).length }, { k: 'edit', h: 'col.edit' }
   ];
+  // Дунд, том зурагтай үед зургийн баганыг гүний дараа гаргана (баруун захаас тасрахгүй)
+  const sampleCols = () => { if (PHSZ === 's') return SCOLS; const c = SCOLS.filter((x) => x.k !== 'photo'); c.splice(c.findIndex((x) => x.k === 'from') + 1, 0, SCOLS.find((x) => x.k === 'photo')); return c; };
   function sampleRows() {
     const q = SS.q.trim().toLowerCase();
     let rows = q ? FREC.filter((r) => [r.id, r.hole, r.cooler, r.note, r.condOther].join(' ').toLowerCase().includes(q)) : FREC.slice();
@@ -742,8 +747,10 @@
     const slice = rows.slice(SS.page * CONFIG.pageSize, (SS.page + 1) * CONFIG.pageSize);
     const wrap = $('sampTbl'); wrap.innerHTML = '';
     if (!rows.length) { el('div', { class: 'empty' }, wrap, t('noData')); $('pager').innerHTML = ''; return; }
-    const tb = el('table', { class: 'tbl stbl' }, wrap), thr = el('tr', null, el('thead', null, tb));
-    SCOLS.forEach((c) => {
+    const tb = el('table', { class: 'tbl stbl ph-' + PHSZ }, wrap), thr = el('tr', null, el('thead', null, tb));
+    document.querySelectorAll('#phSize button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sz === PHSZ)));
+    const COLS = sampleCols();
+    COLS.forEach((c) => {
       const th = el('th', { class: c.num ? 'num' : null, scope: 'col', 'aria-sort': SS.key === c.k ? (SS.dir > 0 ? 'ascending' : 'descending') : null }, thr);
       if (c.k === 'edit') th.classList.add('adm');
       if (!c.v || c.k === 'edit') { th.textContent = t(c.h); return; }
@@ -751,20 +758,22 @@
       b.addEventListener('click', () => { if (SS.key === c.k) SS.dir = -SS.dir; else { SS.key = c.k; SS.dir = c.k === 'date' ? -1 : 1; } SS.page = 0; renderSamples(); });
     });
     const body = el('tbody', null, tb);
+    const CELL = {
+      date: (tr, r) => el('td', { style: 'white-space:nowrap' }, tr, fmtDateAuto(r.date)),
+      id: (tr, r) => { const tdi = el('td', { class: 'id' }, tr, r.id || '–'); if (issues.has(r.oid)) el('span', { class: 'flag adm', title: issues.get(r.oid).join(' · ') }, tdi, '!'); if (!r.id || !r.id.toUpperCase().startsWith(r.hole.toUpperCase())) el('span', { class: 'sub' }, tdi, r.hole); },
+      from: (tr, r) => { const td = el('td', { class: 'num' }, tr, fmt2(r.from) + '–' + fmt2(r.to)); el('span', { class: 'sub' }, td, fmt2(r.len) + ' ' + t('u.m')); },
+      unit: (tr, r) => unitCell(tr, r, true),
+      rock: (tr, r) => el('td', null, tr, (rockOf(r) || { label: '–' }).label),
+      str: (tr, r) => el('td', { style: 'white-space:nowrap', title: [r.str && strLbl(r.str), r.wth && wthLbl(r.wth)].filter(Boolean).join(' · ') || null }, tr, (r.str || '–') + ' · ' + (r.wth || '–')),
+      cond: (tr, r) => el('td', null, tr, r.cond ? lbl('_condition', r.cond) : '–'),
+      cooler: (tr, r) => el('td', { style: 'white-space:nowrap' }, tr, r.cooler || '–'),
+      note: (tr, r) => { const tn = el('td', { class: 'notecell', style: 'min-width:120px;max-width:240px' }, tr); if (r.note) { const d = el('div', { class: 'clamp', tabindex: 0 }, tn, r.note); d.addEventListener('click', () => d.classList.toggle('open')); } },
+      photo: (tr, r) => photoCell(tr, r, slice, PHSZ === 'l' ? 640 : 320),
+      edit: (tr, r) => { const te = el('td', { class: 'adm' }, tr); const u = editUrl(r); if (u) el('a', { href: u, target: '_blank', rel: 'noopener', class: 'editl' }, te, t('edit')); }
+    };
     slice.forEach((r) => {
       const tr = el('tr', null, body);
-      el('td', { style: 'white-space:nowrap' }, tr, fmtDateAuto(r.date));
-      const tdi = el('td', { class: 'id' }, tr, r.id || '–'); if (issues.has(r.oid)) el('span', { class: 'flag adm', title: issues.get(r.oid).join(' · ') }, tdi, '!');
-      if (!r.id || !r.id.toUpperCase().startsWith(r.hole.toUpperCase())) el('span', { class: 'sub' }, tdi, r.hole);
-      const td = el('td', { class: 'num' }, tr, fmt2(r.from) + '–' + fmt2(r.to)); el('span', { class: 'sub' }, td, fmt2(r.len) + ' ' + t('u.m'));
-      unitCell(tr, r, true);
-      el('td', null, tr, (rockOf(r) || { label: '–' }).label);
-      el('td', { style: 'white-space:nowrap', title: [r.str && strLbl(r.str), r.wth && wthLbl(r.wth)].filter(Boolean).join(' · ') || null }, tr, (r.str || '–') + ' · ' + (r.wth || '–'));
-      el('td', null, tr, r.cond ? lbl('_condition', r.cond) : '–');
-      el('td', { style: 'white-space:nowrap' }, tr, r.cooler || '–');
-      const tn = el('td', { class: 'notecell', style: 'min-width:120px;max-width:240px' }, tr); if (r.note) { const d = el('div', { class: 'clamp', tabindex: 0 }, tn, r.note); d.addEventListener('click', () => d.classList.toggle('open')); }
-      photoCell(tr, r, slice);
-      const te = el('td', { class: 'adm' }, tr); const u = editUrl(r); if (u) el('a', { href: u, target: '_blank', rel: 'noopener', class: 'editl' }, te, t('edit'));
+      COLS.forEach((c) => CELL[c.k](tr, r));
     });
     const pg = $('pager'); pg.innerHTML = '';
     el('span', null, pg, t('s.page', fmtI(SS.page * CONFIG.pageSize + 1), fmtI(Math.min(rows.length, (SS.page + 1) * CONFIG.pageSize)), fmtI(rows.length)));
@@ -957,6 +966,7 @@
     $('expBtn').addEventListener('click', openExport); $('expBtnTop').addEventListener('click', openExport);
     $('expClose').addEventListener('click', () => $('expDlg').close()); $('expCancel').addEventListener('click', () => $('expDlg').close()); $('expGo').addEventListener('click', runExport);
     $('photoClose').addEventListener('click', () => $('photoDlg').close());
+    document.querySelectorAll('#phSize button').forEach((b) => b.addEventListener('click', () => { PHSZ = b.dataset.sz; store.set('rs_phsz', PHSZ); renderSamples(); }));
     $('photoPrev').addEventListener('click', () => { if (PV.i > 0) { PV.i--; showPhoto(); } });
     $('photoNext').addEventListener('click', () => { if (PV.i < PV.items.length - 1) { PV.i++; showPhoto(); } });
     $('photoDlg').addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') $('photoPrev').click(); if (e.key === 'ArrowRight') $('photoNext').click(); });
