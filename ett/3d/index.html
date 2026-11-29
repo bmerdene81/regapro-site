@@ -17,7 +17,7 @@
 html,body{height:100%}
 body{display:flex;flex-direction:column;overflow:hidden}
 .v3{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:300px minmax(0,1fr)}
-.v3 .side{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.v3 .side{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;overflow:auto}
 .v3 .side .sec{padding:12px 14px;border-bottom:1px solid var(--line)}
 .v3 .side h2{margin:0 0 8px;font:700 11.5px/1.2 var(--font);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
 .v3 .side input[type=search]{width:100%;min-height:34px;border:1px solid #cfd8e0;border-radius:8px;padding:4px 10px;font-size:13px}
@@ -38,6 +38,42 @@ body{display:flex;flex-direction:column;overflow:hidden}
 .v3 .rng{display:flex;align-items:center;gap:10px;font-size:13px}
 .v3 .rng input{flex:1 1 auto;accent-color:#2e7d32}
 .v3 .rng output{width:38px;text-align:right;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.v3 .seg{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.v3 .seg button{border:1px solid #cfd8e0;background:#fff;border-radius:8px;padding:5px 9px;text-align:left;font-size:12.5px;font-weight:600;color:var(--ink);min-height:40px;display:flex;flex-direction:column;justify-content:center;line-height:1.25;cursor:pointer}
+.v3 .seg button small{font-weight:500;color:var(--ink-3);font-size:10.5px}
+.v3 .seg button:hover{border-color:#9fb1bf}
+.v3 .seg button[aria-checked=true]{border-color:#2e7d32;background:#e8f2e8;box-shadow:inset 0 0 0 1px #2e7d32}
+.v3 .seg button:disabled{opacity:.45;cursor:not-allowed}
+.v3 .lgbox{margin-top:10px}
+.v3 .lgbox[hidden]{display:none}
+.v3 .lgsum{font-size:12px;color:var(--ink-3);margin-bottom:2px}
+.v3 .lglist{max-height:min(34vh,300px);overflow:auto;margin:0 -4px;padding:0 4px}
+.v3 .lglist .chk{gap:7px;padding:2px 0;font-size:12.5px}
+.v3 .lglist .chk b{font-weight:700;min-width:34px}
+.v3 .lglist .chk span{color:var(--ink-2);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v3 .sw{width:14px;height:14px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.28)}
+.v3 .sw.fade{background:linear-gradient(90deg,#99cccc 50%,rgba(153,204,204,.38) 50%)}
+.v3 .lgtog button{border:0;background:none;color:#1f5fbf;font-size:12px;font-weight:600;padding:4px 0;cursor:pointer}
+.v3 .lgnote{font-size:11.5px;color:var(--ink-3);margin-top:4px;display:grid;gap:4px}
+.v3 .lgnote div{display:flex;align-items:center;gap:7px}
+.v3 .lgnote .ln{width:14px;height:0;border-top:3px solid #00b894;flex:none;border-radius:2px}
+.v3 .lgmsg{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--ink-2)}
+.v3 .tip3{position:absolute;z-index:6;pointer-events:none;background:rgba(8,28,41,.94);color:#fff;border-radius:8px;padding:6px 10px;font-size:12px;max-width:300px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.v3 .tip3[hidden]{display:none}
+.v3 .tip3 b{display:block;font-size:12.5px;margin-bottom:2px}
+.v3 .tip3 div{display:flex;align-items:center;gap:6px}
+.v3 .tip3 i{width:10px;height:10px;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.6)}
+.v3 .tip3 .d{color:#b9cad6;font-size:11.5px}
+.v3 .card .lgcap{margin-top:10px;font-size:11.5px;color:var(--ink-3)}
+.v3 .card .strip{position:relative;height:16px;border-radius:4px;background:#eef1f4;overflow:hidden;margin-top:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.v3 .card .strip span{position:absolute;top:0;bottom:0}
+.v3 .card .strip .fade{background:rgba(255,255,255,.62)}
+.v3 .card .sax{position:relative;display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink-3);margin-top:2px;font-variant-numeric:tabular-nums}
+.v3 .card .sax .mk{position:absolute;top:0;transform:translateX(-50%);color:var(--ink-2);font-weight:600}
+.v3 .card .lgtop{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:12px}
+.v3 .card .lgtop span{display:inline-flex;align-items:center;gap:5px}
+.v3 .card .lgtop i{width:10px;height:10px;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.v3 .card .lgno{margin-top:10px;font-size:12px;color:var(--ink-3)}
 .v3 .scene{position:relative;min-width:0;min-height:0;background:#0c2131}
 #view{position:absolute;inset:0}
 .v3 .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;color:#cfe0ec;font-size:14px;text-align:center;padding:20px;pointer-events:none;z-index:3}
@@ -94,6 +130,11 @@ body{display:flex;flex-direction:column;overflow:hidden}
       <label class="chk"><input type="checkbox" id="lyFault" checked><span class="ln" style="border-color:#ff5a5a"></span><span data-i18n="s.fault">Хагарал</span></label>
     </div>
     <div class="sec">
+      <h2 data-i18n="s.color">Өнгөөр ялгах</h2>
+      <div class="seg" id="cbSeg" role="radiogroup" aria-label="Өнгөөр ялгах"></div>
+      <div class="lgbox" id="lgBox" hidden></div>
+    </div>
+    <div class="sec">
       <h2 data-i18n="s.status">Төлөв</h2>
       <div id="stList"></div>
     </div>
@@ -112,6 +153,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
       <button type="button" id="btnSide" data-i18n="b.side">Хажуугаас</button>
     </div>
     <div class="card" id="card" hidden></div>
+    <div class="tip3" id="tip3" hidden></div>
     <div class="hint" data-i18n="hint">Зүүн товч: зөөх · Баруун товч: эргүүлэх · Дугуй: ойртуулах · Газар доорх цооногийг харахын тулд гадаргыг тунгалаг болгоно</div>
   </div>
 </div>
@@ -124,9 +166,9 @@ body{display:flex;flex-direction:column;overflow:hidden}
   </div>
 </div>
 
-<script src="../shared/tools.js?v=20261129e"></script>
-<script src="../shared/ett.js?v=20261129e"></script>
-<script src="app.js?v=20261129d"></script>
+<script src="../shared/tools.js?v=20261129f"></script>
+<script src="../shared/ett.js?v=20261129f"></script>
+<script src="app.js?v=20261129h"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: '3d', base: '../' }); V3.boot();</script>
 </body>
