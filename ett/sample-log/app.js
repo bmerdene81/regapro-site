@@ -1088,11 +1088,11 @@
   }
   const LST = { done: ['#e6f3e9', '#1d6f42'], part: ['#fff3d6', '#8a5a00'], miss: ['#fde4e1', '#a1261c'], cur: ['#e6f0fb', '#1f5fbf'], todo: ['#ffffff', '#8a949d'], na: ['#f6f7f9', '#9aa4ad'] };
   const PLT_C = '#7b2fbe', TY_C = '#1f5fbf', GT_C = '#e53935';
-  const LCOLS = [['depth', 50], ['lith', 46], ['zone', 60], ['trig', 58], ['gt', 74], ['plt', 78], ['pplt', 66], ['pty', 66], ['note', 104]];
+  const LCOLS = [['depth', 50], ['lith', 56], ['zone', 60], ['trig', 56], ['gt', 74], ['plt', 78], ['pplt', 66], ['pty', 66], ['note', 104]];
   function logLayout(W) {
     const base = LCOLS.reduce((a, c) => a + c[1], 0); let extra = Math.max(0, W - base);
     const note = Math.min(extra * 0.45, 220); extra -= note;
-    const share = { lith: 0.2, trig: 0.3, zone: 0.12, gt: 0.14, plt: 0.12, pplt: 0.06, pty: 0.06 };
+    const share = { lith: 0.25, trig: 0.25, zone: 0.12, gt: 0.14, plt: 0.12, pplt: 0.06, pty: 0.06 };   // Lith, Trigtek ижил өргөнтэй
     const C = {}; let x = 0;
     LCOLS.forEach(([k, w]) => { const ww = Math.floor(w + (k === 'note' ? note : 0) + (share[k] || 0) * extra); C[k] = { x, w: ww }; x += ww; });
     C.W = x; return C;
@@ -1302,7 +1302,7 @@
   let VIEW = store.get('sl_pv_view', 'log') === 'pdf' ? 'pdf' : 'log';
   const SCALES = [100, 200, 250, 500, 1000, 2000, 5000];   // 1:N, 96 dpi дэлгэц
   const PX_M = 3779.5;                                   // 1 м = 3779.5 px (1:1)
-  const LV = { sc: (() => { const v = +store.get('sl_log_sc', 500); return v === 0 || SCALES.includes(v) ? v : 500; })(), hole: null, used: 0, y0: 0, hdr: 58, onScroll: null };
+  const LV = { sc: (() => { const v = +store.get('sl_log_sc2', 200); return v === 0 || SCALES.includes(v) ? v : 200; })(), hole: null, used: 0, y0: 0, hdr: 58, onScroll: null };
   function viewMode(h) {
     const hasLog = !!logInfo(h), logPending = LOG.state === 'idle' || LOG.state === 'loading';
     let m = VIEW;
@@ -1404,7 +1404,7 @@
     if (dir === 0) next = 0;
     else if (dir > 0) { const cur = LV.sc > 0 ? LV.sc : PX_M / LV.used; next = [...SCALES].reverse().find((s) => s < cur * 0.99) || SCALES[0]; }
     else { if (!(LV.sc > 0)) return; next = SCALES.find((s) => s > LV.sc * 1.01) || 0; const info = logInfo(h); if (next && info && PX_M / next <= ($('viewer').clientHeight - LV.hdr - 44) / info.bottom) next = 0; }
-    LV.sc = next; store.set('sl_log_sc', next);
+    LV.sc = next; store.set('sl_log_sc2', next);
     showLog(h, next ? { d, off } : null);
   }
   function renderLogLegend(h, info) {
