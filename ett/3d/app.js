@@ -65,6 +65,7 @@ window.V3 = (function () {
       'sm.rules': 'Давхаргын нэрийг хэрхэн нэгтгэсэн бэ',
       'sm.rulesTx': 'Дарааллыг гүнээр нь тогтоосон: дээрээс доош S13 → S12 → S11 → S10 → S9 → S8 → S7 → S4 → S3 → S0.|Тоон үеийг үсэгтэй дүйцүүлсэн: S91–S94 = S9A–S9D, S81–S83 = S8A–S8C, S41–S43 = S4A–S4C (1→A, 2→B, 3→C, 4→D).|Дэд үеийг үндсэн үед нь нийлүүлсэн: S8A1, S8A2 → S8A; S941, S942 → S9D; S4B1–S4B3 → S4B.|S0 ба S3-ын бүх үеийг нэг давхарга болгосон (нягт, нимгэн завсартай).|S101/S102 → S10, S111/S112 → S11.|Нэг цооногт нэг үе олон интервалтай бол 10 м-ээс бага завсартайг нийлүүлж, хамгийн их нүүрстэй хэсгийг авсан.',
       'c.seams': 'Нүүрсний давхарга · гүн (м)',
+      'r.v3dTitle': '3D харагдац', 'r.v3dNote': 'Тайлан гаргах үеийн 3D орчны харагдац: цооног, нүүрсний давхаргын загвар, зүсэлтийн шугам ба хана, газрын гадарга.', 'r.secLine': 'Зүсэлтийн шугам', 'rf.v3d': '3D харагдацын зураг (тэмдэглэгээтэй)',
       'r.btn': 'Тайлан', 'r.busy': 'Бэлдэж байна…', 'r.err': 'Тайлан гаргаж чадсангүй: {0}',
       'rf.pdf': 'A3 зураг, штамп, хүснэгт', 'rf.docx': 'Word тайлан (.docx)', 'rf.xlsx': 'Бүх өгөгдөл, зурагтай (.xlsx)', 'rf.csv': 'Профиль: гадарга, давхарга', 'rf.dxf': 'AutoCAD зураг, 1:1', 'rf.png': 'Зураг', 'rf.svg': 'Вектор зураг',
       'r.len': 'Шугамын урт', 'r.nholes': 'Зурвас дахь цооног', 'r.col': 'Цооногийн багана', 'r.ground': 'Газрын өндөр', 'r.seams': 'Нүүрсний давхарга', 'r.faults': 'Хагарал (зай)', 'r.by': 'Боловсруулсан',
@@ -116,6 +117,7 @@ window.V3 = (function () {
       'sm.rules': 'How seam names were merged',
       'sm.rulesTx': 'Order set by depth: top to bottom S13 → S12 → S11 → S10 → S9 → S8 → S7 → S4 → S3 → S0.|Numbered plies matched to lettered ones: S91–S94 = S9A–S9D, S81–S83 = S8A–S8C, S41–S43 = S4A–S4C (1→A, 2→B, 3→C, 4→D).|Sub-plies merged into their ply: S8A1, S8A2 → S8A; S941, S942 → S9D; S4B1–S4B3 → S4B.|All plies of S0 and S3 merged into one seam each (compact, thin partings).|S101/S102 → S10, S111/S112 → S11.|Where a ply has several intervals in one hole, intervals less than 10 m apart are joined and the part with the most coal is used.',
       'c.seams': 'Coal seams · depth (m)',
+      'r.v3dTitle': '3D view', 'r.v3dNote': 'The 3D scene as it was when the report was made: holes, coal seam model, section line and wall, ground surface.', 'r.secLine': 'Section line', 'rf.v3d': '3D view image (with legend)',
       'r.btn': 'Report', 'r.busy': 'Preparing…', 'r.err': 'The report could not be made: {0}',
       'rf.pdf': 'A3 drawing, title block, tables', 'rf.docx': 'Word report (.docx)', 'rf.xlsx': 'All data with images (.xlsx)', 'rf.csv': 'Profile: ground and seams', 'rf.dxf': 'AutoCAD drawing, 1:1', 'rf.png': 'Image', 'rf.svg': 'Vector image',
       'r.len': 'Line length', 'r.nholes': 'Holes in corridor', 'r.col': 'Hole column', 'r.ground': 'Ground elevation', 'r.seams': 'Coal seams', 'r.faults': 'Faults (distance)', 'r.by': 'Prepared by',
@@ -1429,7 +1431,58 @@ window.V3 = (function () {
     SEC.view = keep;
     const [img, plan] = await Promise.all([svgPng(sec.svg, 2), svgPng(planSvg(560, 400), 3)]);
     const plotFrac = sec.plotW / sec.W;
-    return { img, plan, ve: sec.ve, plotFrac };
+    let v3d = null; try { v3d = await view3dImage(); } catch (e) { console.warn('3d shot', e); }
+    return { img, plan, ve: sec.ve, plotFrac, v3d };
+  }
+  // 3D харагдацын зураг: одоогийн камераар авч, гарчиг, хойд зүг, тэмдэглэгээ нэмнэ
+  function view3dLegend() {
+    const items = [];
+    if (SEAM.state === 'ok' && SEAM.on) SEAM.models.filter((M) => !SEAM.ex.has(M.s)).forEach((M) => items.push([SEAM_COLOR[M.s], M.s]));
+    const col = COLOR_BY !== 'status' && LOG.state === 'ok' ? COLOR_BY : 'status';
+    const head = t('sec.col', t('cb.' + col));
+    let cols = [];
+    if (col === 'status') { const used = new Set(HOLES.filter((h) => h.lon != null && !F.exSt.has(h.status)).map((h) => h.status)); cols = ST_ORDER.filter((k) => used.has(k)).map((k) => [ST_COLOR[k], t('st.' + k)]); }
+    else { const st = LOG.stats[col]; if (st) cols = [...st.groups.entries()].filter(([g]) => !F.exG[col].has(g)).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([g]) => [grpColor(col, g), col === 'zone' ? grpName(col, g) : g + (lname(g) ? ' ' + lname(g) : '')]); }
+    return { seams: items, head, cols };
+  }
+  async function view3dImage() {
+    if (!VIEW) throw new Error('3D');
+    const vw = VIEW.width, vh = VIEW.height, k = Math.min(2, 2400 / vw), W = Math.round(vw * k), Hs = Math.round(vh * k);
+    const shot = await VIEW.takeScreenshot({ format: 'png', width: W, height: Hs });
+    const img = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('shot')); im.src = shot.dataUrl; });
+    const s = W / 1400, LG = view3dLegend(), pad = 24 * s, top = 64 * s;
+    const cv = document.createElement('canvas'), cx = cv.getContext('2d');
+    const font = (w, px) => { cx.font = w + ' ' + Math.round(px * s) + "px Inter, 'Segoe UI', Arial, sans-serif"; };
+    // Тэмдэглэгээний мөрүүдийг урьдчилан байрлуулна
+    const rows = []; let row = [], x = pad;
+    const place = (c, l) => { font('500', 13); const w = 26 * s + cx.measureText(l).width + 14 * s; if (x + w > W - pad && row.length) { rows.push(row); row = []; x = pad; } row.push([x, c, l]); x += w; };
+    cv.width = W; cv.height = 10;   // хэмжилтэд зориулсан түр хэмжээ
+    LG.seams.forEach(([c, l]) => place(c, l)); if (row.length) { rows.push(row); row = []; x = pad; }
+    LG.cols.forEach(([c, l]) => place(c, l)); if (row.length) { rows.push(row); row = []; x = pad; }
+    const extra = [['#ffd600', t('r.secLine')], ['#e53935', t('sec.fault')]]; if (SEC.data) extra.forEach(([c, l]) => place(c, l)); else place('#e53935', t('sec.fault'));
+    if (row.length) rows.push(row);
+    const legH = (rows.length * 24 + 58) * s;
+    cv.width = W; cv.height = Math.round(top + Hs + legH);
+    cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height);
+    font('800', 22); cx.fillStyle = '#0c2839'; cx.textBaseline = 'alphabetic';
+    cx.fillText(t('r.v3dTitle') + (SEC.data ? ' · ' + t('sec.title', 'A–A′') : ''), pad, 34 * s);
+    font('400', 13); cx.fillStyle = '#5b6670';
+    const meta = [$('asof').textContent, t('sec.date') + ' ' + localDate()].concat(EX !== 1 ? [t('exag.note', EX)] : []).filter(Boolean).join(' · ');
+    cx.fillText(meta, pad, 54 * s);
+    cx.textAlign = 'right'; cx.fillText('RegaPro · ' + t('crumb'), W - pad, 34 * s); cx.textAlign = 'left';
+    cx.drawImage(img, 0, top, W, Hs);
+    // Хойд зүг (камерын чиглэлээр эргүүлнэ)
+    const nx = W - 46 * s, ny = top + 52 * s, r = 26 * s, hd = (VIEW.camera.heading || 0) * Math.PI / 180;
+    cx.beginPath(); cx.arc(nx, ny, r, 0, Math.PI * 2); cx.fillStyle = 'rgba(255,255,255,.88)'; cx.fill(); cx.strokeStyle = '#0c2839'; cx.lineWidth = 1.2 * s; cx.stroke();
+    cx.save(); cx.translate(nx, ny); cx.rotate(-hd);
+    cx.beginPath(); cx.moveTo(0, -r * 0.8); cx.lineTo(-r * 0.32, r * 0.35); cx.lineTo(0, r * 0.15); cx.lineTo(r * 0.32, r * 0.35); cx.closePath(); cx.fillStyle = '#0c2839'; cx.fill();
+    font('800', 12); cx.textAlign = 'center'; cx.fillText('N', 0, -r * 0.88 - 3 * s); cx.restore(); cx.textAlign = 'left';
+    // Тэмдэглэгээ
+    let y = top + Hs + 22 * s;
+    font('700', 13); cx.fillStyle = '#0c2839'; cx.fillText(t('r.legend') + ' · ' + LG.head, pad, y); y += 14 * s;
+    rows.forEach((rw) => { y += 22 * s; rw.forEach(([lx, c, l]) => { cx.fillStyle = c; cx.fillRect(lx, y - 12 * s, 16 * s, 13 * s); cx.strokeStyle = 'rgba(0,0,0,.35)'; cx.lineWidth = 1; cx.strokeRect(lx, y - 12 * s, 16 * s, 13 * s); font('500', 13); cx.fillStyle = '#33404a'; cx.fillText(l, lx + 22 * s, y); }); });
+    const dataUrl = cv.toDataURL('image/png');
+    return { dataUrl, data: dataUrlBytes(dataUrl), w: cv.width, h: cv.height, type: 'png' };
   }
   const hexArr = (h) => hexRgb(h);
   /* ---------- PDF (A3 хэвтээ: зураг + штамп, дараа нь хүснэгтүүд) ---------- */
@@ -1485,6 +1538,13 @@ window.V3 = (function () {
       font(i === 1 ? 'bold' : 'normal', i === 1 ? 10 : 8.8, i === 1 ? NAVY : INK); doc.text(String(r[1]), sx + 36, yy + rh / 2 + 1.3);
     });
     doc.setLineWidth(0.15); doc.line(sx + 34, y0, sx + 34, y0 + bh);
+    // 3D харагдац
+    if (IM.v3d) {
+      doc.addPage(); font('bold', 14, NAVY); doc.text(t('r.v3dTitle'), MG, 16);
+      font('normal', 9, GRAY); doc.text(t('r.v3dNote'), MG, 22);
+      let w3 = PW - 2 * MG, h3 = w3 * IM.v3d.h / IM.v3d.w; const m3 = PH - 30 - MG; if (h3 > m3) { h3 = m3; w3 = h3 * IM.v3d.w / IM.v3d.h; }
+      doc.addImage(IM.v3d.dataUrl, 'PNG', MG + (PW - 2 * MG - w3) / 2, 26, w3, h3, undefined, 'FAST');
+    }
     // Хүснэгтүүд
     let ty = 0;
     const table = (tb, w) => {
@@ -1537,6 +1597,7 @@ window.V3 = (function () {
     R.legend.forEach(([c, l]) => leg.push(new TextRun({ text: '■ ', color: c.slice(1), size: 20, font: FONT }), run(l + '   ', { size: 16 })));
     kids.push(para(leg, { spacing: { after: 60 } }), para([run(t('sec.scale', IM.ve) + ' · ' + t('sec.note'), { size: 15, color: '5B6670' })], { spacing: { after: 120 } }));
     kids.push(H(t('r.hPlan')), para([image(IM.plan, 140)]));
+    if (IM.v3d) kids.push(H(t('r.v3dTitle')), para([run(t('r.v3dNote'), { size: 15, color: '5B6670' })]), para([image(IM.v3d, CWmm, 160)]));
     [R.vtx, R.holes, R.seams, R.picks].forEach((tb) => { if (!tb.rows.length) return; kids.push(H(tb.title), table(tb)); });
     const footer = new Footer({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [run(t('sec.title', R.name) + ' · ' + R.date + ' · ', { size: 15, color: '5B6670' }), new TextRun({ children: [PageNumber.CURRENT, ' / ', PageNumber.TOTAL_PAGES], size: 15, color: '5B6670', font: FONT })] })] });
     const doc = new Document({ creator: 'RegaPro', title: t('sec.title', R.name), styles: { default: { document: { run: { font: FONT, size: 18 } } } },
@@ -1568,6 +1629,12 @@ window.V3 = (function () {
     const rPlan = rImg + Math.ceil(w1 * IM.img.h / IM.img.w / 20) + 2;
     const id2 = wb.addImage({ base64: IM.plan.dataUrl, extension: 'png' });
     ws0.addImage(id2, { tl: { col: 0, row: rPlan }, ext: { width: 540, height: 384 } });
+    if (IM.v3d) {
+      const w3 = wb.addWorksheet('3D'); w3.getCell('A1').value = t('r.v3dTitle'); w3.getCell('A1').font = { bold: true, size: 16, color: { argb: NAVY } };
+      w3.getCell('A2').value = t('r.v3dNote'); w3.getCell('A2').font = { color: { argb: 'FF5B6670' } };
+      const id3 = wb.addImage({ base64: IM.v3d.dataUrl, extension: 'png' }), ww = 1200;
+      w3.addImage(id3, { tl: { col: 0, row: 3 }, ext: { width: ww, height: Math.round(ww * IM.v3d.h / IM.v3d.w) } });
+    }
     sheet(t('r.xVtx'), R.vtx); sheet(t('r.xHoles'), R.holes); sheet(t('r.xSeams'), R.seams); sheet(t('r.xPicks'), R.picks);
     if (R.ivs.rows.length) sheet(t('r.xIv'), R.ivs);
     sheet(t('r.xProf'), R.prof);
@@ -1628,12 +1695,13 @@ window.V3 = (function () {
     g(0, 'ENDSEC'); g(0, 'EOF');
     saveBlob(new Blob([out.join('\r\n') + '\r\n'], { type: 'application/dxf' }), R.file + '.dxf');
   }
-  const REP_FMTS = [['pdf', 'PDF', 'rf.pdf'], ['docx', 'Word', 'rf.docx'], ['xlsx', 'Excel', 'rf.xlsx'], ['csv', 'CSV', 'rf.csv'], ['dxf', 'DXF', 'rf.dxf'], ['png', 'PNG', 'rf.png'], ['svg', 'SVG', 'rf.svg']];
+  const REP_FMTS = [['pdf', 'PDF', 'rf.pdf'], ['docx', 'Word', 'rf.docx'], ['xlsx', 'Excel', 'rf.xlsx'], ['csv', 'CSV', 'rf.csv'], ['dxf', 'DXF', 'rf.dxf'], ['png', 'PNG', 'rf.png'], ['svg', 'SVG', 'rf.svg'], ['v3d', '3D', 'rf.v3d']];
   async function runReport(kind) {
     if (!SEC.data) return;
     const btn = $('secRep'); btn.disabled = true; const lbl = btn.querySelector('span'); const old = lbl.textContent; lbl.textContent = t('r.busy');
     try {
       if (kind === 'png' || kind === 'svg') exportSection(kind);
+      else if (kind === 'v3d') { const im = await view3dImage(); saveBlob(new Blob([im.data], { type: 'image/png' }), 'zuselt_3D_' + localDate() + '.png'); }
       else {
         const R = secReport(); R.L = SEC.data.L;
         if (kind === 'csv') repCsv(R);
