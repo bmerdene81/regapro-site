@@ -3,6 +3,7 @@
    1-р алхам: газрын гадарга, хил, бүх цооногийн аман хэсэг ба гүн (төлвөөр)
    2-р алхам: цооногийг лог өгөгдлөөр өнгөлөх (Литологи · Trigtek · Геотех бүс), тайлбар, шүүлтүүр
    3-р алхам: гадарга — газрын зураг солих, рельеф (сүүдэр, изохипс, босоо өсгөлт), координат, хэмжилт
+   4-р алхам: нүүрсний давхаргын загвар (үе давхарга бүрийн тааз/суурийг TIN гадаргуугаар)
    ===================================================================== */
 window.V3 = (function () {
   'use strict';
@@ -56,6 +57,13 @@ window.V3 = (function () {
       'b.meas': 'Хэмжих', 'm.title': 'Хэмжилт', 'm.hint': 'Газар дээр дарж цэг нэмнэ. 2 цэгээр зай, 3 ба түүнээс дээш цэгээр талбай гарна. Esc — дуусгах.',
       'm.h2': 'Хэвтээ зай', 'm.h3': 'Налуу зай', 'm.dz': 'Өндрийн зөрүү', 'm.slope': 'Дундаж налуу', 'm.az': 'Азимут', 'm.area': 'Талбай', 'm.per': 'Периметр', 'm.n': 'Цэг',
       'm.undo': 'Буцаах', 'm.clear': 'Арилгах', 'm.done': 'Дуусгах', 'm.close': 'Хаах', 'u.km': 'км', 'u.ha': 'га', 'u.m2': 'м²',
+      's.seam': 'Нүүрсний давхарга', 'sm.show': 'Давхаргын загвар харуулах', 'sm.op': 'Тод байдал', 'sm.holes': '{0} цооног', 'sm.thk': '~{0} м',
+      'sm.wait': 'Лог өгөгдөл ачаалсны дараа загвар үүснэ…', 'sm.err': 'Загвар үүсгэж чадсангүй', 'sm.tipH': '{0} давхарга', 'sm.tip': '{0} цооногоор', 'sm.elev': 'Энэ цэгийн өндөр ≈ {0} м (д.т.д)',
+      'sm.note': 'Литологийн (төлөвлөгөөт) баганын давхаргын нэрээр цооног бүрийн нүүрсний тааз, суурийг авч, цооногуудын хооронд гурвалжин торон (TIN) гадаргуугаар холбосон ойролцоо загвар. Хагарлын шилжилтийг тооцоогүй, цооноггүй хэсэгт загвар байхгүй.',
+      'sm.skip': '3-аас цөөн цооногт таарсан тул загварт ороогүй: {0}.', 'sm.unk': 'Үе нь (A, B, C…) тодорхойгүй тул орхисон цооногууд: {0}.',
+      'sm.rules': 'Давхаргын нэрийг хэрхэн нэгтгэсэн бэ',
+      'sm.rulesTx': 'Дарааллыг гүнээр нь тогтоосон: дээрээс доош S13 → S12 → S11 → S10 → S9 → S8 → S7 → S4 → S3 → S0.|Тоон үеийг үсэгтэй дүйцүүлсэн: S91–S94 = S9A–S9D, S81–S83 = S8A–S8C, S41–S43 = S4A–S4C (1→A, 2→B, 3→C, 4→D).|Дэд үеийг үндсэн үед нь нийлүүлсэн: S8A1, S8A2 → S8A; S941, S942 → S9D; S4B1–S4B3 → S4B.|S0 ба S3-ын бүх үеийг нэг давхарга болгосон (нягт, нимгэн завсартай).|S101/S102 → S10, S111/S112 → S11.|Нэг цооногт нэг үе олон интервалтай бол 10 м-ээс бага завсартайг нийлүүлж, хамгийн их нүүрстэй хэсгийг авсан.',
+      'c.seams': 'Нүүрсний давхарга · гүн (м)',
       'z.OV': 'Хучаас', 'z.MR': 'Үндсэн тааз', 'z.IR': 'Гол тааз', 'z.CO': 'Нүүрсний давхарга', 'z.IF': 'Гол суурь', 'z.MF': 'Үндсэн суурь', 'z.IB': 'Хоорондын чулуулаг'
     },
     en: {
@@ -82,6 +90,13 @@ window.V3 = (function () {
       'b.meas': 'Measure', 'm.title': 'Measurement', 'm.hint': 'Click the ground to add points. 2 points give a distance, 3 or more give an area. Esc — finish.',
       'm.h2': 'Horizontal distance', 'm.h3': 'Slope distance', 'm.dz': 'Height difference', 'm.slope': 'Average slope', 'm.az': 'Azimuth', 'm.area': 'Area', 'm.per': 'Perimeter', 'm.n': 'Points',
       'm.undo': 'Undo', 'm.clear': 'Clear', 'm.done': 'Finish', 'm.close': 'Close', 'u.km': 'km', 'u.ha': 'ha', 'u.m2': 'm²',
+      's.seam': 'Coal seams', 'sm.show': 'Show seam model', 'sm.op': 'Opacity', 'sm.holes': '{0} holes', 'sm.thk': '~{0} m',
+      'sm.wait': 'The model is built once log data has loaded…', 'sm.err': 'The model could not be built', 'sm.tipH': 'Seam {0}', 'sm.tip': 'from {0} holes', 'sm.elev': 'Elevation here ≈ {0} m a.s.l.',
+      'sm.note': 'An approximate model: coal roof and floor per hole taken by seam name from the (planned) lithology column, joined between holes with a triangulated (TIN) surface. Fault offsets are not modelled and there is no model away from holes.',
+      'sm.skip': 'Not modelled (fewer than 3 holes): {0}.', 'sm.unk': 'Left out because the ply (A, B, C…) is unknown: {0}.',
+      'sm.rules': 'How seam names were merged',
+      'sm.rulesTx': 'Order set by depth: top to bottom S13 → S12 → S11 → S10 → S9 → S8 → S7 → S4 → S3 → S0.|Numbered plies matched to lettered ones: S91–S94 = S9A–S9D, S81–S83 = S8A–S8C, S41–S43 = S4A–S4C (1→A, 2→B, 3→C, 4→D).|Sub-plies merged into their ply: S8A1, S8A2 → S8A; S941, S942 → S9D; S4B1–S4B3 → S4B.|All plies of S0 and S3 merged into one seam each (compact, thin partings).|S101/S102 → S10, S111/S112 → S11.|Where a ply has several intervals in one hole, intervals less than 10 m apart are joined and the part with the most coal is used.',
+      'c.seams': 'Coal seams · depth (m)',
       'z.OV': 'Overburden', 'z.MR': 'Main roof', 'z.IR': 'Immediate roof', 'z.CO': 'Coal seam', 'z.IF': 'Immediate floor', 'z.MF': 'Main floor', 'z.IB': 'Interburden'
     }
   };
@@ -232,7 +247,7 @@ window.V3 = (function () {
     const get = (h) => { let L = by.get(h); if (!L) { L = { lith: [], trig: [], zone: [] }; by.set(h, L); } return L; };
     const each = (name, fn) => { const ws = wb.getWorksheet(name); if (!ws) return; ws.eachRow((r, i) => { if (i > 1) fn(r.values); }); };
     const iv = (r, fn) => { const h = normHole(xs(r[1])), f = xn(r[2]), tt = xn(r[3]); if (!h || f == null || tt == null || !(tt > f)) return; fn(get(h), f, tt); };
-    each('LITH', (r) => iv(r, (L, f, tt) => { const c = xc(r[4]); L.lith.push({ f, t: tt, c, g: c ? c.split('/')[0] : '?' }); }));
+    each('LITH', (r) => iv(r, (L, f, tt) => { const c = xc(r[4]); L.lith.push({ f, t: tt, c, g: c ? c.split('/')[0] : '?', s: xs(r[5]) }); }));
     each('TRIG', (r) => iv(r, (L, f, tt) => { const c = xc(r[4]); L.trig.push({ f, t: tt, c, g: c ? c.split('/')[0] : '?' }); }));
     each('ZONE', (r) => iv(r, (L, f, tt) => { const z = xs(r[4]); if (z) L.zone.push({ f, t: tt, c: z, g: zoneKey(z) }); }));
     by.forEach((L) => LOG_COLS.forEach((k) => {
@@ -260,6 +275,7 @@ window.V3 = (function () {
     if (LOG.state !== 'ok') COLOR_BY = 'status';   // хадгалсан сонголтыг өөрчлөхгүй
     if (LOG.state === 'ok') { computeLogStats(); if (COLOR_BY !== 'status') await setColorBy(COLOR_BY, true); }
     renderLegend(); renderCard();
+    initSeams();
   }
   // Өрөмдсөн гүн: өдөр тутмын мэдээ ба Trigtek логийн аль гүн нь
   const reachOf = (h) => { const L = LOG.by.get(h.hole); return Math.max(h.drilled || 0, L && L.trig.length ? L.trig[L.trig.length - 1].t : 0); };
@@ -476,6 +492,7 @@ window.V3 = (function () {
     showMsg(t('scene.loading'), true);
     MAP.ground.layers.removeAll(); MAP.ground.layers.add(makeElevation());
     await rebuildHoles();
+    if (SEAM.state === 'ok') drawSeams();
     showMsg('');
   }
   function setBasemap(id) {
@@ -496,9 +513,12 @@ window.V3 = (function () {
     VIEW.on('pointer-move', debounce(async (e) => {
       readCoord(e);
       if (M.on) { showTip(null); return; }
-      const g = hitOf(await VIEW.hitTest(e, { include: hitLayers() }));
+      const r = await VIEW.hitTest(e, { include: hitLayers().concat(SEAM.layer && SEAM.layer.visible ? [SEAM.layer] : []) });
+      const g = hitOf(r);
       $('view').style.cursor = g ? 'pointer' : '';
-      showTip(g, e.x, e.y);
+      if (g) { showTip(g, e.x, e.y); return; }
+      const sg = r.results.find((y) => y.graphic && y.graphic.attributes && y.graphic.attributes.seam);
+      if (sg) showSeamTip(sg, e.x, e.y); else showTip(null);
     }, 40));
     VIEW.on('pointer-leave', () => { showTip(null); $('coord').hidden = true; });
   }
@@ -716,6 +736,200 @@ window.V3 = (function () {
     else b('m.close', () => { M.pts = []; if (M.layer) M.layer.removeAll(); renderMeasure(); });
   }
 
+
+  /* ---------------- Нүүрсний давхаргын загвар ----------------
+     Литологийн (төлөвлөгөөт) баганын давхаргын нэрийг үе давхаргын түвшинд нэгтгэж,
+     цооног бүрийн тааз/суурийн өндрийг цооногуудын хооронд гурвалжин торон (TIN) гадаргуугаар холбоно. */
+  const SEAM_ORDER = ['S13', 'S12', 'S11', 'S10', 'S9D', 'S9C', 'S9B', 'S9A', 'S8D', 'S8C', 'S8B', 'S8A', 'S7', 'S4C', 'S4B', 'S4A', 'S3', 'S0'];
+  const SEAM_COLOR = {
+    S13: '#d1c4e9', S12: '#b39ddb', S11: '#9575cd', S10: '#7e57c2',
+    S9D: '#b3e5fc', S9C: '#64b5f6', S9B: '#2196f3', S9A: '#1565c0',
+    S8D: '#dcedc8', S8C: '#a5d6a7', S8B: '#66bb6a', S8A: '#2e7d32',
+    S7: '#fff59d', S4C: '#ffcc80', S4B: '#ffa726', S4A: '#ef6c00', S3: '#e53935', S0: '#ad1457'
+  };
+  const SEAM = { picks: new Map(), models: [], skipped: [], unknown: [], layer: null, state: 'idle',
+    on: store.get('seamOn', true) !== false, op: Math.min(100, Math.max(20, +store.get('seamOp', 100) || 100)), ex: new Set(store.get('exSeam', [])) };
+  // Нэр нэгтгэх: S81→S8A, S942→S9D, S8A1→S8A, S3B1→S3, S101→S10. «?» = үе нь тодорхойгүй.
+  function normSeam(name) {
+    if (!name) return null;
+    const u = String(name).toUpperCase().replace(/\s+/g, '').replace('SEAM', 'S');
+    let m = /^S(1[0-3])\d*$/.exec(u); if (m) return 'S' + m[1];
+    m = /^S(\d)([A-D])?(\d*)$/.exec(u); if (!m) return null;
+    const main = m[1], ply = m[2], dig = m[3];
+    if (main === '0' || main === '3') return 'S' + main;
+    if (!'489'.includes(main)) return 'S' + main;
+    if (ply) return 'S' + main + ply;
+    if (dig && '1234'.includes(dig[0])) return 'S' + main + 'ABCD'[+dig[0] - 1];
+    return 'S' + main + '?';
+  }
+  // Нэг цооногт нэг давхарга хэд хэдэн интервалтай бол 10 м-ээс бага завсартайг нийлүүлж, хамгийн их нүүрстэй хэсгийг авна
+  function seamCluster(list) {
+    const cl = [];
+    list.sort((a, b) => a[0] - b[0]).forEach(([f, tt]) => { const l = cl[cl.length - 1]; if (l && f - l[1] <= 10) { l[1] = Math.max(l[1], tt); l[2] += tt - f; } else cl.push([f, tt, tt - f]); });
+    return cl.reduce((a, b) => (b[2] > a[2] ? b : a));
+  }
+  function seamPicks() {
+    const per = new Map();
+    LOG.by.forEach((L, hole) => L.lith.forEach((r) => {
+      if (!r.s || !r.c || !/^CO/.test(r.c)) return;
+      const s = normSeam(r.s); if (!s) return;
+      let m = per.get(s); if (!m) per.set(s, (m = new Map()));
+      let l = m.get(hole); if (!l) m.set(hole, (l = [])); l.push([r.f, r.t]);
+    }));
+    const picks = new Map(), bySeam = new Map();
+    per.forEach((m, s) => m.forEach((l, hole) => {
+      const [f, tt, net] = seamCluster(l);
+      const p = { s, f, t: tt, net };
+      let a = picks.get(hole); if (!a) picks.set(hole, (a = [])); a.push(p);
+      let b = bySeam.get(s); if (!b) bySeam.set(s, (b = [])); b.push(Object.assign({ hole }, p));
+    }));
+    picks.forEach((a) => a.sort((x, y) => x.f - y.f));
+    return { picks, bySeam };
+  }
+  // Bowyer–Watson Delaunay (цөөн цэгт хангалттай)
+  function delaunay(P) {
+    const n = P.length; if (n < 3) return [];
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    P.forEach(([x, y]) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); });
+    const d = Math.max(x1 - x0, y1 - y0, 1) * 30, mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+    const pts = P.concat([[mx - d, my - d], [mx, my + d], [mx + d, my - d]]);
+    const circ = (t) => {
+      const [ax, ay] = pts[t[0]], [bx, by] = pts[t[1]], [cx, cy] = pts[t[2]];
+      const D = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by)); if (Math.abs(D) < 1e-12) return { x: 0, y: 0, r: Infinity };
+      const a2 = ax * ax + ay * ay, b2 = bx * bx + by * by, c2 = cx * cx + cy * cy;
+      const ux = (a2 * (by - cy) + b2 * (cy - ay) + c2 * (ay - by)) / D, uy = (a2 * (cx - bx) + b2 * (ax - cx) + c2 * (bx - ax)) / D;
+      return { x: ux, y: uy, r: (ax - ux) ** 2 + (ay - uy) ** 2 };
+    };
+    let tris = [{ v: [n, n + 1, n + 2] }]; tris[0].c = circ(tris[0].v);
+    for (let i = 0; i < n; i++) {
+      const [px, py] = pts[i], bad = [], keep = [];
+      tris.forEach((t) => ((px - t.c.x) ** 2 + (py - t.c.y) ** 2 < t.c.r ? bad : keep).push(t));
+      const edges = new Map();
+      bad.forEach((t) => { const v = t.v; [[v[0], v[1]], [v[1], v[2]], [v[2], v[0]]].forEach(([a, b]) => { const k = a < b ? a + ',' + b : b + ',' + a; edges.set(k, edges.has(k) ? null : [a, b]); }); });
+      tris = keep;
+      edges.forEach((e) => { if (e) { const t = { v: [e[0], e[1], i] }; t.c = circ(t.v); tris.push(t); } });
+    }
+    return tris.map((t) => t.v).filter((v) => v[0] < n && v[1] < n && v[2] < n).map((v) => {
+      const [a, b, c] = v, cr = (P[b][0] - P[a][0]) * (P[c][1] - P[a][1]) - (P[b][1] - P[a][1]) * (P[c][0] - P[a][0]);
+      return Math.abs(cr) < 1e-6 ? null : cr > 0 ? [a, b, c] : [a, c, b];
+    }).filter(Boolean);
+  }
+  // Захын нарийн (≤12°) эсвэл хэт урт (>maxE) ирмэгтэй гурвалжнуудыг тайрна — алслагдсан цооногуудыг дур мэдэн холбохгүй
+  function pruneTin(tris, P, maxE) {
+    const len = (a, b) => Math.hypot(P[a][0] - P[b][0], P[a][1] - P[b][1]);
+    const minAng = ([a, b, c]) => { const A = len(b, c), B = len(a, c), C = len(a, b); const ang = (x, y, z) => Math.acos(Math.max(-1, Math.min(1, (y * y + z * z - x * x) / (2 * y * z)))); return Math.min(ang(A, B, C), ang(B, A, C), ang(C, A, B)) * 180 / Math.PI; };
+    let changed = true;
+    while (changed && tris.length) {
+      changed = false;
+      const cnt = new Map(); const k = (a, b) => (a < b ? a + ',' + b : b + ',' + a);
+      tris.forEach(([a, b, c]) => [k(a, b), k(b, c), k(c, a)].forEach((e) => cnt.set(e, (cnt.get(e) || 0) + 1)));
+      tris = tris.filter((t) => {
+        const [a, b, c] = t, boundary = [k(a, b), k(b, c), k(c, a)].some((e) => cnt.get(e) === 1);
+        if (!boundary) return true;
+        if (Math.max(len(a, b), len(b, c), len(c, a)) > maxE || minAng(t) < 12) { changed = true; return false; }
+        return true;
+      });
+    }
+    return tris;
+  }
+  const merc = (lon, lat) => [lon * 20037508.342789244 / 180, Math.log(Math.tan((90 + lat) * Math.PI / 360)) * 6378137];
+  function buildSeamModels() {
+    SEAM.models = []; SEAM.skipped = []; SEAM.unknown = [];
+    const { picks, bySeam } = seamPicks();
+    SEAM.picks = picks;
+    bySeam.forEach((arr, s) => { if (s.endsWith('?')) SEAM.unknown.push(s.slice(0, -1) + ' (' + arr.length + ')'); });
+    SEAM_ORDER.forEach((s) => {
+      const arr = (bySeam.get(s) || []).map((p) => Object.assign(p, { h: BYH.get(p.hole) })).filter((p) => p.h && p.h.lon != null && p.h.gz != null);
+      // нэг байршилд давхацсан цооногийг (жишээ нь …R) нэгтгэнэ
+      const pts = [];
+      arr.forEach((p) => {
+        const top = endPoint(p.h, p.f), bot = endPoint(p.h, p.t);
+        const q = { hole: p.hole, lon: top[0], lat: top[1], top: top[2] / EX, bot: bot[2] / EX, thk: p.t - p.f };
+        const dup = pts.find((o) => Math.abs(o.lon - q.lon) < 2e-5 && Math.abs(o.lat - q.lat) < 2e-5);
+        if (dup) { dup.top = (dup.top + q.top) / 2; dup.bot = (dup.bot + q.bot) / 2; } else pts.push(q);
+      });
+      if (pts.length < 3) { if (pts.length) SEAM.skipped.push(s); return; }
+      const la = pts.reduce((a, p) => a + p.lat, 0) / pts.length * Math.PI / 180;
+      const kx = 111412.84 * Math.cos(la) - 93.5 * Math.cos(3 * la), ky = 111132.95 - 559.82 * Math.cos(2 * la);
+      const P = pts.map((p) => [(p.lon - pts[0].lon) * kx, (p.lat - pts[0].lat) * ky]);
+      const tris = pruneTin(delaunay(P), P, 7000);
+      if (!tris.length) { SEAM.skipped.push(s); return; }
+      const thk = pts.map((p) => p.top - p.bot).sort((a, b) => a - b);
+      SEAM.models.push({ s, pts, tris, n: pts.length, thkMed: thk[thk.length >> 1], zMin: Math.min(...pts.map((p) => p.bot)), zMax: Math.max(...pts.map((p) => p.top)) });
+    });
+  }
+  function seamGraphics() {
+    const { Mesh, Graphic, Point } = ESRI, out = [];
+    SEAM.models.forEach((M) => {
+      const nv = M.pts.length, pos = [], faces = [];
+      M.pts.forEach((p) => { const [x, y] = merc(p.lon, p.lat); pos.push(x, y, p.top * EX); });
+      M.pts.forEach((p) => { const [x, y] = merc(p.lon, p.lat); pos.push(x, y, p.bot * EX); });
+      const dir = new Set();
+      M.tris.forEach(([a, b, c]) => { faces.push(a, b, c, nv + a, nv + c, nv + b); dir.add(a + '>' + b); dir.add(b + '>' + c); dir.add(c + '>' + a); });
+      M.tris.forEach(([a, b, c]) => [[a, b], [b, c], [c, a]].forEach(([u, v]) => { if (!dir.has(v + '>' + u)) faces.push(u, nv + u, v, v, nv + u, nv + v); }));
+      const col = SEAM_COLOR[M.s] || '#9aa4ad';
+      const mesh = new Mesh({ spatialReference: { wkid: 3857 }, vertexAttributes: { position: new Float64Array(pos) }, components: [{ faces: new Uint32Array(faces), shading: 'flat' }] });
+      out.push(new Graphic({ geometry: mesh, attributes: { seam: M.s, n: M.n },
+        symbol: { type: 'mesh-3d', symbolLayers: [{ type: 'fill', material: { color: hexRgb(col).concat([1]), colorMixMode: 'replace' }, edges: { type: 'solid', color: [15, 20, 25, 0.45], size: 0.6 } }] } }));
+      // Давхаргын нэр — хамгийн баруун талын цооногийн тааз дээр
+      const lp = M.pts.reduce((a, p) => (p.lon < a.lon ? p : a));
+      out.push(new Graphic({ geometry: new Point({ x: lp.lon, y: lp.lat, z: lp.top * EX, spatialReference: { wkid: 4326 } }), attributes: { seam: M.s, n: M.n, label: 1 },
+        symbol: { type: 'point-3d', symbolLayers: [{ type: 'text', text: M.s, size: 11, material: { color: col }, halo: { color: [10, 18, 24, 0.95], size: 1.6 }, font: { weight: 'bold' } }],
+          verticalOffset: { screenLength: 22, maxWorldLength: 400, minWorldLength: 5 }, callout: { type: 'line', size: 1, color: hexRgb(col).concat([0.9]) } } }));
+    });
+    return out;
+  }
+  function drawSeams() {
+    if (!MAP || LOG.state !== 'ok') return;
+    if (!SEAM.layer) { SEAM.layer = new ESRI.GraphicsLayer({ elevationInfo: { mode: 'absolute-height' } }); MAP.add(SEAM.layer, L_TRACE ? MAP.layers.indexOf(L_TRACE) : undefined); }
+    SEAM.layer.removeAll();
+    try { SEAM.layer.addMany(seamGraphics()); SEAM.state = 'ok'; } catch (e) { console.warn('seams', e); SEAM.state = 'err'; }
+    applySeamVis();
+  }
+  function applySeamVis() {
+    if (!SEAM.layer) return;
+    SEAM.layer.visible = SEAM.on; SEAM.layer.opacity = SEAM.op / 100;
+    SEAM.layer.graphics.forEach((g) => { g.visible = !SEAM.ex.has(g.attributes.seam); });
+  }
+  function initSeams() {
+    if (LOG.state !== 'ok') { SEAM.state = LOG.state === 'loading' || LOG.state === 'idle' ? 'wait' : 'nolog'; renderSeams(); return; }
+    try { buildSeamModels(); drawSeams(); } catch (e) { console.warn('seams', e); SEAM.state = 'err'; }
+    renderSeams(); renderCard();
+  }
+  function renderSeams() {
+    const box = $('seamBox'); if (!box) return;
+    box.innerHTML = '';
+    const top = el('label', { class: 'chk' }, box);
+    const cb = el('input', { type: 'checkbox' }, top); cb.checked = SEAM.on;
+    cb.addEventListener('change', () => { SEAM.on = cb.checked; store.set('seamOn', SEAM.on); applySeamVis(); renderSeams(); });
+    el('span', null, top, t('sm.show'));
+    if (SEAM.state !== 'ok') { el('div', { class: 'lgmsg' }, box, SEAM.state === 'err' ? t('sm.err') : SEAM.state === 'nolog' ? t('lg.none') : t('sm.wait')); return; }
+    const rg = el('div', { class: 'rng' }, box);
+    el('span', null, rg, t('sm.op'));
+    const r = el('input', { type: 'range', min: '20', max: '100', step: '5', 'aria-label': t('sm.op') }, rg); r.value = SEAM.op;
+    const o = el('output', null, rg, SEAM.op + '%');
+    r.addEventListener('input', () => { SEAM.op = +r.value; o.textContent = SEAM.op + '%'; store.set('seamOp', SEAM.op); applySeamVis(); });
+    const list = el('div', { class: 'smlist' }, box);
+    SEAM.models.forEach((M) => {
+      const lab = el('label', { class: 'chk' }, list);
+      const c = el('input', { type: 'checkbox' }, lab); c.checked = !SEAM.ex.has(M.s);
+      c.addEventListener('change', () => { if (c.checked) SEAM.ex.delete(M.s); else SEAM.ex.add(M.s); store.set('exSeam', [...SEAM.ex]); applySeamVis(); });
+      const sw = el('i', { class: 'sw' }, lab); sw.style.background = SEAM_COLOR[M.s];
+      el('b', null, lab, M.s);
+      el('span', null, lab, t('sm.holes', M.n));
+      el('em', null, lab, t('sm.thk', fmt(M.thkMed)));
+    });
+    const tg = el('div', { class: 'lgtog' }, box);
+    const all = el('button', { type: 'button' }, tg, SEAM.ex.size ? t('lg.allOn') : t('lg.allOff'));
+    all.addEventListener('click', () => { if (SEAM.ex.size) SEAM.ex.clear(); else SEAM.models.forEach((M) => SEAM.ex.add(M.s)); store.set('exSeam', [...SEAM.ex]); applySeamVis(); renderSeams(); });
+    const nt = el('div', { class: 'smnote' }, box);
+    el('p', null, nt, t('sm.note'));
+    if (SEAM.skipped.length) el('p', null, nt, t('sm.skip', SEAM.skipped.join(', ')));
+    if (SEAM.unknown.length) el('p', null, nt, t('sm.unk', SEAM.unknown.join(', ')));
+    const det = el('details', null, nt); el('summary', null, det, t('sm.rules'));
+    const ul = el('ul', null, det); t('sm.rulesTx').split('|').forEach((x) => el('li', null, ul, x));
+  }
+
   // Газрын зураг ба рельефийн удирдлага
   function renderSurface() {
     const g = $('bmGrid'); if (!g) return;
@@ -752,9 +966,23 @@ window.V3 = (function () {
       const parts = []; if (h.drilled) parts.push(fmt(h.drilled) + ' ' + t('u.m') + ' ' + t('tip.drill')); if (h.planned) parts.push(fmt(h.planned, 0) + ' ' + t('u.m') + ' ' + t('tip.plan'));
       if (parts.length) el('div', { class: 'd' }, tip, parts.join(' · '));
     }
+    placeTip(tip, x, y);
+  }
+  function placeTip(tip, x, y) {
     tip.hidden = false;
     const sc = tip.parentNode.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
     tip.style.left = Math.min(x + 14, sc.width - tw - 8) + 'px'; tip.style.top = Math.max(8, y - th - 12) + 'px';
+  }
+  function showSeamTip(hit, x, y) {
+    const tip = $('tip3'); if (!tip) return;
+    const a = hit.graphic.attributes, M = SEAM.models.find((m) => m.s === a.seam);
+    tip.innerHTML = '';
+    el('b', null, tip, t('sm.tipH', a.seam));
+    const row = el('div', null, tip); el('i', { style: 'background:' + SEAM_COLOR[a.seam] }, row);
+    row.appendChild(document.createTextNode(t('sm.tip', a.n) + (M ? ' · ' + t('sm.thk', fmt(M.thkMed)) : '')));
+    const z = hit.mapPoint && hit.mapPoint.z != null ? hit.mapPoint.z / EX : null;
+    if (z != null && isFinite(z)) el('div', { class: 'd' }, tip, t('sm.elev', nf0.format(z)));
+    placeTip(tip, x, y);
   }
   function debounce(fn, ms) { let tm = null; return (...a) => { clearTimeout(tm); tm = setTimeout(() => fn(...a), ms); }; }
   function visibleHoles() { return HOLES.filter((h) => !F.exSt.has(h.status)); }
@@ -915,6 +1143,12 @@ window.V3 = (function () {
         [...tot.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4).forEach(([g, m]) => { const sp = el('span', null, top); el('i', { style: 'background:' + grpColor(col, g) }, sp); sp.appendChild(document.createTextNode((col === 'zone' ? grpName(col, g) : g) + ' ' + Math.round(m / sum * 100) + '%')); });
       }
     }
+    const sp = SEAM.state === 'ok' && SEAM.on ? (SEAM.picks.get(h.hole) || []) : [];
+    if (sp.length) {
+      el('div', { class: 'lgcap' }, c, t('c.seams'));
+      const chips = el('div', { class: 'schips' }, c);
+      sp.forEach((p) => { const ch = el('span', null, chips); el('i', { style: 'background:' + (SEAM_COLOR[p.s] || '#9aa4ad') }, ch); ch.appendChild(document.createTextNode(p.s.replace('?', '') + ' ' + fmt(p.f, 0) + '–' + fmt(p.t, 0))); });
+    }
     el('a', { class: 'lnk', href: '../sample-log/#plan:' + encodeURIComponent(h.hole) }, c, t('c.open'));
   }
   function renderHeader() {
@@ -929,7 +1163,7 @@ window.V3 = (function () {
     if (USER) $('userBtn').textContent = USER + ' · ' + t('signout');
     if (window.ETT) window.ETT.setLang(LANG);
   }
-  function renderAll() { applyI18n(); renderHeader(); renderSurface(); renderLegend(); renderStatus(); renderList(); renderCard(); renderMeasure(); }
+  function renderAll() { applyI18n(); renderHeader(); renderSurface(); renderLegend(); renderSeams(); renderStatus(); renderList(); renderCard(); renderMeasure(); }
   function showMsg(s, spin) { const m = $('msg'); m.innerHTML = ''; if (!s) { m.style.display = 'none'; return; } m.style.display = 'flex'; if (spin) el('span', { class: 'spin', 'aria-hidden': 'true' }, m); el('span', null, m, s); }
 
   function wire() {
@@ -1001,11 +1235,11 @@ window.V3 = (function () {
       'esri/identity/OAuthInfo', 'esri/identity/IdentityManager', 'esri/request', 'esri/portal/Portal',
       'esri/Map', 'esri/views/SceneView', 'esri/layers/FeatureLayer', 'esri/Basemap', 'esri/layers/TileLayer', 'esri/layers/ElevationLayer', 'esri/Ground',
       'esri/Graphic', 'esri/geometry/Polyline', 'esri/geometry/Point', 'esri/geometry/Multipoint',
-      'esri/layers/BaseElevationLayer', 'esri/layers/WebTileLayer', 'esri/layers/support/TileInfo', 'esri/layers/GraphicsLayer', 'esri/geometry/Polygon'
+      'esri/layers/BaseElevationLayer', 'esri/layers/WebTileLayer', 'esri/layers/support/TileInfo', 'esri/layers/GraphicsLayer', 'esri/geometry/Polygon', 'esri/geometry/Mesh'
     ], (OAuthInfo, esriId, esriRequest, Portal, ...rest) => {
       ESRI = {};
       ['Map', 'SceneView', 'FeatureLayer', 'Basemap', 'TileLayer', 'ElevationLayer', 'Ground', 'Graphic', 'Polyline', 'Point', 'Multipoint',
-        'BaseElevationLayer', 'WebTileLayer', 'TileInfo', 'GraphicsLayer', 'Polygon'].forEach((n, i) => { ESRI[n] = rest[i]; });
+        'BaseElevationLayer', 'WebTileLayer', 'TileInfo', 'GraphicsLayer', 'Polygon', 'Mesh'].forEach((n, i) => { ESRI[n] = rest[i]; });
       const sharing = CONFIG.portalUrl + '/sharing';
       esriId.registerOAuthInfos([new OAuthInfo({ appId: CONFIG.appId, portalUrl: CONFIG.portalUrl, popup: false, flowType: 'auto', redirectUri: location.origin + location.pathname })]);
       API = {
