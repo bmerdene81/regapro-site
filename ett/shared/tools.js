@@ -33,7 +33,10 @@ window.ETT_TOOLS = [
     en: { name: 'Drilling map', short: 'Map', desc: 'Drillhole locations on a map.' } },
   { id: 'sample-log', path: 'sample-log/', status: 'ready', icon: 'log', legacy: 'Sample Log',
     mn: { name: 'Дээжийн бүртгэл', short: 'Дээжийн бүртгэл', desc: 'Цооног бүрийн лог багана (Lith, ZONE, Trigtek, GT дээж, PLT), дээжлэлтийн төлөвлөгөө ба гүйцэтгэл, газрын зураг. Word · Excel · PDF тайлан.', tabs: ['Тойм', 'Цооногийн бүртгэл', 'Дээжлэлтийн төлөвлөгөө', 'Өгөгдлийн чанар'] },
-    en: { name: 'Sample log', short: 'Sample log', desc: 'Strater-style log columns (Lith, Zone, Trigtek, GT samples, PLT), sampling plan and progress, map for every hole. Word · Excel · PDF reports.', tabs: ['Overview', 'Hole register', 'Sampling plan', 'Data quality'] } }
+    en: { name: 'Sample log', short: 'Sample log', desc: 'Strater-style log columns (Lith, Zone, Trigtek, GT samples, PLT), sampling plan and progress, map for every hole. Word · Excel · PDF reports.', tabs: ['Overview', 'Hole register', 'Sampling plan', 'Data quality'] } },
+  { id: '3d', path: '3d/', status: 'planned', icon: 'cube', legacy: 'Drillhole 3D',
+    mn: { name: 'Цооногийн 3D орчин', short: '3D орчин', desc: 'Бүх цооног газрын гадаргатай хамт гурван хэмжээст орчинд: гүн, төлөв, лог багана, дээж.' },
+    en: { name: 'Drillhole 3D', short: '3D', desc: 'All drillholes in 3D with the terrain: depth, status, log columns, samples.' } }
 ];
 
 /* Сүүлийн шинэчлэлтүүд (шинэ нь дээрээ) */
