@@ -253,7 +253,9 @@
   const num = (v) => (v == null || v === '' || !isFinite(+v)) ? null : +v;
   const normG = (g) => String(g || '').replace(/[{}]/g, '').toLowerCase();
   const HOLE_RE = /^[A-Z]{2,6}_\d{3,6}[A-Z]?$/;
-  function normHole(s) { const h = String(s || '').trim().toUpperCase().replace(/\s+/g, '').replace(/-/g, '_'); return HOLE_RE.test(h) ? h : null; }
+  // Лабын нэмэлт шинжилгээний тусдаа ажлын цооногууд — цооногийн жагсаалтад оруулахгүй (../shared/tools.js)
+  const LAB_ONLY = new Set((window.ETT_LAB_ONLY_HOLES || []).map((x) => String(x).trim().toUpperCase().replace(/-/g, '_')));
+  function normHole(s) { const h = String(s || '').trim().toUpperCase().replace(/\s+/g, '').replace(/-/g, '_'); return HOLE_RE.test(h) && !LAB_ONLY.has(h) ? h : null; }
   const tip = () => $('tip');
   function tipShow(x, y, build) {
     const T = tip(); T.innerHTML = ''; build(T); T.style.display = 'block';
