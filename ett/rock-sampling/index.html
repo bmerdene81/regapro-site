@@ -13,6 +13,8 @@
 <link rel="stylesheet" href="../shared/ett.css?v=20261128a">
 <link rel="stylesheet" href="../shared/tool.css?v=20261128b">
 <style>
+/* Administrator-т л харагдах хэсэг */
+body:not(.is-admin) .adm{display:none !important}
 /* Чулуулгийн дээжлэлтэд зориулсан нэмэлт */
 .row-3{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
 .kpi .sub2{font-size:12.5px;color:var(--ink-2)}
@@ -79,7 +81,7 @@
   <button role="tab" id="t-holes" aria-controls="p-holes" aria-selected="false" data-i18n="tab.holes">Цооногоор</button>
   <button role="tab" id="t-samples" aria-controls="p-samples" aria-selected="false" data-i18n="tab.samples">Дээжийн жагсаалт</button>
   <button role="tab" id="t-coolers" aria-controls="p-coolers" aria-selected="false" data-i18n="tab.coolers">Сав</button>
-  <button role="tab" id="t-dq" aria-controls="p-dq" aria-selected="false" data-i18n="tab.dq">Өгөгдлийн чанар</button>
+  <button role="tab" id="t-dq" class="adm" aria-controls="p-dq" aria-selected="false" data-i18n="tab.dq">Өгөгдлийн чанар</button>
   <button class="btn fbtn" type="button" id="filterToggle" aria-expanded="false" data-i18n="filters">Шүүлтүүр</button>
 </nav>
 
@@ -185,7 +187,7 @@
     </section>
 
     <!-- 5. Өгөгдлийн чанар -->
-    <section class="panel" id="p-dq" role="tabpanel" aria-labelledby="t-dq">
+    <section class="panel adm" id="p-dq" role="tabpanel" aria-labelledby="t-dq">
       <div class="grid kpis dqk" id="dqKpis"></div>
       <div id="dqList"></div>
     </section>
@@ -218,7 +220,7 @@
     <div class="body">
       <fieldset><legend data-i18n="exp.fmt">Файлын төрөл</legend>
         <div class="fmts" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-          <label class="fmt"><input type="radio" name="expFmt" value="xlsx" checked><i style="background:#1d6f42"></i><b>Excel</b><span data-i18n="exp.xlsx">Дээж, цооног, сав, чанарын шалгалт — тусдаа хуудсаар</span></label>
+          <label class="fmt"><input type="radio" name="expFmt" value="xlsx" checked><i style="background:#1d6f42"></i><b>Excel</b><span data-i18n="exp.xlsxNA">Дээж, цооног, сав — тусдаа хуудсаар</span></label>
           <label class="fmt"><input type="radio" name="expFmt" value="csv"><i style="background:#5b6670"></i><b>CSV</b><span data-i18n="exp.csv">Дээжийн жагсаалт, бусад программд</span></label>
         </div>
       </fieldset>
@@ -230,7 +232,7 @@
 
 <script src="../shared/tools.js?v=20261128a"></script>
 <script src="../shared/ett.js?v=20261129a"></script>
-<script src="app.js?v=20261129a"></script>
+<script src="app.js?v=20261129b"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'rock-sampling', base: '../' }); RS.boot();</script>
 </body>

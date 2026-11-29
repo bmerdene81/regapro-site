@@ -59,7 +59,7 @@
       'dq.photo': 'Зураггүй дээж', 'dq.photo.w': 'Маягтад дээжийн зураг хавсаргаагүй.',
       'dq.mark': 'Чиглэлийн тэмдэглэгээгүй', 'dq.mark.w': '«Clear marking» = No эсвэл хоосон.',
       'dq.missing': 'Алга: {0}',
-      'exp.btn': 'Тайлан татах', 'exp.title': 'Тайлан татах', 'exp.fmt': 'Файлын төрөл', 'exp.xlsx': 'Дээж, цооног, сав, чанарын шалгалт — тусдаа хуудсаар', 'exp.csv': 'Дээжийн жагсаалт, бусад программд',
+      'exp.btn': 'Тайлан татах', 'exp.title': 'Тайлан татах', 'exp.fmt': 'Файлын төрөл', 'exp.xlsx': 'Дээж, цооног, сав, чанарын шалгалт — тусдаа хуудсаар', 'exp.xlsxNA': 'Дээж, цооног, сав — тусдаа хуудсаар', 'exp.csv': 'Дээжийн жагсаалт, бусад программд',
       'exp.scope': 'Одоогийн шүүлтүүрээр: {0} дээж, {1} цооног, {2} – {3}.', 'exp.go': 'Татах', cancel: 'Болих', 'exp.busy': 'Бэлтгэж байна…', 'exp.done': 'Татаж авлаа ✓', 'exp.err': 'Алдаа: {0}',
       'sh.samples': 'Дээж', 'sh.holes': 'Цооног', 'sh.coolers': 'Сав', 'sh.dq': 'Чанар',
       'signin.h': 'Нэвтрэх шаардлагатай', 'signin.p': '', 'signin.btn': 'Нэвтрэх',
@@ -102,7 +102,7 @@
       'dq.photo': 'Sample without photo', 'dq.photo.w': 'No photo attached in the form.',
       'dq.mark': 'No orientation marking', 'dq.mark.w': 'Clear marking = No or empty.',
       'dq.missing': 'Missing: {0}',
-      'exp.btn': 'Download report', 'exp.title': 'Download report', 'exp.fmt': 'File type', 'exp.xlsx': 'Samples, holes, coolers, data checks — one sheet each', 'exp.csv': 'Sample list for other software',
+      'exp.btn': 'Download report', 'exp.title': 'Download report', 'exp.fmt': 'File type', 'exp.xlsx': 'Samples, holes, coolers, data checks — one sheet each', 'exp.xlsxNA': 'Samples, holes, coolers — one sheet each', 'exp.csv': 'Sample list for other software',
       'exp.scope': 'Current filters: {0} samples, {1} holes, {2} – {3}.', 'exp.go': 'Download', cancel: 'Cancel', 'exp.busy': 'Preparing…', 'exp.done': 'Downloaded ✓', 'exp.err': 'Error: {0}',
       'sh.samples': 'Samples', 'sh.holes': 'Holes', 'sh.coolers': 'Coolers', 'sh.dq': 'Data quality',
       'signin.h': 'Sign-in required', 'signin.p': '', 'signin.btn': 'Sign in',
@@ -321,6 +321,7 @@
       if (!F.from || F.preset !== 'custom') setPreset(F.preset === 'custom' ? 'all' : F.preset);
       showError(''); $('loading').style.display = 'none';
       renderFilters(); update();
+      if (ADMIN && WANT_DQ) setTab('dq', true);
       ATT_DONE = false; loadAttachments().then(() => { ATT_DONE = true; renderTab(); });
     } catch (e) { showError(t('err.load', (e && e.message) || e)); }
     finally { main.classList.remove('busy'); $('refreshBtn').disabled = false; }
@@ -390,8 +391,17 @@
 
   /* ---------------- Табууд ---------------- */
   const TABS = ['overview', 'holes', 'samples', 'coolers', 'dq'];
+  // Эрх: «Өгөгдлийн чанар» таб, «Засах» товч, асуудлын тэмдэг зөвхөн байгууллагын Administrator-т (body.is-admin)
+  let ADMIN = false, WANT_DQ = false;
+  function setAdmin(v) {
+    ADMIN = !!v; document.body.classList.toggle('is-admin', ADMIN);
+    document.querySelectorAll('[data-i18n="exp.xlsx"],[data-i18n="exp.xlsxNA"]').forEach((n) => { n.dataset.i18n = ADMIN ? 'exp.xlsx' : 'exp.xlsxNA'; n.textContent = t(n.dataset.i18n); });
+    if (ADMIN && WANT_DQ && RECS.length) { setTab('dq'); return; }
+    if (!ADMIN && TAB === 'dq') setTab('overview');
+  }
   function setTab(name, noHash) {
     if (!TABS.includes(name)) name = 'overview';
+    if (name === 'dq' && !ADMIN) { WANT_DQ = true; name = 'overview'; noHash = true; } else WANT_DQ = false;
     TAB = name;
     document.querySelectorAll('.tabs [role=tab]').forEach((b) => b.setAttribute('aria-selected', String(b.id === 't-' + name)));
     document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('on', p.id === 'p-' + name));
@@ -573,7 +583,7 @@
     const wrap = $('holesTbl'); wrap.innerHTML = '';
     if (!hs.length) { el('div', { class: 'empty' }, wrap, t('noData')); $('holeCard').hidden = true; return; }
     const tb = el('table', { class: 'tbl htbl' }, wrap), thr = el('tr', null, el('thead', null, tb));
-    [['col.hole'], ['col.samples', 1], ['col.crit', 1], ['col.depth', 1], ['col.len', 1], ['col.dates'], ['col.days', 1], ['col.coolers', 1], ['col.photo', 1], ['col.issues', 1]].forEach(([k, n]) => el('th', { class: n ? 'num' : null, scope: 'col' }, thr, t(k)));
+    [['col.hole'], ['col.samples', 1], ['col.crit', 1], ['col.depth', 1], ['col.len', 1], ['col.dates'], ['col.days', 1], ['col.coolers', 1], ['col.photo', 1], ['col.issues', 1]].forEach(([k, n]) => el('th', { class: (n ? 'num' : '') + (k === 'col.issues' ? ' adm' : '') || null, scope: 'col' }, thr, t(k)));
     const body = el('tbody', null, tb), mx = Math.max(...hs.map((h) => h.n));
     if (!SELHOLE || !hs.some((h) => h.hole === SELHOLE)) SELHOLE = hs[0].hole;
     hs.forEach((h) => {
@@ -588,7 +598,7 @@
       el('td', { class: 'num' }, tr, fmtI(h.coolers.size));
       el('td', { class: 'num' }, tr, ATT_DONE ? pct(h.photo, h.n) : '…');
       const iss = h.recs.filter((r) => issues.has(r.oid)).length;
-      el('td', { class: 'num', style: iss ? 'color:#b3261e;font-weight:700' : null }, tr, iss ? fmtI(iss) : '–');
+      el('td', { class: 'num adm', style: iss ? 'color:#b3261e;font-weight:700' : null }, tr, iss ? fmtI(iss) : '–');
       const pick = () => { SELHOLE = h.hole; body.querySelectorAll('tr').forEach((x) => x.classList.toggle('sel', x === tr)); renderHoleDetail(h, issues); };
       tr.addEventListener('click', pick); tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
     });
@@ -648,7 +658,7 @@
     recs.forEach((r, i) => {
       const tr = el('tr', { id: 'hs-' + r.oid }, body);
       el('td', { class: 'num' }, tr, String(i + 1));
-      const tdi = el('td', { class: 'id' }, tr, r.id || '–'); if (issues.has(r.oid)) el('span', { class: 'flag', title: issues.get(r.oid).join(' · ') }, tdi, '!');
+      const tdi = el('td', { class: 'id' }, tr, r.id || '–'); if (issues.has(r.oid)) el('span', { class: 'flag adm', title: issues.get(r.oid).join(' · ') }, tdi, '!');
       const td = el('td', { class: 'num' }, tr, fmt2(r.from) + '–' + fmt2(r.to)); el('span', { class: 'sub' }, td, fmt2(r.len) + ' ' + t('u.m'));
       unitCell(tr, r, true);
       el('td', { style: 'white-space:nowrap', title: [r.str && strLbl(r.str), r.wth && wthLbl(r.wth)].filter(Boolean).join(' · ') || null }, tr, (r.str || '–') + ' · ' + (r.wth || '–'));
@@ -733,6 +743,7 @@
     const tb = el('table', { class: 'tbl stbl' }, wrap), thr = el('tr', null, el('thead', null, tb));
     SCOLS.forEach((c) => {
       const th = el('th', { class: c.num ? 'num' : null, scope: 'col', 'aria-sort': SS.key === c.k ? (SS.dir > 0 ? 'ascending' : 'descending') : null }, thr);
+      if (c.k === 'edit') th.classList.add('adm');
       if (!c.v || c.k === 'edit') { th.textContent = t(c.h); return; }
       const b = el('button', { class: 'sortb', type: 'button' }, th, t(c.h) + (SS.key === c.k ? (SS.dir > 0 ? ' ▲' : ' ▼') : ''));
       b.addEventListener('click', () => { if (SS.key === c.k) SS.dir = -SS.dir; else { SS.key = c.k; SS.dir = c.k === 'date' ? -1 : 1; } SS.page = 0; renderSamples(); });
@@ -741,7 +752,7 @@
     slice.forEach((r) => {
       const tr = el('tr', null, body);
       el('td', { style: 'white-space:nowrap' }, tr, fmtDateAuto(r.date));
-      const tdi = el('td', { class: 'id' }, tr, r.id || '–'); if (issues.has(r.oid)) el('span', { class: 'flag', title: issues.get(r.oid).join(' · ') }, tdi, '!');
+      const tdi = el('td', { class: 'id' }, tr, r.id || '–'); if (issues.has(r.oid)) el('span', { class: 'flag adm', title: issues.get(r.oid).join(' · ') }, tdi, '!');
       if (!r.id || !r.id.toUpperCase().startsWith(r.hole.toUpperCase())) el('span', { class: 'sub' }, tdi, r.hole);
       const td = el('td', { class: 'num' }, tr, fmt2(r.from) + '–' + fmt2(r.to)); el('span', { class: 'sub' }, td, fmt2(r.len) + ' ' + t('u.m'));
       unitCell(tr, r, true);
@@ -751,7 +762,7 @@
       el('td', { style: 'white-space:nowrap' }, tr, r.cooler || '–');
       const tn = el('td', { class: 'notecell', style: 'min-width:120px;max-width:240px' }, tr); if (r.note) { const d = el('div', { class: 'clamp', tabindex: 0 }, tn, r.note); d.addEventListener('click', () => d.classList.toggle('open')); }
       photoCell(tr, r, slice);
-      const te = el('td', null, tr); const u = editUrl(r); if (u) el('a', { href: u, target: '_blank', rel: 'noopener', class: 'editl' }, te, t('edit'));
+      const te = el('td', { class: 'adm' }, tr); const u = editUrl(r); if (u) el('a', { href: u, target: '_blank', rel: 'noopener', class: 'editl' }, te, t('edit'));
     });
     const pg = $('pager'); pg.innerHTML = '';
     el('span', null, pg, t('s.page', fmtI(SS.page * CONFIG.pageSize + 1), fmtI(Math.min(rows.length, (SS.page + 1) * CONFIG.pageSize)), fmtI(rows.length)));
@@ -907,8 +918,8 @@
         const gs = coolerGroups(recs);
         sheet(t('sh.coolers'), [t('col.hole'), t('col.cooler'), t('col.samples'), 'ID 1', 'ID 2', 'From min', 'To max', t('col.dates') + ' 1', t('col.dates') + ' 2'],
           gs.map((g) => { const s = g.ids.slice().sort((a, b) => (a.from || 0) - (b.from || 0)); return [g.hole, [...g.raw].join(', '), g.n, s[0].id, s[s.length - 1].id, isFinite(g.min) ? g.min : null, isFinite(g.max) ? g.max : null, g.first, g.last]; }), [16, 14, 9, 20, 20, 10, 10, 12, 12], [null, null, null, null, null, '0.00', '0.00']);
-        const dq = []; runChecks(recs).forEach((c) => c.rows.forEach((r) => dq.push([t('sev.' + c.sev), t('dq.' + c.id), r.date || '', r.hole, r.id, r.from, r.to, String(c.val(r))])));
-        sheet(t('sh.dq'), [t('sev.warning').replace(/.*/, 'Severity'), 'Check', t('col.date'), t('col.hole'), t('col.id'), 'From', 'To', t('col.value')], dq, [12, 44, 12, 14, 20, 9, 9, 30], [null, null, null, null, null, '0.00', '0.00']);
+        const dq = []; if (ADMIN) runChecks(recs).forEach((c) => c.rows.forEach((r) => dq.push([t('sev.' + c.sev), t('dq.' + c.id), r.date || '', r.hole, r.id, r.from, r.to, String(c.val(r))])));
+        if (ADMIN) sheet(t('sh.dq'), [t('sev.warning').replace(/.*/, 'Severity'), 'Check', t('col.date'), t('col.hole'), t('col.id'), 'From', 'To', t('col.value')], dq, [12, 44, 12, 14, 20, 9, 9, 30], [null, null, null, null, null, '0.00', '0.00']);
         const buf = await wb.xlsx.writeBuffer();
         saveBlob(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), base + '.xlsx');
       }
@@ -964,7 +975,7 @@
         return Promise.reject(new Error('fixture')); }, blob: () => fetch(fx.photo).then((r) => r.blob()) };
       loadDomains(fx.fields0); loadDomains(fx.fields1);
       USER = fx.user || ''; if (USER) { $('userBtn').hidden = false; $('userBtn').textContent = USER + ' · ' + t('signout'); }
-      ingest(fx.parents, fx.samples); setPreset('all'); $('loading').style.display = 'none'; renderFilters(); update();
+      ingest(fx.parents, fx.samples); setPreset('all'); $('loading').style.display = 'none'; renderFilters(); update(); setAdmin(fx.admin !== false);
       loadAttachments().then(() => { ATT_DONE = true; renderTab(); });
       return;
     }
@@ -983,6 +994,7 @@
         new Portal({ url: CONFIG.portalUrl, authMode: 'immediate' }).load().then((p) => {
           USER = (p.user && (p.user.fullName || p.user.username)) || ''; const ub = $('userBtn'); ub.hidden = !USER; ub.textContent = USER + ' · ' + t('signout');
           ub.onclick = () => { esriId.destroyCredentials(); location.reload(); };
+          setAdmin(!!(p.user && p.user.role === 'org_admin'));
         }).catch(() => {});
         loadData(false);
       };
