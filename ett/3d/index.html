@@ -146,6 +146,17 @@ body{display:flex;flex-direction:column;overflow:hidden}
 .v3 .sp-ctl select{border:1px solid #cfd8e0;border-radius:6px;padding:2px 4px;font-size:12.5px;background:#fff}
 .v3 .sp-ctl button{border:1px solid #cfd8e0;background:#fff;border-radius:6px;padding:3px 10px;font-size:12px;font-weight:600;cursor:pointer}
 .v3 .sp-ctl button:hover{border-color:#9fb1bf}
+.v3 .rep{position:relative}
+.v3 .sp-ctl .repbtn{display:inline-flex;align-items:center;gap:6px;background:#2e7d32;border-color:#2e7d32;color:#fff;padding:4px 12px}
+.v3 .sp-ctl .repbtn:hover{background:#276b2b;border-color:#276b2b}
+.v3 .sp-ctl .repbtn:disabled{opacity:.7;cursor:progress}
+.v3 .sp-ctl .repbtn i{font-style:normal;font-size:10px;opacity:.85}
+.v3 .repmenu{position:absolute;right:0;top:calc(100% + 4px);width:250px;background:#fff;border:1px solid #d5dce2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.2);padding:4px;z-index:9}
+.v3 .repmenu[hidden]{display:none}
+.v3 .sp-ctl .repmenu button{display:flex;align-items:baseline;gap:10px;width:100%;border:0;border-radius:7px;padding:7px 10px;text-align:left;background:transparent}
+.v3 .sp-ctl .repmenu button:hover{background:#f1f5f8}
+.v3 .repmenu b{min-width:44px;font-size:13px;color:#0c2839}
+.v3 .repmenu small{font-size:11.5px;color:var(--ink-3);font-weight:500}
 .v3 .sp-ctl .x{font-size:18px;line-height:1;padding:1px 8px}
 .v3 .sp-leg{display:flex;flex-wrap:wrap;gap:3px 10px;padding:0 12px 6px;font-size:11.5px;color:var(--ink-2)}
 .v3 .sp-leg span{display:inline-flex;align-items:center;gap:4px}
@@ -273,7 +284,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
         <div class="sp-ctl">
           <label><span data-i18n="sec.buf">Зурвас</span> <select id="secBuf"><option value="100">±100 м</option><option value="250">±250 м</option><option value="500">±500 м</option><option value="1000">±1000 м</option></select></label>
           <label><span data-i18n="sec.ve">Босоо өсгөлт</span> <select id="secVe"><option value="auto" data-i18n="sec.auto">Авто</option><option value="1">×1</option><option value="2">×2</option><option value="5">×5</option><option value="10">×10</option></select></label>
-          <button type="button" id="secPng">PNG</button><button type="button" id="secSvg">SVG</button>
+          <div class="rep"><button type="button" id="secRep" class="repbtn" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg><span data-i18n="r.btn">Тайлан</span><i aria-hidden="true">▾</i></button><div class="repmenu" id="secRepMenu" role="menu" hidden></div></div>
           <button type="button" id="secClose" class="x" aria-label="×">×</button>
         </div>
       </div>
@@ -298,7 +309,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
 
 <script src="../shared/tools.js?v=20261129f"></script>
 <script src="../shared/ett.js?v=20261129f"></script>
-<script src="app.js?v=20261129p"></script>
+<script src="app.js?v=20261130a"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: '3d', base: '../' }); V3.boot();</script>
 </body>

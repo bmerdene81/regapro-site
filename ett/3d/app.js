@@ -65,6 +65,18 @@ window.V3 = (function () {
       'sm.rules': 'Давхаргын нэрийг хэрхэн нэгтгэсэн бэ',
       'sm.rulesTx': 'Дарааллыг гүнээр нь тогтоосон: дээрээс доош S13 → S12 → S11 → S10 → S9 → S8 → S7 → S4 → S3 → S0.|Тоон үеийг үсэгтэй дүйцүүлсэн: S91–S94 = S9A–S9D, S81–S83 = S8A–S8C, S41–S43 = S4A–S4C (1→A, 2→B, 3→C, 4→D).|Дэд үеийг үндсэн үед нь нийлүүлсэн: S8A1, S8A2 → S8A; S941, S942 → S9D; S4B1–S4B3 → S4B.|S0 ба S3-ын бүх үеийг нэг давхарга болгосон (нягт, нимгэн завсартай).|S101/S102 → S10, S111/S112 → S11.|Нэг цооногт нэг үе олон интервалтай бол 10 м-ээс бага завсартайг нийлүүлж, хамгийн их нүүрстэй хэсгийг авсан.',
       'c.seams': 'Нүүрсний давхарга · гүн (м)',
+      'r.btn': 'Тайлан', 'r.busy': 'Бэлдэж байна…', 'r.err': 'Тайлан гаргаж чадсангүй: {0}',
+      'rf.pdf': 'A3 зураг, штамп, хүснэгт', 'rf.docx': 'Word тайлан (.docx)', 'rf.xlsx': 'Бүх өгөгдөл, зурагтай (.xlsx)', 'rf.csv': 'Профиль: гадарга, давхарга', 'rf.dxf': 'AutoCAD зураг, 1:1', 'rf.png': 'Зураг', 'rf.svg': 'Вектор зураг',
+      'r.len': 'Шугамын урт', 'r.nholes': 'Зурвас дахь цооног', 'r.col': 'Цооногийн багана', 'r.ground': 'Газрын өндөр', 'r.seams': 'Нүүрсний давхарга', 'r.faults': 'Хагарал (зай)', 'r.by': 'Боловсруулсан',
+      'r.pt': 'Цэг', 'r.ch': 'Зай, м', 'r.lat': 'Өргөрөг', 'r.lon': 'Уртраг', 'r.hole': 'Цооног', 'r.status': 'Төлөв', 'r.off': 'Шугамаас, м', 'r.side': 'Тал', 'r.left': 'зүүн', 'r.right': 'баруун',
+      'r.collar': 'Амсрын өндөр, м', 'r.drilled': 'Өрөмдсөн, м', 'r.planned': 'Төлөвлөсөн, м', 'r.hseams': 'Нүүрсний давхарга',
+      'r.seam': 'Давхарга', 'r.from': 'Эхлэх зай, м', 'r.to': 'Дуусах зай, м', 'r.roof': 'Таазын өндөр, м', 'r.floor': 'Суурийн өндөр, м', 'r.thk': 'Зузаан, м', 'r.mholes': 'Загварын цооног',
+      'r.dfrom': 'Гүн (дээд), м', 'r.dto': 'Гүн (доод), м', 'r.roofZ': 'Тааз, м (д.т.д)', 'r.floorZ': 'Суурь, м (д.т.д)', 'r.len2': 'Урт, м', 'r.code': 'Код', 'r.name': 'Нэр', 'r.zTop': 'Дээд өндөр, м', 'r.zBot': 'Доод өндөр, м',
+      'r.zGround': 'Газрын өндөр, м', 'r.roofS': 'тааз', 'r.floorS': 'суурь',
+      'r.tVtx': 'Шугамын цэгүүд', 'r.tHoles': 'Зурвас дахь цооногууд', 'r.tSeams': 'Давхаргын огтлолцол (зүсэлтийн дагуу)', 'r.tPicks': 'Цооног дахь нүүрсний давхарга', 'r.tIv': 'Лог интервал — {0}', 'r.tProf': 'Профиль', 'r.tFault': 'Хагарлын огтлолцол', 'r.tInfo': 'Ерөнхий мэдээлэл',
+      'r.legend': 'Тэмдэглэгээ', 'r.org': 'Байгууллага', 'r.drawing': 'Зураг', 'r.hscale': 'Хэвтээ масштаб', 'r.hSection': 'Зүсэлт', 'r.hPlan': 'Байршлын схем',
+      'r.xMain': 'Зүсэлт', 'r.xVtx': 'Шугам', 'r.xHoles': 'Цооног', 'r.xSeams': 'Давхарга', 'r.xPicks': 'Цооног-давхарга', 'r.xIv': 'Лог интервал', 'r.xProf': 'Профиль', 'r.xFault': 'Хагарал',
+      'r.dxfNote': 'X = зай (м), Y = өндөр (м, д.т.д), масштаб 1:1 · RegaPro',
       'b.sec': 'Зүсэлт', 'sec.title': 'Зүсэлт {0}', 'sec.draw': 'Зүсэлтийн шугам',
       'sec.hint': 'Газар эсвэл цооног дээр дарж шугамын цэгүүдийг нэмнэ (цооног дээр дарвал яг тэр цооногоор дайруулна). 2 ба түүнээс дээш цэг нэмээд «Зүсэлт гаргах» дарна (эсвэл Enter, давхар товшилт). Esc — болих.',
       'sec.make': 'Зүсэлт гаргах', 'sec.cancel': 'Болих', 'sec.meta': '{0} · {1} цооног · зурвас ±{2} м', 'sec.buf': 'Зурвас', 'sec.ve': 'Босоо өсгөлт', 'sec.auto': 'Авто',
@@ -104,6 +116,18 @@ window.V3 = (function () {
       'sm.rules': 'How seam names were merged',
       'sm.rulesTx': 'Order set by depth: top to bottom S13 → S12 → S11 → S10 → S9 → S8 → S7 → S4 → S3 → S0.|Numbered plies matched to lettered ones: S91–S94 = S9A–S9D, S81–S83 = S8A–S8C, S41–S43 = S4A–S4C (1→A, 2→B, 3→C, 4→D).|Sub-plies merged into their ply: S8A1, S8A2 → S8A; S941, S942 → S9D; S4B1–S4B3 → S4B.|All plies of S0 and S3 merged into one seam each (compact, thin partings).|S101/S102 → S10, S111/S112 → S11.|Where a ply has several intervals in one hole, intervals less than 10 m apart are joined and the part with the most coal is used.',
       'c.seams': 'Coal seams · depth (m)',
+      'r.btn': 'Report', 'r.busy': 'Preparing…', 'r.err': 'The report could not be made: {0}',
+      'rf.pdf': 'A3 drawing, title block, tables', 'rf.docx': 'Word report (.docx)', 'rf.xlsx': 'All data with images (.xlsx)', 'rf.csv': 'Profile: ground and seams', 'rf.dxf': 'AutoCAD drawing, 1:1', 'rf.png': 'Image', 'rf.svg': 'Vector image',
+      'r.len': 'Line length', 'r.nholes': 'Holes in corridor', 'r.col': 'Hole column', 'r.ground': 'Ground elevation', 'r.seams': 'Coal seams', 'r.faults': 'Faults (distance)', 'r.by': 'Prepared by',
+      'r.pt': 'Point', 'r.ch': 'Distance, m', 'r.lat': 'Latitude', 'r.lon': 'Longitude', 'r.hole': 'Hole', 'r.status': 'Status', 'r.off': 'Off line, m', 'r.side': 'Side', 'r.left': 'left', 'r.right': 'right',
+      'r.collar': 'Collar elevation, m', 'r.drilled': 'Drilled, m', 'r.planned': 'Planned, m', 'r.hseams': 'Coal seams',
+      'r.seam': 'Seam', 'r.from': 'From, m', 'r.to': 'To, m', 'r.roof': 'Roof elevation, m', 'r.floor': 'Floor elevation, m', 'r.thk': 'Thickness, m', 'r.mholes': 'Model holes',
+      'r.dfrom': 'Depth from, m', 'r.dto': 'Depth to, m', 'r.roofZ': 'Roof, m a.s.l.', 'r.floorZ': 'Floor, m a.s.l.', 'r.len2': 'Length, m', 'r.code': 'Code', 'r.name': 'Name', 'r.zTop': 'Top elevation, m', 'r.zBot': 'Bottom elevation, m',
+      'r.zGround': 'Ground elevation, m', 'r.roofS': 'roof', 'r.floorS': 'floor',
+      'r.tVtx': 'Line points', 'r.tHoles': 'Holes in the corridor', 'r.tSeams': 'Seams cut by the section', 'r.tPicks': 'Coal seams in holes', 'r.tIv': 'Log intervals — {0}', 'r.tProf': 'Profile', 'r.tFault': 'Fault crossings', 'r.tInfo': 'General information',
+      'r.legend': 'Legend', 'r.org': 'Organisation', 'r.drawing': 'Drawing', 'r.hscale': 'Horizontal scale', 'r.hSection': 'Section', 'r.hPlan': 'Location plan',
+      'r.xMain': 'Section', 'r.xVtx': 'Line', 'r.xHoles': 'Holes', 'r.xSeams': 'Seams', 'r.xPicks': 'Hole seams', 'r.xIv': 'Log intervals', 'r.xProf': 'Profile', 'r.xFault': 'Faults',
+      'r.dxfNote': 'X = distance (m), Y = elevation (m a.s.l.), scale 1:1 · RegaPro',
       'b.sec': 'Section', 'sec.title': 'Section {0}', 'sec.draw': 'Section line',
       'sec.hint': 'Click the ground or a hole to add line points (clicking a hole runs the line exactly through it). Add 2 or more points, then press “Make section” (or Enter, or double-click). Esc — cancel.',
       'sec.make': 'Make section', 'sec.cancel': 'Cancel', 'sec.meta': '{0} · {1} holes · corridor ±{2} m', 'sec.buf': 'Corridor', 'sec.ve': 'Vertical exaggeration', 'sec.auto': 'Auto',
@@ -234,21 +258,7 @@ window.V3 = (function () {
 
   /* ---------------- Лог өгөгдөл (Excel) ---------------- */
   const LIB_EXCEL = ['../shared/lib/exceljs.min.js', 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js'];
-  let excelP = null;
-  function loadExcel() {
-    if (window.ExcelJS) return Promise.resolve();
-    if (excelP) return excelP;
-    // AMD ачаалагчтай зөрчилдөхгүйн тулд define-г түр нууна
-    const tryUrl = (src) => new Promise((res, rej) => {
-      const d = window.define; window.define = undefined;
-      const sc = document.createElement('script'); sc.src = src; sc.async = true;
-      sc.onload = () => { window.define = d; window.ExcelJS ? res() : rej(new Error('exceljs')); };
-      sc.onerror = () => { window.define = d; sc.remove(); rej(new Error('exceljs')); };
-      document.head.appendChild(sc);
-    });
-    excelP = LIB_EXCEL.reduce((p, u) => p.catch(() => tryUrl(u)), Promise.reject(new Error('start'))).catch((e) => { excelP = null; throw e; });
-    return excelP;
-  }
+  function loadExcel() { return loadLib('exceljs'); }
   const xv = (v) => { if (v == null) return null; if (typeof v === 'object' && !(v instanceof Date)) { if (v.result != null) return v.result; if (v.richText) return v.richText.map((r) => r.text).join(''); if (v.text != null) return v.text; return null; } return v; };
   const xs = (v) => { v = xv(v); if (v == null) return null; const s = String(v).trim(); return s || null; };
   const xn = (v) => num(xv(v));
@@ -1120,12 +1130,16 @@ window.V3 = (function () {
   // Зүсэлтийн SVG. opts: { W, availH, exp } — exp=true бол гарчиг, тайлбартай (татаж авах)
   function sectionSvg(opts) {
     const D = SEC.data, W = opts.W, exp = !!opts.exp;
-    const head = exp ? 70 : 0, m = { l: 66, r: 30, t: head + 88, b: 44 };
+    const showT = opts.title != null ? opts.title : exp, showL = opts.legend != null ? opts.legend : exp;
+    const head = showT ? 70 : 0, m = { l: 66, r: 30, t: head + 88, b: 44 };
+    const colL = secColumn(), hsL = D.holes.filter((o) => o.d <= SEC.buf);
+    const legItems = showL ? D.seams.filter((sm) => SEAM.on && !SEAM.ex.has(sm.s)).map((sm) => [SEAM_COLOR[sm.s] || '#9aa4ad', sm.s]).concat(secLegendItems(colL, hsL)) : [];
+    const legPos = []; { let lx = m.l, row = 0; legItems.forEach(([c, l]) => { const w = 28 + l.length * 6.4; if (lx + w > W - m.r && lx > m.l) { lx = m.l; row++; } legPos.push([lx, row, c, l]); lx += w; }); legPos.rows = legItems.length ? row0(legPos) : 0; }
     const { zTop, zBot } = secRange(D), plotW = Math.max(200, W - m.l - m.r), xs = plotW / D.L;
     let ve = SEC.ve === 'auto' ? null : +SEC.ve;
     if (!ve) { const fit = Math.max(60, (opts.availH || 300) - m.t - m.b) / ((zTop - zBot) * xs); ve = [50, 40, 25, 20, 15, 10, 8, 5, 4, 3, 2.5, 2, 1.5, 1].find((v) => v <= fit) || 1; }
     const zs = xs * ve, plotH = (zTop - zBot) * zs;
-    const legH = exp ? 70 : 0, H = Math.ceil(m.t + plotH + m.b + legH);
+    const legH = showL ? 18 * legPos.rows + 40 : 0, H = Math.ceil(m.t + plotH + m.b + legH);
     const X = (s) => m.l + s * xs, Z = (z) => m.t + (zTop - z) * zs;
     const svg = S('svg', { xmlns: SVGNS, width: W, height: H, viewBox: `0 0 ${W} ${H}`, 'font-family': "Inter, 'Segoe UI', Arial, sans-serif", class: 'secsvg' });
     SEC.view = { X, Z, xs, zs, m, zTop, zBot, ve, W, H };
@@ -1207,18 +1221,19 @@ window.V3 = (function () {
     D.bends.forEach((s, i) => { S('path', { d: `M${X(s) - 5},${head + 8}L${X(s) + 5},${head + 8}L${X(s)},${head + 16}Z`, fill: '#0c2839' }, gt); S('text', { x: X(s), y: head + 30, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 600 }, gt, String(i + 1)); S('line', { x1: X(s), x2: X(s), y1: m.t, y2: m.t + plotH, stroke: '#c9d2da', 'stroke-dasharray': '2 3' }, svg); });
     S('rect', { x: m.l, y: m.t, width: plotW, height: plotH, fill: 'none', stroke: '#8d99a4' }, svg);
     S('text', { x: m.l + plotW, y: m.t + plotH + 34, 'text-anchor': 'end', 'font-size': 11, fill: '#5b6670' }, svg, t('sec.scale', ve));
-    if (exp) {
+    if (showT) {
       S('text', { x: m.l, y: 26, 'font-size': 18, 'font-weight': 800, fill: '#0c2839' }, svg, t('sec.title', 'A–A′'));
-      S('text', { x: m.l, y: 48, 'font-size': 12, fill: '#5b6670' }, svg, secMeta() + ' · ' + t('sec.date') + ' ' + new Date().toISOString().slice(0, 10) + ' · ' + t('sec.col', t('cb.' + col)));
+      S('text', { x: m.l, y: 48, 'font-size': 12, fill: '#5b6670' }, svg, secMeta() + ' · ' + t('sec.date') + ' ' + localDate() + ' · ' + t('sec.col', t('cb.' + col)));
       S('text', { x: W - m.r, y: 26, 'font-size': 12, 'text-anchor': 'end', fill: '#5b6670' }, svg, 'RegaPro · ' + t('crumb'));
-      const gy = m.t + plotH + m.b + 12; let x = m.l;
-      const item = (c, label, op) => { S('rect', { x, y: gy, width: 14, height: 12, fill: c, 'fill-opacity': op || 1, stroke: 'rgba(0,0,0,.35)' }, svg); const tx = S('text', { x: x + 19, y: gy + 10, 'font-size': 11, fill: '#33404a' }, svg, label); x += 26 + label.length * 6.3; if (x > W - 160) { x = m.l; } void tx; };
-      seamsShown.forEach((s) => item(SEAM_COLOR[s], s));
-      secLegendItems(col, hs).forEach(([c, l]) => item(c, l));
-      S('text', { x: m.l, y: gy + 36, 'font-size': 10.5, fill: '#8a949d' }, svg, t('sec.note'));
     }
-    return { svg, seamsShown, holes: hs, col };
+    if (showL) {
+      const gy = m.t + plotH + m.b + 8;
+      legPos.forEach(([x, row, c, l]) => { S('rect', { x, y: gy + row * 18, width: 14, height: 12, fill: c, stroke: 'rgba(0,0,0,.35)' }, svg); S('text', { x: x + 19, y: gy + row * 18 + 10, 'font-size': 11, fill: '#33404a' }, svg, l); });
+      S('text', { x: m.l, y: gy + legPos.rows * 18 + 16, 'font-size': 10.5, fill: '#8a949d' }, svg, t('sec.note'));
+    }
+    return { svg, seamsShown, holes: hs, col, plotW, W, ve };
   }
+  const row0 = (pos) => (pos.length ? pos[pos.length - 1][1] + 1 : 0);
   function secLegendItems(col, hs) {
     if (col === 'status') return [...new Set(hs.map((o) => o.h.status))].map((k) => [ST_COLOR[k], t('st.' + k)]);
     const m = new Map();
@@ -1272,7 +1287,7 @@ window.V3 = (function () {
     const keep = SEC.view, body = $('secBody');
     const r = sectionSvg({ W: 1600, availH: Math.max(520, body.clientHeight * 1600 / Math.max(320, body.clientWidth)), exp: true });
     SEC.view = keep;
-    const xml = new XMLSerializer().serializeToString(r.svg), name = 'zuselt_' + new Date().toISOString().slice(0, 10);
+    const xml = new XMLSerializer().serializeToString(r.svg), name = 'zuselt_A-A_' + localDate();
     if (fmtType === 'svg') { saveBlob(new Blob([xml], { type: 'image/svg+xml' }), name + '.svg'); return; }
     const img = new Image();
     img.onload = () => {
@@ -1287,8 +1302,9 @@ window.V3 = (function () {
     $('secClose').addEventListener('click', () => closeSectionPanel(false));
     $('secBuf').addEventListener('change', (e) => { SEC.buf = +e.target.value; store.set('secBuf', SEC.buf); renderSection(); });
     $('secVe').addEventListener('change', (e) => { SEC.ve = e.target.value; store.set('secVe', SEC.ve); renderSection(); });
-    $('secPng').addEventListener('click', () => exportSection('png'));
-    $('secSvg').addEventListener('click', () => exportSection('svg'));
+    renderRepMenu();
+    $('secRep').addEventListener('click', (e) => { e.stopPropagation(); const mm = $('secRepMenu'); mm.hidden = !mm.hidden; $('secRep').setAttribute('aria-expanded', String(!mm.hidden)); });
+    document.addEventListener('click', (e) => { const mm = $('secRepMenu'); if (mm && !mm.hidden && !e.target.closest('.rep')) { mm.hidden = true; $('secRep').setAttribute('aria-expanded', 'false'); } });
     const body = $('secBody');
     body.addEventListener('mousemove', secPointer);
     body.addEventListener('mouseleave', () => { $('secTip').hidden = true; });
@@ -1302,6 +1318,339 @@ window.V3 = (function () {
       const mv = (ev) => { SEC.h = Math.min(0.75, Math.max(0.25, (rc.bottom - ev.clientY) / rc.height)); sc.style.setProperty('--sech', Math.round(SEC.h * 100) + '%'); };
       const up = () => { grip.removeEventListener('pointermove', mv); grip.removeEventListener('pointerup', up); store.set('secH', SEC.h); };
       grip.addEventListener('pointermove', mv); grip.addEventListener('pointerup', up);
+    });
+  }
+
+
+  /* ---------------- Зүсэлтийн тайлан: PDF · Word · Excel · CSV · DXF · PNG · SVG ---------------- */
+  const LIBS = {
+    jspdf: { ok: () => window.jspdf && window.jspdf.jsPDF, urls: ['../shared/lib/jspdf.umd.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'] },
+    autotable: { ok: () => window.jspdf && window.jspdf.jsPDF && window.jspdf.jsPDF.API && window.jspdf.jsPDF.API.autoTable, urls: ['../dailyreport/lib/jspdf.plugin.autotable.min.js', 'https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js'] },
+    docx: { ok: () => window.docx && window.docx.Document, urls: ['../shared/lib/docx.iife.js', 'https://cdn.jsdelivr.net/npm/docx@9.16.0/dist/index.iife.js'] },
+    exceljs: { ok: () => window.ExcelJS, urls: LIB_EXCEL }
+  };
+  const libCache = {};
+  function loadLib(name) {
+    const L = LIBS[name];
+    if (L.ok()) return Promise.resolve();
+    if (libCache[name]) return libCache[name];
+    const tryUrl = (src) => new Promise((res, rej) => {
+      const d = window.define; window.define = undefined;   // AMD ачаалагчтай зөрчилдөхгүй
+      const sc = document.createElement('script'); sc.src = src; sc.async = true;
+      sc.onload = () => { window.define = d; L.ok() ? res() : rej(new Error(name)); };
+      sc.onerror = () => { window.define = d; sc.remove(); rej(new Error(name)); };
+      document.head.appendChild(sc);
+    });
+    libCache[name] = L.urls.reduce((p, u) => p.catch(() => tryUrl(u)), Promise.reject(new Error('start'))).catch(() => { delete libCache[name]; throw new Error(name); });
+    return libCache[name];
+  }
+  function toB64(buf) { const u = new Uint8Array(buf); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }
+  const dataUrlBytes = (du) => { const b = atob(du.split(',')[1]); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+  function svgPng(svg, scale) {
+    const W = +svg.getAttribute('width'), H = +svg.getAttribute('height');
+    const xml = new XMLSerializer().serializeToString(svg);
+    return new Promise((res, rej) => {
+      const img = new Image();
+      img.onload = () => {
+        const cv = document.createElement('canvas'); cv.width = Math.round(W * scale); cv.height = Math.round(H * scale);
+        const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.scale(scale, scale); cx.drawImage(img, 0, 0);
+        const dataUrl = cv.toDataURL('image/png');
+        res({ dataUrl, data: dataUrlBytes(dataUrl), w: cv.width, h: cv.height, type: 'png' });
+      };
+      img.onerror = () => rej(new Error('image'));
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+    });
+  }
+  // Байршлын схем: шугам, зурвас, цооногууд, хойд зүг, масштаб
+  function planSvg(W, H) {
+    const D = SEC.data, F0 = D.F0, pad = 46;
+    const inC = D.holes.filter((o) => o.d <= SEC.buf), near = D.holes.filter((o) => o.d > SEC.buf);
+    const pts = D.P.map((p) => F0.toXY(p[0], p[1])).concat(inC.map((o) => F0.toXY(o.h.lon, o.h.lat)));
+    let x0 = Math.min(...pts.map((p) => p[0])) - SEC.buf, x1 = Math.max(...pts.map((p) => p[0])) + SEC.buf, y0 = Math.min(...pts.map((p) => p[1])) - SEC.buf, y1 = Math.max(...pts.map((p) => p[1])) + SEC.buf;
+    const k = Math.min((W - 2 * pad) / (x1 - x0), (H - 2 * pad) / (y1 - y0)), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const X = (x) => W / 2 + (x - cx) * k, Y = (y) => H / 2 - (y - cy) * k;
+    const svg = S('svg', { xmlns: SVGNS, width: W, height: H, viewBox: `0 0 ${W} ${H}`, 'font-family': "Inter, 'Segoe UI', Arial, sans-serif" });
+    S('rect', { width: W, height: H, fill: '#fbfcfd', stroke: '#8d99a4' }, svg);
+    const line = D.P.map((p) => F0.toXY(p[0], p[1]));
+    S('polyline', { points: line.map((p) => X(p[0]) + ',' + Y(p[1])).join(' '), fill: 'none', stroke: '#ffd600', 'stroke-opacity': 0.28, 'stroke-width': Math.max(2, 2 * SEC.buf * k), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
+    near.forEach((o) => { const p = F0.toXY(o.h.lon, o.h.lat); if (X(p[0]) > 0 && X(p[0]) < W && Y(p[1]) > 0 && Y(p[1]) < H) S('circle', { cx: X(p[0]), cy: Y(p[1]), r: 2.6, fill: '#b9c2ca' }, svg); });
+    S('polyline', { points: line.map((p) => X(p[0]) + ',' + Y(p[1])).join(' '), fill: 'none', stroke: '#0c2839', 'stroke-width': 2.2 }, svg);
+    inC.forEach((o) => { const p = F0.toXY(o.h.lon, o.h.lat); S('circle', { cx: X(p[0]), cy: Y(p[1]), r: 4.2, fill: ST_COLOR[o.h.status], stroke: '#fff', 'stroke-width': 1.2 }, svg); S('text', { x: X(p[0]) + 6, y: Y(p[1]) - 5, 'font-size': 10, fill: '#33404a' }, svg, o.h.hole); });
+    line.forEach((p, i) => S('text', { x: X(p[0]), y: Y(p[1]) - 9, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: '#0c2839', stroke: '#fff', 'stroke-width': 3, 'paint-order': 'stroke' }, svg, secLetter(i, line.length)));
+    // Хойд зүг
+    const nx = W - 28, ny = 22;
+    S('path', { d: `M${nx},${ny}L${nx - 8},${ny + 22}L${nx},${ny + 16}L${nx + 8},${ny + 22}Z`, fill: '#0c2839' }, svg);
+    S('text', { x: nx, y: ny + 36, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#0c2839' }, svg, 'N');
+    // Масштабын шугам
+    const sb = niceStep((W - 2 * pad) / k, 3), sw = sb * k;
+    S('rect', { x: pad - 26, y: H - 24, width: sw, height: 5, fill: '#0c2839' }, svg);
+    S('text', { x: pad - 26 + sw + 6, y: H - 19, 'font-size': 10.5, fill: '#33404a' }, svg, sb >= 1000 ? sb / 1000 + ' ' + t('u.km') : sb + ' ' + t('u.m'));
+    return svg;
+  }
+  const localDate = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const sideLbl = (v) => (v > 0 ? t('r.left') : v < 0 ? t('r.right') : '–');
+  // Тайлангийн өгөгдөл (бүх формат нэг эх сурвалжаас)
+  function secReport() {
+    const D = SEC.data, col = secColumn(), date = localDate();
+    const hs = D.holes.filter((o) => o.d <= SEC.buf).sort((a, b) => a.s - b.s);
+    const shown = D.seams.filter((sm) => SEAM.on && !SEAM.ex.has(sm.s));
+    const vs = D.P.map((p, i) => { const u = toUtm(p[1], p[0]); return { n: secLetter(i, D.P.length), lat: p[1], lon: p[0], E: u.e, N: u.n, zone: u.zone, s: i === 0 ? 0 : i === D.P.length - 1 ? D.L : D.bends[i - 1], hole: p[2] || '' }; });
+    const zs = D.samples.filter((q) => q.z != null).map((q) => q.z);
+    const name = 'A–A′', file = 'zuselt_A-A_' + date;
+    const info = [[t('r.len'), fmtLen(D.L)], [t('sec.buf'), '±' + SEC.buf + ' ' + t('u.m')], [t('r.nholes'), String(hs.length)], [t('r.col'), t('cb.' + col)],
+      [t('r.ground'), fmt(Math.min(...zs), 0) + '–' + fmt(Math.max(...zs), 0) + ' ' + t('u.masl')], [t('r.seams'), shown.map((s) => s.s).join(', ') || '–'],
+      [t('r.faults'), D.faults.length ? D.faults.map((s) => nf0.format(s) + ' ' + t('u.m')).join(', ') : '–'], [t('r.by'), USER || '–'], [t('sec.date'), date]];
+    const T = (cols, rows, title) => ({ title, cols, rows });
+    const vtx = T([{ t: t('r.pt') }, { t: t('r.ch'), k: 'num', d: 0 }, { t: t('r.lat'), k: 'num', d: 6 }, { t: t('r.lon'), k: 'num', d: 6 }, { t: 'UTM E', k: 'num', d: 1 }, { t: 'UTM N', k: 'num', d: 1 }, { t: t('r.hole') }],
+      vs.map((v) => [v.n, v.s, v.lat, v.lon, v.E, v.N, v.hole]), t('r.tVtx'));
+    const holes = T([{ t: t('r.hole') }, { t: t('r.status') }, { t: t('r.ch'), k: 'num', d: 0 }, { t: t('r.off'), k: 'num', d: 0 }, { t: t('r.side') }, { t: t('r.collar'), k: 'num', d: 1 }, { t: t('r.drilled'), k: 'num', d: 1 }, { t: t('r.planned'), k: 'num', d: 0 }, { t: t('r.hseams') }],
+      hs.map((o) => [o.h.hole, t('st.' + o.h.status), o.s, o.d, sideLbl(o.side), o.h.z || o.h.gz, o.h.drilled, o.h.planned, (SEAM.picks.get(o.h.hole) || []).filter((p) => !p.s.endsWith('?')).map((p) => p.s).join(', ')]), t('r.tHoles'));
+    const seams = T([{ t: t('r.seam') }, { t: t('r.from'), k: 'num', d: 0 }, { t: t('r.to'), k: 'num', d: 0 }, { t: t('r.roof'), k: 'text' }, { t: t('r.floor'), k: 'text' }, { t: t('r.thk'), k: 'num', d: 1 }, { t: t('r.mholes'), k: 'int' }],
+      shown.map((sm) => {
+        const all = sm.runs.flat(), M = SEAM.models.find((m) => m.s === sm.s);
+        const tops = all.map((q) => q.top), bots = all.map((q) => q.bot), th = all.reduce((a, q) => a + (q.top - q.bot), 0) / all.length;
+        return [sm.s, all[0].s, all[all.length - 1].s, fmt(Math.min(...tops), 0) + '–' + fmt(Math.max(...tops), 0), fmt(Math.min(...bots), 0) + '–' + fmt(Math.max(...bots), 0), th, M ? M.n : null];
+      }), t('r.tSeams'));
+    const picks = T([{ t: t('r.hole') }, { t: t('r.seam') }, { t: t('r.dfrom'), k: 'num', d: 1 }, { t: t('r.dto'), k: 'num', d: 1 }, { t: t('r.thk'), k: 'num', d: 1 }, { t: t('r.roofZ'), k: 'num', d: 1 }, { t: t('r.floorZ'), k: 'num', d: 1 }],
+      hs.flatMap((o) => (SEAM.picks.get(o.h.hole) || []).map((p) => [o.h.hole, p.s.replace('?', ' (?)'), p.f, p.t, p.t - p.f, o.xz(p.f)[1], o.xz(p.t)[1]])), t('r.tPicks'));
+    const ivs = col === 'status' ? T([], [], '') : T([{ t: t('r.hole') }, { t: t('r.dfrom'), k: 'num', d: 2 }, { t: t('r.dto'), k: 'num', d: 2 }, { t: t('r.len2'), k: 'num', d: 2 }, { t: t('r.code') }, { t: t('r.name') }, { t: t('r.zTop'), k: 'num', d: 1 }, { t: t('r.zBot'), k: 'num', d: 1 }],
+      hs.flatMap((o) => { const Lg = LOG.by.get(o.h.hole); return (Lg ? Lg[col] : []).map((r) => [o.h.hole, r.f, r.t, r.t - r.f, r.c || '', col === 'zone' ? grpName(col, r.g) : (r.c || '').split('/').map((c) => lname(c) || c).join(' / '), o.xz(r.f)[1], o.xz(r.t)[1]]); }), t('r.tIv', t('cb.' + col)));
+    const sLook = shown.map((sm) => { const m = new Map(); sm.runs.forEach((r) => r.forEach((q) => m.set(q.s, q))); return m; });
+    const prof = T([{ t: t('r.ch'), k: 'num', d: 1 }, { t: t('r.lat'), k: 'num', d: 6 }, { t: t('r.lon'), k: 'num', d: 6 }, { t: 'UTM E', k: 'num', d: 1 }, { t: 'UTM N', k: 'num', d: 1 }, { t: t('r.zGround'), k: 'num', d: 1 }]
+      .concat(shown.flatMap((sm) => [{ t: sm.s + ' ' + t('r.roofS'), k: 'num', d: 1 }, { t: sm.s + ' ' + t('r.floorS'), k: 'num', d: 1 }])),
+      D.samples.map((q) => { const u = toUtm(q.lat, q.lon); return [q.s, q.lat, q.lon, u.e, u.n, q.z].concat(sLook.flatMap((m) => { const v = m.get(q.s); return v ? [v.top, v.bot] : [null, null]; })); }), t('r.tProf'));
+    const faults = T([{ t: '#', k: 'int' }, { t: t('r.ch'), k: 'num', d: 0 }], D.faults.map((s, i) => [i + 1, s]), t('r.tFault'));
+    return { name, file, date, col, info, vtx, holes, seams, picks, ivs, prof, faults, shown: shown.map((s) => s.s), hs, legend: secLegendItems(col, hs) };
+  }
+  const cellTxt = (v, c) => (v == null || v === '' ? (c.k ? '–' : '') : typeof v === 'string' ? v : c.k === 'int' ? nf0.format(v) : c.k === 'num' ? (c.d === 0 ? nf0 : new Intl.NumberFormat('en-US', { minimumFractionDigits: c.d, maximumFractionDigits: c.d })).format(v) : String(v));
+  async function secImages(R) {
+    const body = $('secBody'), keep = SEC.view;
+    const sec = sectionSvg({ W: 1500, availH: 720, title: false, legend: true });
+    SEC.view = keep;
+    const [img, plan] = await Promise.all([svgPng(sec.svg, 2), svgPng(planSvg(560, 400), 3)]);
+    const plotFrac = sec.plotW / sec.W;
+    return { img, plan, ve: sec.ve, plotFrac };
+  }
+  const hexArr = (h) => hexRgb(h);
+  /* ---------- PDF (A3 хэвтээ: зураг + штамп, дараа нь хүснэгтүүд) ---------- */
+  let FONTS = null;
+  async function pdfFonts(doc) {
+    if (!FONTS) { FONTS = Promise.all(['../dailyreport/lib/Inter-Regular.ttf', '../dailyreport/lib/Inter-SemiBold.ttf'].map((u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.arrayBuffer(); }).then(toB64))); FONTS.catch(() => { FONTS = null; }); }
+    const [reg, bold] = await FONTS;
+    doc.addFileToVFS('Inter-Regular.ttf', reg); doc.addFont('Inter-Regular.ttf', 'Inter', 'normal');
+    doc.addFileToVFS('Inter-SemiBold.ttf', bold); doc.addFont('Inter-SemiBold.ttf', 'Inter', 'bold');
+    doc.setFont('Inter', 'normal');
+  }
+  async function repPdf(R, IM) {
+    await loadLib('jspdf'); await loadLib('autotable');
+    const doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a3', compress: true });
+    await pdfFonts(doc);
+    const PW = 420, PH = 297, MG = 12, NAVY = [12, 40, 57], GRAY = [91, 102, 112], INK = [25, 25, 25], LINE = [201, 210, 218];
+    const font = (st, sz, c) => { doc.setFont('Inter', st); doc.setFontSize(sz); doc.setTextColor.apply(doc, c); };
+    font('bold', 18, NAVY); doc.text(t('sec.title', R.name), MG, 18);
+    font('normal', 9.5, GRAY); doc.text(R.info.slice(0, 4).map((p) => p[0] + ': ' + p[1]).join('   ·   '), MG, 24.5);
+    font('normal', 9, GRAY); doc.text('RegaPro · ' + t('crumb'), PW - MG, 18, { align: 'right' });
+    // Зүсэлт
+    let iw = PW - 2 * MG, ih = iw * IM.img.h / IM.img.w; const maxH = 196; if (ih > maxH) { ih = maxH; iw = ih * IM.img.w / IM.img.h; }
+    doc.addImage(IM.img.dataUrl, 'PNG', MG + (PW - 2 * MG - iw) / 2, 29, iw, ih, undefined, 'FAST');
+    const hScale = Math.round(R.L / (iw * IM.plotFrac) * 1000 / 100) * 100;
+    // Доод мөр: байршлын схем · тэмдэглэгээ · штамп
+    const y0 = Math.max(29 + ih + 5, PH - MG - 62), bh = PH - MG - y0;
+    const pw = bh * IM.plan.w / IM.plan.h; doc.addImage(IM.plan.dataUrl, 'PNG', MG, y0, pw, bh, undefined, 'FAST');
+    let lx = MG + pw + 8, ly = y0 + 4; const lxEnd = PW - MG - 130;
+    font('bold', 9.5, NAVY); doc.text(t('r.legend'), lx, ly); ly += 5;
+    const chip = (rgb, label, op) => {
+      font('normal', 8.5, INK); const w = doc.getTextWidth(label) + 9;
+      if (lx + w > lxEnd) { lx = MG + pw + 8; ly += 5.2; }
+      doc.setFillColor.apply(doc, rgb); if (op) doc.setGState && doc.setGState(new doc.GState({ opacity: op }));
+      doc.rect(lx, ly - 3, 4, 3.2, 'F'); if (op) doc.setGState && doc.setGState(new doc.GState({ opacity: 1 }));
+      doc.setDrawColor(120); doc.setLineWidth(0.1); doc.rect(lx, ly - 3, 4, 3.2); doc.text(label, lx + 5.5, ly); lx += w;
+    };
+    R.shown.forEach((s) => chip(hexArr(SEAM_COLOR[s]), s));
+    if (R.shown.length) { lx = MG + pw + 8; ly += 5.6; }
+    font('bold', 8.5, GRAY); doc.text(t('sec.col', t('cb.' + R.col)), lx, ly); ly += 5;
+    R.legend.forEach(([c, l]) => chip(hexArr(c), l));
+    lx = MG + pw + 8; ly += 5.6;
+    doc.setDrawColor(229, 57, 53); doc.setLineWidth(0.5); doc.setLineDashPattern([1.5, 1], 0); doc.line(lx, ly - 1.5, lx + 6, ly - 1.5); doc.setLineDashPattern([], 0);
+    font('normal', 8.5, INK); doc.text(t('sec.fault'), lx + 8, ly);
+    font('normal', 7.5, GRAY); doc.text(doc.splitTextToSize(t('sec.note'), lxEnd - (MG + pw + 8)), MG + pw + 8, ly + 6);
+    // Штамп
+    const sx = PW - MG - 124, sw = 124, rows = [[t('r.org'), 'RegaPro · ' + t('crumb')], [t('r.drawing'), t('sec.title', R.name)], [t('r.hscale'), '1:' + nf0.format(hScale)], [t('sec.ve'), '×' + IM.ve],
+      [t('r.len'), R.info[0][1] + ' · ' + t('sec.buf').toLowerCase() + ' ' + R.info[1][1]], [t('r.by'), USER || '–'], [t('sec.date'), R.date]];
+    const rh = bh / rows.length;
+    doc.setDrawColor.apply(doc, NAVY); doc.setLineWidth(0.5); doc.rect(sx, y0, sw, bh);
+    rows.forEach((r, i) => {
+      const yy = y0 + i * rh; if (i) { doc.setLineWidth(0.15); doc.line(sx, yy, sx + sw, yy); }
+      font('normal', 7.5, GRAY); doc.text(r[0], sx + 2, yy + rh / 2 + 1.2);
+      font(i === 1 ? 'bold' : 'normal', i === 1 ? 10 : 8.8, i === 1 ? NAVY : INK); doc.text(String(r[1]), sx + 36, yy + rh / 2 + 1.3);
+    });
+    doc.setLineWidth(0.15); doc.line(sx + 34, y0, sx + 34, y0 + bh);
+    // Хүснэгтүүд
+    let ty = 0;
+    const table = (tb, w) => {
+      if (!tb.rows.length) return;
+      if (ty > PH - 50) { doc.addPage(); ty = 12; }
+      font('bold', 11, NAVY); doc.text(tb.title, MG, ty + 6);
+      doc.autoTable({ startY: ty + 9, head: [tb.cols.map((c) => c.t)], body: tb.rows.map((r) => r.map((v, i) => cellTxt(v, tb.cols[i]))), margin: { left: MG, right: MG, top: 16, bottom: 14 }, theme: 'grid',
+        styles: { font: 'Inter', fontSize: 8.5, cellPadding: 1.5, textColor: INK, lineColor: LINE, lineWidth: 0.12, overflow: 'linebreak' },
+        headStyles: { font: 'Inter', fontStyle: 'bold', fillColor: NAVY, textColor: 255 }, alternateRowStyles: { fillColor: [248, 250, 251] }, tableWidth: w || 'auto',
+        columnStyles: Object.fromEntries(tb.cols.map((c, i) => [i, { halign: c.k ? 'right' : 'left' }])) });
+      ty = doc.lastAutoTable.finalY + 8;
+    };
+    doc.addPage(); font('bold', 13, NAVY); doc.text(t('r.tInfo'), MG, 18);
+    doc.autoTable({ startY: 23, body: R.info, margin: { left: MG, right: MG }, theme: 'grid', tableWidth: 220, styles: { font: 'Inter', fontSize: 9, cellPadding: 1.8, lineColor: LINE, lineWidth: 0.12, textColor: INK },
+      columnStyles: { 0: { fontStyle: 'bold', fillColor: [243, 246, 248], cellWidth: 60 } } });
+    let yy = doc.lastAutoTable.finalY + 8; font('bold', 11, NAVY); doc.text(R.vtx.title, MG, yy);
+    doc.autoTable({ startY: yy + 3, head: [R.vtx.cols.map((c) => c.t)], body: R.vtx.rows.map((r) => r.map((v, i) => cellTxt(v, R.vtx.cols[i]))), margin: { left: MG }, theme: 'grid', tableWidth: 260,
+      styles: { font: 'Inter', fontSize: 8.5, cellPadding: 1.5, lineColor: LINE, lineWidth: 0.12, textColor: INK }, headStyles: { font: 'Inter', fontStyle: 'bold', fillColor: NAVY, textColor: 255 } });
+    ty = doc.lastAutoTable.finalY + 8;
+    table(R.holes); table(R.seams); table(R.picks);
+    const n = doc.getNumberOfPages();
+    for (let i = 1; i <= n; i++) { doc.setPage(i); font('normal', 7.5, GRAY); doc.text(t('sec.title', R.name) + ' · ' + R.date + ' · ' + i + ' / ' + n, PW - MG, PH - 6, { align: 'right' }); }
+    saveBlob(doc.output('blob'), R.file + '.pdf');
+  }
+  /* ---------- Word (.docx) ---------- */
+  async function repDocx(R, IM) {
+    await loadLib('docx');
+    const { Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell, WidthType, AlignmentType, PageOrientation, ShadingType, Footer, PageNumber, TableLayoutType, BorderStyle } = window.docx;
+    const FONT = 'Arial', tw = (mm) => Math.round(mm * 56.6929), CWmm = 297 - 30, CW = tw(CWmm), PX = (mm) => Math.round(mm * 96 / 25.4);
+    const run = (text, o) => { o = o || {}; return new TextRun({ text: String(text == null ? '' : text), bold: o.b, size: o.size || 18, color: o.color, font: FONT }); };
+    const para = (children, o) => { o = o || {}; return new Paragraph({ children, alignment: o.align, spacing: o.spacing || { after: 60 }, keepNext: o.keepNext }); };
+    const thin = { style: BorderStyle.SINGLE, size: 4, color: 'D5DCE3' };
+    const tcell = (txt, o) => new TableCell({ width: { size: o.w, type: WidthType.DXA }, shading: o.fill ? { type: ShadingType.CLEAR, color: 'auto', fill: o.fill } : undefined, margins: { top: 40, bottom: 40, left: 70, right: 70 },
+      borders: { top: thin, bottom: thin, left: thin, right: thin }, children: [new Paragraph({ alignment: o.right ? AlignmentType.RIGHT : AlignmentType.LEFT, children: [run(txt, { b: o.b, size: o.size || 16, color: o.color })] })] });
+    const table = (tb) => {
+      const ws = tb.cols.map((c) => Math.round(CW / tb.cols.length));
+      return new Table({ width: { size: CW, type: WidthType.DXA }, columnWidths: ws, layout: TableLayoutType.FIXED,
+        rows: [new TableRow({ tableHeader: true, children: tb.cols.map((c, i) => tcell(c.t, { b: true, fill: '0C2839', color: 'FFFFFF', w: ws[i], right: !!c.k, size: 15 })) })]
+          .concat(tb.rows.map((r, ri) => new TableRow({ cantSplit: true, children: r.map((v, i) => tcell(cellTxt(v, tb.cols[i]), { w: ws[i], right: !!tb.cols[i].k, fill: ri % 2 ? 'F8FAFB' : undefined })) }))) });
+    };
+    const image = (img, wmm, hmax) => { let w = wmm, h = w * img.h / img.w; if (hmax && h > hmax) { h = hmax; w = h * img.w / img.h; } return new ImageRun({ type: 'png', data: img.data, transformation: { width: PX(w), height: PX(h) } }); };
+    const H = (txt) => para([run(txt, { b: true, size: 26, color: '0C2839' })], { spacing: { before: 240, after: 100 }, keepNext: true });
+    const kids = [para([run(t('sec.title', R.name), { b: true, size: 34, color: '0C2839' })]), para([run('RegaPro · ' + t('crumb') + ' · ' + R.date, { size: 17, color: '5B6670' })], { spacing: { after: 120 } })];
+    const iw = [Math.round(CW * 0.25), Math.round(CW * 0.75)];
+    kids.push(new Table({ width: { size: CW, type: WidthType.DXA }, columnWidths: iw, layout: TableLayoutType.FIXED, rows: R.info.map((p) => new TableRow({ children: [tcell(p[0], { b: true, w: iw[0], fill: 'F3F6F8' }), tcell(p[1], { w: iw[1] })] })) }));
+    kids.push(H(t('r.hSection')), para([image(IM.img, CWmm, 100)]));
+    const leg = [run(t('r.legend') + ':  ', { b: true, size: 16 })];
+    R.shown.forEach((s) => leg.push(new TextRun({ text: '■ ', color: SEAM_COLOR[s].slice(1), size: 20, font: FONT }), run(s + '   ', { size: 16 })));
+    leg.push(run('|  ' + t('sec.col', t('cb.' + R.col)) + ':  ', { b: true, size: 16 }));
+    R.legend.forEach(([c, l]) => leg.push(new TextRun({ text: '■ ', color: c.slice(1), size: 20, font: FONT }), run(l + '   ', { size: 16 })));
+    kids.push(para(leg, { spacing: { after: 60 } }), para([run(t('sec.scale', IM.ve) + ' · ' + t('sec.note'), { size: 15, color: '5B6670' })], { spacing: { after: 120 } }));
+    kids.push(H(t('r.hPlan')), para([image(IM.plan, 140)]));
+    [R.vtx, R.holes, R.seams, R.picks].forEach((tb) => { if (!tb.rows.length) return; kids.push(H(tb.title), table(tb)); });
+    const footer = new Footer({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [run(t('sec.title', R.name) + ' · ' + R.date + ' · ', { size: 15, color: '5B6670' }), new TextRun({ children: [PageNumber.CURRENT, ' / ', PageNumber.TOTAL_PAGES], size: 15, color: '5B6670', font: FONT })] })] });
+    const doc = new Document({ creator: 'RegaPro', title: t('sec.title', R.name), styles: { default: { document: { run: { font: FONT, size: 18 } } } },
+      sections: [{ properties: { page: { size: { width: tw(210), height: tw(297), orientation: PageOrientation.LANDSCAPE }, margin: { top: tw(14), bottom: tw(14), left: tw(15), right: tw(15) } } }, footers: { default: footer }, children: kids }] });
+    saveBlob(await Packer.toBlob(doc), R.file + '.docx');
+  }
+  /* ---------- Excel (.xlsx): зураг + бүх хүснэгт ---------- */
+  async function repXlsx(R, IM) {
+    await loadLib('exceljs');
+    const wb = new window.ExcelJS.Workbook(); wb.creator = 'RegaPro'; wb.created = new Date();
+    const NAVY = 'FF0C2839';
+    const sheet = (title, tb) => {
+      const ws = wb.addWorksheet(title.slice(0, 31).replace(/[[\]:*?/\\]/g, ' '), { views: [{ state: 'frozen', ySplit: 1 }] });
+      ws.columns = tb.cols.map((c) => ({ header: c.t, width: Math.max(11, Math.min(40, c.t.length + 4)), style: c.k ? { numFmt: c.k === 'int' ? '#,##0' : c.d === 0 ? '#,##0' : '#,##0.' + '0'.repeat(c.d) } : {} }));
+      ws.getRow(1).eachCell((cl) => { cl.font = { bold: true, color: { argb: 'FFFFFFFF' } }; cl.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: NAVY } }; cl.alignment = { vertical: 'middle', wrapText: true }; });
+      ws.getRow(1).height = 30;
+      tb.rows.forEach((r) => ws.addRow(r.map((v) => (v == null || v === '' ? null : v))));
+      if (tb.rows.length) ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: tb.cols.length } };
+      return ws;
+    };
+    const ws0 = wb.addWorksheet(t('r.xMain'));
+    ws0.getColumn(1).width = 28; ws0.getColumn(2).width = 70;
+    ws0.getCell('A1').value = t('sec.title', R.name); ws0.getCell('A1').font = { bold: true, size: 16, color: { argb: NAVY } };
+    ws0.getCell('A2').value = 'RegaPro · ' + t('crumb') + ' · ' + R.date; ws0.getCell('A2').font = { color: { argb: 'FF5B6670' } };
+    R.info.concat([[t('sec.ve'), '×' + IM.ve]]).forEach((p, i) => { const r = ws0.getRow(4 + i); r.getCell(1).value = p[0]; r.getCell(1).font = { bold: true }; r.getCell(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF3F6F8' } }; r.getCell(2).value = p[1]; r.getCell(2).alignment = { wrapText: true }; });
+    const rImg = 4 + R.info.length + 2;
+    const id1 = wb.addImage({ base64: IM.img.dataUrl, extension: 'png' }), w1 = 1100;
+    ws0.addImage(id1, { tl: { col: 0, row: rImg }, ext: { width: w1, height: Math.round(w1 * IM.img.h / IM.img.w) } });
+    const rPlan = rImg + Math.ceil(w1 * IM.img.h / IM.img.w / 20) + 2;
+    const id2 = wb.addImage({ base64: IM.plan.dataUrl, extension: 'png' });
+    ws0.addImage(id2, { tl: { col: 0, row: rPlan }, ext: { width: 540, height: 384 } });
+    sheet(t('r.xVtx'), R.vtx); sheet(t('r.xHoles'), R.holes); sheet(t('r.xSeams'), R.seams); sheet(t('r.xPicks'), R.picks);
+    if (R.ivs.rows.length) sheet(t('r.xIv'), R.ivs);
+    sheet(t('r.xProf'), R.prof);
+    if (R.faults.rows.length) sheet(t('r.xFault'), R.faults);
+    saveBlob(new Blob([await wb.xlsx.writeBuffer()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), R.file + '.xlsx');
+  }
+  /* ---------- CSV: профиль (гадарга + давхаргын тааз/суурь) ---------- */
+  function repCsv(R) {
+    const esc = (v) => { if (v == null) return ''; const s = typeof v === 'number' ? String(Math.round(v * 1e6) / 1e6) : String(v); return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const lines = [R.prof.cols.map((c) => esc(c.t)).join(',')].concat(R.prof.rows.map((r) => r.map(esc).join(',')));
+    saveBlob(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }), R.file + '_profile.csv');
+  }
+  /* ---------- DXF (AutoCAD R12): X = зай (м), Y = өндөр (м), 1:1 ---------- */
+  const ACI = [[1, 255, 0, 0], [2, 255, 255, 0], [3, 0, 255, 0], [4, 0, 255, 255], [5, 0, 0, 255], [6, 255, 0, 255], [8, 128, 128, 128], [9, 192, 192, 192], [10, 255, 0, 0], [30, 255, 127, 0], [40, 255, 191, 0],
+    [50, 255, 255, 0], [70, 127, 255, 0], [90, 0, 255, 0], [110, 0, 255, 127], [130, 0, 255, 255], [140, 0, 191, 255], [150, 0, 127, 255], [170, 0, 0, 255], [190, 127, 0, 255], [210, 255, 0, 255],
+    [230, 255, 0, 127], [250, 51, 51, 51], [251, 80, 80, 80], [252, 105, 105, 105], [253, 130, 130, 130], [254, 190, 190, 190], [255, 255, 255, 255], [32, 189, 94, 0], [34, 129, 64, 0], [42, 255, 223, 127], [52, 255, 255, 127], [92, 127, 255, 127], [152, 127, 191, 255], [212, 255, 127, 255]];
+  const aci = (hex) => { const [r, g, b] = hexRgb(hex); let best = 7, bd = Infinity; ACI.forEach(([c, R2, G, B]) => { const d = (r - R2) ** 2 + (g - G) ** 2 + (b - B) ** 2; if (d < bd) { bd = d; best = c; } }); return best; };
+  const dxfTxt = (s) => String(s).replace(/[^\x20-\x7e]/g, (ch) => '\\U+' + ch.codePointAt(0).toString(16).toUpperCase().padStart(4, '0'));
+  function repDxf(R) {
+    const D = SEC.data, out = [], L = (layer) => layer.replace(/[^A-Za-z0-9_-]/g, '_');
+    const g = (c, v) => out.push(String(c), String(v));
+    const n2 = (v) => (Math.round(v * 1000) / 1000).toString();
+    const layers = new Map([['TERRAIN', 34], ['HOLE', 8], ['HOLE_TEXT', 250], ['FAULT', 1], ['FRAME', 8], ['TEXT', 250]]);
+    R.shown.forEach((s) => layers.set('SEAM_' + s, aci(SEAM_COLOR[s])));
+    if (R.col !== 'status') layers.set('LOG_' + R.col.toUpperCase(), 7);
+    const zs = D.samples.filter((q) => q.z != null), rng = secRange(D), th = Math.max(2, (rng.zTop - rng.zBot) / 80);
+    g(0, 'SECTION'); g(2, 'HEADER'); g(9, '$ACADVER'); g(1, 'AC1009'); g(0, 'ENDSEC');
+    g(0, 'SECTION'); g(2, 'TABLES'); g(0, 'TABLE'); g(2, 'LTYPE'); g(70, 1); g(0, 'LTYPE'); g(2, 'CONTINUOUS'); g(70, 0); g(3, 'Solid line'); g(72, 65); g(73, 0); g(40, '0.0'); g(0, 'ENDTAB');
+    g(0, 'TABLE'); g(2, 'LAYER'); g(70, layers.size);
+    layers.forEach((c, nm) => { g(0, 'LAYER'); g(2, L(nm)); g(70, 0); g(62, c); g(6, 'CONTINUOUS'); });
+    g(0, 'ENDTAB'); g(0, 'ENDSEC');
+    g(0, 'SECTION'); g(2, 'ENTITIES');
+    const pline = (layer, pts, closed, color) => { g(0, 'POLYLINE'); g(8, L(layer)); if (color) g(62, color); g(66, 1); g(10, 0); g(20, 0); g(30, 0); g(70, closed ? 1 : 0); pts.forEach(([x, y]) => { g(0, 'VERTEX'); g(8, L(layer)); g(10, n2(x)); g(20, n2(y)); g(30, 0); }); g(0, 'SEQEND'); };
+    const line = (layer, x1, y1, x2, y2, color) => { g(0, 'LINE'); g(8, L(layer)); if (color) g(62, color); g(10, n2(x1)); g(20, n2(y1)); g(30, 0); g(11, n2(x2)); g(21, n2(y2)); g(31, 0); };
+    const text = (layer, x, y, h, s, rot, align) => { g(0, 'TEXT'); g(8, L(layer)); g(10, n2(x)); g(20, n2(y)); g(30, 0); g(40, n2(h)); g(1, dxfTxt(s)); if (rot) g(50, rot); if (align) { g(72, align); g(11, n2(x)); g(21, n2(y)); g(31, 0); } };
+    pline('TERRAIN', zs.map((q) => [q.s, q.z]));
+    D.seams.filter((sm) => R.shown.includes(sm.s)).forEach((sm) => sm.runs.forEach((run) => {
+      if (run.length < 2) return;
+      pline('SEAM_' + sm.s, run.map((q) => [q.s, q.top]).concat(run.slice().reverse().map((q) => [q.s, q.bot])), true);
+      const q = run[Math.floor(run.length / 2)]; text('SEAM_' + sm.s, q.s, (q.top + q.bot) / 2, th * 0.8, sm.s, 0, 1);
+    }));
+    const cw = Math.max(4, D.L / 250);
+    R.hs.forEach((o) => {
+      const top = o.xz(0), bot = o.xz(o.depth || 1);
+      line('HOLE', top[0], top[1], bot[0], bot[1]);
+      text('HOLE_TEXT', top[0] + th * 0.4, top[1] + th, th * 0.8, o.h.hole, 90);
+      if (R.col !== 'status') { const Lg = LOG.by.get(o.h.hole); (Lg ? Lg[R.col] : []).forEach((r) => { const a = o.xz(r.f), b = o.xz(r.t), x = (a[0] + b[0]) / 2; pline('LOG_' + R.col.toUpperCase(), [[x - cw / 2, a[1]], [x + cw / 2, a[1]], [x + cw / 2, b[1]], [x - cw / 2, b[1]]], true, aci(grpColor(R.col, r.g))); }); }
+    });
+    D.faults.forEach((s) => { let z = rng.zTop, best = Infinity; zs.forEach((q) => { if (Math.abs(q.s - s) < best) { best = Math.abs(q.s - s); z = q.z; } }); line('FAULT', s, z, s, rng.zBot); text('FAULT', s + th * 0.3, z - th * 1.5, th * 0.7, t('sec.fault')); });
+    // Хүрээ, тэнхлэг
+    pline('FRAME', [[0, rng.zBot], [D.L, rng.zBot], [D.L, rng.zTop], [0, rng.zTop]], true);
+    const zStep = niceStep(rng.zTop - rng.zBot, 8), sStep = niceStep(D.L, 10);
+    for (let z = Math.ceil(rng.zBot / zStep) * zStep; z <= rng.zTop; z += zStep) { line('FRAME', -th, z, 0, z); text('TEXT', -th * 1.4, z - th * 0.35, th * 0.7, nf0.format(z).replace(/,/g, ' '), 0, 2); }
+    for (let s = 0; s <= D.L + 1e-6; s += sStep) { line('FRAME', s, rng.zBot, s, rng.zBot - th); text('TEXT', s, rng.zBot - th * 2.4, th * 0.7, nf0.format(s).replace(/,/g, ' '), 0, 1); }
+    text('TEXT', 0, rng.zTop + th * 1.2, th * 1.3, 'A'); text('TEXT', D.L, rng.zTop + th * 1.2, th * 1.3, 'A′', 0, 2);
+    text('TEXT', 0, rng.zTop + th * 3.4, th * 1.5, t('sec.title', R.name) + ' · ' + R.date);
+    text('TEXT', 0, rng.zBot - th * 5, th * 0.8, t('r.dxfNote'));
+    g(0, 'ENDSEC'); g(0, 'EOF');
+    saveBlob(new Blob([out.join('\r\n') + '\r\n'], { type: 'application/dxf' }), R.file + '.dxf');
+  }
+  const REP_FMTS = [['pdf', 'PDF', 'rf.pdf'], ['docx', 'Word', 'rf.docx'], ['xlsx', 'Excel', 'rf.xlsx'], ['csv', 'CSV', 'rf.csv'], ['dxf', 'DXF', 'rf.dxf'], ['png', 'PNG', 'rf.png'], ['svg', 'SVG', 'rf.svg']];
+  async function runReport(kind) {
+    if (!SEC.data) return;
+    const btn = $('secRep'); btn.disabled = true; const lbl = btn.querySelector('span'); const old = lbl.textContent; lbl.textContent = t('r.busy');
+    try {
+      if (kind === 'png' || kind === 'svg') exportSection(kind);
+      else {
+        const R = secReport(); R.L = SEC.data.L;
+        if (kind === 'csv') repCsv(R);
+        else if (kind === 'dxf') repDxf(R);
+        else { const IM = await secImages(R); if (kind === 'pdf') await repPdf(R, IM); else if (kind === 'docx') await repDocx(R, IM); else await repXlsx(R, IM); }
+      }
+    } catch (e) { console.warn('report', e); alertMsg(t('r.err', (e && e.message) || e)); }
+    lbl.textContent = old; btn.disabled = false;
+  }
+  function alertMsg(s) { const lg = $('secLeg'); if (!lg) return; const w = el('span', { class: 'warn' }, lg, s); setTimeout(() => w.remove(), 6000); }
+  function renderRepMenu() {
+    const m = $('secRepMenu'); if (!m) return;
+    m.innerHTML = '';
+    REP_FMTS.forEach(([k, label, desc]) => {
+      const b = el('button', { type: 'button', role: 'menuitem' }, m);
+      el('b', null, b, label); el('small', null, b, t(desc));
+      b.addEventListener('click', () => { m.hidden = true; $('secRep').setAttribute('aria-expanded', 'false'); runReport(k); });
     });
   }
 
