@@ -43,7 +43,7 @@
       'hd.who': 'Бүртгэсэн: {0}', 'hd.pick': 'Цооног сонгоно уу',
       's.title': 'Дээжийн жагсаалт', 's.search': 'Дээж, цооног, сав, тэмдэглэлээр хайх', 's.count': '{0} дээж', 's.page': '{0}–{1} / {2}', 'prev': '‹ Өмнөх', 'next': 'Дараах ›',
       'k.title': 'Сав (cooler) тус бүр', 'k.hint': 'Дээж бүр аль саванд хийгдсэн — цооног, сав тус бүрийн дээжийн тоо, гүний болон огнооны хүрээ.', 'k.sub': '{0} сав · {1} цооног', 'k.badName': 'нэр буруу',
-      'edit': 'Засах ↗', 'photo': 'Зураг', 'ph.loading': 'Ачаалж байна…', 'ph.err': 'Зураг ачаалагдсангүй', 'ph.open': 'Бүтэн хэмжээгээр татах', 'ph.size': 'Зураг', 'ph.s': 'Жижиг', 'ph.m': 'Дунд', 'ph.l': 'Том', 'ph.n': '{0} / {1}', 'ph.none': '–',
+      'edit': 'Засах ↗', 'photo': 'Зураг', 'ph.loading': 'Ачаалж байна…', 'ph.err': 'Зураг ачаалагдсангүй', 'ph.open': 'Бүтэн хэмжээгээр татах', 's.pick': 'Жагсаалтаас дээж сонгоно уу', 's.noPhotoShort': 'зураггүй', 'col.unitRock': 'Хэсэг · чулуулаг', 's.noPhoto': 'Энэ дээжид зураг хавсаргаагүй', 's.zoom': 'Томруулж харах', 's.keys': '↑ ↓ товчоор дараагийн дээж рүү шилжинэ', 'ph.n': '{0} / {1}', 'ph.none': '–',
       'dq.total': 'Нийт асуудал', 'dq.ok': 'Асуудал илрээгүй', 'sev.critical': 'Ноцтой', 'sev.serious': 'Чухал', 'sev.warning': 'Анхааруулга', 'sev.info': 'Мэдээлэл',
       'dq.interval': 'Гүний интервал буруу (хүртэл ≤ эхлэх)', 'dq.interval.w': 'Дээжийн «To» гүн «From»-оос их байх ёстой.',
       'dq.dup': 'Давхардсан дээжийн дугаар', 'dq.dup.w': 'Нэг дугаар хоёр ба түүнээс олон удаа бүртгэгдсэн.',
@@ -86,7 +86,7 @@
       'hd.who': 'Logged by: {0}', 'hd.pick': 'Pick a hole',
       's.title': 'Sample list', 's.search': 'Search sample, hole, cooler, note', 's.count': '{0} samples', 's.page': '{0}–{1} of {2}', 'prev': '‹ Previous', 'next': 'Next ›',
       'k.title': 'By cooler', 'k.hint': 'Which cooler each sample went into — samples, depth and date range per hole and cooler.', 'k.sub': '{0} coolers · {1} holes', 'k.badName': 'bad name',
-      'edit': 'Edit ↗', 'photo': 'Photo', 'ph.loading': 'Loading…', 'ph.err': 'Photo did not load', 'ph.open': 'Download full size', 'ph.size': 'Photo', 'ph.s': 'Small', 'ph.m': 'Medium', 'ph.l': 'Large', 'ph.n': '{0} of {1}', 'ph.none': '–',
+      'edit': 'Edit ↗', 'photo': 'Photo', 'ph.loading': 'Loading…', 'ph.err': 'Photo did not load', 'ph.open': 'Download full size', 's.pick': 'Select a sample in the list', 's.noPhotoShort': 'no photo', 'col.unitRock': 'Unit · rock', 's.noPhoto': 'No photo attached to this sample', 's.zoom': 'View larger', 's.keys': 'Use ↑ ↓ to move to the next sample', 'ph.n': '{0} of {1}', 'ph.none': '–',
       'dq.total': 'Total issues', 'dq.ok': 'No issues found', 'sev.critical': 'Critical', 'sev.serious': 'Serious', 'sev.warning': 'Warning', 'sev.info': 'Info',
       'dq.interval': 'Invalid depth interval (To ≤ From)', 'dq.interval.w': 'A sample’s To depth must be greater than its From depth.',
       'dq.dup': 'Duplicate sample ID', 'dq.dup.w': 'The same ID was logged more than once.',
@@ -696,8 +696,9 @@
     pr.catch(() => BLOBS.delete(url)); BLOBS.set(url, pr); return pr;
   }
   const thumbUrl = (p, w) => p.url + (p.url.includes('?') ? '&' : '?') + 'w=' + (w || 320);
-  // Дээжийн жагсаалтын зургийн хэмжээ: s · m · l (хөтөчид хадгална)
-  let PHSZ = ['s', 'm', 'l'].includes(store.get('rs_phsz', 'l')) ? store.get('rs_phsz', 'l') : 'l';
+  // Өргөн дэлгэцэнд дээжийн жагсаалтын баруун талд сонгосон дээжийн том зураг гарна
+  const WIDE_MQ = window.matchMedia ? window.matchMedia('(min-width: 1101px)') : { matches: true };
+  let SEL = null, PVI = 0, SISS = null;
   let lazyObs = null;
   function lazyImg(box, p, w) {
     const ph = el('div', { class: 'ph-ph' }, box, '…');
@@ -744,8 +745,9 @@
     { k: 'str', h: 'col.sw', v: (r) => (r.str || 'Z') + (WTH_ORDER.indexOf(r.wth) + 1 || 9) }, { k: 'cond', h: 'col.cond', v: (r) => r.cond || '~' },
     { k: 'cooler', h: 'col.cooler', v: (r) => r.hole + '|' + String(r.coolerNo == null ? 999 : r.coolerNo).padStart(4, '0') }, { k: 'note', h: 'col.note', v: (r) => r.note || '~' }, { k: 'photo', h: 'photo', v: (r) => (ATT.get(r.oid) || []).length }, { k: 'edit', h: 'col.edit' }
   ];
-  // Дунд, том зурагтай үед зургийн баганыг гүний дараа гаргана (баруун захаас тасрахгүй)
-  const sampleCols = () => { if (PHSZ === 's') return SCOLS; const c = SCOLS.filter((x) => x.k !== 'photo'); c.splice(c.findIndex((x) => x.k === 'from') + 1, 0, SCOLS.find((x) => x.k === 'photo')); return c; };
+  // Өргөн дэлгэцэнд бүтэн байдал, тэмдэглэлийг баруун талын хэсэгт харуулж, жагсаалтыг нарийсгана
+  // Өргөн дэлгэцэнд: хэсэг+чулуулаг нэг нүдэнд, бүтэн байдал, тэмдэглэл, зураг, засах — баруун талын хэсэгт
+  const sampleCols = () => WIDE_MQ.matches ? SCOLS.filter((x) => !['rock', 'cond', 'note', 'photo', 'edit'].includes(x.k)) : SCOLS;
   function sampleRows() {
     const q = SS.q.trim().toLowerCase();
     let rows = q ? FREC.filter((r) => [r.id, r.hole, r.cooler, r.note, r.condOther].join(' ').toLowerCase().includes(q)) : FREC.slice();
@@ -756,43 +758,121 @@
   const editUrl = (r) => r.p ? `https://survey123.arcgis.com/share/${CONFIG.formItemId}?mode=edit&objectId=${r.p.oid}` : null;
   function renderSamples() {
     const rows = sampleRows(), issues = issuesByOid();
+    SISS = issues;
     $('sampSub').textContent = '· ' + t('s.count', fmtI(rows.length));
     const pages = Math.max(1, Math.ceil(rows.length / CONFIG.pageSize)); if (SS.page >= pages) SS.page = pages - 1;
     const slice = rows.slice(SS.page * CONFIG.pageSize, (SS.page + 1) * CONFIG.pageSize);
     const wrap = $('sampTbl'); wrap.innerHTML = '';
     if (!rows.length) { el('div', { class: 'empty' }, wrap, t('noData')); $('pager').innerHTML = ''; return; }
-    const tb = el('table', { class: 'tbl stbl ph-' + PHSZ }, wrap), thr = el('tr', null, el('thead', null, tb));
-    document.querySelectorAll('#phSize button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sz === PHSZ)));
+    const wide = WIDE_MQ.matches;
+    const tb = el('table', { class: 'tbl stbl' }, wrap), thr = el('tr', null, el('thead', null, tb));
     const COLS = sampleCols();
     COLS.forEach((c) => {
       const th = el('th', { class: c.num ? 'num' : null, scope: 'col', 'aria-sort': SS.key === c.k ? (SS.dir > 0 ? 'ascending' : 'descending') : null }, thr);
       if (c.k === 'edit') th.classList.add('adm');
       if (!c.v || c.k === 'edit') { th.textContent = t(c.h); return; }
-      const b = el('button', { class: 'sortb', type: 'button' }, th, t(c.h) + (SS.key === c.k ? (SS.dir > 0 ? ' ▲' : ' ▼') : ''));
+      const b = el('button', { class: 'sortb', type: 'button' }, th, t(wide && c.k === 'unit' ? 'col.unitRock' : c.h) + (SS.key === c.k ? (SS.dir > 0 ? ' ▲' : ' ▼') : ''));
       b.addEventListener('click', () => { if (SS.key === c.k) SS.dir = -SS.dir; else { SS.key = c.k; SS.dir = c.k === 'date' ? -1 : 1; } SS.page = 0; renderSamples(); });
     });
     const body = el('tbody', null, tb);
     const CELL = {
       date: (tr, r) => el('td', { style: 'white-space:nowrap' }, tr, fmtDateAuto(r.date)),
-      id: (tr, r) => { const tdi = el('td', { class: 'id' }, tr, r.id || '–'); if (issues.has(r.oid)) el('span', { class: 'flag adm', title: issues.get(r.oid).join(' · ') }, tdi, '!'); if (!r.id || !r.id.toUpperCase().startsWith(r.hole.toUpperCase())) el('span', { class: 'sub' }, tdi, r.hole); },
+      id: (tr, r) => { const tdi = el('td', { class: 'id' }, tr, r.id || '–'); if (issues.has(r.oid)) el('span', { class: 'flag adm', title: issues.get(r.oid).join(' · ') }, tdi, '!'); if (!r.id || !r.id.toUpperCase().startsWith(r.hole.toUpperCase())) el('span', { class: 'sub' }, tdi, r.hole); if (wide && ATT_DONE && !ATT_MISS.has(r.oid) && !(ATT.get(r.oid) || []).length) el('span', { class: 'sub nophoto' }, tdi, t('s.noPhotoShort')); },
       from: (tr, r) => { const td = el('td', { class: 'num' }, tr, fmt2(r.from) + '–' + fmt2(r.to)); el('span', { class: 'sub' }, td, fmt2(r.len) + ' ' + t('u.m')); },
-      unit: (tr, r) => unitCell(tr, r, true),
+      unit: (tr, r) => { const td = unitCell(tr, r, true); if (wide) { const rk = (rockOf(r) || {}).label; if (rk) el('span', { class: 'sub rk' }, td, rk); } },
       rock: (tr, r) => el('td', null, tr, (rockOf(r) || { label: '–' }).label),
       str: (tr, r) => el('td', { style: 'white-space:nowrap', title: [r.str && strLbl(r.str), r.wth && wthLbl(r.wth)].filter(Boolean).join(' · ') || null }, tr, (r.str || '–') + ' · ' + (r.wth || '–')),
       cond: (tr, r) => el('td', null, tr, r.cond ? lbl('_condition', r.cond) : '–'),
-      cooler: (tr, r) => el('td', { style: 'white-space:nowrap' }, tr, r.cooler || '–'),
+      cooler: (tr, r) => el('td', { style: 'white-space:nowrap', title: wide ? r.cooler || null : null }, tr, wide && r.coolerOk ? '№ ' + r.coolerNo : (r.cooler || '–')),
       note: (tr, r) => { const tn = el('td', { class: 'notecell', style: 'min-width:120px;max-width:240px' }, tr); if (r.note) { const d = el('div', { class: 'clamp', tabindex: 0 }, tn, r.note); d.addEventListener('click', () => d.classList.toggle('open')); } },
-      photo: (tr, r) => photoCell(tr, r, slice, PHSZ === 'l' ? 640 : 320),
+      photo: (tr, r) => wide ? miniThumb(tr, r) : photoCell(tr, r, slice),
       edit: (tr, r) => { const te = el('td', { class: 'adm' }, tr); const u = editUrl(r); if (u) el('a', { href: u, target: '_blank', rel: 'noopener', class: 'editl' }, te, t('edit')); }
     };
+    if (!slice.some((r) => r.oid === SEL)) { SEL = slice[0].oid; PVI = 0; }
     slice.forEach((r) => {
-      const tr = el('tr', null, body);
+      const tr = el('tr', { 'data-oid': r.oid, class: r.oid === SEL ? 'sel' : null }, body);
       COLS.forEach((c) => CELL[c.k](tr, r));
     });
+    body.addEventListener('click', (e) => {
+      const tr = e.target.closest('tr[data-oid]'); if (!tr || e.target.closest('a')) return;
+      const r = slice.find((x) => x.oid === +tr.dataset.oid); if (!r) return;
+      if (!wide) return;
+      selectSample(r, slice); wrap.focus({ preventScroll: true });
+    });
+    wrap.onkeydown = (e) => {
+      if (!wide || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
+      const i = slice.findIndex((x) => x.oid === SEL), j = i + (e.key === 'ArrowDown' ? 1 : -1);
+      if (j < 0 || j >= slice.length) return;
+      e.preventDefault(); selectSample(slice[j], slice, true);
+    };
+    if (wide) renderPreview(slice.find((x) => x.oid === SEL), slice); else $('sampPv').innerHTML = '';
     const pg = $('pager'); pg.innerHTML = '';
     el('span', null, pg, t('s.page', fmtI(SS.page * CONFIG.pageSize + 1), fmtI(Math.min(rows.length, (SS.page + 1) * CONFIG.pageSize)), fmtI(rows.length)));
     const pb = el('button', { type: 'button' }, pg, t('prev')); pb.disabled = SS.page <= 0; pb.addEventListener('click', () => { SS.page--; renderSamples(); $('sampTbl').scrollTop = 0; });
     const nb = el('button', { type: 'button' }, pg, t('next')); nb.disabled = SS.page >= pages - 1; nb.addEventListener('click', () => { SS.page++; renderSamples(); $('sampTbl').scrollTop = 0; });
+  }
+  // Жагсаалтын жижиг зураг (өргөн дэлгэцэнд): дарвал тухайн дээжийг сонгоно
+  function miniThumb(tr, r) {
+    const td = el('td', { class: 'photocell' }, tr);
+    const ps = ATT.get(r.oid) || [];
+    if (!ps.length) { td.textContent = ATT_DONE && !ATT_MISS.has(r.oid) ? '–' : '…'; return; }
+    const b = el('span', { class: 'thumb sm', 'aria-hidden': 'true' }, td);
+    lazyImg(b, ps[0]);
+    if (ps.length > 1) el('span', { class: 'n' }, b, String(ps.length));
+  }
+  function selectSample(r, list, scroll) {
+    SEL = r.oid; PVI = 0;
+    document.querySelectorAll('#sampTbl tbody tr').forEach((tr) => tr.classList.toggle('sel', +tr.dataset.oid === r.oid));
+    if (scroll) { const tr = document.querySelector('#sampTbl tbody tr.sel'); if (tr) tr.scrollIntoView({ block: 'nearest' }); }
+    renderPreview(r, list);
+  }
+  const bigUrl = (p) => blobUrl(thumbUrl(p, 1280)).catch(() => blobUrl(p.url));
+  // Баруун талын хэсэг: сонгосон дээжийн том зураг, мэдээлэл
+  function renderPreview(r, list) {
+    const box = $('sampPv'); if (!box) return;
+    box.innerHTML = ''; box.className = 'spv';
+    if (!r) { box.classList.add('empty'); box.textContent = t('s.pick'); return; }
+    const ps = ATT.get(r.oid) || [];
+    if (PVI >= ps.length) PVI = 0;
+    const pi = el('div', { class: 'pimg' }, box);
+    const want = r.oid + ':' + PVI; box.dataset.want = want;
+    const zoom = () => { const items = []; list.forEach((x) => (ATT.get(x.oid) || []).forEach((q) => items.push({ p: q, r: x }))); openPhotos(items, Math.max(0, items.findIndex((it) => it.r === r && it.p === ps[PVI]))); };
+    if (!ps.length) el('div', { class: 'ph' }, pi, ATT_DONE && !ATT_MISS.has(r.oid) ? t('s.noPhoto') : (ATT_MISS.has(r.oid) ? t('ph.err') : t('ph.loading')));
+    else {
+      pi.title = t('s.zoom');
+      const ph = el('div', { class: 'ph' }, pi, t('ph.loading'));
+      bigUrl(ps[PVI]).then((u) => { if (box.dataset.want !== want) return; ph.remove(); pi.insertBefore(el('img', { alt: r.id, src: u }), pi.firstChild); }).catch(() => { if (box.dataset.want === want) ph.textContent = t('ph.err'); });
+      pi.addEventListener('click', (e) => { if (!e.target.closest('.pn')) zoom(); });
+      if (ps.length > 1) {
+        const l = el('button', { type: 'button', class: 'pn l', 'aria-label': t('prev') }, pi, '‹'); l.disabled = PVI <= 0;
+        const rr = el('button', { type: 'button', class: 'pn r', 'aria-label': t('next') }, pi, '›'); rr.disabled = PVI >= ps.length - 1;
+        l.addEventListener('click', () => { if (PVI > 0) { PVI--; renderPreview(r, list); } });
+        rr.addEventListener('click', () => { if (PVI < ps.length - 1) { PVI++; renderPreview(r, list); } });
+        el('span', { class: 'pc' }, pi, t('ph.n', PVI + 1, ps.length));
+        ps.forEach((q, k) => { if (k !== PVI) bigUrl(q).catch(() => {}); });
+      }
+    }
+    const info = el('div', { class: 'pinfo' }, box);
+    el('h3', null, info, r.id || '–');
+    el('div', { class: 'ps' }, info, [r.hole, fmt2(r.from) + '–' + fmt2(r.to) + ' ' + t('u.m') + (r.len != null ? ' (' + fmt2(r.len) + ' ' + t('u.m') + ')' : '')].filter(Boolean).join(' · '));
+    const dl = el('dl', null, info);
+    const row = (k, v) => { if (v == null || v === '') return; el('dt', null, dl, t(k)); el('dd', null, dl, v); };
+    row('col.unit', r.unit ? unitLbl(r.unit) + (r.zone === '1' ? ' · ' + t('z.1') : '') : null);
+    row('col.rock', (rockOf(r) || {}).label);
+    row('col.str', r.str ? strLbl(r.str) : null);
+    row('col.wth', r.wth ? wthLbl(r.wth) : null);
+    row('col.cond', r.cond ? lbl('_condition', r.cond) + (r.condOther ? ' · ' + r.condOther : '') : null);
+    row('col.cooler', r.cooler);
+    row('col.date', r.date ? fmtDate(r.date) : null);
+    row('col.note', r.note);
+    const iss = SISS && SISS.get(r.oid);
+    if (iss && iss.length) el('div', { class: 'adm', style: 'margin-top:8px;color:#b4232a;font-size:12.5px' }, info, '! ' + iss.join(' · '));
+    const act = el('div', { class: 'pact' }, info);
+    if (ps.length) { const b = el('button', { type: 'button' }, act, t('s.zoom')); b.addEventListener('click', zoom); }
+    const u = editUrl(r); if (u) el('a', { href: u, target: '_blank', rel: 'noopener', class: 'editl adm' }, act, t('edit'));
+    el('div', { class: 'phint' }, info, t('s.keys'));
+    // Дараагийн дээжийн зургийг урьдчилан ачаална
+    const i = list.indexOf(r); [list[i + 1], list[i - 1]].forEach((x) => { const q = x && (ATT.get(x.oid) || [])[0]; if (q) bigUrl(q).catch(() => {}); });
   }
 
   /* ---------------- 4. Сав ---------------- */
@@ -980,7 +1060,7 @@
     $('expBtn').addEventListener('click', openExport); $('expBtnTop').addEventListener('click', openExport);
     $('expClose').addEventListener('click', () => $('expDlg').close()); $('expCancel').addEventListener('click', () => $('expDlg').close()); $('expGo').addEventListener('click', runExport);
     $('photoClose').addEventListener('click', () => $('photoDlg').close());
-    document.querySelectorAll('#phSize button').forEach((b) => b.addEventListener('click', () => { PHSZ = b.dataset.sz; store.set('rs_phsz', PHSZ); renderSamples(); }));
+    if (WIDE_MQ.addEventListener) WIDE_MQ.addEventListener('change', () => { if (TAB === 'samples' && RECS.length) renderSamples(); });
     $('photoPrev').addEventListener('click', () => { if (PV.i > 0) { PV.i--; showPhoto(); } });
     $('photoNext').addEventListener('click', () => { if (PV.i < PV.items.length - 1) { PV.i++; showPhoto(); } });
     $('photoDlg').addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') $('photoPrev').click(); if (e.key === 'ArrowRight') $('photoNext').click(); });
