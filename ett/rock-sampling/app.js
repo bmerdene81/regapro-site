@@ -43,7 +43,7 @@
       'hd.who': 'Бүртгэсэн: {0}', 'hd.pick': 'Цооног сонгоно уу',
       's.title': 'Дээжийн жагсаалт', 's.search': 'Дээж, цооног, сав, тэмдэглэлээр хайх', 's.count': '{0} дээж', 's.page': '{0}–{1} / {2}', 'prev': '‹ Өмнөх', 'next': 'Дараах ›',
       'k.title': 'Сав (cooler) тус бүр', 'k.hint': 'Дээж бүр аль саванд хийгдсэн — цооног, сав тус бүрийн дээжийн тоо, гүний болон огнооны хүрээ.', 'k.sub': '{0} сав · {1} цооног', 'k.badName': 'нэр буруу',
-      'edit': 'Засах ↗', 'photo': 'Зураг', 'ph.loading': 'Ачаалж байна…', 'ph.err': 'Зураг ачаалагдсангүй', 'ph.open': 'Бүтэн хэмжээгээр татах', 's.pick': 'Жагсаалтаас дээж сонгоно уу', 's.noPhotoShort': 'зураггүй', 'col.unitRock': 'Хэсэг · чулуулаг', 's.noPhoto': 'Энэ дээжид зураг хавсаргаагүй', 's.zoom': 'Томруулж харах', 's.keys': '↑ ↓ товчоор дараагийн дээж рүү шилжинэ', 'ph.n': '{0} / {1}', 'ph.none': '–',
+      'edit': 'Засах ↗', 'photo': 'Зураг', 'ph.loading': 'Ачаалж байна…', 'ph.err': 'Зураг ачаалагдсангүй', 'ph.open': 'Бүтэн хэмжээгээр татах', 's.pick': 'Жагсаалтаас дээж сонгоно уу', 's.noPhotoShort': 'зураггүй', 'col.unitRock': 'Хэсэг · чулуулаг', 's.noPhoto': 'Энэ дээжид зураг хавсаргаагүй', 's.zoom': 'Бүтэн дэлгэцээр', 's.keys': 'Жагсаалт дээр ↑ ↓ товчоор дараагийн дээж рүү шилжинэ', 'z.in': 'Томруулах (+)', 'z.out': 'Жижигрүүлэх (−)', 'z.fit': 'Анхны хэмжээ (0)', 'z.hint': 'Хулганы дугуйгаар томруулж, чирж зөөнө · 2 дарвал томорно', 'ph.n': '{0} / {1}', 'ph.none': '–',
       'dq.total': 'Нийт асуудал', 'dq.ok': 'Асуудал илрээгүй', 'sev.critical': 'Ноцтой', 'sev.serious': 'Чухал', 'sev.warning': 'Анхааруулга', 'sev.info': 'Мэдээлэл',
       'dq.interval': 'Гүний интервал буруу (хүртэл ≤ эхлэх)', 'dq.interval.w': 'Дээжийн «To» гүн «From»-оос их байх ёстой.',
       'dq.dup': 'Давхардсан дээжийн дугаар', 'dq.dup.w': 'Нэг дугаар хоёр ба түүнээс олон удаа бүртгэгдсэн.',
@@ -86,7 +86,7 @@
       'hd.who': 'Logged by: {0}', 'hd.pick': 'Pick a hole',
       's.title': 'Sample list', 's.search': 'Search sample, hole, cooler, note', 's.count': '{0} samples', 's.page': '{0}–{1} of {2}', 'prev': '‹ Previous', 'next': 'Next ›',
       'k.title': 'By cooler', 'k.hint': 'Which cooler each sample went into — samples, depth and date range per hole and cooler.', 'k.sub': '{0} coolers · {1} holes', 'k.badName': 'bad name',
-      'edit': 'Edit ↗', 'photo': 'Photo', 'ph.loading': 'Loading…', 'ph.err': 'Photo did not load', 'ph.open': 'Download full size', 's.pick': 'Select a sample in the list', 's.noPhotoShort': 'no photo', 'col.unitRock': 'Unit · rock', 's.noPhoto': 'No photo attached to this sample', 's.zoom': 'View larger', 's.keys': 'Use ↑ ↓ to move to the next sample', 'ph.n': '{0} of {1}', 'ph.none': '–',
+      'edit': 'Edit ↗', 'photo': 'Photo', 'ph.loading': 'Loading…', 'ph.err': 'Photo did not load', 'ph.open': 'Download full size', 's.pick': 'Select a sample in the list', 's.noPhotoShort': 'no photo', 'col.unitRock': 'Unit · rock', 's.noPhoto': 'No photo attached to this sample', 's.zoom': 'Full screen', 's.keys': 'Use ↑ ↓ in the list to move to the next sample', 'z.in': 'Zoom in (+)', 'z.out': 'Zoom out (−)', 'z.fit': 'Fit (0)', 'z.hint': 'Scroll to zoom, drag to pan · double-click to zoom', 'ph.n': '{0} of {1}', 'ph.none': '–',
       'dq.total': 'Total issues', 'dq.ok': 'No issues found', 'sev.critical': 'Critical', 'sev.serious': 'Serious', 'sev.warning': 'Warning', 'sev.info': 'Info',
       'dq.interval': 'Invalid depth interval (To ≤ From)', 'dq.interval.w': 'A sample’s To depth must be greater than its From depth.',
       'dq.dup': 'Duplicate sample ID', 'dq.dup.w': 'The same ID was logged more than once.',
@@ -747,7 +747,7 @@
   ];
   // Өргөн дэлгэцэнд бүтэн байдал, тэмдэглэлийг баруун талын хэсэгт харуулж, жагсаалтыг нарийсгана
   // Өргөн дэлгэцэнд: хэсэг+чулуулаг нэг нүдэнд, бүтэн байдал, тэмдэглэл, зураг, засах — баруун талын хэсэгт
-  const sampleCols = () => WIDE_MQ.matches ? SCOLS.filter((x) => !['rock', 'cond', 'note', 'photo', 'edit'].includes(x.k)) : SCOLS;
+  const sampleCols = () => WIDE_MQ.matches ? SCOLS.filter((x) => ['id', 'from', 'unit'].includes(x.k)) : SCOLS;
   function sampleRows() {
     const q = SS.q.trim().toLowerCase();
     let rows = q ? FREC.filter((r) => [r.id, r.hole, r.cooler, r.note, r.condOther].join(' ').toLowerCase().includes(q)) : FREC.slice();
@@ -777,7 +777,7 @@
     const body = el('tbody', null, tb);
     const CELL = {
       date: (tr, r) => el('td', { style: 'white-space:nowrap' }, tr, fmtDateAuto(r.date)),
-      id: (tr, r) => { const tdi = el('td', { class: 'id' }, tr, r.id || '–'); if (issues.has(r.oid)) el('span', { class: 'flag adm', title: issues.get(r.oid).join(' · ') }, tdi, '!'); if (!r.id || !r.id.toUpperCase().startsWith(r.hole.toUpperCase())) el('span', { class: 'sub' }, tdi, r.hole); if (wide && ATT_DONE && !ATT_MISS.has(r.oid) && !(ATT.get(r.oid) || []).length) el('span', { class: 'sub nophoto' }, tdi, t('s.noPhotoShort')); },
+      id: (tr, r) => { const tdi = el('td', { class: 'id' }, tr, r.id || '–'); if (issues.has(r.oid)) el('span', { class: 'flag adm', title: issues.get(r.oid).join(' · ') }, tdi, '!'); if (!r.id || !r.id.toUpperCase().startsWith(r.hole.toUpperCase())) el('span', { class: 'sub' }, tdi, r.hole); if (wide) el('span', { class: 'sub dc' }, tdi, [fmtDateAuto(r.date), r.coolerOk ? '№ ' + r.coolerNo : r.cooler].filter((x) => x && x !== '–').join(' · ')); if (wide && ATT_DONE && !ATT_MISS.has(r.oid) && !(ATT.get(r.oid) || []).length) el('span', { class: 'sub nophoto' }, tdi, t('s.noPhotoShort')); },
       from: (tr, r) => { const td = el('td', { class: 'num' }, tr, fmt2(r.from) + '–' + fmt2(r.to)); el('span', { class: 'sub' }, td, fmt2(r.len) + ' ' + t('u.m')); },
       unit: (tr, r) => { const td = unitCell(tr, r, true); if (wide) { const rk = (rockOf(r) || {}).label; if (rk) el('span', { class: 'sub rk' }, td, rk); } },
       rock: (tr, r) => el('td', null, tr, (rockOf(r) || { label: '–' }).label),
@@ -827,6 +827,48 @@
     renderPreview(r, list);
   }
   const bigUrl = (p) => blobUrl(thumbUrl(p, 1280)).catch(() => blobUrl(p.url));
+  // Зургийг байранд нь томруулах: хулганы дугуй, чирэх, 2 дарах, хоёр хуруугаар чимхэх, +/−/0 товч
+  function zoomer(box, img, lab, onHi) {
+    let z = 1, x = 0, y = 0, fw = 1, fh = 1, cw = 1, ch = 1;
+    const fit = () => { cw = box.clientWidth; ch = box.clientHeight; const nw = img.naturalWidth || 1, nh = img.naturalHeight || 1, k = Math.min(cw / nw, ch / nh); fw = nw * k; fh = nh * k; img.style.width = fw + 'px'; img.style.height = fh + 'px'; };
+    const apply = () => {
+      const w = fw * z, h = fh * z;
+      x = w <= cw ? (cw - w) / 2 : Math.min(0, Math.max(cw - w, x));
+      y = h <= ch ? (ch - h) / 2 : Math.min(0, Math.max(ch - h, y));
+      img.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + z + ')';
+      box.classList.toggle('zoomed', z > 1.001); if (lab) lab.textContent = Math.round(z * 100) + '%';
+      if (z > 1.3 && onHi) { const f = onHi; onHi = null; f(); }
+    };
+    const at = (nz, cx, cy) => { nz = Math.max(1, Math.min(12, nz)); x = cx - (cx - x) * (nz / z); y = cy - (cy - y) * (nz / z); z = nz; apply(); };
+    const reset = () => { fit(); z = 1; apply(); };
+    const pos = (e) => { const b = box.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+    reset();
+    box.addEventListener('wheel', (e) => { e.preventDefault(); const [cx, cy] = pos(e); at(z * Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0018)), cx, cy); }, { passive: false });
+    const pts = new Map(); let pinch = null, moved = 0;
+    box.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      box.setPointerCapture(e.pointerId); pts.set(e.pointerId, pos(e)); moved = 0;
+      if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, z }; }
+      box.classList.add('drag');
+    });
+    box.addEventListener('pointermove', (e) => {
+      if (!pts.has(e.pointerId)) return;
+      const prev = pts.get(e.pointerId), cur = pos(e); pts.set(e.pointerId, cur);
+      if (pts.size === 2 && pinch) { const [a, b] = [...pts.values()]; at(pinch.z * (Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); moved += 10; return; }
+      const dx = cur[0] - prev[0], dy = cur[1] - prev[1]; moved += Math.abs(dx) + Math.abs(dy);
+      if (z > 1.001) { x += dx; y += dy; apply(); }
+    });
+    const up = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) box.classList.remove('drag'); };
+    box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+    box.addEventListener('dblclick', (e) => { if (e.target.closest('button')) return; const [cx, cy] = pos(e); if (z > 1.05) reset(); else at(2.5, cx, cy); });
+    box.addEventListener('keydown', (e) => {
+      if (e.key === '+' || e.key === '=') { e.preventDefault(); at(z * 1.5, cw / 2, ch / 2); }
+      else if (e.key === '-' || e.key === '_') { e.preventDefault(); at(z / 1.5, cw / 2, ch / 2); }
+      else if (e.key === '0') { e.preventDefault(); reset(); }
+    });
+    if (window.ResizeObserver) { let lw = cw, lh = ch; new ResizeObserver(() => { if (box.clientWidth !== lw || box.clientHeight !== lh) { lw = box.clientWidth; lh = box.clientHeight; reset(); } }).observe(box); }
+    return { by: (k) => at(z * k, cw / 2, ch / 2), reset };
+  }
   // Баруун талын хэсэг: сонгосон дээжийн том зураг, мэдээлэл
   function renderPreview(r, list) {
     const box = $('sampPv'); if (!box) return;
@@ -834,15 +876,30 @@
     if (!r) { box.classList.add('empty'); box.textContent = t('s.pick'); return; }
     const ps = ATT.get(r.oid) || [];
     if (PVI >= ps.length) PVI = 0;
-    const pi = el('div', { class: 'pimg' }, box);
+    const pi = el('div', { class: 'pimg', tabindex: ps.length ? 0 : null }, box);
     const want = r.oid + ':' + PVI; box.dataset.want = want;
     const zoom = () => { const items = []; list.forEach((x) => (ATT.get(x.oid) || []).forEach((q) => items.push({ p: q, r: x }))); openPhotos(items, Math.max(0, items.findIndex((it) => it.r === r && it.p === ps[PVI]))); };
     if (!ps.length) el('div', { class: 'ph' }, pi, ATT_DONE && !ATT_MISS.has(r.oid) ? t('s.noPhoto') : (ATT_MISS.has(r.oid) ? t('ph.err') : t('ph.loading')));
     else {
-      pi.title = t('s.zoom');
       const ph = el('div', { class: 'ph' }, pi, t('ph.loading'));
-      bigUrl(ps[PVI]).then((u) => { if (box.dataset.want !== want) return; ph.remove(); pi.insertBefore(el('img', { alt: r.id, src: u }), pi.firstChild); }).catch(() => { if (box.dataset.want === want) ph.textContent = t('ph.err'); });
-      pi.addEventListener('click', (e) => { if (!e.target.closest('.pn')) zoom(); });
+      const zc = el('div', { class: 'zc' }, pi);
+      const zOut = el('button', { type: 'button', title: t('z.out'), 'aria-label': t('z.out') }, zc, '−');
+      const zLab = el('button', { type: 'button', class: 'zl', title: t('z.fit'), 'aria-label': t('z.fit') }, zc, '100%');
+      const zIn = el('button', { type: 'button', title: t('z.in'), 'aria-label': t('z.in') }, zc, '+');
+      const zFull = el('button', { type: 'button', title: t('s.zoom'), 'aria-label': t('s.zoom') }, zc, '⤢');
+      const p = ps[PVI];
+      bigUrl(p).then((u) => {
+        if (box.dataset.want !== want) return;
+        const img = el('img', { alt: r.id, draggable: 'false' });
+        img.onload = () => {
+          if (box.dataset.want !== want) return; ph.remove();
+          const zv = zoomer(pi, img, zLab, () => blobUrl(p.url).then((full) => { if (box.dataset.want === want && full !== img.src) img.src = full; }).catch(() => {}));
+          zIn.onclick = () => zv.by(1.5); zOut.onclick = () => zv.by(1 / 1.5); zLab.onclick = () => zv.reset();
+        };
+        img.onerror = () => { if (box.dataset.want === want) ph.textContent = t('ph.err'); };
+        img.src = u; pi.insertBefore(img, pi.firstChild);
+      }).catch(() => { if (box.dataset.want === want) ph.textContent = t('ph.err'); });
+      zFull.onclick = zoom;
       if (ps.length > 1) {
         const l = el('button', { type: 'button', class: 'pn l', 'aria-label': t('prev') }, pi, '‹'); l.disabled = PVI <= 0;
         const rr = el('button', { type: 'button', class: 'pn r', 'aria-label': t('next') }, pi, '›'); rr.disabled = PVI >= ps.length - 1;
@@ -864,11 +921,12 @@
     row('col.cond', r.cond ? lbl('_condition', r.cond) + (r.condOther ? ' · ' + r.condOther : '') : null);
     row('col.cooler', r.cooler);
     row('col.date', r.date ? fmtDate(r.date) : null);
-    row('col.note', r.note);
+    if (r.note) el('p', { class: 'pnote' }, info, r.note);
     const iss = SISS && SISS.get(r.oid);
     if (iss && iss.length) el('div', { class: 'adm', style: 'margin-top:8px;color:#b4232a;font-size:12.5px' }, info, '! ' + iss.join(' · '));
     const act = el('div', { class: 'pact' }, info);
     if (ps.length) { const b = el('button', { type: 'button' }, act, t('s.zoom')); b.addEventListener('click', zoom); }
+    if (ps.length) el('span', { class: 'phint' }, act, t('z.hint'));
     const u = editUrl(r); if (u) el('a', { href: u, target: '_blank', rel: 'noopener', class: 'editl adm' }, act, t('edit'));
     el('div', { class: 'phint' }, info, t('s.keys'));
     // Дараагийн дээжийн зургийг урьдчилан ачаална

@@ -54,32 +54,41 @@ body:not(.is-admin) .adm{display:none !important}
 .editl{white-space:nowrap}
 .hint{font-size:12.5px;color:var(--ink-2);margin:0 0 8px}
 @media (max-width:1180px){.row-3{grid-template-columns:minmax(0,1fr)}.hdet{grid-template-columns:minmax(0,1fr)}}
-/* Дээжийн жагсаалт: зүүнд жагсаалт, баруунд сонгосон дээжийн том зураг */
-.splist{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,42%);gap:16px;align-items:start}
+/* Дээжийн жагсаалт: зүүнд жагсаалт, баруунд сонгосон дээжийн том зураг (дэлгэцийн тал орчим) */
+.splist{display:grid;grid-template-columns:minmax(420px,1fr) min(50vw,calc(100% - 436px));gap:16px;align-items:start}
 .spl{min-width:0}
 #sampTbl{max-height:max(560px,calc(100vh - 250px))}
 .stbl tbody tr{cursor:pointer}
 .stbl tbody tr.sel td{background:#e8f2e8!important}
 .stbl tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 #2e7d32}
-.stbl .thumb.sm{width:42px;height:32px;cursor:pointer}
-.spv{position:sticky;top:12px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
-.spv .pimg{position:relative;background:#0f1a22;display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;max-height:calc(100vh - 300px);min-height:240px;cursor:zoom-in}
 .stbl td .sub.rk{display:block;color:var(--ink-2);font-size:12px;font-weight:400;margin-top:2px}
 .stbl td .sub.nophoto{display:block;color:#b26a00;font-size:11.5px;font-weight:500}
-.spv .pimg img{max-width:100%;max-height:100%;object-fit:contain;display:block}
-.spv .pimg .ph{color:#9fb0bd;font-size:13px;text-align:center;padding:20px}
-.spv .pimg .pn{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#0c2839;font-size:22px;line-height:34px;cursor:pointer}
+.stbl td .sub.dc{display:block;color:var(--ink-3);font-size:11.5px;font-weight:400;margin-top:2px}
+.spv{position:sticky;top:10px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.spv .pimg{position:relative;overflow:hidden;background:#0f1a22;height:max(340px,calc(100vh - 420px));cursor:zoom-in;touch-action:none;user-select:none;outline:none}
+.spv .pimg:focus-visible{box-shadow:inset 0 0 0 2px #7fb3d5}
+.spv .pimg.zoomed{cursor:grab}.spv .pimg.zoomed.drag{cursor:grabbing}
+.spv .pimg img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;max-height:none;will-change:transform;pointer-events:none}
+.spv .pimg .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9fb0bd;font-size:13px;text-align:center;padding:20px}
+.spv .pimg .zc{position:absolute;top:10px;right:10px;display:flex;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.92);box-shadow:0 1px 4px rgba(0,0,0,.25);z-index:2}
+.spv .pimg .zc button{border:0;background:transparent;min-width:34px;height:32px;padding:0 8px;font:600 15px/1 var(--font);color:#0c2839;cursor:pointer}
+.spv .pimg .zc button+button{border-left:1px solid #d6dde3}
+.spv .pimg .zc .zl{font-size:12px;min-width:52px;font-variant-numeric:tabular-nums}
+.spv .pimg .zc button:hover{background:#eef3f6}
+.spv .pimg .pn{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#0c2839;font-size:22px;line-height:36px;cursor:pointer;z-index:2}
 .spv .pimg .pn:disabled{opacity:.3;cursor:default}
 .spv .pimg .pn.l{left:10px}.spv .pimg .pn.r{right:10px}
-.spv .pimg .pc{position:absolute;left:10px;bottom:10px;background:rgba(8,28,41,.78);color:#fff;font-size:12px;border-radius:6px;padding:2px 8px}
-.spv .pinfo{padding:12px 14px 14px}
+.spv .pimg .pc{position:absolute;left:10px;bottom:10px;background:rgba(8,28,41,.78);color:#fff;font-size:12px;border-radius:6px;padding:2px 8px;z-index:2}
+.spv .pinfo{padding:10px 14px 12px}
 .spv .pinfo h3{margin:0;font:700 16px/1.3 var(--font);color:var(--ink)}
 .spv .pinfo .ps{color:var(--ink-2);font-size:13px;margin-top:2px}
-.spv dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:10px 0 0;font-size:13px}
+.spv dl{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:4px 14px;margin:8px 0 0;font-size:13px}
 .spv dt{color:var(--ink-3)}.spv dd{margin:0;color:var(--ink)}
-.spv .pact{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.spv .pnote{margin:8px 0 0;font-size:13px;color:var(--ink);background:#f6f8fa;border-radius:6px;padding:6px 9px}
+.spv .pact{display:flex;gap:12px;align-items:center;margin-top:10px;flex-wrap:wrap}
 .spv .pact button{border:1px solid #cfd8e0;background:#fff;border-radius:8px;min-height:32px;padding:3px 12px;font:inherit;font-size:13px;cursor:pointer}
-.spv .phint{font-size:11.5px;color:var(--ink-3);margin-top:8px}
+.spv .phint{font-size:11.5px;color:var(--ink-3)}
+.spv .pinfo > .phint{margin-top:6px}
 .spv.empty{padding:40px 16px;text-align:center;color:var(--ink-3);font-size:13px}
 @media (max-width:1100px){.splist{grid-template-columns:1fr}.spv{display:none}}
 @media print{.spv{display:none}.splist{grid-template-columns:1fr}}
@@ -266,7 +275,7 @@ body:not(.is-admin) .adm{display:none !important}
 
 <script src="../shared/tools.js?v=20261129d"></script>
 <script src="../shared/ett.js?v=20261129a"></script>
-<script src="app.js?v=20261129f"></script>
+<script src="app.js?v=20261129g"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'rock-sampling', base: '../' }); RS.boot();</script>
 </body>
