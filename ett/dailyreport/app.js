@@ -1486,11 +1486,11 @@
       const iss = issues.get(r.oid);
       if (iss) {
         const worst = SEV_ORDER.find((s) => iss.some((x) => x.sev === s));
-        const sp = el('span', { class: 'issue', tabindex: 0, role: 'img', 'aria-label': t('r.issues') + ': ' + iss.map((x) => x.text).join('; '), title: iss.map((x) => x.text).join('\n') }, atd);
+        const sp = el('span', { class: 'issue adm', tabindex: 0, role: 'img', 'aria-label': t('r.issues') + ': ' + iss.map((x) => x.text).join('; '), title: iss.map((x) => x.text).join('\n') }, atd);
         sevIcon(sp, worst);
         bindTip(sp, (T) => { tipHead(T, t('r.issues')); iss.forEach((x) => { const row = el('div', { class: 'tr' }, T); sevIcon(row, x.sev); el('span', null, row, x.text); }); });
       }
-      el('a', { href: editUrl(r.oid), target: '_blank', rel: 'noopener', class: 'editl' }, atd, t('edit'));
+      el('a', { href: editUrl(r.oid), target: '_blank', rel: 'noopener', class: 'editl adm' }, atd, t('edit'));
     });
   }
   function recReportTable() {
@@ -1767,7 +1767,7 @@
         blocks.push(Object.assign({ type: 'table' }, pm.shift), Object.assign({ type: 'table' }, pm.down));
         M.sections.push({ key: 'prod', title: t('exp.s.prod'), blocks });
       }
-      if (sel.dq) { const dq = dqTable(); M.sections.push({ key: 'dq', title: t('exp.s.dq'), blocks: dq.rows.length ? [Object.assign({ type: 'table' }, dq)] : [{ type: 'text', text: t('dq.ok') }] }); }
+      if (sel.dq && ADMIN) { const dq = dqTable(); M.sections.push({ key: 'dq', title: t('exp.s.dq'), blocks: dq.rows.length ? [Object.assign({ type: 'table' }, dq)] : [{ type: 'text', text: t('dq.ok') }] }); }
       if (sel.photos) { const ph = await exportPhotos(); M.sections.push({ key: 'photos', title: t('exp.s.photos'), blocks: [{ type: 'photos', day: ph.day, items: ph.items }] }); }
       M.records = recordsTable();
       // Хэлний текстүүдийг энэ хэлээр нь хадгална (бүтээх үед LANG сэргээгдсэн байна)
@@ -2059,7 +2059,7 @@
     const saved = store.get('exp_secs', null);
     const box = $('expSecs'); box.innerHTML = '';
     EXP_SECS.forEach((k) => {
-      const lab = el('label', { class: 'chk' }, box);
+      const lab = el('label', { class: 'chk' + (k === 'dq' ? ' adm' : '') }, box);
       const cb = el('input', { type: 'checkbox', value: k }, lab);
       cb.checked = saved ? saved.includes(k) : k !== 'photos';
       el('span', null, lab, t('exp.s.' + k));
@@ -2172,8 +2172,17 @@
     compute(); renderFilters(); renderHeader(); renderTab();
   }
   // Хуучин #recs холбоос → Өдрийн тойм (хүснэгт графикийн доор шилжсэн)
-  function tabFromHash() { const h = (location.hash || '').replace('#', ''); if (h === 'recs') return 'overview'; return ['overview', 'holes', 'prod', 'dq'].includes(h) ? h : null; }
+  function tabFromHash() { const h = (location.hash || '').replace('#', ''); if (h === 'recs') return 'overview'; return ['overview', 'holes', 'prod', 'dq'].includes(h) ? guardTab(h) : null; }
+  // Эрх: «Өгөгдлийн чанар» таб, «Засах» товч зөвхөн байгууллагын Administrator-т харагдана (body.is-admin)
+  let ADMIN = false, WANT_DQ = false;
+  function guardTab(name) { if (name === 'dq' && !ADMIN) { WANT_DQ = true; return 'overview'; } WANT_DQ = false; return name; }
+  function setAdmin(v) {
+    ADMIN = !!v; document.body.classList.toggle('is-admin', ADMIN);
+    if (ADMIN && WANT_DQ && RECS.length) { setTab('dq'); return; }
+    if (!ADMIN && TAB === 'dq') setTab('overview');
+  }
   function setTab(name) {
+    name = guardTab(name);
     TAB = name;
     document.querySelectorAll('.tabs [role=tab]').forEach((b) => b.setAttribute('aria-selected', String(b.id === 't-' + name)));
     document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('on', p.id === 'p-' + name));
@@ -2327,7 +2336,7 @@
       };
       if (fx.rock) ROCK = fx.rock; else ROCK_ERR = true;
       USER = fx.user || ''; if (USER) { $('userBtn').hidden = false; $('userBtn').textContent = USER + ' · ' + t('signout'); }
-      ingest(fx.daily); setPreset(String(CONFIG.defaultDays)); afterLoad();
+      ingest(fx.daily); setPreset(String(CONFIG.defaultDays)); afterLoad(); setAdmin(fx.admin !== false);
       loadAttachments().then(() => renderTab());
       return;
     }
@@ -2348,6 +2357,7 @@
           USER = (p.user && (p.user.fullName || p.user.username)) || '';
           const ub = $('userBtn'); ub.hidden = !USER; ub.textContent = USER + ' · ' + t('signout');
           ub.onclick = () => { esriId.destroyCredentials(); location.reload(); };
+          setAdmin(!!(p.user && p.user.role === 'org_admin'));
         }).catch(() => { /* хэрэглэгчийн нэр заавал биш */ });
         loadData(false);
       };

@@ -12,6 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/ett.css?v=20261127c">
 <style>
+/* Administrator-т л харагдах хэсэг */
+body:not(.is-admin) .adm{display:none !important}
 :root{
   --navy-900:#081C29;--navy-800:#0C2839;--navy-700:#12344A;--navy-600:#1B4560;
   --green-700:#2E8B33;--green-500:#57A93A;
@@ -337,7 +339,7 @@ dialog#expDlg::backdrop{background:rgba(8,28,41,.5)}
   <button role="tab" id="t-overview" aria-controls="p-overview" aria-selected="true" data-i18n="tab.overview">Өдрийн тойм</button>
   <button role="tab" id="t-holes" aria-controls="p-holes" aria-selected="false" data-i18n="tab.holes">Цооногийн явц</button>
   <button role="tab" id="t-prod" aria-controls="p-prod" aria-selected="false" data-i18n="tab.prod">Бүтээмж</button>
-  <button role="tab" id="t-dq" aria-controls="p-dq" aria-selected="false" data-i18n="tab.dq">Өгөгдлийн чанар</button>
+  <button role="tab" id="t-dq" class="adm" aria-controls="p-dq" aria-selected="false" data-i18n="tab.dq">Өгөгдлийн чанар</button>
   <button class="btn fbtn" type="button" id="filterToggle" aria-expanded="false" data-i18n="filters">Шүүлтүүр</button>
 </nav>
 
@@ -474,7 +476,7 @@ dialog#expDlg::backdrop{background:rgba(8,28,41,.5)}
     </section>
 
     <!-- 4. Өгөгдлийн чанар -->
-    <section class="panel" id="p-dq" role="tabpanel" aria-labelledby="t-dq">
+    <section class="panel adm" id="p-dq" role="tabpanel" aria-labelledby="t-dq">
       <div class="grid kpis" id="dqKpis"></div>
       <div class="card mt">
         <div class="hd"><h2 data-i18n="dq.checks">Шалгалтууд</h2><small style="color:var(--ink-2)" data-i18n="dq.scope">Сонгосон хугацаа, цооногт хамаарна. «Засах» нь маягтын бичлэгийг нээнэ.</small></div>
@@ -539,7 +541,7 @@ dialog#expDlg::backdrop{background:rgba(8,28,41,.5)}
 
 <script src="../shared/tools.js?v=20261128a"></script>
 <script src="../shared/ett.js?v=20261129a"></script>
-<script src="app.js?v=20261129b"></script>
+<script src="app.js?v=20261129c"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'dailyreport', base: '../' }); DR.boot();</script>
 </body>
