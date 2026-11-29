@@ -273,6 +273,8 @@
     }
     return all;
   }
+  // Лабын нэмэлт шинжилгээний тусдаа ажлын цооногууд — цооногийн жагсаалтад оруулахгүй (../shared/tools.js)
+  const LAB_ONLY = new Set((window.ETT_LAB_ONLY_HOLES || []).map((x) => String(x).trim().toUpperCase().replace(/-/g, '_')));
   function parseParent(a) {
     const ms = a.sample_date || a.CreationDate || null;
     const hole = (a.drillhole_id === 'other' ? a.drillhole_id_other : a.drillhole_id) || '';
@@ -303,7 +305,7 @@
   }
   function ingest(parents, samples) {
     PAR = new Map(parents.map(parseParent).map((p) => [p.gid, p]));
-    RECS = samples.map(parseSample).sort((a, b) => (a.hole.localeCompare(b.hole)) || ((a.from == null ? 1e9 : a.from) - (b.from == null ? 1e9 : b.from)) || (a.oid - b.oid));
+    RECS = samples.map(parseSample).filter((r) => !LAB_ONLY.has(r.hole.toUpperCase().replace(/\s+/g, '').replace(/-/g, '_'))).sort((a, b) => (a.hole.localeCompare(b.hole)) || ((a.from == null ? 1e9 : a.from) - (b.from == null ? 1e9 : b.from)) || (a.oid - b.oid));
     const ds = RECS.map((r) => r.date).filter(Boolean).sort();
     DATA_MIN = ds[0] || null; DATA_MAX = ds[ds.length - 1] || null;
     const hm = new Map(); RECS.forEach((r) => hm.set(r.hole, (hm.get(r.hole) || 0) + 1));
