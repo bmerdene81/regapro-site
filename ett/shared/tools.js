@@ -34,7 +34,7 @@ window.ETT_TOOLS = [
   { id: 'sample-log', path: 'sample-log/', status: 'ready', icon: 'log', legacy: 'Sample Log',
     mn: { name: 'Дээжийн бүртгэл', short: 'Дээжийн бүртгэл', desc: 'Цооног бүрийн лог багана (Lith, ZONE, Trigtek, GT дээж, PLT), дээжлэлтийн төлөвлөгөө ба гүйцэтгэл, газрын зураг. Word · Excel · PDF тайлан.', tabs: ['Тойм', 'Цооногийн бүртгэл', 'Дээжлэлтийн төлөвлөгөө', 'Өгөгдлийн чанар'] },
     en: { name: 'Sample log', short: 'Sample log', desc: 'Strater-style log columns (Lith, Zone, Trigtek, GT samples, PLT), sampling plan and progress, map for every hole. Word · Excel · PDF reports.', tabs: ['Overview', 'Hole register', 'Sampling plan', 'Data quality'] } },
-  { id: '3d', path: '3d/', status: 'planned', icon: 'cube', legacy: 'Drillhole 3D',
+  { id: '3d', path: '3d/', status: 'ready', icon: 'cube', legacy: 'Drillhole 3D',
     mn: { name: 'Цооногийн 3D орчин', short: '3D орчин', desc: 'Бүх цооног газрын гадаргатай хамт гурван хэмжээст орчинд: гүн, төлөв, лог багана, дээж.' },
     en: { name: 'Drillhole 3D', short: '3D', desc: 'All drillholes in 3D with the terrain: depth, status, log columns, samples.' } }
 ];
@@ -45,6 +45,7 @@ window.ETT_TOOLS = [
 window.ETT_LAB_ONLY_HOLES = ['WTSBH_26229', 'WTSBH_26238', 'WTSBH_26231'];
 
 window.ETT_NEWS = [
+  { date: '2026-11-29', tool: '3d', mn: 'Шинэ хэрэгсэл (туршилт): Цооногийн 3D орчин — газрын гадарга, бүх цооногийн гүн, төлөв', en: 'New tool (preview): Drillhole 3D — terrain, every hole with depth and status' },
   { date: '2026-11-29', tool: 'sample-log', mn: 'Дээжийн бүртгэлд лог баганууд: Lith, ZONE, Trigtek, GT дээж, PLT A/D, интервал бүрийн төлөвлөгөө ба гүйцэтгэл', en: 'Log columns in Sample log: Lith, Zone, Trigtek, GT samples, PLT A/D, plan vs done per interval' },
   { date: '2026-11-29', tool: 'sample-log', mn: 'Шинэ хэрэгсэл: цооног бүрийн дээжлэлтийн төлөвлөгөө, гүний гүйцэтгэл, газрын зураг, Word · Excel · PDF тайлан', en: 'New tool: sampling plan per hole, depth progress, map, Word · Excel · PDF reports' },
   { date: '2026-11-28', tool: 'rock-sampling', mn: 'Шинэ хэрэгсэл: цооногийн дээжийн багана, сав, зураг, 13 төрлийн шалгалт', en: 'New tool: hole sample column, coolers, photos, 13 data checks' },
