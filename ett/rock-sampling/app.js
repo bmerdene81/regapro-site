@@ -328,16 +328,30 @@
     } catch (e) { showError(t('err.load', (e && e.message) || e)); }
     finally { main.classList.remove('busy'); $('refreshBtn').disabled = false; }
   }
+  // Зургийн жагсаалт: 250-аар багцлан, 3 зэрэг; түр алдаа гарвал 2 удаа дахин оролдоно.
+  // Уншиж чадаагүй бичлэгийг ATT_MISS-д тэмдэглэж «зураггүй» гэж харуулахгүй.
+  const ATT_MISS = new Set();
   async function loadAttachments() {
-    const ids = RECS.map((r) => r.oid);
-    for (let i = 0; i < ids.length; i += 400) {
-      try {
-        const d = await API.get(CONFIG.svc + '/1/queryAttachments', { objectIds: ids.slice(i, i + 400).join(','), returnMetadata: false });
-        (d.attachmentGroups || []).forEach((g) => {
-          ATT.set(g.parentObjectId, (g.attachmentInfos || []).filter((a) => /^image\//i.test(a.contentType || 'image/')).map((a) => ({ id: a.id, name: a.name, url: CONFIG.svc + '/1/' + g.parentObjectId + '/attachments/' + a.id })));
-        });
-      } catch (e) { /* зураг заавал биш */ }
-    }
+    const ids = RECS.map((r) => r.oid), batches = [];
+    for (let i = 0; i < ids.length; i += 250) batches.push(ids.slice(i, i + 250));
+    const one = async (b) => {
+      for (let k = 0; k < 3; k++) {
+        try {
+          const d = await API.get(CONFIG.svc + '/1/queryAttachments', { objectIds: b.join(','), returnMetadata: false });
+          if (d && d.error) throw new Error(d.error.message || 'att');
+          const seen = new Set();
+          (d.attachmentGroups || []).forEach((g) => {
+            seen.add(g.parentObjectId);
+            ATT.set(g.parentObjectId, (g.attachmentInfos || []).filter((a) => /^image\//i.test(a.contentType || 'image/')).map((a) => ({ id: a.id, name: a.name, url: CONFIG.svc + '/1/' + g.parentObjectId + '/attachments/' + a.id })));
+          });
+          b.forEach((id) => { ATT_MISS.delete(id); if (!seen.has(id)) ATT.delete(id); });
+          return;
+        } catch (e) { await new Promise((r) => setTimeout(r, 700 * (k + 1))); }
+      }
+      b.forEach((id) => ATT_MISS.add(id));   /* зураг заавал биш */
+    };
+    let next = 0;
+    await Promise.all([0, 1, 2].map(async () => { while (next < batches.length) await one(batches[next++]); }));
   }
   function showError(msg) { const b = $('errbox'); b.textContent = msg || ''; b.style.display = msg ? 'block' : 'none'; if (msg) $('loading').style.display = 'none'; }
 
@@ -699,7 +713,7 @@
   function photoCell(tr, r, list, w) {
     const td = el('td', { class: 'photocell' }, tr);
     const ps = ATT.get(r.oid) || [];
-    if (!ps.length) { td.textContent = ATT_DONE ? '–' : '…'; return; }
+    if (!ps.length) { td.textContent = ATT_DONE && !ATT_MISS.has(r.oid) ? '–' : '…'; if (ATT_MISS.has(r.oid)) td.title = t('ph.err'); return; }
     const b = el('button', { class: 'thumb', type: 'button', 'aria-label': t('photo') + ' ' + r.id, title: ps.length > 1 ? t('ph.n', 1, ps.length) : null }, td);
     lazyImg(b, ps[0], w);
     if (ps.length > 1) el('span', { class: 'n' }, b, String(ps.length));
@@ -840,7 +854,7 @@
     const gaps = []; const seqH = new Map(); recs.forEach((r) => { if (r.seq != null) { if (!seqH.has(r.hole)) seqH.set(r.hole, []); seqH.get(r.hole).push(r); } });
     seqH.forEach((rs) => { rs.sort((a, b) => a.seq - b.seq); for (let i = 1; i < rs.length; i++) { const d = rs[i].seq - rs[i - 1].seq; if (d > 1) { rs[i].__gap = d === 2 ? String(rs[i - 1].seq + 1) : (rs[i - 1].seq + 1) + '–' + (rs[i].seq - 1); gaps.push(rs[i]); } } });
     add('seq', 'info', gaps, (r) => t('dq.missing', r.__gap));
-    if (ATT_DONE) add('photo', 'info', recs.filter((r) => !(ATT.get(r.oid) || []).length), () => '∅');
+    if (ATT_DONE) add('photo', 'info', recs.filter((r) => !(ATT.get(r.oid) || []).length && !ATT_MISS.has(r.oid)), () => '∅');
     add('mark', 'info', recs.filter((r) => r.mark !== 'Yes'), (r) => r.mark || '∅');
     return C;
   }
