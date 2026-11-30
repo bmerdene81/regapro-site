@@ -13,9 +13,9 @@ window.ETT_TOOLS = [
   { id: 'run-info', path: 'run-info/', status: 'ready', icon: 'run', legacy: 'Run Info',
     mn: { name: 'Run-ийн мэдээлэл', short: 'Run мэдээ', desc: 'Run бүрийн зураг, гүн, хэсэг, тэмдэглэгээ — цооног ба өдрөөр.' },
     en: { name: 'Run info', short: 'Run info', desc: 'Photos, depths, units and marks of every run — by hole and by day.' } },
-  { id: 'monitoring', path: 'monitoring/', status: 'planned', icon: 'pulse', legacy: 'Monitoring',
-    mn: { name: 'Мониторинг', short: 'Мониторинг', desc: 'Ажлын явцын хяналт.' },
-    en: { name: 'Monitoring', short: 'Monitoring', desc: 'Progress monitoring.' } },
+  { id: 'monitoring', path: 'monitoring/', status: 'ready', icon: 'pulse', legacy: 'Monitoring',
+    mn: { name: 'Мониторинг', short: 'Мониторинг', desc: 'Дээж хадгалалтын температур, байдлын хяналт.' },
+    en: { name: 'Monitoring', short: 'Monitoring', desc: 'Sample storage temperature and condition checks.' } },
   { id: 'transportation', path: 'transportation/', status: 'planned', icon: 'truck', legacy: 'Transportation',
     mn: { name: 'Дээж тээвэрлэлт', short: 'Тээвэр', desc: 'Лаборатори руу дээж тээвэрлэлт, хүлээлцэх.' },
     en: { name: 'Sample transport', short: 'Transport', desc: 'Sample shipments to the laboratory and hand-over.' } },
@@ -45,6 +45,7 @@ window.ETT_TOOLS = [
 window.ETT_LAB_ONLY_HOLES = ['WTSBH_26229', 'WTSBH_26238', 'WTSBH_26231'];
 
 window.ETT_NEWS = [
+  { date: '2026-11-30', tool: 'monitoring', mn: 'Шинэ хэрэгсэл: дээж хадгалалтын температур — байршил, сав бүрийн явц, хязгаараас гарсан хэмжилт, хяналтын хуанли, PDF · Word · Excel · CSV · PNG · SVG тайлан', en: 'New tool: sample storage temperature — trend per location and cooler, out-of-range readings, check calendar, PDF · Word · Excel · CSV · PNG · SVG reports' },
   { date: '2026-11-30', tool: 'run-info', mn: 'Шинэ хэрэгсэл: run бүрийн зураг, цооногийн run-ий багана ба тасалдал, өдөр тутмын бүртгэл, 12 төрлийн шалгалт', en: 'New tool: photos of every run, hole run column with gaps, daily record, 12 data checks' },
   { date: '2026-11-29', tool: '3d', mn: 'Шинэ хэрэгсэл (туршилт): Цооногийн 3D орчин — газрын гадарга, бүх цооногийн гүн, төлөв', en: 'New tool (preview): Drillhole 3D — terrain, every hole with depth and status' },
   { date: '2026-11-29', tool: 'sample-log', mn: 'Дээжийн бүртгэлд лог баганууд: Lith, ZONE, Trigtek, GT дээж, PLT A/D, интервал бүрийн төлөвлөгөө ба гүйцэтгэл', en: 'Log columns in Sample log: Lith, Zone, Trigtek, GT samples, PLT A/D, plan vs done per interval' },
