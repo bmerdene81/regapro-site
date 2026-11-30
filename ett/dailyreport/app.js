@@ -56,7 +56,7 @@
       'shift.day': 'Өдрийн ээлж', 'shift.night': 'Шөнийн ээлж', 'shift.unk': 'Ээлж бүртгээгүй',
       other: 'Бусад (дугааргүй)', 'plan.edit': 'Төлөвлөсөн гүн', exportCsv: 'CSV татах', print: 'Хэвлэх / PDF',
       loading: 'Өгөгдөл ачаалж байна…',
-      'c.shift': 'Өдөр тутмын өрөмдлөг, дээжлэлт', 'c.panelM': 'Өдөрт өрөмдсөн (м)', 'c.panelS': 'Өдөрт авсан дээж (ш)',
+      'c.shift': 'Өдөр тутмын өрөмдлөг, дээжлэлт', 'c.legMD': 'Өрөмдсөн · өдөр', 'c.legMN': 'Өрөмдсөн · шөнө', 'c.legSD': 'Дээж · өдөр', 'c.legSN': 'Дээж · шөнө', 'c.legUnk': 'Ээлж бүртгээгүй', 'c.pairNote': 'Өдөр бүр хос савх: зүүн тал — өрөмдсөн метр, баруун тал — авсан дээж; доод хэсэг өдрийн, дээд хэсэг шөнийн ээлж. Багана дээр дарж (эсвэл ← → товчоор) тухайн өдрийг тайлангийн өдөр болгоно.', 'c.panelM': 'Өдөрт өрөмдсөн (м)', 'c.panelS': 'Өдөрт авсан дээж (ш)',
       'tab.recs': 'Өдөр тутмын мэдээ', 'r.title': 'Өдөр тутмын мэдээ', 'r.search': 'Цооног эсвэл тэмдэглэлээр хайх', 'r.ships': 'Тээврийн мэдээг харуулах',
       'r.sub': '· {0} бичлэг', 'r.depth': 'Нийт гүн, м', 'r.m': 'Өдөрт өрөмдсөн, м', 'r.s': 'Өдөрт авсан дээж, ш', 'r.sent': 'Лаб илгээсэн, ш',
       'r.hDepth': 'Нийт гүн', 'r.hM': 'Өрөмдсөн', 'r.hS': 'Авсан дээж', 'r.hSent': 'Лаб илгээсэн', 'r.hTs': 'Нийт дээж', 'r.uM': 'м', 'r.uPcs': 'ш', 'r.uSplit': '{0} · өдөр / шөнө', 'r.gM': 'м өрөмдсөн', 'r.gS': 'ш дээж', 'r.gH': 'цооног', 'r.zero': 'Өрөмдлөггүй өдөр', 'r.legSort': 'Баганын нэр дээр дарж эрэмбэлнэ.',
@@ -154,7 +154,7 @@
       'shift.day': 'Day shift', 'shift.night': 'Night shift', 'shift.unk': 'Shift not recorded',
       other: 'Other (no hole ID)', 'plan.edit': 'Planned depths', exportCsv: 'Download CSV', print: 'Print / PDF',
       loading: 'Loading data…',
-      'c.shift': 'Daily drilling and sampling', 'c.panelM': 'Metres drilled per day', 'c.panelS': 'Samples taken per day',
+      'c.shift': 'Daily drilling and sampling', 'c.legMD': 'Drilled · day', 'c.legMN': 'Drilled · night', 'c.legSD': 'Samples · day', 'c.legSN': 'Samples · night', 'c.legUnk': 'Shift not recorded', 'c.pairNote': 'Each day is a pair of columns: left — metres drilled, right — samples taken; lower part day shift, upper part night shift. Click a column (or use ← →) to make that day the report day.', 'c.panelM': 'Metres drilled per day', 'c.panelS': 'Samples taken per day',
       'tab.recs': 'Daily reports', 'r.title': 'Daily reports', 'r.search': 'Search hole or note', 'r.ships': 'Show shipment reports',
       'r.sub': '· {0} records', 'r.depth': 'Total depth, m', 'r.m': 'Drilled that day, m', 'r.s': 'Samples that day', 'r.sent': 'Sent to lab',
       'r.hDepth': 'Total depth', 'r.hM': 'Drilled', 'r.hS': 'Samples', 'r.hSent': 'Sent to lab', 'r.hTs': 'Total samples', 'r.uM': 'm', 'r.uPcs': 'pcs', 'r.uSplit': '{0} · day / night', 'r.gM': 'm drilled', 'r.gS': 'samples', 'r.gH': 'holes', 'r.zero': 'No drilling', 'r.legSort': 'Click a column name to sort.',
@@ -751,6 +751,7 @@
   }
 
   let shiftFocus = -1;
+  const PAIR_C = { md: '#f8a36b', mn: '#c4501c', mu: '#f1d2bd', sd: '#86c9f0', sn: '#1d6fa8', su: '#cfe6f5' };
   function svgLegend(svg, items, x, y) {
     let cx = x; const maxX = (+svg.getAttribute('width') || 1e9) - 8;
     items.forEach((it) => {
@@ -770,18 +771,22 @@
     const host = hostArg || $('shiftChart'); host.innerHTML = '';
     const days = dateRange(F.from, F.to);
     if (!exp) $('shiftSub').textContent = t('c.days', days.length);
-    const leg = [{ color: COLORS.samp, label: t('c.panelS') }, { color: COLORS.metre, label: t('c.panelM'), line: true }];
+    const agg = (d, fn) => { const p = { day: 0, night: 0, unk: 0 }; dayRecs(d).forEach((r) => { const q = fn(r); p.day += q.day; p.night += q.night; p.unk += q.unk; }); p.tot = p.day + p.night + p.unk; return p; };
+    const mv = days.map((d) => agg(d, mParts)), sv = days.map((d) => agg(d, sParts));
+    const anyUnk = mv.some((v) => v.unk > 0) || sv.some((v) => v.unk > 0);
+    // Хос савх: зүүн — өрөмдсөн метр (улбар шар), баруун — авсан дээж (цэнхэр); өдөр цайвар, шөнө бараан
+    const leg = [].concat(F.day ? [{ color: PAIR_C.md, label: t('c.legMD') }] : [], F.night ? [{ color: PAIR_C.mn, label: t('c.legMN') }] : [],
+      F.day ? [{ color: PAIR_C.sd, label: t('c.legSD') }] : [], F.night ? [{ color: PAIR_C.sn, label: t('c.legSN') }] : [],
+      anyUnk ? [{ color: PAIR_C.mu, label: t('c.legUnk') }] : []);
     if (!exp) legend($('shiftLegend'), leg);
     if (!days.length) { el('div', { class: 'empty' }, host, t('noData')); return null; }
 
     const W = Math.max(300, host.clientWidth || 600), narrow = W < 520;
     const H = exp ? 360 : (narrow ? 260 : 320);
     const m = { l: 38, r: narrow ? 44 : 54, t: exp ? 34 : 14, b: 26 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
-    const agg = (d, fn) => { const p = { day: 0, night: 0, unk: 0 }; dayRecs(d).forEach((r) => { const q = fn(r); p.day += q.day; p.night += q.night; p.unk += q.unk; }); p.tot = p.day + p.night + p.unk; return p; };
-    const mv = days.map((d) => agg(d, mParts)), sv = days.map((d) => agg(d, sParts));
     const { top, ticks } = nice(Math.max(10, ...mv.map((v) => v.tot), ...sv.map((v) => v.tot)) * 1.08, narrow ? 4 : 5);
     const y = (v) => m.t + ph - (v / top) * ph;
-    const band = pw / days.length, bw = Math.min(20, Math.max(2, band * 0.62));
+    const band = pw / days.length, bw = Math.min(26, Math.max(3, band * 0.6)), hw = bw / 2;   // хос савхны өргөн; өдөр хоорондын зай = band − bw
     const cx = (i) => m.l + i * band + band / 2;
     const D = repDay();
     const sumM = mv.reduce((a, v) => a + v.tot, 0), sumS = sv.reduce((a, v) => a + v.tot, 0);
@@ -799,24 +804,27 @@
       S('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v === 0 ? cssVar('--axis') : cssVar('--grid'), 'stroke-width': 1, 'shape-rendering': 'crispEdges' }, svg);
       S('text', { x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#5b6670', style: 'font-variant-numeric:tabular-nums' }, svg, fmt(v, 0));
     });
-    // Дээж — багана
-    sv.forEach((v, i) => {
-      if (v.tot <= 0) return;
-      const h = Math.max(0.8, y(0) - y(v.tot));
-      S('path', { d: colPath(cx(i) - bw / 2, y(0) - h, bw, h, 4), fill: COLORS.samp }, svg);
+    // Хос савх: зүүн хагас — метр, баруун хагас — дээж (завсаргүй наалдсан); доороос: өдөр, шөнө, бүртгээгүй
+    const half = (x, p, cols, side) => {
+      let base = y(0); const segs = [['day', cols[0]], ['night', cols[1]], ['unk', cols[2]]].filter(([k]) => p[k] > 0);
+      segs.forEach(([k, c], j) => {
+        const h = Math.max(0.8, y(0) - y(p[k])), g = j ? 1 : 0, t0 = base - h + g, last = j === segs.length - 1, R = Math.min(3, hw / 2, h);
+        const rl = last && side === 'L' ? R : 0, rr = last && side === 'R' ? R : 0;
+        S('path', { d: `M${x},${base}V${t0 + rl}Q${x},${t0} ${x + rl},${t0}H${x + hw - rr}Q${x + hw},${t0} ${x + hw},${t0 + rr}V${base}Z`, fill: c }, svg);
+        base -= h;
+      });
+    };
+    days.forEach((d, i) => {
+      half(cx(i) - hw, mv[i], [PAIR_C.md, PAIR_C.mn, PAIR_C.mu], 'L');
+      half(cx(i), sv[i], [PAIR_C.sd, PAIR_C.sn, PAIR_C.su], 'R');
     });
-    // Өрөмдсөн метр — шугам, цэг
-    const pts = mv.map((v, i) => [cx(i), y(v.tot)]);
-    S('path', { d: 'M' + pts.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L'), fill: 'none', stroke: COLORS.metre, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
-    const dotR = band >= 9 ? 4 : 0;
-    pts.forEach((p, i) => { if (dotR || i === pts.length - 1) S('circle', { cx: p[0], cy: p[1], r: dotR || 4, fill: COLORS.metre, stroke: '#fff', 'stroke-width': 1.5 }, svg); });
     // Сүүлийн өдрийн шууд шошго
     const li = days.length - 1, lm = mv[li].tot, ls = sv[li].tot;
     let ym = y(lm) + 4, ys = y(ls) + 4;
     if (Math.abs(ym - ys) < 14) { if (ym <= ys) ys = ym + 14; else ym = ys + 14; }
-    const lx = cx(li) + Math.max(bw / 2, 4) + 6;
-    S('text', { x: lx, y: ym, 'font-size': 11.5, 'font-weight': 700, fill: '#191919' }, svg, fmt(lm) + ' ' + t('u.m'));
-    S('text', { x: lx, y: ys, 'font-size': 11.5, 'font-weight': 600, fill: '#5b6670' }, svg, fmtI(ls) + (t('u.pcs') ? ' ' + t('u.pcs') : ''));
+    const lx = cx(li) + Math.max(hw, 4) + 6;
+    S('text', { x: lx, y: ym, 'font-size': 11.5, 'font-weight': 700, fill: PAIR_C.mn }, svg, fmt(lm) + ' ' + t('u.m'));
+    S('text', { x: lx, y: ys, 'font-size': 11.5, 'font-weight': 700, fill: PAIR_C.sn }, svg, fmtI(ls) + (t('u.pcs') ? ' ' + t('u.pcs') : ''));
     // X тэнхлэг
     const step = Math.max(1, Math.ceil(48 / band));
     for (let i = days.length - 1; i >= 0; i -= step) S('text', { x: cx(i), y: H - 8, 'text-anchor': 'middle', 'font-size': 11, fill: '#5b6670' }, svg, fmtDate(days[i], 'short'));
@@ -827,11 +835,12 @@
     const build = (i) => (T) => {
       const d = days[i], v = mv[i], s = sv[i];
       tipHead(T, fmtDateWd(d));
-      tipRow(T, COLORS.metre, mtr(v.tot), t('c.panelM'));
-      const split = (p, f) => [F.day ? t('r.dayAb') + ' ' + f(p.day) : '', F.night ? t('r.nightAb') + ' ' + f(p.night) : '', p.unk > 0 ? '? ' + f(p.unk) : ''].filter(Boolean).join(' · ');
-      if (v.tot > 0) tipRow(T, null, '', split(v, fmt));
-      tipRow(T, COLORS.samp, pcs(s.tot), t('c.panelS'), true);
-      if (s.tot > 0) tipRow(T, null, '', split(s, fmtI));
+      const rows3 = (p, f, cs) => { if (F.day) tipRow(T, cs[0], f(p.day), t('shift.day'), true); if (F.night) tipRow(T, cs[1], f(p.night), t('shift.night'), true); if (p.unk > 0) tipRow(T, cs[2], f(p.unk), t('shift.unk'), true); };
+      tipRow(T, null, mtr(v.tot), t('c.panelM'));
+      if (v.tot > 0) rows3(v, mtr, [PAIR_C.md, PAIR_C.mn, PAIR_C.mu]);
+      tipSep(T);
+      tipRow(T, null, pcs(s.tot), t('c.panelS'), true);
+      if (s.tot > 0) rows3(s, pcs, [PAIR_C.sd, PAIR_C.sn, PAIR_C.su]);
       const byH = new Map();
       dayRecs(d).forEach((r) => { if (!r.drillRec) return; const k = r.hole || r.other || '?'; const o = byH.get(k) || { m: 0, s: 0 }; o.m += mVal(r); o.s += sVal(r); byH.set(k, o); });
       if (byH.size) { tipSep(T); byH.forEach((o, h) => tipRow(T, null, mtr(o.m) + ' · ' + pcs(o.s), h)); }
