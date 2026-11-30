@@ -10,9 +10,9 @@ window.ETT_TOOLS = [
   { id: 'rock-sampling', path: 'rock-sampling/', status: 'ready', icon: 'rock', legacy: 'Rock Sampling',
     mn: { name: 'Чулуулгийн дээжлэлт', short: 'Чулуулгийн дээж', desc: 'Дээж бүрийн гүн, хэсэг, хатуулаг, сав, зураг. Цооногийн дээжийн багана, өгөгдлийн шалгалт, Excel тайлан.', tabs: ['Тойм', 'Цооногоор', 'Дээжийн жагсаалт', 'Сав', 'Өгөгдлийн чанар'] },
     en: { name: 'Rock sampling', short: 'Rock samples', desc: 'Depth, unit, strength, cooler and photo of every sample. Hole sample column, data checks, Excel export.', tabs: ['Overview', 'By hole', 'Sample list', 'Coolers', 'Data quality'] } },
-  { id: 'run-info', path: 'run-info/', status: 'planned', icon: 'run', legacy: 'Run Info',
-    mn: { name: 'Run-ийн мэдээлэл', short: 'Run мэдээ', desc: 'Өрөмдлөгийн run бүрийн мэдээлэл.' },
-    en: { name: 'Run info', short: 'Run info', desc: 'Information for each drilling run.' } },
+  { id: 'run-info', path: 'run-info/', status: 'ready', icon: 'run', legacy: 'Run Info',
+    mn: { name: 'Run-ийн мэдээлэл', short: 'Run мэдээ', desc: 'Run бүрийн зураг, гүн, хэсэг, тэмдэглэгээ — цооног ба өдрөөр.' },
+    en: { name: 'Run info', short: 'Run info', desc: 'Photos, depths, units and marks of every run — by hole and by day.' } },
   { id: 'monitoring', path: 'monitoring/', status: 'planned', icon: 'pulse', legacy: 'Monitoring',
     mn: { name: 'Мониторинг', short: 'Мониторинг', desc: 'Ажлын явцын хяналт.' },
     en: { name: 'Monitoring', short: 'Monitoring', desc: 'Progress monitoring.' } },
@@ -45,6 +45,7 @@ window.ETT_TOOLS = [
 window.ETT_LAB_ONLY_HOLES = ['WTSBH_26229', 'WTSBH_26238', 'WTSBH_26231'];
 
 window.ETT_NEWS = [
+  { date: '2026-11-30', tool: 'run-info', mn: 'Шинэ хэрэгсэл: run бүрийн зураг, цооногийн run-ий багана ба тасалдал, өдөр тутмын бүртгэл, 12 төрлийн шалгалт', en: 'New tool: photos of every run, hole run column with gaps, daily record, 12 data checks' },
   { date: '2026-11-29', tool: '3d', mn: 'Шинэ хэрэгсэл (туршилт): Цооногийн 3D орчин — газрын гадарга, бүх цооногийн гүн, төлөв', en: 'New tool (preview): Drillhole 3D — terrain, every hole with depth and status' },
   { date: '2026-11-29', tool: 'sample-log', mn: 'Дээжийн бүртгэлд лог баганууд: Lith, ZONE, Trigtek, GT дээж, PLT A/D, интервал бүрийн төлөвлөгөө ба гүйцэтгэл', en: 'Log columns in Sample log: Lith, Zone, Trigtek, GT samples, PLT A/D, plan vs done per interval' },
   { date: '2026-11-29', tool: 'sample-log', mn: 'Шинэ хэрэгсэл: цооног бүрийн дээжлэлтийн төлөвлөгөө, гүний гүйцэтгэл, газрын зураг, Word · Excel · PDF тайлан', en: 'New tool: sampling plan per hole, depth progress, map, Word · Excel · PDF reports' },
