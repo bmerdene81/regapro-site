@@ -129,6 +129,20 @@ main.busy{opacity:.55;transition:opacity .2s}
 .kpi .per{font-size:12px;color:var(--ink-3);margin-top:4px;border-top:1px solid var(--line);padding-top:6px}
 .kpi .spark{position:absolute;right:14px;top:34px;width:96px;height:34px}
 .kpi.hero .val{font-size:48px}
+/* Тайлангийн өдрийн хүрээ: эхний 3 KPI карт */
+#kpis.kx{grid-template-columns:minmax(0,3fr) repeat(var(--kn,1),minmax(0,1fr));align-items:stretch}
+#kpis.kx>.card{margin-top:27px}
+.kgrp{position:relative;min-width:0;margin-top:27px;padding:10px;border:1.5px solid var(--navy-800);border-radius:0 var(--radius) var(--radius) var(--radius)}
+.kgin{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.ktag{position:absolute;left:-1.5px;top:-27px;height:27px;display:flex;align-items:center;gap:7px;padding:0 12px;background:var(--navy-800);color:#fff;border-radius:9px 9px 0 0;font:700 12.5px/1 var(--font);white-space:nowrap}
+.ktag .wd{display:inline-block;font:700 11px/1 var(--font);border-radius:999px;padding:3px 8px;background:#fff;color:var(--navy-800)}
+.ktag .wd.we{background:#f2a600;color:#3a2500}
+.ktag .kxb{border:0;padding:0;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:10px;line-height:18px;margin-left:1px}
+.ktag .kxb:hover{background:rgba(255,255,255,.32)}
+.kgrp.pick{border-color:#8a5a00}.kgrp.pick .ktag{background:#8a5a00}
+@media (max-width:520px){.kgin{grid-template-columns:repeat(2,minmax(0,1fr))}.kgin .hero{grid-column:1/-1}}
+@media (max-width:1280px){#kpis.kx{grid-template-columns:repeat(var(--kn,1),minmax(0,1fr))}.kgrp{grid-column:1/-1}#kpis.kx>.card{margin-top:0}}
+@media print{#kpis.kx{grid-template-columns:minmax(0,3fr) repeat(var(--kn,1),minmax(0,1fr))}.kgrp{grid-column:auto}#kpis.kx>.card{margin-top:27px}.kgin{grid-template-columns:repeat(3,minmax(0,1fr))}.ktag{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 /* ---------- Хүснэгт ---------- */
 .tbl{width:100%;border-collapse:collapse;font-size:13px}
@@ -260,7 +274,7 @@ th[aria-sort=ascending] .sortb,th[aria-sort=descending] .sortb{color:var(--navy-
 .drt td.num{font-weight:400}
 .drt tr.dg td{background:#eaf1f6;border-bottom:0;padding:9px 12px;border-top:10px solid #fff}
 .drt tbody tr.dg:first-child td{border-top:0}
-.drt .dg .d{font:700 15px/1 var(--font);color:var(--navy-800);font-variant-numeric:tabular-nums}
+.drt .dg .d{font:700 15px/1 var(--font);color:var(--navy-800)}
 .drt .dg .w{display:inline-block;margin-left:10px;font-size:12px;font-weight:700;color:#fff;background:var(--navy-600);border-radius:999px;padding:3px 9px;vertical-align:1px}
 .drt .dg .w.we{background:#8a5a00}
 .drt .dg .gt{float:right;display:flex;gap:18px;font-size:12.5px;color:var(--ink-2)}
@@ -597,7 +611,7 @@ dialog#expDlg::backdrop{background:rgba(8,28,41,.5)}
 
 <script src="../shared/tools.js?v=20261129f"></script>
 <script src="../shared/ett.js?v=20261129f"></script>
-<script src="app.js?v=20261130g"></script>
+<script src="app.js?v=20261130h"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'dailyreport', base: '../' }); DR.boot();</script>
 </body>

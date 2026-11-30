@@ -68,7 +68,7 @@
       'status.prep': 'Бэлтгэл', 'status.drill': 'Өрөмдөж байна', 'status.done': 'Өрөмдлөг дууссан', 'status.lab': 'Лаб руу илгээсэн',
       'k.metres': 'Өрөмдсөн метр', 'k.samples': 'Авсан дээж', 'k.active': 'Идэвхтэй цооног', 'k.sent': 'Лаб руу илгээсэн', 'k.tp': 'Тест пит',
       'k.vsPrev': 'өмнөх өдрөөс', 'k.vsAvg': '7 хоногийн дунджаас', 'k.period': 'Сонгосон хугацаанд: {0}',
-      'k.lastSent': 'Сүүлд илгээсэн: {0} · {1} ш', 'k.rangeLbl': 'Сонгосон хугацаанд: {0}', 'k.noneSent': 'Хугацаанд илгээгээгүй', 'k.sentSplit': 'чулуулаг {0} · хөрс {1}',
+      'k.backLast': 'Сүүлийн өдөр рүү буцах', 'k.lastSent': 'Сүүлд илгээсэн: {0} · {1} ш', 'k.rangeLbl': 'Сонгосон хугацаанд: {0}', 'k.noneSent': 'Хугацаанд илгээгээгүй', 'k.sentSplit': 'чулуулаг {0} · хөрс {1}',
       'u.m': 'м', 'u.pcs': 'ш', 'u.days': 'хоног',
       'col.hole': 'Цооног', 'col.status': 'Төлөв', 'col.date': 'Огноо', 'col.note': 'Тэмдэглэл', 'col.taken': 'Авсан', 'col.sent': 'Илгээсэн',
       'col.left': 'Илгээгээгүй', 'col.start': 'Эхэлсэн', 'col.last': 'Сүүлийн мэдээ', 'col.days': 'Хоног', 'col.depth': 'Гүн, м',
@@ -166,7 +166,7 @@
       'status.prep': 'Preparing', 'status.drill': 'Drilling', 'status.done': 'Drilling finished', 'status.lab': 'Sent to lab',
       'k.metres': 'Metres drilled', 'k.samples': 'Samples taken', 'k.active': 'Active holes', 'k.sent': 'Sent to lab', 'k.tp': 'Test pits',
       'k.vsPrev': 'vs previous day', 'k.vsAvg': 'vs 7-day avg', 'k.period': 'In selected range: {0}',
-      'k.lastSent': 'Last shipment: {0} · {1}', 'k.rangeLbl': 'Selected range: {0}', 'k.noneSent': 'None sent in range', 'k.sentSplit': 'rock {0} · soil {1}',
+      'k.backLast': 'Back to last day', 'k.lastSent': 'Last shipment: {0} · {1}', 'k.rangeLbl': 'Selected range: {0}', 'k.noneSent': 'None sent in range', 'k.sentSplit': 'rock {0} · soil {1}',
       'u.m': 'm', 'u.pcs': '', 'u.days': 'days',
       'col.hole': 'Hole', 'col.status': 'Status', 'col.date': 'Date', 'col.note': 'Note', 'col.taken': 'Taken', 'col.sent': 'Sent',
       'col.left': 'Not sent', 'col.start': 'Started', 'col.last': 'Last report', 'col.days': 'Days', 'col.depth': 'Depth, m',
@@ -281,6 +281,7 @@
     return y + '.' + String(m).padStart(2, '0') + '.' + String(d).padStart(2, '0');
   }
   const fmtDateAuto = (s) => (s && DATA_MAX && s.slice(0, 4) === DATA_MAX.slice(0, 4)) ? fmtDate(s, 'short') : fmtDate(s);
+  const isoD = (s) => (LANG === 'en' || !s) ? fmtDate(s) : s;   // 2026-11-29
   const fmtDateWd = (s) => fmtDate(s) + ', ' + t('wd')[weekday(s)];
   function el(tag, attrs, parent, text) {
     const e = document.createElement(tag);
@@ -698,17 +699,26 @@
     el('span', null, d, label);
   }
   function renderKpis() {
-    const box = $('kpis'); box.innerHTML = '';
+    const box = $('kpis'); box.innerHTML = ''; box.classList.add('kx');
     const D = repDay();
     const spark = (fn) => { const v = []; for (let i = 13; i >= 0; i--) v.push(fn(addDays(D, -i))); return v; };
-    const card = (cls) => el('div', { class: 'card kpi ' + (cls || '') }, box);
+    const card = (cls, parent) => el('div', { class: 'card kpi ' + (cls || '') }, parent || box);
+    // Эхний 3 картыг нарийн хүрээнд оруулж, зүүн дээд буланд тайлангийн өдрийн шошго
+    const grp = el('div', { class: 'kgrp' + (F.repDay ? ' pick' : ''), role: 'group', 'aria-label': t('f.repday') + ' ' + fmtDateWd(D) }, box);
+    const tag = el('div', { class: 'ktag', title: t('f.repday') }, grp);
+    tag.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>';
+    el('span', { class: 'kd' }, tag, isoD(D));
+    const wdn = weekday(D);
+    el('span', { class: 'wd' + (wdn === 0 || wdn === 6 ? ' we' : '') }, tag, t('wd')[wdn]);
+    if (F.repDay) { const x = el('button', { type: 'button', class: 'kxb', title: t('k.backLast'), 'aria-label': t('k.backLast') }, tag, '✕'); x.addEventListener('click', () => { F.repDay = null; update(); }); }
+    const gin = el('div', { class: 'kgin' }, grp);
     const items = [
       { key: 'k.metres', fn: dayM, unit: t('u.m'), digits: 1, hero: true, period: (v) => mtr(v) },
       { key: 'k.samples', fn: dayS, unit: t('u.pcs'), digits: 1, period: (v) => pcs(v) },
       { key: 'k.active', fn: dayActive, unit: '', digits: 1, period: null }
     ];
     items.forEach((it) => {
-      const c = card(it.hero ? 'hero' : '');
+      const c = card(it.hero ? 'hero' : '', gin);
       el('div', { class: 'lbl' }, c, t(it.key));
       const v = it.fn(D);
       const val = el('div', { class: 'val' }, c, fmt(v, it.digits)); if (it.unit) el('small', null, val, it.unit);
@@ -730,8 +740,8 @@
     const val = el('div', { class: 'val' }, c, fmtI(rock + soil)); if (t('u.pcs')) el('small', null, val, t('u.pcs'));
     el('div', { class: 'dl' }, c, t('k.sentSplit', fmtI(rock), fmtI(soil)));
     const last = inR.filter((r) => r.date <= D).slice(-1)[0];
-    el('div', { class: 'dl' }, c, last ? t('k.lastSent', fmtDate(last.date, 'short'), fmtI((last.rock || 0) + (last.soil || 0))) : t('k.noneSent'));
-    el('div', { class: 'per' }, c, t('k.rangeLbl', fmtDate(F.from, 'short') + ' – ' + fmtDate(F.to, 'short')));
+    el('div', { class: 'dl' }, c, last ? t('k.lastSent', isoD(last.date), fmtI((last.rock || 0) + (last.soil || 0))) : t('k.noneSent'));
+    const pr = el('div', { class: 'per' }, c, t('k.rangeLbl', '').trim() + ' '); el('span', { style: 'white-space:nowrap' }, pr, isoD(F.from) + ' – ' + isoD(F.to));
     sparkline(c, spark(daySent), 13);
     // Тест пит (өгөгдөлд байвал)
     if (recsInRange().some((r) => (r.tp || 0) > 0)) {
@@ -743,6 +753,7 @@
       deltaLine(c2, v - avgBefore(dayTp, D, 7), t('k.vsAvg'), 1);
       el('div', { class: 'per' }, c2, t('k.period', fmtI(rangeSum(dayTp))));
     }
+    box.style.setProperty('--kn', String(box.children.length - 1));
   }
 
   function legend(box, items) {
@@ -1744,7 +1755,7 @@
     const rock = ships.reduce((a, r) => a + (r.rock || 0), 0), soil = ships.reduce((a, r) => a + (r.soil || 0), 0);
     const last = ships.filter((r) => r.date <= D).slice(-1)[0];
     k.push({ label: t('k.sent'), value: fmtI(rock + soil), unit: t('u.pcs'),
-      lines: [t('k.sentSplit', fmtI(rock), fmtI(soil)), last ? t('k.lastSent', fmtDate(last.date, 'short'), fmtI((last.rock || 0) + (last.soil || 0))) : t('k.noneSent'), t('k.rangeLbl', fmtDate(F.from, 'short') + ' – ' + fmtDate(F.to, 'short'))],
+      lines: [t('k.sentSplit', fmtI(rock), fmtI(soil)), last ? t('k.lastSent', isoD(last.date), fmtI((last.rock || 0) + (last.soil || 0))) : t('k.noneSent'), t('k.rangeLbl', isoD(F.from) + ' – ' + isoD(F.to))],
       raw: { v: daySent(D), dPrev: null, dAvg: null, period: rock + soil } });
     return k;
   }
