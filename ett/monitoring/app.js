@@ -46,7 +46,7 @@
       'col.date': 'Огноо', 'col.time': 'Цаг', 'col.who': 'Хянасан', 'col.loc': 'Байршил', 'col.val': 'Температур, °C', 'col.n': 'Хэмжилт', 'col.min': 'Доод', 'col.avg': 'Дундаж', 'col.max': 'Дээд',
       'col.last': 'Сүүлийн утга', 'col.lastAt': 'Сүүлд', 'col.out': 'Гарсан', 'col.inPct': 'Хязгаарт', 'col.month': 'Сар', 'col.status': 'Байдал', 'col.note': 'Тэмдэглэл', 'col.air': 'Гадна, °C',
       'col.cooler': 'Сав', 'col.cond': 'Дээж хэвийн', 'col.photo': 'Зураг', 'col.edit': '', 'col.vals': 'Байршлын температур', 'col.dev': 'Зөрүү', 'col.from': 'Эхлэх', 'col.to': 'Дуусах', 'col.days': 'Өдөр', 'col.value': 'Утга', 'col.qr': 'QR',
-      cooler: 'Сав №{0}', coolerQ: 'Сав (дугааргүй)', 'l.coolers': 'Сав', 'l.rooms': 'Байршил', 'l.ref': 'Лавлах',
+      cooler: 'Сав №{0}', coolerQ: 'Сав (дугааргүй)', coolerL: 'Сав ({0})', 'l.coolers': 'Сав', 'l.rooms': 'Байршил', 'l.ref': 'Лавлах',
       'loc.pick': 'Байршил сонгоно уу', 'loc.stats': '{0} хэмжилт · {1} – {2}', 'loc.inPct': 'Хязгаарт: {0}', 'loc.air': 'Гадна агаарыг харуулах',
       'r.title': 'Хэмжилтийн бүртгэл', 'r.search': 'Огноо, хүн, тэмдэглэл, савны дугаараар хайх', 'r.count': '{0} бүртгэл', 'r.page': '{0}–{1} / {2}', prev: '‹ Өмнөх', next: 'Дараах ›',
       'r.pick': 'Жагсаалтаас бүртгэл сонгоно уу', 'r.noPhoto': 'Энэ бүртгэлд зураг хавсаргаагүй', 'r.keys': '↑ ↓ — дараагийн бүртгэл · ← → — дараагийн зураг', 'r.late': 'Хэмжсэнээс {0} өдрийн дараа оруулсан', 'r.created': 'Оруулсан',
@@ -59,7 +59,7 @@
       'dq.future': 'Ирээдүйн огноотой', 'dq.future.w': 'Хэмжсэн огноо өнөөдрөөс хойш байна.',
       'dq.dup': 'Давхардсан бүртгэл', 'dq.dup.w': '10 минутын дотор ижил утгатай бүртгэл хоёр удаа илгээгдсэн.',
       'dq.empty': 'Температургүй бүртгэл', 'dq.empty.w': 'Аль ч байршил, савны температур бичигдээгүй.',
-      'dq.qr': 'Савны QR код буруу', 'dq.qr.w': '«COOLER 12» хэлбэрт таарахгүй эсвэл дугааргүй QR.',
+      'dq.qr': 'Савны QR код буруу', 'dq.qr.w': '«COOLER 12» хэлбэрт таарахгүй, алдаатай бичсэн эсвэл дугааргүй QR (дээжийн жагсаалттай QR-ыг зөв гэж үзнэ).',
       'dq.pair': 'Савны QR ба температур дутуу', 'dq.pair.w': 'QR уншсан ч температур бичээгүй, эсвэл эсрэгээрээ.',
       'dq.nodate': 'Хэмжсэн огноо хоосон', 'dq.nodate.w': '«Date and Time» хоосон — оруулсан огноог ашиглав.',
       'dq.late': 'Хожуу оруулсан', 'dq.late.w': 'Хэмжсэн огнооноос 2 өдрөөс хойш оруулсан бүртгэл.',
@@ -97,7 +97,7 @@
       'col.date': 'Date', 'col.time': 'Time', 'col.who': 'Checked by', 'col.loc': 'Location', 'col.val': 'Temperature, °C', 'col.n': 'Readings', 'col.min': 'Min', 'col.avg': 'Mean', 'col.max': 'Max',
       'col.last': 'Latest', 'col.lastAt': 'Last at', 'col.out': 'Out', 'col.inPct': 'In range', 'col.month': 'Month', 'col.status': 'Status', 'col.note': 'Note', 'col.air': 'Outside, °C',
       'col.cooler': 'Cooler', 'col.cond': 'Samples OK', 'col.photo': 'Photo', 'col.edit': '', 'col.vals': 'Location temperatures', 'col.dev': 'Deviation', 'col.from': 'From', 'col.to': 'To', 'col.days': 'Days', 'col.value': 'Value', 'col.qr': 'QR',
-      cooler: 'Cooler {0}', coolerQ: 'Cooler (no number)', 'l.coolers': 'Coolers', 'l.rooms': 'Locations', 'l.ref': 'Reference',
+      cooler: 'Cooler {0}', coolerQ: 'Cooler (no number)', coolerL: 'Cooler ({0})', 'l.coolers': 'Coolers', 'l.rooms': 'Locations', 'l.ref': 'Reference',
       'loc.pick': 'Pick a location', 'loc.stats': '{0} readings · {1} – {2}', 'loc.inPct': 'In range: {0}', 'loc.air': 'Show outside air',
       'r.title': 'Check records', 'r.search': 'Search date, person, note, cooler number', 'r.count': '{0} records', 'r.page': '{0}–{1} of {2}', prev: '‹ Previous', next: 'Next ›',
       'r.pick': 'Select a record in the list', 'r.noPhoto': 'No photo attached to this record', 'r.keys': '↑ ↓ — next record · ← → — next photo', 'r.late': 'Entered {0} days after the check', 'r.created': 'Entered',
@@ -110,7 +110,7 @@
       'dq.future': 'Date in the future', 'dq.future.w': 'The check date is after today.',
       'dq.dup': 'Duplicate record', 'dq.dup.w': 'A record with the same values was sent twice within 10 minutes.',
       'dq.empty': 'Record without temperatures', 'dq.empty.w': 'No location or cooler temperature was recorded.',
-      'dq.qr': 'Invalid cooler QR', 'dq.qr.w': 'QR text does not match “COOLER 12” or has no number.',
+      'dq.qr': 'Invalid cooler QR', 'dq.qr.w': 'QR text does not match “COOLER 12”, is misspelt or has no number (QR codes listing samples are accepted).',
       'dq.pair': 'Cooler QR or temperature missing', 'dq.pair.w': 'QR scanned but no temperature, or the other way round.',
       'dq.nodate': 'Check date empty', 'dq.nodate.w': '“Date and Time” is empty — the entry date was used.',
       'dq.late': 'Entered late', 'dq.late.w': 'Entered more than 2 days after the check date.',
@@ -145,6 +145,7 @@
   const fmtT = (v) => (v == null || !isFinite(v)) ? '–' : (Math.round(v * 10) / 10).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 1 });
   const fmtT1 = (v) => (v == null || !isFinite(v)) ? '–' : (Math.round(v * 10) / 10).toFixed(1);
   const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '–';
+  const pctF = (a, b) => b ? (a < b ? Math.min(99, Math.floor(a / b * 100)) : 100) + '%' : '–';   // бүрэн биш бол 100% гэж харуулахгүй
   const ubIso = (ms) => new Date(ms + CONFIG.tzOffsetH * 3600e3).toISOString().slice(0, 16);
   const ubDate = (ms) => ubIso(ms).slice(0, 10);
   const ubNow = () => ubIso(Date.now()).slice(11, 16);
@@ -228,10 +229,10 @@
   const COOL_PAIRS = [['field_7', 'field_8'], ['field_9', 'temperature_c'], ['qr_code', 'field_12'], ['field_13', 'field_14'], ['field_15', 'field_16'], ['field_17', 'field_18']];
   const COOL_C = '#1B4560';
   const isCool = (k) => k.charAt(0) === 'C' && !LOCK.has(k);
-  const locLbl = (k) => LOCK.has(k) ? LOCK.get(k)[LANG] : (k === 'C?' ? t('coolerQ') : t('cooler', k.slice(1)));
-  const locShort = (k) => LOCK.has(k) ? (LANG === 'en' ? LOCK.get(k).en.split(' ').map((w) => w[0]).join('').toUpperCase() : LOCK.get(k).s) : (k === 'C?' ? '№?' : '№' + k.slice(1));
+  const locLbl = (k) => LOCK.has(k) ? LOCK.get(k)[LANG] : k === 'C?' ? t('coolerQ') : k.startsWith('CQ:') ? t('coolerL', k.slice(3)) : t('cooler', k.slice(1));
+  const locShort = (k) => LOCK.has(k) ? (LANG === 'en' ? LOCK.get(k).en.split(' ').map((w) => w[0]).join('').toUpperCase() : LOCK.get(k).s) : k === 'C?' ? '№?' : k.startsWith('CQ:') ? 'QR' : '№' + k.slice(1);
   const locColor = (k) => LOCK.has(k) ? LOCK.get(k).c : COOL_C;
-  const coolNum = (k) => k === 'C?' ? 9999 : +k.slice(1);
+  const coolNum = (k) => k === 'C?' ? 9999 : k.startsWith('CQ:') ? 5000 : +k.slice(1);
   const ST_COLOR = { ok: '#2e8540', low: '#257de0', high: '#dc3c3d', freeze: '#0e3d7e', ref: '#5b6670' };
   const BAND = '#e3f2e6';
   let LIM = (() => { const v = store.get('mon_lim', null); return v && isFinite(v.lo) && isFinite(v.hi) && v.lo < v.hi ? v : { lo: 5, hi: 25 }; })();
@@ -264,6 +265,19 @@
     return all;
   }
   const cleanName = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+  // Савны QR: «COOLER 12», «COOLER-12» → №12; дээжийн жагсаалттай QR («WTSBH_25241-GT-313,…») → цооног · эхний…сүүлийн дээж
+  function coolerId(raw) {
+    let m = /^COOLER[\s-]*(\d+)$/.exec(raw);
+    if (m) return { no: +m[1], key: 'C' + +m[1], ok: true };
+    const ids = (raw.match(/[A-Z]+_\d+[A-Z]?-GT-\d+/g) || []);
+    if (ids.length) {
+      const hole = ids[0].replace(/-GT-\d+$/, ''), nums = ids.filter((x) => x.startsWith(hole + '-')).map((x) => x.replace(/^.*-GT-/, ''));
+      return { no: null, key: 'CQ:' + hole + ' · GT-' + nums[0] + (nums.length > 1 ? '…' + nums[nums.length - 1] : ''), ok: true, list: true };
+    }
+    m = /^CO{1,2}L+ER[\s-]*(\d+)$/.exec(raw);
+    if (m) return { no: +m[1], key: 'C' + +m[1], ok: false };
+    return { no: null, key: 'C?', ok: false };
+  }
   function parseRec(a) {
     const ms = a.date_and_time || a.CreationDate || null;
     const person = a.person_monitoring === 'other' ? (cleanName(a.person_monitoring_other) || null) : (cleanName(a.person_monitoring) || null);
@@ -277,10 +291,9 @@
     COOL_PAIRS.forEach(([q, f], i) => {
       const raw = cleanName(a[q]).toUpperCase(), v = num(a[f]);
       if (!raw && v == null) return;
-      const m = /(\d+)\s*$/.exec(raw), no = m ? +m[1] : null;
-      const c = { slot: i + 1, raw, no, v, ok: /^COOLER \d+$/.test(raw) };
+      const c = Object.assign({ slot: i + 1, raw, v }, coolerId(raw));
       r.coolers.push(c);
-      if (v != null) r.reads.push({ r, k: no != null ? 'C' + no : 'C?', v, c });
+      if (v != null) r.reads.push({ r, k: c.key, v, c });
     });
     return r;
   }
@@ -415,7 +428,7 @@
   function orderKeys(keys) {
     const ks = [...keys];
     const rank = (k) => { const i = LOCS.findIndex((l) => l.k === k); return i >= 0 ? i : k === OUT.k ? 50 : 100 + coolNum(k); };
-    return ks.sort((a, b) => rank(a) - rank(b));
+    return ks.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
   }
   function statsOf(k, rs) {
     const o = { k, n: rs.length, min: Infinity, max: -Infinity, sum: 0, out: 0, low: 0, high: 0, freeze: 0, last: rs[rs.length - 1], first: rs[0] };
@@ -606,7 +619,7 @@
     kpi(box, t('k.recs'), fmtI(FREC.length), '', [t('k.recsSub', fmtI(FREC.length), fmtI(rr.length))]);
     kpi(box, t('k.out'), fmtI(out.length), '', [t('k.outSub', pct(out.length, rr.length), fmtI(out.filter((x) => x.r.date >= s7).length))], out.length ? 'bad' : 'good');
     const ans = FREC.filter((r) => r.good), yes = ans.filter((r) => r.good === 'Yes').length;
-    kpi(box, t('k.cond'), pct(yes, ans.length), '', [t('k.condSub', fmtI(ans.length - yes))], ans.length - yes ? 'bad' : null);
+    kpi(box, t('k.cond'), pctF(yes, ans.length), '', [t('k.condSub', fmtI(ans.length - yes))], ans.length - yes ? 'bad' : null);
     const air = FREAD.filter((x) => x.k === OUT.k);
     if (air.length) kpi(box, t('k.air'), fmtT(air[air.length - 1].v), '°C', [t('k.airSub', fmtT(Math.min(...air.map((x) => x.v))), fmtT(Math.max(...air.map((x) => x.v))))]);
     renderLocCards(); renderTrend($('trendChart'), $('trendLegend'), FREAD.filter((x) => !isCool(x.k)), true);
@@ -1065,8 +1078,8 @@
     const R = { st, rooms, cools, dm, gaps, out, file: 'ETT-Geotech_monitoring_' + F.from + '_' + F.to, date: nowUb() };
     R.period = fmtDate(F.from) + ' – ' + fmtDate(F.to);
     R.info = [[t('rep.period'), R.period + ' (' + fmtI(total) + ' ' + t('u.d') + ')'], [t('rep.made'), R.date], [t('rep.by'), USER || '–'], [t('rep.lim'), fmtT(LIM.lo) + ' … ' + fmtT(LIM.hi) + ' °C'], [t('rep.locs'), st.map((s) => locLbl(s.k)).join(', ') || '–']];
-    R.sum = [[t('k.days'), fmtI(checked) + ' / ' + fmtI(total) + ' (' + pct(checked, total) + ')'], [t('k.recs'), t('k.recsSub', fmtI(recs.length), fmtI(rr.length))],
-      [t('k.out'), fmtI(out.length) + ' (' + pct(out.length, rr.length) + ')'], [t('k.cond'), pct(yes, ans.length) + ' · ' + t('k.condSub', fmtI(ans.length - yes))],
+    R.sum = [[t('k.days'), fmtI(checked) + ' / ' + fmtI(total) + ' (' + pctF(checked, total) + ')'], [t('k.recs'), t('k.recsSub', fmtI(recs.length), fmtI(rr.length))],
+      [t('k.out'), fmtI(out.length) + ' (' + pct(out.length, rr.length) + ')'], [t('k.cond'), pctF(yes, ans.length) + ' · ' + t('k.condSub', fmtI(ans.length - yes))],
       [t('k.last'), lr ? fmtDate(lr.date) + ' ' + lr.iso.slice(11, 16) + (lr.person ? ' · ' + lr.person : '') : '–'], [t('k.air'), air.length ? fmtT(Math.min(...air.map((x) => x.v))) + ' … ' + fmtT(Math.max(...air.map((x) => x.v))) + ' °C' : '–']];
     const C = (tt, k, d) => ({ t: tt, k, d });
     const statRow = (s) => [locLbl(s.k), s.n, s.min, s.avg, s.max, s.last.v, fmtDate(s.last.r.date) + ' ' + s.last.r.iso.slice(11, 16), s.k === OUT.k ? null : s.out, s.k === OUT.k ? null : (s.n ? (s.n - s.out) / s.n : null)];
