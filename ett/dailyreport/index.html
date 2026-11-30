@@ -244,6 +244,59 @@ th[aria-sort=ascending] .sortb,th[aria-sort=descending] .sortb{color:var(--navy-
 .issue{display:inline-flex;vertical-align:middle;margin-right:8px;cursor:help}
 .issue svg{width:16px;height:16px}
 .editl{font-size:12.5px}
+/* Өдөр тутмын мэдээ — тод хүснэгт: огноогоор бүлэглэсэн, ээлжийн зурвастай */
+.drt{table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:1080px}
+.drt thead th{background:var(--navy-800);color:#fff;font-size:11.5px;letter-spacing:.02em;text-transform:uppercase;font-weight:700;padding:11px 12px 10px;vertical-align:bottom;line-height:1.2;border:0;white-space:nowrap;z-index:2}
+.drt thead th:first-child{border-radius:10px 0 0 0}.drt thead th:last-child{border-radius:0 10px 0 0}
+.drt thead th+th{box-shadow:inset 1px 0 0 rgba(255,255,255,.08)}
+.drt thead th small{display:block;margin-top:3px;font-size:10.5px;font-weight:500;letter-spacing:.02em;text-transform:none;color:#9fb6c7}
+.drt thead th .sortb{color:#fff;white-space:nowrap}
+.drt thead th small .sortb{color:#9fb6c7}
+.drt thead th .sortb:hover,.drt thead th small .sortb:hover{color:#ffd36b}
+.drt thead th .ar{color:#f2a600;margin-left:5px;font-size:10px}
+.drt thead th.num .sortb{text-align:right}
+.drt td{padding:10px 12px;border-bottom:1px solid #edf0f3;vertical-align:middle;background:#fff}
+.drt tr:nth-child(even) td{background:#fff}
+.drt td.num{font-weight:400}
+.drt tr.dg td{background:#eaf1f6;border-bottom:0;padding:9px 12px;border-top:10px solid #fff}
+.drt tbody tr.dg:first-child td{border-top:0}
+.drt .dg .d{font:700 15px/1 var(--font);color:var(--navy-800);font-variant-numeric:tabular-nums}
+.drt .dg .w{display:inline-block;margin-left:10px;font-size:12px;font-weight:700;color:#fff;background:var(--navy-600);border-radius:999px;padding:3px 9px;vertical-align:1px}
+.drt .dg .w.we{background:#8a5a00}
+.drt .dg .gt{float:right;display:flex;gap:18px;font-size:12.5px;color:var(--ink-2)}
+.drt .dg .gt b{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.drt .hp{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--ink);white-space:nowrap}
+.drt .hp i{width:10px;height:10px;border-radius:3px;flex:none}
+.drt td.hole .badge{display:table;margin:4px 0 0 18px}
+.drt td.hole .sub{margin-left:18px}
+.drt td.hole .sub{display:block;margin-top:3px;font-size:11.5px;color:var(--ink-3);font-weight:500;font-variant-numeric:tabular-nums}
+.drt .dep{font-weight:700;font-size:15px}
+.drt td small,.drt .big small{font-size:11.5px;font-weight:500;color:var(--ink-3);margin-left:2px}
+.drt .big{font:700 18px/1.1 var(--font);font-variant-numeric:tabular-nums}
+.drt .big.z{color:#b26a00}
+.drt .sb{display:flex;height:6px;border-radius:4px;overflow:hidden;background:#eef1f4;margin:6px 0 4px auto}
+.drt .sb span{display:block;height:100%}.drt .sb span+span{border-left:2px solid #fff}
+.drt .sp{font-size:11.5px;color:var(--ink-2);display:flex;gap:10px;justify-content:flex-end;font-variant-numeric:tabular-nums}
+.drt .sp i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+.drt td.lab{color:var(--ink-3)}
+.drt td.sent{font-weight:700;font-size:15px;color:#00654f}
+.drt .tsm{font-weight:700;font-size:15px}
+.drt td.miss{color:#b3261e}
+.drt td.notecell{color:#33424c;line-height:1.4}
+.drt .clamp{max-width:none}
+.drt tr.zero td{background:#fff8e8}
+.drt .ztag{display:inline-block;font-size:11px;font-weight:700;color:#8a5a00;background:#fde9b8;border-radius:999px;padding:2px 8px;margin-bottom:4px}
+.drt tr.ship td{background:#f3fbf8}
+.drt .thumb{width:78px;height:52px;border-radius:8px;border:0;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.drt td.act{white-space:nowrap;text-align:right}
+.drt tfoot tr.totrow td{background:var(--navy-800);color:#fff;font-weight:700;border:0;padding:12px;position:sticky;bottom:0;z-index:1;box-shadow:none}
+.drt tfoot tr.totrow td:first-child{border-radius:0 0 0 10px}.drt tfoot tr.totrow td:last-child{border-radius:0 0 10px 0}
+.drt tfoot td.num{font-size:16px}
+.drt tfoot td small{color:#9fb6c7}
+.rleg{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.rleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+@media print{.drt thead th,.drt tfoot tr.totrow td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
 #tip .tr svg{width:14px;height:14px;flex:none}
 
 /* ---------- Тайлан татах ---------- */
@@ -413,7 +466,7 @@ dialog#expDlg::backdrop{background:rgba(8,28,41,.5)}
               <label class="chk"><input type="checkbox" id="recShip" checked><span data-i18n="r.ships">Тээврийн мэдээг харуулах</span></label>
             </div></div>
           <div class="tblwrap rwrap" id="recTbl"></div>
-          <div class="note" data-i18n="r.hint">Баганын нэр дээр дарж эрэмбэлнэ. Ө — өдрийн ээлж, Ш — шөнийн ээлж.</div>
+          <div class="note rleg" id="recLeg"></div>
         </div>
       </div>
       <div class="grid row-b">
@@ -544,7 +597,7 @@ dialog#expDlg::backdrop{background:rgba(8,28,41,.5)}
 
 <script src="../shared/tools.js?v=20261129f"></script>
 <script src="../shared/ett.js?v=20261129f"></script>
-<script src="app.js?v=20261129f"></script>
+<script src="app.js?v=20261130d"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'dailyreport', base: '../' }); DR.boot();</script>
 </body>

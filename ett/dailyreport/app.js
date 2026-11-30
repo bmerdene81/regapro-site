@@ -59,6 +59,7 @@
       'c.shift': 'Өдөр тутмын өрөмдлөг, дээжлэлт', 'c.panelM': 'Өдөрт өрөмдсөн (м)', 'c.panelS': 'Өдөрт авсан дээж (ш)',
       'tab.recs': 'Өдөр тутмын мэдээ', 'r.title': 'Өдөр тутмын мэдээ', 'r.search': 'Цооног эсвэл тэмдэглэлээр хайх', 'r.ships': 'Тээврийн мэдээг харуулах',
       'r.sub': '· {0} бичлэг', 'r.depth': 'Нийт гүн, м', 'r.m': 'Өдөрт өрөмдсөн, м', 'r.s': 'Өдөрт авсан дээж, ш', 'r.sent': 'Лаб илгээсэн, ш',
+      'r.hDepth': 'Нийт гүн', 'r.hM': 'Өрөмдсөн', 'r.hS': 'Авсан дээж', 'r.hSent': 'Лаб илгээсэн', 'r.hTs': 'Нийт дээж', 'r.uM': 'м', 'r.uPcs': 'ш', 'r.uSplit': '{0} · өдөр / шөнө', 'r.gM': 'м өрөмдсөн', 'r.gS': 'ш дээж', 'r.gH': 'цооног', 'r.zero': 'Өрөмдлөггүй өдөр', 'r.legSort': 'Баганын нэр дээр дарж эрэмбэлнэ.',
       'r.tsamp': 'Нийт дээж, ш', 'r.ship': 'Тээвэр', 'r.dayAb': 'Ө', 'r.nightAb': 'Ш', 'r.total': 'Нийт ({0} бичлэг)', 'r.issues': 'Өгөгдлийн чанарын асуудал',
       'r.hint': 'Баганын нэр дээр дарж эрэмбэлнэ. Ө — өдрийн ээлж, Ш — шөнийн ээлж.', 'col.soilTag': 'хөрс', 'exp.s.records': 'Өдөр тутмын мэдээ (цооногоор)', 'c.days': '· {0} хоног', 'c.shiftNote': 'Багана дээр дарж (эсвэл ← → товчоор) тухайн өдрийг тайлангийн өдөр болгоно.',
       avg7: '7 хоногийн дундаж', 'c.progress': 'Цооногийн явц', 'c.progressSub': '· одоогийн ба төлөвлөсөн гүн',
@@ -156,6 +157,7 @@
       'c.shift': 'Daily drilling and sampling', 'c.panelM': 'Metres drilled per day', 'c.panelS': 'Samples taken per day',
       'tab.recs': 'Daily reports', 'r.title': 'Daily reports', 'r.search': 'Search hole or note', 'r.ships': 'Show shipment reports',
       'r.sub': '· {0} records', 'r.depth': 'Total depth, m', 'r.m': 'Drilled that day, m', 'r.s': 'Samples that day', 'r.sent': 'Sent to lab',
+      'r.hDepth': 'Total depth', 'r.hM': 'Drilled', 'r.hS': 'Samples', 'r.hSent': 'Sent to lab', 'r.hTs': 'Total samples', 'r.uM': 'm', 'r.uPcs': 'pcs', 'r.uSplit': '{0} · day / night', 'r.gM': 'm drilled', 'r.gS': 'samples', 'r.gH': 'holes', 'r.zero': 'No drilling', 'r.legSort': 'Click a column name to sort.',
       'r.tsamp': 'Total samples', 'r.ship': 'Shipment', 'r.dayAb': 'D', 'r.nightAb': 'N', 'r.total': 'Total ({0} records)', 'r.issues': 'Data quality issues',
       'r.hint': 'Click a column name to sort. D — day shift, N — night shift.', 'col.soilTag': 'soil', 'exp.s.records': 'Daily reports (by hole)', 'c.days': '· {0} days', 'c.shiftNote': 'Click a column (or use ← →) to make that day the report day.',
       avg7: '7-day average', 'c.progress': 'Hole progress', 'c.progressSub': '· current vs planned depth',
@@ -1496,6 +1498,8 @@
     if (F.night) parts.push(t('r.nightAb') + ' ' + fmt(p.night));
     return parts.join(' · ');
   }
+  // Цооног бүрт өөр өнгө (ээлжийн өнгө — шар/ягаан — орохгүй)
+  const HOLE_PAL = ['#257de0', '#f47230', '#00b894', '#ee7fac', '#008a17', '#1B4560', '#c9561d', '#2a9fd6'];
   function renderRecs() {
     const host = $('recTbl'); host.innerHTML = '';
     const rows = recRows(), issues = recIssues();
@@ -1503,45 +1507,88 @@
     const sumM = drill.reduce((a, r) => a + mVal(r), 0), sumS = drill.reduce((a, r) => a + sVal(r), 0);
     const sumSent = rows.reduce((a, r) => a + (r.transport ? (r.rock || 0) + (r.soil || 0) : 0), 0);
     $('recSub').textContent = t('r.sub', fmtI(rows.length));
+    renderRecLegend();
     if (!rows.length) { el('div', { class: 'empty' }, host, t('noData')); return; }
-    const tb = el('table', { class: 'tbl wrap rtbl' }, host);
+    const grouped = REC.key === 'date', wd = t('wd');
+    const hName = (r) => r.holes.join(', ') || r.other || '–';
+    const hNames = [...new Set(rows.flatMap((r) => r.holes.length ? r.holes : [r.other || '–']))].sort();
+    const hCol = (h) => { const i = hNames.indexOf(h); return i < 0 ? '#9aa4ad' : HOLE_PAL[i % HOLE_PAL.length]; };
+    const mxM = Math.max(1e-9, ...drill.map(mVal)), mxS = Math.max(1e-9, ...drill.map(sVal));
+    const tb = el('table', { class: 'tbl drt' }, host);
+    const cg = el('colgroup', null, tb);
+    [150, 90, 128, 128, 124, 100, null, 90, 96].forEach((w) => el('col', { style: w ? 'width:' + w + 'px' : null }, cg));
     const hr = el('tr', null, el('thead', null, tb));
-    REC_COLS.forEach((c) => {
-      const th = el('th', { class: c.num ? 'num' : null }, hr);
-      if (!c.k) { th.textContent = c.l ? t(c.l) : ''; return; }
-      const on = REC.key === c.k;
-      th.setAttribute('aria-sort', on ? (REC.dir > 0 ? 'ascending' : 'descending') : 'none');
-      const b = el('button', { type: 'button', class: 'sortb' }, th, t(c.l) + (on ? (REC.dir > 0 ? ' ▲' : ' ▼') : ''));
-      b.addEventListener('click', () => { if (REC.key === c.k) REC.dir = -REC.dir; else { REC.key = c.k; REC.dir = c.k === 'hole' ? 1 : -1; } renderRecs(); });
+    const sortBtn = (box, key, label, cls) => {
+      const on = REC.key === key;
+      const b = el('button', { type: 'button', class: 'sortb' + (cls ? ' ' + cls : '') }, box, label);
+      if (on) el('span', { class: 'ar' }, b, REC.dir > 0 ? '▲' : '▼');
+      b.addEventListener('click', () => { if (REC.key === key) REC.dir = -REC.dir; else { REC.key = key; REC.dir = key === 'hole' ? 1 : -1; } renderRecs(); });
+      return b;
+    };
+    // 1-р багана: цооног, доор нь огноо (хоёулаа эрэмбэлэгдэнэ)
+    const th0 = el('th', { 'aria-sort': REC.key === 'hole' || REC.key === 'date' ? (REC.dir > 0 ? 'ascending' : 'descending') : 'none' }, hr);
+    sortBtn(th0, 'hole', t('col.hole')); sortBtn(el('small', null, th0), 'date', t('col.date').toLowerCase(), 'sub');
+    [['depth', 'r.hDepth', t('r.uM')], ['m', 'r.hM', t('r.uSplit', t('r.uM'))], ['s', 'r.hS', t('r.uSplit', t('r.uPcs'))], ['sent', 'r.hSent', t('r.uPcs')], ['tsamp', 'r.hTs', t('r.uPcs')]].forEach(([k, l, u]) => {
+      const th = el('th', { class: 'num', 'aria-sort': REC.key === k ? (REC.dir > 0 ? 'ascending' : 'descending') : 'none' }, hr);
+      sortBtn(th, k, t(l)); el('small', null, th, u);
     });
+    [t('col.note'), t('col.photo'), ''].forEach((l) => { const th = el('th', null, hr, l); el('small', null, th, ' '); });
     const body = el('tbody', null, tb);
     // Нийт мөр — хүснэгтийн хамгийн доор (tfoot), гүйлгэхэд доод талдаа харагдсаар байна
     const tot = el('tr', { class: 'totrow' }, el('tfoot', null, tb));
-    el('td', { colspan: 2 }, tot, t('r.total', fmtI(rows.length)));
+    el('td', null, tot, t('r.total', fmtI(rows.length)));
     el('td', { class: 'num' }, tot, '');
-    el('td', { class: 'num' }, tot, fmt(sumM));
-    el('td', { class: 'num' }, tot, fmtI(sumS));
-    el('td', { class: 'num' }, tot, sumSent ? fmtI(sumSent) : '–');
+    const tc = (v, u) => { const td = el('td', { class: 'num' }, tot, v); if (u) el('small', null, td, u); };
+    tc(fmt(sumM), t('r.uM')); tc(fmtI(sumS), t('r.uPcs')); tc(sumSent ? fmtI(sumSent) : '–', sumSent ? t('r.uPcs') : '');
     el('td', { colspan: 4 }, tot, '');
+    const shiftBar = (p, mx) => {
+      const v = p.day + p.night + p.unk; if (!(v > 0)) return null;
+      const bar = el('div', { class: 'sb' }); bar.style.width = Math.max(14, Math.round(100 * v / mx)) + 'px';
+      [['day', COLORS.day], ['night', COLORS.night], ['unk', COLORS.unk]].forEach(([k, c]) => { if (p[k] > 0) { const sp = el('span', null, bar); sp.style.width = (p[k] / v * 100) + '%'; sp.style.background = c; } });
+      return bar;
+    };
+    const shiftCap = (p, split, f) => {
+      if (!split) return null;
+      const cap = el('div', { class: 'sp', title: t('shift.day') + ' / ' + t('shift.night') });
+      if (F.day) { const s1 = el('span', null, cap); el('i', { style: 'background:' + COLORS.day }, s1); s1.appendChild(document.createTextNode(t('r.dayAb') + ' ' + f(p.day))); }
+      if (F.night) { const s2 = el('span', null, cap); el('i', { style: 'background:' + COLORS.night }, s2); s2.appendChild(document.createTextNode(t('r.nightAb') + ' ' + f(p.night))); }
+      return cap;
+    };
+    let curDate = null;
     rows.forEach((r) => {
-      const tr = el('tr', { class: r.transport ? 'ship' : null }, body);
-      const dtd = el('td', { style: 'white-space:nowrap' }, tr, fmtDateAuto(r.date));
-      el('span', { class: 'sub' }, dtd, t('wd')[weekday(r.date)]);
-      const htd = el('td', { class: 'hole' }, tr, r.holes.join(', ') || r.other || '–');
+      if (grouped && r.date !== curDate) {
+        curDate = r.date;
+        const day = rows.filter((x) => x.date === curDate), dd = day.filter((x) => x.drillRec);
+        const g = el('tr', { class: 'dg' }, body), gtd = el('td', { colspan: 9 }, g);
+        el('span', { class: 'd' }, gtd, curDate);
+        const w = weekday(curDate); el('span', { class: 'w' + (w === 0 || w === 6 ? ' we' : '') }, gtd, wd[w]);
+        const gt = el('span', { class: 'gt' }, gtd);
+        const gi = (v, l) => { const s2 = el('span', null, gt); el('b', null, s2, v); s2.appendChild(document.createTextNode(l)); };
+        gi(fmt(dd.reduce((a, x) => a + mVal(x), 0)), ' ' + t('r.gM')); gi(fmtI(dd.reduce((a, x) => a + sVal(x), 0)), ' ' + t('r.gS'));
+        gi(fmtI(new Set(day.flatMap((x) => x.holes.length ? x.holes : [x.other || '–'])).size), ' ' + t('r.gH'));
+      }
+      const zero = r.drillRec && r.mTot != null && mVal(r) === 0 && r.hasSplit !== undefined;
+      const tr = el('tr', { class: [r.transport ? 'ship' : '', zero ? 'zero' : ''].join(' ').trim() || null }, body);
+      const htd = el('td', { class: 'hole' }, tr);
+      const hp = el('span', { class: 'hp' }, htd); el('i', { style: 'background:' + hCol(r.holes[0] || r.other || '–') }, hp); hp.appendChild(document.createTextNode(hName(r)));
       if (r.transport) el('span', { class: 'badge' }, htd, t('r.ship') + (r.soil ? ' · ' + t('col.soilTag') : ''));
-      el('td', { class: 'num' }, tr, r.depth == null ? '–' : fmt(r.depth));
-      const numCell = (v, parts, split, isPcs) => {
+      if (!grouped) el('span', { class: 'sub' }, htd, r.date + ' · ' + wd[weekday(r.date)]);
+      const dtd = el('td', { class: 'num' }, tr);
+      if (r.depth == null) dtd.textContent = '–'; else { el('span', { class: 'dep' }, dtd, fmt(r.depth)); el('small', null, dtd, t('r.uM')); }
+      const numCell = (v, parts, split, isPcs, mx) => {
         const td = el('td', { class: 'num' }, tr);
-        if (!r.drillRec) { td.textContent = ''; return; }
+        if (!r.drillRec) return;
         if (v == null) { td.textContent = '–'; td.classList.add('miss'); return; }
-        td.textContent = isPcs ? fmtI(v) : fmt(v);
-        if (split) el('span', { class: 'sub', title: t('shift.day') + ' / ' + t('shift.night') }, td, splitTxt(parts));
+        const big = el('div', { class: 'big' + (v === 0 ? ' z' : '') }, td, isPcs ? fmtI(v) : fmt(v)); el('small', null, big, isPcs ? t('r.uPcs') : t('r.uM'));
+        const bar = shiftBar(parts, mx); if (bar) td.appendChild(bar);
+        const cap = shiftCap(parts, split, isPcs ? fmtI : fmt); if (cap) td.appendChild(cap);
       };
-      numCell(r.mTot == null ? null : mVal(r), mParts(r), r.hasSplit, false);
-      numCell(r.sTot == null ? null : sVal(r), sParts(r), r.sSplit, true);
-      el('td', { class: 'num', style: r.transport ? 'font-weight:700' : 'color:var(--ink-3)' }, tr, r.transport ? fmtI((r.rock || 0) + (r.soil || 0)) : '');
-      el('td', { class: 'num' }, tr, r.tsamp == null ? '–' : fmtI(r.tsamp));
+      numCell(r.mTot == null ? null : mVal(r), mParts(r), r.hasSplit, false, mxM);
+      numCell(r.sTot == null ? null : sVal(r), sParts(r), r.sSplit, true, mxS);
+      el('td', { class: 'num' + (r.transport ? ' sent' : ' lab') }, tr, r.transport ? fmtI((r.rock || 0) + (r.soil || 0)) : '–');
+      const ttd = el('td', { class: 'num' }, tr); if (r.tsamp == null) ttd.textContent = '–'; else el('span', { class: 'tsm' }, ttd, fmtI(r.tsamp));
       const ntd = el('td', { class: 'notecell' }, tr);
+      if (zero) el('span', { class: 'ztag' }, ntd, t('r.zero'));
       if (r.note) { const d = el('div', { class: 'clamp', tabindex: 0 }, ntd, r.note); d.addEventListener('click', () => d.classList.toggle('open')); d.addEventListener('keydown', (e) => { if (e.key === 'Enter') d.classList.toggle('open'); }); }
       const ptd = el('td', null, tr);
       const items = photoItems([r]);
@@ -1551,7 +1598,7 @@
         if (items.length > 1) el('span', { class: 'n' }, b, String(items.length));
         b.addEventListener('click', () => openPhotos(items, 0));
       }
-      const atd = el('td', { style: 'white-space:nowrap;text-align:right' }, tr);
+      const atd = el('td', { class: 'act' }, tr);
       const iss = issues.get(r.oid);
       if (iss) {
         const worst = SEV_ORDER.find((s) => iss.some((x) => x.sev === s));
@@ -1561,6 +1608,13 @@
       }
       el('a', { href: editUrl(r.oid), target: '_blank', rel: 'noopener', class: 'editl adm' }, atd, t('edit'));
     });
+  }
+  // Тайлбар: ээлжийн өнгө + эрэмбэлэх заавар
+  function renderRecLegend() {
+    const box = $('recLeg'); if (!box) return; box.innerHTML = '';
+    if (F.day) { const s1 = el('span', null, box); el('i', { style: 'background:' + COLORS.day }, s1); s1.appendChild(document.createTextNode(t('r.dayAb') + ' — ' + t('shift.day').toLowerCase())); }
+    if (F.night) { const s2 = el('span', null, box); el('i', { style: 'background:' + COLORS.night }, s2); s2.appendChild(document.createTextNode(t('r.nightAb') + ' — ' + t('shift.night').toLowerCase())); }
+    el('span', null, box, t('r.legSort'));
   }
   function recReportTable() {
     const rows = recsInRange().slice().sort((a, b) => b.date.localeCompare(a.date) || (a.hole || '').localeCompare(b.hole || ''))
