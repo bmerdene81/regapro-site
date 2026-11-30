@@ -751,7 +751,8 @@
   }
 
   let shiftFocus = -1;
-  const PAIR_C = { md: '#f8a36b', mn: '#c4501c', mu: '#f1d2bd', sd: '#86c9f0', sn: '#1d6fa8', su: '#cfe6f5' };
+  // Шүүлтүүрийн ээлжийн өнгөтэй ижил: өдөр — шар, шөнө — ягаан; метр тод, дээж цайвар
+  const PAIR_C = { md: '#f2a600', mn: '#6a4ce2', mu: '#9aa4ad', sd: '#f8d488', sn: '#bcb1f2', su: '#dde2e7' };
   function svgLegend(svg, items, x, y) {
     let cx = x; const maxX = (+svg.getAttribute('width') || 1e9) - 8;
     items.forEach((it) => {
@@ -823,8 +824,8 @@
     let ym = y(lm) + 4, ys = y(ls) + 4;
     if (Math.abs(ym - ys) < 14) { if (ym <= ys) ys = ym + 14; else ym = ys + 14; }
     const lx = cx(li) + Math.max(hw, 4) + 6;
-    S('text', { x: lx, y: ym, 'font-size': 11.5, 'font-weight': 700, fill: PAIR_C.mn }, svg, fmt(lm) + ' ' + t('u.m'));
-    S('text', { x: lx, y: ys, 'font-size': 11.5, 'font-weight': 700, fill: PAIR_C.sn }, svg, fmtI(ls) + (t('u.pcs') ? ' ' + t('u.pcs') : ''));
+    S('text', { x: lx, y: ym, 'font-size': 11.5, 'font-weight': 700, fill: '#191919' }, svg, fmt(lm) + ' ' + t('u.m'));
+    S('text', { x: lx, y: ys, 'font-size': 11.5, 'font-weight': 600, fill: '#5b6670' }, svg, fmtI(ls) + (t('u.pcs') ? ' ' + t('u.pcs') : ''));
     // X тэнхлэг
     const step = Math.max(1, Math.ceil(48 / band));
     for (let i = days.length - 1; i >= 0; i -= step) S('text', { x: cx(i), y: H - 8, 'text-anchor': 'middle', 'font-size': 11, fill: '#5b6670' }, svg, fmtDate(days[i], 'short'));
