@@ -122,6 +122,7 @@
   const nf1 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
   const nf0 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
   const fdate = (d) => (d ? (LANG === 'en' ? d : d.replace(/-/g, '.')) : '–');
+  const fiso = (d) => (d ? d : '–');   // 2026-11-29
   const fshort = (d) => (d ? d.slice(5).replace('-', '.') : '–');
   let SUM = null, SUM_ERR = '', USER = '', SIGNOUT = null;
 
@@ -147,11 +148,13 @@
     if (SUM === 'none') { box.innerHTML = '<div class="sum-msg">' + esc(t('noData')) + '</div>'; return; }
     const s = SUM, pcs = t('uPcs') ? ' <small>' + esc(t('uPcs')) + '</small>' : '';
     const st = (l, v, d, hl) => '<div class="stat' + (hl ? ' hl' : '') + '"><div class="l">' + esc(l) + '</div><div class="v">' + v + '</div><div class="d">' + d + '</div></div>';
-    box.innerHTML = '<div class="stats">' +
+    // Эхний 3 картыг ногоон нарийн хүрээнд оруулж, зүүн дээд буланд огнооны шошго
+    const cal = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>';
+    box.innerHTML = '<div class="stats sgrp"><div class="sbox" role="group" aria-label="' + esc(fiso(s.date)) + '"><div class="stag">' + cal + '<span>' + esc(fiso(s.date)) + '</span></div><div class="sin">' +
       st(t('kMetres'), nf1.format(s.metres) + ' <small>' + esc(t('uM')) + '</small>', t('vsPrev', delta(s.metres - s.metresPrev)), true) +
       st(t('kSamples'), nf0.format(s.samples) + pcs, t('vsPrev', delta(s.samples - s.samplesPrev))) +
-      st(t('kActive'), nf0.format(s.active), s.activeHoles.length ? esc(s.activeHoles.join(' · ')) : esc(t('noActive'))) +
-      st(t('kSent'), nf0.format(s.sent) + pcs, s.lastSent ? esc(t('sentSub', s.days, fshort(s.lastSent.date), nf0.format(s.lastSent.n))) : esc(t('sentNone', s.days))) +
+      st(t('kActive'), nf0.format(s.active), s.activeHoles.length ? esc(s.activeHoles.join(' · ')) : esc(t('noActive'))) + '</div></div>' +
+      st(t('kSent'), nf0.format(s.sent) + pcs, s.lastSent ? esc(t('sentSub', s.days, fiso(s.lastSent.date), nf0.format(s.lastSent.n))) : esc(t('sentNone', s.days))) +
       '</div>';
   }
   function heroData() {

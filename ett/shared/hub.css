@@ -69,6 +69,12 @@
 .stat .d{font-size:.8rem;color:#aec3cc;overflow-wrap:anywhere}
 .stat .d .up{color:#8fe07a;font-weight:700}.stat .d .down{color:#ffa094;font-weight:700}
 .stat.hl{border-color:rgba(108,192,74,.55);background:linear-gradient(180deg,rgba(108,192,74,.14),rgba(255,255,255,.04))}
+/* Сүүлийн өдрийн товч: эхний 3 карт ногоон нарийн хүрээнд, зүүн дээд буланд огнооны шошго */
+.stats.sgrp{grid-template-columns:minmax(0,3fr) minmax(0,1fr);align-items:stretch}
+.stats.sgrp>.stat{margin-top:27px}
+.sbox{position:relative;min-width:0;margin-top:27px;padding:10px;border:1px solid rgba(108,192,74,.75);border-radius:0 16px 16px 16px}
+.sin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stag{position:absolute;left:-1px;top:-27px;height:27px;display:flex;align-items:center;gap:7px;padding:0 12px;background:#6cc04a;color:#0b2232;border-radius:9px 9px 0 0;font:700 12.5px/1 var(--ett-font);white-space:nowrap}
 .sum-msg{font-size:.9rem;color:#aec3cc}
 
 /* хэрэгслүүд — неон контур шил (3-р хувилбар) */
@@ -159,6 +165,8 @@ a.tool{text-decoration:none;transition:transform .2s,box-shadow .2s}
   .hero-grid{grid-template-columns:minmax(0,1fr);gap:8px}
   .hero-3d{aspect-ratio:16/10;min-height:0;max-width:640px;width:100%;margin:0 auto}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats.sgrp{grid-template-columns:minmax(0,1fr)}
+  .stats.sgrp>.stat{margin-top:0}
   .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
   .feats.n2{grid-template-columns:minmax(0,1fr)}
   .two{grid-template-columns:minmax(0,1fr)}
@@ -177,5 +185,6 @@ a.tool{text-decoration:none;transition:transform .2s,box-shadow .2s}
   .search{min-width:0;flex:1 1 100%}
   .btn{flex:1 1 auto}
   .stat .v{font-size:1.6rem}
+  .sin{grid-template-columns:repeat(2,minmax(0,1fr))}.sin>.stat.hl{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){.btn,.feat{transition:none}.btn:hover,.feat:hover{transform:none}}
