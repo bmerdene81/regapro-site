@@ -1498,8 +1498,6 @@
     if (F.night) parts.push(t('r.nightAb') + ' ' + fmt(p.night));
     return parts.join(' · ');
   }
-  // Цооног бүрт өөр өнгө (ээлжийн өнгө — шар/ягаан — орохгүй)
-  const HOLE_PAL = ['#257de0', '#f47230', '#00b894', '#ee7fac', '#008a17', '#1B4560', '#c9561d', '#2a9fd6'];
   function renderRecs() {
     const host = $('recTbl'); host.innerHTML = '';
     const rows = recRows(), issues = recIssues();
@@ -1511,8 +1509,9 @@
     if (!rows.length) { el('div', { class: 'empty' }, host, t('noData')); return; }
     const grouped = REC.key === 'date', wd = t('wd');
     const hName = (r) => r.holes.join(', ') || r.other || '–';
-    const hNames = [...new Set(rows.flatMap((r) => r.holes.length ? r.holes : [r.other || '–']))].sort();
-    const hCol = (h) => { const i = hNames.indexOf(h); return i < 0 ? '#9aa4ad' : HOLE_PAL[i % HOLE_PAL.length]; };
+    // Цооногийн цэг — шүүлтүүрийн жагсаалттай ижил: цооногийн төлөвийн өнгө (өрөмдөж байна, дууссан, лабд…)
+    const hInfo = new Map(), D0 = repDay();
+    const hCol = (h) => { if (!hInfo.has(h)) hInfo.set(h, holeInfo(h, D0)); const i = hInfo.get(h); return i ? statusColor(i.status) : '#c3cbd3'; };
     const mxM = Math.max(1e-9, ...drill.map(mVal)), mxS = Math.max(1e-9, ...drill.map(sVal));
     const tb = el('table', { class: 'tbl drt' }, host);
     const cg = el('colgroup', null, tb);
