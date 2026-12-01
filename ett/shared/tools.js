@@ -25,9 +25,9 @@ window.ETT_TOOLS = [
   { id: 'safety', path: 'safety/', status: 'ready', icon: 'shield', legacy: 'Safety Reports',
     mn: { name: 'Аюулгүй ажиллагаа', short: 'ХАБ', desc: 'Долоо хоног бүрийн ХАБЭА-н тайлан: осол, зөрчилгүй хоног, баг, хийгдсэн ажил, сэдвийн ангилал, зураг, гарын үсэг. 7 хоногийн тайлан (PDF), PDF · Word · Excel тайлан.', tabs: ['Тойм', '7 хоногийн тайлан', 'Ажилтнууд', 'Өгөгдлийн чанар'] },
     en: { name: 'Safety', short: 'Safety', desc: 'Weekly HSE reports: incident-free days, team, work done, topics, photos and signatures. Weekly report (PDF), PDF · Word · Excel reports.', tabs: ['Overview', 'Weekly reports', 'People', 'Data quality'] } },
-  { id: 'sample-list', path: 'sample-list/', status: 'planned', icon: 'list', legacy: 'Sample List',
-    mn: { name: 'Дээжийн жагсаалт', short: 'Дээжийн жагс.', desc: 'Бүх дээжийн жагсаалт, хайлт.' },
-    en: { name: 'Sample list', short: 'Samples', desc: 'All samples — list and search.' } },
+  { id: 'sample-list', path: 'sample-list/', status: 'ready', icon: 'list', legacy: 'Sample List',
+    mn: { name: 'Дээжийн жагсаалт', short: 'Дээжийн жагс.', desc: 'Дээж бүрийн паспорт: дээжилснээс лабд хүрч, туршигдах хүртэлх явц, тээвэрлэлт, лабын үзлэг, 9 төрлийн туршилтын үр дүн. Цооног × туршилт, хайлт, цооногийн тайлан (PDF), PDF · Word · Excel тайлан.', tabs: ['Тойм', 'Дээж', 'Цооног', 'Туршилт', 'Өгөгдлийн чанар'] },
+    en: { name: 'Sample list', short: 'Samples', desc: 'A passport for every sample: progress from sampling to lab receipt and testing, transport, lab inspection and results of 9 test types. Hole × test matrix, search, hole report (PDF), PDF · Word · Excel reports.', tabs: ['Overview', 'Samples', 'Holes', 'Tests', 'Data quality'] } },
   { id: 'drilling-map', path: 'drilling-map/', status: 'planned', icon: 'map', legacy: 'Drilling Map',
     mn: { name: 'Өрөмдлөгийн зураг', short: 'Газрын зураг', desc: 'Цооногийн байршил газрын зураг дээр.' },
     en: { name: 'Drilling map', short: 'Map', desc: 'Drillhole locations on a map.' } },
@@ -45,6 +45,7 @@ window.ETT_TOOLS = [
 window.ETT_LAB_ONLY_HOLES = ['WTSBH_26229', 'WTSBH_26238', 'WTSBH_26231'];
 
 window.ETT_NEWS = [
+  { date: '2026-12-01', tool: 'sample-list', mn: 'Шинэ хэрэгсэл: дээжийн жагсаалт — дээж бүрийн явц (дээжилсэн → илгээсэн → лабд хүрсэн → туршсан), лабын үзлэг, 9 төрлийн туршилтын үр дүн, цооног × туршилтын хүснэгт, цооногийн тайлан (PDF), PDF · Word · Excel · CSV тайлан', en: 'New tool: sample list — progress of every sample (sampled → dispatched → at lab → tested), lab inspection, results of 9 test types, hole × test matrix, hole report (PDF), PDF · Word · Excel · CSV reports' },
   { date: '2026-12-01', tool: 'water-depth', mn: 'Шинэ хэрэгсэл: усны түвшин — цооног бүрийн усны түвшин ба өрөмдлөгийн гүнгийн профайл, хэмжилт бүрийн жагсаалт, давхар болон алдаатай бичлэгийн шалгалт, цооногийн тайлан (PDF), PDF · Word · Excel · CSV тайлан', en: 'New tool: water level — water level vs drilled depth for each hole, every reading, duplicate and error checks, hole report (PDF), PDF · Word · Excel · CSV reports' },
   { date: '2026-12-01', tool: 'safety', mn: 'Шинэ хэрэгсэл: аюулгүй ажиллагаа — 7 хоног бүрийн ХАБЭА-н тайлан, осол, зөрчилгүй хоног, ажилтны ирц, ХАБ-ын сэдвийн ангилал, зураг, 7 хоногийн тайлан (PDF), PDF · Word · Excel · CSV тайлан', en: 'New tool: safety — weekly HSE reports, incident-free days, attendance by person, HSE topic classification, photos, weekly report (PDF), PDF · Word · Excel · CSV reports' },
   { date: '2026-12-01', tool: 'transportation', mn: 'Шинэ хэрэгсэл: дээж тээвэрлэлт — талбайн илгээлт ба лабын хүлээн авалтыг тулгах, сав бүрийн жагсаалт, замын хугацаа, дээж хайх, тээврийн акт (PDF), PDF · Word · Excel · CSV тайлан', en: 'New tool: sample transport — site dispatch matched with lab receipt, cooler lists, transit time, sample search, transport form (PDF), PDF · Word · Excel · CSV reports' },
