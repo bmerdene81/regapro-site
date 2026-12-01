@@ -924,6 +924,7 @@
     const box = $('pvInfo'); box.innerHTML = '';
     if (!h) { el('div', { class: 'empty' }, box, t('pv.pick')); return; }
     const hd = el('div', { class: 'hd' }, box); el('h2', null, hd, h.hole); stChip(hd, h.status);
+    if (window.ETT && window.ETT.holeLinks) window.ETT.holeLinks(hd, h.hole, 'sample-log');
     if (h.lat != null && h.lon != null) miniMap(box, h);
     else el('p', { class: 'hint', style: 'margin:6px 0 0' }, box, t('i.noLoc'));
     dl(box, [[t('i.program'), pgLbl(h.prog)], [t('i.group'), h.group || null], [t('i.planned'), h.planned != null ? fmt(h.planned, 0) + ' ' + t('u.m') : '–'],
