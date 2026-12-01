@@ -77,7 +77,7 @@
       's.search': 'Дээж, цооног, чулуулгаар хайх (ж: 26042-GT-015)', 's.count': '{0} дээж', 's.pick': 'Жагсаалтаас дээж сонгоно уу', 's.page': '{0}–{1} / {2}', 's.prev': '‹ Өмнөх', 's.next': 'Дараах ›',
       's.test': 'Туршилт', 's.anyTest': '— Бүх туршилт —', 's.noTest': 'Туршилтгүй', 's.keys': '↑ ↓ товчоор дараагийн дээж рүү шилжинэ',
       'd.field': 'Талбайн дээжлэлт', 'd.life': 'Явц', 'd.coc': 'Тээвэрлэлт', 'd.lab': 'Лабын үзлэг', 'd.tests': 'Туршилтын үр дүн', 'd.noTests': 'Туршилтын үр дүн хараахан ороогүй',
-      'd.trip': '{0} · {1}', 'd.disp': 'илгээсэн', 'd.rcv': 'хүлээн авсан', 'd.days': '{0} хоног', 'd.dup': 'давхардал (_D)', 'd.inField': 'талбайн бүртгэлд байхгүй',
+      'd.trip': '{0} · {1}', 'd.tripOpen': 'Тээвэрлэлтийг нээх ↗', 'd.disp': 'илгээсэн', 'd.rcv': 'хүлээн авсан', 'd.days': '{0} хоног', 'd.dup': 'давхардал (_D)', 'd.inField': 'талбайн бүртгэлд байхгүй',
       'h.search': 'Цооног хайх', 'h.count': '{0} цооног', 'h.pick': 'Жагсаалтаас цооног сонгоно уу', 'h.sum': '{0} дээж · {1}–{2} м · {3} – {4}',
       'h.pdf': 'Цооногийн дээжийн тайлан (PDF)', 'h.list': 'Дээжүүд', 'h.gaps': 'Дугаар алгассан: {0}', 'h.open': 'Дээжүүдийг жагсаалтаар харах →',
       't.sum': '{0} дээж · {1} үр дүн · {2} цооног', 't.open': 'Энэ туршилттай дээжүүд →',
@@ -141,7 +141,7 @@
       's.search': 'Search sample, hole, lithology (e.g. 26042-GT-015)', 's.count': '{0} samples', 's.pick': 'Pick a sample from the list', 's.page': '{0}–{1} of {2}', 's.prev': '‹ Previous', 's.next': 'Next ›',
       's.test': 'Test', 's.anyTest': '— Any test —', 's.noTest': 'No tests', 's.keys': 'Use ↑ ↓ to move between samples',
       'd.field': 'Field sampling', 'd.life': 'Progress', 'd.coc': 'Transport', 'd.lab': 'Lab inspection', 'd.tests': 'Test results', 'd.noTests': 'No test results yet',
-      'd.trip': '{0} · {1}', 'd.disp': 'dispatched', 'd.rcv': 'received', 'd.days': '{0} days', 'd.dup': 'duplicate (_D)', 'd.inField': 'not in the field register',
+      'd.trip': '{0} · {1}', 'd.tripOpen': 'Open shipment ↗', 'd.disp': 'dispatched', 'd.rcv': 'received', 'd.days': '{0} days', 'd.dup': 'duplicate (_D)', 'd.inField': 'not in the field register',
       'h.search': 'Find hole', 'h.count': '{0} holes', 'h.pick': 'Pick a hole from the list', 'h.sum': '{0} samples · {1}–{2} m · {3} – {4}',
       'h.pdf': 'Hole sample report (PDF)', 'h.list': 'Samples', 'h.gaps': 'Skipped numbers: {0}', 'h.open': 'Open these samples in the list →',
       't.sum': '{0} samples · {1} results · {2} holes', 't.open': 'Samples with this test →',
@@ -636,7 +636,7 @@
       if (!F.from || F.preset !== 'custom') setPreset(F.preset === 'custom' ? 'all' : F.preset);
       showError(LOAD_ERR.length ? t('err.part', LOAD_ERR.map((k) => k.startsWith('t_') ? t('ts.' + k.slice(2)) : k).join(', ')) : '', !!LOAD_ERR.length);
       $('loading').style.display = 'none';
-      renderFilters(); update();
+      renderFilters(); update(); deepGo();
       if (ADMIN && WANT_DQ) setTab('dq', true);
     } catch (e) { showError(t('err.load', (e && e.message) || e)); }
     finally { main.classList.remove('busy'); $('refreshBtn').disabled = false; }
@@ -711,6 +711,12 @@
   function widen(s) { if (FSAMP.includes(s)) return; F.exType.clear(); F.exStage.clear(); if (s.date && (s.date < F.from || s.date > F.to)) setPreset('all'); renderFilters(); compute(); }
   function openSample(s) { if (!s) return; widen(s); SELS = s; SS.q = s.id; SS.test = ''; SS.hole = null; SS.page = 0; $('sampSearch').value = s.id; $('sampTest').value = ''; setTab('samples'); }
   function openHole(id) { SELH = id; if (!FHOLES.some((h) => h.id === id)) { const s = SAMPLES.find((x) => x.hole === id); if (s) widen(s); } setTab('holes'); }
+  // Бусад хэрэгслээс ?sample= / ?hole= гэж ирсэн бол
+  function deepGo() {
+    const d = window.ETT && window.ETT.takeDeepLink && window.ETT.takeDeepLink(); if (!d) return;
+    if (d.sample) { const p = normId(d.sample), s = p && !p.bad && BYID.get(p.id); if (s) openSample(s); else openList({ q: d.sample }); }
+    else if (d.hole && SAMPLES.some((s) => s.hole === d.hole)) openHole(d.hole);
+  }
   function openList(o) { SS.q = o.q || ''; SS.test = o.test || ''; SS.hole = o.hole || null; SS.page = 0; SELS = null; $('sampSearch').value = SS.q; $('sampTest').value = SS.test; setTab('samples'); }
 
   /* ---------------- Графикууд ---------------- */
@@ -912,7 +918,8 @@
     if (!s) { box.classList.add('empty'); box.textContent = t('s.pick'); return; }
     const hd = el('div', { class: 'tdt1' }, box); el('h3', null, hd, s.id); stageChip(hd, s);
     const hb = el('button', { type: 'button', class: 'tchip link' }, hd, s.hole); hb.addEventListener('click', () => openHole(s.hole));
-    el('div', { class: 'tdsub' }, box, fromTo(s) + ' ' + t('u.m') + (s.thk != null ? ' · ' + fmt(s.thk, 2) + ' ' + t('u.m') : '') + (s.lith ? ' · ' + s.lith : '') + (s.cond ? ' · ' + s.cond : ''));
+    const ssub = el('div', { class: 'tdsub' }, box, fromTo(s) + ' ' + t('u.m') + (s.thk != null ? ' · ' + fmt(s.thk, 2) + ' ' + t('u.m') : '') + (s.lith ? ' · ' + s.lith : '') + (s.cond ? ' · ' + s.cond : ''));
+    if (window.ETT && window.ETT.holeLinks) window.ETT.holeLinks(ssub, s.hole, 'sample-list');
     // Явц: үе шат бүрийн огноо
     const life = el('ol', { class: 'life' }, box);
     const step = (k, date, extra, on) => { const li = el('li', { class: on ? 'on' : null }, life); el('span', { class: 'dot' }, li); const b = el('div', null, li); el('b', null, b, t('stg.' + k)); el('span', null, b, date ? fmtDate(date) : '–'); if (extra) el('small', null, b, extra); };
@@ -926,8 +933,9 @@
     row(t('col.zone'), s.zone); row(t('col.unit'), s.unit); row(t('col.str'), s.str); row(t('col.wth'), s.wth); row(t('col.cooler'), s.cooler);
     if (s.sent || s.recv) {
       const dl2 = el('dl', { class: 'kv' }, sec(t('d.coc')));
-      if (s.sent) { el('dt', null, dl2, t('col.sent')); el('dd', null, dl2, fmtDate(s.sent.date) + (s.sent.lab ? ' · ' + labTxt(s.sent.lab) : '') + (s.sent.T.sender ? ' · ' + s.sent.T.sender : '')); }
-      if (s.recv) { el('dt', null, dl2, t('col.recv')); el('dd', null, dl2, fmtDate(s.recv.date) + (s.recv.lab ? ' · ' + labTxt(s.recv.lab) : '') + (s.recv.T.labRcv ? ' · ' + s.recv.T.labRcv : '')); }
+      const trip = (dd, T) => { if (window.ETT && window.ETT.toolHref) { dd.appendChild(document.createTextNode(' ')); el('a', { href: window.ETT.toolHref('transportation', { trip: T.no }), class: 'editl' }, dd, t('d.tripOpen')); } };
+      if (s.sent) { el('dt', null, dl2, t('col.sent')); trip(el('dd', null, dl2, fmtDate(s.sent.date) + (s.sent.lab ? ' · ' + labTxt(s.sent.lab) : '') + (s.sent.T.sender ? ' · ' + s.sent.T.sender : '')), s.sent.T); }
+      if (s.recv) { el('dt', null, dl2, t('col.recv')); const dd = el('dd', null, dl2, fmtDate(s.recv.date) + (s.recv.lab ? ' · ' + labTxt(s.recv.lab) : '') + (s.recv.T.labRcv ? ' · ' + s.recv.T.labRcv : '')); if (!s.sent || s.sent.T !== s.recv.T) trip(dd, s.recv.T); }
     }
     if (s.insp) { const dl3 = el('dl', { class: 'kv' }, sec(t('d.lab'))); [[t('col.date'), fmtDate(s.insp.date)], [t('col.labCode'), s.insp.lab], [t('col.by'), s.insp.by], [t('col.note'), s.insp.note]].forEach(([k, v]) => { if (!v) return; el('dt', null, dl3, k); el('dd', null, dl3, v); }); }
     const ts = sec(t('d.tests') + (s.nRes ? ' · ' + fmtI(s.nRes) : ''));
@@ -996,7 +1004,8 @@
     const box = $('holePv'); box.innerHTML = ''; box.className = 'tdet';
     if (!h) { box.classList.add('empty'); box.textContent = t('h.pick'); return; }
     const hd = el('div', { class: 'tdt1' }, box); el('h3', null, hd, h.id);
-    el('div', { class: 'tdsub' }, box, t('h.sum', fmtI(h.n), fmt(h.from, 1), fmt(h.to, 1), fmtDate(h.first), fmtDate(h.last)));
+    const hsub = el('div', { class: 'tdsub' }, box, t('h.sum', fmtI(h.n), fmt(h.from, 1), fmt(h.to, 1), fmtDate(h.first), fmtDate(h.last)));
+    if (window.ETT && window.ETT.holeLinks) window.ETT.holeLinks(hsub, h.id, 'sample-list');
     const g = el('div', { class: 'mstats' }, box);
     STAGES.forEach((k) => { const c = el('div', { class: 'ms' }, g); const l = el('div', { class: 'l' }, c); const i = el('i', { class: 'sw' }, l); i.style.background = ST_C[k]; l.appendChild(document.createTextNode(t('st.' + k))); const v = el('div', { class: 'v' }, c, fmtI(h.cnt[k])); el('small', null, v, ' ' + pctI(h.cnt[k], h.n) + '%'); });
     const card = el('div', { class: 'pchart' }, box); el('h4', null, card, t('c.depth'));
@@ -1392,7 +1401,7 @@
       const fx = window.SL_FIXTURE;
       USER = fx.user || ''; if (USER) { $('userBtn').hidden = false; $('userBtn').textContent = USER + ' · ' + t('signout'); }
       if (fx.now) Date.now = () => fx.now;
-      ingest(fx.src); setPreset(fx.preset || 'all'); $('loading').style.display = 'none'; renderFilters(); update(); setAdmin(fx.admin !== false);
+      ingest(fx.src); setPreset(fx.preset || 'all'); $('loading').style.display = 'none'; renderFilters(); update(); setAdmin(fx.admin !== false); deepGo();
       return;
     }
     if (typeof window.require !== 'function') { showError(t('err.lib')); return; }
