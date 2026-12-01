@@ -1906,6 +1906,7 @@ window.V3 = (function () {
     const x = el('button', { type: 'button', class: 'x', 'aria-label': '×' }, c, '×'); x.addEventListener('click', () => select(null));
     const hd = el('h3', null, c); el('span', null, hd, h.hole);
     const st = el('div', { class: 'st' }, c); el('i', { style: 'background:' + ST_COLOR[h.status] }, st); st.appendChild(document.createTextNode(t('st.' + h.status)));
+    if (window.ETT && window.ETT.holeLinks) window.ETT.holeLinks(st, h.hole, '3d');
     const dl = el('dl', null, c);
     const row = (k, v) => { if (v == null || v === '') return; el('dt', null, dl, t(k)); el('dd', null, dl, v); };
     row('c.prog', t('pg.' + h.prog));
