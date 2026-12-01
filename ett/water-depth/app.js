@@ -453,8 +453,8 @@
     const svg = S('svg', { xmlns: NS, viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': o.title || t('c.timeline') });
     if (exp) head(svg, W, H, o);
     // сарын шугам
-    let m = a.slice(0, 7) + '-01'; if (m < a) m = nextMonth(m); let lastLx = -1e9;
-    for (let g = 0; g < 40 && m <= b; g++, m = nextMonth(m)) { const xx = x(m); S('line', { x1: xx, x2: xx, y1: top - 6, y2: H - 6, stroke: '#ececec', 'shape-rendering': 'crispEdges' }, svg); if (xx - lastLx > 40 && xx < W - rw - 14) { tx(svg, xx + 3, top - 9, LANG === 'en' ? MONTHS_EN[+m.slice(5, 7) - 1] + (m.slice(5, 7) === '01' ? ' ' + m.slice(2, 4) : '') : (m.slice(5, 7) === '01' || lastLx < 0 ? m.slice(0, 7) : m.slice(5, 7)), { 'font-size': 10 }); lastLx = xx; } }
+    let m = a.slice(0, 7) + '-01'; if (m < a) m = nextMonth(m); let lastLx = -1e9, lastW = 0;
+    for (let g = 0; g < 40 && m <= b; g++, m = nextMonth(m)) { const xx = x(m); S('line', { x1: xx, x2: xx, y1: top - 6, y2: H - 6, stroke: '#ececec', 'shape-rendering': 'crispEdges' }, svg); const lb = LANG === 'en' ? MONTHS_EN[+m.slice(5, 7) - 1] + (m.slice(5, 7) === '01' ? ' ' + m.slice(2, 4) : '') : (m.slice(5, 7) === '01' || lastLx < 0 ? m.slice(0, 7) : m.slice(5, 7)); if (xx - lastLx > lastW && xx < W - rw - 14) { tx(svg, xx + 3, top - 9, lb, { 'font-size': 10 }); lastLx = xx; lastW = lb.length * 6 + 10; } }
     holes.forEach((h, i) => {
       const yy = top + i * rowH, g = S('g', { tabindex: exp ? null : 0, style: exp ? null : 'cursor:pointer' }, svg);
       tx(g, lw - 8, yy + rowH / 2 + 4, h.id, { 'text-anchor': 'end', fill: '#191919', 'font-size': 11.5, 'font-weight': h.id === SELH && !exp ? 700 : null });
