@@ -355,7 +355,7 @@
       ingest(s, r);
       if (!F.from || F.preset !== 'custom') setPreset(F.preset === 'custom' ? 'all' : F.preset);
       showError(''); $('loading').style.display = 'none';
-      renderFilters(); update();
+      renderFilters(); update(); deepGo();
       if (ADMIN && WANT_DQ) setTab('dq', true);
     } catch (e) { showError(t('err.load', (e && e.message) || e)); }
     finally { main.classList.remove('busy'); $('refreshBtn').disabled = false; }
@@ -441,6 +441,8 @@
   }
   function widen(s) { if (FSESS.includes(s)) return; F.exType.clear(); F.logger = null; if (s.date < F.from || s.date > F.to) setPreset('all'); renderFilters(); compute(); }
   function openHole(id) { SELH = id; const s = SESS.find((x) => x.hole === id); if (s && !FHOLES.some((h) => h.id === id)) widen(s); setTab('holes'); }
+  // Бусад хэрэгслээс ?hole= гэж ирсэн бол тухайн цооногийг нээнэ
+  function deepGo() { const d = window.ETT && window.ETT.takeDeepLink && window.ETT.takeDeepLink(); if (d && d.hole && SESS.some((s) => s.hole === d.hole)) openHole(d.hole); }
   function openSess(s) { SELS = s; widen(s); setTab('sessions'); }
 
   /* ---------------- Графикууд ---------------- */
@@ -651,7 +653,8 @@
     const box = $('holePv'); box.innerHTML = ''; box.className = 'tdet';
     if (!h) { box.classList.add('empty'); box.textContent = t('h.pick'); return; }
     const hd = el('div', { class: 'tdt1' }, box); el('h3', null, hd, h.id); el('span', { class: 'tchip' }, hd, t('type.' + h.type));
-    el('div', { class: 'tdsub' }, box, t('h.sum', fmtDate(h.first), fmtDate(h.last), fmtI(h.sess.length), fmtI(h.n)) + (h.loggers.length ? ' · ' + h.loggers.join(', ') : ''));
+    const hsub = el('div', { class: 'tdsub' }, box, t('h.sum', fmtDate(h.first), fmtDate(h.last), fmtI(h.sess.length), fmtI(h.n)) + (h.loggers.length ? ' · ' + h.loggers.join(', ') : ''));
+    if (window.ETT && window.ETT.holeLinks) window.ETT.holeLinks(hsub, h.id, 'water-depth');
     if (h.inferred) el('div', { class: 'warnl' }, box, '⚠ ' + h.sess.filter((s) => s.how === 'inferred').map((s) => fmtDate(s.date)).join(', ') + ': ' + t('h.inferred'));
     const g = el('div', { class: 'mstats' }, box);
     const st = (l, v, u, sub) => { const c = el('div', { class: 'ms' }, g); el('div', { class: 'l' }, c, l); const vv = el('div', { class: 'v' }, c, v); if (u) el('small', null, vv, ' ' + u); if (sub) el('div', { class: 's' }, c, sub); };
@@ -1088,7 +1091,7 @@
       const fx = window.WD_FIXTURE;
       USER = fx.user || ''; if (USER) { $('userBtn').hidden = false; $('userBtn').textContent = USER + ' · ' + t('signout'); }
       if (fx.now) Date.now = () => fx.now;
-      ingest(fx.sess, fx.meas); setPreset(fx.preset || 'all'); $('loading').style.display = 'none'; renderFilters(); update(); setAdmin(fx.admin !== false);
+      ingest(fx.sess, fx.meas); setPreset(fx.preset || 'all'); $('loading').style.display = 'none'; renderFilters(); update(); setAdmin(fx.admin !== false); deepGo();
       return;
     }
     if (typeof window.require !== 'function') { showError(t('err.lib')); return; }
