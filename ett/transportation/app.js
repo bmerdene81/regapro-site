@@ -570,7 +570,7 @@
       ingest(rows);
       if (!F.from || F.preset !== 'custom') setPreset(F.preset === 'custom' ? 'all' : F.preset);
       showError(''); $('loading').style.display = 'none';
-      renderFilters(); update();
+      renderFilters(); update(); deepGo();
       if (ADMIN && WANT_DQ) setTab('dq', true);
       ATT_DONE = false; loadAttachments().then(() => { ATT_DONE = true; ISSUE_CACHE = null; renderTab(); });
     } catch (e) { showError(t('err.load', (e && e.message) || e)); }
@@ -675,6 +675,13 @@
     else if (TAB === 'trips') renderTrips();
     else if (TAB === 'holes') renderHoles();
     else if (TAB === 'dq') renderDQ();
+  }
+  // Бусад хэрэгслээс ?trip= / ?hole= / ?sample= гэж ирсэн бол
+  function deepGo() {
+    const d = window.ETT && window.ETT.takeDeepLink && window.ETT.takeDeepLink(); if (!d) return;
+    if (d.trip) { const T = TRIPS.find((x) => x.no === d.trip); if (T) { openTrip(T); return; } }
+    if (d.sample) { setPreset('all'); F.exKind.clear(); F.exSt.clear(); renderFilters(); compute(); SS.hq = d.sample; $('sampSearch').value = d.sample; setTab('holes'); return; }
+    if (d.hole && HOLES.some((h) => h.hole === d.hole)) { setPreset('all'); F.exKind.clear(); F.exSt.clear(); renderFilters(); compute(); SELHOLE = d.hole; setTab('holes'); }
   }
   function openTrip(T) { SELTRIP = T; if (!FTRIPS.includes(T)) { F.exKind.delete(T.kind); F.exSt.delete(T.status); if (T.date < F.from || T.date > F.to) setPreset('all'); renderFilters(); compute(); } setTab('trips'); }
 
@@ -1046,7 +1053,8 @@
   function renderHoleDetail(h) {
     const box = $('holeDet'); box.innerHTML = '';
     if (!h) { el('div', { class: 'empty' }, box, t('h.pick')); return; }
-    const hd = el('div', { class: 'hd2' }, box); el('h2', null, hd, holeLbl(h)); el('span', { class: 'meta' }, hd, (h.kind === 'soil' ? t('h.soil') + ' · ' : '') + t('h.meta', fmtI(h.n), fmtI(h.trips.length), fmtDate(h.first), fmtDate(h.last)));
+    const hd = el('div', { class: 'hd2' }, box); el('h2', null, hd, holeLbl(h));
+    if (!isGroup(h) && window.ETT && window.ETT.holeLinks) window.ETT.holeLinks(hd, h.hole, 'transportation'); el('span', { class: 'meta' }, hd, (h.kind === 'soil' ? t('h.soil') + ' · ' : '') + t('h.meta', fmtI(h.n), fmtI(h.trips.length), fmtDate(h.first), fmtDate(h.last)));
     const kb = el('div', { class: 'grid kpis hk' }, box);
     kpi(kb, t('col.shipped'), fmtI(h.n), t('u.pcs'), [h.min != null ? pad3(h.min) + '–' + pad3(h.max) : '–']);
     kpi(kb, t('col.recv'), pctF(h.nRecv, h.n), '', [fmtI(h.nRecv) + ' / ' + fmtI(h.n)], h.nRecv < h.n ? 'warn' : 'good');
@@ -1094,7 +1102,7 @@
     const body = el('tbody', null, tb);
     hits.forEach((s) => s.hits.forEach((x) => {
       const tr = el('tr', { tabindex: 0, style: 'cursor:pointer' }, body);
-      el('td', { class: 'id' }, tr, s.id); el('td', null, tr, fmtDate(x.T.date)); el('td', null, tr, labTxt(x.c.lab));
+      const tdi = el('td', { class: 'id' }, tr); if (s.kind === 'rock' && /-GT-/.test(s.id) && window.ETT && window.ETT.sampleLink) window.ETT.sampleLink(tdi, s.id); else tdi.textContent = s.id; el('td', null, tr, fmtDate(x.T.date)); el('td', null, tr, labTxt(x.c.lab));
       el('td', null, tr, x.d ? dt16(x.T.dRec) : '–'); el('td', null, tr, x.r ? dt16(x.T.rRec) : '–'); stChip(el('td', null, tr), x.T.status, true);
       tr.addEventListener('click', () => openTrip(x.T));
     }));
@@ -1497,7 +1505,7 @@
         return Promise.reject(new Error('fixture')); }, blob: (url) => { const k = +(/attachments\/(\d+)/.exec(url) || [0, 1])[1]; return fetch(fx.photos[k % fx.photos.length]).then((r) => r.blob()); } };
       USER = fx.user || ''; if (USER) { $('userBtn').hidden = false; $('userBtn').textContent = USER + ' · ' + t('signout'); }
       if (fx.now) { const real = Date.now; Date.now = () => fx.now; void real; }
-      ingest(fx.rows); setPreset(fx.preset || 'all'); $('loading').style.display = 'none'; renderFilters(); update(); setAdmin(fx.admin !== false);
+      ingest(fx.rows); setPreset(fx.preset || 'all'); $('loading').style.display = 'none'; renderFilters(); update(); setAdmin(fx.admin !== false); deepGo();
       loadAttachments().then(() => { ATT_DONE = true; ISSUE_CACHE = null; renderTab(); });
       return;
     }
