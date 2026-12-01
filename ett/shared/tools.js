@@ -19,9 +19,9 @@ window.ETT_TOOLS = [
   { id: 'transportation', path: 'transportation/', status: 'ready', icon: 'truck', legacy: 'Transportation',
     mn: { name: 'Дээж тээвэрлэлт', short: 'Тээвэр', desc: 'Талбайгаас илгээсэн, лабд хүлээн авсан дээжийг тулгаж зөрүү илрүүлнэ. Сав бүрийн жагсаалт, замын хугацаа, тээврийн акт, PDF · Word · Excel тайлан.', tabs: ['Тойм', 'Тээвэрлэлт', 'Цооног ба дээж', 'Өгөгдлийн чанар'] },
     en: { name: 'Sample transport', short: 'Transport', desc: 'Matches site dispatch and lab receipt, finds discrepancies. Cooler lists, transit time, transport form, PDF · Word · Excel reports.', tabs: ['Overview', 'Shipments', 'Holes & samples', 'Data quality'] } },
-  { id: 'water-depth', path: 'water-depth/', status: 'planned', icon: 'drop', legacy: 'Water Depth',
-    mn: { name: 'Усны түвшин', short: 'Усны түвшин', desc: 'Цооног дахь усны түвшний хэмжилт.' },
-    en: { name: 'Water depth', short: 'Water depth', desc: 'Water level measurements in holes.' } },
+  { id: 'water-depth', path: 'water-depth/', status: 'ready', icon: 'drop', legacy: 'Water Depth',
+    mn: { name: 'Усны түвшин', short: 'Усны түвшин', desc: 'Цооног дахь усны түвшин өрөмдлөгийн гүнтэй хамт: цооног бүрийн профайл, медиан, хамгийн бага, их, хэмжигч, давхар болон алдаатай бичлэгийн шалгалт. Цооногийн тайлан (PDF), PDF · Word · Excel тайлан.', tabs: ['Тойм', 'Цооног', 'Хэмжилтүүд', 'Өгөгдлийн чанар'] },
+    en: { name: 'Water level', short: 'Water level', desc: 'Water level in holes against drilled depth: profile per hole, median, min and max, loggers, duplicate and error checks. Hole report (PDF), PDF · Word · Excel reports.', tabs: ['Overview', 'Holes', 'Measurements', 'Data quality'] } },
   { id: 'safety', path: 'safety/', status: 'ready', icon: 'shield', legacy: 'Safety Reports',
     mn: { name: 'Аюулгүй ажиллагаа', short: 'ХАБ', desc: 'Долоо хоног бүрийн ХАБЭА-н тайлан: осол, зөрчилгүй хоног, баг, хийгдсэн ажил, сэдвийн ангилал, зураг, гарын үсэг. 7 хоногийн тайлан (PDF), PDF · Word · Excel тайлан.', tabs: ['Тойм', '7 хоногийн тайлан', 'Ажилтнууд', 'Өгөгдлийн чанар'] },
     en: { name: 'Safety', short: 'Safety', desc: 'Weekly HSE reports: incident-free days, team, work done, topics, photos and signatures. Weekly report (PDF), PDF · Word · Excel reports.', tabs: ['Overview', 'Weekly reports', 'People', 'Data quality'] } },
@@ -45,6 +45,7 @@ window.ETT_TOOLS = [
 window.ETT_LAB_ONLY_HOLES = ['WTSBH_26229', 'WTSBH_26238', 'WTSBH_26231'];
 
 window.ETT_NEWS = [
+  { date: '2026-12-01', tool: 'water-depth', mn: 'Шинэ хэрэгсэл: усны түвшин — цооног бүрийн усны түвшин ба өрөмдлөгийн гүнгийн профайл, хэмжилт бүрийн жагсаалт, давхар болон алдаатай бичлэгийн шалгалт, цооногийн тайлан (PDF), PDF · Word · Excel · CSV тайлан', en: 'New tool: water level — water level vs drilled depth for each hole, every reading, duplicate and error checks, hole report (PDF), PDF · Word · Excel · CSV reports' },
   { date: '2026-12-01', tool: 'safety', mn: 'Шинэ хэрэгсэл: аюулгүй ажиллагаа — 7 хоног бүрийн ХАБЭА-н тайлан, осол, зөрчилгүй хоног, ажилтны ирц, ХАБ-ын сэдвийн ангилал, зураг, 7 хоногийн тайлан (PDF), PDF · Word · Excel · CSV тайлан', en: 'New tool: safety — weekly HSE reports, incident-free days, attendance by person, HSE topic classification, photos, weekly report (PDF), PDF · Word · Excel · CSV reports' },
   { date: '2026-12-01', tool: 'transportation', mn: 'Шинэ хэрэгсэл: дээж тээвэрлэлт — талбайн илгээлт ба лабын хүлээн авалтыг тулгах, сав бүрийн жагсаалт, замын хугацаа, дээж хайх, тээврийн акт (PDF), PDF · Word · Excel · CSV тайлан', en: 'New tool: sample transport — site dispatch matched with lab receipt, cooler lists, transit time, sample search, transport form (PDF), PDF · Word · Excel · CSV reports' },
   { date: '2026-11-30', tool: 'monitoring', mn: 'Шинэ хэрэгсэл: дээж хадгалалтын температур — байршил, сав бүрийн явц, хязгаараас гарсан хэмжилт, хяналтын хуанли, PDF · Word · Excel · CSV · PNG · SVG тайлан', en: 'New tool: sample storage temperature — trend per location and cooler, out-of-range readings, check calendar, PDF · Word · Excel · CSV · PNG · SVG reports' },
