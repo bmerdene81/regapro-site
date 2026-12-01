@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Дээжийн жагсаалт · RegaPro</title>
+<link rel="icon" href="../../images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/ett.css?v=20261128a">
+<link rel="stylesheet" href="../shared/tool.css?v=20261128b">
+<style>
+/* Administrator-т л харагдах хэсэг */
+body:not(.is-admin) .adm{display:none !important}
+#kpis{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}
+.kpi .sub2{font-size:12.5px;color:var(--ink-2)}
+.kpi.warn .val{color:#b26a00}.kpi.bad .val{color:#b3261e}.kpi.good .val{color:#1e5e2c}
+.kpi.hero{background:linear-gradient(135deg,#eef8ef,#fff 70%);border:1px solid #cfe6d2}
+.row-o{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:14px;margin-top:14px}
+.row-2b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.lgs{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink);margin-left:12px}
+.lgs i{width:11px;height:11px;border-radius:2px;display:inline-block}.lgs i.dot{border-radius:50%}
+.hd .lgw{display:flex;flex-wrap:wrap}
+.mt{margin-top:14px}
+/* Осол/зөрчлийн тэмдэг */
+.inc{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px 2px 7px;white-space:nowrap}
+.inc::before{content:"";width:7px;height:7px;border-radius:50%;flex:none;background:currentColor}
+.inc.ok{background:#e7f4ea;color:#1e5e2c}.inc.bad{background:#fdecea;color:#8c1d18}.inc.na{background:#eef1f4;color:#5b6670}
+/* Хүн, ажлын чип */
+.team,.achips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.pc{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:2px 10px 2px 7px;background:#fff;white-space:nowrap}
+.pc i{width:8px;height:8px;border-radius:50%;flex:none}.pc.s i{background:#257de0}.pc.h i{background:#f47230}
+.ach{font-size:12px;background:#eef4f8;color:#21455c;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.adots{display:inline-flex;gap:3px;vertical-align:middle;flex-wrap:wrap;max-width:80px}.ad{width:8px;height:8px;border-radius:2px;background:#257de0;display:inline-block}
+.thc{font:inherit;font-size:12px;border:1px solid #bfe3d8;background:#effaf6;color:#0b5d47;border-radius:6px;padding:2px 8px;cursor:pointer}
+.thc:hover{border-color:#00a07a}.thc.on{background:#00a07a;color:#fff;border-color:#00a07a}
+/* Сүүлийн тайлан */
+.lt1{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.lt1 b{font:700 16px/1.3 var(--font)}
+.ltsub{color:var(--ink-2);font-size:13px;margin-top:2px}
+.ltxt{font-size:13.5px;line-height:1.5;color:var(--ink);margin:10px 0 0;white-space:pre-wrap}
+.clamp4{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.pmini{display:flex;gap:6px;margin-top:10px;align-items:center}
+.pmini .pt{width:64px;height:48px;border-radius:6px;overflow:hidden;border:1px solid var(--line);background:#1b2b36;padding:0;cursor:pointer;flex:none}
+.pmini .pt img{width:100%;height:100%;object-fit:cover;display:block}
+.pmore{font-size:12.5px;color:var(--ink-2);font-weight:600}
+.linkbtn.more{margin-top:10px;font-weight:600}
+/* Тайлангийн жагсаалт + дэлгэрэнгүй */
+.splist{display:grid;grid-template-columns:minmax(420px,0.85fr) minmax(0,1.25fr);gap:16px;align-items:start}
+.spl{min-width:0}
+#recTbl{max-height:max(560px,calc(100vh - 250px))}
+.rtbl2 tbody tr{cursor:pointer}
+.rtbl2 tbody tr.sel td{background:#e8f2e8!important}
+.rtbl2 tbody tr.sel td:first-child{box-shadow:inset 3px 0 0 #2e7d32}
+.rtbl2 td.id{font-weight:600;white-space:nowrap}
+.rtbl2 td .sub,.htbl td .sub,.rtbl2 td .sub{display:block;font-size:11.5px;color:var(--ink-3);font-weight:400;margin-top:2px}
+.flag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:999px;background:#fff4e5;color:#7a4a00;margin-left:6px}
+.tdet{position:sticky;top:10px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 16px 12px;max-height:calc(100vh - 40px);overflow:auto}
+.tdet.empty{padding:40px 16px;text-align:center;color:var(--ink-3);font-size:13px}
+.tdt1{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tdt1 h3{margin:0;font:700 18px/1.3 var(--font);color:var(--ink)}
+.tdsub{color:var(--ink-2);font-size:13px;margin-top:2px}
+.kv{display:grid;grid-template-columns:150px minmax(0,1fr);gap:5px 12px;margin:12px 0;font-size:13px}
+.kv dt{color:var(--ink-3);font-weight:600}.kv dd{margin:0;color:var(--ink);min-width:0;display:flex;flex-wrap:wrap;gap:4px;align-items:center}.kv dd .team,.kv dd .achips{margin-top:0}.kv .ach,.kv .thc{white-space:normal}
+.txt{font-size:13.5px;line-height:1.55;background:#f6f8fa;border-radius:8px;padding:10px 12px;margin:8px 0 0;word-break:break-word}.txt h4{margin:0 0 4px;font:700 13px/1.3 var(--font)}.txt p{margin:0;white-space:pre-wrap}
+.mut{color:var(--ink-3);font-style:italic;font-size:12.5px}
+.phsec{margin-top:14px}
+.phsec h4{margin:0 0 6px;font:700 13px/1.3 var(--font);color:var(--ink)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px}
+.pgrid .pt{position:relative;aspect-ratio:4/3;border-radius:7px;overflow:hidden;border:1px solid var(--line);background:#1b2b36;padding:0;cursor:pointer}
+.pgrid .pt img{width:100%;height:100%;object-fit:cover;display:block}
+.pgrid .pt:hover,.pmini .pt:hover{outline:2px solid #7fb3d5}
+.pgrid .pt .k{position:absolute;left:4px;bottom:3px;background:rgba(8,28,41,.82);color:#fff;font-size:10.5px;border-radius:4px;padding:0 5px;line-height:16px;max-width:calc(100% - 8px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph-ph{color:#8ea2b1;font-size:12px;display:flex;align-items:center;justify-content:center;height:100%}
+.sg{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;background:#fff;padding:4px;cursor:pointer;font:inherit;text-align:left;max-width:240px}
+.sg:hover{border-color:#7fb3d5}
+.sgi{display:block;height:70px;background:#fff}.sgi img{width:100%;height:100%;object-fit:contain;display:block}.sgi .ph-ph{color:#9aa4ad}
+.pact{display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.btn.sm{min-height:34px;padding:5px 14px;font-size:13px}
+.recl{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--ink-3);margin-top:10px}
+.phint{font-size:11.5px;color:var(--ink-3);margin-top:8px}
+/* Ажилтнууд */
+.pgrid2{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+#pplTbl{max-height:none}
+.htbl tr{cursor:pointer}.htbl tr:hover td{background:#eef4f8}.htbl tr.sel td{background:#e8f2e8!important}
+.htbl td.hole{font-weight:600}
+.dqk{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.editl{white-space:nowrap}
+.tbl.wrap td{white-space:normal}
+.fmts.f3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chart svg{display:block;max-width:100%}
+#themeList select{width:100%;border:1px solid #cfd8e0;border-radius:8px;padding:7px 9px;font:inherit;font-size:13.5px;background:#fff}
+@media (max-width:1180px){.row-o,.row-2b{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1100px){.splist{grid-template-columns:minmax(0,1fr)}.tdet{position:static;max-height:none}}
+@media (max-width:700px){.rtbl2 .opt{display:none}.rtbl2 .inc{white-space:normal}.fmts.f3{grid-template-columns:repeat(2,minmax(0,1fr))}.kv{grid-template-columns:minmax(0,1fr)}.kv dt{margin-top:4px}}
+@media print{.tdet{position:static;max-height:none}.splist{grid-template-columns:1fr}.clamp4{-webkit-line-clamp:unset}}
+
+/* Дээжийн жагсаалт */
+.row-o{grid-template-columns:minmax(0,1.25fr) minmax(360px,1fr)}
+.colstack{display:flex;flex-direction:column;gap:14px;min-width:0}
+.tchip{display:inline-flex;align-items:center;font:600 11.5px/1 var(--font);background:#eef4f8;color:#21455c;border-radius:999px;padding:4px 9px;white-space:nowrap;border:0}
+.tchip[hidden]{display:none}.tchip.link{cursor:pointer;background:#e3effb;color:#0f4f8a}.tchip.link:hover{background:#d3e6fa}
+.stc{display:inline-flex;margin:0 4px 3px 0;align-items:center;gap:5px;font:600 11.5px/1 var(--font);border-radius:999px;padding:4px 9px 4px 7px;white-space:nowrap;background:#f1f4f6;color:#33414c}
+.stc i{width:8px;height:8px;border-radius:50%;flex:none}
+.stc.st-tested{background:#e7f4ea;color:#1e5e2c}.stc.st-lab{background:#e6f0fc;color:#0f4f8a}.stc.st-transit{background:#fff4e0;color:#7a4a00}
+.tchips{display:flex;flex-wrap:wrap;gap:3px}.tc{font:600 10.5px/1 var(--font);background:#eef1f4;color:#33414c;border-radius:4px;padding:3px 5px}
+.nw{white-space:nowrap}.mt8{margin-top:8px}
+.rtbl2 .num,.htbl .num,.mtbl .num,.ttbl .num,.mxtbl .num{text-align:right}
+.htbl td.b,.mtbl td.b,.ttbl td.b{font-weight:700}
+.rtbl2 td .sub,.htbl td .sub,.mtbl td .sub,.ttbl td .sub{display:block;font-size:11.5px;color:var(--ink-3);font-weight:400;margin-top:2px}
+.mtbl td,.mtbl th{padding:5px 8px;font-size:12.5px}
+.mbar{display:flex;gap:1px;height:5px;border-radius:3px;overflow:hidden;margin-top:5px;max-width:160px;background:#eef1f4}.mbar i{display:block;min-width:2px}
+.life{list-style:none;margin:12px 0 4px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.life li{position:relative;padding:18px 6px 0 0;min-width:0}
+.life li::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:#dfe5ea}
+.life li .dot{position:absolute;left:0;top:1px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #aab4be;z-index:1}
+.life li.on::before{background:#2e8540}.life li.on .dot{background:#2e8540;border-color:#2e8540}
+.life li b{display:block;font-size:12px;color:var(--ink)}.life li span{display:block;font-size:12.5px;color:var(--ink);font-weight:600}.life li small{display:block;font-size:11px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.life li:not(.on) b,.life li:not(.on) span{color:var(--ink-3);font-weight:500}
+.mstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.ms{background:#f6f8fa;border-radius:10px;padding:9px 11px;min-width:0}
+.ms .l{font-size:11.5px;color:var(--ink-3);font-weight:600;display:flex;align-items:center;gap:6px}.ms .v{font:700 17px/1.3 var(--font);color:var(--ink);margin-top:2px}.ms .v small{font-size:12px;font-weight:600;color:var(--ink-2)}
+.ms .sw{width:9px;height:9px;border-radius:2px;display:inline-block}
+.pchart{border:1px solid var(--line);border-radius:10px;padding:10px 12px 6px;margin-top:4px}
+.pchart h4{margin:0 0 4px;font:700 13px/1.3 var(--font)}
+.warnl{background:#fff4e5;color:#7a4a00;border-radius:8px;padding:6px 10px;font-size:12.5px;margin-top:8px}
+#holeTbl,#sampTbl{max-height:max(560px,calc(100vh - 290px))}
+.pager{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:8px;font-size:12.5px;color:var(--ink-2)}
+.pager .btn[disabled]{opacity:.45;pointer-events:none}
+.rtools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rtools select{border:1px solid #cfd8e0;border-radius:8px;padding:7px 9px;font:inherit;font-size:13.5px;background:#fff;max-width:240px}
+#sampSearch{min-width:260px}
+.mxtbl td,.mxtbl th{padding:5px 8px;font-size:12.5px}
+.mxtbl td.cell{min-width:44px}.mxtbl td.cell.on{background:rgba(37,125,224,var(--a,.2));cursor:pointer;font-weight:600}.mxtbl td.cell.on:hover{outline:2px solid #0f4f8a;outline-offset:-2px}
+.ttbl tbody tr:hover td{background:#eef4f8}
+#errbox.soft{background:#fff4e5;color:#7a4a00;border-color:#f3d39b}
+.card.empty{grid-column:1/-1;padding:30px;text-align:center;color:var(--ink-3)}
+.lgw{display:flex;flex-wrap:wrap}
+.splist{grid-template-columns:minmax(440px,0.95fr) minmax(0,1.15fr)}
+@media (max-width:1180px){.row-o{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1100px){.splist{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.mstats{grid-template-columns:repeat(2,minmax(0,1fr))}.life{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}}
+@media (max-width:700px){.htbl .opt,.mtbl .opt,.ttbl .opt{display:none}#sampSearch{min-width:0;width:100%}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../" aria-label="ЭТТ хэрэгслийн төв · RegaPro"><img class="logo-w" src="../../images/logo-horizontal-white.png" alt="RegaPro" width="150" height="30"><img class="logo-d" src="../../images/logo-horizontal.png" alt="" width="150" height="30"></a>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="ttl">
+    <h1><a class="ett-crumb" href="../" data-i18n="crumb">ЭТТ Геотех</a><span class="ett-crumb-sep" aria-hidden="true">›</span><span data-i18n="title">Дээжийн жагсаалт</span></h1>
+    <div class="sub" id="asof"></div>
+  </div>
+  <div class="acts">
+    <span id="updated" aria-live="polite"></span>
+    <button class="tbtn dl" id="expBtnTop" type="button"><span aria-hidden="true">⤓</span> <span data-i18n="exp.btn">Тайлан татах</span></button>
+    <button class="tbtn" id="refreshBtn" type="button"><span aria-hidden="true">↻</span> <span data-i18n="refresh">Шинэчлэх</span></button>
+    <div class="lang" role="group" aria-label="Хэл / Language">
+      <button type="button" data-lang="mn" aria-pressed="true">MN</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="tbtn" id="userBtn" type="button" hidden></button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Хэсгүүд">
+  <button role="tab" id="t-overview" aria-controls="p-overview" aria-selected="true" data-i18n="tab.overview">Тойм</button>
+  <button role="tab" id="t-samples" aria-controls="p-samples" aria-selected="false" data-i18n="tab.samples">Дээж</button>
+  <button role="tab" id="t-holes" aria-controls="p-holes" aria-selected="false" data-i18n="tab.holes">Цооног</button>
+  <button role="tab" id="t-tests" aria-controls="p-tests" aria-selected="false" data-i18n="tab.tests">Туршилт</button>
+  <button role="tab" id="t-dq" class="adm" aria-controls="p-dq" aria-selected="false" data-i18n="tab.dq">Өгөгдлийн чанар</button>
+  <button class="btn fbtn" type="button" id="filterToggle" aria-expanded="false" data-i18n="filters">Шүүлтүүр</button>
+</nav>
+
+<div class="layout">
+  <aside class="filters" id="filters" aria-label="Шүүлтүүр">
+    <div class="fhead"><strong data-i18n="filters">Шүүлтүүр</strong><button class="linkbtn" id="clearAll" type="button" data-i18n="clear">Цэвэрлэх</button></div>
+    <div class="fsec">
+      <h3 data-i18n="f.period">Дээжилсэн хугацаа</h3>
+      <div class="presets" id="presets">
+        <button type="button" data-days="90" data-i18n="p.90">90 хоног</button>
+        <button type="button" data-days="180" data-i18n="p.180">180 хоног</button>
+        <button type="button" data-days="year" data-i18n="p.year">Энэ он</button>
+        <button type="button" data-days="all" data-i18n="p.all">Бүгд</button>
+      </div>
+      <div class="dates">
+        <label><span data-i18n="f.from">Эхлэх</span><input type="date" id="dFrom"></label>
+        <label><span data-i18n="f.to">Дуусах</span><input type="date" id="dTo"></label>
+      </div>
+    </div>
+    <div class="fsec"><h3 data-i18n="f.stage">Явц</h3><div id="stageList"></div></div>
+    <div class="fsec"><h3 data-i18n="f.type">Цооногийн төрөл</h3><div id="typeList"></div></div>
+    <div class="fsec fbtns">
+      <button class="btn primary" id="expBtn" type="button"><span aria-hidden="true">⤓</span> <span data-i18n="exp.btn">Тайлан татах</span></button>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div id="errbox" role="alert"></div>
+    <div id="loading"><span class="spin" aria-hidden="true"></span> <span data-i18n="loading">Өгөгдөл ачаалж байна…</span></div>
+
+    <!-- 1. Тойм -->
+    <section class="panel on" id="p-overview" role="tabpanel" aria-labelledby="t-overview">
+      <div class="grid kpis" id="kpis"></div>
+      <div class="row-o">
+        <div class="card">
+          <div class="hd"><h2><span data-i18n="c.holes">Цооног бүрийн явц</span> <small data-i18n="c.holesSub"></small></h2>
+            <div class="lgw"><span class="lgs"><i style="background:#2e8540"></i><span data-i18n="st.tested">Туршсан</span></span><span class="lgs"><i style="background:#257de0"></i><span data-i18n="st.lab">Лабд байгаа</span></span><span class="lgs"><i style="background:#f2a600"></i><span data-i18n="st.transit">Замд</span></span><span class="lgs"><i style="background:#aab4be"></i><span data-i18n="st.field">Талбайд</span></span></div></div>
+          <div class="chart" id="holesChart"></div>
+        </div>
+        <div class="colstack">
+          <div class="card"><div class="hd"><h2><span data-i18n="c.funnel">Дээжийн явц</span> <small data-i18n="c.funnelSub"></small></h2></div><div class="chart" id="funnelChart"></div></div>
+          <div class="card"><div class="hd"><h2><span data-i18n="c.tests">Туршилтын төрөл</span> <small data-i18n="c.testsSub"></small></h2></div><div class="chart" id="testsChart"></div></div>
+          <div class="card"><div class="hd"><h2><span data-i18n="c.flow">Сар бүрийн урсгал</span> <small data-i18n="c.flowSub"></small></h2>
+            <div class="lgw"><span class="lgs"><i style="background:#9aa4ad"></i><span data-i18n="fl.logged">дээжилсэн</span></span><span class="lgs"><i style="background:#257de0"></i><span data-i18n="fl.recv">лабд хүрсэн</span></span><span class="lgs"><i style="background:#2e8540"></i><span data-i18n="fl.tested">туршсан</span></span></div></div>
+            <div class="chart" id="flowChart"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Дээж -->
+    <section class="panel" id="p-samples" role="tabpanel" aria-labelledby="t-samples">
+      <div class="card">
+        <div class="hd">
+          <h2><span data-i18n="tab.samples">Дээж</span> <small id="sampSub"></small> <button type="button" class="tchip link" id="sampHoleX" hidden></button></h2>
+          <div class="rtools"><input type="search" id="sampSearch" data-i18n-ph="s.search" placeholder="Дээж, цооног, чулуулгаар хайх" aria-label="Хайх"><select id="sampTest" aria-label="Туршилт"></select></div>
+        </div>
+        <div class="splist">
+          <div class="spl"><div class="tblwrap rwrap" id="sampTbl" tabindex="-1"></div><div class="pager" id="sampPager"></div></div>
+          <aside class="tdet" id="sampPv" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Цооног -->
+    <section class="panel" id="p-holes" role="tabpanel" aria-labelledby="t-holes">
+      <div class="card">
+        <div class="hd">
+          <h2><span data-i18n="tab.holes">Цооног</span> <small id="holeSub"></small></h2>
+          <div class="rtools"><input type="search" id="holeSearch" data-i18n-ph="h.search" placeholder="Цооног хайх" aria-label="Хайх"></div>
+        </div>
+        <div class="splist">
+          <div class="spl"><div class="tblwrap rwrap" id="holeTbl" tabindex="-1"></div></div>
+          <aside class="tdet" id="holePv" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Туршилт -->
+    <section class="panel" id="p-tests" role="tabpanel" aria-labelledby="t-tests">
+      <div class="card"><div class="hd"><h2 data-i18n="tab.tests">Туршилт</h2></div><div class="tblwrap" id="testTbl"></div></div>
+      <div class="card mt"><div class="hd"><h2><span data-i18n="c.matrix">Цооног × туршилт</span> <small data-i18n="c.matrixSub"></small></h2></div><div class="tblwrap" id="matrixTbl"></div></div>
+    </section>
+
+    <!-- 5. Өгөгдлийн чанар -->
+    <section class="panel adm" id="p-dq" role="tabpanel" aria-labelledby="t-dq">
+      <div class="grid kpis dqk" id="dqKpis"></div>
+      <div id="dqList"></div>
+    </section>
+  </main>
+</div>
+
+<div id="tip" role="tooltip"></div>
+
+<div id="signin" role="dialog" aria-modal="true" aria-labelledby="signinH">
+  <div class="box">
+    <img src="../../images/logo-horizontal.png" alt="RegaPro">
+    <h2 id="signinH" data-i18n="signin.h">Нэвтрэх шаардлагатай</h2>
+    <button class="btn primary" id="signinBtn" type="button" data-i18n="signin.btn">Нэвтрэх</button>
+  </div>
+</div>
+
+
+
+<dialog id="expDlg" aria-labelledby="expH">
+  <div class="dlg">
+    <header><h2 id="expH" data-i18n="exp.title">Тайлан татах</h2><button type="button" id="expClose" aria-label="Хаах">×</button></header>
+    <div class="body">
+      <fieldset><legend data-i18n="exp.fmt">Файлын төрөл</legend>
+        <div class="fmts f3">
+          <label class="fmt"><input type="radio" name="expFmt" value="pdf" checked><i style="background:#c62828"></i><b>PDF</b><span data-i18n="exp.pdfD">График, хүснэгттэй тайлан, хэвлэхэд</span></label>
+          <label class="fmt"><input type="radio" name="expFmt" value="docx"><i style="background:#1f5fae"></i><b>Word</b><span data-i18n="exp.docxD">Засаж болох тайлан, график зурагтай</span></label>
+          <label class="fmt"><input type="radio" name="expFmt" value="xlsx"><i style="background:#1d6f42"></i><b>Excel</b><span data-i18n="exp.xlsxD">График + бүх хүснэгт, дээж бүр</span></label>
+          <label class="fmt"><input type="radio" name="expFmt" value="csv"><i style="background:#5b6670"></i><b>CSV</b><span data-i18n="exp.csvD">Дээж бүр мөрөөр, бусад программд</span></label>
+          <label class="fmt"><input type="radio" name="expFmt" value="png"><i style="background:#f2a600"></i><b>PNG</b><span data-i18n="exp.pngD">Нэг хуудас зураг: үзүүлэлт, графикууд</span></label>
+          <label class="fmt"><input type="radio" name="expFmt" value="svg"><i style="background:#6a4ce2"></i><b>SVG</b><span data-i18n="exp.svgD">Ижил зураг, вектор хэлбэрээр</span></label>
+        </div>
+      </fieldset>
+      <div class="scope" id="expScope"></div>
+    </div>
+    <footer><span id="expStatus" aria-live="polite"></span><button class="btn" id="expCancel" type="button" data-i18n="cancel">Болих</button><button class="btn primary" id="expGo" type="button" data-i18n="exp.go">Татах</button></footer>
+  </div>
+</dialog>
+
+<script src="../shared/tools.js?v=20261201d"></script>
+<script src="../shared/ett.js?v=20261130a"></script>
+<script src="app.js?v=20261201d"></script>
+<script src="https://js.arcgis.com/4.32/"></script>
+<script>if (window.ETT) ETT.mountNav({ active: 'sample-list', base: '../' }); SL.boot();</script>
+</body>
+</html>
