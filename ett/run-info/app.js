@@ -326,7 +326,7 @@
       ingest(ps, rs);
       if (!F.from || F.preset !== 'custom') setPreset(F.preset === 'custom' ? 'all' : F.preset);
       showError(''); $('loading').style.display = 'none';
-      renderFilters(); update();
+      renderFilters(); update(); deepGo();
       if (ADMIN && WANT_DQ) setTab('dq', true);
       ATT_DONE = false; loadAttachments().then(() => { ATT_DONE = true; ISSUE_CACHE = null; renderTab(); });
     } catch (e) { showError(t('err.load', (e && e.message) || e)); }
@@ -634,6 +634,11 @@
   }
   const covPct = (h) => h.span > 0 ? Math.min(100, h.cov / h.span * 100) : null;
   function miniBar(td, frac, color, w) { const bm = el('span', { class: 'bar-mini', style: 'width:' + (w || 54) + 'px;margin-right:8px' }, td); const sp = el('span', null, bm); sp.style.width = Math.max(0, Math.min(100, frac * 100)) + '%'; sp.style.background = color; }
+  // Бусад хэрэгслээс ?hole= гэж ирсэн бол тухайн цооногийг нээнэ
+  function deepGo() {
+    const d = window.ETT && window.ETT.takeDeepLink && window.ETT.takeDeepLink(); if (!d || !d.hole) return;
+    setPreset('all'); F.exHoles.clear(); renderFilters(); update(); SELHOLE = d.hole; setTab('holes');
+  }
   function renderHoles() {
     const hs = holeStats(FREC), issues = issuesByOid();
     $('holesSub').textContent = '· ' + fmtI(hs.length) + ' ' + t('col.hole').toLowerCase();
@@ -669,6 +674,7 @@
   function renderHoleDetail(h, issues) {
     if (!h) return;
     $('hdTitle').textContent = h.hole;
+    if (window.ETT && window.ETT.holeLinks) window.ETT.holeLinks($('hdTitle').parentNode, h.hole, 'run-info');
     const a3 = $('hd3d'); a3.href = '../3d/#' + encodeURIComponent(h.hole); a3.textContent = t('hd.3d');
     const cp = covPct(h);
     $('hdMeta').textContent = t('hd.meta', fmtI(h.n), isFinite(h.min) ? fmt(h.min) : '–', isFinite(h.max) ? fmt(h.max) : '–', fmt(h.len), cp == null ? '–' : Math.floor(cp) + '%') +
@@ -1238,7 +1244,7 @@
         return Promise.reject(new Error('fixture')); }, blob: (url) => { const k = +(/attachments\/(\d+)/.exec(url) || [0, 1])[1]; return fetch(fx.photos[(k - 1) % fx.photos.length]).then((r) => r.blob()); } };
       loadDomains(fx.fields0); loadDomains(fx.fields1);
       USER = fx.user || ''; if (USER) { $('userBtn').hidden = false; $('userBtn').textContent = USER + ' · ' + t('signout'); }
-      ingest(fx.parents, fx.runs); setPreset('all'); $('loading').style.display = 'none'; renderFilters(); update(); setAdmin(fx.admin !== false);
+      ingest(fx.parents, fx.runs); setPreset('all'); $('loading').style.display = 'none'; renderFilters(); update(); setAdmin(fx.admin !== false); deepGo();
       loadAttachments().then(() => { ATT_DONE = true; ISSUE_CACHE = null; renderTab(); });
       return;
     }
