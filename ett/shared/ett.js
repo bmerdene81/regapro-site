@@ -43,7 +43,8 @@
       heroLead: 'Хээрээс ирсэн мэдээлэл тайлан, график, газрын зураг болж шууд харагдана. Бүх хэрэгсэл нэг нэвтрэлтээр.',
       ctaDaily: 'Өдөр тутмын тайлан', ctaTools: 'Бүх хэрэгсэл', toolsEyebrow: 'Хэрэгслүүд', toolsTitle: 'Ажлын хэсэг бүрт — нэг хэрэгсэл',
       toolsLead: 'Бэлэн болсон хэрэгсэл шууд нээгдэнэ. Бусад нь шинээр хийгдэх хүртэл хуучин dashboard-оор ажиллана.',
-      open: 'Нээх →', asofShort: '{0}-ны мэдээ'
+      open: 'Нээх →', asofShort: '{0}-ны мэдээ',
+      lkHole: 'Энэ цооног бусад хэрэгсэлд:', lkMenu: '{0} — бусад хэрэгсэлд', lkSample: 'Дээжийн паспорт ↗', lkSampleT: '{0} — дээжийн жагсаалтад нээх'
     },
     en: {
       docTitle: 'ETT tools hub · RegaPro', hubTitle: 'ETT Geotech — Tools hub', hubSub: 'regapro.com/ett',
@@ -67,7 +68,8 @@
       heroLead: 'Field data shows up straight away as reports, charts and maps. Every tool with one sign-in.',
       ctaDaily: 'Daily report', ctaTools: 'All tools', toolsEyebrow: 'Tools', toolsTitle: 'One tool for each part of the work',
       toolsLead: 'Ready tools open straight away. The rest keep running on the old dashboard until they are rebuilt.',
-      open: 'Open →', asofShort: 'data as of {0}'
+      open: 'Open →', asofShort: 'data as of {0}',
+      lkHole: 'This hole in other tools:', lkMenu: '{0} — other tools', lkSample: 'Sample passport ↗', lkSampleT: 'Open {0} in the sample list'
     }
   };
   const t = (k, ...a) => String(STR[LANG] && k in STR[LANG] ? STR[LANG][k] : (k in STR.mn ? STR.mn[k] : k)).replace(/\{(\d)\}/g, (m, i) => (a[i] != null ? a[i] : ''));
@@ -115,7 +117,102 @@
     NAV = { el, active: o.active, base: o.base };
     renderNav();
   }
-  function setLang(l) { LANG = l === 'en' ? 'en' : 'mn'; renderNav(); }
+  function setLang(l) { LANG = l === 'en' ? 'en' : 'mn'; renderNav(); closePop(); }
+
+
+  /* ---------- Хэрэгсэл хооронд холбох ----------
+     ETT.holeLinks(after, hole, current) : «after» элементийн дараа бусад хэрэгслийн холбоосын мөр
+     ETT.holeMenu(anchor, hole, current) : товчны доор жижиг цэс (хүснэгтэнд)
+     ETT.sampleHref(id)                  : дээжийн паспорт (Дээжийн жагсаалт)
+     ETT.toolHref(tool, {hole|sample|trip})
+     ETT.deepLink()                      : ?hole= ?sample= ?trip= (хэрэгсэл ачаалсны дараа нэг удаа) */
+  const HOLE_LINK = {
+    dailyreport: (h) => '?hole=' + h + '#holes',
+    'run-info': (h) => '?hole=' + h + '#holes',
+    'rock-sampling': (h) => '?hole=' + h + '#holes',
+    'sample-log': (h) => '#plan:' + h,
+    transportation: (h) => '?hole=' + h + '#holes',
+    'sample-list': (h) => '?hole=' + h + '#holes',
+    'water-depth': (h) => '?hole=' + h + '#holes',
+    '3d': (h) => '#' + h
+  };
+  const normHoleId = (h) => String(h || '').trim().toUpperCase().replace(/\s+/g, '').replace(/-/g, '_');
+  function toolHref(id, o) {
+    const T = tools().find((x) => x.id === id), base = '../' + (T ? T.path : id + '/');
+    o = o || {};
+    if (o.sample) return base + '?sample=' + encodeURIComponent(o.sample) + '#samples';
+    if (o.trip) return base + '?trip=' + encodeURIComponent(o.trip) + '#trips';
+    if (o.hole && HOLE_LINK[id]) return base + HOLE_LINK[id](encodeURIComponent(normHoleId(o.hole)));
+    return base;
+  }
+  const sampleHref = (id) => toolHref('sample-list', { sample: id });
+  function holeTools(current) { return tools().filter((x) => HOLE_LINK[x.id] && x.status === 'ready' && x.id !== current); }
+  let CSS_DONE = false;
+  function linkCss() {
+    if (CSS_DONE) return; CSS_DONE = true;
+    const st = document.createElement('style');
+    st.textContent = '.ett-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 4px}.ett-links .l{font-size:11.5px;color:#5b6670;font-weight:600;margin-right:2px}' +
+      '.ett-links a,.ett-pop a{display:inline-flex;align-items:center;gap:5px;font:600 12px/1.1 Inter,"Segoe UI",Arial,sans-serif;color:#0f4f8a;background:#eef5fd;border:1px solid #d3e4f7;border-radius:999px;padding:5px 10px 5px 8px;text-decoration:none;white-space:nowrap}' +
+      '.ett-links a:hover,.ett-pop a:hover{background:#dcebfb;border-color:#b9d4f2}.ett-links a svg,.ett-pop a svg{width:14px;height:14px;flex:none}' +
+      '.ett-pop{position:absolute;z-index:2000;background:#fff;border:1px solid #d5dce3;border-radius:10px;box-shadow:0 10px 28px rgba(12,40,57,.18);padding:10px 12px;max-width:330px}' +
+      '.ett-pop h4{margin:0 0 8px;font:700 12.5px/1.3 Inter,"Segoe UI",Arial,sans-serif;color:#0c2839}.ett-pop .row{display:flex;flex-wrap:wrap;gap:6px}' +
+      '.ett-hbtn{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;border-bottom:1px dashed #8aa6bd;text-align:left}.ett-hbtn:hover{color:#0f4f8a;border-bottom-color:#0f4f8a}' +
+      '.ett-slink{color:#0f4f8a;text-decoration:none;border-bottom:1px dashed #8aa6bd}.ett-slink:hover{border-bottom-style:solid}' +
+      'tr.ett-hl td{background:#fff6d6!important;transition:background 1.2s}.ett-plink{margin:2px 0 8px;font-size:12.5px}';
+    document.head.appendChild(st);
+  }
+  function chips(box, hole, current) {
+    holeTools(current).forEach((x) => { const a = document.createElement('a'); a.href = toolHref(x.id, { hole }); a.innerHTML = icon(x.icon) + '<span>' + esc(tx(x).short) + '</span>'; a.title = tx(x).name + ' · ' + hole; box.appendChild(a); });
+  }
+  function holeLinks(after, hole, current) {
+    if (!after || !after.parentNode || !hole) return null;
+    linkCss();
+    let box = after.nextElementSibling;
+    if (!box || !box.classList.contains('ett-links')) { box = document.createElement('div'); box.className = 'ett-links'; after.parentNode.insertBefore(box, after.nextSibling); }
+    box.innerHTML = '<span class="l">' + esc(t('lkHole')) + '</span>';
+    chips(box, hole, current);
+    return box;
+  }
+  let POP = null;
+  function closePop() { if (POP) { POP.remove(); POP = null; document.removeEventListener('pointerdown', onDown, true); document.removeEventListener('keydown', onEsc, true); } }
+  function onDown(e) { if (POP && !POP.contains(e.target)) closePop(); }
+  function onEsc(e) { if (e.key === 'Escape') closePop(); }
+  function holeMenu(anchor, hole, current) {
+    linkCss(); closePop();
+    const p = document.createElement('div'); p.className = 'ett-pop'; p.setAttribute('role', 'dialog');
+    p.innerHTML = '<h4>' + esc(t('lkMenu', hole)) + '</h4><div class="row"></div>';
+    chips(p.querySelector('.row'), hole, current);
+    document.body.appendChild(p); POP = p;
+    const r = anchor.getBoundingClientRect(), w = p.offsetWidth;
+    p.style.left = Math.max(8, Math.min(window.scrollX + r.left, window.scrollX + document.documentElement.clientWidth - w - 8)) + 'px';
+    p.style.top = (window.scrollY + r.bottom + 6) + 'px';
+    setTimeout(() => { document.addEventListener('pointerdown', onDown, true); document.addEventListener('keydown', onEsc, true); }, 0);
+    const a = p.querySelector('a'); if (a) a.focus();
+  }
+  // Цооногийн нэрийг дарахад цэс нээгддэг товч болгох (хүснэгтийн нүдэнд)
+  function holeButton(parent, hole, current, label) {
+    linkCss();
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'ett-hbtn'; b.textContent = label || hole; b.title = t('lkMenu', hole);
+    b.addEventListener('click', (e) => { e.stopPropagation(); holeMenu(b, hole, current); });
+    parent.appendChild(b); return b;
+  }
+  // Дээжийн дугаарыг паспорт руу холбох
+  function sampleLink(parent, id, label) {
+    linkCss();
+    const a = document.createElement('a'); a.className = 'ett-slink'; a.href = sampleHref(id); a.textContent = label || id; a.title = t('lkSampleT', id);
+    a.addEventListener('click', (e) => e.stopPropagation());
+    parent.appendChild(a); return a;
+  }
+  let DL = null;
+  function deepLink() {
+    if (DL) return DL;
+    let q; try { q = new URLSearchParams(location.search); } catch (e) { q = { get: () => null }; }
+    DL = { hole: q.get('hole') ? normHoleId(q.get('hole')) : null, sample: q.get('sample') ? String(q.get('sample')).trim().toUpperCase() : null, trip: q.get('trip') ? +q.get('trip') : null, used: false };
+    return DL;
+  }
+  // Хэрэгсэл өгөгдлөө анх ачаалсны дараа нэг л удаа хэрэглэнэ
+  function takeDeepLink() { const d = deepLink(); if (d.used || (!d.hole && !d.sample && !d.trip)) return null; d.used = true; return d; }
+  function flashRow(tr) { if (!tr) return; linkCss(); tr.classList.add('ett-hl'); tr.scrollIntoView({ block: 'center' }); setTimeout(() => tr.classList.remove('ett-hl'), 2600); }
 
   /* ---------- Төв нүүр ---------- */
   const $ = (id) => document.getElementById(id);
@@ -255,5 +352,5 @@
     }, () => { show('gate'); gateError(t('errLib')); });
   }
 
-  window.ETT = { CFG, icon, mountNav, setLang, hub, t, lang: () => LANG };
+  window.ETT = { CFG, icon, mountNav, setLang, hub, t, lang: () => LANG, toolHref, sampleHref, holeLinks, holeMenu, holeButton, sampleLink, deepLink, takeDeepLink, flashRow, normHoleId };
 })();
