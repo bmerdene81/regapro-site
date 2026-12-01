@@ -1077,8 +1077,8 @@
     cols.forEach(([k, c]) => el('th', { class: c || null }, hr, t(k)));
     const body = el('tbody', null, tb);
     holes.forEach((h) => {
-      const tr = el('tr', h.extra ? { class: 'xrow' } : null, body);
-      const hc = el('td', { class: 'hole' }, tr, h.hole); if (h.extra) xTag(hc);
+      const tr = el('tr', h.extra ? { class: 'xrow', 'data-hole': h.hole } : { 'data-hole': h.hole }, body);
+      const hc = el('td', { class: 'hole' }, tr); if (window.ETT && window.ETT.holeButton) window.ETT.holeButton(hc, h.hole, 'dailyreport'); else hc.textContent = h.hole; if (h.extra) xTag(hc);
       chip(el('td', null, tr), h.status);
       el('td', { style: 'white-space:nowrap' }, tr, fmtDateAuto(h.firstDrill || h.first));
       el('td', { style: 'white-space:nowrap' }, tr, fmtDateAuto(h.last));
@@ -2479,7 +2479,14 @@
     if (want && want !== TAB) { TAB = want; }
     document.querySelectorAll('.tabs [role=tab]').forEach((b) => b.setAttribute('aria-selected', String(b.id === 't-' + TAB)));
     document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('on', p.id === 'p-' + TAB));
-    update();
+    update(); deepGo();
+  }
+  // Бусад хэрэгслээс ?hole= гэж ирсэн бол «Цооногийн явц» дээр тухайн мөрийг тодруулна
+  function deepGo() {
+    const d = window.ETT && window.ETT.takeDeepLink && window.ETT.takeDeepLink(); if (!d || !d.hole) return;
+    if (!holesInRange().some((h) => h.hole === d.hole)) { setPreset('all'); F.exHoles.delete(d.hole); renderFilters(); }
+    setTab('holes');
+    setTimeout(() => { const tr = [...document.querySelectorAll('#holeTbl tr[data-hole]')].find((x) => x.dataset.hole === d.hole); if (tr && window.ETT.flashRow) window.ETT.flashRow(tr); }, 120);
   }
   function showError(msg) { const b = $('errbox'); b.textContent = msg || ''; b.style.display = msg ? 'block' : 'none'; if (msg) $('loading').style.display = 'none'; }
 
