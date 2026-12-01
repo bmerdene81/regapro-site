@@ -22,9 +22,9 @@ window.ETT_TOOLS = [
   { id: 'water-depth', path: 'water-depth/', status: 'planned', icon: 'drop', legacy: 'Water Depth',
     mn: { name: 'Усны түвшин', short: 'Усны түвшин', desc: 'Цооног дахь усны түвшний хэмжилт.' },
     en: { name: 'Water depth', short: 'Water depth', desc: 'Water level measurements in holes.' } },
-  { id: 'safety', path: 'safety/', status: 'planned', icon: 'shield', legacy: 'Safety Reports',
-    mn: { name: 'Аюулгүй ажиллагаа', short: 'ХАБ', desc: 'Аюулгүй ажиллагааны тайлан.' },
-    en: { name: 'Safety reports', short: 'Safety', desc: 'Health and safety reports.' } },
+  { id: 'safety', path: 'safety/', status: 'ready', icon: 'shield', legacy: 'Safety Reports',
+    mn: { name: 'Аюулгүй ажиллагаа', short: 'ХАБ', desc: 'Долоо хоног бүрийн ХАБЭА-н тайлан: осол, зөрчилгүй хоног, баг, хийгдсэн ажил, сэдвийн ангилал, зураг, гарын үсэг. 7 хоногийн тайлан (PDF), PDF · Word · Excel тайлан.', tabs: ['Тойм', '7 хоногийн тайлан', 'Ажилтнууд', 'Өгөгдлийн чанар'] },
+    en: { name: 'Safety', short: 'Safety', desc: 'Weekly HSE reports: incident-free days, team, work done, topics, photos and signatures. Weekly report (PDF), PDF · Word · Excel reports.', tabs: ['Overview', 'Weekly reports', 'People', 'Data quality'] } },
   { id: 'sample-list', path: 'sample-list/', status: 'planned', icon: 'list', legacy: 'Sample List',
     mn: { name: 'Дээжийн жагсаалт', short: 'Дээжийн жагс.', desc: 'Бүх дээжийн жагсаалт, хайлт.' },
     en: { name: 'Sample list', short: 'Samples', desc: 'All samples — list and search.' } },
@@ -45,6 +45,7 @@ window.ETT_TOOLS = [
 window.ETT_LAB_ONLY_HOLES = ['WTSBH_26229', 'WTSBH_26238', 'WTSBH_26231'];
 
 window.ETT_NEWS = [
+  { date: '2026-12-01', tool: 'safety', mn: 'Шинэ хэрэгсэл: аюулгүй ажиллагаа — 7 хоног бүрийн ХАБЭА-н тайлан, осол, зөрчилгүй хоног, ажилтны ирц, ХАБ-ын сэдвийн ангилал, зураг, 7 хоногийн тайлан (PDF), PDF · Word · Excel · CSV тайлан', en: 'New tool: safety — weekly HSE reports, incident-free days, attendance by person, HSE topic classification, photos, weekly report (PDF), PDF · Word · Excel · CSV reports' },
   { date: '2026-12-01', tool: 'transportation', mn: 'Шинэ хэрэгсэл: дээж тээвэрлэлт — талбайн илгээлт ба лабын хүлээн авалтыг тулгах, сав бүрийн жагсаалт, замын хугацаа, дээж хайх, тээврийн акт (PDF), PDF · Word · Excel · CSV тайлан', en: 'New tool: sample transport — site dispatch matched with lab receipt, cooler lists, transit time, sample search, transport form (PDF), PDF · Word · Excel · CSV reports' },
   { date: '2026-11-30', tool: 'monitoring', mn: 'Шинэ хэрэгсэл: дээж хадгалалтын температур — байршил, сав бүрийн явц, хязгаараас гарсан хэмжилт, хяналтын хуанли, PDF · Word · Excel · CSV · PNG · SVG тайлан', en: 'New tool: sample storage temperature — trend per location and cooler, out-of-range readings, check calendar, PDF · Word · Excel · CSV · PNG · SVG reports' },
   { date: '2026-11-30', tool: 'run-info', mn: 'Шинэ хэрэгсэл: run бүрийн зураг, цооногийн run-ий багана ба тасалдал, өдөр тутмын бүртгэл, 12 төрлийн шалгалт', en: 'New tool: photos of every run, hole run column with gaps, daily record, 12 data checks' },
