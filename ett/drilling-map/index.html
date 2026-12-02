@@ -87,6 +87,10 @@ body{display:flex;flex-direction:column;overflow:hidden}
 .leaflet-tooltip.hlabel{background:rgba(12,33,49,.88);color:#fff;border:0;box-shadow:none;font:700 11px/1.2 Inter,system-ui,sans-serif;padding:2px 5px;border-radius:4px}
 .leaflet-tooltip.hlabel.sel{background:#ffeb3b;color:#0c2131}
 .leaflet-tooltip.hlabel:before{display:none}
+.leaflet-tooltip.liclabel{background:rgba(255,255,255,.94);color:#0c2839;border:1px solid #1b6ca8;font:700 11px/1.2 Inter,sans-serif;box-shadow:none;padding:1px 5px}
+.leaflet-tooltip.liclabel:before{display:none}
+.ovpop strong{display:block;margin-bottom:4px}
+.ovpop b{font-weight:700;margin-right:6px}
 #map .leaflet-control-attribution{font-size:10px;background:rgba(255,255,255,.72)}
 .float{position:absolute;top:12px;left:12px;z-index:1100;display:flex;gap:6px}
 .mbtn{border:0;border-radius:8px;background:rgba(255,255,255,.95);box-shadow:0 1px 4px rgba(0,0,0,.25);min-height:36px;padding:4px 12px;font-size:13px;font-weight:600;color:#0c2839}
@@ -192,8 +196,10 @@ body{display:flex;flex-direction:column;overflow:hidden}
         <h2 data-i18n="s.layers">Давхарга</h2>
         <label class="chk"><input type="checkbox" id="lyLabels"><span data-i18n="s.labels">Цооногийн нэр</span></label>
         <label class="chk"><input type="checkbox" id="lyArea"><i class="ln" style="border-top-color:#d4b45a"></i><span data-i18n="s.area">Төслийн талбай</span></label>
-        <label class="chk"><input type="checkbox" id="lyLic"><i class="ln dash" style="border-top-color:#8aa0b3"></i><span data-i18n="s.lic">Лиценз</span></label>
+        <label class="chk"><input type="checkbox" id="lyLic"><i class="ln" style="border-top-color:#1b6ca8"></i><span data-i18n="s.lic">Тусгай зөвшөөрөл</span></label>
         <label class="chk"><input type="checkbox" id="lyFault"><i class="ln dash" style="border-top-color:#ff5a5a"></i><span data-i18n="s.fault">Хагарал</span></label>
+        <label class="chk"><input type="checkbox" id="lyOutcrop"><i class="sw filled" style="background:#c46a1a;border-color:#fff"></i><span data-i18n="s.outcrop">Илэрц</span></label>
+        <p class="hint" id="lyNote" hidden></p>
       </div>
       <details class="sec bmsec" open>
         <summary><h2 data-i18n="s.bm">Газрын зураг</h2></summary>
@@ -232,7 +238,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
 <script src="../shared/tools.js?v=20261202c"></script>
 <script src="../shared/ett.js?v=20261202c"></script>
 <script src="../shared/lib/leaflet/leaflet.js"></script>
-<script src="app.js?v=20261202c"></script>
+<script src="app.js?v=20261202f"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'drilling-map', base: '../' }); DM.boot();</script>
 </body>
