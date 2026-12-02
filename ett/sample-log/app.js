@@ -26,6 +26,7 @@
     ],
     planFolder: 'e9428a8984a0468b9f5137894b7521c5',
     logTitle: 'ETT_log_data',   // лог багануудын өгөгдөл (Excel) — байгууллагын хаалттай файл
+    geoTitle: 'ETT_geophys_data',   // геофизикийн каротаж (Excel) — мөн хаалттай, нэрээр нь хайна
     dailyUrl: SVC + 'survey123_de52e203fb8f4910a02c81194d7b2607/FeatureServer/0',
     rockSvc: SVC + 'service_e2a62e28a59f48c0a380402e682d994d/FeatureServer',
     imageryTiles: 'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
@@ -107,6 +108,11 @@
       'lg.A': 'Тэнхлэгийн (A)', 'lg.D': 'Диаметрийн (D)', 'lg.is50': 'Is(50) ≈ {0} МПа', 'lg.fail': 'Эвдрэл', 'lg.wth': 'Өгөршил', 'lg.str': 'Бат бөх', 'lg.unit': 'Хэсэг', 'lg.calc': 'Is(50)-ийг диаметр, хэмжээгээр тооцоолсон (ойролцоо).',
       'lg.st.done': 'Бүрэн', 'lg.st.part': 'Дутуу', 'lg.st.miss': 'Хийгдээгүй', 'lg.st.cur': 'Өрөмдөж буй', 'lg.st.todo': 'Хүрээгүй', 'lg.st.na': 'Төлөвлөөгүй',
       'lg.shortTy': 'ТҮ −{0}', 'lg.shortPlt': 'PLT −{0}', 'lg.src.live': 'GT дээж: шууд бүртгэлээс', 'lg.src.xl': 'GT дээж: Strater хүснэгтээс', 'lg.status': 'Интервалын гүйцэтгэл', 'lg.drillLine': 'Өрөмдсөн гүн',
+      'lg.geo': 'Геофизик', 'lg.noGeo': 'Энэ цооногт геофизикийн өгөгдөл алга.', 'lg.geoLoad': 'Геофизикийн өгөгдөл ачаалж байна…', 'lg.geoErr': 'Геофизикийн өгөгдөл ачаалагдсангүй: {0}',
+      'lg.wl': 'Усны түвшин', 'lg.company': 'Гүйцэтгэгч', 'lg.logDate': 'Каротажийн огноо',
+      'lc.gamma': 'Гамма', 'lc.gammaU': 'API', 'lc.den': 'Нягт', 'lc.denU': 'г/см³', 'lc.res': 'Эсэргүүцэл', 'lc.resU': 'Ом·м',
+      'lc.cal': 'Каверномер', 'lc.calU': 'мм', 'lc.son': 'Акустик', 'lc.sonU': 'мкс/м', 'lc.ac': 'Ан цав (AC)', 'lc.acU': 'налуу °', 'lc.dev': 'Хазайлт', 'lc.devU': '°',
+      'lg.ssd': 'SSD', 'lg.lsd': 'LSD', 'lg.rsh': 'Гүехэн', 'lg.rdp': 'Гүн', 'lg.dip': 'Налуу', 'lg.az': 'Азимут', 'lg.tilt': 'Хазайлт', 'lg.pick': 'Ан цав',
       'i.loc': 'Цооногийн байршил', 'i.noLoc': 'Байршлын солбицол алга.', 'i.log': 'Дээжлэлтийн гүйцэтгэл', 'i.ty': 'ТҮ дээж', 'i.plt': 'PLT туршилт', 'i.ints': 'Интервал', 'i.intsV': '{0} бүрэн · {1} дутуу · {2} хийгдээгүй · {3} хүрээгүй',
       'i.logSrc': 'Эх файл', 'i.logUpd': 'Лог өгөгдөл шинэчилсэн', 'i.noLog': 'Лог өгөгдөл алга.', 'i.ofPlan': '{0} / {1}',
       'col.ty': 'ТҮ дээж', 'col.pltc': 'PLT',
@@ -187,6 +193,11 @@
       'lg.A': 'Axial (A)', 'lg.D': 'Diametral (D)', 'lg.is50': 'Is(50) ≈ {0} MPa', 'lg.fail': 'Failure', 'lg.wth': 'Weathering', 'lg.str': 'Strength', 'lg.unit': 'Unit', 'lg.calc': 'Is(50) estimated from the specimen size.',
       'lg.st.done': 'Complete', 'lg.st.part': 'Short', 'lg.st.miss': 'Not done', 'lg.st.cur': 'Being drilled', 'lg.st.todo': 'Not reached', 'lg.st.na': 'Not planned',
       'lg.shortTy': 'Lab −{0}', 'lg.shortPlt': 'PLT −{0}', 'lg.src.live': 'GT samples: live register', 'lg.src.xl': 'GT samples: Strater table', 'lg.status': 'Interval progress', 'lg.drillLine': 'Drilled depth',
+      'lg.geo': 'Geophysics', 'lg.noGeo': 'No geophysics data for this hole.', 'lg.geoLoad': 'Loading geophysics…', 'lg.geoErr': 'Geophysics did not load: {0}',
+      'lg.wl': 'Water level', 'lg.company': 'Contractor', 'lg.logDate': 'Log date',
+      'lc.gamma': 'Gamma', 'lc.gammaU': 'API', 'lc.den': 'Density', 'lc.denU': 'g/cc', 'lc.res': 'Resistivity', 'lc.resU': 'Ohm·m',
+      'lc.cal': 'Caliper', 'lc.calU': 'mm', 'lc.son': 'Sonic', 'lc.sonU': 'µs/m', 'lc.ac': 'Fractures (AC)', 'lc.acU': 'dip °', 'lc.dev': 'Deviation', 'lc.devU': '°',
+      'lg.ssd': 'SSD', 'lg.lsd': 'LSD', 'lg.rsh': 'Shallow', 'lg.rdp': 'Deep', 'lg.dip': 'Dip', 'lg.az': 'Azimuth', 'lg.tilt': 'Tilt', 'lg.pick': 'Fracture',
       'i.loc': 'Hole location', 'i.noLoc': 'No coordinates for this hole.', 'i.log': 'Sampling progress', 'i.ty': 'Lab samples', 'i.plt': 'PLT tests', 'i.ints': 'Intervals', 'i.intsV': '{0} complete · {1} short · {2} not done · {3} not reached',
       'i.logSrc': 'Source file', 'i.logUpd': 'Log data updated', 'i.noLog': 'No log data.', 'i.ofPlan': '{0} / {1}',
       'col.ty': 'Lab samples', 'col.pltc': 'PLT',
@@ -466,6 +477,7 @@
       const hh = WANT || parseHash().hole; if (hh && BYH.has(hh)) selectHole(hh, false);
       if (ADMIN && WANT_DQ) setTab('dq');
       loadLog(isRefresh);
+      loadGeo(isRefresh);
     } catch (e) { showError(t('err.load', (e && e.message) || e)); }
     finally { main.classList.remove('busy'); $('refreshBtn').disabled = false; }
   }
@@ -1054,6 +1066,111 @@
     LOG.seq2 = (LOG.seq2 || 0) + 1; ISSUES = null; refreshLogUI();
   }
   function refreshLogUI() { if (!HOLES.length) return; ISSUES = null; renderTab(); }
+
+  /* ---------------- Геофизикийн каротаж (ETT_geophys_data) ----------------
+     Логтой зэрэг, түүнийг хүлээлгүй ачаална. Нэрээр нь хайж, id+modified-оор кэшэлнэ. */
+  const GEO = { state: 'idle', by: new Map(), item: null, err: '', seq: 0 };
+  let GEO_ON = store.get('sl_log_geo', '1') !== '0';
+  const CURVE_KEYS = ['gamma_api', 'ssd_gcc', 'lsd_gcc', 'res_shallow_ohmm', 'res_deep_ohmm', 'caliper_mm', 'sonic60_usm', 'sonic80_usm', 'sonic100_usm'];
+  const GC = { gamma: '#1b7f4e', ssd: '#c0392b', lsd: '#1f5fbf', rsh: '#e67e22', rdp: '#6c3ce0', cal: '#0c2839', s60: '#c0392b', s80: '#1f5fbf', s100: '#1d7a3e', ac: '#9b1c1c', dev: '#0c2839', wl: '#0e8fbf' };
+  const GSCALE = {
+    gamma: { min: 0, max: 300 }, den: { min: 0.5, max: 4 }, res: { min: 1, max: 10000, log: true },
+    cal: { min: 50, max: 400 }, son: { min: 200, max: 800 }, ac: { min: 0, max: 90 }, dev: { min: 0, max: 10 }
+  };
+  const cellNum = (v) => { v = xv(v); if (v == null || v === '') return null; if (typeof v === 'number') return isFinite(v) ? v : null; const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : null; };
+  const geoText = (v) => { v = xv(v); if (v == null || v === '') return null; if (v instanceof Date && !isNaN(v)) return v.toISOString().slice(0, 10); const s = String(v).trim(); return s || null; };
+  function geoSheet(wb, name) { return wb.getWorksheet(name) || wb.worksheets.find((w) => String(w.name || '').toLowerCase() === name) || null; }
+  function geoHead(ws) { const m = {}; ws.getRow(1).eachCell((c, i) => { const s = xs(c.value); if (s) m[String(s).toLowerCase()] = i; }); return m; }
+  function packNum(rows, fields) {
+    rows.sort((a, b) => a.d - b.d);
+    const n = rows.length, out = { d: new Float64Array(n) };
+    fields.forEach((k) => { out[k] = new Float64Array(n); });
+    rows.forEach((row, i) => { out.d[i] = row.d; fields.forEach((k) => { out[k][i] = row[k] == null ? NaN : row[k]; }); });
+    return out;
+  }
+  async function parseGeoXlsx(buf) {
+    await loadLib('exceljs');
+    const wb = new window.ExcelJS.Workbook(); await wb.xlsx.load(buf);
+    const by = new Map();
+    const get = (h) => { let g = by.get(h); if (!g) { g = { curves: null, ac: [], dev: null, meta: null, n: 0, maxD: 0 }; by.set(h, g); } return g; };
+    const bump = (g, d) => { if (d > g.maxD) g.maxD = d; };
+    const wsC = geoSheet(wb, 'curves');
+    if (wsC) {
+      const m = geoHead(wsC), tmp = new Map();
+      wsC.eachRow((row, i) => {
+        if (i === 1) return;
+        const v = row.values, h = normHole(xs(v[m.hole_id || 1])), d = cellNum(v[m.depth_m || 2]);
+        if (!h || d == null) return;
+        const rec = { d }; CURVE_KEYS.forEach((k) => { rec[k] = m[k] ? cellNum(v[m[k]]) : null; });
+        let a = tmp.get(h); if (!a) { a = []; tmp.set(h, a); } a.push(rec);
+      });
+      tmp.forEach((rows, h) => { const g = get(h); g.curves = packNum(rows, CURVE_KEYS); g.n += rows.length; bump(g, g.curves.d[g.curves.d.length - 1] || 0); });
+    }
+    const wsA = geoSheet(wb, 'ac');
+    if (wsA) {
+      const m = geoHead(wsA);
+      wsA.eachRow((row, i) => {
+        if (i === 1) return;
+        const v = row.values, h = normHole(xs(v[m.hole_id || 1])), d = cellNum(v[m.depth_m || 2]);
+        if (!h || d == null) return;
+        const g = get(h); g.ac.push({ d, az: m.dip_azimuth_deg ? cellNum(v[m.dip_azimuth_deg]) : null, dip: m.dip_deg ? cellNum(v[m.dip_deg]) : null }); g.n++; bump(g, d);
+      });
+      by.forEach((g) => g.ac.sort((a, b) => a.d - b.d));
+    }
+    const wsD = geoSheet(wb, 'deviation');
+    if (wsD) {
+      const m = geoHead(wsD), tmp = new Map();
+      wsD.eachRow((row, i) => {
+        if (i === 1) return;
+        const v = row.values, h = normHole(xs(v[m.hole_id || 1])), d = cellNum(v[m.depth_m || 2]);
+        if (!h || d == null) return;
+        const rec = { d, az: m.azimuth_deg ? cellNum(v[m.azimuth_deg]) : null, tilt: m.tilt_deg ? cellNum(v[m.tilt_deg]) : null };
+        let a = tmp.get(h); if (!a) { a = []; tmp.set(h, a); } a.push(rec);
+      });
+      tmp.forEach((rows, h) => { const g = get(h); g.dev = packNum(rows, ['az', 'tilt']); g.n += rows.length; bump(g, g.dev.d[g.dev.d.length - 1] || 0); });
+    }
+    const wsH = geoSheet(wb, 'holes');
+    if (wsH) {
+      const m = geoHead(wsH);
+      wsH.eachRow((row, i) => {
+        if (i === 1) return;
+        const v = row.values, h = normHole(xs(v[m.hole_id || 1])); if (!h) return;
+        const g = get(h);
+        g.meta = {
+          water: m.water_level_m ? cellNum(v[m.water_level_m]) : null,
+          company: m.service_company ? geoText(v[m.service_company]) : null,
+          date: m.log_date ? geoText(v[m.log_date]) : null,
+          notes: m.notes ? geoText(v[m.notes]) : null
+        };
+        if (m.curve_depth_max_m) bump(g, cellNum(v[m.curve_depth_max_m]) || 0);
+      });
+    }
+    return by;
+  }
+  async function loadGeo(isRefresh) {
+    if (!API || !API.findLog) return;
+    const seq = ++GEO.seq;
+    if (GEO.state !== 'ok') { GEO.state = 'loading'; if (HOLES.length) refreshLogUI(); }
+    try {
+      const item = await API.findLog(CONFIG.geoTitle);
+      if (seq !== GEO.seq) return;
+      if (!item) { GEO.state = 'none'; GEO.by = new Map(); GEO.item = null; }
+      else if (!(isRefresh && GEO.state === 'ok' && GEO.item && GEO.item.id === item.id && GEO.item.modified === item.modified)) {
+        const by = await parseGeoXlsx(await API.file(item));
+        if (seq !== GEO.seq) return;
+        GEO.by = by; GEO.item = { id: item.id, modified: item.modified }; GEO.state = 'ok';
+      }
+    } catch (e) { if (seq !== GEO.seq) return; console.warn('geo', e); GEO.state = 'err'; GEO.err = (e && e.message) || String(e); }
+    refreshLogUI();
+  }
+  function geoNote(h) {
+    const n = $('lgGeoNote'); if (!n) return;
+    if (!GEO_ON || !h || viewMode(h) !== 'log') { n.hidden = true; return; }
+    if (GEO.state === 'idle' || GEO.state === 'loading') { n.hidden = false; n.textContent = t('lg.geoLoad'); return; }
+    if (GEO.state === 'err') { n.hidden = false; n.textContent = t('lg.geoErr', GEO.err); return; }
+    if (GEO.state === 'ok' && !(GEO.by.get(h.hole) && GEO.by.get(h.hole).n)) { n.hidden = false; n.textContent = t('lg.noGeo'); return; }
+    n.hidden = true;
+  }
   function gtRecs(h, L) {
     const live = h.samp ? h.samp.recs.filter((r) => r.from != null) : [];
     if (live.length) return { src: 'live', recs: live.map((r) => ({ f: r.from, t: r.to != null && r.to > r.from ? r.to : r.from, id: r.id, c: r.lith ? String(r.lith).toUpperCase() : null, unit: r.unit, zone: r.zone, str: r.str, wth: r.wth })).sort((a, b) => a.f - b.f) };
@@ -1063,14 +1180,20 @@
   const ST_RANK = ['miss', 'part', 'cur', 'todo', 'done', 'na'];
   const worstSt = (a, b) => (ST_RANK.indexOf(a) <= ST_RANK.indexOf(b) ? a : b);
   function logInfo(h) {
-    if (!h || LOG.state !== 'ok') return null;
-    const L = LOG.by.get(h.hole); if (!L || !(L.trig.length || L.plan.length || L.lith.length || L.plt.length)) return null;
+    if (!h || (LOG.state !== 'ok' && LOG.state !== 'none')) return null;
+    const L0 = LOG.state === 'ok' ? LOG.by.get(h.hole) : null;
+    const gp = GEO_ON && GEO.state === 'ok' ? GEO.by.get(h.hole) : null;
+    const hasL = !!(L0 && (L0.trig.length || L0.plan.length || L0.lith.length || L0.plt.length));
+    const hasG = !!(gp && gp.n);
+    if (!hasL && !hasG) return null;
+    const L = L0 || logBlank();
     const n = h.samp ? h.samp.n : 0;
-    if (h._lg && h._lg.seq === LOG.seq2 && h._lg.n === n && h._lg.d === h.drilled) return h._lg.v;
+    const gseq = (GEO_ON ? '1' : '0') + ':' + (GEO.seq || 0) + ':' + (GEO.state || '');
+    if (h._lg && h._lg.seq === LOG.seq2 && h._lg.gseq === gseq && h._lg.n === n && h._lg.d === h.drilled) return h._lg.v;
     const gt = gtRecs(h, L);
     const maxT = (a) => a.reduce((m, r) => Math.max(m, r.t), 0);
     const reach = Math.max(h.drilled || 0, maxT(L.trig), maxT(L.plt), maxT(gt.recs));
-    const bottom = Math.max(10, reach, maxT(L.lith), maxT(L.zone), maxT(L.plan));
+    const bottom = Math.max(10, reach, maxT(L.lith), maxT(L.zone), maxT(L.plan), hasG ? gp.maxD : 0);
     const cnt = (arr, f, tt) => { let c = 0; for (const r of arr) { const m = midD(r); if (m >= f && m < tt) c++; } return c; };
     const state = (plan, done, f, tt) => plan <= 0 ? 'na' : done >= plan ? 'done' : reach < f + 0.01 ? 'todo' : reach < tt - 0.01 ? 'cur' : done > 0 ? 'part' : 'miss';
     const ints = L.plan.map((p, i) => {
@@ -1081,11 +1204,11 @@
     const bad = (s) => s === 'part' || s === 'miss';
     const c = { done: 0, part: 0, miss: 0, todo: 0 };
     ints.forEach((x) => { if (x.st === 'na') return; c[x.st === 'cur' ? 'todo' : x.st]++; });
-    const v = { L, gt, reach, bottom, ints, cnt: c,
+    const v = { L, gt, reach, bottom, ints, cnt: c, geo: hasG ? gp : null,
       tyPlan: ints.reduce((a, x) => a + x.ty, 0), pltPlan: ints.reduce((a, x) => a + x.plt, 0), tyDone: gt.recs.length, pltDone: L.plt.length,
       shortTy: ints.reduce((a, x) => a + (bad(x.sTy) ? x.ty - x.tyD : 0), 0), shortPl: ints.reduce((a, x) => a + (bad(x.sPl) ? x.plt - x.plD : 0), 0),
       shortN: ints.filter((x) => bad(x.sTy) || bad(x.sPl)).length };
-    h._lg = { seq: LOG.seq2, n, d: h.drilled, v };
+    h._lg = { seq: LOG.seq2 || 0, gseq, n, d: h.drilled, v };
     return v;
   }
   function domLith(arr, f, tt) {
@@ -1133,13 +1256,120 @@
   const LST = { done: ['#e6f3e9', '#1d6f42'], part: ['#fff3d6', '#8a5a00'], miss: ['#fde4e1', '#a1261c'], cur: ['#e6f0fb', '#1f5fbf'], todo: ['#ffffff', '#8a949d'], na: ['#f6f7f9', '#9aa4ad'] };
   const PLT_C = '#7b2fbe', TY_C = '#1f5fbf', GT_C = '#e53935';
   const LCOLS = [['depth', 50], ['lith', 56], ['zone', 60], ['trig', 56], ['gt', 74], ['plt', 78], ['pplt', 66], ['pty', 66], ['note', 104]];
-  function logLayout(W) {
-    const base = LCOLS.reduce((a, c) => a + c[1], 0); let extra = Math.max(0, W - base);
-    const note = Math.min(extra * 0.45, 220); extra -= note;
-    const share = { lith: 0.25, trig: 0.25, zone: 0.12, gt: 0.14, plt: 0.12, pplt: 0.06, pty: 0.06 };   // Lith, Trigtek ижил өргөнтэй
+  const GCOLS = [['gamma', 84], ['den', 86], ['res', 90], ['cal', 68], ['son', 86], ['ac', 88], ['dev', 68]];
+  function activeCols(geo) {
+    if (!geo) return LCOLS;
+    const out = [];
+    LCOLS.forEach((c) => { out.push(c); if (c[0] === 'trig') GCOLS.forEach((g) => out.push(g)); });
+    return out;
+  }
+  function logLayout(W, geo) {
+    const cols = activeCols(geo);
+    const base = cols.reduce((a, c) => a + c[1], 0); let extra = Math.max(0, W - base);
+    const note = Math.min(extra * (geo ? 0.28 : 0.45), geo ? 160 : 220); extra -= note;
+    const share = geo
+      ? { lith: 0.1, trig: 0.1, zone: 0.05, gt: 0.07, plt: 0.06, pplt: 0.03, pty: 0.03, gamma: 0.09, den: 0.09, res: 0.09, cal: 0.06, son: 0.09, ac: 0.08, dev: 0.06 }
+      : { lith: 0.25, trig: 0.25, zone: 0.12, gt: 0.14, plt: 0.12, pplt: 0.06, pty: 0.06 };
     const C = {}; let x = 0;
-    LCOLS.forEach(([k, w]) => { const ww = Math.floor(w + (k === 'note' ? note : 0) + (share[k] || 0) * extra); C[k] = { x, w: ww }; x += ww; });
-    C.W = x; return C;
+    cols.forEach(([k, w]) => { const ww = Math.floor(w + (k === 'note' ? note : 0) + (share[k] || 0) * extra); C[k] = { x, w: ww }; x += ww; });
+    C.W = x; C._cols = cols; return C;
+  }
+  const scaleTxt = (spec) => {
+    const f = (n) => spec.log ? (n >= 1000 ? (n / 1000) + 'k' : String(n)) : String(n);
+    return (spec.log ? 'log ' : '') + f(spec.min) + '–' + f(spec.max);
+  };
+  function xTrack(c, spec, v) {
+    if (v == null || !isFinite(v)) return null;
+    let t;
+    if (spec.log) { if (!(v > 0)) return null; t = (Math.log10(v) - Math.log10(spec.min)) / (Math.log10(spec.max) - Math.log10(spec.min)); }
+    else t = (v - spec.min) / (spec.max - spec.min);
+    t = Math.max(0, Math.min(1, t));
+    return c.x + 3 + t * (c.w - 6);
+  }
+  function polyPath(depth, value, y, xAt, minDy) {
+    let out = '', pen = false, lastY = -1e9;
+    const n = depth.length;
+    for (let i = 0; i < n; i++) {
+      const v = value[i];
+      if (!isFinite(v)) { pen = false; continue; }
+      const Y = y(depth[i]);
+      const brk = i + 1 < n && !isFinite(value[i + 1]);
+      if (pen && i < n - 1 && !brk && Y - lastY < minDy) continue;
+      const X = xAt(v);
+      if (X == null) { pen = false; continue; }
+      out += (pen ? 'L' : 'M') + X.toFixed(1) + ' ' + Y.toFixed(1) + ' ';
+      pen = true; lastY = Y;
+    }
+    return out;
+  }
+  function nearestIdx(arr, d, tol) {
+    const n = arr.length; if (!n) return -1;
+    let lo = 0, hi = n - 1;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (arr[m] < d) lo = m + 1; else hi = m; }
+    let best = lo;
+    if (lo > 0 && Math.abs(arr[lo - 1] - d) < Math.abs(arr[lo] - d)) best = lo - 1;
+    return Math.abs(arr[best] - d) <= tol ? best : -1;
+  }
+  const gfmt = (v, d) => (v == null || !isFinite(v) ? '–' : Number(v).toFixed(d));
+  function geoTip(T, key, d, g) {
+    tipHead(T, (d < 100 ? d.toFixed(2) : d.toFixed(1)) + ' ' + t('u.m'));
+    const cv = g.curves, i = cv ? nearestIdx(cv.d, d, 0.16) : -1;
+    const val = (k) => (i < 0 ? null : cv[k][i]);
+    if (key === 'gamma') tipRow(T, GC.gamma, gfmt(val('gamma_api'), 1), t('lc.gamma') + ' API');
+    else if (key === 'den') { tipRow(T, GC.ssd, gfmt(val('ssd_gcc'), 2), 'SSD ' + t('lc.denU')); tipRow(T, GC.lsd, gfmt(val('lsd_gcc'), 2), 'LSD ' + t('lc.denU')); }
+    else if (key === 'res') { tipRow(T, GC.rsh, gfmt(val('res_shallow_ohmm'), val('res_shallow_ohmm') >= 100 ? 0 : 1), t('lg.rsh') + ' ' + t('lc.resU')); tipRow(T, GC.rdp, gfmt(val('res_deep_ohmm'), val('res_deep_ohmm') >= 100 ? 0 : 1), t('lg.rdp') + ' ' + t('lc.resU')); }
+    else if (key === 'cal') tipRow(T, GC.cal, gfmt(val('caliper_mm'), 1), t('lc.cal') + ' ' + t('lc.calU'));
+    else if (key === 'son') { tipRow(T, GC.s60, gfmt(val('sonic60_usm'), 0), '60 ' + t('lc.sonU')); tipRow(T, GC.s80, gfmt(val('sonic80_usm'), 0), '80 ' + t('lc.sonU')); tipRow(T, GC.s100, gfmt(val('sonic100_usm'), 0), '100 ' + t('lc.sonU')); }
+    else if (key === 'ac') {
+      let best = -1, bd = 1e9; g.ac.forEach((p, ix) => { const dd = Math.abs(p.d - d); if (dd < bd) { bd = dd; best = ix; } });
+      const p = best >= 0 && bd <= 0.8 ? g.ac[best] : null;
+      tipRow(T, GC.ac, p ? gfmt(p.dip, 1) + '°' : '–', t('lg.dip'));
+      tipRow(T, null, p ? gfmt(p.az, 1) + '°' : '–', t('lg.az'));
+      if (p) tipRow(T, null, gfmt(p.d, 2), t('lg.depthR') + ', ' + t('u.m'));
+    } else if (key === 'dev') {
+      const dv = g.dev, j = dv ? nearestIdx(dv.d, d, 0.25) : -1;
+      tipRow(T, GC.dev, j < 0 ? '–' : gfmt(dv.tilt[j], 2) + '°', t('lg.tilt'));
+      tipRow(T, null, j < 0 ? '–' : gfmt(dv.az[j], 1) + '°', t('lg.az'));
+    } else if (key === 'wl' && g.meta) tipRow(T, GC.wl, g.meta.water != null ? gfmt(g.meta.water, 2) + ' ' + t('u.m') : '–', t('lg.wl'));
+  }
+  function paintGeo(svg, C, g, ctx) {
+    const y = ctx.y, yb = ctx.yb, P = ctx.P, minDy = 0.7;
+    const clip = (k) => { const id = P.pre + 'gc' + k, c = C[k]; const cp = S('clipPath', { id }, P.defs); S('rect', { x: c.x + 1, y: y(0), width: Math.max(1, c.w - 2), height: Math.max(1, yb - y(0)) }, cp); return 'url(#' + id + ')'; };
+    const track = (k) => { const c = C[k], gg = S('g', { 'clip-path': clip(k) }, svg); S('rect', { x: c.x, y: y(0), width: c.w, height: Math.max(1, yb - y(0)), fill: '#f7faf8' }, gg); return gg; };
+    const stroke = (parent, depth, values, spec, color, c) => {
+      if (!depth || !depth.length) return;
+      const d = polyPath(depth, values, y, (v) => xTrack(c, spec, v), minDy);
+      if (d) S('path', { d, fill: 'none', stroke: color, 'stroke-width': 1.35, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, parent);
+    };
+    const hitR = (k) => { const c = C[k]; S('rect', { x: c.x, y: y(0), width: c.w, height: Math.max(1, yb - y(0)), fill: 'rgba(0,0,0,0)', 'data-geo': k }, svg); };
+    if (g.curves) {
+      const cv = g.curves;
+      stroke(track('gamma'), cv.d, cv.gamma_api, GSCALE.gamma, GC.gamma, C.gamma);
+      const den = track('den'); stroke(den, cv.d, cv.ssd_gcc, GSCALE.den, GC.ssd, C.den); stroke(den, cv.d, cv.lsd_gcc, GSCALE.den, GC.lsd, C.den);
+      const res = track('res');
+      for (let p = Math.ceil(Math.log10(GSCALE.res.min)); p < Math.log10(GSCALE.res.max) - 1e-6; p++) { const x = xTrack(C.res, GSCALE.res, Math.pow(10, p)); if (x != null) S('line', { x1: x, x2: x, y1: y(0), y2: yb, stroke: '#e3e8ec', 'stroke-width': 0.7 }, res); }
+      stroke(res, cv.d, cv.res_shallow_ohmm, GSCALE.res, GC.rsh, C.res); stroke(res, cv.d, cv.res_deep_ohmm, GSCALE.res, GC.rdp, C.res);
+      stroke(track('cal'), cv.d, cv.caliper_mm, GSCALE.cal, GC.cal, C.cal);
+      const son = track('son'); stroke(son, cv.d, cv.sonic60_usm, GSCALE.son, GC.s60, C.son); stroke(son, cv.d, cv.sonic80_usm, GSCALE.son, GC.s80, C.son); stroke(son, cv.d, cv.sonic100_usm, GSCALE.son, GC.s100, C.son);
+      ['gamma', 'den', 'res', 'cal', 'son'].forEach(hitR);
+    } else ['gamma', 'den', 'res', 'cal', 'son'].forEach((k) => { track(k); hitR(k); });
+    const acg = track('ac');
+    g.ac.forEach((p) => {
+      if (p.dip == null || !isFinite(p.dip)) return;
+      const x = xTrack(C.ac, GSCALE.ac, p.dip), yy = y(p.d);
+      const a = (p.az || 0) * Math.PI / 180, dx = Math.sin(a) * 11, dy = -Math.cos(a) * 11;
+      S('line', { x1: x, y1: yy, x2: x + dx, y2: yy + dy, stroke: '#1a1a1a', 'stroke-width': 1.15 }, acg);
+      S('circle', { cx: x, cy: yy, r: 2.35, fill: GC.ac, stroke: '#fff', 'stroke-width': 0.6 }, acg);
+    });
+    hitR('ac');
+    if (g.dev) stroke(track('dev'), g.dev.d, g.dev.tilt, GSCALE.dev, GC.dev, C.dev); else track('dev');
+    hitR('dev');
+    if (g.meta && g.meta.water != null && g.meta.water >= 0) {
+      const yy = Math.round(y(g.meta.water)) + 0.5, x1 = C.gamma.x, x2 = C.dev.x + C.dev.w;
+      S('line', { x1, x2, y1: yy, y2: yy, stroke: GC.wl, 'stroke-width': 1.4, 'stroke-dasharray': '4 3' }, svg);
+      txt(svg, x1 + 4, yy - 3, t('lg.wl') + ' ' + gfmt(g.meta.water, 1), { 'font-size': 9, 'font-weight': 700, fill: GC.wl });
+      S('rect', { x: x1, y: yy - 5, width: x2 - x1, height: 10, fill: 'rgba(0,0,0,0)', 'data-geo': 'wl' }, svg);
+    }
   }
   function tickStep(ppm) { for (const s of [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500]) if (s * ppm >= 40) return s; return 1000; }
   const shortId = (id) => { if (!id) return ''; const m = /(\d+)\s*$/.exec(String(id)); return m ? m[1].slice(-3).padStart(3, '0') : String(id).slice(-4); };
@@ -1157,7 +1387,7 @@
 
   // Лог зурах: part = 'head' | 'body' | 'all'
   function logSvg(h, info, o) {
-    const C = logLayout(o.W), W = C.W, ppm = o.ppm, HDR = o.hdr || 58, pad = 12;
+    const C = logLayout(o.W, !!o.tracks), W = C.W, ppm = o.ppm, HDR = o.hdr || (o.tracks ? 74 : 58), pad = 12;
     const top = o.part === 'all' ? HDR : 0;
     const bodyH = o.part === 'head' ? 0 : Math.ceil(info.bottom * ppm) + pad + 26;
     const H = o.part === 'head' ? HDR : top + bodyH;
@@ -1167,17 +1397,28 @@
     S('rect', { width: W, height: H, fill: '#fff' }, svg);
     // ---- толгой
     if (o.part !== 'body') {
-      const hd = [['depth', 'lc.depth', 'lc.depthS'], ['lith', 'lc.lith', 'lc.lithS'], ['zone', 'lc.zone', 'lc.zoneS'], ['trig', 'lc.trig', 'lc.trigS'], ['gt', 'lc.gt', 'lc.gtS'], ['plt', 'lc.plt', 'lc.pltS'], ['pplt', 'lc.pplt', 'lc.ppltS'], ['pty', 'lc.pty', 'lc.ptyS'], ['note', 'lc.note', null]];
+      const hd = [['depth', 'lc.depth', 'lc.depthS', null], ['lith', 'lc.lith', 'lc.lithS', null], ['zone', 'lc.zone', 'lc.zoneS', null], ['trig', 'lc.trig', 'lc.trigS', null]];
+      if (o.tracks) hd.push(['gamma', 'lc.gamma', 'lc.gammaU', 'gamma'], ['den', 'lc.den', 'lc.denU', 'den'], ['res', 'lc.res', 'lc.resU', 'res'], ['cal', 'lc.cal', 'lc.calU', 'cal'], ['son', 'lc.son', 'lc.sonU', 'son'], ['ac', 'lc.ac', 'lc.acU', 'ac'], ['dev', 'lc.dev', 'lc.devU', 'dev']);
+      hd.push(['gt', 'lc.gt', 'lc.gtS', null], ['plt', 'lc.plt', 'lc.pltS', null], ['pplt', 'lc.pplt', 'lc.ppltS', null], ['pty', 'lc.pty', 'lc.ptyS', null], ['note', 'lc.note', null, null]);
       S('rect', { x: C.pplt.x, y: 0, width: C.pty.x + C.pty.w - C.pplt.x, height: HDR, fill: '#f7f8fb' }, svg);
-      hd.forEach(([k, a, b]) => {
+      if (o.tracks) S('rect', { x: C.gamma.x, y: 0, width: C.dev.x + C.dev.w - C.gamma.x, height: HDR, fill: '#f3f8f4' }, svg);
+      hd.forEach(([k, a, b, sc]) => {
         const c = C[k], cx = c.x + c.w / 2, col = k === 'pplt' ? PLT_C : k === 'pty' ? TY_C : '#0c2839';
-        txt(svg, cx, b ? 23 : 32, t(a), { 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: col });
-        if (b) txt(svg, cx, 38, t(b), { 'text-anchor': 'middle', 'font-size': 9.5, fill: '#5b6670' });
+        const tall = !!o.tracks;
+        txt(svg, cx, b ? (tall ? 16 : 23) : (tall ? 28 : 32), t(a), { 'text-anchor': 'middle', 'font-size': tall && sc ? 10.5 : 11.5, 'font-weight': 700, fill: col });
+        if (b) txt(svg, cx, tall ? 30 : 38, t(b), { 'text-anchor': 'middle', 'font-size': 9, fill: '#5b6670' });
+        if (sc && GSCALE[sc]) txt(svg, cx, 46, scaleTxt(GSCALE[sc]), { 'text-anchor': 'middle', 'font-size': 8, fill: '#33404a' });
         if (c.x > 0) S('line', { x1: c.x + 0.5, x2: c.x + 0.5, y1: 6, y2: HDR, stroke: '#c9d2da' }, svg);
       });
-      S('line', { x1: C.plt.x + C.plt.w / 2 + 0.5, x2: C.plt.x + C.plt.w / 2 + 0.5, y1: 44, y2: HDR, stroke: '#e4e9ee' }, svg);
-      txt(svg, C.plt.x + C.plt.w / 4, 53, 'A', { 'text-anchor': 'middle', 'font-size': 9, fill: PLT_C, 'font-weight': 700 });
-      txt(svg, C.plt.x + C.plt.w * 3 / 4, 53, 'D', { 'text-anchor': 'middle', 'font-size': 9, fill: PLT_C, 'font-weight': 700 });
+      if (o.tracks) {
+        const sw = (x, y, color, label) => { S('line', { x1: x, x2: x + 8, y1: y, y2: y, stroke: color, 'stroke-width': 2 }, svg); txt(svg, x + 10, y + 3, label, { 'font-size': 7.5, fill: '#33404a' }); };
+        sw(C.den.x + 4, 62, GC.ssd, 'SSD'); sw(C.den.x + C.den.w / 2, 62, GC.lsd, 'LSD');
+        sw(C.res.x + 4, 62, GC.rsh, 'S'); sw(C.res.x + C.res.w / 2, 62, GC.rdp, 'D');
+        sw(C.son.x + 3, 62, GC.s60, '60'); sw(C.son.x + C.son.w * 0.36, 62, GC.s80, '80'); sw(C.son.x + C.son.w * 0.68, 62, GC.s100, '100');
+      }
+      S('line', { x1: C.plt.x + C.plt.w / 2 + 0.5, x2: C.plt.x + C.plt.w / 2 + 0.5, y1: HDR - 22, y2: HDR, stroke: '#e4e9ee' }, svg);
+      txt(svg, C.plt.x + C.plt.w / 4, HDR - 5, 'A', { 'text-anchor': 'middle', 'font-size': 9, fill: PLT_C, 'font-weight': 700 });
+      txt(svg, C.plt.x + C.plt.w * 3 / 4, HDR - 5, 'D', { 'text-anchor': 'middle', 'font-size': 9, fill: PLT_C, 'font-weight': 700 });
       S('line', { x1: 0, x2: W, y1: HDR - 0.5, y2: HDR - 0.5, stroke: '#8d99a4' }, svg);
       if (o.part === 'head') return { svg, items };
     }
@@ -1194,6 +1435,7 @@
       S('line', { x1: C.lith.x, x2: C.pplt.x, y1: yy, y2: yy, stroke: '#eef1f4' }, gGrid);
       txt(gGrid, C.depth.w - 11, yy + 3.6, fmtI(d), { 'text-anchor': 'end', 'font-size': 11, 'font-weight': d % (st * 5) === 0 ? 700 : 400, fill: '#33404a' });
     }
+    if (o.tracks) paintGeo(svg, C, o.tracks, { y, yb, P });
     // ---- төлөвлөгөөний интервал (PLT хийх, ТҮ, тэмдэглэл)
     const gPlan = S('g', null, svg), gLines = S('g', null, svg);
     let prevEnd = -1e9, lastNote = -1e9;
@@ -1372,7 +1614,7 @@
     if (m === 'log') { const old = $('viewer').querySelector('iframe'); if (old) old.remove(); PDF.cur = null; PDF.seq++; showLog(h); }
     else { clearLog(); showPdf(h); }
   }
-  function clearLog() { const v = $('viewer'); v.querySelectorAll('.lgs,.lgnav').forEach((n) => n.remove()); v.classList.remove('nav'); $('lgLegend').hidden = true; LV.hole = null; }
+  function clearLog() { const v = $('viewer'); v.querySelectorAll('.lgs,.lgnav').forEach((n) => n.remove()); v.classList.remove('nav'); $('lgLegend').hidden = true; LV.hole = null; const n = $('lgGeoNote'); if (n) n.hidden = true; }
   function showLog(h, anchor) {
     const v = $('viewer');
     $('pvTitle').textContent = h ? h.hole : '–';
@@ -1384,9 +1626,15 @@
     const info = logInfo(h);
     if (!info) return msg(t('lg.noHole') + (h.plan ? '' : ' ' + t('pv.none')));
     setVmsg(null);
-    $('pvMeta').textContent = info.ints.length ? t('lg.meta', fmtI(info.tyDone), fmtI(info.tyPlan), fmtI(info.pltDone), fmtI(info.pltPlan)) : t('lg.metaNoPlan', fmtI(info.pltDone), fmtI(info.gt.recs.length));
+    const metaBits = [info.ints.length ? t('lg.meta', fmtI(info.tyDone), fmtI(info.tyPlan), fmtI(info.pltDone), fmtI(info.pltPlan)) : t('lg.metaNoPlan', fmtI(info.pltDone), fmtI(info.gt.recs.length))];
+    if (info.geo && info.geo.meta) { const m = info.geo.meta; if (m.company) metaBits.push(m.company); if (m.date) metaBits.push(m.date); }
+    $('pvMeta').textContent = metaBits.join(' · ');
+    geoNote(h);
+    document.querySelectorAll('#lgPresets button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.sc === LV.sc)));
+    const geoBtn = $('lgGeo'); if (geoBtn) geoBtn.setAttribute('aria-pressed', String(GEO_ON));
     let wrap = v.querySelector('.lgs');
     if (!anchor && wrap && LV.hole === h.hole && LV.used) anchor = { d: (wrap.scrollTop + wrap.clientHeight / 2 - LV.y0) / LV.used, off: wrap.clientHeight / 2 };
+    LV.hdr = info.geo ? 74 : 58;
     const HDR = LV.hdr, fit = Math.max(0.1, (v.clientHeight - HDR - 44) / info.bottom);
     const ppm = LV.sc > 0 ? PX_M / LV.sc : fit;
     const useNav = ppm > fit * 1.15 && v.clientWidth >= 560;
@@ -1394,8 +1642,8 @@
     if (!wrap) { wrap = el('div', { class: 'lgs', tabindex: '0' }, v); }
     const W = Math.max(600, v.clientWidth - 2 - (useNav ? 60 : 0));
     wrap.innerHTML = '';
-    const hd = el('div', { class: 'lghd' }, wrap); hd.appendChild(logSvg(h, info, { W, ppm, part: 'head', hdr: HDR }).svg);
-    const body = logSvg(h, info, { W, ppm, part: 'body' });
+    const hd = el('div', { class: 'lghd' }, wrap); hd.appendChild(logSvg(h, info, { W, ppm, part: 'head', hdr: HDR, tracks: info.geo }).svg);
+    const body = logSvg(h, info, { W, ppm, part: 'body', hdr: HDR, tracks: info.geo });
     wrap.appendChild(body.svg);
     wrap.setAttribute('aria-label', h.hole + ' · ' + t('lg.log'));
     LV.hole = h.hole; LV.used = ppm; LV.y0 = HDR + body.y0;
@@ -1407,8 +1655,10 @@
     svg.addEventListener('pointermove', (e) => {
       const b = svg.getBoundingClientRect(), yy = e.clientY - b.top, d = (yy - body.y0) / ppm;
       if (d >= 0 && d <= info.bottom) { cross.style.display = ''; cross.setAttribute('transform', 'translate(0,' + yy + ')'); ctext.textContent = d < 100 ? d.toFixed(2) : d.toFixed(1); } else cross.style.display = 'none';
+      const geoEl = e.target.closest ? e.target.closest('[data-geo]') : null;
       const k = e.target.closest ? e.target.closest('[data-k]') : null;
-      if (k) tipShow(e.clientX, e.clientY, body.items[+k.getAttribute('data-k')]); else tipHide();
+      if (geoEl && info.geo) tipShow(e.clientX, e.clientY, (T) => geoTip(T, geoEl.getAttribute('data-geo'), d, info.geo));
+      else if (k) tipShow(e.clientX, e.clientY, body.items[+k.getAttribute('data-k')]); else tipHide();
     });
     svg.addEventListener('pointerleave', () => { cross.style.display = 'none'; tipHide(); });
     let nav = v.querySelector('.lgnav');
@@ -1461,6 +1711,15 @@
     LV.sc = next; store.set('sl_log_sc2', next);
     showLog(h, next ? { d, off } : null);
   }
+  function setLogScale(sc) {
+    if (!SCALES.includes(sc)) return;
+    const h = SEL && BYH.get(SEL), wrap = $('viewer').querySelector('.lgs');
+    if (!h || !wrap || !LV.used) { LV.sc = sc; store.set('sl_log_sc2', sc); return; }
+    const off = (wrap.clientHeight + LV.hdr) / 2;
+    const d = (wrap.scrollTop + off - LV.y0) / LV.used;
+    LV.sc = sc; store.set('sl_log_sc2', sc);
+    showLog(h, { d, off });
+  }
   function renderLogLegend(h, info) {
     const box = $('lgLegend'); box.innerHTML = '';
     $('lgLeg').setAttribute('aria-pressed', String(LGLEG));
@@ -1492,6 +1751,18 @@
     item(g4, swSvg((sv) => { S('rect', { x: 2, y: 2, width: 7, height: 10, rx: 1, fill: GT_C, stroke: '#7f1d1d', 'stroke-width': 0.4 }, sv); txt(sv, 12, 10, '001', { 'font-size': 7.5, fill: '#33404a' }); }), null, t('lg.legGt') + ' — ' + t(info.gt.src === 'live' ? 'lg.src.live' : 'lg.src.xl').replace(/^[^:]*:\s*/, ''));
     item(g4, swSvg((sv) => { S('line', { x1: 0, x2: 5, y1: 7, y2: 7, stroke: PLT_C, 'stroke-width': 1.4 }, sv); txt(sv, 23, 10, '1.2', { 'text-anchor': 'end', 'font-size': 8.5, fill: PLT_C }); }), null, t('lg.legPlt'));
     if (h.drilled > 0) item(g4, swSvg((sv) => S('line', { x1: 0, x2: 24, y1: 7, y2: 7, stroke: '#257de0', 'stroke-width': 1.6, 'stroke-dasharray': '5 3' }, sv)), null, t('lg.drillLine'));
+    if (info.geo) {
+      const g5 = grp(t('lg.geo'), true);
+      const lineSw = (color) => swSvg((sv) => S('line', { x1: 1, x2: 23, y1: 7, y2: 7, stroke: color, 'stroke-width': 2 }, sv));
+      item(g5, lineSw(GC.gamma), null, t('lc.gamma'));
+      item(g5, lineSw(GC.ssd), 'SSD', t('lc.den')); item(g5, lineSw(GC.lsd), 'LSD', null);
+      item(g5, lineSw(GC.rsh), 'S', t('lc.res')); item(g5, lineSw(GC.rdp), 'D', null);
+      item(g5, lineSw(GC.cal), null, t('lc.cal'));
+      item(g5, lineSw(GC.s60), '60', t('lc.son')); item(g5, lineSw(GC.s80), '80', null); item(g5, lineSw(GC.s100), '100', null);
+      item(g5, swSvg((sv) => { S('line', { x1: 4, y1: 11, x2: 12, y2: 3, stroke: '#1a1a1a', 'stroke-width': 1.2 }, sv); S('circle', { cx: 4, cy: 11, r: 2.2, fill: GC.ac, stroke: '#fff', 'stroke-width': 0.5 }, sv); }), null, t('lc.ac'));
+      item(g5, lineSw(GC.dev), null, t('lc.dev'));
+      if (info.geo.meta && info.geo.meta.water != null) item(g5, swSvg((sv) => S('line', { x1: 0, x2: 24, y1: 7, y2: 7, stroke: GC.wl, 'stroke-width': 1.4, 'stroke-dasharray': '4 2' }, sv)), null, t('lg.wl'));
+    }
   }
 
   /* ---------------- 4. Өгөгдлийн чанар ---------------- */
@@ -2048,6 +2319,10 @@
     $('pvMode').addEventListener('click', (e) => { const b = e.target.closest('button[data-v]'); if (!b || b.disabled) return; VIEW = b.dataset.v; store.set('sl_pv_view', VIEW); showView(SEL ? BYH.get(SEL) : null); });
     $('lgLeg').addEventListener('click', () => { LGLEG = !LGLEG; store.set('sl_log_leg', LGLEG ? '1' : '0'); const h = SEL && BYH.get(SEL), x = logInfo(h); if (h && x && LV.hole) renderLogLegend(h, x); else $('lgLeg').setAttribute('aria-pressed', String(LGLEG)); });
     $('lgIn').addEventListener('click', () => zoomLog(1)); $('lgOut').addEventListener('click', () => zoomLog(-1)); $('lgFit').addEventListener('click', () => zoomLog(0));
+    const geoBtn = $('lgGeo');
+    if (geoBtn) { geoBtn.setAttribute('aria-pressed', String(GEO_ON)); geoBtn.addEventListener('click', () => { GEO_ON = !GEO_ON; store.set('sl_log_geo', GEO_ON ? '1' : '0'); geoBtn.setAttribute('aria-pressed', String(GEO_ON)); const h = SEL && BYH.get(SEL); if (h && viewMode(h) === 'log') showLog(h); else geoNote(h); }); }
+    const presets = $('lgPresets');
+    if (presets) presets.addEventListener('click', (e) => { const b = e.target.closest('button[data-sc]'); if (b) setLogScale(+b.dataset.sc); });
     $('viewer').addEventListener('wheel', (e) => { if (!(e.ctrlKey || e.metaKey) || !LV.hole) return; e.preventDefault(); zoomLog(e.deltaY < 0 ? 1 : -1, e.clientY); }, { passive: false });
     $('refreshBtn').addEventListener('click', () => { if (API) loadAll(true); });
     $('filterToggle').addEventListener('click', () => { const f = $('filters'); const o = !f.classList.contains('open'); f.classList.toggle('open', o); $('filterToggle').setAttribute('aria-expanded', String(o)); });
@@ -2071,8 +2346,11 @@
         get: (url) => Promise.resolve(/FeatureServer\/1$/.test(url) ? { fields: fx.unitFields || [] } : {}),
         search: () => Promise.resolve(fx.plans),
         pdf: (p, onProg) => fetch(fx.pdf).then((r) => r.arrayBuffer()).then((b) => { onProg && onProg(b.byteLength, b.byteLength); return b; }),
-        findLog: () => Promise.resolve(fx.log ? { id: 'log', title: 'ETT_log_data', modified: fx.logModified || Date.now() } : null),
-        file: () => fetch(fx.log).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+        findLog: (title) => {
+          if (String(title) === CONFIG.geoTitle) return Promise.resolve(fx.geo ? { id: 'geo', title: CONFIG.geoTitle, modified: fx.geoModified || 1 } : null);
+          return Promise.resolve(fx.log ? { id: 'log', title: 'ETT_log_data', modified: fx.logModified || Date.now() } : null);
+        },
+        file: (it) => fetch(it && it.id === 'geo' ? fx.geo : fx.log).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
       };
       USER = fx.user || ''; if (USER) { $('userBtn').hidden = false; $('userBtn').textContent = USER + ' · ' + t('signout'); }
       ADMIN = fx.admin !== false; document.body.classList.toggle('is-admin', ADMIN);

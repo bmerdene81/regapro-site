@@ -131,6 +131,9 @@ body:not(.is-admin) .adm{display:none !important}
 .lglg .it b{font-weight:700;color:var(--ink)}
 .lglg svg.swv{flex:none;display:block}
 .vbar #lgLeg[aria-pressed="true"]{background:#eef4f8;border-color:#9fb3c4}
+.vbar #lgGeo[aria-pressed="true"]{background:#e8f2e8;border-color:#1d6f42;color:#14532d}
+.geono{margin:0 0 8px;font-size:12.5px;color:#8a5a00;background:#fff3d6;border-radius:8px;padding:6px 10px}
+.geono[hidden]{display:none}
 .fnote{font-size:12px;color:var(--ink-2);margin-top:8px}
 .fnote button{background:none;border:0;padding:0;color:var(--navy-700);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
 @media (max-width:1280px){.pv{grid-template-columns:230px minmax(0,1fr)}.pv .info{grid-column:1 / -1}}
@@ -248,10 +251,11 @@ body:not(.is-admin) .adm{display:none !important}
             <h2 id="pvTitle">–</h2>
             <span id="pvMeta" class="hint" style="margin:0"></span>
             <div class="seg" id="pvMode" role="group" aria-label="Лог / PDF"><button type="button" data-v="log" aria-pressed="true" data-i18n="lg.log">Лог</button><button type="button" data-v="pdf" aria-pressed="false" data-i18n="lg.pdf">PDF</button></div>
-            <span class="vgrp" id="pvLogActs"><button type="button" id="lgOut" data-i18n-title="lg.zoomOut">−</button><span id="lgScale"></span><button type="button" id="lgIn" data-i18n-title="lg.zoomIn">+</button><button type="button" id="lgFit" data-i18n="lg.fit">Бүтнээр</button><button type="button" id="lgLeg" aria-pressed="true" aria-controls="lgLegend" data-i18n="lg.leg">Тайлбар</button></span>
+            <span class="vgrp" id="pvLogActs"><button type="button" id="lgGeo" aria-pressed="true" data-i18n="lg.geo">Геофизик</button><span class="seg" id="lgPresets" role="group" aria-label="1:N"><button type="button" data-sc="20">1:20</button><button type="button" data-sc="100">1:100</button><button type="button" data-sc="200" aria-pressed="true">1:200</button></span><button type="button" id="lgOut" data-i18n-title="lg.zoomOut">−</button><span id="lgScale"></span><button type="button" id="lgIn" data-i18n-title="lg.zoomIn">+</button><button type="button" id="lgFit" data-i18n="lg.fit">Бүтнээр</button><button type="button" id="lgLeg" aria-pressed="true" aria-controls="lgLegend" data-i18n="lg.leg">Тайлбар</button></span>
             <span class="vgrp" id="pvPdfActs" hidden><a id="pvOpen" href="#" target="_blank" rel="noopener" aria-disabled="true" data-i18n="pv.open">Шинэ цонхонд ↗</a>
             <a id="pvDl" href="#" aria-disabled="true" data-i18n="pv.dl">PDF татах</a></span>
           </div>
+          <p class="geono" id="lgGeoNote" hidden></p>
           <div class="viewer" id="viewer"><div class="vmsg" id="vmsg"></div></div>
           <div class="lglg" id="lgLegend" hidden></div>
         </div>
@@ -307,7 +311,7 @@ body:not(.is-admin) .adm{display:none !important}
 <script src="../shared/tools.js?v=20261202c"></script>
 <script src="../shared/ett.js?v=20261202c"></script>
 <script src="../shared/lib/leaflet/leaflet.js"></script>
-<script src="app.js?v=20261202a"></script>
+<script src="app.js?v=20261202g"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'sample-log', base: '../' }); SL.boot();</script>
 </body>
