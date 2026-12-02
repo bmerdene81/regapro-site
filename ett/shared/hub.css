@@ -139,6 +139,10 @@ a.tool{text-decoration:none;transition:transform .2s,box-shadow .2s}
 .tool .badge.ready{font-size:.72rem;padding:3px 9px}
 .tool .ft .go{color:#b5f09a;font-weight:700}
 .tool.rdy:hover .ft .go{color:#fff}
+.tool.has-leg{position:relative;cursor:pointer}
+.tool.has-leg > a.hit{position:absolute;inset:0;z-index:1;border-radius:inherit}
+.tool.has-leg > a.hit:focus-visible{outline:3px solid #6cc04a;outline-offset:3px}
+.tool.has-leg .ft a.leg{position:relative;z-index:2}
 .badge{font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}
 .badge.ready{background:rgba(108,192,74,.22);color:#c6f0b4;border:1px solid rgba(108,192,74,.55);font-size:.75rem;padding:4px 11px}
 .badge.soon{background:rgba(251,191,36,.14);color:#fde68a;border:1px solid rgba(251,191,36,.4)}
