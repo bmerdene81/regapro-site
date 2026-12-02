@@ -2,41 +2,58 @@
    RegaPro · ЭТТ хэрэгслийн жагсаалт
    Шинэ хэрэгсэл нэмэх: /ett/<path>/ хавтас үүсгээд энд нэг мөр нэмнэ.
    status: 'ready' (бэлэн) · 'soon' (удахгүй) · 'planned' (төлөвлөгөө)
+   section: 'pulse' (GeoPulse) · 'log' (GeoLog) · 'strata' (GeoStrata)
    ===================================================================== */
 window.ETT_TOOLS = [
-  { id: 'dailyreport', path: 'dailyreport/', status: 'ready', icon: 'chart', legacy: 'Daily Report',
+  { id: 'dailyreport', section: 'pulse', path: 'dailyreport/', status: 'ready', icon: 'chart', legacy: 'Daily Report',
     mn: { name: 'Өдөр тутмын тайлан', short: 'Өдөр тутмын', desc: 'Өрөмдсөн метр, дээж, ээлжийн бүтээмж, өгөгдлийн чанар. PDF · Word · Excel тайлан татах.', tabs: ['Өдрийн тойм', 'Цооногийн явц', 'Бүтээмж', 'Өгөгдлийн чанар'] },
     en: { name: 'Daily report', short: 'Daily', desc: 'Metres drilled, samples, shift productivity, data quality. PDF · Word · Excel export.', tabs: ['Daily overview', 'Hole progress', 'Productivity', 'Data quality'] } },
-  { id: 'rock-sampling', path: 'rock-sampling/', status: 'ready', icon: 'rock', legacy: 'Rock Sampling',
+  { id: 'rock-sampling', section: 'log', path: 'rock-sampling/', status: 'ready', icon: 'rock', legacy: 'Rock Sampling',
     mn: { name: 'Чулуулгийн дээжлэлт', short: 'Чулуулгийн дээж', desc: 'Дээж бүрийн гүн, хэсэг, хатуулаг, сав, зураг. Цооногийн дээжийн багана, өгөгдлийн шалгалт, Excel тайлан.', tabs: ['Тойм', 'Цооногоор', 'Дээжийн жагсаалт', 'Сав', 'Өгөгдлийн чанар'] },
     en: { name: 'Rock sampling', short: 'Rock samples', desc: 'Depth, unit, strength, cooler and photo of every sample. Hole sample column, data checks, Excel export.', tabs: ['Overview', 'By hole', 'Sample list', 'Coolers', 'Data quality'] } },
-  { id: 'run-info', path: 'run-info/', status: 'ready', icon: 'run', legacy: 'Run Info',
+  { id: 'run-info', section: 'log', path: 'run-info/', status: 'ready', icon: 'run', legacy: 'Run Info',
     mn: { name: 'Run-ийн мэдээлэл', short: 'Run мэдээ', desc: 'Run бүрийн зураг, гүн, хэсэг, тэмдэглэгээ — цооног ба өдрөөр.' },
     en: { name: 'Run info', short: 'Run info', desc: 'Photos, depths, units and marks of every run — by hole and by day.' } },
-  { id: 'monitoring', path: 'monitoring/', status: 'ready', icon: 'pulse', legacy: 'Monitoring',
+  { id: 'monitoring', section: 'pulse', path: 'monitoring/', status: 'ready', icon: 'pulse', legacy: 'Monitoring',
     mn: { name: 'Мониторинг', short: 'Мониторинг', desc: 'Дээж хадгалалтын температур, байдлын хяналт.' },
     en: { name: 'Monitoring', short: 'Monitoring', desc: 'Sample storage temperature and condition checks.' } },
-  { id: 'transportation', path: 'transportation/', status: 'ready', icon: 'truck', legacy: 'Transportation',
+  { id: 'transportation', section: 'pulse', path: 'transportation/', status: 'ready', icon: 'truck', legacy: 'Transportation',
     mn: { name: 'Дээж тээвэрлэлт', short: 'Тээвэр', desc: 'Талбайгаас илгээсэн, лабд хүлээн авсан дээжийг тулгаж зөрүү илрүүлнэ. Сав бүрийн жагсаалт, замын хугацаа, тээврийн акт, PDF · Word · Excel тайлан.', tabs: ['Тойм', 'Тээвэрлэлт', 'Цооног ба дээж', 'Өгөгдлийн чанар'] },
     en: { name: 'Sample transport', short: 'Transport', desc: 'Matches site dispatch and lab receipt, finds discrepancies. Cooler lists, transit time, transport form, PDF · Word · Excel reports.', tabs: ['Overview', 'Shipments', 'Holes & samples', 'Data quality'] } },
-  { id: 'water-depth', path: 'water-depth/', status: 'ready', icon: 'drop', legacy: 'Water Depth',
+  { id: 'water-depth', section: 'log', path: 'water-depth/', status: 'ready', icon: 'drop', legacy: 'Water Depth',
     mn: { name: 'Усны түвшин', short: 'Усны түвшин', desc: 'Цооног дахь усны түвшин өрөмдлөгийн гүнтэй хамт: цооног бүрийн профайл, медиан, хамгийн бага, их, хэмжигч, давхар болон алдаатай бичлэгийн шалгалт. Цооногийн тайлан (PDF), PDF · Word · Excel тайлан.', tabs: ['Тойм', 'Цооног', 'Хэмжилтүүд', 'Өгөгдлийн чанар'] },
     en: { name: 'Water level', short: 'Water level', desc: 'Water level in holes against drilled depth: profile per hole, median, min and max, loggers, duplicate and error checks. Hole report (PDF), PDF · Word · Excel reports.', tabs: ['Overview', 'Holes', 'Measurements', 'Data quality'] } },
-  { id: 'safety', path: 'safety/', status: 'ready', icon: 'shield', legacy: 'Safety Reports',
+  { id: 'safety', section: 'pulse', path: 'safety/', status: 'ready', icon: 'shield', legacy: 'Safety Reports',
     mn: { name: 'Аюулгүй ажиллагаа', short: 'ХАБ', desc: 'Долоо хоног бүрийн ХАБЭА-н тайлан: осол, зөрчилгүй хоног, баг, хийгдсэн ажил, сэдвийн ангилал, зураг, гарын үсэг. 7 хоногийн тайлан (PDF), PDF · Word · Excel тайлан.', tabs: ['Тойм', '7 хоногийн тайлан', 'Ажилтнууд', 'Өгөгдлийн чанар'] },
     en: { name: 'Safety', short: 'Safety', desc: 'Weekly HSE reports: incident-free days, team, work done, topics, photos and signatures. Weekly report (PDF), PDF · Word · Excel reports.', tabs: ['Overview', 'Weekly reports', 'People', 'Data quality'] } },
-  { id: 'sample-list', path: 'sample-list/', status: 'ready', icon: 'list', legacy: 'Sample List',
+  { id: 'sample-list', section: 'pulse', path: 'sample-list/', status: 'ready', icon: 'list', legacy: 'Sample List',
     mn: { name: 'Дээжийн жагсаалт', short: 'Дээжийн жагс.', desc: 'Дээж бүрийн паспорт: дээжилснээс лабд хүрч, туршигдах хүртэлх явц, тээвэрлэлт, лабын үзлэг, 9 төрлийн туршилтын үр дүн. Цооног × туршилт, хайлт, цооногийн тайлан (PDF), PDF · Word · Excel тайлан.', tabs: ['Тойм', 'Дээж', 'Цооног', 'Туршилт', 'Өгөгдлийн чанар'] },
     en: { name: 'Sample list', short: 'Samples', desc: 'A passport for every sample: progress from sampling to lab receipt and testing, transport, lab inspection and results of 9 test types. Hole × test matrix, search, hole report (PDF), PDF · Word · Excel reports.', tabs: ['Overview', 'Samples', 'Holes', 'Tests', 'Data quality'] } },
-  { id: 'drilling-map', path: 'drilling-map/', status: 'ready', icon: 'map', legacy: 'Drilling Map',
+  { id: 'drilling-map', section: 'strata', path: 'drilling-map/', status: 'ready', icon: 'map', legacy: 'Drilling Map',
     mn: { name: 'Өрөмдлөгийн зураг', short: 'Газрын зураг', desc: 'Цооногийн байршил, төлөв, өрөмдсөн метр газрын зураг дээр. Шүүлтүүр, өдрийн явц, CSV · Excel · PNG · A3 PDF.' },
     en: { name: 'Drilling map', short: 'Map', desc: 'Drillhole locations, status and metres drilled on a map. Filters, daily progress, CSV · Excel · PNG · A3 PDF.' } },
-  { id: 'sample-log', path: 'sample-log/', status: 'ready', icon: 'log', legacy: 'Sample Log',
+  { id: 'sample-log', section: 'log', path: 'sample-log/', status: 'ready', icon: 'log', legacy: 'Sample Log',
     mn: { name: 'Дээжийн бүртгэл', short: 'Дээжийн бүртгэл', desc: 'Цооног бүрийн лог багана (Lith, ZONE, Trigtek, GT дээж, PLT), дээжлэлтийн төлөвлөгөө ба гүйцэтгэл, газрын зураг. Word · Excel · PDF тайлан.', tabs: ['Тойм', 'Цооногийн бүртгэл', 'Дээжлэлтийн төлөвлөгөө', 'Өгөгдлийн чанар'] },
     en: { name: 'Sample log', short: 'Sample log', desc: 'Strater-style log columns (Lith, Zone, Trigtek, GT samples, PLT), sampling plan and progress, map for every hole. Word · Excel · PDF reports.', tabs: ['Overview', 'Hole register', 'Sampling plan', 'Data quality'] } },
-  { id: '3d', path: '3d/', status: 'ready', icon: 'cube', legacy: 'Drillhole 3D',
+  { id: '3d', section: 'strata', path: '3d/', status: 'ready', icon: 'cube', legacy: 'Drillhole 3D',
     mn: { name: 'Цооногийн 3D орчин', short: '3D орчин', desc: 'Бүх цооног газрын гадаргатай хамт гурван хэмжээст орчинд: гүн, төлөв, лог багана, дээж.' },
     en: { name: 'Drillhole 3D', short: '3D', desc: 'All drillholes in 3D with the terrain: depth, status, log columns, samples.' } }
+];
+
+/* Бүтээгдэхүүний хэсгүүд. tools — харагдах дараалал. Тоог хуудас өөрөө тоолно. */
+window.ETT_SECTIONS = [
+  { id: 'pulse', accent: '#3fd0b0', iconBg: '#124e48', mark: 'Pulse', icon: 'pulse',
+    tools: ['dailyreport', 'monitoring', 'transportation', 'safety', 'sample-list'],
+    mn: { tag: 'Хяналтын / Оффисын программ', kicker: 'БОДИТ ЦАГИЙН ХЯНАЛТ / REAL-TIME MONITORING', desc: 'Өрөмдлөг, дээжлэлтийн мэдээлэл — нэг дор, бодит цагаар.', chips: ['Шууд дашбоард', 'MN / EN', 'Тайлан гаргах'] },
+    en: { tag: 'Monitoring / office software', kicker: 'REAL-TIME MONITORING', desc: 'Drilling and sampling data — in one place, in real time.', chips: ['Live dashboard', 'MN / EN', 'Produce reports'] } },
+  { id: 'log', accent: '#e8892b', iconBg: '#e8892b', mark: 'Log', icon: 'log',
+    tools: ['rock-sampling', 'run-info', 'sample-log', 'water-depth'],
+    mn: { tag: 'Хээрийн программ', kicker: 'ХЭЭРИЙН ЦАХИМ БҮРТГЭЛ / DIGITAL LOGGING', desc: 'Керний хайрцагаас өгөгдлийн сан руу — цаасгүйгээр.', chips: ['Офлайн ажиллана', 'MN / EN', 'Мэдээлэл татах'] },
+    en: { tag: 'Field software', kicker: 'DIGITAL LOGGING', desc: 'From the core box into the database — without paper.', chips: ['Works offline', 'MN / EN', 'Download data'] } },
+  { id: 'strata', accent: '#f2c230', iconBg: '#1c3d2e', mark: 'Strata', icon: 'strata',
+    tools: ['3d', 'drilling-map'],
+    mn: { tag: 'Мэдээллийн боловсруулалт, загварчлал', kicker: '3D ДҮРСЛЭЛ / 3D VIEW', desc: 'Өгөгдлөөс 3D загвар — загвараас шийдвэр.', chips: ['Веб 3D дүрслэл', 'MN / EN', 'Cross section', 'Тайлан, зүсэлт гаргах'] },
+    en: { tag: 'Data processing and modelling', kicker: '3D VIEW', desc: 'From data to a 3D model — from the model to a decision.', chips: ['Web 3D view', 'MN / EN', 'Cross section', 'Reports and sections'] } }
 ];
 
 /* Сүүлийн шинэчлэлтүүд (шинэ нь дээрээ) */

@@ -43,6 +43,7 @@
       heroLead: 'Хээрээс ирсэн мэдээлэл тайлан, график, газрын зураг болж шууд харагдана. Бүх хэрэгсэл нэг нэвтрэлтээр.',
       ctaDaily: 'Өдөр тутмын тайлан', ctaTools: 'Бүх хэрэгсэл', toolsEyebrow: 'Хэрэгслүүд', toolsTitle: 'Ажлын хэсэг бүрт — нэг хэрэгсэл',
       toolsLead: 'Бэлэн болсон хэрэгсэл шууд нээгдэнэ. Бусад нь шинээр хийгдэх хүртэл хуучин dashboard-оор ажиллана.',
+      'n.ready': '{0} бэлэн', 'n.soon': '{0} удахгүй', 'n.planned': '{0} төлөвлөгөө',
       open: 'Нээх →', asofShort: '{0}-ны мэдээ',
       lkHole: 'Энэ цооног бусад хэрэгсэлд:', lkMenu: '{0} — бусад хэрэгсэлд', lkSample: 'Дээжийн паспорт ↗', lkSampleT: '{0} — дээжийн жагсаалтад нээх'
     },
@@ -68,6 +69,7 @@
       heroLead: 'Field data shows up straight away as reports, charts and maps. Every tool with one sign-in.',
       ctaDaily: 'Daily report', ctaTools: 'All tools', toolsEyebrow: 'Tools', toolsTitle: 'One tool for each part of the work',
       toolsLead: 'Ready tools open straight away. The rest keep running on the old dashboard until they are rebuilt.',
+      'n.ready': '{0} ready', 'n.soon': '{0} soon', 'n.planned': '{0} planned',
       open: 'Open →', asofShort: 'data as of {0}',
       lkHole: 'This hole in other tools:', lkMenu: '{0} — other tools', lkSample: 'Sample passport ↗', lkSampleT: 'Open {0} in the sample list'
     }
@@ -264,23 +266,49 @@
       ring: { text: nf0.format(s.samples) + u, frac: s.samples / Math.max(1, ...s.sparkS) }
     });
   }
+  function toolCard(x) {
+    const n = tx(x), rd = x.status === 'ready';
+    const inner = '<div class="ic">' + icon(x.icon) + '</div><div class="tb">' +
+      '<div class="row"><span class="nm">' + esc(n.name) + '</span><span class="badge ' + x.status + '">' + (rd ? '● ' : '') + esc(t('st.' + x.status)) + '</span></div>' +
+      '<div class="ds" title="' + esc(n.desc) + '">' + esc(n.desc) + '</div>' +
+      '<div class="ft"><span>' + esc(x.legacy) + '</span>' + (rd ? '<span class="go">' + esc(t('open')) + '</span>' : '<a href="' + esc(CFG.legacyDashboard) + '" target="_blank" rel="noopener">' + esc(t('legacyShort')) + '</a>') + '</div></div>';
+    return rd ? '<a class="tool rdy" href="' + esc(x.path) + '">' + inner + '</a>' : '<div class="tool">' + inner + '</div>';
+  }
   function renderTools() {
     const q = ($('toolSearch').value || '').trim().toLowerCase();
-    const list = tools().filter((x) => !q || [x.mn.name, x.en.name, x.legacy, x.mn.desc, x.en.desc].join(' ').toLowerCase().includes(q));
-    // Бэлэн болон төлөвлөгдсөн бүх хэрэгсэл нэг ижил хэмжээтэй картаар, бэлэн нь эхэндээ
-    const rank = { ready: 0, soon: 1, planned: 2 };
-    const all = list.slice().sort((a, b) => (rank[a.status] ?? 3) - (rank[b.status] ?? 3));
-    $('featGrid').hidden = true; $('featGrid').innerHTML = '';
-    $('toolGrid').hidden = !all.length;
-    $('toolGrid').innerHTML = all.map((x) => {
-      const n = tx(x), rd = x.status === 'ready';
-      const inner = '<div class="ic">' + icon(x.icon) + '</div><div class="tb">' +
-        '<div class="row"><span class="nm">' + esc(n.name) + '</span><span class="badge ' + x.status + '">' + (rd ? '● ' : '') + esc(t('st.' + x.status)) + '</span></div>' +
-        '<div class="ds" title="' + esc(n.desc) + '">' + esc(n.desc) + '</div>' +
-        '<div class="ft"><span>' + esc(x.legacy) + '</span>' + (rd ? '<span class="go">' + esc(t('open')) + '</span>' : '<a href="' + esc(CFG.legacyDashboard) + '" target="_blank" rel="noopener">' + esc(t('legacyShort')) + '</a>') + '</div></div>';
-      return rd ? '<a class="tool gb rdy" href="' + esc(x.path) + '">' + inner + '</a>' : '<div class="tool gb">' + inner + '</div>';
-    }).join('');
-    if (!list.length) { $('toolGrid').hidden = false; $('toolGrid').innerHTML = '<div class="empty">' + esc(t('noTools')) + '</div>'; }
+    const match = (x) => !q || [x.mn.name, x.en.name, x.legacy, x.mn.desc, x.en.desc].join(' ').toLowerCase().includes(q);
+    const byId = new Map(tools().map((x) => [x.id, x]));
+    const sections = (window.ETT_SECTIONS || []).map((s) => Object.assign({}, s, { tools: (s.tools || []).slice() }));
+    const listed = new Set(sections.flatMap((s) => s.tools));
+    tools().filter((x) => !listed.has(x.id)).forEach((x) => {
+      const sec = sections.find((s) => s.id === x.section) || sections[0];
+      if (sec) sec.tools.push(x.id);
+    });
+    const SEC_ICON = {
+      pulse: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l2.2-6 3.6 12 2.2-6H22"/></svg>',
+      log: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="4.2" rx="1" fill="#fff"/><rect x="5" y="9.9" width="14" height="4.2" rx="1" fill="#fff" opacity=".78"/><rect x="5" y="16.3" width="14" height="4.2" rx="1" fill="#fff" opacity=".5"/></svg>',
+      strata: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.2 12 4l8.5 4.2L12 12.4z" fill="#f2c230"/><path d="M3.5 12.2 12 16.4l8.5-4.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M3.5 16.2 12 20.4l8.5-4.2" fill="none" stroke="#f2c230" stroke-width="1.6" stroke-linejoin="round"/></svg>'
+    };
+    const parts = [];
+    sections.forEach((sec) => {
+      const items = sec.tools.map((id) => byId.get(id)).filter((x) => x && match(x));
+      if (!items.length) return;
+      const counts = {};
+      items.forEach((x) => { counts[x.status] = (counts[x.status] || 0) + 1; });
+      const countTxt = ['ready', 'soon', 'planned'].filter((k) => counts[k]).map((k) => t('n.' + k, counts[k])).join(' · ');
+      const s = sec[LANG] || sec.mn;
+      const chips = (s.chips || []).map((c) => '<span>' + esc(c) + '</span>').join('');
+      parts.push('<section class="prod" style="--acc:' + esc(sec.accent) + ';--ic:' + esc(sec.iconBg || sec.accent) + '" aria-labelledby="prod-' + esc(sec.id) + '">' +
+        '<header class="prod-h"><div class="prod-meta"><span class="prod-tag">' + esc(s.tag || '') + '</span><p class="prod-k">' + esc(s.kicker) + '</p></div>' +
+        '<p class="prod-n">' + esc(countTxt) + '</p>' +
+        '<div class="prod-brand"><span class="prod-ic">' + (SEC_ICON[sec.icon] || '') + '</span><h3 id="prod-' + esc(sec.id) + '" class="prod-name">Geo<span class="acc">' + esc(sec.mark) + '</span></h3></div>' +
+        '<p class="prod-d">' + esc(s.desc) + '</p>' +
+        (chips ? '<div class="prod-chips">' + chips + '</div>' : '') +
+        '</header><div class="prod-rule"></div><div class="tools">' + items.map(toolCard).join('') + '</div></section>');
+    });
+    const host = $('toolGroups');
+    host.hidden = false;
+    host.innerHTML = parts.join('') || '<div class="empty">' + esc(t('noTools')) + '</div>';
   }
   function renderNews() {
     const byId = new Map(tools().map((x) => [x.id, x]));
