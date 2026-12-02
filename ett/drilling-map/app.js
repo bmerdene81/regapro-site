@@ -21,13 +21,23 @@ window.DM = (function () {
       { id: 'fault', url: SVC + 'Faults/FeatureServer/0', color: [255, 90, 90], width: 1.4, style: 'short-dash' }
     ],
     dailyUrl: SVC + 'survey123_de52e203fb8f4910a02c81194d7b2607/FeatureServer/0',
-    tiles: {
-      img: 'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-      topo: 'https://services.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}'
-    },
-    tileAttr: { img: 'Imagery © Esri', topo: 'Topo © Esri' },
     tzOffsetH: 8
   };
+  /* Түлхүүргүй, CORS-той суурь зураг. Экспорт нь crossOrigin=anonymous-оор ижил хаягийг зурдаг. */
+  const ESRI = 'https://services.arcgisonline.com/ArcGIS/rest/services/';
+  const BM_ORDER = ['img', 'imgl', 'topo', 'otm', 'relief', 'dark'];
+  const BASEMAPS = {
+    img: { bg: '#0c2131', maxNative: 18, layers: [{ url: ESRI + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', attr: 'Imagery © Esri' }] },
+    imgl: { bg: '#0c2131', maxNative: 18, layers: [
+      { url: ESRI + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', attr: 'Imagery © Esri' },
+      { url: ESRI + 'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', attr: 'Labels © Esri' }
+    ] },
+    topo: { bg: '#e7e1d4', maxNative: 19, layers: [{ url: ESRI + 'World_Topo_Map/MapServer/tile/{z}/{y}/{x}', attr: 'Topo © Esri' }] },
+    otm: { bg: '#f2efe4', maxNative: 17, layers: [{ url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', sub: 'abc', attr: '© OpenStreetMap contributors, SRTM · © OpenTopoMap (CC-BY-SA)' }] },
+    relief: { bg: '#d0d0d0', maxNative: 16, layers: [{ url: ESRI + 'Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}', attr: 'Hillshade © Esri' }] },
+    dark: { bg: '#1c1e21', maxNative: 16, layers: [{ url: ESRI + 'Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', attr: '© Esri, HERE, Garmin, FAO, NOAA, USGS' }] }
+  };
+  const basemapSpec = () => BASEMAPS[UI.basemap] || BASEMAPS.otm;
   const $ = (id) => document.getElementById(id);
   const readLang = () => { try { return JSON.parse(localStorage.getItem('dr_lang')) === 'en' ? 'en' : 'mn'; } catch (e) { return 'mn'; } };
   const saveLang = (l) => { try { localStorage.setItem('dr_lang', JSON.stringify(l)); } catch (e) { /* хаалттай */ } };
@@ -37,7 +47,7 @@ window.DM = (function () {
   const I18N = {
     mn: {
       docTitle: 'Өрөмдлөгийн зураг · RegaPro', crumb: 'ЭТТ Геотех', title: 'Өрөмдлөгийн зураг',
-      legacy: 'Хуучин dashboard', refresh: 'Шинэчлэх', signout: 'Гарах',
+      refresh: 'Шинэчлэх', signout: 'Гарах',
       checking: 'Нэвтрэлт шалгаж байна…', loading: 'Өгөгдөл ачаалж байна…',
       asof: '{0} цооног · сүүлийн мэдээ {1}', updated: 'Шинэчилсэн {0}',
       peek0: 'Цооногийн жагсаалт', peek: '{0} цооног · сүүлийн мэдээ {1}',
@@ -47,9 +57,9 @@ window.DM = (function () {
       'f.noGroup': 'Бүлэггүй', 'f.none': 'Шүүлтүүргүй', 'f.search': 'Хайлт',
       's.holes': 'Цооног', 's.search': 'Цооног хайх', 's.none': 'Олдсонгүй', 's.nogeo': 'Байршилгүй',
       's.legend': 'Тайлбар', 's.layers': 'Давхарга', 's.labels': 'Цооногийн нэр',
-      's.area': 'Төслийн талбай', 's.lic': 'Лиценз', 's.fault': 'Хагарал', 's.bm': 'Суурь зураг', 's.exp': 'Экспорт',
+      's.area': 'Төслийн талбай', 's.lic': 'Лиценз', 's.fault': 'Хагарал', 's.bm': 'Газрын зураг', 's.exp': 'Экспорт',
       'cb.status': 'Төлөвөөр', 'cb.prog': 'Хөтөлбөрөөр',
-      'bm.img': 'Сансар', 'bm.topo': 'Топо',
+      'bm.img': 'Сансрын зураг', 'bm.imgl': 'Сансар + нэр', 'bm.topo': 'Топограф', 'bm.otm': 'Изохипстэй топо', 'bm.relief': 'Рельеф', 'bm.dark': 'Бараан',
       'lg.hollow': 'Төлөвлөсөн (хоосон)', 'lg.filled': 'Өрөмдсөн / дууссан',
       'b.fit': 'Бүх цооног',
       'st.plan': 'Төлөвлөсөн', 'st.wo': 'Ажлын захиалга', 'st.drill': 'Өрөмдөж байна', 'st.done': 'Өрөмдлөг дууссан', 'st.lab': 'Лабораторид', 'st.rej': 'Цуцалсан', 'st.other': 'Бусад',
@@ -81,7 +91,7 @@ window.DM = (function () {
     },
     en: {
       docTitle: 'Drilling map · RegaPro', crumb: 'ETT Geotech', title: 'Drilling map',
-      legacy: 'Old dashboard', refresh: 'Refresh', signout: 'Sign out',
+      refresh: 'Refresh', signout: 'Sign out',
       checking: 'Checking sign-in…', loading: 'Loading data…',
       asof: '{0} holes · latest report {1}', updated: 'Updated {0}',
       peek0: 'Hole list', peek: '{0} holes · latest report {1}',
@@ -93,7 +103,7 @@ window.DM = (function () {
       's.legend': 'Legend', 's.layers': 'Layers', 's.labels': 'Hole names',
       's.area': 'Project area', 's.lic': 'Licence', 's.fault': 'Faults', 's.bm': 'Basemap', 's.exp': 'Export',
       'cb.status': 'By status', 'cb.prog': 'By programme',
-      'bm.img': 'Imagery', 'bm.topo': 'Topo',
+      'bm.img': 'Imagery', 'bm.imgl': 'Imagery + labels', 'bm.topo': 'Topographic', 'bm.otm': 'Topo with contours', 'bm.relief': 'Relief', 'bm.dark': 'Dark',
       'lg.hollow': 'Planned (hollow)', 'lg.filled': 'Drilled / finished',
       'b.fit': 'All holes',
       'st.plan': 'Planned', 'st.wo': 'Work order', 'st.drill': 'Drilling', 'st.done': 'Drilling finished', 'st.lab': 'Lab testing', 'st.rej': 'Rejected', 'st.other': 'Other',
@@ -187,12 +197,12 @@ window.DM = (function () {
   let SEL = null, scrollSel = false, pendingHole = null;
   const F = { exProg: new Set(), exSt: new Set(), exGroup: new Set(), date: '', q: '' };
   const UI = {
-    basemap: pref('bm', 'img') === 'topo' ? 'topo' : 'img',
+    basemap: BM_ORDER.indexOf(pref('bm', 'otm')) >= 0 ? pref('bm', 'otm') : 'otm',
     colorBy: pref('cb', 'status') === 'prog' ? 'prog' : 'status',
     labels: pref('lb', true) !== false,
     layers: Object.assign({ area: true, lic: true, fault: true }, pref('ly', {}) || {})
   };
-  const MAP = { map: null, tiles: null, holes: null, ovGroup: null, ov: {}, ovReady: false };
+  const MAP = { map: null, base: null, holes: null, ovGroup: null, ov: {}, ovReady: false };
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function applyI18n() {
@@ -205,7 +215,8 @@ window.DM = (function () {
     const q = $('q'); if (q) q.setAttribute('aria-label', t('s.search'));
     const rd = $('repDate'); if (rd) rd.setAttribute('aria-label', t('f.date'));
     if (USER) { const ub = $('userBtn'); ub.hidden = false; ub.textContent = USER + ' · ' + t('signout'); }
-    ['cbSeg', 'bmSeg'].forEach((id) => { const n = $(id); if (n) n.setAttribute('aria-label', t(id === 'cbSeg' ? 's.legend' : 's.bm')); });
+    const cb = $('cbSeg'); if (cb) cb.setAttribute('aria-label', t('s.legend'));
+    const bm = $('bmGrid'); if (bm) bm.setAttribute('aria-label', t('s.bm'));
   }
   function showError(msg) {
     const b = $('err'); if (!b) return;
@@ -478,7 +489,8 @@ window.DM = (function () {
     const map = window.L.map($('map'), { zoomControl: true, attributionControl: true, scrollWheelZoom: true });
     map.attributionControl.setPrefix(false);
     map.zoomControl.setPosition('topright');
-    MAP.tiles = window.L.tileLayer(CONFIG.tiles[UI.basemap], { maxZoom: 19, maxNativeZoom: 18, attribution: CONFIG.tileAttr[UI.basemap] }).addTo(map);
+    MAP.base = window.L.layerGroup().addTo(map);
+    applyBasemap();
     MAP.ovGroup = window.L.layerGroup().addTo(map);
     MAP.holes = window.L.layerGroup().addTo(map);
     map.setView([45.5, 106.5], 5);
@@ -544,10 +556,33 @@ window.DM = (function () {
       else if (!on && MAP.ovGroup.hasLayer(layer)) MAP.ovGroup.removeLayer(layer);
     });
   }
+  function applyBasemap() {
+    if (!MAP.base || !window.L) return;
+    const spec = basemapSpec();
+    MAP.base.clearLayers();
+    spec.layers.forEach((ly) => {
+      const opt = { maxZoom: 19, maxNativeZoom: spec.maxNative, attribution: ly.attr };
+      if (ly.sub) opt.subdomains = ly.sub;
+      window.L.tileLayer(ly.url, opt).addTo(MAP.base);
+    });
+    const box = $('map'); if (box) box.style.background = spec.bg;
+  }
   function setBasemap(id) {
-    UI.basemap = id === 'topo' ? 'topo' : 'img'; savePref('bm', UI.basemap);
-    if (MAP.tiles) { MAP.tiles.setUrl(CONFIG.tiles[UI.basemap]); MAP.tiles.options.attribution = CONFIG.tileAttr[UI.basemap]; }
-    document.querySelectorAll('#bmSeg button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.bm === UI.basemap)));
+    if (BM_ORDER.indexOf(id) < 0) return;
+    UI.basemap = id; savePref('bm', id);
+    applyBasemap();
+    document.querySelectorAll('#bmGrid button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.bm === id)));
+  }
+  function renderBasemap() {
+    const host = $('bmGrid'); if (!host) return;
+    host.innerHTML = '';
+    host.setAttribute('aria-label', t('s.bm'));
+    BM_ORDER.forEach((id) => {
+      const b = el('button', { type: 'button', class: 'bm bm-' + id, role: 'radio', 'data-bm': id, 'aria-checked': String(id === UI.basemap) }, host);
+      el('i', { 'aria-hidden': 'true' }, b);
+      el('span', null, b, t('bm.' + id));
+      b.addEventListener('click', () => setBasemap(id));
+    });
   }
   function setColorBy(mode) {
     UI.colorBy = mode === 'prog' ? 'prog' : 'status'; savePref('cb', UI.colorBy);
@@ -694,6 +729,33 @@ window.DM = (function () {
     saveBlob(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), fileStub() + '.xlsx');
     expStatus(t('exp.done'));
   }
+  function tileUrl(ly, z, x, y) {
+    const n = 2 ** z;
+    const xx = ((x % n) + n) % n;
+    let u = ly.url.replace('{z}', z).replace('{x}', xx).replace('{y}', y);
+    if (u.indexOf('{s}') >= 0) u = u.replace('{s}', (ly.sub || 'a').charAt(Math.abs(x + y) % (ly.sub || 'a').length));
+    return u;
+  }
+  async function paintTiles(ctx, frame, ly, spec) {
+    const zView = frame.zoom;
+    const z = Math.min(zView, spec.maxNative || zView);
+    const scale = Math.pow(2, zView - z);
+    const n = 2 ** z;
+    const ox = frame.ox / scale, oy = frame.oy / scale;
+    const minX = Math.floor(ox / 256), maxX = Math.floor((ox + frame.width / scale) / 256);
+    const minY = Math.floor(oy / 256), maxY = Math.floor((oy + frame.height / scale) / 256);
+    const jobs = [];
+    for (let x = minX; x <= maxX; x++) {
+      for (let y = minY; y <= maxY; y++) {
+        if (y < 0 || y >= n) continue;
+        jobs.push({ url: tileUrl(ly, z, x, y), dx: x * 256 * scale - frame.ox, dy: y * 256 * scale - frame.oy, s: 256 * scale });
+      }
+    }
+    const imgs = new Array(jobs.length); let cursor = 0;
+    async function worker() { while (cursor < jobs.length) { const k = cursor++; imgs[k] = await loadImg(jobs[k].url); } }
+    await Promise.all(Array.from({ length: Math.min(8, Math.max(1, jobs.length)) }, worker));
+    imgs.forEach((img, i) => { if (img) ctx.drawImage(img, jobs[i].dx, jobs[i].dy, jobs[i].s, jobs[i].s); });
+  }
   function loadImg(url) {
     return new Promise((res) => { const img = new Image(); img.crossOrigin = 'anonymous'; img.onload = () => res(img); img.onerror = () => res(null); img.src = url; });
   }
@@ -719,24 +781,11 @@ window.DM = (function () {
     const cv = document.createElement('canvas');
     cv.width = Math.round(frame.width * sc); cv.height = Math.round(frame.height * sc);
     const ctx = cv.getContext('2d'); ctx.scale(sc, sc);
-    ctx.fillStyle = UI.basemap === 'topo' ? '#e7e1d4' : '#0c2131';
+    const spec = basemapSpec();
+    ctx.fillStyle = spec.bg;
     ctx.fillRect(0, 0, frame.width, frame.height);
-    const z = frame.zoom, n = 2 ** z;
-    const minX = Math.floor(frame.ox / 256), maxX = Math.floor((frame.ox + frame.width) / 256);
-    const minY = Math.floor(frame.oy / 256), maxY = Math.floor((frame.oy + frame.height) / 256);
-    const jobs = [];
-    for (let x = minX; x <= maxX; x++) {
-      for (let y = minY; y <= maxY; y++) {
-        if (y < 0 || y >= n) continue;
-        const xx = ((x % n) + n) % n;
-        const url = CONFIG.tiles[UI.basemap].replace('{z}', z).replace('{x}', xx).replace('{y}', y);
-        jobs.push({ url: url, dx: x * 256 - frame.ox, dy: y * 256 - frame.oy });
-      }
-    }
-    const imgs = new Array(jobs.length); let cursor = 0;
-    async function worker() { while (cursor < jobs.length) { const k = cursor++; imgs[k] = await loadImg(jobs[k].url); } }
-    await Promise.all(Array.from({ length: Math.min(8, jobs.length) }, worker));
-    imgs.forEach((img, i) => { if (img) ctx.drawImage(img, jobs[i].dx, jobs[i].dy, 256, 256); });
+    for (let li = 0; li < spec.layers.length; li++) await paintTiles(ctx, frame, spec.layers[li], spec);
+    const z = frame.zoom;
     const toPx = (lat, lon) => { const p = map.project([lat, lon], z); return { x: p.x - frame.ox, y: p.y - frame.oy }; };
     CONFIG.overlays.forEach((o) => {
       if (!UI.layers[o.id] || !MAP.ov[o.id]) return;
@@ -862,7 +911,7 @@ window.DM = (function () {
       [t('k.active'), (LAST_DATE ? fmtI(k.active) + ' · ' + fmtDate(LAST_DATE) : '–')],
       [t('pdf.by'), USER || '–'],
       [t('pdf.filters'), filterSummary()],
-      [t('s.bm'), t(UI.basemap === 'topo' ? 'bm.topo' : 'bm.img')],
+      [t('s.bm'), t('bm.' + (BASEMAPS[UI.basemap] ? UI.basemap : 'otm'))],
       [t('s.legend'), t(UI.colorBy === 'prog' ? 'cb.prog' : 'cb.status')]
     ];
     stamp.forEach((row) => {
@@ -934,12 +983,10 @@ window.DM = (function () {
     });
   }
   function wire() {
-    const tool = (window.ETT_TOOLS || []).find((x) => x.id === 'drilling-map');
-    if (tool && tool.legacyHref) { const a = $('legacyLink'); a.href = tool.legacyHref; a.hidden = false; }
     document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => {
       LANG = b.dataset.lang === 'en' ? 'en' : 'mn'; saveLang(LANG);
       if (window.ETT && ETT.setLang) ETT.setLang(LANG);
-      applyI18n(); segFill();
+      applyI18n(); segFill(); renderBasemap();
       if (HOLES.length) { renderFilters(); renderDateHint(); renderKpis(); renderList(); renderLegend(); if (SEL && BYH.has(SEL)) renderDetail(BYH.get(SEL)); }
     }));
     $('refreshBtn').addEventListener('click', () => { if (API) loadAll(true); });
@@ -969,6 +1016,7 @@ window.DM = (function () {
       $(pair[0]).addEventListener('change', () => { UI.layers[pair[1]] = $(pair[0]).checked; savePref('ly', UI.layers); applyLayers(); });
     });
     segFill();
+    renderBasemap();
     $('exCsv').addEventListener('click', () => runExp(exportCsv));
     $('exXlsx').addEventListener('click', () => runExp(exportXlsx));
     $('exPng').addEventListener('click', () => runExp(exportPng));
@@ -979,7 +1027,6 @@ window.DM = (function () {
   }
   function segFill() {
     seg($('cbSeg'), [{ id: 'status', label: 'cb.status' }, { id: 'prog', label: 'cb.prog' }], UI.colorBy, 'data-cb', setColorBy);
-    seg($('bmSeg'), [{ id: 'img', label: 'bm.img' }, { id: 'topo', label: 'bm.topo' }], UI.basemap, 'data-bm', setBasemap);
   }
   function showSignin() {
     hideVeil(); $('signin').style.display = 'flex';

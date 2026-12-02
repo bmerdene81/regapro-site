@@ -16,7 +16,6 @@
 <style>
 html,body{height:100%}
 body{display:flex;flex-direction:column;overflow:hidden}
-.top .acts .legacy{font-weight:600}
 .dm{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr)}
 .side{min-height:0;display:flex;flex-direction:column;background:#fff;border-right:1px solid var(--line)}
 .peek{display:none}
@@ -51,6 +50,23 @@ body{display:flex;flex-direction:column;overflow:hidden}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .seg button{border:1px solid #cfd8e0;background:#fff;border-radius:8px;min-height:40px;padding:6px 8px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
 .seg button[aria-checked="true"]{border-color:#2e7d32;background:#e8f2e8;box-shadow:inset 0 0 0 1px #2e7d32}
+.side details.sec > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.side details.sec > summary::-webkit-details-marker{display:none}
+.side details.sec > summary h2{margin:0}
+.side details.sec > summary::after{content:'';width:7px;height:7px;border-right:2px solid #8a949d;border-bottom:2px solid #8a949d;transform:rotate(45deg);margin:0 6px 5px 0;flex:none}
+.side details.sec:not([open]) > summary::after{transform:rotate(-45deg);margin-bottom:0}
+.bmgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.bm{border:1px solid #cfd8e0;background:#fff;border-radius:8px;padding:4px;display:flex;flex-direction:column;align-items:stretch;gap:3px;font-size:11px;font-weight:600;color:var(--ink);cursor:pointer;line-height:1.15;text-align:center;min-height:44px}
+.bm i{display:block;height:32px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.bm:hover{border-color:#9fb1bf}
+.bm[aria-checked="true"]{border-color:#2e7d32;box-shadow:inset 0 0 0 1px #2e7d32;background:#e8f2e8}
+.bm-img i{background:linear-gradient(135deg,#6b5a3e,#9c8a62 40%,#7e6d4b 60%,#b3a27a)}
+.bm-imgl i{background:linear-gradient(135deg,#6b5a3e,#9c8a62 40%,#7e6d4b 60%,#b3a27a);position:relative}
+.bm-imgl i::after{content:'Aa';position:absolute;left:6px;top:7px;font-size:11px;color:#fff;text-shadow:0 0 2px #000}
+.bm-topo i{background:linear-gradient(135deg,#f1eee2,#e3e9d3 50%,#cfe2f3)}
+.bm-otm i{background:repeating-radial-gradient(circle at 30% 70%,#e9e4cf 0 4px,#c9a77f 4px 5px)}
+.bm-relief i{background:linear-gradient(135deg,#f4f4f4,#9a9a9a 45%,#d9d9d9 55%,#6d6d6d)}
+.bm-dark i{background:linear-gradient(135deg,#2b2f33,#3c4247)}
 .lg{display:flex;flex-direction:column;gap:4px;margin-top:8px}
 .lg span,.lgkey span{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);min-height:24px}
 .lgkey{display:flex;flex-direction:column;gap:4px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
@@ -102,7 +118,8 @@ body{display:flex;flex-direction:column;overflow:hidden}
   .peek{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;border:0;background:#fff;padding:8px 14px;text-align:left;font-weight:700;font-size:14px;color:var(--navy-800)}
   .peek .grip{width:36px;height:4px;border-radius:2px;background:#c5ced6;flex:none}
   .peek .tx{flex:1 1 auto;min-width:0}
-  .side .chk,.hlist button,.datepick input,.seg button,.xbtn .btn,.mbtn{min-height:44px}
+  .side details.sec > summary,.side .chk,.hlist button,.datepick input,.seg button,.xbtn .btn,.mbtn,.bm{min-height:48px}
+  .bm i{height:40px}
   .detail{left:8px;right:8px;width:auto;bottom:8px;max-height:46%}
   .top{padding:8px 12px}
   .top .sep{display:none}
@@ -123,7 +140,6 @@ body{display:flex;flex-direction:column;overflow:hidden}
   </div>
   <div class="acts">
     <span id="updated" aria-live="polite"></span>
-    <a class="tbtn legacy" id="legacyLink" href="#" target="_blank" rel="noopener" hidden data-i18n="legacy">Хуучин dashboard</a>
     <button class="tbtn" id="refreshBtn" type="button"><span aria-hidden="true">↻</span> <span data-i18n="refresh">Шинэчлэх</span></button>
     <div class="lang" role="group" aria-label="Хэл / Language">
       <button type="button" data-lang="mn" aria-pressed="true">MN</button>
@@ -179,10 +195,10 @@ body{display:flex;flex-direction:column;overflow:hidden}
         <label class="chk"><input type="checkbox" id="lyLic"><i class="ln dash" style="border-top-color:#8aa0b3"></i><span data-i18n="s.lic">Лиценз</span></label>
         <label class="chk"><input type="checkbox" id="lyFault"><i class="ln dash" style="border-top-color:#ff5a5a"></i><span data-i18n="s.fault">Хагарал</span></label>
       </div>
-      <div class="sec">
-        <h2 data-i18n="s.bm">Суурь зураг</h2>
-        <div class="seg" id="bmSeg" role="radiogroup"></div>
-      </div>
+      <details class="sec bmsec" open>
+        <summary><h2 data-i18n="s.bm">Газрын зураг</h2></summary>
+        <div class="bmgrid" id="bmGrid" role="radiogroup"></div>
+      </details>
       <div class="sec">
         <h2 data-i18n="s.exp">Экспорт</h2>
         <div class="xbtn">
@@ -213,10 +229,10 @@ body{display:flex;flex-direction:column;overflow:hidden}
   </div>
 </div>
 
-<script src="../shared/tools.js?v=20261202b"></script>
-<script src="../shared/ett.js?v=20261202b"></script>
+<script src="../shared/tools.js?v=20261202c"></script>
+<script src="../shared/ett.js?v=20261202c"></script>
 <script src="../shared/lib/leaflet/leaflet.js"></script>
-<script src="app.js?v=20261202b"></script>
+<script src="app.js?v=20261202c"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'drilling-map', base: '../' }); DM.boot();</script>
 </body>

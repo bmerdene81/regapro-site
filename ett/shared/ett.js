@@ -274,14 +274,10 @@
     $('toolGrid').hidden = !all.length;
     $('toolGrid').innerHTML = all.map((x) => {
       const n = tx(x), rd = x.status === 'ready';
-      const leg = '<a class="leg" href="' + esc(x.legacyHref || CFG.legacyDashboard) + '" target="_blank" rel="noopener">' + esc(t('legacyShort')) + '</a>';
-      const foot = '<div class="ft">' + (rd && x.legacyHref ? leg : '<span>' + esc(x.legacy) + '</span>') + (rd ? '<span class="go">' + esc(t('open')) + '</span>' : leg) + '</div>';
       const inner = '<div class="ic">' + icon(x.icon) + '</div><div class="tb">' +
         '<div class="row"><span class="nm">' + esc(n.name) + '</span><span class="badge ' + x.status + '">' + (rd ? '● ' : '') + esc(t('st.' + x.status)) + '</span></div>' +
         '<div class="ds" title="' + esc(n.desc) + '">' + esc(n.desc) + '</div>' +
-        foot + '</div>';
-      // Бэлэн хэрэгсэл дээр хуучин холбоос үлдээхэд карт бүхэлдээ нэг <a> байж болохгүй
-      if (rd && x.legacyHref) return '<div class="tool gb rdy has-leg"><a class="hit" href="' + esc(x.path) + '" aria-label="' + esc(n.name) + '"></a>' + inner + '</div>';
+        '<div class="ft"><span>' + esc(x.legacy) + '</span>' + (rd ? '<span class="go">' + esc(t('open')) + '</span>' : '<a href="' + esc(CFG.legacyDashboard) + '" target="_blank" rel="noopener">' + esc(t('legacyShort')) + '</a>') + '</div></div>';
       return rd ? '<a class="tool gb rdy" href="' + esc(x.path) + '">' + inner + '</a>' : '<div class="tool gb">' + inner + '</div>';
     }).join('');
     if (!list.length) { $('toolGrid').hidden = false; $('toolGrid').innerHTML = '<div class="empty">' + esc(t('noTools')) + '</div>'; }
