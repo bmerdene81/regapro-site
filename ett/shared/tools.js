@@ -28,9 +28,10 @@ window.ETT_TOOLS = [
   { id: 'sample-list', path: 'sample-list/', status: 'ready', icon: 'list', legacy: 'Sample List',
     mn: { name: 'Дээжийн жагсаалт', short: 'Дээжийн жагс.', desc: 'Дээж бүрийн паспорт: дээжилснээс лабд хүрч, туршигдах хүртэлх явц, тээвэрлэлт, лабын үзлэг, 9 төрлийн туршилтын үр дүн. Цооног × туршилт, хайлт, цооногийн тайлан (PDF), PDF · Word · Excel тайлан.', tabs: ['Тойм', 'Дээж', 'Цооног', 'Туршилт', 'Өгөгдлийн чанар'] },
     en: { name: 'Sample list', short: 'Samples', desc: 'A passport for every sample: progress from sampling to lab receipt and testing, transport, lab inspection and results of 9 test types. Hole × test matrix, search, hole report (PDF), PDF · Word · Excel reports.', tabs: ['Overview', 'Samples', 'Holes', 'Tests', 'Data quality'] } },
-  { id: 'drilling-map', path: 'drilling-map/', status: 'planned', icon: 'map', legacy: 'Drilling Map',
-    mn: { name: 'Өрөмдлөгийн зураг', short: 'Газрын зураг', desc: 'Цооногийн байршил газрын зураг дээр.' },
-    en: { name: 'Drilling map', short: 'Map', desc: 'Drillhole locations on a map.' } },
+  { id: 'drilling-map', path: 'drilling-map/', status: 'ready', icon: 'map', legacy: 'Drilling Map',
+    legacyHref: 'https://indi2435f4406830.maps.arcgis.com/apps/dashboards/c6788c8cf21541e792d012c6a8883d14',
+    mn: { name: 'Өрөмдлөгийн зураг', short: 'Газрын зураг', desc: 'Цооногийн байршил, төлөв, өрөмдсөн метр газрын зураг дээр. Шүүлтүүр, өдрийн явц, CSV · Excel · PNG · A3 PDF.' },
+    en: { name: 'Drilling map', short: 'Map', desc: 'Drillhole locations, status and metres drilled on a map. Filters, daily progress, CSV · Excel · PNG · A3 PDF.' } },
   { id: 'sample-log', path: 'sample-log/', status: 'ready', icon: 'log', legacy: 'Sample Log',
     mn: { name: 'Дээжийн бүртгэл', short: 'Дээжийн бүртгэл', desc: 'Цооног бүрийн лог багана (Lith, ZONE, Trigtek, GT дээж, PLT), дээжлэлтийн төлөвлөгөө ба гүйцэтгэл, газрын зураг. Word · Excel · PDF тайлан.', tabs: ['Тойм', 'Цооногийн бүртгэл', 'Дээжлэлтийн төлөвлөгөө', 'Өгөгдлийн чанар'] },
     en: { name: 'Sample log', short: 'Sample log', desc: 'Strater-style log columns (Lith, Zone, Trigtek, GT samples, PLT), sampling plan and progress, map for every hole. Word · Excel · PDF reports.', tabs: ['Overview', 'Hole register', 'Sampling plan', 'Data quality'] } },
@@ -45,6 +46,7 @@ window.ETT_TOOLS = [
 window.ETT_LAB_ONLY_HOLES = ['WTSBH_26229', 'WTSBH_26238', 'WTSBH_26231'];
 
 window.ETT_NEWS = [
+  { date: '2026-12-02', tool: 'drilling-map', mn: 'Шинэ хэрэгсэл: өрөмдлөгийн зураг — цооногийн байршил, төлөв, гүний гүйцэтгэл, өдрийн мэдээ, шүүлтүүр, CSV · Excel · PNG · A3 байршлын зураг', en: 'New tool: drilling map — hole locations, status, depth progress, daily reports, filters, CSV · Excel · PNG · A3 location plan' },
   { date: '2026-12-01', tool: 'sample-list', mn: 'Шинэ хэрэгсэл: дээжийн жагсаалт — дээж бүрийн явц (дээжилсэн → илгээсэн → лабд хүрсэн → туршсан), лабын үзлэг, 9 төрлийн туршилтын үр дүн, цооног × туршилтын хүснэгт, цооногийн тайлан (PDF), PDF · Word · Excel · CSV тайлан', en: 'New tool: sample list — progress of every sample (sampled → dispatched → at lab → tested), lab inspection, results of 9 test types, hole × test matrix, hole report (PDF), PDF · Word · Excel · CSV reports' },
   { date: '2026-12-01', tool: 'water-depth', mn: 'Шинэ хэрэгсэл: усны түвшин — цооног бүрийн усны түвшин ба өрөмдлөгийн гүнгийн профайл, хэмжилт бүрийн жагсаалт, давхар болон алдаатай бичлэгийн шалгалт, цооногийн тайлан (PDF), PDF · Word · Excel · CSV тайлан', en: 'New tool: water level — water level vs drilled depth for each hole, every reading, duplicate and error checks, hole report (PDF), PDF · Word · Excel · CSV reports' },
   { date: '2026-12-01', tool: 'safety', mn: 'Шинэ хэрэгсэл: аюулгүй ажиллагаа — 7 хоног бүрийн ХАБЭА-н тайлан, осол, зөрчилгүй хоног, ажилтны ирц, ХАБ-ын сэдвийн ангилал, зураг, 7 хоногийн тайлан (PDF), PDF · Word · Excel · CSV тайлан', en: 'New tool: safety — weekly HSE reports, incident-free days, attendance by person, HSE topic classification, photos, weekly report (PDF), PDF · Word · Excel · CSV reports' },

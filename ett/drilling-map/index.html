@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Өрөмдлөгийн зураг · RegaPro</title>
+<link rel="icon" href="../../images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/lib/leaflet/leaflet.css">
+<link rel="stylesheet" href="../shared/ett.css?v=20261202b">
+<link rel="stylesheet" href="../shared/tool.css?v=20261202b">
+<style>
+html,body{height:100%}
+body{display:flex;flex-direction:column;overflow:hidden}
+.top .acts .legacy{font-weight:600}
+.dm{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr)}
+.side{min-height:0;display:flex;flex-direction:column;background:#fff;border-right:1px solid var(--line)}
+.peek{display:none}
+.side-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+.side .sec{padding:10px 12px;border-bottom:1px solid var(--line)}
+.side h2{margin:0 0 8px;font:700 11.5px/1.2 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.side .hint{margin:6px 0 0;font-size:12px;color:var(--ink-3)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.kpi{background:#f4f7f8;border-radius:8px;padding:7px 8px;min-width:0}
+.kpi .l{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);line-height:1.25}
+.kpi .v{font:700 17px/1.15 var(--font-head);margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:11px;font-weight:600;color:var(--ink-2);margin-left:2px}
+.kpi .s{font-size:11px;color:var(--ink-3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.datepick{display:flex;gap:8px;align-items:center}
+.datepick input{flex:1 1 auto;min-width:0;min-height:40px;border:1px solid #cfd8e0;border-radius:8px;padding:4px 8px;font-size:14px}
+.side .chk{min-height:36px;padding:4px 2px}
+.side .chk input{width:18px;height:18px}
+.side .chk em{margin-left:auto;font-style:normal;color:var(--ink-3);font-size:12px;font-variant-numeric:tabular-nums}
+.srch{width:100%;min-height:40px;border:1px solid #cfd8e0;border-radius:8px;padding:6px 10px;font-size:14px}
+.hlist{padding:4px 6px 12px}
+.hlist .grp{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);padding:12px 8px 4px}
+.hlist button{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;border:0;background:transparent;border-radius:8px;padding:8px;text-align:left;min-height:44px;font-size:13.5px}
+.hlist button:hover{background:#f3f6f8}
+.hlist button[aria-current="true"]{background:#e8f2e8;box-shadow:inset 3px 0 0 #2e7d32}
+.hlist button b{font-weight:700}
+.hlist button small{color:var(--ink-3);font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hlist .empty{padding:16px 8px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;box-sizing:border-box;flex:none}
+.sw.hollow{border:2.5px solid;background:transparent}
+.sw.filled{border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.flag{display:inline-block;font-size:10px;font-weight:700;color:#8c1d18;background:#fdecea;border-radius:999px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{border:1px solid #cfd8e0;background:#fff;border-radius:8px;min-height:40px;padding:6px 8px;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}
+.seg button[aria-checked="true"]{border-color:#2e7d32;background:#e8f2e8;box-shadow:inset 0 0 0 1px #2e7d32}
+.lg{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.lg span,.lgkey span{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);min-height:24px}
+.lgkey{display:flex;flex-direction:column;gap:4px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.ln{width:18px;height:0;border-top:2px solid;flex:none}
+.ln.dash{border-top-style:dashed}
+.ln.dot{border-top-style:dotted}
+.xbtn{display:flex;flex-wrap:wrap;gap:6px}
+.xbtn .btn{min-height:40px;flex:1 1 calc(50% - 6px)}
+#expStat{min-height:1.2em;font-size:12px;color:var(--ink-3);margin:6px 0 0}
+#expStat.err{color:#8c1d18}
+#note{margin:0 12px 8px;padding:8px 10px;background:#fff6e0;border-radius:8px;color:#6d4e00;font-size:12.5px}
+#note[hidden]{display:none}
+#err{display:block;margin:0;background:#fdecea;color:#8c1d18;padding:10px 12px;font-size:13px;border-bottom:1px solid #f3c2bd}
+#err[hidden]{display:none}
+.stage{position:relative;min-width:0;min-height:0;background:#0c2131;z-index:1}
+#map{position:absolute;inset:0;background:#0c2131}
+#map .leaflet-container{font-family:var(--font);background:#0c2131;height:100%;width:100%}
+.leaflet-tooltip.hlabel{background:rgba(12,33,49,.88);color:#fff;border:0;box-shadow:none;font:700 11px/1.2 Inter,system-ui,sans-serif;padding:2px 5px;border-radius:4px}
+.leaflet-tooltip.hlabel.sel{background:#ffeb3b;color:#0c2131}
+.leaflet-tooltip.hlabel:before{display:none}
+#map .leaflet-control-attribution{font-size:10px;background:rgba(255,255,255,.72)}
+.float{position:absolute;top:12px;left:12px;z-index:1100;display:flex;gap:6px}
+.mbtn{border:0;border-radius:8px;background:rgba(255,255,255,.95);box-shadow:0 1px 4px rgba(0,0,0,.25);min-height:36px;padding:4px 12px;font-size:13px;font-weight:600;color:#0c2839}
+.mbtn:hover{background:#fff}
+.veil{position:absolute;inset:0;z-index:1400;display:flex;align-items:center;justify-content:center;gap:10px;background:rgba(8,28,41,.42);color:#fff;font-size:15px;text-align:center;padding:20px}
+.veil[hidden]{display:none}
+.detail{position:absolute;left:12px;bottom:12px;z-index:1200;width:min(360px,calc(100% - 24px));max-height:min(72%,540px);overflow:auto;background:#fff;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.28);padding:12px 14px 14px;font-size:13px}
+.detail[hidden]{display:none}
+.detail h3{margin:0;font:700 16px/1.3 var(--font-head);padding-right:28px}
+.detail .x{position:absolute;top:8px;right:8px;border:0;background:transparent;font-size:22px;line-height:1;color:var(--ink-3);width:36px;height:36px;border-radius:8px}
+.detail .x:hover{background:#f1f5f8;color:var(--ink)}
+.detail .st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink-2);margin-top:4px}
+.detail .st i{width:9px;height:9px;border-radius:50%}
+.detail .warn{margin-top:8px;font-size:12.5px;font-weight:600;color:#8c1d18;background:#fdecea;border-radius:8px;padding:6px 8px}
+.detail dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0 0}
+.detail dt{color:var(--ink-3)}
+.detail dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
+.detail .bar{height:8px;border-radius:4px;background:#e9eef2;overflow:hidden;margin-top:10px}
+.detail .bar span{display:block;height:100%;border-radius:4px}
+.detail .barlab{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink-2);margin-top:4px}
+.detail .note{margin-top:8px;color:var(--ink-2);font-size:12.5px;white-space:pre-wrap}
+#signin{z-index:3000}
+@media (max-width:900px){
+  .dm{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  .stage{order:-1;min-height:0}
+  .side{order:1;border-right:0;border-top:1px solid var(--line);max-height:58vh;padding-bottom:env(safe-area-inset-bottom)}
+  .side:not(.open){max-height:none}
+  .side:not(.open) .side-body{display:none}
+  .peek{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;border:0;background:#fff;padding:8px 14px;text-align:left;font-weight:700;font-size:14px;color:var(--navy-800)}
+  .peek .grip{width:36px;height:4px;border-radius:2px;background:#c5ced6;flex:none}
+  .peek .tx{flex:1 1 auto;min-width:0}
+  .side .chk,.hlist button,.datepick input,.seg button,.xbtn .btn,.mbtn{min-height:44px}
+  .detail{left:8px;right:8px;width:auto;bottom:8px;max-height:46%}
+  .top{padding:8px 12px}
+  .top .sep{display:none}
+}
+@media (max-width:520px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .top h1{font-size:16px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../" aria-label="ЭТТ хэрэгслийн төв · RegaPro"><img class="logo-w" src="../../images/logo-horizontal-white.png" alt="RegaPro" width="150" height="30"><img class="logo-d" src="../../images/logo-horizontal.png" alt="" width="150" height="30"></a>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="ttl">
+    <h1><a class="ett-crumb" href="../" data-i18n="crumb">ЭТТ Геотех</a><span class="ett-crumb-sep" aria-hidden="true">›</span><span data-i18n="title">Өрөмдлөгийн зураг</span></h1>
+    <div class="sub" id="asof"></div>
+  </div>
+  <div class="acts">
+    <span id="updated" aria-live="polite"></span>
+    <a class="tbtn legacy" id="legacyLink" href="#" target="_blank" rel="noopener" hidden data-i18n="legacy">Хуучин dashboard</a>
+    <button class="tbtn" id="refreshBtn" type="button"><span aria-hidden="true">↻</span> <span data-i18n="refresh">Шинэчлэх</span></button>
+    <div class="lang" role="group" aria-label="Хэл / Language">
+      <button type="button" data-lang="mn" aria-pressed="true">MN</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="tbtn" id="userBtn" type="button" hidden></button>
+  </div>
+</header>
+
+<div class="dm" id="dm">
+  <aside class="side" id="side">
+    <button class="peek" id="peek" type="button" aria-expanded="false" aria-controls="sideBody">
+      <span class="grip" aria-hidden="true"></span>
+      <span class="tx" id="peekTx" data-i18n="peek0">Цооногийн жагсаалт</span>
+    </button>
+    <div class="side-body" id="sideBody">
+      <div id="err" role="alert" hidden></div>
+      <p id="note" hidden></p>
+      <div class="sec">
+        <h2 data-i18n="s.kpi">Товч</h2>
+        <div class="kpis" id="kpis"></div>
+      </div>
+      <div class="sec">
+        <div class="fhead"><h2 data-i18n="filters">Шүүлтүүр</h2><button class="linkbtn" id="clearAll" type="button" data-i18n="clear">Цэвэрлэх</button></div>
+        <h2 data-i18n="f.program">Хөтөлбөр</h2>
+        <div id="progList"></div>
+        <h2 style="margin-top:10px" data-i18n="f.status">Төлөв</h2>
+        <div id="statusList"></div>
+        <h2 style="margin-top:10px" data-i18n="f.group">Бүлэг</h2>
+        <div id="groupList"></div>
+        <h2 style="margin-top:10px" data-i18n="f.date">Сүүлийн мэдээний огноо</h2>
+        <div class="datepick">
+          <input type="date" id="repDate">
+          <button class="linkbtn" id="repLatest" type="button" data-i18n="f.latest">Сүүлийн өдөр</button>
+        </div>
+        <p class="hint" id="dateHint"></p>
+      </div>
+      <div class="sec">
+        <h2 data-i18n="s.holes">Цооног</h2>
+        <input class="srch" id="q" type="search" data-i18n-ph="s.search" placeholder="Цооног хайх" aria-label="Цооног хайх" autocomplete="off">
+        <div class="hlist" id="hList"></div>
+      </div>
+      <div class="sec">
+        <h2 data-i18n="s.legend">Тайлбар</h2>
+        <div class="seg" id="cbSeg" role="radiogroup"></div>
+        <div class="lg" id="legend"></div>
+        <div class="lgkey" id="lgKey"></div>
+      </div>
+      <div class="sec">
+        <h2 data-i18n="s.layers">Давхарга</h2>
+        <label class="chk"><input type="checkbox" id="lyLabels"><span data-i18n="s.labels">Цооногийн нэр</span></label>
+        <label class="chk"><input type="checkbox" id="lyArea"><i class="ln" style="border-top-color:#d4b45a"></i><span data-i18n="s.area">Төслийн талбай</span></label>
+        <label class="chk"><input type="checkbox" id="lyLic"><i class="ln dash" style="border-top-color:#8aa0b3"></i><span data-i18n="s.lic">Лиценз</span></label>
+        <label class="chk"><input type="checkbox" id="lyFault"><i class="ln dash" style="border-top-color:#ff5a5a"></i><span data-i18n="s.fault">Хагарал</span></label>
+      </div>
+      <div class="sec">
+        <h2 data-i18n="s.bm">Суурь зураг</h2>
+        <div class="seg" id="bmSeg" role="radiogroup"></div>
+      </div>
+      <div class="sec">
+        <h2 data-i18n="s.exp">Экспорт</h2>
+        <div class="xbtn">
+          <button class="btn" id="exCsv" type="button" disabled>CSV</button>
+          <button class="btn" id="exXlsx" type="button" disabled>Excel</button>
+          <button class="btn" id="exPng" type="button" disabled>PNG</button>
+          <button class="btn primary" id="exPdf" type="button" disabled>A3 PDF</button>
+        </div>
+        <p id="expStat" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </aside>
+  <div class="stage">
+    <div id="map" role="application"></div>
+    <div class="float"><button class="mbtn" id="btnFit" type="button" data-i18n="b.fit">Бүх цооног</button></div>
+    <div class="detail" id="detail" hidden></div>
+    <div class="veil" id="veil"><span class="spin" aria-hidden="true"></span> <span id="veilTx" data-i18n="checking">Нэвтрэлт шалгаж байна…</span></div>
+  </div>
+</div>
+
+<div id="signin" role="dialog" aria-modal="true" aria-labelledby="signinH">
+  <div class="box">
+    <img src="../../images/logo-horizontal.png" alt="RegaPro">
+    <h2 id="signinH" data-i18n="signin.h">Нэвтрэх шаардлагатай</h2>
+    <p data-i18n="signin.p">Нэвтэрсний дараа цооногийн байршил, төлөв, өдрийн мэдээ газрын зураг дээр гарна.</p>
+    <p id="signinErr" hidden></p>
+    <button class="btn primary" id="signinBtn" type="button" data-i18n="signin.btn">Нэвтрэх</button>
+  </div>
+</div>
+
+<script src="../shared/tools.js?v=20261202b"></script>
+<script src="../shared/ett.js?v=20261202b"></script>
+<script src="../shared/lib/leaflet/leaflet.js"></script>
+<script src="app.js?v=20261202b"></script>
+<script src="https://js.arcgis.com/4.32/"></script>
+<script>if (window.ETT) ETT.mountNav({ active: 'drilling-map', base: '../' }); DM.boot();</script>
+</body>
+</html>
