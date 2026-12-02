@@ -20,7 +20,8 @@ window.V3 = (function () {
     overlays: [
       { id: 'area', url: SVC + 'Project_area/FeatureServer/0', color: [242, 209, 107], width: 2.5, chk: 'lyArea' },
       { id: 'lic', url: SVC + 'License/FeatureServer/0', color: [255, 255, 255], width: 1.8, chk: 'lyLic' },
-      { id: 'fault', url: SVC + 'Faults/FeatureServer/0', color: [255, 90, 90], width: 2, chk: 'lyFault' }
+      { id: 'fault', url: SVC + 'Faults/FeatureServer/0', color: [255, 90, 90], width: 2, chk: 'lyFault' },
+      { id: 'outcrop', url: SVC + 'Outcrop/FeatureServer/0', color: [196, 106, 26], width: 1.6, chk: 'lyOutcrop', popup: true }
     ],
     dailyUrl: SVC + 'survey123_de52e203fb8f4910a02c81194d7b2607/FeatureServer/0',
     imagery: 'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer',
@@ -37,7 +38,7 @@ window.V3 = (function () {
     mn: {
       docTitle: 'Цооногийн 3D орчин · RegaPro', crumb: 'ЭТТ Геотех', title: 'Цооногийн 3D орчин',
       asof: '{0} цооног · {1} нь өрөмдөгдсөн · нийт {2} м', signout: 'Гарах', loading: 'Ачаалж байна…', 'scene.loading': '3D орчин бэлдэж байна…',
-      's.view': 'Харагдац', 's.ground': 'Газрын гадарга', 's.labels': 'Цооногийн нэр', 's.plan': 'Төлөвлөсөн үлдсэн гүн', 's.area': 'Төслийн талбай', 's.lic': 'Лиценз', 's.fault': 'Хагарал',
+      's.view': 'Харагдац', 's.ground': 'Газрын гадарга', 's.labels': 'Цооногийн нэр', 's.plan': 'Төлөвлөсөн үлдсэн гүн', 's.area': 'Төслийн талбай', 's.lic': 'Лиценз', 's.fault': 'Хагарал', 's.outcrop': 'Илэрц', 's.lyErr': 'ачаалагдсангүй',
       's.status': 'Төлөв', 's.holes': 'Цооног', 's.search': 'Цооног хайх', 's.noloc': 'Байршилгүй: {0}', 's.none': 'Олдсонгүй',
       'b.all': 'Бүх цооног', 'b.top': 'Дээрээс', 'b.side': 'Хажуугаас',
       hint: 'Зүүн товч: зөөх · Баруун товч: эргүүлэх · Дугуй: ойртуулах · Газар доорх цооногийг харахын тулд гадаргыг тунгалаг болгоно',
@@ -89,7 +90,7 @@ window.V3 = (function () {
     en: {
       docTitle: 'Drillhole 3D · RegaPro', crumb: 'ETT Geotech', title: 'Drillhole 3D',
       asof: '{0} holes · {1} drilled · {2} m in total', signout: 'Sign out', loading: 'Loading…', 'scene.loading': 'Preparing the 3D scene…',
-      's.view': 'View', 's.ground': 'Ground surface', 's.labels': 'Hole names', 's.plan': 'Remaining planned depth', 's.area': 'Project area', 's.lic': 'Licence', 's.fault': 'Faults',
+      's.view': 'View', 's.ground': 'Ground surface', 's.labels': 'Hole names', 's.plan': 'Remaining planned depth', 's.area': 'Project area', 's.lic': 'Licence', 's.fault': 'Faults', 's.outcrop': 'Outcrop', 's.lyErr': 'did not load',
       's.status': 'Status', 's.holes': 'Holes', 's.search': 'Search holes', 's.noloc': 'No location: {0}', 's.none': 'Nothing found',
       'b.all': 'All holes', 'b.top': 'From above', 'b.side': 'From the side',
       hint: 'Left button: pan · Right button: rotate · Wheel: zoom · Make the ground see-through to view holes underground',
@@ -199,7 +200,7 @@ window.V3 = (function () {
   const grpName = (col, g) => (col === 'zone' ? (Z_COLOR[g] && g !== 'OT' ? t('z.' + g) : t('lg.other')) : g === '?' ? t('lg.unk') : lname(g));
 
   let API = null, ESRI = null, HOLES = [], BYH = new Map(), USER = '';
-  let VIEW = null, MAP = null, L_COLLAR = null, L_TRACE = null, OVL = {}, LV = {}, HL = [], SEL = null;
+  let VIEW = null, MAP = null, L_COLLAR = null, L_TRACE = null, OVL = {}, OVL_ERR = {}, OC_LAST = null, LV = {}, HL = [], SEL = null;
   const F = { q: '', exSt: new Set(store.get('exSt', [])), exG: {} };
   LOG_COLS.forEach((c) => { F.exG[c] = new Set(store.get('exG_' + c, [])); });
   let COLOR_BY = store.get('colorBy', 'lith');
@@ -427,6 +428,116 @@ window.V3 = (function () {
     }
     return new ExagElev({ exaggeration: EX });
   }
+  const SKIP_FIELD = /^(objectid|fid|globalid|shape|shape_length|shape_area|shape__length|shape__area|gdb_geomattr_data|created_user|created_date|last_edited_user|last_edited_date)$/i;
+  function fieldRank(name) {
+    const n = String(name || '').toLowerCase();
+    if (SKIP_FIELD.test(n)) return 90;
+    if (/lith|rock|чулуу/.test(n)) return 0;
+    if (/licen|permit|тусгай/.test(n)) return 1;
+    if (/name|label|title|нэр/.test(n)) return 2;
+    if (/desc|note|comment|remark|тайлбар/.test(n)) return 3;
+    if (/date|time|огноо/.test(n)) return 4;
+    if (/(^|_)(id|no|num|number|code)($|_)/.test(n)) return 5;
+    return 20;
+  }
+  function showField(v) {
+    if (v == null || v === '') return '';
+    if (v instanceof Date && !isNaN(v)) v = v.getTime();
+    if (typeof v === 'number' && v > 1e11 && v < 4e12) {
+      const iso = new Date(v + 8 * 3600e3).toISOString().slice(0, 10);
+      const y = iso.slice(0, 4), m = +iso.slice(5, 7), d = +iso.slice(8, 10);
+      return LANG === 'en' ? d + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1] + ' ' + y : y + '.' + String(m).padStart(2, '0') + '.' + String(d).padStart(2, '0');
+    }
+    return String(v);
+  }
+  function outcropRows(attrs) {
+    const fields = (OVL.outcrop && OVL.outcrop.fields) || [];
+    const alias = {};
+    fields.forEach((f) => { if (f && f.name) alias[f.name] = f.alias || f.name; });
+    return Object.keys(attrs || {}).filter((k) => showField(attrs[k]) && fieldRank(k) < 80).sort((a, b) => fieldRank(a) - fieldRank(b) || a.localeCompare(b)).slice(0, 8).map((k) => [alias[k] || k, showField(attrs[k])]);
+  }
+  function overlayRenderer(o, geom) {
+    const c = o.color;
+    if (/point/i.test(geom)) return { type: 'simple', symbol: { type: 'point-3d', symbolLayers: [{ type: 'icon', resource: { primitive: 'circle' }, size: 11, material: { color: c }, outline: { color: [255, 255, 255], size: 1.5 } }] } };
+    if (/line|polyline/i.test(geom)) return { type: 'simple', symbol: { type: 'line-3d', symbolLayers: [{ type: 'line', size: o.width, material: { color: c } }] } };
+    return { type: 'simple', symbol: { type: 'polygon-3d', symbolLayers: [{ type: 'fill', material: { color: c.concat([0.34]) }, outline: { color: c, size: o.width } }] } };
+  }
+  function addUnderHoles(ly) {
+    if (!MAP || MAP.layers.includes(ly)) return;
+    const at = L_TRACE ? MAP.layers.indexOf(L_TRACE) : -1;
+    if (at >= 0) MAP.add(ly, at); else MAP.add(ly);
+  }
+  function renderLayerNote() {
+    const n = $('lyNote'); if (!n) return;
+    const bad = CONFIG.overlays.filter((o) => OVL_ERR[o.id]);
+    n.hidden = !bad.length;
+    n.textContent = bad.map((o) => t('s.' + o.id) + ' — ' + t('s.lyErr')).join(' · ');
+  }
+  function failOverlay(o, e) {
+    OVL_ERR[o.id] = (e && e.message) || String(e);
+    const ly = OVL[o.id];
+    if (ly) { ly.visible = false; if (MAP && MAP.layers.includes(ly)) MAP.remove(ly); }
+    renderLayerNote();
+  }
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function closeOcPopup() {
+    OC_LAST = null;
+    if (VIEW && VIEW.closePopup) VIEW.closePopup();
+  }
+  function openOutcropPopup(hit) {
+    if (!VIEW || !VIEW.openPopup || !hit || !hit.graphic) return null;
+    OC_LAST = hit;
+    const rows = outcropRows(hit.graphic.attributes || {});
+    const html = '<div class="ocpop">' + (rows.length ? rows.map((r) => '<div><b>' + esc(r[0]) + '</b> ' + esc(r[1]) + '</div>').join('') : esc(t('s.outcrop'))) + '</div>';
+    const loc = hit.mapPoint || hit.graphic.geometry || VIEW.center;
+    if (!loc) return null;
+    return VIEW.openPopup({ title: t('s.outcrop'), location: loc, content: html });
+  }
+  function layerChecked(o) { const n = $(o.chk); return !n || n.checked; }
+  function mountOutcrop(o) {
+    const fx = window.V3_FIXTURE;
+    if (fx && fx.outcropFail) { failOverlay(o, new Error('load')); return; }
+    const { FeatureLayer, Graphic, Point, Polygon } = ESRI;
+    let ly;
+    if (fx && fx.outcrop) {
+      const spec = fx.outcrop, poly = /poly/i.test(spec.geometryType || '');
+      const fields = [{ name: 'oid', type: 'oid' }].concat((spec.fields || []).map((f) => ({ name: f.name, alias: f.alias || f.name, type: f.type || 'string' })));
+      const graphics = (spec.features || []).map((f, i) => new Graphic({
+        geometry: poly ? new Polygon({ rings: f.rings, spatialReference: { wkid: 4326 } }) : new Point({ x: f.x, y: f.y, spatialReference: { wkid: 4326 } }),
+        attributes: Object.assign({ oid: i + 1 }, f.attributes || {})
+      }));
+      ly = new FeatureLayer({
+        source: graphics, objectIdField: 'oid', fields, geometryType: poly ? 'polygon' : 'point', spatialReference: { wkid: 4326 },
+        outFields: ['*'], popupEnabled: false, elevationInfo: { mode: 'on-the-ground' }, visible: layerChecked(o),
+        renderer: overlayRenderer(o, poly ? 'polygon' : 'point')
+      });
+    } else { loadServiceOutcrop(o); return; }
+    OVL[o.id] = ly;
+    // Давхаргыг шууд нэмнэ. when() нь газрын зурагт орохоос өмнө дуусдаггүй.
+    addUnderHoles(ly);
+    ly.when(() => { if (ly.geometryType) ly.renderer = overlayRenderer(o, ly.geometryType); }).catch((e) => failOverlay(o, e));
+  }
+  function loadServiceOutcrop(o) {
+    const done = async () => {
+      try {
+        let geom = 'polygon';
+        if (API && API.info) {
+          const meta = await API.info(o.url);
+          if (meta && meta.error) throw new Error(meta.error.message || 'layer');
+          if (meta && meta.geometryType) geom = meta.geometryType;
+        }
+        const { FeatureLayer } = ESRI;
+        const ly = new FeatureLayer({
+          url: o.url, outFields: ['*'], popupEnabled: false, elevationInfo: { mode: 'on-the-ground' }, visible: layerChecked(o),
+          renderer: overlayRenderer(o, geom)
+        });
+        OVL[o.id] = ly;
+        addUnderHoles(ly);
+        ly.when(() => { if (ly.geometryType) ly.renderer = overlayRenderer(o, ly.geometryType); }).catch((e) => failOverlay(o, e));
+      } catch (e) { failOverlay(o, e); }
+    };
+    done();
+  }
   function buildScene() {
     const { Map, SceneView, FeatureLayer, Ground, TileLayer, ElevationLayer } = ESRI;
     BASE_EL = new ElevationLayer({ url: CONFIG.elevation });
@@ -437,15 +548,18 @@ window.V3 = (function () {
     HS = new TileLayer({ url: CONFIG.ago + 'Elevation/World_Hillshade/MapServer', opacity: 0.42, visible: SF.hs });
     MAP.add(HS);
     CONFIG.overlays.forEach((o) => {
+      if (o.popup) { mountOutcrop(o); return; }
+      if (window.V3_FIXTURE) return;
       const line = { type: 'line-3d', symbolLayers: [{ type: 'line', size: o.width, material: { color: o.color } }] };
       const fill = { type: 'polygon-3d', symbolLayers: [{ type: 'fill', material: { color: o.color.concat([0]) }, outline: { color: o.color, size: o.width } }] };
-      const ly = new FeatureLayer({ url: o.url, outFields: [], popupEnabled: false, renderer: { type: 'simple', symbol: o.id === 'fault' ? line : fill }, visible: $(o.chk).checked });
+      const ly = new FeatureLayer({ url: o.url, outFields: [], popupEnabled: false, renderer: { type: 'simple', symbol: o.id === 'fault' ? line : fill }, visible: layerChecked(o) });
       OVL[o.id] = ly; MAP.add(ly);
+      ly.when().catch((e) => failOverlay(o, e));
     });
     VIEW = new SceneView({
       container: 'view', map: MAP, qualityProfile: 'high',
       environment: { atmosphereEnabled: true, starsEnabled: false, lighting: { type: 'virtual' } },
-      popupEnabled: false
+      popupEnabled: true
     });
     VIEW.ui.move(['zoom', 'navigation-toggle', 'compass'], 'top-right');
     return VIEW.when();
@@ -530,19 +644,25 @@ window.V3 = (function () {
   }
   function wireView() {
     const hitLayers = hitLayersAll, hitOf = holeHit;
+    const ocOn = () => (OVL.outcrop && OVL.outcrop.visible && MAP.layers.includes(OVL.outcrop) ? [OVL.outcrop] : []);
     VIEW.on('click', async (e) => {
       if (M.on) { e.stopPropagation(); addMeasurePoint(e); return; }
       if (SEC.drawing) { e.stopPropagation(); addSectionPoint(e); return; }
-      const g = hitOf(await VIEW.hitTest(e, { include: hitLayers() }));
-      if (g) select(g.attributes.hole, true); else select(null);
+      const hit = await VIEW.hitTest(e, { include: hitLayers().concat(ocOn()) });
+      const g = hitOf(hit);
+      if (g) { select(g.attributes.hole, true); return; }
+      const oc = (hit.results || []).find((y) => y.graphic && y.graphic.layer === OVL.outcrop);
+      if (oc) { select(null); openOutcropPopup(oc); return; }
+      select(null);
     });
     VIEW.on('double-click', (e) => { if (M.on) e.stopPropagation(); if (SEC.drawing) { e.stopPropagation(); setTimeout(() => { if (SEC.pts.length >= 2) finishSection(); }, 250); } });
     VIEW.on('pointer-move', debounce(async (e) => {
       readCoord(e);
       if (M.on || SEC.drawing) { showTip(null); return; }
-      const r = await VIEW.hitTest(e, { include: hitLayers().concat(SEAM.layer && SEAM.layer.visible ? [SEAM.layer] : []) });
+      const r = await VIEW.hitTest(e, { include: hitLayers().concat(SEAM.layer && SEAM.layer.visible ? [SEAM.layer] : []).concat(ocOn()) });
       const g = hitOf(r);
-      $('view').style.cursor = g ? 'pointer' : '';
+      const overOc = !g && (r.results || []).some((y) => y.graphic && y.graphic.layer === OVL.outcrop);
+      $('view').style.cursor = (g || overOc) ? 'pointer' : '';
       if (g) { showTip(g, e.x, e.y); return; }
       const sg = r.results.find((y) => y.graphic && y.graphic.attributes && y.graphic.attributes.seam);
       if (sg) showSeamTip(sg, e.x, e.y); else showTip(null);
@@ -1459,6 +1579,7 @@ window.V3 = (function () {
     cv.width = W; cv.height = 10;   // хэмжилтэд зориулсан түр хэмжээ
     LG.seams.forEach(([c, l]) => place(c, l)); if (row.length) { rows.push(row); row = []; x = pad; }
     LG.cols.forEach(([c, l]) => place(c, l)); if (row.length) { rows.push(row); row = []; x = pad; }
+    if (OVL.outcrop && OVL.outcrop.visible && !OVL_ERR.outcrop) place('#c46a1a', t('s.outcrop'));
     const extra = [['#ffd600', t('r.secLine')], ['#e53935', t('sec.fault')]]; if (SEC.data) extra.forEach(([c, l]) => place(c, l)); else place('#e53935', t('sec.fault'));
     if (row.length) rows.push(row);
     const legH = (rows.length * 24 + 58) * s;
@@ -1812,6 +1933,7 @@ window.V3 = (function () {
     VIEW.goTo({ target: [new Point({ x: h.lon, y: h.lat, z: h.gz * EX, spatialReference: { wkid: 4326 } }), new Point({ x: b[0], y: b[1], z: b[2], spatialReference: { wkid: 4326 } })], tilt: 72 }, { duration: 1500 }).catch(() => {});
   }
   function select(hole, fly) {
+    closeOcPopup();
     SEL = hole && BYH.has(hole) ? hole : null;
     HL.forEach((x) => x.remove()); HL = [];
     const h = SEL && BYH.get(SEL);
@@ -1956,7 +2078,7 @@ window.V3 = (function () {
     if (USER) $('userBtn').textContent = USER + ' · ' + t('signout');
     if (window.ETT) window.ETT.setLang(LANG);
   }
-  function renderAll() { applyI18n(); renderHeader(); renderSurface(); renderLegend(); renderSeams(); renderStatus(); renderList(); renderCard(); renderMeasure(); }
+  function renderAll() { const keep = OC_LAST; applyI18n(); renderHeader(); renderSurface(); renderLegend(); renderSeams(); renderStatus(); renderList(); renderCard(); renderMeasure(); renderLayerNote(); if (keep && VIEW) openOutcropPopup(keep); }
   function showMsg(s, spin) { const m = $('msg'); m.innerHTML = ''; if (!s) { m.style.display = 'none'; return; } m.style.display = 'flex'; if (spin) el('span', { class: 'spin', 'aria-hidden': 'true' }, m); el('span', null, m, s); }
 
   function wire() {
@@ -1975,7 +2097,14 @@ window.V3 = (function () {
       d.addEventListener('toggle', () => store.set('open_' + d.dataset.k, d.open));
     });
     $('lyPlan').addEventListener('change', applyFilter);
-    CONFIG.overlays.forEach((o) => $(o.chk).addEventListener('change', (e) => { if (OVL[o.id]) OVL[o.id].visible = e.target.checked; }));
+    const savedLy = store.get('ly', null);
+    if (savedLy && typeof savedLy === 'object') CONFIG.overlays.forEach((o) => { if (savedLy[o.id] != null && $(o.chk)) $(o.chk).checked = !!savedLy[o.id]; });
+    const saveLy = () => { const snap = {}; CONFIG.overlays.forEach((o) => { if ($(o.chk)) snap[o.id] = $(o.chk).checked; }); store.set('ly', snap); };
+    CONFIG.overlays.forEach((o) => $(o.chk).addEventListener('change', (e) => {
+      if (OVL[o.id] && !OVL_ERR[o.id]) OVL[o.id].visible = e.target.checked;
+      saveLy();
+      if (!e.target.checked && o.popup) closeOcPopup();
+    }));
     let tq = null; $('hSearch').addEventListener('input', (e) => { clearTimeout(tq); tq = setTimeout(() => { F.q = e.target.value; renderList(); }, 120); });
     $('hSearch').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const b = document.querySelector('#hList button'); if (b) b.click(); } });
     $('btnAll').addEventListener('click', () => { select(null); frameAll(); });
@@ -2034,6 +2163,22 @@ window.V3 = (function () {
       ESRI = {};
       ['Map', 'SceneView', 'FeatureLayer', 'Basemap', 'TileLayer', 'ElevationLayer', 'Ground', 'Graphic', 'Polyline', 'Point', 'Multipoint',
         'BaseElevationLayer', 'WebTileLayer', 'TileInfo', 'GraphicsLayer', 'Polygon', 'Mesh'].forEach((n, i) => { ESRI[n] = rest[i]; });
+      if (window.V3_FIXTURE) {
+        const fx = window.V3_FIXTURE;
+        API = {
+          query: (url) => {
+            const key = url.indexOf('Aug_2026') >= 0 ? 'aug' : url.indexOf('Phase2') >= 0 ? 'ph2' : url.indexOf('GT_planned') >= 0 ? 'gt' : url.indexOf('survey123') >= 0 ? 'daily' : '';
+            return Promise.resolve({ features: fx[key] || [] });
+          },
+          findLog: async () => null,
+          file: async () => null
+        };
+        USER = fx.user || '';
+        $('signin').style.display = 'none';
+        if (USER) { const ub = $('userBtn'); ub.hidden = false; ub.textContent = USER + ' · ' + t('signout'); }
+        loadAll();
+        return;
+      }
       const sharing = CONFIG.portalUrl + '/sharing';
       esriId.registerOAuthInfos([new OAuthInfo({ appId: CONFIG.appId, portalUrl: CONFIG.portalUrl, popup: false, flowType: 'auto', redirectUri: location.origin + location.pathname })]);
       API = {
@@ -2043,7 +2188,8 @@ window.V3 = (function () {
           const d = (await esriRequest(sharing + '/rest/search', { query: { f: 'json', q: 'title:"' + title + '" AND type:"Microsoft Excel"', num: 20, sortField: 'modified', sortOrder: 'desc' }, responseType: 'json' })).data;
           return (d.results || []).find((it) => String(it.title || '').replace(/\.xlsx$/i, '').toLowerCase() === title.toLowerCase()) || null;
         },
-        file: (it) => esriRequest(sharing + '/rest/content/items/' + it.id + '/data', { responseType: 'array-buffer' }).then((r) => r.data)
+        file: (it) => esriRequest(sharing + '/rest/content/items/' + it.id + '/data', { responseType: 'array-buffer' }).then((r) => r.data),
+        info: (url) => esriRequest(url, { query: { f: 'json' }, responseType: 'json' }).then((r) => r.data)
       };
       let started = false;
       const start = () => {
@@ -2060,5 +2206,6 @@ window.V3 = (function () {
       });
     }, () => showMsg(t('err.lib')));
   }
+  if (window.V3_FIXTURE) window.V3_TEST = { rows: outcropRows, renderer: overlayRenderer, layer: () => OVL.outcrop, note: () => { const n = $('lyNote'); return n && !n.hidden ? n.textContent : ''; }, view: () => VIEW, map: () => MAP, popup: (attrs) => openOutcropPopup({ mapPoint: VIEW && (VIEW.center || VIEW.camera && VIEW.camera.position), graphic: { attributes: attrs, geometry: VIEW && VIEW.center } }) };
   return { boot };
 })();
