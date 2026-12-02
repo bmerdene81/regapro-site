@@ -2,7 +2,7 @@
    RegaPro · ЭТТ Геотех — Өрөмдлөгийн зураг
    Цооног: Aug_2026 > july_2026_Phase2 > GT_planned (дээжийн бүртгэлтэй ижил дараалал)
    Өдрийн явц: survey123 өдөр тутмын мэдээ
-   Давхарга: Project_area, License, Faults
+   Давхарга: Project_area, License, Faults, Outcrop (байгууллагын FeatureServer, нэвтрэлтээр)
    Хуудас өгөгдөл хадгалахгүй; бүгд нэвтэрсэн хэрэглэгчийн эрхээр уншигдана.
    ===================================================================== */
 window.DM = (function () {
@@ -17,8 +17,9 @@ window.DM = (function () {
     ],
     overlays: [
       { id: 'area', url: SVC + 'Project_area/FeatureServer/0', color: [242, 209, 107], width: 2, style: 'solid' },
-      { id: 'lic', url: SVC + 'License/FeatureServer/0', color: [255, 255, 255], width: 1.6, style: 'dash' },
-      { id: 'fault', url: SVC + 'Faults/FeatureServer/0', color: [255, 90, 90], width: 1.4, style: 'short-dash' }
+      { id: 'fault', url: SVC + 'Faults/FeatureServer/0', color: [255, 90, 90], width: 1.4, style: 'short-dash' },
+      { id: 'lic', url: SVC + 'License/FeatureServer/0', color: [27, 108, 168], width: 2.2, style: 'solid', fill: 0.1, label: true },
+      { id: 'outcrop', url: SVC + 'Outcrop/FeatureServer/0', color: [196, 106, 26], width: 1.6, style: 'solid', fill: 0.28, point: true, popup: true }
     ],
     dailyUrl: SVC + 'survey123_de52e203fb8f4910a02c81194d7b2607/FeatureServer/0',
     tzOffsetH: 8
@@ -57,7 +58,7 @@ window.DM = (function () {
       'f.noGroup': 'Бүлэггүй', 'f.none': 'Шүүлтүүргүй', 'f.search': 'Хайлт',
       's.holes': 'Цооног', 's.search': 'Цооног хайх', 's.none': 'Олдсонгүй', 's.nogeo': 'Байршилгүй',
       's.legend': 'Тайлбар', 's.layers': 'Давхарга', 's.labels': 'Цооногийн нэр',
-      's.area': 'Төслийн талбай', 's.lic': 'Лиценз', 's.fault': 'Хагарал', 's.bm': 'Газрын зураг', 's.exp': 'Экспорт',
+      's.area': 'Төслийн талбай', 's.lic': 'Тусгай зөвшөөрөл', 's.fault': 'Хагарал', 's.outcrop': 'Илэрц', 's.lyErr': 'ачаалагдсангүй', 's.bm': 'Газрын зураг', 's.exp': 'Экспорт',
       'cb.status': 'Төлөвөөр', 'cb.prog': 'Хөтөлбөрөөр',
       'bm.img': 'Сансрын зураг', 'bm.imgl': 'Сансар + нэр', 'bm.topo': 'Топограф', 'bm.otm': 'Изохипстэй топо', 'bm.relief': 'Рельеф', 'bm.dark': 'Бараан',
       'lg.hollow': 'Төлөвлөсөн (хоосон)', 'lg.filled': 'Өрөмдсөн / дууссан',
@@ -101,7 +102,7 @@ window.DM = (function () {
       'f.noGroup': 'No group', 'f.none': 'No filters', 'f.search': 'Search',
       's.holes': 'Holes', 's.search': 'Search holes', 's.none': 'Nothing found', 's.nogeo': 'No location',
       's.legend': 'Legend', 's.layers': 'Layers', 's.labels': 'Hole names',
-      's.area': 'Project area', 's.lic': 'Licence', 's.fault': 'Faults', 's.bm': 'Basemap', 's.exp': 'Export',
+      's.area': 'Project area', 's.lic': 'License', 's.fault': 'Faults', 's.outcrop': 'Outcrop', 's.lyErr': 'did not load', 's.bm': 'Basemap', 's.exp': 'Export',
       'cb.status': 'By status', 'cb.prog': 'By programme',
       'bm.img': 'Imagery', 'bm.imgl': 'Imagery + labels', 'bm.topo': 'Topographic', 'bm.otm': 'Topo with contours', 'bm.relief': 'Relief', 'bm.dark': 'Dark',
       'lg.hollow': 'Planned (hollow)', 'lg.filled': 'Drilled / finished',
@@ -200,9 +201,9 @@ window.DM = (function () {
     basemap: BM_ORDER.indexOf(pref('bm', 'otm')) >= 0 ? pref('bm', 'otm') : 'otm',
     colorBy: pref('cb', 'status') === 'prog' ? 'prog' : 'status',
     labels: pref('lb', true) !== false,
-    layers: Object.assign({ area: true, lic: true, fault: true }, pref('ly', {}) || {})
+    layers: Object.assign({ area: true, lic: true, fault: true, outcrop: true }, pref('ly', {}) || {})
   };
-  const MAP = { map: null, base: null, holes: null, ovGroup: null, ov: {}, ovReady: false };
+  const MAP = { map: null, base: null, holes: null, ovGroup: null, ov: {}, gj: {}, meta: {}, ovErr: {}, ovReady: false };
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function applyI18n() {
@@ -476,10 +477,17 @@ window.DM = (function () {
     CONFIG.overlays.forEach((o) => {
       if (!MAP.ov[o.id]) return;
       const s = el('span', null, key);
-      const col = o.id === 'lic' ? '#8aa0b3' : 'rgb(' + o.color.join(',') + ')';
-      el('i', { class: 'ln' + (o.style === 'solid' ? '' : ' dash'), style: 'border-top-color:' + col }, s);
+      const col = 'rgb(' + o.color.join(',') + ')';
+      if (o.point) { const i = el('i', { class: 'sw filled' }, s); i.style.background = col; i.style.borderColor = '#fff'; }
+      else el('i', { class: 'ln' + (o.style === 'solid' ? '' : ' dash'), style: 'border-top-color:' + col }, s);
       s.appendChild(document.createTextNode(t('s.' + o.id)));
     });
+  }
+  function renderLayerNotes() {
+    const n = $('lyNote'); if (!n) return;
+    const bad = CONFIG.overlays.filter((o) => MAP.ovErr[o.id]);
+    n.hidden = !bad.length;
+    n.textContent = bad.map((o) => t('s.' + o.id) + ' — ' + t('s.lyErr')).join(' · ');
   }
   function update() { compute(); renderKpis(); renderList(); renderLegend(); refreshMarkers(); }
 
@@ -535,17 +543,93 @@ window.DM = (function () {
     MAP.map.invalidateSize();
     MAP.map.fitBounds(boundsOf(pts), { padding: [36, 36], maxZoom: 15, animate: !!animate });
   }
-  const ovStyle = (o) => ({ color: 'rgb(' + o.color.join(',') + ')', weight: o.width, opacity: 0.95, fill: false, dashArray: o.style === 'solid' ? null : (o.style === 'dash' ? '8 6' : '4 4') });
+  const ovStyle = (o) => ({
+    color: 'rgb(' + o.color.join(',') + ')', weight: o.width, opacity: 0.95,
+    fill: !!o.fill, fillColor: 'rgb(' + o.color.join(',') + ')', fillOpacity: o.fill || 0,
+    dashArray: o.style === 'solid' ? null : (o.style === 'dash' ? '8 6' : '4 4')
+  });
+  const SKIP_FIELD = /^(objectid|fid|globalid|shape|shape_length|shape_area|shape__length|shape__area|gdb_geomattr_data|created_user|created_date|last_edited_user|last_edited_date|st_area\(shape\)|st_length\(shape\))$/i;
+  function fieldRank(name) {
+    const n = String(name || '').toLowerCase();
+    if (SKIP_FIELD.test(n)) return 90;
+    if (/lith|rock|чулуу/.test(n)) return 0;
+    if (/licen|permit|тусгай/.test(n)) return 1;
+    if (/name|label|title|нэр/.test(n)) return 2;
+    if (/desc|note|comment|remark|тайлбар/.test(n)) return 3;
+    if (/date|time|огноо/.test(n)) return 4;
+    if (/(^|_)(id|no|num|number|code)($|_)/.test(n)) return 5;
+    return 20;
+  }
+  function showVal(v) {
+    if (v == null || v === '') return '';
+    if (typeof v === 'number' && v > 1e11 && v < 4e12) { try { return fmtDate(ubDate(v)); } catch (e) { return String(v); } }
+    return String(v);
+  }
+  function propRows(props, fields) {
+    const alias = {};
+    (fields || []).forEach((f) => { if (f && f.name) alias[f.name] = f.alias || f.name; });
+    return Object.keys(props || {}).filter((k) => showVal(props[k]) && fieldRank(k) < 80).sort((a, b) => fieldRank(a) - fieldRank(b) || a.localeCompare(b)).slice(0, 8).map((k) => [alias[k] || k, showVal(props[k])]);
+  }
+  function featureLabel(props) {
+    const keys = Object.keys(props || {}).filter((k) => showVal(props[k]) && fieldRank(k) < 10);
+    keys.sort((a, b) => fieldRank(a) - fieldRank(b));
+    return keys.length ? showVal(props[keys[0]]) : '';
+  }
+  function popupHtml(title, props, fields) {
+    const rows = propRows(props, fields);
+    const body = rows.map((r) => '<div><b>' + esc(r[0]) + '</b> ' + esc(r[1]) + '</div>').join('');
+    return '<div class="ovpop"><strong>' + esc(title) + '</strong>' + body + '</div>';
+  }
+  async function queryGeo(url) {
+    let off = 0, all = [];
+    for (let i = 0; i < 40; i++) {
+      const d = await API.get(url + '/query', { f: 'geojson', where: '1=1', outFields: '*', returnGeometry: true, outSR: 4326, resultOffset: off, resultRecordCount: 2000 });
+      if (d && d.error) throw new Error(d.error.message || 'query');
+      const feats = (d && d.features) || [];
+      all = all.concat(feats);
+      if (!d || !d.exceededTransferLimit || !feats.length) break;
+      off += feats.length;
+    }
+    return all;
+  }
+  function overlayLayer(o, feats, geom) {
+    const L = window.L;
+    const isPoint = /Point/i.test(geom) || (feats[0] && feats[0].geometry && /Point/.test(feats[0].geometry.type));
+    const opt = {
+      interactive: !!(o.popup || o.label),
+      style: ovStyle(o),
+      pointToLayer: (ft, latlng) => L.circleMarker(latlng, { radius: 6, color: '#fff', weight: 1.5, fillColor: 'rgb(' + o.color.join(',') + ')', fillOpacity: 0.95 }),
+      onEachFeature: (ft, layer) => {
+        const props = ft.properties || {};
+        if (o.label) {
+          const lab = featureLabel(props);
+          if (lab) layer.bindTooltip(esc(lab), { permanent: feats.length <= 40, direction: 'center', className: 'liclabel', opacity: 0.95 });
+        }
+        if (o.popup) layer.on('click', (e) => {
+          L.popup({ maxWidth: 280, className: 'ovpopwrap' }).setLatLng(e.latlng).setContent(popupHtml(t('s.' + o.id), props, (MAP.meta[o.id] || {}).fields)).openOn(MAP.map);
+          if (e.originalEvent) L.DomEvent.stopPropagation(e.originalEvent);
+        });
+      }
+    };
+    if (!isPoint) delete opt.pointToLayer;
+    return L.geoJSON({ type: 'FeatureCollection', features: feats }, opt);
+  }
   async function loadOverlays() {
     if (!API || !MAP.map || MAP.ovReady || !window.L) return;
     MAP.ovReady = true;
     await Promise.all(CONFIG.overlays.map(async (o) => {
       try {
-        const d = await API.get(o.url + '/query', { f: 'geojson', where: '1=1', outFields: 'FID', returnGeometry: true, outSR: 4326 });
-        if (d && d.features && d.features.length) MAP.ov[o.id] = window.L.geoJSON(d, { interactive: false, style: ovStyle(o) });
-      } catch (e) { /* давхарга алгассан */ }
+        const meta = await API.get(o.url, { f: 'json' });
+        if (meta && meta.error) throw new Error(meta.error.message || 'layer');
+        const feats = await queryGeo(o.url);
+        if (!feats.length) return;
+        MAP.gj[o.id] = feats;
+        MAP.meta[o.id] = { geom: (meta && meta.geometryType) || '', fields: (meta && meta.fields) || [] };
+        MAP.ov[o.id] = overlayLayer(o, feats, MAP.meta[o.id].geom);
+        delete MAP.ovErr[o.id];
+      } catch (e) { MAP.ovErr[o.id] = (e && e.message) || String(e); }
     }));
-    applyLayers(); renderLegend();
+    applyLayers(); renderLegend(); renderLayerNotes();
   }
   function applyLayers() {
     if (!MAP.ovGroup) return;
@@ -788,22 +872,42 @@ window.DM = (function () {
     const z = frame.zoom;
     const toPx = (lat, lon) => { const p = map.project([lat, lon], z); return { x: p.x - frame.ox, y: p.y - frame.oy }; };
     CONFIG.overlays.forEach((o) => {
-      if (!UI.layers[o.id] || !MAP.ov[o.id]) return;
-      const gj = MAP.ov[o.id].toGeoJSON();
-      ctx.save(); ctx.strokeStyle = 'rgb(' + o.color.join(',') + ')'; ctx.lineWidth = o.width; ctx.globalAlpha = 0.95;
-      if (o.style !== 'solid') ctx.setLineDash(o.style === 'dash' ? [8, 6] : [4, 4]);
-      const drawRing = (ring) => {
-        ctx.beginPath();
-        ring.forEach((c, i) => { const p = toPx(c[1], c[0]); if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); });
-        ctx.stroke();
-      };
-      (gj.features || []).forEach((ft) => {
+      if (!UI.layers[o.id] || !MAP.gj[o.id]) return;
+      const col = 'rgb(' + o.color.join(',') + ')';
+      (MAP.gj[o.id] || []).forEach((ft) => {
         const g = ft.geometry; if (!g) return;
-        const polys = g.type === 'Polygon' ? g.coordinates : g.type === 'MultiPolygon' ? g.coordinates.flat() : null;
-        const lines = g.type === 'LineString' ? [g.coordinates] : g.type === 'MultiLineString' ? g.coordinates : null;
-        (polys || lines || []).forEach(drawRing);
+        const drawRing = (ring, close) => {
+          if (!ring || ring.length < 2) return;
+          ctx.beginPath();
+          ring.forEach((c, i) => { const p = toPx(c[1], c[0]); if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); });
+          if (close) ctx.closePath();
+          if (o.fill) { ctx.globalAlpha = o.fill; ctx.fillStyle = col; ctx.fill(); }
+          ctx.globalAlpha = 0.95; ctx.strokeStyle = col; ctx.lineWidth = o.width;
+          ctx.setLineDash(o.style === 'solid' ? [] : (o.style === 'dash' ? [8, 6] : [4, 4]));
+          ctx.stroke(); ctx.setLineDash([]);
+          if (o.label) {
+            const lab = featureLabel(ft.properties || {});
+            if (lab && ring.length) {
+              let x = 0, y = 0; ring.forEach((c) => { const p = toPx(c[1], c[0]); x += p.x; y += p.y; });
+              x /= ring.length; y /= ring.length;
+              ctx.font = '700 12px Inter, sans-serif'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.strokeText(lab, x, y); ctx.fillStyle = '#0c2839'; ctx.fillText(lab, x, y);
+            }
+          }
+        };
+        const drawPoint = (c) => {
+          const p = toPx(c[1], c[0]);
+          ctx.beginPath(); ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2);
+          ctx.fillStyle = col; ctx.globalAlpha = 0.95; ctx.fill();
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+        };
+        if (g.type === 'Point') drawPoint(g.coordinates);
+        else if (g.type === 'MultiPoint') g.coordinates.forEach(drawPoint);
+        else if (g.type === 'Polygon') g.coordinates.forEach((ring) => drawRing(ring, true));
+        else if (g.type === 'MultiPolygon') g.coordinates.forEach((poly) => poly.forEach((ring) => drawRing(ring, true)));
+        else if (g.type === 'LineString') drawRing(g.coordinates, false);
+        else if (g.type === 'MultiLineString') g.coordinates.forEach((ring) => drawRing(ring, false));
       });
-      ctx.restore();
+      ctx.globalAlpha = 1;
     });
     const showLab = UI.labels && holes.length <= 80;
     holes.slice().sort((a, b) => (isFilled(a) - isFilled(b))).forEach((h) => {
@@ -933,8 +1037,8 @@ window.DM = (function () {
     const keys = UI.colorBy === 'prog' ? PG_ORDER.filter((kk) => FH.some((h) => h.prog === kk)) : ST_ORDER.filter((kk) => FH.some((h) => h.status === kk));
     keys.forEach((kk) => chip(hex(UI.colorBy === 'prog' ? PG_COLOR[kk] : ST_COLOR[kk]), UI.colorBy === 'prog' ? pgLbl(kk) : stLbl(kk), false));
     CONFIG.overlays.forEach((o) => {
-      if (!UI.layers[o.id] || !MAP.ov[o.id]) return;
-      const c = o.id === 'lic' ? [120, 140, 155] : o.color;
+      if (!UI.layers[o.id] || !MAP.gj[o.id]) return;
+      const c = o.color;
       doc.setDrawColor(c[0], c[1], c[2]); doc.setLineWidth(0.5);
       if (o.style !== 'solid') doc.setLineDashPattern([1.2, 0.8], 0);
       doc.line(x, y - 1, x + 8, y - 1); doc.setLineDashPattern([], 0);
@@ -987,7 +1091,7 @@ window.DM = (function () {
       LANG = b.dataset.lang === 'en' ? 'en' : 'mn'; saveLang(LANG);
       if (window.ETT && ETT.setLang) ETT.setLang(LANG);
       applyI18n(); segFill(); renderBasemap();
-      if (HOLES.length) { renderFilters(); renderDateHint(); renderKpis(); renderList(); renderLegend(); if (SEL && BYH.has(SEL)) renderDetail(BYH.get(SEL)); }
+      if (HOLES.length) { renderFilters(); renderDateHint(); renderKpis(); renderList(); renderLegend(); renderLayerNotes(); if (SEL && BYH.has(SEL)) renderDetail(BYH.get(SEL)); }
     }));
     $('refreshBtn').addEventListener('click', () => { if (API) loadAll(true); });
     $('peek').addEventListener('click', () => setSheet(!$('side').classList.contains('open')));
@@ -1011,7 +1115,7 @@ window.DM = (function () {
     $('btnFit').addEventListener('click', () => fitVisible(true));
     $('lyLabels').checked = UI.labels;
     $('lyLabels').addEventListener('change', () => { UI.labels = $('lyLabels').checked; savePref('lb', UI.labels); refreshMarkers(); });
-    [['lyArea', 'area'], ['lyLic', 'lic'], ['lyFault', 'fault']].forEach((pair) => {
+    [['lyArea', 'area'], ['lyLic', 'lic'], ['lyFault', 'fault'], ['lyOutcrop', 'outcrop']].forEach((pair) => {
       $(pair[0]).checked = !!UI.layers[pair[1]];
       $(pair[0]).addEventListener('change', () => { UI.layers[pair[1]] = $(pair[0]).checked; savePref('ly', UI.layers); applyLayers(); });
     });
@@ -1076,7 +1180,8 @@ window.DM = (function () {
         return Promise.resolve({ features: fx[key] || [] });
       },
       get: (url) => {
-        const key = url.indexOf('Project_area') >= 0 ? 'area' : url.indexOf('License') >= 0 ? 'lic' : url.indexOf('Faults') >= 0 ? 'fault' : '';
+        const key = url.indexOf('Project_area') >= 0 ? 'area' : url.indexOf('License') >= 0 ? 'lic' : url.indexOf('Faults') >= 0 ? 'fault' : url.indexOf('Outcrop') >= 0 ? 'outcrop' : '';
+        if (url.indexOf('/query') < 0) return Promise.resolve((fx.meta && fx.meta[key]) || { geometryType: key === 'outcrop' ? 'esriGeometryPoint' : 'esriGeometryPolygon', fields: (fx.fields && fx.fields[key]) || [] });
         return Promise.resolve(fx[key] || { type: 'FeatureCollection', features: [] });
       }
     };
