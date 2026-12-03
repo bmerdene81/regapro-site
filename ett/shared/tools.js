@@ -29,6 +29,9 @@ window.ETT_TOOLS = [
   { id: 'sample-list', section: 'pulse', path: 'sample-list/', status: 'ready', icon: 'list', legacy: 'Sample List',
     mn: { name: 'Дээжийн жагсаалт', short: 'Дээжийн жагс.', desc: 'Дээж бүрийн паспорт: дээжилснээс лабд хүрч, туршигдах хүртэлх явц, тээвэрлэлт, лабын үзлэг, 9 төрлийн туршилтын үр дүн. Цооног × туршилт, хайлт, цооногийн тайлан (PDF), PDF · Word · Excel тайлан.', tabs: ['Тойм', 'Дээж', 'Цооног', 'Туршилт', 'Өгөгдлийн чанар'] },
     en: { name: 'Sample list', short: 'Samples', desc: 'A passport for every sample: progress from sampling to lab receipt and testing, transport, lab inspection and results of 9 test types. Hole × test matrix, search, hole report (PDF), PDF · Word · Excel reports.', tabs: ['Overview', 'Samples', 'Holes', 'Tests', 'Data quality'] } },
+  { id: 'lab-progress', section: 'pulse', path: 'lab-progress/', status: 'ready', icon: 'flask', legacy: 'Lab progress',
+    mn: { name: 'Лабын гүйцэтгэл', short: 'Лабын гүйцэтгэл', desc: 'Ажлын захиалгын шинжилгээ бүрийн гүйцэтгэл, хурд, дуусах огноо, өдөр тутмын бүртгэл, цооног × шинжилгээ. PDF · Excel · CSV тайлан.', tabs: ['Тойм', 'Цооногоор', 'Өдөр тутмын бүртгэл', 'Өгөгдлийн чанар'] },
+    en: { name: 'Lab progress', short: 'Lab progress', desc: 'Work-order progress for every test, pace and finish date, daily entries, hole × test. PDF · Excel · CSV reports.', tabs: ['Overview', 'By hole', 'Daily entries', 'Data quality'] } },
   { id: 'drilling-map', section: 'strata', path: 'drilling-map/', status: 'ready', icon: 'map', legacy: 'Drilling Map',
     mn: { name: 'Өрөмдлөгийн зураг', short: 'Газрын зураг', desc: 'Цооногийн байршил, төлөв, өрөмдсөн метр газрын зураг дээр. Шүүлтүүр, өдрийн явц, CSV · Excel · PNG · A3 PDF.' },
     en: { name: 'Drilling map', short: 'Map', desc: 'Drillhole locations, status and metres drilled on a map. Filters, daily progress, CSV · Excel · PNG · A3 PDF.' } },
@@ -43,7 +46,7 @@ window.ETT_TOOLS = [
 /* Бүтээгдэхүүний хэсгүүд. tools — харагдах дараалал. Тоог хуудас өөрөө тоолно. */
 window.ETT_SECTIONS = [
   { id: 'pulse', accent: '#3fd0b0', iconBg: '#124e48', mark: 'Pulse', icon: 'pulse',
-    tools: ['dailyreport', 'monitoring', 'transportation', 'safety', 'sample-list'],
+    tools: ['dailyreport', 'monitoring', 'transportation', 'safety', 'sample-list', 'lab-progress'],
     mn: { tag: 'Хяналтын / Оффисын программ', kicker: 'БОДИТ ЦАГИЙН ХЯНАЛТ / REAL-TIME MONITORING', desc: 'Өрөмдлөг, дээжлэлтийн мэдээлэл — нэг дор, бодит цагаар.', chips: ['Шууд дашбоард', 'MN / EN', 'Тайлан гаргах'] },
     en: { tag: 'Monitoring / office software', kicker: 'REAL-TIME MONITORING', desc: 'Drilling and sampling data — in one place, in real time.', chips: ['Live dashboard', 'MN / EN', 'Produce reports'] } },
   { id: 'log', accent: '#e8892b', iconBg: '#e8892b', mark: 'Log', icon: 'log',
@@ -62,6 +65,7 @@ window.ETT_SECTIONS = [
 window.ETT_LAB_ONLY_HOLES = ['WTSBH_26229', 'WTSBH_26238', 'WTSBH_26231'];
 
 window.ETT_NEWS = [
+  { date: '2026-12-03', tool: 'lab-progress', mn: 'Шинэ хэрэгсэл: лабын гүйцэтгэл — ажлын захиалгын шинжилгээ бүрийн гүйцэтгэл, хурд, дуусах огноо, цооног × шинжилгээ', en: 'New tool: lab progress — work-order progress per test, pace and finish date, hole × test' },
   { date: '2026-12-02', tool: 'drilling-map', mn: 'Шинэ хэрэгсэл: өрөмдлөгийн зураг — цооногийн байршил, төлөв, гүний гүйцэтгэл, өдрийн мэдээ, шүүлтүүр, CSV · Excel · PNG · A3 байршлын зураг', en: 'New tool: drilling map — hole locations, status, depth progress, daily reports, filters, CSV · Excel · PNG · A3 location plan' },
   { date: '2026-12-01', tool: 'sample-list', mn: 'Шинэ хэрэгсэл: дээжийн жагсаалт — дээж бүрийн явц (дээжилсэн → илгээсэн → лабд хүрсэн → туршсан), лабын үзлэг, 9 төрлийн туршилтын үр дүн, цооног × туршилтын хүснэгт, цооногийн тайлан (PDF), PDF · Word · Excel · CSV тайлан', en: 'New tool: sample list — progress of every sample (sampled → dispatched → at lab → tested), lab inspection, results of 9 test types, hole × test matrix, hole report (PDF), PDF · Word · Excel · CSV reports' },
   { date: '2026-12-01', tool: 'water-depth', mn: 'Шинэ хэрэгсэл: усны түвшин — цооног бүрийн усны түвшин ба өрөмдлөгийн гүнгийн профайл, хэмжилт бүрийн жагсаалт, давхар болон алдаатай бичлэгийн шалгалт, цооногийн тайлан (PDF), PDF · Word · Excel · CSV тайлан', en: 'New tool: water level — water level vs drilled depth for each hole, every reading, duplicate and error checks, hole report (PDF), PDF · Word · Excel · CSV reports' },

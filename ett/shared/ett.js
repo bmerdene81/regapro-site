@@ -84,6 +84,7 @@
     home: '<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>',
     grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
     chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    flask: '<path d="M9 3h6M10 3v6.5L4.6 18.2A1.8 1.8 0 0 0 6.1 21h11.8a1.8 1.8 0 0 0 1.5-2.8L14 9.5V3"/><path d="M7.2 15h9.6"/>',
     rock: '<path d="M3 17l3-8 6-4 6 3 3 7-5 4H7z"/><path d="M6 9l6 3 6-4M12 12v7"/>',
     run: '<rect x="8" y="2" width="8" height="20" rx="2"/><path d="M8 8h8M8 14h8"/>',
     pulse: '<path d="M2 12h4l3-8 4 16 3-8h6"/>',
@@ -137,7 +138,8 @@
     'sample-list': (h) => '?hole=' + h + '#holes',
     'water-depth': (h) => '?hole=' + h + '#holes',
     '3d': (h) => '#' + h,
-    'drilling-map': (h) => '?hole=' + h
+    'drilling-map': (h) => '?hole=' + h,
+    'lab-progress': (h) => '?hole=' + h + '#holes'
   };
   const normHoleId = (h) => String(h || '').trim().toUpperCase().replace(/\s+/g, '').replace(/-/g, '_');
   function toolHref(id, o) {
