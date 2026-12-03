@@ -205,6 +205,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
   .v3 .side{order:2;max-height:40vh;border-right:0;border-top:1px solid var(--line)}
   .v3 .hint{display:none}
 }
+.chk[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -250,6 +251,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
       <label class="chk"><input type="checkbox" id="lyLic" checked><span class="ln" style="border-color:#ffffff;border-top-style:dashed;background:#9aa4ad"></span><span data-i18n="s.lic">Лиценз</span></label>
       <label class="chk"><input type="checkbox" id="lyFault" checked><span class="ln" style="border-color:#ff5a5a"></span><span data-i18n="s.fault">Хагарал</span></label>
       <label class="chk"><input type="checkbox" id="lyOutcrop" checked><i style="background:#c46a1a;box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px #8a4b12"></i><span data-i18n="s.outcrop">Илэрц</span></label>
+      <label class="chk" id="lyFracRow" hidden><input type="checkbox" id="lyFrac" checked><i style="background:linear-gradient(90deg,#2e9e5b 0 33%,#f0a020 33% 66%,#d9412b 66%)" title="< 30° · 30–60° · ≥ 60°"></i><span data-i18n="s.frac">Ан цав (геофизик AC)</span></label>
       <p class="lynote" id="lyNote" hidden></p>
     </details>
     <details class="sec" data-k="col" open>
@@ -315,7 +317,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
 
 <script src="../shared/tools.js?v=20261202c"></script>
 <script src="../shared/ett.js?v=20261202c"></script>
-<script src="app.js?v=20261202d"></script>
+<script src="app.js?v=20261203a"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: '3d', base: '../' }); V3.boot();</script>
 </body>

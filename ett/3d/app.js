@@ -28,6 +28,8 @@ window.V3 = (function () {
     ago: 'https://services.arcgisonline.com/ArcGIS/rest/services/',
     elevation: 'https://elevation3d.arcgis.com/arcgis/rest/services/WorldElevation3D/Terrain3D/ImageServer',
     logTitle: 'ETT_log_data',   // лог багануудын өгөгдөл (Excel) — байгууллагын хаалттай файл
+    geoTitle: 'ETT_geophys_data',   // геофизик: хазайлт, ан цав (AC) — мөн хаалттай файл
+    fracR: 5,   // ан цавын дискийн радиус, м (харагдахуйц болгож томсгосон)
     tubeWidth: 9, planWidth: 3, thinWidth: 4, logWidth: 12
   };
   const $ = (id) => document.getElementById(id);
@@ -38,7 +40,7 @@ window.V3 = (function () {
     mn: {
       docTitle: 'Цооногийн 3D орчин · RegaPro', crumb: 'ЭТТ Геотех', title: 'Цооногийн 3D орчин',
       asof: '{0} цооног · {1} нь өрөмдөгдсөн · нийт {2} м', signout: 'Гарах', loading: 'Ачаалж байна…', 'scene.loading': '3D орчин бэлдэж байна…',
-      's.view': 'Харагдац', 's.ground': 'Газрын гадарга', 's.labels': 'Цооногийн нэр', 's.plan': 'Төлөвлөсөн үлдсэн гүн', 's.area': 'Төслийн талбай', 's.lic': 'Лиценз', 's.fault': 'Хагарал', 's.outcrop': 'Илэрц', 's.lyErr': 'ачаалагдсангүй',
+      's.view': 'Харагдац', 's.ground': 'Газрын гадарга', 's.labels': 'Цооногийн нэр', 's.plan': 'Төлөвлөсөн үлдсэн гүн', 's.area': 'Төслийн талбай', 's.lic': 'Лиценз', 's.fault': 'Хагарал', 's.outcrop': 'Илэрц', 's.frac': 'Ан цав (геофизик AC)', 'fr.lo': '< 30°', 'fr.mid': '30–60°', 'fr.hi': '≥ 60°', 'fr.tip': 'Ан цав · {0} м', 'fr.dip': 'налуу {0}° → {1}°', 'c.geo': 'Геофизик', 'c.dev': 'Тэнхлэг (хазайлтаар)', 'c.devV': 'хэмжсэн · хамгийн их {0}°', 'c.frac': 'Ан цав (AC)', 'c.fracV': '{0} ш · налуу {1}–{2}°', 'c.wl': 'Усны түвшин', 's.lyErr': 'ачаалагдсангүй',
       's.status': 'Төлөв', 's.holes': 'Цооног', 's.search': 'Цооног хайх', 's.noloc': 'Байршилгүй: {0}', 's.none': 'Олдсонгүй',
       'b.all': 'Бүх цооног', 'b.top': 'Дээрээс', 'b.side': 'Хажуугаас',
       hint: 'Зүүн товч: зөөх · Баруун товч: эргүүлэх · Дугуй: ойртуулах · Газар доорх цооногийг харахын тулд гадаргыг тунгалаг болгоно',
@@ -90,7 +92,7 @@ window.V3 = (function () {
     en: {
       docTitle: 'Drillhole 3D · RegaPro', crumb: 'ETT Geotech', title: 'Drillhole 3D',
       asof: '{0} holes · {1} drilled · {2} m in total', signout: 'Sign out', loading: 'Loading…', 'scene.loading': 'Preparing the 3D scene…',
-      's.view': 'View', 's.ground': 'Ground surface', 's.labels': 'Hole names', 's.plan': 'Remaining planned depth', 's.area': 'Project area', 's.lic': 'Licence', 's.fault': 'Faults', 's.outcrop': 'Outcrop', 's.lyErr': 'did not load',
+      's.view': 'View', 's.ground': 'Ground surface', 's.labels': 'Hole names', 's.plan': 'Remaining planned depth', 's.area': 'Project area', 's.lic': 'Licence', 's.fault': 'Faults', 's.outcrop': 'Outcrop', 's.frac': 'Fractures (geophysics AC)', 'fr.lo': '< 30°', 'fr.mid': '30–60°', 'fr.hi': '≥ 60°', 'fr.tip': 'Fracture · {0} m', 'fr.dip': 'dip {0}° → {1}°', 'c.geo': 'Geophysics', 'c.dev': 'Hole path (deviation)', 'c.devV': 'surveyed · max {0}°', 'c.frac': 'Fractures (AC)', 'c.fracV': '{0} · dip {1}–{2}°', 'c.wl': 'Water level', 's.lyErr': 'did not load',
       's.status': 'Status', 's.holes': 'Holes', 's.search': 'Search holes', 's.noloc': 'No location: {0}', 's.none': 'Nothing found',
       'b.all': 'All holes', 'b.top': 'From above', 'b.side': 'From the side',
       hint: 'Left button: pan · Right button: rotate · Wheel: zoom · Make the ground see-through to view holes underground',
@@ -209,6 +211,9 @@ window.V3 = (function () {
   const LOG = { state: 'idle', by: new Map(), err: '', stats: {} };
   const L_LOG = {};
   let PLACED = null;
+  // Геофизик: by — цооног → { dev:[{d,az,tilt}], ac:[{d,az,dip}], meta }
+  const GEO3 = { state: 'idle', by: new Map(), err: '' };
+  let L_FRAC = null;
 
   async function queryAll(url, params) {
     let off = 0, all = [];
@@ -303,6 +308,78 @@ window.V3 = (function () {
     renderLegend(); renderCard();
     initSeams();
   }
+  /* ---------------- Геофизик (ETT_geophys_data): хазайлт ба ан цав ---------------- */
+  async function parseGeo3(buf) {
+    await loadExcel();
+    const wb = new window.ExcelJS.Workbook(); await wb.xlsx.load(buf);
+    const by = new Map();
+    const get = (h) => { let g = by.get(h); if (!g) { g = { dev: [], ac: [], meta: null }; by.set(h, g); } return g; };
+    const sheet = (n) => wb.getWorksheet(n) || wb.worksheets.find((w) => String(w.name || '').toLowerCase() === n) || null;
+    const rows = (n, fn) => {
+      const ws = sheet(n); if (!ws) return;
+      const m = {}; ws.getRow(1).eachCell((c, i) => { const k = xs(c.value); if (k) m[k.toLowerCase()] = i; });
+      ws.eachRow((r, i) => { if (i === 1) return; const v = r.values, h = normHole(xs(v[m.hole_id || 1])); if (h) fn(get(h), v, m); });
+    };
+    const nn = (v) => { const x = xn(v); return x == null || x <= -998 ? null : x; };
+    rows('deviation', (g, v, m) => { const d = nn(v[m.depth_m || 2]); if (d != null) g.dev.push({ d, az: nn(v[m.azimuth_deg]), tilt: nn(v[m.tilt_deg]) }); });
+    rows('ac', (g, v, m) => { const d = nn(v[m.depth_m || 2]), dip = nn(v[m.dip_deg]); if (d != null && dip != null) g.ac.push({ d, az: nn(v[m.dip_azimuth_deg]) || 0, dip }); });
+    rows('holes', (g, v, m) => { g.meta = { water: m.water_level_m ? nn(v[m.water_level_m]) : null, company: m.service_company ? xs(v[m.service_company]) : null, date: m.log_date ? xs(v[m.log_date]) : null }; });
+    by.forEach((g) => { g.dev.sort((a, b) => a.d - b.d); g.ac.sort((a, b) => a.d - b.d); });
+    return by;
+  }
+  async function loadGeo3() {
+    if (!API || !API.findLog) return;
+    GEO3.state = 'loading';
+    try {
+      const item = await API.findLog(CONFIG.geoTitle);
+      if (!item) { GEO3.state = 'none'; return; }
+      GEO3.by = await parseGeo3(await API.file(item)); GEO3.state = 'ok';
+    } catch (e) { console.warn('geo', e); GEO3.state = 'err'; GEO3.err = (e && e.message) || String(e); return; }
+    await PLACED;
+    let changed = false;
+    GEO3.by.forEach((g, hole) => { const h = BYH.get(hole); if (!h) return; const S = buildSurvey(h, g.dev); if (S) { h.svy = S; changed = true; } if (g.ac.length) changed = true; });
+    const fr = $('lyFracRow'); if (fr) fr.hidden = ![...GEO3.by.values()].some((g) => g.ac.length);
+    if (!changed || !L_COLLAR) return;
+    try {
+      await rebuildHoles();
+      if (SEAM.state === 'ok') drawSeams();
+      if (SEC.data) drawSectionWall();
+      renderCard();
+    } catch (e) { console.warn('geo rebuild', e); }
+  }
+  const FR_COLOR = { lo: '#2e9e5b', mid: '#f0a020', hi: '#d9412b' };
+  const frCls = (dip) => (dip < 30 ? 'lo' : dip < 60 ? 'mid' : 'hi');
+  // Ан цав бүрийг налуу, налуугийн азимутаар нь чиглүүлсэн диск болгож зурна
+  function buildFracLayer() {
+    if (GEO3.state !== 'ok') return;
+    const { FeatureLayer, Graphic, Polygon } = ESRI, feats = [], R = CONFIG.fracR, N = 18;
+    let oid = 1;
+    GEO3.by.forEach((g, hole) => {
+      const h = BYH.get(hole); if (!h || h.lon == null || h.gz == null || !g.ac.length) return;
+      g.ac.forEach((p) => {
+        const dip = Math.max(0, Math.min(85, p.dip)) * Math.PI / 180, az = (p.az || 0) * Math.PI / 180;
+        const sv = [Math.cos(az), -Math.sin(az), 0];                                                  // сунал
+        const dv = [Math.sin(az) * Math.cos(dip), Math.cos(az) * Math.cos(dip), -Math.sin(dip)];      // налуугийн чиглэл (доош)
+        const c = endPoint(h, p.d), ring = [];
+        for (let i = 0; i <= N; i++) {
+          const a = (i % N) / N * 2 * Math.PI, ca = Math.cos(a) * R, sa = Math.sin(a) * R;
+          const dE = ca * sv[0] + sa * dv[0], dN = ca * sv[1] + sa * dv[1], dU = sa * dv[2];
+          ring.push([c[0] + dE / (111320 * Math.cos(h.lat * Math.PI / 180)), c[1] + dN / 111320, c[2] + dU * EX]);
+        }
+        feats.push(new Graphic({ geometry: new Polygon({ rings: [ring], spatialReference: { wkid: 4326 }, hasZ: true }), attributes: { oid: oid++, hole, status: h.status, kind: 'frac', cls: frCls(p.dip), d: p.d, dip: p.dip, az: p.az } }));
+      });
+    });
+    if (!feats.length) return;
+    const sym = (hex) => ({ type: 'polygon-3d', symbolLayers: [{ type: 'fill', material: { color: hexRgb(hex).concat([0.78]) }, outline: { color: [255, 255, 255, 0.85], size: 0.6 } }] });
+    L_FRAC = new FeatureLayer({
+      source: feats, objectIdField: 'oid', geometryType: 'polygon', hasZ: true, spatialReference: { wkid: 4326 },
+      fields: [{ name: 'oid', type: 'oid' }, { name: 'hole', type: 'string' }, { name: 'status', type: 'string' }, { name: 'kind', type: 'string' }, { name: 'cls', type: 'string' }, { name: 'd', type: 'double' }, { name: 'dip', type: 'double' }, { name: 'az', type: 'double' }],
+      elevationInfo: { mode: 'absolute-height' }, popupEnabled: false, outFields: ['*'],
+      visible: !!($('lyFrac') && $('lyFrac').checked),
+      renderer: { type: 'unique-value', field: 'cls', defaultSymbol: sym(FR_COLOR.mid), uniqueValueInfos: Object.keys(FR_COLOR).map((k) => ({ value: k, symbol: sym(FR_COLOR[k]) })) }
+    });
+    MAP.add(L_FRAC);
+  }
   // Өрөмдсөн гүн: өдөр тутмын мэдээ ба Trigtek логийн аль гүн нь
   const reachOf = (h) => { const L = LOG.by.get(h.hole); return Math.max(h.drilled || 0, L && L.trig.length ? L.trig[L.trig.length - 1].t : 0); };
   function computeLogStats() {
@@ -332,7 +409,7 @@ window.V3 = (function () {
         keys.set(k, grpColor(col, r.g));
         h.seg[col].push(oid);
         feats.push(new Graphic({
-          geometry: new Polyline({ paths: [[endPoint(h, f), endPoint(h, tt)]], spatialReference: { wkid: 4326 }, hasZ: true }),
+          geometry: new Polyline({ paths: [pathPts(h, f, tt)], spatialReference: { wkid: 4326 }, hasZ: true }),
           attributes: { oid: oid++, hole: h.hole, status: h.status, g: r.g, k, code: r.c || '', f, t: tt, below: below ? 1 : 0 }
         }));
       };
@@ -382,7 +459,41 @@ window.V3 = (function () {
   const SF = { bm: store.get('bm', 'img'), hs: !!store.get('hs', false), ct: !!store.get('ct', false), ctInt: [2, 5, 10, 20].includes(store.get('ctInt', 10)) ? store.get('ctInt', 10) : 10 };
   const BASEMAPS = ['img', 'imgl', 'topo', 'otm', 'relief', 'dark'];
   // Налуу цооногийн ёроолын байршил (одоогоор бүгд босоо). Өндрийг босоо өсгөлтөөр үржүүлнэ.
+  // Хазайлтын хэмжилтээс цооногийн тэнхлэг (тэнцвэржүүлсэн шүргэгчийн арга): станц бүрийн зүүн/хойд/босоо шилжилт
+  function buildSurvey(h, dev) {
+    const st = (dev || []).filter((r) => r.d >= 0 && r.tilt != null && isFinite(r.tilt) && r.az != null && isFinite(r.az)).sort((a, b) => a.d - b.d);
+    if (st.length < 2) return null;
+    const dir = (r) => { const th = r.tilt * Math.PI / 180, a = r.az * Math.PI / 180; return [Math.sin(th) * Math.sin(a), Math.sin(th) * Math.cos(a), -Math.cos(th)]; };
+    const out = []; let p = [0, 0, 0], prevD = 0, prevV = dir(st[0]);
+    st.forEach((r) => {
+      const v = dir(r), L = r.d - prevD, m = [(prevV[0] + v[0]) / 2, (prevV[1] + v[1]) / 2, (prevV[2] + v[2]) / 2];
+      const n = Math.hypot(m[0], m[1], m[2]) || 1;
+      p = [p[0] + L * m[0] / n, p[1] + L * m[1] / n, p[2] + L * m[2] / n];
+      out.push({ d: r.d, e: p[0], n: p[1], u: p[2], v });
+      prevD = r.d; prevV = v;
+    });
+    // Зураглалд ~10 м тутамд нэг цэг
+    const knots = []; let last = -1e9; out.forEach((q) => { if (q.d - last >= 10) { knots.push(q.d); last = q.d; } });
+    return { st: out, knots, maxTilt: st.reduce((m, r) => Math.max(m, r.tilt), 0) };
+  }
+  function svyAt(S, d) {
+    const a = S.st, n = a.length;
+    if (d <= a[0].d) { const k = d <= 0 ? 0 : d / (a[0].d || 1); return [a[0].e * k, a[0].n * k, a[0].u * k]; }
+    if (d >= a[n - 1].d) { const q = a[n - 1], L = d - q.d; return [q.e + L * q.v[0], q.n + L * q.v[1], q.u + L * q.v[2]]; }
+    let lo = 0, hi = n - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (a[m].d <= d) lo = m; else hi = m; }
+    const A = a[lo], B = a[hi], k = (d - A.d) / ((B.d - A.d) || 1);
+    return [A.e + (B.e - A.e) * k, A.n + (B.n - A.n) * k, A.u + (B.u - A.u) * k];
+  }
+  const offLL = (h, dE, dN) => [h.lon + dE / (111320 * Math.cos(h.lat * Math.PI / 180)), h.lat + dN / 111320];
+  // Тэнхлэгийн цэгүүд a..b гүнд (хазайлттай бол дундын цэгүүдтэй)
+  function pathPts(h, a, b) {
+    const out = [a <= 0 ? [h.lon, h.lat, h.gz * EX] : endPoint(h, a)];
+    if (h.svy) h.svy.knots.forEach((d) => { if (d > a + 0.5 && d < b - 0.5) out.push(endPoint(h, d)); });
+    out.push(endPoint(h, b));
+    return out;
+  }
   function endPoint(h, depth) {
+    if (h.svy) { const o = svyAt(h.svy, depth), ll = offLL(h, o[0], o[1]); return [ll[0], ll[1], (h.gz + o[2]) * EX]; }
     const dip = h.dip != null && h.dip < 0 && h.dip >= -90 ? h.dip : -90, az = (h.az || 0) * Math.PI / 180, di = dip * Math.PI / 180;
     const horiz = depth * Math.cos(di), dz = depth * Math.sin(di);
     const dE = horiz * Math.sin(az), dN = horiz * Math.cos(az);
@@ -587,10 +698,9 @@ window.V3 = (function () {
       h.oidC = oid; collars.push(new Graphic({ geometry: new Point({ x: h.lon, y: h.lat, z: h.gz * EX, spatialReference: { wkid: 4326 } }), attributes: { oid: oid++, hole: h.hole, status: h.status, kind: 'collar' } }));
       h.oidT = [];
       const d = h.drilled || 0, p = h.planned || 0, top = [h.lon, h.lat, h.gz * EX];
-      if (d > 0) { h.oidT.push(oid); traces.push(new Graphic({ geometry: new Polyline({ paths: [[top, endPoint(h, d)]], spatialReference: { wkid: 4326 }, hasZ: true }), attributes: { oid: oid++, hole: h.hole, status: h.status, kind: 'drill' } })); }
+      if (d > 0) { h.oidT.push(oid); traces.push(new Graphic({ geometry: new Polyline({ paths: [pathPts(h, 0, d)], spatialReference: { wkid: 4326 }, hasZ: true }), attributes: { oid: oid++, hole: h.hole, status: h.status, kind: 'drill' } })); }
       if (p > d) {
-        const a = d > 0 ? endPoint(h, d) : top;
-        h.oidT.push(oid); traces.push(new Graphic({ geometry: new Polyline({ paths: [[a, endPoint(h, p)]], spatialReference: { wkid: 4326 }, hasZ: true }), attributes: { oid: oid++, hole: h.hole, status: h.status, kind: 'plan' } }));
+        h.oidT.push(oid); traces.push(new Graphic({ geometry: new Polyline({ paths: [pathPts(h, Math.max(0, d), p)], spatialReference: { wkid: 4326 }, hasZ: true }), attributes: { oid: oid++, hole: h.hole, status: h.status, kind: 'plan' } }));
       }
     });
     const fields = [{ name: 'oid', type: 'oid' }, { name: 'hole', type: 'string' }, { name: 'status', type: 'string' }, { name: 'kind', type: 'string' }];
@@ -613,13 +723,14 @@ window.V3 = (function () {
       renderer: traceRenderer(COLOR_BY !== 'status' && LOG.state === 'ok')
     });
     MAP.addMany([L_TRACE, L_COLLAR]);
+    try { buildFracLayer(); } catch (e) { console.warn('frac', e); }
     [LV.c, LV.t] = await Promise.all([VIEW.whenLayerView(L_COLLAR), VIEW.whenLayerView(L_TRACE)]);
     applyFilter();
   }
   // Босоо өсгөлт солигдоход цооногийн бүх давхаргыг шинээр байгуулна
   async function rebuildHoles() {
     HL.forEach((x) => x.remove()); HL = [];
-    const old = [L_COLLAR, L_TRACE].concat(LOG_COLS.map((c) => L_LOG[c]));
+    const old = [L_COLLAR, L_TRACE, L_FRAC].concat(LOG_COLS.map((c) => L_LOG[c])); L_FRAC = null;
     LOG_COLS.forEach((c) => { delete L_LOG[c]; delete LV[c]; });
     old.forEach((l) => { if (l) { MAP.remove(l); l.destroy(); } });
     await buildHoleLayers();
@@ -1085,7 +1196,7 @@ window.V3 = (function () {
   const SEC = { drawing: false, pts: [], layer: null, wall: null, data: null, busy: false, faults: null,
     buf: [100, 250, 500, 1000].includes(+store.get('secBuf', 250)) ? +store.get('secBuf', 250) : 250,
     ve: store.get('secVe', 'auto'), h: Math.min(0.75, Math.max(0.25, +store.get('secH', 0.44) || 0.44)), view: null };
-  const hitLayersAll = () => [L_COLLAR, L_TRACE].concat(LOG_COLS.filter((c) => L_LOG[c] && L_LOG[c].visible).map((c) => L_LOG[c]));
+  const hitLayersAll = () => [L_COLLAR, L_TRACE].concat(L_FRAC && L_FRAC.visible ? [L_FRAC] : []).concat(LOG_COLS.filter((c) => L_LOG[c] && L_LOG[c].visible).map((c) => L_LOG[c]));
   const holeHit = (r) => { const x = r.results.find((y) => y.graphic && y.graphic.attributes && y.graphic.attributes.hole); return x ? x.graphic : null; };
   function toggleSection(on) {
     SEC.drawing = on == null ? !SEC.drawing : !!on;
@@ -1867,7 +1978,10 @@ window.V3 = (function () {
     tip.innerHTML = '';
     el('b', null, tip, h.hole);
     const row = el('div', null, tip);
-    if (a.g != null && a.f != null) {
+    if (a.kind === 'frac') {
+      el('i', { style: 'background:' + FR_COLOR[a.cls] }, row); row.appendChild(document.createTextNode(t('fr.tip', fmt(a.d))));
+      el('div', { class: 'd' }, tip, t('fr.dip', fmt(a.dip, 0), fmt(a.az, 0)));
+    } else if (a.g != null && a.f != null) {
       const col = LOG_COLS.find((c) => L_LOG[c] && L_LOG[c].visible) || COLOR_BY;
       el('i', { style: 'background:' + grpColor(col, a.g) }, row);
       const nm = col === 'zone' ? a.code + (a.g !== 'OT' && a.code.toUpperCase() === a.g ? ' — ' + grpName(col, a.g) : '')
@@ -1905,6 +2019,7 @@ window.V3 = (function () {
     const w = sts.length ? "status IN ('" + sts.join("','") + "')" : '1=0';
     L_COLLAR.definitionExpression = w;
     L_TRACE.definitionExpression = w + ($('lyPlan').checked ? '' : " AND kind <> 'plan'");
+    if (L_FRAC) { L_FRAC.definitionExpression = w; L_FRAC.visible = !!($('lyFrac') && $('lyFrac').checked); }
     LOG_COLS.forEach((c) => {
       if (!L_LOG[c]) return;
       const ex = F.exG[c], st = LOG.stats[c];
@@ -2037,9 +2152,16 @@ window.V3 = (function () {
     const collarZ = h.z || h.gz;
     row('c.collar', collarZ ? fmt(collarZ) + ' ' + t('u.masl') : null);
     const dd = h.drilled || h.planned;
-    row('c.bottom', collarZ && dd ? fmt(collarZ - dd * Math.abs(Math.sin(((h.dip != null && h.dip < 0) ? h.dip : -90) * Math.PI / 180))) + ' ' + t('u.masl') : null);
-    row('c.dip', (h.dip != null ? h.dip : -90) + '° · ' + (h.az || 0) + '°');
+    row('c.bottom', collarZ && dd ? fmt(h.svy ? collarZ + svyAt(h.svy, dd)[2] : collarZ - dd * Math.abs(Math.sin(((h.dip != null && h.dip < 0) ? h.dip : -90) * Math.PI / 180))) + ' ' + t('u.masl') : null);
+    if (!h.svy) row('c.dip', (h.dip != null ? h.dip : -90) + '° · ' + (h.az || 0) + '°');
     row('c.coord', h.lat != null ? h.lat.toFixed(5) + ', ' + h.lon.toFixed(5) : null);
+    const gp = GEO3.state === 'ok' ? GEO3.by.get(h.hole) : null;
+    if (gp) {
+      if (gp.meta && (gp.meta.company || gp.meta.date)) row('c.geo', [gp.meta.company, gp.meta.date].filter(Boolean).join(' · '));
+      if (h.svy) row('c.dev', t('c.devV', fmt(h.svy.maxTilt, 1)));
+      if (gp.ac.length) { const ds = gp.ac.map((p) => p.dip); row('c.frac', t('c.fracV', gp.ac.length, fmt(Math.min(...ds), 0), fmt(Math.max(...ds), 0))); }
+      if (gp.meta && gp.meta.water != null) row('c.wl', fmt(gp.meta.water) + ' ' + t('u.m'));
+    }
     if (h.planned && h.drilled && (COLOR_BY === 'status' || LOG.state !== 'ok')) { const bar = el('div', { class: 'bar' }, c); const s = el('span', null, bar); s.style.width = Math.min(100, h.drilled / h.planned * 100) + '%'; s.style.background = ST_COLOR[h.status]; }
     if (COLOR_BY !== 'status' && LOG.state === 'ok') {
       // Гүнээр нь нимгэн багана (зүүнээс баруун тийш = дээрээс доош)
@@ -2097,6 +2219,7 @@ window.V3 = (function () {
       d.addEventListener('toggle', () => store.set('open_' + d.dataset.k, d.open));
     });
     $('lyPlan').addEventListener('change', applyFilter);
+    if ($('lyFrac')) { $('lyFrac').checked = store.get('frac', true) !== false; $('lyFrac').addEventListener('change', (e) => { store.set('frac', e.target.checked); applyFilter(); }); }
     const savedLy = store.get('ly', null);
     if (savedLy && typeof savedLy === 'object') CONFIG.overlays.forEach((o) => { if (savedLy[o.id] != null && $(o.chk)) $(o.chk).checked = !!savedLy[o.id]; });
     const saveLy = () => { const snap = {}; CONFIG.overlays.forEach((o) => { if ($(o.chk)) snap[o.id] = $(o.chk).checked; }); store.set('ly', snap); };
@@ -2125,6 +2248,7 @@ window.V3 = (function () {
       showMsg(t('scene.loading'), true);
       let placed; PLACED = new Promise((r) => { placed = r; });
       loadLog();   // лог өгөгдөл зэрэг ачаална — 3D бэлэн болмогц өнгөлнө
+      loadGeo3();  // геофизик (хазайлт, ан цав) — ирмэгц тэнхлэгийг шинэчилнэ
       await buildScene();
       await placeHoles();
       placed();
