@@ -108,7 +108,7 @@
       'lg.A': 'Тэнхлэгийн (A)', 'lg.D': 'Диаметрийн (D)', 'lg.is50': 'Is(50) ≈ {0} МПа', 'lg.fail': 'Эвдрэл', 'lg.wth': 'Өгөршил', 'lg.str': 'Бат бөх', 'lg.unit': 'Хэсэг', 'lg.calc': 'Is(50)-ийг диаметр, хэмжээгээр тооцоолсон (ойролцоо).',
       'lg.st.done': 'Бүрэн', 'lg.st.part': 'Дутуу', 'lg.st.miss': 'Хийгдээгүй', 'lg.st.cur': 'Өрөмдөж буй', 'lg.st.todo': 'Хүрээгүй', 'lg.st.na': 'Төлөвлөөгүй',
       'lg.shortTy': 'ТҮ −{0}', 'lg.shortPlt': 'PLT −{0}', 'lg.src.live': 'GT дээж: шууд бүртгэлээс', 'lg.src.xl': 'GT дээж: Strater хүснэгтээс', 'lg.status': 'Интервалын гүйцэтгэл', 'lg.drillLine': 'Өрөмдсөн гүн',
-      'lg.geo': 'Геофизик', 'lg.noGeo': 'Энэ цооногт геофизикийн өгөгдөл алга.', 'lg.geoLoad': 'Геофизикийн өгөгдөл ачаалж байна…', 'lg.geoErr': 'Геофизикийн өгөгдөл ачаалагдсангүй: {0}',
+      'lg.geo': 'Геофизик', 'lg.geoS': 'ГФ', 'lg.trk': 'Замууд:', 'lg.wide': '⤢ Өргөн', 'lg.wideT': 'Мэдээллийн хэсгийг доош шилжүүлж, логийг өргөн харуулна', 'lg.trkT': 'Энэ замыг харуулах / нуух', 'lg.noGeo': 'Энэ цооногт геофизикийн өгөгдөл алга.', 'lg.geoLoad': 'Геофизикийн өгөгдөл ачаалж байна…', 'lg.geoErr': 'Геофизикийн өгөгдөл ачаалагдсангүй: {0}',
       'lg.wl': 'Усны түвшин', 'lg.company': 'Гүйцэтгэгч', 'lg.logDate': 'Каротажийн огноо',
       'lc.gamma': 'Гамма', 'lc.gammaU': 'API', 'lc.den': 'Нягт', 'lc.denU': 'г/см³', 'lc.res': 'Эсэргүүцэл', 'lc.resU': 'Ом·м',
       'lc.cal': 'Каверномер', 'lc.calU': 'мм', 'lc.son': 'Акустик', 'lc.sonU': 'мкс/м', 'lc.ac': 'Ан цав (AC)', 'lc.acU': 'налуу °', 'lc.dev': 'Хазайлт', 'lc.devU': '°',
@@ -193,7 +193,7 @@
       'lg.A': 'Axial (A)', 'lg.D': 'Diametral (D)', 'lg.is50': 'Is(50) ≈ {0} MPa', 'lg.fail': 'Failure', 'lg.wth': 'Weathering', 'lg.str': 'Strength', 'lg.unit': 'Unit', 'lg.calc': 'Is(50) estimated from the specimen size.',
       'lg.st.done': 'Complete', 'lg.st.part': 'Short', 'lg.st.miss': 'Not done', 'lg.st.cur': 'Being drilled', 'lg.st.todo': 'Not reached', 'lg.st.na': 'Not planned',
       'lg.shortTy': 'Lab −{0}', 'lg.shortPlt': 'PLT −{0}', 'lg.src.live': 'GT samples: live register', 'lg.src.xl': 'GT samples: Strater table', 'lg.status': 'Interval progress', 'lg.drillLine': 'Drilled depth',
-      'lg.geo': 'Geophysics', 'lg.noGeo': 'No geophysics data for this hole.', 'lg.geoLoad': 'Loading geophysics…', 'lg.geoErr': 'Geophysics did not load: {0}',
+      'lg.geo': 'Geophysics', 'lg.geoS': 'Geo', 'lg.trk': 'Tracks:', 'lg.wide': '⤢ Wide', 'lg.wideT': 'Move the info panel below and show the log wider', 'lg.trkT': 'Show / hide this track', 'lg.noGeo': 'No geophysics data for this hole.', 'lg.geoLoad': 'Loading geophysics…', 'lg.geoErr': 'Geophysics did not load: {0}',
       'lg.wl': 'Water level', 'lg.company': 'Contractor', 'lg.logDate': 'Log date',
       'lc.gamma': 'Gamma', 'lc.gammaU': 'API', 'lc.den': 'Density', 'lc.denU': 'g/cc', 'lc.res': 'Resistivity', 'lc.resU': 'Ohm·m',
       'lc.cal': 'Caliper', 'lc.calU': 'mm', 'lc.son': 'Sonic', 'lc.sonU': 'µs/m', 'lc.ac': 'Fractures (AC)', 'lc.acU': 'dip °', 'lc.dev': 'Deviation', 'lc.devU': '°',
@@ -878,7 +878,7 @@
       const b = el('button', { type: 'button', 'aria-current': String(h.hole === SEL), class: h.plan || lg ? null : 'nopdf' }, li);
       el('i', { style: 'background:' + ST_COLOR[h.status] }, b);
       const mid = el('span', null, b, h.hole); el('small', { style: 'display:block' }, mid, stLbl(h.status) + (h.group ? ' · ' + h.group : ''));
-      el('small', { style: 'text-align:right' }, b, [lg ? t('lg.log') : '', h.plan ? 'PDF' : ''].filter(Boolean).join(' · ') || '–');
+      el('small', { style: 'text-align:right' }, b, [lg ? t('lg.log') : '', lg && lg.geo ? t('lg.geoS') : '', h.plan ? 'PDF' : ''].filter(Boolean).join(' · ') || '–');
       b.addEventListener('click', () => { SEL = h.hole; WANT = null; writeHash(); renderPlan(); highlightMap(); });
     });
     const cur = ul.querySelector('[aria-current="true"]'); if (cur && cur.scrollIntoViewIfNeeded) cur.scrollIntoViewIfNeeded(false);
@@ -1085,7 +1085,7 @@
     rows.sort((a, b) => a.d - b.d);
     const n = rows.length, out = { d: new Float64Array(n) };
     fields.forEach((k) => { out[k] = new Float64Array(n); });
-    rows.forEach((row, i) => { out.d[i] = row.d; fields.forEach((k) => { out[k][i] = row[k] == null ? NaN : row[k]; }); });
+    rows.forEach((row, i) => { out.d[i] = row.d; fields.forEach((k) => { const v = row[k]; out[k][i] = v == null || v <= -998 ? NaN : v; }); });   // -999 = хэмжилтгүй
     return out;
   }
   async function parseGeoXlsx(buf) {
@@ -1112,7 +1112,7 @@
       wsA.eachRow((row, i) => {
         if (i === 1) return;
         const v = row.values, h = normHole(xs(v[m.hole_id || 1])), d = cellNum(v[m.depth_m || 2]);
-        if (!h || d == null) return;
+        if (!h || d == null || d < 0) return;
         const g = get(h); g.ac.push({ d, az: m.dip_azimuth_deg ? cellNum(v[m.dip_azimuth_deg]) : null, dip: m.dip_deg ? cellNum(v[m.dip_deg]) : null }); g.n++; bump(g, d);
       });
       by.forEach((g) => g.ac.sort((a, b) => a.d - b.d));
@@ -1257,27 +1257,88 @@
   const PLT_C = '#7b2fbe', TY_C = '#1f5fbf', GT_C = '#e53935';
   const LCOLS = [['depth', 50], ['lith', 56], ['zone', 60], ['trig', 56], ['gt', 74], ['plt', 78], ['pplt', 66], ['pty', 66], ['note', 104]];
   const GCOLS = [['gamma', 84], ['den', 86], ['res', 90], ['cal', 68], ['son', 86], ['ac', 88], ['dev', 68]];
+  const GKEYS = GCOLS.map((c) => c[0]);
+  // Аль замыг харуулах (хэрэглэгчийн сонголт) — анхдагчаар каверномер, хазайлтаас бусад
+  let GEO_TRK = new Set(String(store.get('sl_geo_trk', 'gamma,den,res,son,ac')).split(',').filter((k) => GKEYS.includes(k)));
+  const anyFin = (a) => { if (!a) return false; for (let i = 0; i < a.length; i++) if (isFinite(a[i])) return true; return false; };
+  // Тухайн цооногт өгөгдөлтэй замууд
+  function geoAvail(g) {
+    if (!g) return [];
+    if (g._av) return g._av;
+    const cv = g.curves, out = [];
+    if (cv && anyFin(cv.gamma_api)) out.push('gamma');
+    if (cv && (anyFin(cv.ssd_gcc) || anyFin(cv.lsd_gcc))) out.push('den');
+    if (cv && (anyFin(cv.res_shallow_ohmm) || anyFin(cv.res_deep_ohmm))) out.push('res');
+    if (cv && anyFin(cv.caliper_mm)) out.push('cal');
+    if (cv && (anyFin(cv.sonic60_usm) || anyFin(cv.sonic80_usm) || anyFin(cv.sonic100_usm))) out.push('son');
+    if (g.ac && g.ac.some((p) => p.dip != null && isFinite(p.dip))) out.push('ac');
+    if (g.dev && anyFin(g.dev.tilt)) out.push('dev');
+    g._av = out; return out;
+  }
+  const geoKeys = (g) => geoAvail(g).filter((k) => GEO_TRK.has(k));
+  // Цооног бүрийн өгөгдлөөс масштаб (1–99 хувь, «гоё» тоо руу дугуйлсан)
+  function niceNum(x, up) {
+    if (!(x > 0)) return 0;
+    const p = Math.pow(10, Math.floor(Math.log10(x))), f = x / p;
+    const steps = up ? [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10] : [10, 8, 6, 5, 4, 3, 2.5, 2, 1.5, 1.2, 1];
+    const s = up ? steps.find((v) => v >= f - 1e-9) : steps.find((v) => v <= f + 1e-9);
+    return s * p;
+  }
+  function qnt(arrs, lo, hi) {
+    const v = [];
+    arrs.forEach((a) => { if (!a) return; const step = Math.max(1, Math.floor(a.length / 20000)); for (let i = 0; i < a.length; i += step) if (isFinite(a[i])) v.push(a[i]); });
+    if (v.length < 5) return null;
+    v.sort((a, b) => a - b);
+    return [v[Math.floor(lo * (v.length - 1))], v[Math.floor(hi * (v.length - 1))]];
+  }
+  function geoScales(g) {
+    if (g._sc) return g._sc;
+    const cv = g.curves || {}, S0 = {};
+    const lin = (k, arrs, fb, zero, pad) => {
+      const q = qnt(arrs, 0.01, 0.99); if (!q) { S0[k] = fb; return; }
+      let lo = q[0], hi = q[1]; const span = Math.max(hi - lo, Math.abs(hi) * 0.05, 1e-6);
+      lo -= span * (pad || 0.08); hi += span * (pad || 0.08);
+      let min = zero ? 0 : (lo > 0 ? niceNum(lo, false) : Math.floor(lo)), max = niceNum(hi, true);
+      if (!(max > min)) { S0[k] = fb; return; }
+      // Тайлбарт дугуй тоо: нягтад 0.1-ээр
+      if (k === 'den') { min = Math.floor(lo * 10) / 10; max = Math.ceil(hi * 10) / 10; }
+      S0[k] = { min, max };
+    };
+    lin('gamma', [cv.gamma_api], GSCALE.gamma, true);
+    lin('den', [cv.ssd_gcc, cv.lsd_gcc], GSCALE.den, false, 0.05);
+    lin('cal', [cv.caliper_mm], GSCALE.cal, false, 0.1);
+    lin('son', [cv.sonic60_usm, cv.sonic80_usm, cv.sonic100_usm], GSCALE.son, false, 0.05);
+    const qr = qnt([cv.res_shallow_ohmm, cv.res_deep_ohmm].map((a) => a && a.map((x) => (x > 0 ? x : NaN))), 0.01, 0.99);
+    S0.res = qr ? { min: Math.pow(10, Math.floor(Math.log10(qr[0]))), max: Math.pow(10, Math.ceil(Math.log10(qr[1]) + 1e-9)), log: true } : GSCALE.res;
+    if (S0.res.max / S0.res.min < 10) S0.res.max = S0.res.min * 100;
+    S0.ac = GSCALE.ac;
+    const qd = g.dev ? qnt([g.dev.tilt], 0, 1) : null;
+    S0.dev = { min: 0, max: Math.max(2, niceNum(qd ? qd[1] * 1.15 : 10, true)) };
+    g._sc = S0; return S0;
+  }
   function activeCols(geo) {
     if (!geo) return LCOLS;
-    const out = [];
-    LCOLS.forEach((c) => { out.push(c); if (c[0] === 'trig') GCOLS.forEach((g) => out.push(g)); });
+    const keys = geoKeys(geo), out = [];
+    LCOLS.forEach((c) => { out.push(c); if (c[0] === 'trig') GCOLS.forEach((g) => { if (keys.includes(g[0])) out.push(g); }); });
     return out;
   }
   function logLayout(W, geo) {
-    const cols = activeCols(geo);
+    const cols = activeCols(geo), keys = geo ? geoKeys(geo) : [];
     const base = cols.reduce((a, c) => a + c[1], 0); let extra = Math.max(0, W - base);
-    const note = Math.min(extra * (geo ? 0.28 : 0.45), geo ? 160 : 220); extra -= note;
-    const share = geo
-      ? { lith: 0.1, trig: 0.1, zone: 0.05, gt: 0.07, plt: 0.06, pplt: 0.03, pty: 0.03, gamma: 0.09, den: 0.09, res: 0.09, cal: 0.06, son: 0.09, ac: 0.08, dev: 0.06 }
-      : { lith: 0.25, trig: 0.25, zone: 0.12, gt: 0.14, plt: 0.12, pplt: 0.06, pty: 0.06 };
+    const hasG = keys.length > 0;
+    const note = Math.min(extra * (hasG ? 0.2 : 0.45), hasG ? 140 : 220); extra -= note;
+    let share;
+    if (hasG) {
+      // Геофизикийн замуудад илүүдлийн 65%, лог багануудад 35%
+      const gs = { gamma: 1, den: 1, res: 1, cal: 0.7, son: 1, ac: 0.9, dev: 0.7 }, tot = keys.reduce((a, k) => a + gs[k], 0);
+      share = { lith: 0.09, trig: 0.09, zone: 0.04, gt: 0.06, plt: 0.04, pplt: 0.015, pty: 0.015 };
+      keys.forEach((k) => { share[k] = 0.65 * gs[k] / tot; });
+    } else share = { lith: 0.25, trig: 0.25, zone: 0.12, gt: 0.14, plt: 0.12, pplt: 0.06, pty: 0.06 };
     const C = {}; let x = 0;
     cols.forEach(([k, w]) => { const ww = Math.floor(w + (k === 'note' ? note : 0) + (share[k] || 0) * extra); C[k] = { x, w: ww }; x += ww; });
-    C.W = x; C._cols = cols; return C;
+    C.W = x; C._cols = cols; C._g = keys; return C;
   }
-  const scaleTxt = (spec) => {
-    const f = (n) => spec.log ? (n >= 1000 ? (n / 1000) + 'k' : String(n)) : String(n);
-    return (spec.log ? 'log ' : '') + f(spec.min) + '–' + f(spec.max);
-  };
+  const scaleNum = (spec, n) => (spec.log ? (n >= 1000 ? (n / 1000) + 'k' : String(n)) : (Math.abs(n) < 10 && n % 1 ? n.toFixed(1) : String(Math.round(n * 100) / 100)));
   function xTrack(c, spec, v) {
     if (v == null || !isFinite(v)) return null;
     let t;
@@ -1286,22 +1347,24 @@
     t = Math.max(0, Math.min(1, t));
     return c.x + 3 + t * (c.w - 6);
   }
-  function polyPath(depth, value, y, xAt, minDy) {
-    let out = '', pen = false, lastY = -1e9;
+  // Муруйн шугам (минDy-ээс бага алхмыг алгасна, өгөгдөлгүй хэсэгт тасарна)
+  function polyRuns(depth, value, y, xAt, minDy) {
+    const runs = []; let cur = null, lastY = -1e9;
     const n = depth.length;
     for (let i = 0; i < n; i++) {
       const v = value[i];
-      if (!isFinite(v)) { pen = false; continue; }
+      const X = isFinite(v) ? xAt(v) : null;
+      if (X == null) { cur = null; continue; }
       const Y = y(depth[i]);
       const brk = i + 1 < n && !isFinite(value[i + 1]);
-      if (pen && i < n - 1 && !brk && Y - lastY < minDy) continue;
-      const X = xAt(v);
-      if (X == null) { pen = false; continue; }
-      out += (pen ? 'L' : 'M') + X.toFixed(1) + ' ' + Y.toFixed(1) + ' ';
-      pen = true; lastY = Y;
+      if (cur && i < n - 1 && !brk && Y - lastY < minDy) continue;
+      if (!cur) { cur = []; runs.push(cur); }
+      cur.push([X, Y]); lastY = Y;
     }
-    return out;
+    return runs;
   }
+  const runsPath = (runs) => runs.map((r) => 'M' + r.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L')).join('');
+  const runsFill = (runs, x0) => runs.filter((r) => r.length > 1).map((r) => 'M' + x0.toFixed(1) + ' ' + r[0][1].toFixed(1) + 'L' + r.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + 'L' + x0.toFixed(1) + ' ' + r[r.length - 1][1].toFixed(1) + 'Z').join('');
   function nearestIdx(arr, d, tol) {
     const n = arr.length; if (!n) return -1;
     let lo = 0, hi = n - 1;
@@ -1311,64 +1374,78 @@
     return Math.abs(arr[best] - d) <= tol ? best : -1;
   }
   const gfmt = (v, d) => (v == null || !isFinite(v) ? '–' : Number(v).toFixed(d));
+  // Тухайн гүн дэх бүх харагдаж буй муруйн утга нэг дор
   function geoTip(T, key, d, g) {
     tipHead(T, (d < 100 ? d.toFixed(2) : d.toFixed(1)) + ' ' + t('u.m'));
-    const cv = g.curves, i = cv ? nearestIdx(cv.d, d, 0.16) : -1;
+    const keys = geoKeys(g), cv = g.curves, i = cv ? nearestIdx(cv.d, d, 0.16) : -1;
     const val = (k) => (i < 0 ? null : cv[k][i]);
-    if (key === 'gamma') tipRow(T, GC.gamma, gfmt(val('gamma_api'), 1), t('lc.gamma') + ' API');
-    else if (key === 'den') { tipRow(T, GC.ssd, gfmt(val('ssd_gcc'), 2), 'SSD ' + t('lc.denU')); tipRow(T, GC.lsd, gfmt(val('lsd_gcc'), 2), 'LSD ' + t('lc.denU')); }
-    else if (key === 'res') { tipRow(T, GC.rsh, gfmt(val('res_shallow_ohmm'), val('res_shallow_ohmm') >= 100 ? 0 : 1), t('lg.rsh') + ' ' + t('lc.resU')); tipRow(T, GC.rdp, gfmt(val('res_deep_ohmm'), val('res_deep_ohmm') >= 100 ? 0 : 1), t('lg.rdp') + ' ' + t('lc.resU')); }
-    else if (key === 'cal') tipRow(T, GC.cal, gfmt(val('caliper_mm'), 1), t('lc.cal') + ' ' + t('lc.calU'));
-    else if (key === 'son') { tipRow(T, GC.s60, gfmt(val('sonic60_usm'), 0), '60 ' + t('lc.sonU')); tipRow(T, GC.s80, gfmt(val('sonic80_usm'), 0), '80 ' + t('lc.sonU')); tipRow(T, GC.s100, gfmt(val('sonic100_usm'), 0), '100 ' + t('lc.sonU')); }
-    else if (key === 'ac') {
-      let best = -1, bd = 1e9; g.ac.forEach((p, ix) => { const dd = Math.abs(p.d - d); if (dd < bd) { bd = dd; best = ix; } });
-      const p = best >= 0 && bd <= 0.8 ? g.ac[best] : null;
-      tipRow(T, GC.ac, p ? gfmt(p.dip, 1) + '°' : '–', t('lg.dip'));
-      tipRow(T, null, p ? gfmt(p.az, 1) + '°' : '–', t('lg.az'));
-      if (p) tipRow(T, null, gfmt(p.d, 2), t('lg.depthR') + ', ' + t('u.m'));
-    } else if (key === 'dev') {
-      const dv = g.dev, j = dv ? nearestIdx(dv.d, d, 0.25) : -1;
-      tipRow(T, GC.dev, j < 0 ? '–' : gfmt(dv.tilt[j], 2) + '°', t('lg.tilt'));
-      tipRow(T, null, j < 0 ? '–' : gfmt(dv.az[j], 1) + '°', t('lg.az'));
-    } else if (key === 'wl' && g.meta) tipRow(T, GC.wl, g.meta.water != null ? gfmt(g.meta.water, 2) + ' ' + t('u.m') : '–', t('lg.wl'));
+    const rd = (v) => gfmt(v, v >= 100 ? 0 : 1);
+    if (key === 'wl' && g.meta) { tipRow(T, GC.wl, g.meta.water != null ? gfmt(g.meta.water, 2) + ' ' + t('u.m') : '–', t('lg.wl')); return; }
+    keys.forEach((k) => {
+      if (k === 'gamma') tipRow(T, GC.gamma, gfmt(val('gamma_api'), 1), t('lc.gamma') + ', API');
+      else if (k === 'den') tipRow(T, GC.ssd, gfmt(val('ssd_gcc'), 2) + ' / ' + gfmt(val('lsd_gcc'), 2), t('lc.den') + ' SSD / LSD, ' + t('lc.denU'));
+      else if (k === 'res') tipRow(T, GC.rsh, rd(val('res_shallow_ohmm')) + ' / ' + rd(val('res_deep_ohmm')), t('lc.res') + ' ' + t('lg.rsh') + ' / ' + t('lg.rdp') + ', ' + t('lc.resU'));
+      else if (k === 'cal') tipRow(T, GC.cal, gfmt(val('caliper_mm'), 1), t('lc.cal') + ', ' + t('lc.calU'));
+      else if (k === 'son') tipRow(T, GC.s80, [val('sonic60_usm'), val('sonic80_usm'), val('sonic100_usm')].map((v) => gfmt(v, 0)).join(' / '), t('lc.son') + ' 60 / 80 / 100, ' + t('lc.sonU'));
+      else if (k === 'ac') {
+        let best = -1, bd = 1e9; g.ac.forEach((p, ix) => { const dd = Math.abs(p.d - d); if (dd < bd) { bd = dd; best = ix; } });
+        const p = best >= 0 && bd <= 0.8 ? g.ac[best] : null;
+        if (p) tipRow(T, GC.ac, gfmt(p.dip, 0) + '° → ' + gfmt(p.az, 0) + '°', t('lg.pick') + ' (' + t('lg.dip') + ' → ' + t('lg.az') + ') @ ' + gfmt(p.d, 2) + ' ' + t('u.m'));
+        else if (key === 'ac') tipRow(T, GC.ac, '–', t('lg.pick'));
+      } else if (k === 'dev') {
+        const dv = g.dev, j = dv ? nearestIdx(dv.d, d, Math.max(0.5, (dv.d[1] - dv.d[0]) || 5)) : -1;
+        tipRow(T, GC.dev, j < 0 ? '–' : gfmt(dv.tilt[j], 2) + '° · ' + gfmt(dv.az[j], 0) + '°', t('lg.tilt') + ' · ' + t('lg.az'));
+      }
+    });
+    if (g.meta && g.meta.water != null && Math.abs(d - g.meta.water) < 1) tipRow(T, GC.wl, gfmt(g.meta.water, 2) + ' ' + t('u.m'), t('lg.wl'));
   }
   function paintGeo(svg, C, g, ctx) {
-    const y = ctx.y, yb = ctx.yb, P = ctx.P, minDy = 0.7;
+    const keys = C._g || []; if (!keys.length) return;
+    const y = ctx.y, yb = ctx.yb, P = ctx.P, minDy = 0.7, SC = geoScales(g);
     const clip = (k) => { const id = P.pre + 'gc' + k, c = C[k]; const cp = S('clipPath', { id }, P.defs); S('rect', { x: c.x + 1, y: y(0), width: Math.max(1, c.w - 2), height: Math.max(1, yb - y(0)) }, cp); return 'url(#' + id + ')'; };
-    const track = (k) => { const c = C[k], gg = S('g', { 'clip-path': clip(k) }, svg); S('rect', { x: c.x, y: y(0), width: c.w, height: Math.max(1, yb - y(0)), fill: '#f7faf8' }, gg); return gg; };
-    const stroke = (parent, depth, values, spec, color, c) => {
-      if (!depth || !depth.length) return;
-      const d = polyPath(depth, values, y, (v) => xTrack(c, spec, v), minDy);
-      if (d) S('path', { d, fill: 'none', stroke: color, 'stroke-width': 1.35, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, parent);
+    const track = (k) => {
+      const c = C[k], gg = S('g', { 'clip-path': clip(k) }, svg);
+      S('rect', { x: c.x, y: y(0), width: c.w, height: Math.max(1, yb - y(0)), fill: '#fbfcfb' }, gg);
+      // босоо туслах шугам (4 хуваалт)
+      if (!(SC[k] && SC[k].log)) for (let q = 1; q < 4; q++) { const x = c.x + 3 + q * (c.w - 6) / 4; S('line', { x1: x, x2: x, y1: y(0), y2: yb, stroke: '#edf1ee', 'stroke-width': 0.7 }, gg); }
+      return gg;
     };
-    const hitR = (k) => { const c = C[k]; S('rect', { x: c.x, y: y(0), width: c.w, height: Math.max(1, yb - y(0)), fill: 'rgba(0,0,0,0)', 'data-geo': k }, svg); };
-    if (g.curves) {
-      const cv = g.curves;
-      stroke(track('gamma'), cv.d, cv.gamma_api, GSCALE.gamma, GC.gamma, C.gamma);
-      const den = track('den'); stroke(den, cv.d, cv.ssd_gcc, GSCALE.den, GC.ssd, C.den); stroke(den, cv.d, cv.lsd_gcc, GSCALE.den, GC.lsd, C.den);
+    const has = (k) => keys.includes(k);
+    const stroke = (parent, depth, values, spec, color, c, fill) => {
+      if (!depth || !depth.length || !values) return;
+      const runs = polyRuns(depth, values, y, (v) => xTrack(c, spec, v), minDy);
+      if (fill) { const f = runsFill(runs, c.x + 3); if (f) S('path', { d: f, fill, stroke: 'none' }, parent); }
+      const d = runsPath(runs);
+      if (d) S('path', { d, fill: 'none', stroke: color, 'stroke-width': 1.3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, parent);
+    };
+    const cv = g.curves;
+    if (has('gamma')) stroke(track('gamma'), cv.d, cv.gamma_api, SC.gamma, GC.gamma, C.gamma, 'rgba(27,127,78,.16)');
+    if (has('den')) { const den = track('den'); stroke(den, cv.d, cv.ssd_gcc, SC.den, GC.ssd, C.den); stroke(den, cv.d, cv.lsd_gcc, SC.den, GC.lsd, C.den); }
+    if (has('res')) {
       const res = track('res');
-      for (let p = Math.ceil(Math.log10(GSCALE.res.min)); p < Math.log10(GSCALE.res.max) - 1e-6; p++) { const x = xTrack(C.res, GSCALE.res, Math.pow(10, p)); if (x != null) S('line', { x1: x, x2: x, y1: y(0), y2: yb, stroke: '#e3e8ec', 'stroke-width': 0.7 }, res); }
-      stroke(res, cv.d, cv.res_shallow_ohmm, GSCALE.res, GC.rsh, C.res); stroke(res, cv.d, cv.res_deep_ohmm, GSCALE.res, GC.rdp, C.res);
-      stroke(track('cal'), cv.d, cv.caliper_mm, GSCALE.cal, GC.cal, C.cal);
-      const son = track('son'); stroke(son, cv.d, cv.sonic60_usm, GSCALE.son, GC.s60, C.son); stroke(son, cv.d, cv.sonic80_usm, GSCALE.son, GC.s80, C.son); stroke(son, cv.d, cv.sonic100_usm, GSCALE.son, GC.s100, C.son);
-      ['gamma', 'den', 'res', 'cal', 'son'].forEach(hitR);
-    } else ['gamma', 'den', 'res', 'cal', 'son'].forEach((k) => { track(k); hitR(k); });
-    const acg = track('ac');
-    g.ac.forEach((p) => {
-      if (p.dip == null || !isFinite(p.dip)) return;
-      const x = xTrack(C.ac, GSCALE.ac, p.dip), yy = y(p.d);
-      const a = (p.az || 0) * Math.PI / 180, dx = Math.sin(a) * 11, dy = -Math.cos(a) * 11;
-      S('line', { x1: x, y1: yy, x2: x + dx, y2: yy + dy, stroke: '#1a1a1a', 'stroke-width': 1.15 }, acg);
-      S('circle', { cx: x, cy: yy, r: 2.35, fill: GC.ac, stroke: '#fff', 'stroke-width': 0.6 }, acg);
-    });
-    hitR('ac');
-    if (g.dev) stroke(track('dev'), g.dev.d, g.dev.tilt, GSCALE.dev, GC.dev, C.dev); else track('dev');
-    hitR('dev');
+      for (let p = Math.round(Math.log10(SC.res.min)) + 1; p < Math.log10(SC.res.max) - 1e-6; p++) { const x = xTrack(C.res, SC.res, Math.pow(10, p)); if (x != null) S('line', { x1: x, x2: x, y1: y(0), y2: yb, stroke: '#e3e8ec', 'stroke-width': 0.7 }, res); }
+      stroke(res, cv.d, cv.res_shallow_ohmm, SC.res, GC.rsh, C.res); stroke(res, cv.d, cv.res_deep_ohmm, SC.res, GC.rdp, C.res);
+    }
+    if (has('cal')) stroke(track('cal'), cv.d, cv.caliper_mm, SC.cal, GC.cal, C.cal);
+    if (has('son')) { const son = track('son'); stroke(son, cv.d, cv.sonic60_usm, SC.son, GC.s60, C.son); stroke(son, cv.d, cv.sonic80_usm, SC.son, GC.s80, C.son); stroke(son, cv.d, cv.sonic100_usm, SC.son, GC.s100, C.son); }
+    if (has('ac')) {
+      const acg = track('ac');
+      g.ac.forEach((p) => {
+        if (p.dip == null || !isFinite(p.dip)) return;
+        const x = xTrack(C.ac, SC.ac, p.dip), yy = y(p.d);
+        const a = (p.az || 0) * Math.PI / 180, dx = Math.sin(a) * 10, dy = -Math.cos(a) * 10;
+        S('line', { x1: x, y1: yy, x2: x + dx, y2: yy + dy, stroke: '#1a1a1a', 'stroke-width': 1.1 }, acg);
+        S('circle', { cx: x, cy: yy, r: 2.4, fill: GC.ac, stroke: '#fff', 'stroke-width': 0.6 }, acg);
+      });
+    }
+    if (has('dev')) stroke(track('dev'), g.dev.d, g.dev.tilt, SC.dev, GC.dev, C.dev);
+    // Hover-ийн бүс: бүх замд нэг
+    const x0 = C[keys[0]].x, x1 = C[keys[keys.length - 1]].x + C[keys[keys.length - 1]].w;
+    keys.forEach((k) => S('rect', { x: C[k].x, y: y(0), width: C[k].w, height: Math.max(1, yb - y(0)), fill: 'rgba(0,0,0,0)', 'data-geo': k }, svg));
     if (g.meta && g.meta.water != null && g.meta.water >= 0) {
-      const yy = Math.round(y(g.meta.water)) + 0.5, x1 = C.gamma.x, x2 = C.dev.x + C.dev.w;
-      S('line', { x1, x2, y1: yy, y2: yy, stroke: GC.wl, 'stroke-width': 1.4, 'stroke-dasharray': '4 3' }, svg);
-      txt(svg, x1 + 4, yy - 3, t('lg.wl') + ' ' + gfmt(g.meta.water, 1), { 'font-size': 9, 'font-weight': 700, fill: GC.wl });
-      S('rect', { x: x1, y: yy - 5, width: x2 - x1, height: 10, fill: 'rgba(0,0,0,0)', 'data-geo': 'wl' }, svg);
+      const yy = Math.round(y(g.meta.water)) + 0.5;
+      S('line', { x1: x0, x2: x1, y1: yy, y2: yy, stroke: GC.wl, 'stroke-width': 1.4, 'stroke-dasharray': '4 3', 'pointer-events': 'none' }, svg);
+      txt(svg, x0 + 4, yy - 3, t('lg.wl') + ' ' + gfmt(g.meta.water, 1), { 'font-size': 9, 'font-weight': 700, fill: GC.wl, 'pointer-events': 'none' });
     }
   }
   function tickStep(ppm) { for (const s of [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500]) if (s * ppm >= 40) return s; return 1000; }
@@ -1387,7 +1464,7 @@
 
   // Лог зурах: part = 'head' | 'body' | 'all'
   function logSvg(h, info, o) {
-    const C = logLayout(o.W, !!o.tracks), W = C.W, ppm = o.ppm, HDR = o.hdr || (o.tracks ? 74 : 58), pad = 12;
+    const C = logLayout(o.W, o.tracks), W = C.W, ppm = o.ppm, HDR = o.hdr || (C._g && C._g.length ? 74 : 58), pad = 12;
     const top = o.part === 'all' ? HDR : 0;
     const bodyH = o.part === 'head' ? 0 : Math.ceil(info.bottom * ppm) + pad + 26;
     const H = o.part === 'head' ? HDR : top + bodyH;
@@ -1397,24 +1474,30 @@
     S('rect', { width: W, height: H, fill: '#fff' }, svg);
     // ---- толгой
     if (o.part !== 'body') {
+      const GK = C._g || [], tall = GK.length > 0, SC = tall ? geoScales(o.tracks) : null;
+      const GH = { gamma: ['lc.gamma', 'lc.gammaU'], den: ['lc.den', 'lc.denU'], res: ['lc.res', 'lc.resU'], cal: ['lc.cal', 'lc.calU'], son: ['lc.son', 'lc.sonU'], ac: ['lc.ac', 'lc.acU'], dev: ['lc.dev', 'lc.devU'] };
       const hd = [['depth', 'lc.depth', 'lc.depthS', null], ['lith', 'lc.lith', 'lc.lithS', null], ['zone', 'lc.zone', 'lc.zoneS', null], ['trig', 'lc.trig', 'lc.trigS', null]];
-      if (o.tracks) hd.push(['gamma', 'lc.gamma', 'lc.gammaU', 'gamma'], ['den', 'lc.den', 'lc.denU', 'den'], ['res', 'lc.res', 'lc.resU', 'res'], ['cal', 'lc.cal', 'lc.calU', 'cal'], ['son', 'lc.son', 'lc.sonU', 'son'], ['ac', 'lc.ac', 'lc.acU', 'ac'], ['dev', 'lc.dev', 'lc.devU', 'dev']);
+      GK.forEach((k) => hd.push([k, GH[k][0], GH[k][1], k]));
       hd.push(['gt', 'lc.gt', 'lc.gtS', null], ['plt', 'lc.plt', 'lc.pltS', null], ['pplt', 'lc.pplt', 'lc.ppltS', null], ['pty', 'lc.pty', 'lc.ptyS', null], ['note', 'lc.note', null, null]);
       S('rect', { x: C.pplt.x, y: 0, width: C.pty.x + C.pty.w - C.pplt.x, height: HDR, fill: '#f7f8fb' }, svg);
-      if (o.tracks) S('rect', { x: C.gamma.x, y: 0, width: C.dev.x + C.dev.w - C.gamma.x, height: HDR, fill: '#f3f8f4' }, svg);
+      if (tall) { const a0 = C[GK[0]], a1 = C[GK[GK.length - 1]]; S('rect', { x: a0.x, y: 0, width: a1.x + a1.w - a0.x, height: HDR, fill: '#f3f8f4' }, svg); }
       hd.forEach(([k, a, b, sc]) => {
         const c = C[k], cx = c.x + c.w / 2, col = k === 'pplt' ? PLT_C : k === 'pty' ? TY_C : '#0c2839';
-        const tall = !!o.tracks;
         txt(svg, cx, b ? (tall ? 16 : 23) : (tall ? 28 : 32), t(a), { 'text-anchor': 'middle', 'font-size': tall && sc ? 10.5 : 11.5, 'font-weight': 700, fill: col });
         if (b) txt(svg, cx, tall ? 30 : 38, t(b), { 'text-anchor': 'middle', 'font-size': 9, fill: '#5b6670' });
-        if (sc && GSCALE[sc]) txt(svg, cx, 46, scaleTxt(GSCALE[sc]), { 'text-anchor': 'middle', 'font-size': 8, fill: '#33404a' });
+        if (sc && SC[sc]) {
+          // масштаб: зүүн ирмэгт доод, баруун ирмэгт дээд утга
+          txt(svg, c.x + 4, 46, (SC[sc].log ? 'log ' : '') + scaleNum(SC[sc], SC[sc].min), { 'font-size': 8, fill: '#33404a' });
+          txt(svg, c.x + c.w - 4, 46, scaleNum(SC[sc], SC[sc].max), { 'text-anchor': 'end', 'font-size': 8, fill: '#33404a' });
+        }
         if (c.x > 0) S('line', { x1: c.x + 0.5, x2: c.x + 0.5, y1: 6, y2: HDR, stroke: '#c9d2da' }, svg);
       });
-      if (o.tracks) {
+      if (tall) {
         const sw = (x, y, color, label) => { S('line', { x1: x, x2: x + 8, y1: y, y2: y, stroke: color, 'stroke-width': 2 }, svg); txt(svg, x + 10, y + 3, label, { 'font-size': 7.5, fill: '#33404a' }); };
-        sw(C.den.x + 4, 62, GC.ssd, 'SSD'); sw(C.den.x + C.den.w / 2, 62, GC.lsd, 'LSD');
-        sw(C.res.x + 4, 62, GC.rsh, 'S'); sw(C.res.x + C.res.w / 2, 62, GC.rdp, 'D');
-        sw(C.son.x + 3, 62, GC.s60, '60'); sw(C.son.x + C.son.w * 0.36, 62, GC.s80, '80'); sw(C.son.x + C.son.w * 0.68, 62, GC.s100, '100');
+        if (C.gamma && GK.includes('gamma')) sw(C.gamma.x + 4, 62, GC.gamma, 'GR');
+        if (GK.includes('den')) { sw(C.den.x + 4, 62, GC.ssd, 'SSD'); sw(C.den.x + C.den.w / 2, 62, GC.lsd, 'LSD'); }
+        if (GK.includes('res')) { sw(C.res.x + 4, 62, GC.rsh, 'S'); sw(C.res.x + C.res.w / 2, 62, GC.rdp, 'D'); }
+        if (GK.includes('son')) { sw(C.son.x + 3, 62, GC.s60, '60'); sw(C.son.x + C.son.w * 0.36, 62, GC.s80, '80'); sw(C.son.x + C.son.w * 0.68, 62, GC.s100, '100'); }
       }
       S('line', { x1: C.plt.x + C.plt.w / 2 + 0.5, x2: C.plt.x + C.plt.w / 2 + 0.5, y1: HDR - 22, y2: HDR, stroke: '#e4e9ee' }, svg);
       txt(svg, C.plt.x + C.plt.w / 4, HDR - 5, 'A', { 'text-anchor': 'middle', 'font-size': 9, fill: PLT_C, 'font-weight': 700 });
@@ -1435,7 +1518,7 @@
       S('line', { x1: C.lith.x, x2: C.pplt.x, y1: yy, y2: yy, stroke: '#eef1f4' }, gGrid);
       txt(gGrid, C.depth.w - 11, yy + 3.6, fmtI(d), { 'text-anchor': 'end', 'font-size': 11, 'font-weight': d % (st * 5) === 0 ? 700 : 400, fill: '#33404a' });
     }
-    if (o.tracks) paintGeo(svg, C, o.tracks, { y, yb, P });
+    if (o.tracks && C._g && C._g.length) paintGeo(svg, C, o.tracks, { y, yb, P });
     // ---- төлөвлөгөөний интервал (PLT хийх, ТҮ, тэмдэглэл)
     const gPlan = S('g', null, svg), gLines = S('g', null, svg);
     let prevEnd = -1e9, lastNote = -1e9;
@@ -1614,7 +1697,33 @@
     if (m === 'log') { const old = $('viewer').querySelector('iframe'); if (old) old.remove(); PDF.cur = null; PDF.seq++; showLog(h); }
     else { clearLog(); showPdf(h); }
   }
-  function clearLog() { const v = $('viewer'); v.querySelectorAll('.lgs,.lgnav').forEach((n) => n.remove()); v.classList.remove('nav'); $('lgLegend').hidden = true; LV.hole = null; const n = $('lgGeoNote'); if (n) n.hidden = true; }
+  // Геофизикийн замын сонголт (чипүүд) ба өргөн горим
+  let LG_WIDE = store.get('sl_lg_wide', '1') !== '0';
+  function setWide(on) {
+    document.body.classList.toggle('lg-wide', !!on);
+    const b = $('lgWide'); if (b) b.setAttribute('aria-pressed', String(!!on));
+  }
+  function renderTrk(info) {
+    const box = $('lgTrk'), wb = $('lgWide'); if (!box) return;
+    const g = info && info.geo, av = GEO_ON && g ? geoAvail(g) : [];
+    if (wb) wb.hidden = !av.length;
+    setWide(av.length > 0 && LG_WIDE);
+    box.hidden = !av.length; box.innerHTML = '';
+    if (!av.length) return;
+    el('span', { class: 'lab' }, box, t('lg.trk'));
+    const NM = { gamma: 'lc.gamma', den: 'lc.den', res: 'lc.res', cal: 'lc.cal', son: 'lc.son', ac: 'lc.ac', dev: 'lc.dev' }, CL = { gamma: GC.gamma, den: GC.ssd, res: GC.rdp, cal: GC.cal, son: GC.s80, ac: GC.ac, dev: GC.dev };
+    av.forEach((k) => {
+      const on = GEO_TRK.has(k);
+      const b = el('button', { type: 'button', 'aria-pressed': String(on), title: t('lg.trkT') }, box);
+      el('i', { style: 'background:' + CL[k] }, b); b.appendChild(document.createTextNode(t(NM[k])));
+      b.addEventListener('click', () => {
+        if (GEO_TRK.has(k)) GEO_TRK.delete(k); else GEO_TRK.add(k);
+        store.set('sl_geo_trk', [...GEO_TRK].join(','));
+        const h = SEL && BYH.get(SEL); if (h && viewMode(h) === 'log') showLog(h);
+      });
+    });
+  }
+  function clearLog() { const v = $('viewer'); v.querySelectorAll('.lgs,.lgnav').forEach((n) => n.remove()); v.classList.remove('nav'); $('lgLegend').hidden = true; LV.hole = null; const n = $('lgGeoNote'); if (n) n.hidden = true; const tk = $('lgTrk'); if (tk) tk.hidden = true; setWide(false); }
   function showLog(h, anchor) {
     const v = $('viewer');
     $('pvTitle').textContent = h ? h.hole : '–';
@@ -1630,11 +1739,12 @@
     if (info.geo && info.geo.meta) { const m = info.geo.meta; if (m.company) metaBits.push(m.company); if (m.date) metaBits.push(m.date); }
     $('pvMeta').textContent = metaBits.join(' · ');
     geoNote(h);
+    renderTrk(info);
     document.querySelectorAll('#lgPresets button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.sc === LV.sc)));
     const geoBtn = $('lgGeo'); if (geoBtn) geoBtn.setAttribute('aria-pressed', String(GEO_ON));
     let wrap = v.querySelector('.lgs');
     if (!anchor && wrap && LV.hole === h.hole && LV.used) anchor = { d: (wrap.scrollTop + wrap.clientHeight / 2 - LV.y0) / LV.used, off: wrap.clientHeight / 2 };
-    LV.hdr = info.geo ? 74 : 58;
+    LV.hdr = info.geo && geoKeys(info.geo).length ? 74 : 58;
     const HDR = LV.hdr, fit = Math.max(0.1, (v.clientHeight - HDR - 44) / info.bottom);
     const ppm = LV.sc > 0 ? PX_M / LV.sc : fit;
     const useNav = ppm > fit * 1.15 && v.clientWidth >= 560;
@@ -2024,7 +2134,7 @@
         const tbs = logTables(holes, oneHole), blocks = tbs.map((tb) => Object.assign({ type: 'table' }, tb));
         if (oneHole && tbs.length) {
           const h = holes[0], x = logInfo(h);
-          const img = await png(logSvg(h, x, { W: 900, ppm: Math.min(6, 1500 / x.bottom), part: 'all' }).svg);
+          const gk = x.geo ? geoKeys(x.geo).length : 0, img = await png(logSvg(h, x, { W: gk ? 900 + gk * 90 : 900, ppm: Math.min(6, 1500 / x.bottom), part: 'all', tracks: gk ? x.geo : null }).svg);
           if (img) blocks.push({ type: 'chart', title: t('exp.logImg', h.hole), img, w: 0.6 });
         }
         M.sections.push({ key: 'log', title: t('exp.s.log'), blocks: blocks.length ? blocks : [{ type: 'text', text: LOG.state === 'ok' ? t('exp.nothing') : t('lg.none') }] });
@@ -2319,6 +2429,8 @@
     $('pvMode').addEventListener('click', (e) => { const b = e.target.closest('button[data-v]'); if (!b || b.disabled) return; VIEW = b.dataset.v; store.set('sl_pv_view', VIEW); showView(SEL ? BYH.get(SEL) : null); });
     $('lgLeg').addEventListener('click', () => { LGLEG = !LGLEG; store.set('sl_log_leg', LGLEG ? '1' : '0'); const h = SEL && BYH.get(SEL), x = logInfo(h); if (h && x && LV.hole) renderLogLegend(h, x); else $('lgLeg').setAttribute('aria-pressed', String(LGLEG)); });
     $('lgIn').addEventListener('click', () => zoomLog(1)); $('lgOut').addEventListener('click', () => zoomLog(-1)); $('lgFit').addEventListener('click', () => zoomLog(0));
+    const wideBtn = $('lgWide');
+    if (wideBtn) wideBtn.addEventListener('click', () => { LG_WIDE = !LG_WIDE; store.set('sl_lg_wide', LG_WIDE ? '1' : '0'); const h = SEL && BYH.get(SEL); if (h && viewMode(h) === 'log') showLog(h); });
     const geoBtn = $('lgGeo');
     if (geoBtn) { geoBtn.setAttribute('aria-pressed', String(GEO_ON)); geoBtn.addEventListener('click', () => { GEO_ON = !GEO_ON; store.set('sl_log_geo', GEO_ON ? '1' : '0'); geoBtn.setAttribute('aria-pressed', String(GEO_ON)); const h = SEL && BYH.get(SEL); if (h && viewMode(h) === 'log') showLog(h); else geoNote(h); }); }
     const presets = $('lgPresets');
