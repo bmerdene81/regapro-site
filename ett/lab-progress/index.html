@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Лабын гүйцэтгэл · RegaPro</title>
+<link rel="icon" href="../../images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/ett.css?v=20261129a">
+<link rel="stylesheet" href="../shared/tool.css?v=20261128b">
+<style>
+body:not(.is-admin) .adm{display:none !important}
+#kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.kpi .sub2{font-size:12.5px;color:var(--ink-2)}
+.kpi.hero{background:linear-gradient(135deg,#eef8ef,#fff 70%);border:1px solid #cfe6d2}
+.kpi .up{color:#1e5e2c;font-weight:700}.kpi .dn{color:#b3261e;font-weight:700}
+.mt{margin-top:14px}.mt8{margin-top:8px}
+.nw{white-space:nowrap}
+/* Туршилт бүрийн гүйцэтгэл */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:12px}
+.tc{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px;display:flex;gap:12px;align-items:center;cursor:pointer;text-align:left;font:inherit;color:inherit;min-height:44px}
+.tc:hover{border-color:#9fb3c4;background:#fbfcfd}
+.tc[aria-pressed="true"]{border-color:#0c2839;box-shadow:inset 0 0 0 1px #0c2839}
+.tc svg{flex:none;display:block}
+.tc .tn{font:700 14px/1.25 var(--font);color:var(--ink)}
+.tc .fam{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:baseline}
+.tc .tv{font:700 19px/1.3 var(--font);color:var(--ink);margin-top:2px;font-variant-numeric:tabular-nums}
+.tc .tv small{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.tc .ts{font-size:12px;color:var(--ink-2);margin-top:2px;line-height:1.35}
+.tc .ts.warn{color:#8a4b00}
+.row-c{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:14px;margin-top:14px}
+.lgw{display:flex;flex-wrap:wrap;gap:4px 14px}
+.lgs{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink)}
+.lgs i{width:11px;height:11px;border-radius:2px;display:inline-block}
+.seg2{display:inline-flex;border:1px solid #cfd8e0;border-radius:8px;overflow:hidden;background:#fff}
+.seg2 button{border:0;background:#fff;font:600 12.5px/1 var(--font);padding:7px 11px;cursor:pointer;color:var(--ink-2)}
+.seg2 button+button{border-left:1px solid #cfd8e0}
+.seg2 button[aria-pressed="true"]{background:var(--navy-800,#0c2839);color:#fff}
+/* Цооног × туршилт */
+.mx{border-collapse:separate;border-spacing:0;font-size:12.5px;width:100%;font-variant-numeric:tabular-nums}
+.mx th{position:sticky;top:0;background:#f4f7f9;font-weight:700;color:var(--ink-2);padding:7px 6px;text-align:center;border-bottom:1px solid var(--line);z-index:1;white-space:nowrap}
+.mx th:first-child,.mx td:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:2}
+.mx th:first-child{background:#f4f7f9;z-index:3}
+.mx td{padding:3px;border-bottom:1px solid #eef1f4}
+.mx tbody tr{cursor:pointer}.mx tbody tr:hover td{background:#f6f9fb}
+.mx td.h{font-weight:700;white-space:nowrap;padding-right:10px}
+.mx td.h .sub{display:block;font-weight:400;font-size:11px;color:var(--ink-3)}
+.cell{position:relative;border-radius:6px;background:#f1f4f6;height:30px;min-width:62px;overflow:hidden}
+.cell i{position:absolute;left:0;top:0;bottom:0;border-radius:6px 0 0 6px}
+.cell span{position:relative;display:flex;align-items:center;justify-content:center;height:100%;font-weight:600;color:var(--ink);font-size:12px}
+.cell.done span{color:#14532d}.cell.na{background:transparent}.cell.na span{color:#b9c0c7;font-weight:400}
+.cell.over{outline:2px solid #dc3c3d;outline-offset:-2px}
+.mx tfoot td{font-weight:700;border-top:2px solid var(--line);background:#fafbfc}
+.mx tfoot td:first-child{background:#fafbfc}
+.mxwrap{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:10px}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:999px;background:#eef4fb;color:#1f4f8f;margin-left:6px;vertical-align:1px}
+.flag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:999px;background:#fff4e5;color:#7a4a00;margin-left:6px}
+/* Сүүлийн бүртгэл */
+.lat{display:flex;flex-direction:column;gap:8px}
+.li{border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.li .h1{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.li .h1 b{font-size:14px}.li .h1 span{font-size:12.5px;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.chip{font-size:11.5px;border-radius:999px;padding:2px 8px;background:#eef4f8;color:#21455c;white-space:nowrap}
+.chip b{font-weight:700;margin-left:3px}
+.note{font-size:12.5px;color:var(--ink-2);margin-top:6px;background:#f6f8fa;border-radius:6px;padding:5px 8px}
+/* Цооног, бүртгэлийн жагсаалт */
+.splist{display:grid;grid-template-columns:minmax(360px,0.8fr) minmax(0,1.3fr);gap:16px;align-items:start}
+.spl{min-width:0}
+#holeTbl,#dayTbl{max-height:max(560px,calc(100vh - 250px))}
+.htbl tbody tr{cursor:pointer}.htbl tbody tr:hover td{background:#eef4f8}
+.htbl tr.sel td{background:#e8f2e8!important}.htbl tr.sel td:first-child{box-shadow:inset 3px 0 0 #2e7d32}
+.htbl td .sub{display:block;font-size:11.5px;color:var(--ink-3);font-weight:400;margin-top:2px}
+.htbl .num{text-align:right}
+.pbar{height:8px;border-radius:4px;background:#eef1f4;overflow:hidden;min-width:70px}.pbar i{display:block;height:100%;background:#2e9e5b;border-radius:4px}
+.tdet{position:sticky;top:10px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px 16px 12px;max-height:calc(100vh - 40px);overflow:auto}
+.tdet.empty{padding:40px 16px;text-align:center;color:var(--ink-3);font-size:13px}
+.tdet h3{margin:0;font:700 18px/1.3 var(--font)}
+.tdsub{color:var(--ink-2);font-size:13px;margin-top:2px}
+.tbars{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:6px 10px;align-items:center;margin:12px 0;font-size:13px}
+.tbars .bar{height:14px;border-radius:7px;background:#eef1f4;position:relative;overflow:hidden}
+.tbars .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:7px}
+.tbars .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.dtbl td.num,.dtbl th.num{text-align:right}
+.dtbl td.note2{white-space:normal;min-width:160px;color:var(--ink-2)}
+.dqk{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.tbl.wrap td{white-space:normal}
+.fmts.f3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chart svg{display:block;max-width:100%}
+.card.empty{grid-column:1/-1;padding:30px;text-align:center;color:var(--ink-3)}
+.hint2{font-size:12.5px;color:var(--ink-2);margin:0 0 10px}
+@media (max-width:1180px){.row-c{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1100px){.splist{grid-template-columns:minmax(0,1fr)}.tdet{position:static;max-height:none}}
+@media (max-width:700px){.htbl .opt,.dtbl .opt{display:none}.tbars{grid-template-columns:110px minmax(0,1fr) 78px}.fmts.f3{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../" aria-label="ЭТТ хэрэгслийн төв · RegaPro"><img class="logo-w" src="../../images/logo-horizontal-white.png" alt="RegaPro" width="150" height="30"><img class="logo-d" src="../../images/logo-horizontal.png" alt="" width="150" height="30"></a>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="ttl">
+    <h1><a class="ett-crumb" href="../" data-i18n="crumb">ЭТТ Геотех</a><span class="ett-crumb-sep" aria-hidden="true">›</span><span data-i18n="title">Лабын гүйцэтгэл</span></h1>
+    <div class="sub" id="asof"></div>
+  </div>
+  <div class="acts">
+    <span id="updated" aria-live="polite"></span>
+    <button class="tbtn dl" id="expBtnTop" type="button"><span aria-hidden="true">⤓</span> <span data-i18n="exp.btn">Тайлан татах</span></button>
+    <button class="tbtn" id="refreshBtn" type="button"><span aria-hidden="true">↻</span> <span data-i18n="refresh">Шинэчлэх</span></button>
+    <div class="lang" role="group" aria-label="Хэл / Language">
+      <button type="button" data-lang="mn" aria-pressed="true">MN</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="tbtn" id="userBtn" type="button" hidden></button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Хэсгүүд">
+  <button role="tab" id="t-overview" aria-controls="p-overview" aria-selected="true" data-i18n="tab.overview">Тойм</button>
+  <button role="tab" id="t-holes" aria-controls="p-holes" aria-selected="false" data-i18n="tab.holes">Цооногоор</button>
+  <button role="tab" id="t-days" aria-controls="p-days" aria-selected="false" data-i18n="tab.days">Өдөр тутмын бүртгэл</button>
+  <button role="tab" id="t-dq" class="adm" aria-controls="p-dq" aria-selected="false" data-i18n="tab.dq">Өгөгдлийн чанар</button>
+  <button class="btn fbtn" type="button" id="filterToggle" aria-expanded="false" data-i18n="filters">Шүүлтүүр</button>
+</nav>
+
+<div class="layout">
+  <aside class="filters" id="filters" aria-label="Шүүлтүүр">
+    <div class="fhead"><strong data-i18n="filters">Шүүлтүүр</strong><button class="linkbtn" id="clearAll" type="button" data-i18n="clear">Цэвэрлэх</button></div>
+    <div class="fsec">
+      <h3 data-i18n="f.period">Хугацаа</h3>
+      <div class="presets" id="presets">
+        <button type="button" data-days="30" data-i18n="p.30">30 хоног</button>
+        <button type="button" data-days="90" data-i18n="p.90">90 хоног</button>
+        <button type="button" data-days="year" data-i18n="p.year">Энэ он</button>
+        <button type="button" data-days="all" data-i18n="p.all">Бүгд</button>
+      </div>
+      <div class="dates">
+        <label><span data-i18n="f.from">Эхлэх</span><input type="date" id="dFrom"></label>
+        <label><span data-i18n="f.to">Дуусах</span><input type="date" id="dTo"></label>
+      </div>
+      <p class="hint2" data-i18n="f.periodNote" style="margin-top:8px">Хугацаа нь өдөр тутмын хийсэн тоонд нөлөөлнө. Ажлын захиалгын гүйцэтгэл үргэлж нийт дүнгээр.</p>
+    </div>
+    <div class="fsec"><h3 data-i18n="f.hole">Цооног</h3><div id="holeList"></div></div>
+    <div class="fsec fbtns">
+      <button class="btn primary" id="expBtn" type="button"><span aria-hidden="true">⤓</span> <span data-i18n="exp.btn">Тайлан татах</span></button>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div id="errbox" role="alert"></div>
+    <div id="loading"><span class="spin" aria-hidden="true"></span> <span data-i18n="loading">Өгөгдөл ачаалж байна…</span></div>
+
+    <!-- 1. Тойм -->
+    <section class="panel on" id="p-overview" role="tabpanel" aria-labelledby="t-overview">
+      <div class="grid kpis" id="kpis"></div>
+      <div class="card mt">
+        <div class="hd"><h2><span data-i18n="c.prog">Ажлын захиалгын гүйцэтгэл</span> <small data-i18n="c.progSub">хийсэн / захиалсан · үлдсэн · сүүлийн 4 долоо хоногийн хурдаар дуусах огноо</small></h2></div>
+        <div class="tgrid" id="testGrid"></div>
+      </div>
+      <div class="row-c">
+        <div class="card">
+          <div class="hd"><h2><span data-i18n="c.daily">Өдөр бүр хийсэн шинжилгээ</span> <small id="dailySub"></small></h2>
+            <div class="seg2" id="binSeg" role="group" aria-label="Day / Week"><button type="button" data-b="day" data-i18n="b.day">Өдөр</button><button type="button" data-b="week" data-i18n="b.week">7 хоног</button></div></div>
+          <div class="lgw" id="famLegend"></div>
+          <div class="chart" id="dailyChart"></div>
+        </div>
+        <div class="card"><div class="hd"><h2 data-i18n="c.latest">Сүүлийн бүртгэл</h2></div><div class="lat" id="latest"></div></div>
+      </div>
+      <div class="card mt">
+        <div class="hd"><h2><span data-i18n="c.matrix">Цооног × шинжилгээ</span> <small data-i18n="c.matrixSub">хийсэн / захиалсан · мөрөн дээр дарж цооногийг нээнэ</small></h2></div>
+        <div class="mxwrap" id="matrix"></div>
+      </div>
+    </section>
+
+    <!-- 2. Цооногоор -->
+    <section class="panel" id="p-holes" role="tabpanel" aria-labelledby="t-holes">
+      <div class="card">
+        <div class="hd">
+          <h2><span data-i18n="tab.holes">Цооногоор</span> <small id="holeSub"></small></h2>
+          <div class="rtools"><input type="search" id="holeSearch" data-i18n-ph="h.search" placeholder="Цооног хайх" aria-label="Хайх"></div>
+        </div>
+        <div class="splist">
+          <div class="spl"><div class="tblwrap rwrap" id="holeTbl" tabindex="-1"></div></div>
+          <aside class="tdet" id="holePv" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Өдөр тутмын бүртгэл -->
+    <section class="panel" id="p-days" role="tabpanel" aria-labelledby="t-days">
+      <div class="card">
+        <div class="hd">
+          <h2><span data-i18n="tab.days">Өдөр тутмын бүртгэл</span> <small id="daySub"></small></h2>
+          <div class="rtools"><input type="search" id="daySearch" data-i18n-ph="d.search" placeholder="Огноо, цооног, хүн, тэмдэглэлээр хайх" aria-label="Хайх"></div>
+        </div>
+        <div class="tblwrap" id="dayTbl"></div>
+      </div>
+    </section>
+
+    <!-- 4. Өгөгдлийн чанар -->
+    <section class="panel adm" id="p-dq" role="tabpanel" aria-labelledby="t-dq">
+      <div class="grid kpis dqk" id="dqKpis"></div>
+      <div id="dqList"></div>
+    </section>
+  </main>
+</div>
+
+<div id="tip" role="tooltip"></div>
+
+<div id="signin" role="dialog" aria-modal="true" aria-labelledby="signinH">
+  <div class="box">
+    <img src="../../images/logo-horizontal.png" alt="RegaPro">
+    <h2 id="signinH" data-i18n="signin.h">Нэвтрэх шаардлагатай</h2>
+    <button class="btn primary" id="signinBtn" type="button" data-i18n="signin.btn">Нэвтрэх</button>
+  </div>
+</div>
+
+<dialog id="expDlg" aria-labelledby="expH">
+  <div class="dlg">
+    <header><h2 id="expH" data-i18n="exp.title">Тайлан татах</h2><button type="button" id="expClose" aria-label="Хаах">×</button></header>
+    <div class="body">
+      <fieldset><legend data-i18n="exp.fmt">Файлын төрөл</legend>
+        <div class="fmts f3">
+          <label class="fmt"><input type="radio" name="expFmt" value="pdf" checked><i style="background:#c62828"></i><b>PDF</b><span data-i18n="exp.pdfD">Гүйцэтгэл, график, цооног бүрийн хүснэгт</span></label>
+          <label class="fmt"><input type="radio" name="expFmt" value="xlsx"><i style="background:#1d6f42"></i><b>Excel</b><span data-i18n="exp.xlsxD">Гүйцэтгэл, цооног × шинжилгээ, бүх бүртгэл</span></label>
+          <label class="fmt"><input type="radio" name="expFmt" value="csv"><i style="background:#5b6670"></i><b>CSV</b><span data-i18n="exp.csvD">Өдөр тутмын бүртгэл мөрөөр</span></label>
+        </div>
+      </fieldset>
+      <div class="scope" id="expScope"></div>
+    </div>
+    <footer><span id="expStatus" aria-live="polite"></span><button class="btn" id="expCancel" type="button" data-i18n="cancel">Болих</button><button class="btn primary" id="expGo" type="button" data-i18n="exp.go">Татах</button></footer>
+  </div>
+</dialog>
+
+<script src="../shared/tools.js?v=20261203a"></script>
+<script src="../shared/ett.js?v=20261203a"></script>
+<script src="app.js?v=20261203a"></script>
+<script src="https://js.arcgis.com/4.32/"></script>
+<script>if (window.ETT) ETT.mountNav({ active: 'lab-progress', base: '../' }); LP.boot();</script>
+</body>
+</html>

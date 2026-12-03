@@ -1,0 +1,842 @@
+/* =====================================================================
+   RegaPro · ETT Geotech — Лабын гүйцэтгэл (лабораторийн шинжилгээний явц)
+   Өгөгдөл: «daily report» — лабын өдөр тутмын бүртгэл (огноо, цооног, хүн,
+     шинжилгээ тус бүрийн хийсэн тоо, тэмдэглэл); «Work_order» — ажлын
+     захиалга (дээж бүрт аль шинжилгээ хийхийг тэмдэглэсэн).
+   Нэвтрэлт: ArcGIS OAuth (ЭТТ төвийн нийтлэг апп). Хуудас өгөгдөл хадгалахгүй.
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  const SV = 'https://services6.arcgis.com/kXYSrbCkSfymtsXt/arcgis/rest/services/';
+  const CONFIG = {
+    portalUrl: 'https://indi2435f4406830.maps.arcgis.com',
+    appId: 'nZpUBgxKIR0dSIDO',
+    daily: SV + 'daily_report/FeatureServer/0',
+    order: SV + 'Work_order/FeatureServer/0',
+    tzOffsetH: 8,
+    refreshMin: 15,
+    paceDays: 28,      // дуусах огноог тооцох хурд: сүүлийн 4 долоо хоног
+    staleDays: 30      // үлдэгдэлтэй атлаа ийм хугацаанд хийгдээгүй бол «зогссон»
+  };
+  const $ = (id) => document.getElementById(id);
+  const NS = 'http://www.w3.org/2000/svg';
+  const DAY = 864e5;
+  const FONT_SVG = 'Inter, Segoe UI, Arial, sans-serif';
+
+  /* ---------------- Шинжилгээнүүд ---------------- */
+  // dr: өдөр тутмын бүртгэлийн талбар · wo: ажлын захиалгын талбар · fam: бүлэг (графикийн өнгө)
+  const TESTS = [
+    { k: 'prep', dr: 'Sample_Prep', wo: 'Prep', fam: 'prep' },
+    { k: 'mc', dr: 'Moisture', wo: 'Moist', fam: 'phys' },
+    { k: 'dens', dr: 'Density', wo: 'Density', fam: 'phys' },
+    { k: 'sg', dr: 'Spe_Grav', wo: 'SG', fam: 'phys' },
+    { k: 'bts', dr: 'Tensile', wo: 'Tensile', fam: 'str' },
+    { k: 'ucs', dr: 'Uniaxial', wo: 'UCS', fam: 'str' },
+    { k: 'tri', dr: 'Triaxial', wo: 'Triaxial', fam: 'str' },
+    { k: 'dsh', dr: 'Direct_shear', wo: 'Shear', fam: 'str' },
+    { k: 'slk', dr: 'Slake_dur', wo: 'Slake_Dur', fam: 'dur' },
+    { k: 'msn', dr: 'Moisture_sens', wo: 'Moist_sens', fam: 'dur' }
+  ];
+  const TK = TESTS.map((x) => x.k);
+  // dataviz: 4 бүлэг — шалгасан категорийн өнгө (validate_palette PASS)
+  const FAMS = ['prep', 'phys', 'str', 'dur'];
+  const FAM_C = { prep: '#8a5cd1', phys: '#2a7fd4', str: '#e07b24', dur: '#1f9e74' };
+  const famOf = (k) => TESTS.find((x) => x.k === k).fam;
+  const DONE_C = '#2e9e5b', PART_C = '#9fd4b4', OVER_C = '#dc3c3d';
+
+  /* ---------------- Хэл ---------------- */
+  const I18N = {
+    mn: {
+      docTitle: 'Лабын гүйцэтгэл · RegaPro', crumb: 'ЭТТ Геотех', title: 'Лабын гүйцэтгэл',
+      asof: 'Сүүлийн бүртгэл: {0} · {1} цооног · ажлын захиалга {2} дээж', updated: 'Шинэчилсэн {0}', refresh: 'Шинэчлэх', signout: 'Гарах',
+      'exp.btn': 'Тайлан татах', cancel: 'Болих', filters: 'Шүүлтүүр', clear: 'Цэвэрлэх', loading: 'Өгөгдөл ачаалж байна…', noData: 'Сонгосон хугацаанд бүртгэл алга',
+      'tab.overview': 'Тойм', 'tab.holes': 'Цооногоор', 'tab.days': 'Өдөр тутмын бүртгэл', 'tab.dq': 'Өгөгдлийн чанар',
+      'f.period': 'Хугацаа', 'f.from': 'Эхлэх', 'f.to': 'Дуусах', 'f.hole': 'Цооног', 'f.periodNote': 'Хугацаа нь өдөр тутмын хийсэн тоонд нөлөөлнө. Ажлын захиалгын гүйцэтгэл үргэлж нийт дүнгээр.',
+      'p.30': '30 хоног', 'p.90': '90 хоног', 'p.year': 'Энэ он', 'p.all': 'Бүгд',
+      'b.day': 'Өдөр', 'b.week': '7 хоног',
+      't.prep': 'Дээж бэлтгэл', 't.mc': 'Чийг', 't.dens': 'Нягт', 't.sg': 'Хувийн жин', 't.bts': 'Хагарлын бат бэх', 't.ucs': 'Нэг тэнхлэгийн шахалт', 't.tri': 'Гурван тэнхлэг', 't.dsh': 'Шууд зүсэлт', 't.slk': 'Бутралтын тэсвэр', 't.msn': 'Чийгэнд мэдрэг',
+      'ts.prep': 'Бэлтгэл', 'ts.mc': 'Чийг', 'ts.dens': 'Нягт', 'ts.sg': 'SG', 'ts.bts': 'BTS', 'ts.ucs': 'UCS', 'ts.tri': 'Гурван т.', 'ts.dsh': 'Зүсэлт', 'ts.slk': 'Slake', 'ts.msn': 'Ч. мэдрэг',
+      'fam.prep': 'Дээж бэлтгэл', 'fam.phys': 'Физик шинж (чийг, нягт, SG)', 'fam.str': 'Бат бэх (BTS, UCS, гурван т., зүсэлт)', 'fam.dur': 'Тэсвэр (Slake, чийгэнд мэдрэг)',
+      'u.n': 'ш', 'u.d': 'хоног', 'u.w': '7 хоног',
+      'k.total': 'Хийсэн шинжилгээ', 'k.totalSub': '{0} бүртгэл · {1} өдөр', 'k.week': 'Сүүлийн 7 хоногт', 'k.weekSub': 'өмнөх 7 хоногт {0}',
+      'k.prog': 'Ажлын захиалга', 'k.progSub': '{0} / {1} шинжилгээ хийгдсэн', 'k.left': 'Үлдсэн', 'k.leftSub': 'хамгийн их: {0}',
+      'k.last': 'Сүүлийн бүртгэл', 'k.lastSub': '{0} · {1}',
+      'c.prog': 'Ажлын захиалгын гүйцэтгэл', 'c.progSub': 'хийсэн / захиалсан · үлдсэн · сүүлийн 4 долоо хоногийн хурдаар дуусах огноо',
+      'c.daily': 'Өдөр бүр хийсэн шинжилгээ', 'c.latest': 'Сүүлийн бүртгэл', 'c.matrix': 'Цооног × шинжилгээ', 'c.matrixSub': 'хийсэн / захиалсан · мөрөн дээр дарж цооногийг нээнэ',
+      'tc.left': '{0} үлдсэн', 'tc.done': 'Бүрэн дууссан', 'tc.pace': '≈ {0} / 7 хоног · дуусах ≈ {1}', 'tc.stale': 'Сүүлийн {0} хоногт хийгдээгүй', 'tc.noPlan': 'Захиалгагүй', 'tc.over': 'Захиалгаас {0}-аар илүү',
+      'tc.tip': 'Дарж зөвхөн энэ шинжилгээг харах', 'tc.period': 'Энэ хугацаанд: {0}',
+      'm.total': 'Нийт', 'm.noPlan': 'захиалгагүй', 'm.lab': 'лабын нэмэлт',
+      'col.hole': 'Цооног', 'col.prog': 'Гүйцэтгэл', 'col.last': 'Сүүлд', 'col.date': 'Огноо', 'col.name': 'Хүн', 'col.note': 'Тэмдэглэл', 'col.sum': 'Нийт', 'col.test': 'Шинжилгээ',
+      'col.done': 'Хийсэн', 'col.plan': 'Захиалсан', 'col.left': 'Үлдсэн', 'col.pct': '%', 'col.pace': '7 хоногийн хурд', 'col.eta': 'Дуусах ≈', 'col.value': 'Утга', 'col.period': 'Хугацаа',
+      'h.search': 'Цооног хайх', 'h.count': '{0} цооног', 'h.pick': 'Жагсаалтаас цооног сонгоно уу', 'h.sum': '{0} – {1} · {2} бүртгэл · {3} шинжилгээ', 'h.entries': 'Бүртгэлүүд', 'h.samples': 'Захиалгад {0} дээж',
+      'h.noOrder': 'Энэ цооног ажлын захиалгад алга (лабын нэмэлт шинжилгээ)', 'h.timeline': 'Хийсэн шинжилгээ огноогоор',
+      'd.search': 'Огноо, цооног, хүн, тэмдэглэлээр хайх', 'd.count': '{0} бүртгэл · {1} шинжилгээ',
+      'sev.critical': 'Ноцтой', 'sev.serious': 'Анхаарах', 'sev.warning': 'Сануулга', 'sev.info': 'Мэдээлэл',
+      'dq.total': 'Нийт асуудал', 'dq.ok': 'Асуудал илрээгүй',
+      'dq.over': 'Захиалгаас илүү хийгдсэн', 'dq.over.w': 'Цооногийн тухайн шинжилгээний хийсэн нийт тоо ажлын захиалгынхаас их. Бүртгэлийн тоо буруу эсвэл захиалга дутуу байж болно.',
+      'dq.dup': 'Давхардсан бүртгэл', 'dq.dup.w': 'Ижил огноо, цооног, ижил тоонуудтай бүртгэл дахин орсон — нийт дүнг өсгөнө.',
+      'dq.noOrder': 'Захиалгад байхгүй цооног', 'dq.noOrder.w': 'Ажлын захиалгад байхгүй цооногт шинжилгээ бүртгэсэн (лабын нэмэлт ажил эсвэл нэрийн алдаа).',
+      'dq.future': 'Ирээдүйн огноотой', 'dq.future.w': 'Шинжилгээний огноо өнөөдрөөс хойш байна.',
+      'dq.empty': 'Хоосон бүртгэл', 'dq.empty.w': 'Ямар ч шинжилгээний тоо бөглөөгүй.',
+      'dq.noName': 'Хүнгүй бүртгэл', 'dq.noName.w': 'Бүртгэсэн хүнийг бөглөөгүй.',
+      'dq.stale': 'Зогссон шинжилгээ', 'dq.stale.w': 'Үлдэгдэлтэй атлаа сүүлийн 30 хоногт хийгдээгүй шинжилгээ.',
+      'exp.title': 'Тайлан татах', 'exp.fmt': 'Хэлбэр', 'exp.scope': 'Хамрах хүрээ: {0} – {1} · {2} цооног · {3} бүртгэл',
+      'exp.pdfD': 'Гүйцэтгэл, график, цооног бүрийн хүснэгт', 'exp.xlsxD': 'Гүйцэтгэл, цооног × шинжилгээ, бүх бүртгэл', 'exp.csvD': 'Өдөр тутмын бүртгэл мөрөөр',
+      'exp.go': 'Татах', 'exp.busy': 'Бэлтгэж байна…', 'exp.done': 'Татаж авлаа ✓', 'exp.err': 'Алдаа: {0}',
+      'rep.title': 'Лабораторийн шинжилгээний гүйцэтгэлийн тайлан', 'rep.period': 'Хугацаа', 'rep.made': 'Бэлтгэсэн', 'rep.by': 'Бэлтгэсэн хүн', 'rep.sum': 'Хураангуй',
+      'rep.tProg': 'Шинжилгээ бүрийн гүйцэтгэл', 'rep.tMatrix': 'Цооног × шинжилгээ (хийсэн / захиалсан)', 'rep.tDays': 'Өдөр тутмын бүртгэл', 'rep.tDq': 'Өгөгдлийн чанар', 'rep.xMain': 'Хураангуй',
+      'rep.cDaily': 'Зураг 1. Өдөр бүр хийсэн шинжилгээ', 'rep.cProg': 'Зураг 2. Ажлын захиалгын гүйцэтгэл', 'rep.more': 'Эхний мөрүүдийг харууллаа, бүтэн жагсаалт: {0} мөр — Excel-ээс үзнэ үү',
+      'signin.h': 'Нэвтрэх шаардлагатай', 'signin.btn': 'Нэвтрэх',
+      'err.lib': 'Шаардлагатай сан ачаалагдсангүй. Холболтоо шалгаад дахин ачаална уу.', 'err.load': 'Өгөгдөл ачаалж чадсангүй: {0}', 'err.signin': 'Нэвтэрч чадсангүй: {0}',
+      'all': 'Бүгд', 'none': '–', 'type.WTSBH': 'WTSBH', 'type.OBH': 'OBH', 'type.lab': 'Лабын нэмэлт'
+    },
+    en: {
+      docTitle: 'Lab progress · RegaPro', crumb: 'ETT Geotech', title: 'Lab progress',
+      asof: 'Latest entry: {0} · {1} holes · work order {2} samples', updated: 'Updated {0}', refresh: 'Refresh', signout: 'Sign out',
+      'exp.btn': 'Download report', cancel: 'Cancel', filters: 'Filters', clear: 'Clear', loading: 'Loading data…', noData: 'No entries in the selected period',
+      'tab.overview': 'Overview', 'tab.holes': 'By hole', 'tab.days': 'Daily entries', 'tab.dq': 'Data quality',
+      'f.period': 'Period', 'f.from': 'From', 'f.to': 'To', 'f.hole': 'Hole', 'f.periodNote': 'The period affects daily counts. Work order progress is always the overall total.',
+      'p.30': '30 days', 'p.90': '90 days', 'p.year': 'This year', 'p.all': 'All',
+      'b.day': 'Day', 'b.week': 'Week',
+      't.prep': 'Sample prep', 't.mc': 'Moisture', 't.dens': 'Density', 't.sg': 'Specific gravity', 't.bts': 'Tensile (BTS)', 't.ucs': 'Uniaxial (UCS)', 't.tri': 'Triaxial', 't.dsh': 'Direct shear', 't.slk': 'Slake durability', 't.msn': 'Moisture sensitivity',
+      'ts.prep': 'Prep', 'ts.mc': 'Moist', 'ts.dens': 'Density', 'ts.sg': 'SG', 'ts.bts': 'BTS', 'ts.ucs': 'UCS', 'ts.tri': 'Triaxial', 'ts.dsh': 'Shear', 'ts.slk': 'Slake', 'ts.msn': 'Moist sens',
+      'fam.prep': 'Sample prep', 'fam.phys': 'Physical (moisture, density, SG)', 'fam.str': 'Strength (BTS, UCS, triaxial, shear)', 'fam.dur': 'Durability (slake, moisture sens.)',
+      'u.n': '', 'u.d': 'days', 'u.w': 'week',
+      'k.total': 'Tests done', 'k.totalSub': '{0} entries · {1} days', 'k.week': 'Last 7 days', 'k.weekSub': 'previous 7 days {0}',
+      'k.prog': 'Work order', 'k.progSub': '{0} / {1} tests done', 'k.left': 'Remaining', 'k.leftSub': 'most: {0}',
+      'k.last': 'Latest entry', 'k.lastSub': '{0} · {1}',
+      'c.prog': 'Work order progress', 'c.progSub': 'done / ordered · remaining · finish date at the last 4 weeks’ pace',
+      'c.daily': 'Tests done per day', 'c.latest': 'Latest entries', 'c.matrix': 'Hole × test', 'c.matrixSub': 'done / ordered · click a row to open the hole',
+      'tc.left': '{0} left', 'tc.done': 'Complete', 'tc.pace': '≈ {0} / week · finish ≈ {1}', 'tc.stale': 'Not done in the last {0} days', 'tc.noPlan': 'Not ordered', 'tc.over': '{0} over the order',
+      'tc.tip': 'Click to show only this test', 'tc.period': 'In the period: {0}',
+      'm.total': 'Total', 'm.noPlan': 'no order', 'm.lab': 'lab extra',
+      'col.hole': 'Hole', 'col.prog': 'Progress', 'col.last': 'Last', 'col.date': 'Date', 'col.name': 'Person', 'col.note': 'Note', 'col.sum': 'Total', 'col.test': 'Test',
+      'col.done': 'Done', 'col.plan': 'Ordered', 'col.left': 'Left', 'col.pct': '%', 'col.pace': 'Per week', 'col.eta': 'Finish ≈', 'col.value': 'Value', 'col.period': 'Period',
+      'h.search': 'Find hole', 'h.count': '{0} holes', 'h.pick': 'Pick a hole from the list', 'h.sum': '{0} – {1} · {2} entries · {3} tests', 'h.entries': 'Entries', 'h.samples': '{0} samples in the order',
+      'h.noOrder': 'This hole is not in the work order (extra lab tests)', 'h.timeline': 'Tests done by date',
+      'd.search': 'Search date, hole, person, note', 'd.count': '{0} entries · {1} tests',
+      'sev.critical': 'Critical', 'sev.serious': 'Serious', 'sev.warning': 'Warning', 'sev.info': 'Info',
+      'dq.total': 'Total issues', 'dq.ok': 'No issues found',
+      'dq.over': 'More done than ordered', 'dq.over.w': 'The total done for the hole and test exceeds the work order. The entry may be wrong or the order incomplete.',
+      'dq.dup': 'Duplicate entry', 'dq.dup.w': 'Same date, hole and counts entered again — inflates the totals.',
+      'dq.noOrder': 'Hole not in the work order', 'dq.noOrder.w': 'Tests entered for a hole that is not in the work order (extra lab work or a name error).',
+      'dq.future': 'Date in the future', 'dq.future.w': 'Testing date is after today.',
+      'dq.empty': 'Empty entry', 'dq.empty.w': 'No test count entered.',
+      'dq.noName': 'Entry without person', 'dq.noName.w': 'The person who entered it is missing.',
+      'dq.stale': 'Stalled test', 'dq.stale.w': 'Remaining work but nothing done in the last 30 days.',
+      'exp.title': 'Download report', 'exp.fmt': 'Format', 'exp.scope': 'Scope: {0} – {1} · {2} holes · {3} entries',
+      'exp.pdfD': 'Progress, chart, per-hole table', 'exp.xlsxD': 'Progress, hole × test, every entry', 'exp.csvD': 'One row per daily entry',
+      'exp.go': 'Download', 'exp.busy': 'Preparing…', 'exp.done': 'Downloaded ✓', 'exp.err': 'Error: {0}',
+      'rep.title': 'Laboratory testing progress report', 'rep.period': 'Period', 'rep.made': 'Prepared', 'rep.by': 'Prepared by', 'rep.sum': 'Summary',
+      'rep.tProg': 'Progress per test', 'rep.tMatrix': 'Hole × test (done / ordered)', 'rep.tDays': 'Daily entries', 'rep.tDq': 'Data quality', 'rep.xMain': 'Summary',
+      'rep.cDaily': 'Figure 1. Tests done per day', 'rep.cProg': 'Figure 2. Work order progress', 'rep.more': 'First rows shown; full list of {0} rows is in the Excel file',
+      'signin.h': 'Sign-in required', 'signin.btn': 'Sign in',
+      'err.lib': 'A required library did not load. Check the connection and reload.', 'err.load': 'Could not load the data: {0}', 'err.signin': 'Sign-in failed: {0}',
+      'all': 'All', 'none': '–', 'type.WTSBH': 'WTSBH', 'type.OBH': 'OBH', 'type.lab': 'Lab extra'
+    }
+  };
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem('dr_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('dr_' + k, JSON.stringify(v)); } catch (e) { /* хаалттай */ } }
+  };
+  let LANG = store.get('lang', 'mn') === 'en' ? 'en' : 'mn';
+  function t(k, ...a) {
+    const L = I18N[LANG], v = (k in L) ? L[k] : (k in I18N.mn ? I18N.mn[k] : k);
+    return typeof v === 'string' ? v.replace(/\{(\d)\}/g, (m, i) => (a[i] != null ? a[i] : '')) : v;
+  }
+
+  /* ---------------- Туслах ---------------- */
+  const fmt = (v, d = 1) => (v == null || !isFinite(v)) ? '–' : Number(v).toLocaleString('en-US', { maximumFractionDigits: d });
+  const fmtI = (v) => fmt(v, 0);
+  const pctN = (a, b) => (b ? (a >= b ? 100 : Math.min(99, Math.floor(a / b * 100))) : null);   // бүрэн биш бол 100% гэж харуулахгүй
+  const pctF = (a, b) => { const p = pctN(a, b); return p == null ? '–' : p + '%'; };
+  const ubIso = (ms) => new Date(ms + CONFIG.tzOffsetH * 3600e3).toISOString().slice(0, 16);
+  const ubDate = (ms) => ubIso(ms).slice(0, 10);
+  const ubNow = () => ubIso(Date.now()).slice(11, 16);
+  const toMs = (s) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10));
+  const addDays = (s, n) => new Date(toMs(s) + n * DAY).toISOString().slice(0, 10);
+  const dayDiff = (a, b) => Math.round((toMs(b) - toMs(a)) / DAY);
+  const weekStart = (s) => addDays(s, -((new Date(toMs(s)).getUTCDay() + 6) % 7));
+  const nextMonth = (s) => { let y = +s.slice(0, 4), m = +s.slice(5, 7) + 1; if (m > 12) { m = 1; y++; } return y + '-' + String(m).padStart(2, '0') + '-01'; };
+  const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function fmtDate(s, style) {
+    if (!s) return '–';
+    const y = s.slice(0, 4), m = +s.slice(5, 7), d = +s.slice(8, 10);
+    if (LANG === 'en') return style === 'short' ? d + ' ' + MONTHS_EN[m - 1] : d + ' ' + MONTHS_EN[m - 1] + ' ' + y;
+    return style === 'short' ? s.slice(5, 10) : s.slice(0, 10);
+  }
+  function el(tag, attrs, parent, text) {
+    const e = document.createElement(tag);
+    if (attrs) for (const k in attrs) { if (attrs[k] == null) continue; if (k === 'class') e.className = attrs[k]; else if (k === 'style') e.style.cssText = attrs[k]; else e.setAttribute(k, attrs[k]); }
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function S(tag, attrs, parent, text) {
+    const e = document.createElementNS(NS, tag);
+    if (attrs) for (const k in attrs) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function nice(lo, hi, n) {
+    n = n || 5; if (hi - lo < 1e-9) { hi = lo + 1; }
+    const raw = (hi - lo) / n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
+    const step = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
+    const a = Math.floor(lo / step + 1e-9) * step, b = Math.ceil(hi / step - 1e-9) * step, ticks = [];
+    for (let v = a; v <= b + 1e-9; v += step) ticks.push(+v.toFixed(6));
+    return { lo: a, hi: b, ticks, step };
+  }
+  function colPath(x, y, w, h, r) { if (h <= 0) return ''; r = Math.min(r, h, w / 2); return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`; }
+  const num = (v) => (v == null || v === '' || !isFinite(+v)) ? null : +v;
+  const uniq = (a) => [...new Set(a)];
+  const sumT = (o) => TK.reduce((a, k) => a + (o[k] || 0), 0);
+  const zero = () => Object.fromEntries(TK.map((k) => [k, 0]));
+  const tip = () => $('tip');
+  function tipShow(x, y, build) {
+    const T = tip(); T.innerHTML = ''; build(T); T.style.display = 'block';
+    const pad = 14, w = T.offsetWidth, h = T.offsetHeight;
+    let left = x + pad, top = y + pad;
+    if (left + w > innerWidth - 8) left = x - w - pad;
+    if (top + h > innerHeight - 8) top = y - h - pad;
+    T.style.left = Math.max(4, left) + 'px'; T.style.top = Math.max(4, top) + 'px';
+  }
+  function tipHide() { tip().style.display = 'none'; }
+  function tipHead(T, text) { el('div', { class: 'th' }, T, text); }
+  function tipRow(T, color, value, label) { const r = el('div', { class: 'tr' }, T); const k = el('span', { class: 'k box' }, r); k.style.background = color || 'transparent'; el('b', null, r, value); el('span', null, r, label); }
+  function tipSep(T) { el('div', { class: 'sepl' }, T); }
+  function bindTip(node, build) {
+    node.addEventListener('pointermove', (e) => tipShow(e.clientX, e.clientY, build));
+    node.addEventListener('pointerleave', tipHide);
+    node.addEventListener('focus', () => { const b = node.getBoundingClientRect(); tipShow(b.right, b.top, build); });
+    node.addEventListener('blur', tipHide);
+  }
+  const LAB_ONLY = new Set((window.ETT_LAB_ONLY_HOLES || []).map((x) => String(x).trim().toUpperCase().replace(/-/g, '_')));
+  const normHole = (s) => String(s || '').trim().replace(/\s+/g, ' ');
+  const typeOf = (h) => { const m = /^(WTSBH|OBH)_/i.exec(h || ''); return m && !LAB_ONLY.has(h.toUpperCase()) ? m[1].toUpperCase() : 'lab'; };
+  const TYPES = ['WTSBH', 'OBH', 'lab'];
+
+  /* ---------------- Төлөв ---------------- */
+  let API = null, USER = '', ROWS = [], PLAN = new Map(), SAMPLES = new Map(), HOLES = [], DONE = new Map(), LASTD = new Map(), DATA_MIN = null, DATA_MAX = null, LAST = 0;
+  let FROWS = [], FHOLES = [];
+  const F = { preset: 'all', from: null, to: null, exHole: new Set(), test: null };
+  let TAB = 'overview', SELH = null, BIN = store.get('lp_bin', 'auto');
+  const SS = { hq: '', dq: '' };
+
+  /* ---------------- Өгөгдөл ---------------- */
+  // Ажлын захиалга: дээж бүрт тухайн шинжилгээний талбар хоосон биш бол захиалсан гэж тооцно
+  const ordered = (v) => v != null && String(v).trim() !== '' && String(v).trim() !== '0';
+  function ingest(drRows, woRows) {
+    PLAN = new Map(); SAMPLES = new Map();
+    woRows.forEach((r) => {
+      const a = r.attributes || r, h = normHole(a.Hole_ID); if (!h) return;
+      if (!PLAN.has(h)) { PLAN.set(h, zero()); SAMPLES.set(h, 0); }
+      const p = PLAN.get(h); SAMPLES.set(h, SAMPLES.get(h) + 1);
+      TESTS.forEach((x) => { if (ordered(a[x.wo])) p[x.k]++; });
+    });
+    ROWS = drRows.map((r) => {
+      const a = r.attributes || r;
+      let date = a.Testing_Date; if (typeof date === 'number') date = ubDate(date); date = date ? String(date).slice(0, 10) : null;
+      const c = {}; TESTS.forEach((x) => { const v = num(a[x.dr]); c[x.k] = v != null && v > 0 ? v : 0; });
+      const note = String(a['Note__Нэмэлт_тэмдэглэгээ_'] || a.Note || '').trim();
+      return { oid: a.FID != null ? a.FID : a.OBJECTID, date, hole: normHole(a.DRILLHOLE_ID) || '?', name: String(a.Name || '').trim(), c, n: sumT(c), note };
+    }).filter((r) => r.date).sort((a, b) => a.date.localeCompare(b.date) || a.oid - b.oid);
+    // давхардал: ижил огноо, цооног, тоо
+    const seen = new Map();
+    ROWS.forEach((r) => { const k = r.date + '|' + r.hole + '|' + TK.map((x) => r.c[x]).join(','); r.dup = seen.has(k) && r.n > 0 ? seen.get(k) : null; if (!seen.has(k)) seen.set(k, r); });
+    // Цооног бүрийн нийт хийсэн (бүх хугацаа)
+    DONE = new Map(); LASTD = new Map();
+    ROWS.forEach((r) => { if (!DONE.has(r.hole)) DONE.set(r.hole, zero()); const d = DONE.get(r.hole); TK.forEach((k) => { d[k] += r.c[k]; if (r.c[k]) { const lk = r.hole + '|' + k; if (!LASTD.has(lk) || LASTD.get(lk) < r.date) LASTD.set(lk, r.date); } }); });
+    HOLES = uniq([...PLAN.keys(), ...DONE.keys()]).sort((a, b) => TYPES.indexOf(typeOf(a)) - TYPES.indexOf(typeOf(b)) || a.localeCompare(b));
+    DATA_MIN = ROWS.length ? ROWS[0].date : null; DATA_MAX = ROWS.length ? ROWS[ROWS.length - 1].date : null;
+    const today = ubDate(Date.now()); if (!DATA_MAX || DATA_MAX < today) DATA_MAX = today;
+    LAST = Date.now(); DQ_CACHE = null;
+  }
+  async function queryAll(url, oidField) {
+    let off = 0, all = [];
+    for (let guard = 0; guard < 60; guard++) {
+      const d = await API.query(url, { where: '1=1', outFields: '*', orderByFields: oidField, resultOffset: off, resultRecordCount: 2000, returnGeometry: false });
+      if (d.error) throw new Error(d.error.message || 'query');
+      const feats = d.features || []; all = all.concat(feats);
+      if (!d.exceededTransferLimit || !feats.length) break;
+      off += feats.length;
+    }
+    return all;
+  }
+  async function loadData(isRefresh) {
+    const main = $('main'); if (isRefresh) main.classList.add('busy');
+    $('refreshBtn').disabled = true;
+    try {
+      const [dr, wo] = await Promise.all([queryAll(CONFIG.daily, 'FID'), queryAll(CONFIG.order, 'ObjectId')]);
+      ingest(dr, wo);
+      if (!F.from || F.preset !== 'custom') setPreset(F.preset === 'custom' ? 'all' : F.preset);
+      showError(''); $('loading').style.display = 'none';
+      renderFilters(); update(); deepGo();
+      if (ADMIN && WANT_DQ) setTab('dq', true);
+    } catch (e) { showError(t('err.load', (e && e.message) || e)); }
+    finally { main.classList.remove('busy'); $('refreshBtn').disabled = false; }
+  }
+  function showError(msg) { const b = $('errbox'); b.textContent = msg || ''; b.style.display = msg ? 'block' : 'none'; if (msg) $('loading').style.display = 'none'; }
+
+  /* ---------------- Тооцоо ---------------- */
+  // Шинжилгээ бүрийн гүйцэтгэл (сонгосон цооногуудаар, бүх хугацаа), хурд, дуусах огноо
+  function progress(holes) {
+    const end = ubDate(Date.now()), p0 = addDays(end, -(CONFIG.paceDays - 1));
+    const hs = new Set(holes);
+    return TESTS.map((x) => {
+      let plan = 0, done = 0, doneP = 0, over = 0, last = null, recent = 0;
+      holes.forEach((h) => { const p = PLAN.get(h), d = DONE.get(h); const pv = p ? p[x.k] : 0, dv = d ? d[x.k] : 0; if (pv) { plan += pv; done += Math.min(dv, pv); doneP += dv; if (dv > pv) over += dv - pv; } const l = LASTD.get(h + '|' + x.k); if (l && (!last || l > last)) last = l; });
+      ROWS.forEach((r) => { if (hs.has(r.hole) && !r.dup && r.date >= p0 && r.date <= end && PLAN.has(r.hole)) recent += r.c[x.k]; });
+      const left = Math.max(0, plan - done), perWeek = recent / (CONFIG.paceDays / 7);
+      const eta = left > 0 && perWeek > 0 ? addDays(end, Math.ceil(left / perWeek * 7)) : null;
+      const stale = left > 0 && (!last || dayDiff(last, end) > CONFIG.staleDays);
+      const inPeriod = FROWS.filter((r) => hs.has(r.hole) && !r.dup).reduce((a, r) => a + r.c[x.k], 0);
+      return { k: x.k, fam: x.fam, plan, done, over, left, perWeek, eta, last, stale, inPeriod, extra: holes.filter((h) => !PLAN.has(h)).reduce((a, h) => a + ((DONE.get(h) || {})[x.k] || 0), 0) };
+    });
+  }
+  function holeRow(h) {
+    const p = PLAN.get(h) || null, d = DONE.get(h) || zero(), rows = ROWS.filter((r) => r.hole === h && !r.dup);
+    const pl = p ? sumT(p) : 0, dn = p ? TK.reduce((a, k) => a + Math.min(d[k], p[k]), 0) : sumT(d);
+    return { id: h, type: typeOf(h), plan: p, done: d, pl, dn, rows, first: rows.length ? rows[0].date : null, last: rows.length ? rows[rows.length - 1].date : null, samples: SAMPLES.get(h) || 0 };
+  }
+
+  /* ---------------- Шүүлтүүр ---------------- */
+  function setPreset(p) {
+    F.preset = p;
+    const end = DATA_MAX || ubDate(Date.now());
+    if (p === 'all') { F.from = DATA_MIN || end; F.to = end; }
+    else if (p === 'year') { F.from = end.slice(0, 4) + '-01-01'; F.to = end; }
+    else { F.from = addDays(end, -(+p - 1)); F.to = end; }
+    if (DATA_MIN && F.from < DATA_MIN) F.from = DATA_MIN;
+  }
+  function compute() {
+    FHOLES = HOLES.filter((h) => !F.exHole.has(h));
+    const hs = new Set(FHOLES);
+    FROWS = ROWS.filter((r) => r.date >= F.from && r.date <= F.to && hs.has(r.hole));
+  }
+  function chkRow(box, label, count, checked, onChange, tag) {
+    const lab = el('label', { class: 'chk' }, box);
+    const cb = el('input', { type: 'checkbox' }, lab); cb.checked = checked;
+    cb.addEventListener('change', () => onChange(cb.checked));
+    const sp = el('span', null, lab, label); if (tag) el('span', { class: 'tag' }, sp, tag);
+    el('span', { class: 'meta' }, lab, count);
+  }
+  function renderFilters() {
+    document.querySelectorAll('#presets button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.days === F.preset)));
+    $('dFrom').value = F.from || ''; $('dTo').value = F.to || '';
+    $('dFrom').min = $('dTo').min = DATA_MIN || ''; $('dFrom').max = $('dTo').max = DATA_MAX || '';
+    const hl = $('holeList'); hl.innerHTML = '';
+    HOLES.forEach((h) => { const r = holeRow(h); chkRow(hl, h, r.pl ? pctF(r.dn, r.pl) : fmtI(r.dn), !F.exHole.has(h), (on) => { if (on) F.exHole.delete(h); else F.exHole.add(h); update(); }, r.type === 'lab' ? t('m.lab') : null); });
+  }
+  function update() {
+    compute();
+    document.querySelectorAll('#presets button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.days === F.preset)));
+    $('dFrom').value = F.from || ''; $('dTo').value = F.to || '';
+    const lr = ROWS[ROWS.length - 1], ns = [...SAMPLES.values()].reduce((a, b) => a + b, 0);
+    $('asof').textContent = lr ? t('asof', fmtDate(lr.date), fmtI(HOLES.length), fmtI(ns)) : '';
+    $('updated').textContent = LAST ? t('updated', ubNow()) : '';
+    renderTab();
+  }
+
+  /* ---------------- Табууд ---------------- */
+  const TABS = ['overview', 'holes', 'days', 'dq'];
+  let ADMIN = false, WANT_DQ = false;
+  function setAdmin(v) {
+    ADMIN = !!v; document.body.classList.toggle('is-admin', ADMIN);
+    if (ADMIN && WANT_DQ && ROWS.length) { setTab('dq'); return; }
+    if (!ADMIN && TAB === 'dq') setTab('overview');
+    DQ_CACHE = null; if (ROWS.length) renderTab();
+  }
+  function setTab(name, noHash) {
+    if (!TABS.includes(name)) name = 'overview';
+    if (name === 'dq' && !ADMIN) { WANT_DQ = true; name = 'overview'; noHash = true; } else WANT_DQ = false;
+    TAB = name;
+    document.querySelectorAll('.tabs [role=tab]').forEach((b) => b.setAttribute('aria-selected', String(b.id === 't-' + name)));
+    document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('on', p.id === 'p-' + name));
+    if (!noHash) history.replaceState(null, '', '#' + name);
+    tipHide(); renderTab();
+  }
+  function renderTab() {
+    if (!ROWS.length && !PLAN.size) return;
+    if (TAB === 'overview') renderOverview();
+    else if (TAB === 'holes') renderHoles();
+    else if (TAB === 'days') renderDays();
+    else if (TAB === 'dq') renderDQ();
+  }
+  function openHole(id) { SELH = id; if (F.exHole.has(id)) { F.exHole.delete(id); renderFilters(); compute(); } setTab('holes'); }
+  function deepGo() { const d = window.ETT && window.ETT.takeDeepLink && window.ETT.takeDeepLink(); if (d && d.hole && HOLES.includes(d.hole)) openHole(d.hole); }
+
+  /* ---------------- Графикууд ---------------- */
+  const tx = (svg, x, y, s, o) => S('text', Object.assign({ x, y, 'font-size': 11, fill: '#5b6670', 'font-family': FONT_SVG }, o || {}), svg, s);
+  const head = (svg, W, H, o) => { S('rect', { x: 0, y: 0, width: W, height: H, fill: '#fff' }, svg); tx(svg, 16, 24, o.title, { 'font-size': 15, 'font-weight': 700, fill: '#0c2839' }); if (o.sub) tx(svg, W - 16, 24, o.sub, { 'text-anchor': 'end' }); };
+  // Гүйцэтгэлийн цагираг
+  function ring(p, size, color) {
+    const r = size / 2 - 5, c = 2 * Math.PI * r, svg = S('svg', { viewBox: `0 0 ${size} ${size}`, width: size, height: size, 'aria-hidden': 'true' });
+    S('circle', { cx: size / 2, cy: size / 2, r, fill: 'none', stroke: '#eef1f4', 'stroke-width': 7 }, svg);
+    if (p != null && p > 0) S('circle', { cx: size / 2, cy: size / 2, r, fill: 'none', stroke: color, 'stroke-width': 7, 'stroke-linecap': p >= 100 ? 'butt' : 'round', 'stroke-dasharray': (c * Math.min(1, p / 100)).toFixed(1) + ' ' + c.toFixed(1), transform: `rotate(-90 ${size / 2} ${size / 2})` }, svg);
+    tx(svg, size / 2, size / 2 + 4.5, p == null ? '–' : p + '%', { 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#191919' });
+    return svg;
+  }
+  // Өдөр / 7 хоног бүрийн хийсэн шинжилгээ: бүлгээр давхарласан багана
+  function binOf(from, to) { return BIN === 'auto' ? (dayDiff(from, to) > 120 ? 'week' : 'day') : BIN; }
+  function dailyChart(rows, o) {
+    const W = o.W, exp = !!o.exp, H = o.H || 300, m = { l: 44, r: 12, t: exp ? 52 : 14, b: 34 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
+    const bin = o.bin, keyOf = (d) => (bin === 'week' ? weekStart(d) : d);
+    const a = keyOf(o.from), b = keyOf(o.to), step = bin === 'week' ? 7 : 1, n = Math.max(1, dayDiff(a, b) / step + 1);
+    const by = new Map(); rows.forEach((r) => { if (r.dup) return; const k = keyOf(r.date); if (!by.has(k)) by.set(k, { c: zero(), rows: [] }); const x = by.get(k); TK.forEach((t2) => { x.c[t2] += r.c[t2]; }); x.rows.push(r); });
+    const keys = F.test ? [F.test] : TK;
+    const famSum = (c) => { const o2 = {}; FAMS.forEach((f) => { o2[f] = 0; }); keys.forEach((k) => { o2[famOf(k)] += c[k]; }); return o2; };
+    const mx = Math.max(1, ...[...by.values()].map((v) => keys.reduce((s, k) => s + v.c[k], 0))), ny = nice(0, mx, 4);
+    const x = (k) => m.l + (dayDiff(a, k) / step + 0.5) / n * pw, bw = Math.max(1.5, Math.min(26, pw / n - (n > 60 ? 1 : 3))), y = (v) => m.t + ph - v / ny.hi * ph;
+    const svg = S('svg', { xmlns: NS, viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': o.title || t('c.daily') });
+    if (exp) head(svg, W, H, o);
+    ny.ticks.forEach((v) => { S('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v === 0 ? '#c2c2c2' : '#ececec', 'shape-rendering': 'crispEdges' }, svg); tx(svg, m.l - 6, y(v) + 4, fmtI(v), { 'text-anchor': 'end' }); });
+    let mo = a.slice(0, 7) + '-01'; if (mo < a) mo = nextMonth(mo); let lastX = -1e9;
+    for (let g = 0; g < 40 && mo <= b; g++, mo = nextMonth(mo)) { const xx = x(mo); if (xx - lastX > 44) { tx(svg, xx, H - 12, LANG === 'en' ? MONTHS_EN[+mo.slice(5, 7) - 1] : mo.slice(0, 7), { 'font-size': 10.5 }); lastX = xx; } S('line', { x1: xx, x2: xx, y1: m.t + ph, y2: m.t + ph + 5, stroke: '#c2c2c2' }, svg); }
+    [...by.entries()].forEach(([k, v]) => {
+      const fs = famSum(v.c), tot = FAMS.reduce((s, f) => s + fs[f], 0); if (!tot) return;
+      const g = S('g', { tabindex: exp ? null : 0 }, svg); let acc = 0;
+      FAMS.forEach((f) => { if (!fs[f]) return; const y0 = y(acc + fs[f]), y1 = y(acc); S('rect', { x: x(k) - bw / 2, y: y0, width: bw, height: Math.max(0.8, y1 - y0 - (acc ? 1 : 0)), fill: FAM_C[f] }, g); acc += fs[f]; });
+      if (!exp) {
+        S('rect', { x: x(k) - Math.max(bw, 6) / 2, y: m.t, width: Math.max(bw, 6), height: ph, fill: 'transparent' }, g);
+        bindTip(g, (T) => { tipHead(T, (bin === 'week' ? fmtDate(k) + ' – ' + fmtDate(addDays(k, 6)) : fmtDate(k)) + ' · ' + fmtI(tot)); keys.forEach((tk) => { if (v.c[tk]) tipRow(T, FAM_C[famOf(tk)], fmtI(v.c[tk]), t('t.' + tk)); }); tipSep(T); el('div', { style: 'font-size:11.5px' }, T, uniq(v.rows.map((r) => r.hole)).join(', ')); });
+      }
+    });
+    if (exp) { let lx = m.l; FAMS.forEach((f) => { S('rect', { x: lx, y: 34, width: 11, height: 11, rx: 2, fill: FAM_C[f] }, svg); const l = t('fam.' + f).split(' (')[0]; tx(svg, lx + 15, 44, l, { fill: '#191919' }); lx += 30 + l.length * 6.6; }); }
+    return svg;
+  }
+  // Тайланд: шинжилгээ бүрийн гүйцэтгэлийн хэвтээ багана
+  function progChart(P, o) {
+    const W = o.W, rowH = 30, lw = 190, rw = 150, top = 52, H = top + P.length * rowH + 14, pw = W - lw - rw;
+    const svg = S('svg', { xmlns: NS, viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': o.title });
+    head(svg, W, H, o);
+    P.forEach((p, i) => {
+      const yy = top + i * rowH, pc = pctN(p.done, p.plan) || 0;
+      tx(svg, lw - 10, yy + 19, t('t.' + p.k), { 'text-anchor': 'end', fill: '#191919', 'font-size': 12.5 });
+      S('rect', { x: lw, y: yy + 7, width: pw, height: 16, rx: 8, fill: '#eef1f4' }, svg);
+      if (pc > 0) S('rect', { x: lw, y: yy + 7, width: Math.max(8, pw * pc / 100), height: 16, rx: 8, fill: FAM_C[p.fam] }, svg);
+      tx(svg, lw + pw + 10, yy + 19, fmtI(p.done) + ' / ' + fmtI(p.plan) + '  ·  ' + pctF(p.done, p.plan), { fill: '#191919', 'font-size': 12, 'font-weight': 600 });
+    });
+    return svg;
+  }
+
+  /* ---------------- 1. Тойм ---------------- */
+  function kpi(box, label, value, unit, lines, cls) {
+    const c = el('div', { class: 'card kpi' + (cls ? ' ' + cls : '') }, box);
+    el('div', { class: 'lbl' }, c, label);
+    const v = el('div', { class: 'val' }, c, value); if (unit) el('small', null, v, unit);
+    (lines || []).forEach((l) => { if (l instanceof Node) { const d = el('div', { class: 'sub2' }, c); d.appendChild(l); } else el('div', { class: 'sub2' }, c, l); });
+    return c;
+  }
+  function renderOverview() {
+    const box = $('kpis'); box.innerHTML = '';
+    const P = progress(FHOLES), rows = FROWS.filter((r) => !r.dup);
+    const keys = F.test ? [F.test] : TK, sumK = (rs) => rs.reduce((a, r) => a + keys.reduce((s, k) => s + r.c[k], 0), 0);
+    const end = ubDate(Date.now()), w1 = sumK(ROWS.filter((r) => !r.dup && FHOLES.includes(r.hole) && r.date > addDays(end, -7))), w0 = sumK(ROWS.filter((r) => !r.dup && FHOLES.includes(r.hole) && r.date > addDays(end, -14) && r.date <= addDays(end, -7)));
+    const pl = P.filter((p) => keys.includes(p.k)).reduce((a, p) => a + p.plan, 0), dn = P.filter((p) => keys.includes(p.k)).reduce((a, p) => a + p.done, 0);
+    const lr = FROWS[FROWS.length - 1];
+    kpi(box, t('k.total') + (F.test ? ' · ' + t('ts.' + F.test) : ''), fmtI(sumK(rows)), '', [t('k.totalSub', fmtI(rows.length), fmtI(uniq(rows.map((r) => r.date)).length))]);
+    const wl = el('span'); const d = w1 - w0; if (w0 || w1) { const s = el('span', { class: d >= 0 ? 'up' : 'dn' }, wl, (d >= 0 ? '▲ ' : '▼ ') + fmtI(Math.abs(d))); s.setAttribute('aria-label', d >= 0 ? '+' : '−'); wl.appendChild(document.createTextNode(' · ' + t('k.weekSub', fmtI(w0)))); }
+    kpi(box, t('k.week'), fmtI(w1), '', [wl]);
+    kpi(box, t('k.prog'), pctF(dn, pl), '', [t('k.progSub', fmtI(dn), fmtI(pl))], 'hero');
+    const big = P.filter((p) => keys.includes(p.k)).sort((a, b) => b.left - a.left)[0];
+    kpi(box, t('k.left'), fmtI(pl - dn), '', big && big.left ? [t('k.leftSub', t('t.' + big.k) + ' ' + fmtI(big.left))] : []);
+    kpi(box, t('k.last'), lr ? fmtDate(lr.date, 'short') : '–', '', lr ? [lr.date.slice(0, 4) + ' · ' + t('k.lastSub', lr.hole, lr.name || '–')] : []);
+    renderTestGrid(P);
+    renderDaily(rows);
+    renderLatest();
+    renderMatrix();
+  }
+  function renderTestGrid(P) {
+    const g = $('testGrid'); g.innerHTML = '';
+    P.forEach((p) => {
+      const b = el('button', { type: 'button', class: 'tc', 'aria-pressed': String(F.test === p.k), title: t('tc.tip') }, g);
+      const pc = pctN(p.done, p.plan);
+      b.appendChild(ring(pc, 62, pc >= 100 ? DONE_C : FAM_C[p.fam]));
+      const tb = el('div', null, b);
+      const nm = el('div', { class: 'tn' }, tb); el('span', { class: 'fam', style: 'background:' + FAM_C[p.fam] }, nm); nm.appendChild(document.createTextNode(t('t.' + p.k)));
+      const v = el('div', { class: 'tv' }, tb, fmtI(p.done)); el('small', null, v, ' / ' + (p.plan ? fmtI(p.plan) : '–'));
+      if (!p.plan) el('div', { class: 'ts' }, tb, t('tc.noPlan'));
+      else if (!p.left) el('div', { class: 'ts' }, tb, t('tc.done'));
+      else {
+        el('div', { class: 'ts' }, tb, t('tc.left', fmtI(p.left)));
+        if (p.stale) el('div', { class: 'ts warn' }, tb, t('tc.stale', CONFIG.staleDays));
+        else if (p.eta) el('div', { class: 'ts' }, tb, t('tc.pace', fmtI(Math.round(p.perWeek)), fmtDate(p.eta)));
+      }
+      b.addEventListener('click', () => { F.test = F.test === p.k ? null : p.k; renderOverview(); });
+      bindTip(b, (T) => { tipHead(T, t('t.' + p.k)); tipRow(T, FAM_C[p.fam], fmtI(p.done) + ' / ' + fmtI(p.plan), t('col.done') + ' / ' + t('col.plan').toLowerCase()); tipRow(T, null, fmtI(p.inPeriod), t('tc.period', '').replace(/: $/, '')); if (p.over) tipRow(T, OVER_C, '+' + fmtI(p.over), t('dq.over')); if (p.extra) tipRow(T, null, fmtI(p.extra), t('m.noPlan')); if (p.last) tipRow(T, null, fmtDate(p.last), t('col.last').toLowerCase()); tipSep(T); el('div', { style: 'font-size:11.5px' }, T, t('tc.tip')); });
+    });
+  }
+  function renderDaily(rows) {
+    const lg = $('famLegend'); lg.innerHTML = '';
+    const keys = F.test ? [F.test] : TK, fams = uniq(keys.map(famOf));
+    fams.forEach((f) => { const s = el('span', { class: 'lgs' }, lg); el('i', { style: 'background:' + FAM_C[f] }, s); el('span', null, s, F.test ? t('t.' + F.test) : t('fam.' + f)); });
+    const bin = binOf(F.from, F.to);
+    document.querySelectorAll('#binSeg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.b === bin)));
+    $('dailySub').textContent = fmtDate(F.from) + ' – ' + fmtDate(F.to);
+    const c = $('dailyChart'); c.innerHTML = '';
+    if (!rows.length) { el('div', { class: 'empty' }, c, t('noData')); return; }
+    c.appendChild(dailyChart(rows, { W: Math.max(360, c.clientWidth || 700), from: F.from, to: F.to, bin }));
+  }
+  function chipsOf(box, c) { const ch = el('div', { class: 'chips' }, box); TK.forEach((k) => { if (!c[k]) return; const s = el('span', { class: 'chip' }, ch, t('ts.' + k)); el('b', null, s, fmtI(c[k])); }); }
+  function renderLatest() {
+    const box = $('latest'); box.innerHTML = '';
+    const rs = FROWS.filter((r) => !r.dup).slice(-6).reverse();
+    if (!rs.length) { el('div', { class: 'empty' }, box, t('noData')); return; }
+    rs.forEach((r) => {
+      const d = el('div', { class: 'li' }, box), h = el('div', { class: 'h1' }, d);
+      const b = el('button', { type: 'button', class: 'linkbtn' }, h); el('b', null, b, r.hole); b.addEventListener('click', () => openHole(r.hole));
+      el('span', null, h, fmtDate(r.date) + ' · ' + (r.name || '–') + ' · ' + fmtI(r.n));
+      chipsOf(d, r.c);
+      if (r.note) el('div', { class: 'note' }, d, r.note);
+    });
+  }
+  function cell(td, dn, pl) {
+    const c = el('div', { class: 'cell' }, td);
+    if (!pl && !dn) { c.classList.add('na'); el('span', null, c, '·'); return c; }
+    const pc = pl ? Math.min(100, dn / pl * 100) : 100;
+    el('i', { style: `width:${pc}%;background:${!pl ? '#dfe5ea' : dn >= pl ? '#bfe3cc' : PART_C}` }, c);
+    el('span', null, c, pl ? fmtI(dn) + '/' + fmtI(pl) : fmtI(dn));
+    if (pl && dn >= pl) c.classList.add('done'); if (pl && dn > pl) c.classList.add('over');
+    return c;
+  }
+  function renderMatrix() {
+    const box = $('matrix'); box.innerHTML = '';
+    const tb = el('table', { class: 'mx' }, box), thr = el('tr', null, el('thead', null, tb));
+    el('th', { scope: 'col' }, thr, t('col.hole')); TK.forEach((k) => el('th', { scope: 'col', title: t('t.' + k) }, thr, t('ts.' + k))); el('th', { scope: 'col' }, thr, t('col.prog'));
+    const body = el('tbody', null, tb), tot = { d: zero(), p: zero() };
+    FHOLES.forEach((h) => {
+      const r = holeRow(h), tr = el('tr', { tabindex: 0 }, body);
+      const th = el('td', { class: 'h' }, tr, h); if (r.type === 'lab' || !r.plan) el('span', { class: 'tag' }, th, r.plan ? t('m.lab') : t('m.noPlan'));
+      el('span', { class: 'sub' }, th, r.last ? fmtDate(r.last) : '–');
+      TK.forEach((k) => { const td = el('td', null, tr), pl = r.plan ? r.plan[k] : 0, dn = r.done[k]; const c = cell(td, dn, pl); if (r.plan) { tot.p[k] += pl; tot.d[k] += Math.min(dn, pl); } if (pl || dn) bindTip(c, (T) => { tipHead(T, h + ' · ' + t('t.' + k)); tipRow(T, FAM_C[famOf(k)], fmtI(dn) + (pl ? ' / ' + fmtI(pl) : ''), pl ? pctF(dn, pl) : t('m.noPlan')); if (pl && dn < pl) tipRow(T, null, fmtI(pl - dn), t('col.left').toLowerCase()); if (dn > pl && pl) tipRow(T, OVER_C, '+' + fmtI(dn - pl), t('dq.over')); const l = LASTD.get(h + '|' + k); if (l) tipRow(T, null, fmtDate(l), t('col.last').toLowerCase()); }); });
+      const pt = el('td', null, tr); if (r.pl) { const pb = el('div', { class: 'pbar', title: pctF(r.dn, r.pl) }, pt); el('i', { style: 'width:' + Math.min(100, r.dn / r.pl * 100) + '%' }, pb); el('div', { style: 'font-size:11.5px;color:var(--ink-2);margin-top:2px;text-align:right' }, pt, pctF(r.dn, r.pl)); }
+      tr.addEventListener('click', () => openHole(h)); tr.addEventListener('keydown', (e) => { if (e.key === 'Enter') openHole(h); });
+    });
+    const tf = el('tr', null, el('tfoot', null, tb)); el('td', null, tf, t('m.total'));
+    TK.forEach((k) => { const td = el('td', null, tf); cell(td, tot.d[k], tot.p[k]); });
+    const all = TK.reduce((a, k) => a + tot.p[k], 0), dn = TK.reduce((a, k) => a + tot.d[k], 0); el('td', { style: 'text-align:right' }, tf, pctF(dn, all));
+  }
+
+  /* ---------------- 2. Цооногоор ---------------- */
+  let HCUR = null;
+  function renderHoles() {
+    const q = SS.hq.trim().toLowerCase();
+    const rows = FHOLES.map(holeRow).filter((r) => !q || r.id.toLowerCase().includes(q));
+    $('holeSub').textContent = '· ' + t('h.count', fmtI(rows.length));
+    const wrap = $('holeTbl'); wrap.innerHTML = '';
+    if (!rows.length) { el('div', { class: 'empty' }, wrap, t('noData')); $('holePv').innerHTML = ''; HCUR = null; return; }
+    if (!SELH || !rows.some((r) => r.id === SELH)) SELH = rows[0].id;
+    HCUR = { rows };
+    const tb = el('table', { class: 'tbl htbl' }, wrap), thr = el('tr', null, el('thead', null, tb));
+    [['col.hole'], ['col.prog'], ['col.last', 'opt']].forEach(([k, c]) => el('th', { scope: 'col', class: c || null }, thr, t(k)));
+    const body = el('tbody', null, tb);
+    rows.forEach((r, i) => {
+      const tr = el('tr', { 'data-i': i, class: r.id === SELH ? 'sel' : null }, body);
+      const td = el('td', null, tr); el('b', null, td, r.id); if (!r.plan) el('span', { class: 'tag' }, td, t('m.noPlan')); else if (r.type === 'lab') el('span', { class: 'tag' }, td, t('m.lab'));
+      el('span', { class: 'sub' }, td, r.plan ? t('h.samples', fmtI(r.samples)) : fmtI(r.dn) + ' ' + t('u.n'));
+      const pt = el('td', null, tr); if (r.pl) { const pb = el('div', { class: 'pbar' }, pt); el('i', { style: 'width:' + Math.min(100, r.dn / r.pl * 100) + '%' }, pb); el('span', { class: 'sub' }, pt, fmtI(r.dn) + ' / ' + fmtI(r.pl) + ' · ' + pctF(r.dn, r.pl)); } else el('span', { class: 'sub' }, pt, '–');
+      el('td', { class: 'opt nw' }, tr, r.last ? fmtDate(r.last) : '–');
+    });
+    body.addEventListener('click', (e) => { const tr = e.target.closest('tr[data-i]'); if (!tr) return; selectHole(rows[+tr.dataset.i].id); });
+    renderHoleDetail(rows.find((r) => r.id === SELH));
+  }
+  function selectHole(id) {
+    if (!HCUR) return; SELH = id;
+    document.querySelectorAll('#holeTbl tbody tr').forEach((tr) => tr.classList.toggle('sel', HCUR.rows[+tr.dataset.i].id === id));
+    renderHoleDetail(HCUR.rows.find((r) => r.id === id));
+  }
+  function renderHoleDetail(r) {
+    const pv = $('holePv'); pv.innerHTML = ''; pv.classList.toggle('empty', !r);
+    if (!r) { pv.textContent = t('h.pick'); return; }
+    el('h3', null, pv, r.id);
+    const sub = el('div', { class: 'tdsub' }, pv, r.first ? t('h.sum', fmtDate(r.first), fmtDate(r.last), fmtI(r.rows.length), fmtI(sumT(r.done))) : '–');
+    if (window.ETT && window.ETT.holeLinks && r.type !== 'lab') window.ETT.holeLinks(sub, r.id, 'lab-progress');
+    if (!r.plan) el('div', { class: 'note', style: 'margin-top:10px' }, pv, t('h.noOrder'));
+    const bars = el('div', { class: 'tbars' }, pv);
+    TESTS.forEach((x) => {
+      const pl = r.plan ? r.plan[x.k] : 0, dn = r.done[x.k]; if (!pl && !dn) return;
+      el('div', null, bars, t('t.' + x.k));
+      const b = el('div', { class: 'bar' }, bars); el('i', { style: `width:${pl ? Math.min(100, dn / pl * 100) : 100}%;background:${pl && dn >= pl ? DONE_C : FAM_C[x.fam]}` }, b);
+      el('div', { class: 'v' }, bars, pl ? fmtI(dn) + ' / ' + fmtI(pl) : fmtI(dn));
+    });
+    if (r.rows.length) {
+      el('h4', { style: 'margin:14px 0 6px;font:700 13px/1.3 var(--font)' }, pv, t('h.timeline'));
+      const ch = el('div', { class: 'chart' }, pv);
+      requestAnimationFrame(() => { ch.innerHTML = ''; const a = r.first, b = r.last > a ? r.last : addDays(a, 1); ch.appendChild(dailyChart(r.rows, { W: Math.max(300, ch.clientWidth || 500), H: 190, from: a, to: b, bin: dayDiff(a, b) > 120 ? 'week' : 'day' })); });
+      el('h4', { style: 'margin:14px 0 6px;font:700 13px/1.3 var(--font)' }, pv, t('h.entries'));
+      dayTable(el('div', { class: 'tblwrap', style: 'max-height:360px' }, pv), r.rows.slice().reverse(), { noHole: true });
+    }
+  }
+
+  /* ---------------- 3. Өдөр тутмын бүртгэл ---------------- */
+  function dayTable(wrap, rows, o) {
+    o = o || {};
+    const tb = el('table', { class: 'tbl dtbl' }, wrap), thr = el('tr', null, el('thead', null, tb));
+    el('th', { scope: 'col' }, thr, t('col.date')); if (!o.noHole) el('th', { scope: 'col' }, thr, t('col.hole')); el('th', { scope: 'col', class: 'opt' }, thr, t('col.name'));
+    TK.forEach((k) => el('th', { scope: 'col', class: 'num', title: t('t.' + k) }, thr, t('ts.' + k))); el('th', { scope: 'col', class: 'num' }, thr, t('col.sum')); el('th', { scope: 'col' }, thr, t('col.note'));
+    const body = el('tbody', null, tb);
+    rows.slice(0, 1500).forEach((r) => {
+      const tr = el('tr', null, body);
+      el('td', { class: 'nw' }, tr, fmtDate(r.date));
+      if (!o.noHole) { const td = el('td', { class: 'nw' }, tr); const b = el('button', { type: 'button', class: 'linkbtn' }, td, r.hole); b.addEventListener('click', () => openHole(r.hole)); }
+      el('td', { class: 'opt nw' }, tr, r.name || '–');
+      TK.forEach((k) => el('td', { class: 'num' }, tr, r.c[k] ? fmtI(r.c[k]) : ''));
+      el('td', { class: 'num', style: 'font-weight:700' }, tr, fmtI(r.n));
+      const nt = el('td', { class: 'note2' }, tr, r.note || ''); if (r.dup) el('span', { class: 'flag' }, nt, t('dq.dup'));
+    });
+    return tb;
+  }
+  function renderDays() {
+    const q = SS.dq.trim().toLowerCase();
+    const rows = FROWS.filter((r) => !q || (r.date + ' ' + r.hole + ' ' + r.name + ' ' + r.note).toLowerCase().includes(q)).slice().reverse();
+    $('daySub').textContent = '· ' + t('d.count', fmtI(rows.length), fmtI(rows.filter((r) => !r.dup).reduce((a, r) => a + r.n, 0)));
+    const w = $('dayTbl'); w.innerHTML = '';
+    if (!rows.length) { el('div', { class: 'empty' }, w, t('noData')); return; }
+    dayTable(w, rows);
+  }
+
+  /* ---------------- 4. Өгөгдлийн чанар ---------------- */
+  let DQ_CACHE = null;
+  function runChecks() {
+    if (DQ_CACHE && DQ_CACHE.l === LANG && DQ_CACHE.h === FHOLES) return DQ_CACHE.c;
+    const C = [], add = (id, sev, rows) => C.push({ id, sev, rows }), today = ubDate(Date.now()), hs = new Set(FHOLES);
+    const rs = ROWS.filter((r) => hs.has(r.hole));
+    const over = []; FHOLES.forEach((h) => { const p = PLAN.get(h), d = DONE.get(h); if (!p || !d) return; TK.forEach((k) => { if (d[k] > p[k]) over.push({ date: LASTD.get(h + '|' + k) || '', hole: h, who: '', val: t('t.' + k) + ': ' + fmtI(d[k]) + ' > ' + fmtI(p[k]) }); }); });
+    add('over', 'serious', over);
+    add('dup', 'serious', rs.filter((r) => r.dup).map((r) => ({ date: r.date, hole: r.hole, who: r.name, val: '#' + r.oid + ' = #' + r.dup.oid + ' · ' + fmtI(r.n) })));
+    add('future', 'warning', rs.filter((r) => r.date > today).map((r) => ({ date: r.date, hole: r.hole, who: r.name, val: '#' + r.oid })));
+    add('empty', 'warning', rs.filter((r) => !r.n).map((r) => ({ date: r.date, hole: r.hole, who: r.name, val: '#' + r.oid + (r.note ? ' · ' + r.note.slice(0, 60) : '') })));
+    add('noOrder', 'info', rs.filter((r) => !PLAN.has(r.hole) && r.n).map((r) => ({ date: r.date, hole: r.hole, who: r.name, val: fmtI(r.n) + ' ' + t('u.n') })));
+    add('noName', 'info', rs.filter((r) => !r.name).map((r) => ({ date: r.date, hole: r.hole, who: '', val: '#' + r.oid })));
+    add('stale', 'info', progress(FHOLES).filter((p) => p.stale).map((p) => ({ date: p.last || '', hole: '', who: '', val: t('t.' + p.k) + ' · ' + fmtI(p.left) + ' ' + t('col.left').toLowerCase() })));
+    DQ_CACHE = { l: LANG, h: FHOLES, c: C };
+    return C;
+  }
+  const SEV_ICON = { critical: '<circle cx="8" cy="8" r="7" fill="#dc3c3d"/><path d="M8 4v5M8 11.5v.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>', serious: '<path d="M8 1l7 13H1z" fill="#f18a59"/><path d="M8 6v4M8 12v.3" stroke="#fff" stroke-width="2" stroke-linecap="round"/>', warning: '<path d="M8 1l7 13H1z" fill="#fbb315"/><path d="M8 6v4M8 12v.3" stroke="#191919" stroke-width="2" stroke-linecap="round"/>', info: '<circle cx="8" cy="8" r="7" fill="#5b6670"/><path d="M8 7v5M8 4.5v.3" stroke="#fff" stroke-width="2" stroke-linecap="round"/>' };
+  const sevIcon = (s) => '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">' + SEV_ICON[s] + '</svg>';
+  function renderDQ() {
+    const checks = runChecks();
+    const box = $('dqKpis'); box.innerHTML = '';
+    kpi(box, t('dq.total'), fmtI(checks.reduce((a, c) => a + (c.sev === 'info' ? 0 : c.rows.length), 0)), '', []);
+    ['serious', 'warning', 'info'].forEach((s) => { const c = kpi(box, '', fmtI(checks.filter((x) => x.sev === s).reduce((a, x) => a + x.rows.length, 0))); c.querySelector('.lbl').innerHTML = '<span class="sev">' + sevIcon(s) + ' ' + t('sev.' + s) + '</span>'; });
+    const list = $('dqList'); list.innerHTML = '';
+    const shown = checks.filter((c) => c.rows.length);
+    if (!shown.length) { el('div', { class: 'card ok mt' }, list, '✓ ' + t('dq.ok')); return; }
+    shown.forEach((c) => {
+      const d = el('details', { class: 'dq' }, list); if (c.sev === 'serious') d.open = true;
+      const sm = el('summary', null, d); sm.innerHTML = sevIcon(c.sev); el('span', null, sm, t('dq.' + c.id)); el('span', { class: 'cnt' }, sm, fmtI(c.rows.length));
+      el('div', { class: 'why' }, d, t('dq.' + c.id + '.w'));
+      const wrap = el('div', { class: 'tblwrap' }, d), tb = el('table', { class: 'tbl wrap' }, wrap), thr = el('tr', null, el('thead', null, tb));
+      ['col.date', 'col.hole', 'col.name', 'col.value'].forEach((k) => el('th', { scope: 'col' }, thr, t(k)));
+      const body = el('tbody', null, tb);
+      c.rows.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 500).forEach((x) => {
+        const tr = el('tr', null, body); el('td', { class: 'nw' }, tr, x.date ? fmtDate(x.date) : '–');
+        const th = el('td', { class: 'nw' }, tr); if (x.hole) { const b = el('button', { type: 'button', class: 'linkbtn' }, th, x.hole); b.addEventListener('click', () => openHole(x.hole)); } else th.textContent = '–';
+        el('td', { class: 'nw' }, tr, x.who || '–'); el('td', null, tr, String(x.val));
+      });
+    });
+  }
+
+  /* ---------------- Тайлан: PDF · Excel · CSV ---------------- */
+  const LIBS = {
+    jspdf: { ok: () => window.jspdf && window.jspdf.jsPDF, urls: ['../shared/lib/jspdf.umd.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'] },
+    autotable: { ok: () => window.jspdf && window.jspdf.jsPDF && window.jspdf.jsPDF.API && window.jspdf.jsPDF.API.autoTable, urls: ['../dailyreport/lib/jspdf.plugin.autotable.min.js', 'https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js'] },
+    exceljs: { ok: () => window.ExcelJS, urls: ['../shared/lib/exceljs.min.js', 'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js'] }
+  };
+  const libCache = {};
+  function loadLib(name) {
+    const L = LIBS[name];
+    if (L.ok()) return Promise.resolve();
+    if (libCache[name]) return libCache[name];
+    const tryUrl = (src) => new Promise((res, rej) => {
+      const d = window.define; window.define = undefined;
+      const sc = document.createElement('script'); sc.src = src; sc.async = true;
+      sc.onload = () => { window.define = d; L.ok() ? res() : rej(new Error(name)); };
+      sc.onerror = () => { window.define = d; sc.remove(); rej(new Error(name)); };
+      document.head.appendChild(sc);
+    });
+    libCache[name] = L.urls.reduce((p, u) => p.catch(() => tryUrl(u)), Promise.reject(new Error('start'))).catch(() => { delete libCache[name]; throw new Error(name); });
+    return libCache[name];
+  }
+  function saveBlob(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
+  function toB64(buf) { const u = new Uint8Array(buf); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }
+  function svgPng(svg, scale) {
+    const W = +svg.getAttribute('width'), H = +svg.getAttribute('height');
+    const xml = new XMLSerializer().serializeToString(svg);
+    return new Promise((res, rej) => {
+      const img = new Image();
+      img.onload = () => { const cv = document.createElement('canvas'); cv.width = Math.round(W * scale); cv.height = Math.round(H * scale); const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.scale(scale, scale); cx.drawImage(img, 0, 0); res({ dataUrl: cv.toDataURL('image/png'), w: cv.width, h: cv.height }); };
+      img.onerror = () => rej(new Error('image'));
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+    });
+  }
+  const nowUb = () => ubIso(Date.now()).replace('T', ' ');
+  const C = (tt, k) => ({ t: tt, k });
+  let FONTS = null;
+  async function pdfFonts(doc) {
+    if (!FONTS) { FONTS = Promise.all(['../dailyreport/lib/Inter-Regular.ttf', '../dailyreport/lib/Inter-SemiBold.ttf'].map((u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.arrayBuffer(); }).then(toB64))); FONTS.catch(() => { FONTS = null; }); }
+    const [reg, bold] = await FONTS;
+    doc.addFileToVFS('Inter-Regular.ttf', reg); doc.addFont('Inter-Regular.ttf', 'Inter', 'normal');
+    doc.addFileToVFS('Inter-SemiBold.ttf', bold); doc.addFont('Inter-SemiBold.ttf', 'Inter', 'bold');
+    doc.setFont('Inter', 'normal');
+  }
+  function buildReport() {
+    const P = progress(FHOLES), rows = FROWS.filter((r) => !r.dup), pl = P.reduce((a, p) => a + p.plan, 0), dn = P.reduce((a, p) => a + p.done, 0);
+    const R = { P, rows, file: 'ETT-Geotech_lab-progress_' + F.from + '_' + F.to, date: nowUb(), period: fmtDate(F.from) + ' – ' + fmtDate(F.to) };
+    R.info = [[t('rep.period'), R.period], [t('rep.made'), R.date], [t('rep.by'), USER || '–']];
+    R.sum = [[t('k.prog'), pctF(dn, pl) + ' · ' + t('k.progSub', fmtI(dn), fmtI(pl))], [t('k.left'), fmtI(pl - dn)], [t('k.total'), fmtI(rows.reduce((a, r) => a + r.n, 0)) + ' · ' + t('k.totalSub', fmtI(rows.length), fmtI(uniq(rows.map((r) => r.date)).length))]];
+    R.progT = { title: t('rep.tProg'), cols: [C(t('col.test')), C(t('col.done'), 'int'), C(t('col.plan'), 'int'), C(t('col.left'), 'int'), C(t('col.pct')), C(t('col.pace'), 'int'), C(t('col.eta')), C(t('col.last'))],
+      rows: P.map((p) => [t('t.' + p.k), p.done, p.plan, p.left, pctF(p.done, p.plan), Math.round(p.perWeek), p.eta || (p.left ? '–' : t('tc.done')), p.last || '']) };
+    R.mxT = { title: t('rep.tMatrix'), cols: [C(t('col.hole'))].concat(TK.map((k) => C(t('ts.' + k)))).concat([C(t('col.pct'))]),
+      rows: FHOLES.map((h) => { const r = holeRow(h); return [h].concat(TK.map((k) => (r.plan ? fmtI(r.done[k]) + '/' + fmtI(r.plan[k]) : (r.done[k] ? fmtI(r.done[k]) : '')))).concat([r.pl ? pctF(r.dn, r.pl) : t('m.noPlan')]); }) };
+    R.dayT = { title: t('rep.tDays'), cols: [C(t('col.date')), C(t('col.hole')), C(t('col.name'))].concat(TK.map((k) => C(t('ts.' + k), 'int'))).concat([C(t('col.sum'), 'int'), C(t('col.note'))]),
+      rows: FROWS.map((r) => [r.date, r.hole, r.name].concat(TK.map((k) => r.c[k] || null)).concat([r.n, [r.note, r.dup ? t('dq.dup') : ''].filter(Boolean).join(' · ')])) };
+    if (ADMIN) { const dq = []; runChecks().forEach((c) => c.rows.forEach((x) => dq.push([t('sev.' + c.sev), t('dq.' + c.id), x.date, x.hole, x.who, String(x.val)]))); R.dqT = { title: t('rep.tDq'), cols: [C('Severity'), C('Check'), C(t('col.date')), C(t('col.hole')), C(t('col.name')), C(t('col.value'))], rows: dq }; }
+    return R;
+  }
+  const cellTxt = (v, c) => v == null || v === '' ? '' : c && c.k === 'int' ? fmtI(v) : String(v);
+  async function repImages(R) {
+    const out = {};
+    if (R.rows.length) out.daily = await svgPng(dailyChart(R.rows, { W: 1100, H: 380, exp: true, title: t('rep.cDaily'), sub: R.period, from: F.from, to: F.to, bin: binOf(F.from, F.to) }), 2);
+    out.prog = await svgPng(progChart(R.P, { W: 1100, title: t('rep.cProg') }), 2);
+    return out;
+  }
+  const PDF_MAX = 400;
+  async function repPdf(R, IM) {
+    await loadLib('jspdf'); await loadLib('autotable');
+    const doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4', compress: true });
+    await pdfFonts(doc);
+    const PW = 297, PH = 210, MG = 12, NAVY = [12, 40, 57], GRAYc = [91, 102, 112], INK = [25, 25, 25], LINE = [201, 210, 218];
+    const font = (st, sz, c) => { doc.setFont('Inter', st); doc.setFontSize(sz); doc.setTextColor.apply(doc, c); };
+    const img = (im, x, y, wmax, hmax) => { let w = wmax, h = w * im.h / im.w; if (h > hmax) { h = hmax; w = h * im.w / im.h; } doc.addImage(im.dataUrl, 'PNG', x + (wmax - w) / 2, y, w, h, undefined, 'FAST'); return h; };
+    const kv = (rows, x, y, w) => { doc.autoTable({ startY: y, body: rows, margin: { left: x }, tableWidth: w, theme: 'grid', styles: { font: 'Inter', fontSize: 8.5, cellPadding: 1.4, lineColor: LINE, lineWidth: 0.12, textColor: INK }, columnStyles: { 0: { fontStyle: 'bold', fillColor: [243, 246, 248], cellWidth: 44 } } }); return doc.lastAutoTable.finalY; };
+    font('bold', 16, NAVY); doc.text(t('rep.title'), MG, 16);
+    font('normal', 9, GRAYc); doc.text(R.period + '  ·  RegaPro · ' + t('crumb'), MG, 22);
+    const y0 = Math.max(kv(R.info, MG, 27, 105), kv(R.sum, MG + 112, 27, PW - 2 * MG - 112)) + 4;
+    img(IM.prog, MG, y0, PW - 2 * MG, PH - y0 - 12);
+    if (IM.daily) { doc.addPage(); img(IM.daily, MG, 14, PW - 2 * MG, PH - 28); }
+    const table = (tb, maxRows) => {
+      if (!tb || !tb.rows.length) return;
+      doc.addPage(); font('bold', 12, NAVY); doc.text(tb.title, MG, 15);
+      const rows = maxRows && tb.rows.length > maxRows ? tb.rows.slice(0, maxRows) : tb.rows;
+      doc.autoTable({ startY: 19, head: [tb.cols.map((c) => c.t)], body: rows.map((r) => r.map((v, i) => cellTxt(v, tb.cols[i]))), margin: { left: MG, right: MG, top: 14, bottom: 14 }, theme: 'grid',
+        styles: { font: 'Inter', fontSize: 7.6, cellPadding: 1.2, textColor: INK, lineColor: LINE, lineWidth: 0.12, overflow: 'linebreak', valign: 'top' },
+        headStyles: { font: 'Inter', fontStyle: 'bold', fillColor: NAVY, textColor: 255 }, alternateRowStyles: { fillColor: [248, 250, 251] },
+        columnStyles: Object.fromEntries(tb.cols.map((c, i) => [i, { halign: c.k ? 'right' : 'left' }])) });
+      if (rows.length < tb.rows.length) { font('normal', 8.5, GRAYc); doc.text(t('rep.more', fmtI(tb.rows.length)), MG, doc.lastAutoTable.finalY + 5); }
+    };
+    table(R.progT); table(R.mxT); table(R.dayT, PDF_MAX);
+    const n = doc.getNumberOfPages();
+    for (let i = 1; i <= n; i++) { doc.setPage(i); font('normal', 7.5, GRAYc); doc.text(t('rep.title') + ' · ' + R.period + ' · ' + i + ' / ' + n, PW - MG, PH - 6, { align: 'right' }); }
+    saveBlob(doc.output('blob'), R.file + '.pdf');
+  }
+  async function repXlsx(R, IM) {
+    await loadLib('exceljs');
+    const wb = new window.ExcelJS.Workbook(); wb.creator = 'RegaPro'; wb.created = new Date();
+    const NAVY = 'FF0C2839';
+    const sheet = (title, tb, widths) => {
+      const ws = wb.addWorksheet(title.slice(0, 31).replace(/[[\]:*?/\\]/g, ' '), { views: [{ state: 'frozen', ySplit: 1 }] });
+      ws.columns = tb.cols.map((c, i) => ({ header: c.t, width: (widths && widths[i]) || Math.max(10, Math.min(40, c.t.length + 4)), style: c.k ? { numFmt: '#,##0' } : {} }));
+      ws.getRow(1).eachCell((cl) => { cl.font = { bold: true, color: { argb: 'FFFFFFFF' } }; cl.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: NAVY } }; cl.alignment = { vertical: 'middle', wrapText: true }; });
+      ws.getRow(1).height = 30;
+      tb.rows.forEach((r) => ws.addRow(r.map((v) => (v == null || v === '' ? null : v))));
+      if (tb.rows.length) ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: tb.cols.length } };
+    };
+    const ws0 = wb.addWorksheet(t('rep.xMain'));
+    ws0.getColumn(1).width = 30; ws0.getColumn(2).width = 80;
+    ws0.getCell('A1').value = t('rep.title'); ws0.getCell('A1').font = { bold: true, size: 16, color: { argb: NAVY } };
+    ws0.getCell('A2').value = R.period + ' · RegaPro · ' + t('crumb');
+    R.info.concat([['', '']], R.sum).forEach((p, i) => { if (!p[0]) return; const r = ws0.getRow(4 + i); r.getCell(1).value = p[0]; r.getCell(1).font = { bold: true }; r.getCell(2).value = p[1]; });
+    let row = 4 + R.info.length + 1 + R.sum.length + 2;
+    ['prog', 'daily'].forEach((k) => { const im = IM[k]; if (!im) return; const w = 1000, h = Math.round(w * im.h / im.w); ws0.addImage(wb.addImage({ base64: im.dataUrl, extension: 'png' }), { tl: { col: 0, row }, ext: { width: w, height: h } }); row += Math.ceil(h / 20) + 2; });
+    sheet(t('rep.tProg'), R.progT, [28, 10, 11, 10, 8, 14, 13, 12]);
+    sheet(t('rep.tMatrix'), R.mxT, [16].concat(TK.map(() => 11)).concat([10]));
+    sheet(t('rep.tDays'), R.dayT, [12, 16, 14].concat(TK.map(() => 9)).concat([9, 50]));
+    if (R.dqT) sheet(t('rep.tDq'), R.dqT, [12, 30, 12, 16, 14, 50]);
+    saveBlob(new Blob([await wb.xlsx.writeBuffer()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), R.file + '.xlsx');
+  }
+  function repCsv(R) {
+    const esc = (v) => { if (v == null) return ''; const s = String(v); return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const tb = R.dayT, lines = [tb.cols.map((c) => esc(c.t)).join(',')].concat(tb.rows.map((r) => r.map(esc).join(',')));
+    saveBlob(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }), R.file + '.csv');
+  }
+  async function runExport() {
+    const f = (document.querySelector('input[name=expFmt]:checked') || {}).value || 'pdf';
+    const st = $('expStatus'); st.className = ''; st.innerHTML = '<span class="spin"></span> ' + t('exp.busy'); $('expGo').disabled = true;
+    try {
+      const R = buildReport();
+      if (f === 'csv') repCsv(R);
+      else { const IM = await repImages(R); if (f === 'pdf') await repPdf(R, IM); else await repXlsx(R, IM); }
+      st.textContent = t('exp.done');
+    } catch (e) { st.className = 'err'; st.textContent = t('exp.err', (e && e.message) || e); }
+    finally { $('expGo').disabled = false; }
+  }
+  function openExport() {
+    $('expScope').textContent = t('exp.scope', fmtDate(F.from), fmtDate(F.to), fmtI(FHOLES.length), fmtI(FROWS.length));
+    $('expStatus').textContent = ''; const d = $('expDlg'); if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  }
+
+  /* ---------------- Хэл, үйл явдал ---------------- */
+  function applyI18n() {
+    document.documentElement.lang = LANG; document.title = t('docTitle');
+    document.querySelectorAll('[data-i18n]').forEach((n) => { n.textContent = t(n.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-ph]').forEach((n) => { n.placeholder = t(n.dataset.i18nPh); });
+    document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
+    if (USER) $('userBtn').textContent = USER + ' · ' + t('signout');
+    if (window.ETT) window.ETT.setLang(LANG);
+  }
+  function wire() {
+    document.querySelectorAll('.tabs [role=tab]').forEach((b) => b.addEventListener('click', () => setTab(b.id.slice(2))));
+    $('presets').addEventListener('click', (e) => { const b = e.target.closest('button[data-days]'); if (!b || !ROWS.length) return; setPreset(b.dataset.days); update(); });
+    const onDate = () => { let a = $('dFrom').value, b = $('dTo').value; if (!a || !b) return; if (a > b) { const x = a; a = b; b = x; } F.from = a; F.to = b; F.preset = 'custom'; update(); };
+    $('dFrom').addEventListener('change', onDate); $('dTo').addEventListener('change', onDate);
+    $('clearAll').addEventListener('click', () => { F.exHole.clear(); F.test = null; setPreset('all'); renderFilters(); update(); });
+    $('binSeg').addEventListener('click', (e) => { const b = e.target.closest('button[data-b]'); if (!b) return; BIN = b.dataset.b; store.set('lp_bin', BIN); renderDaily(FROWS.filter((r) => !r.dup)); });
+    let hq = null; $('holeSearch').addEventListener('input', (e) => { clearTimeout(hq); hq = setTimeout(() => { SS.hq = e.target.value; if (TAB === 'holes') renderHoles(); }, 160); });
+    let dq = null; $('daySearch').addEventListener('input', (e) => { clearTimeout(dq); dq = setTimeout(() => { SS.dq = e.target.value; if (TAB === 'days') renderDays(); }, 160); });
+    $('refreshBtn').addEventListener('click', () => { if (API) loadData(true); });
+    $('filterToggle').addEventListener('click', () => { const f = $('filters'); const o = !f.classList.contains('open'); f.classList.toggle('open', o); $('filterToggle').setAttribute('aria-expanded', String(o)); });
+    document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => { LANG = b.dataset.lang; store.set('lang', LANG); applyI18n(); DQ_CACHE = null; if (ROWS.length) { renderFilters(); update(); } }));
+    $('expBtn').addEventListener('click', openExport); $('expBtnTop').addEventListener('click', openExport);
+    $('expClose').addEventListener('click', () => $('expDlg').close()); $('expCancel').addEventListener('click', () => $('expDlg').close()); $('expGo').addEventListener('click', runExport);
+    window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (TABS.includes(h) && h !== TAB) setTab(h, true); });
+    if (window.ResizeObserver) { let rt = null, lw = 0; new ResizeObserver(() => { const w = $('main').clientWidth; if (Math.abs(w - lw) < 4) return; lw = w; clearTimeout(rt); rt = setTimeout(renderTab, 140); }).observe($('main')); }
+    setInterval(() => { if (!document.hidden && API && ROWS.length) loadData(true); }, CONFIG.refreshMin * 60e3);
+  }
+
+  /* ---------------- Эхлэл ---------------- */
+  function boot() {
+    applyI18n(); wire();
+    const h = location.hash.slice(1); if (TABS.includes(h)) setTab(h, true);
+    if (window.LP_FIXTURE) { // зөвхөн локал туршилтад
+      const fx = window.LP_FIXTURE;
+      USER = fx.user || ''; if (USER) { $('userBtn').hidden = false; $('userBtn').textContent = USER + ' · ' + t('signout'); }
+      if (fx.now) Date.now = () => fx.now;
+      ingest(fx.dr, fx.wo); setPreset(fx.preset || 'all'); $('loading').style.display = 'none'; renderFilters(); update(); setAdmin(fx.admin !== false); deepGo();
+      return;
+    }
+    if (typeof window.require !== 'function') { showError(t('err.lib')); return; }
+    window.require(['esri/identity/OAuthInfo', 'esri/identity/IdentityManager', 'esri/request', 'esri/portal/Portal'], (OAuthInfo, esriId, esriRequest, Portal) => {
+      const sharing = CONFIG.portalUrl + '/sharing';
+      esriId.registerOAuthInfos([new OAuthInfo({ appId: CONFIG.appId, portalUrl: CONFIG.portalUrl, popup: false, flowType: 'auto', redirectUri: location.origin + location.pathname })]);
+      API = { query: (url, q) => esriRequest(url + '/query', { query: Object.assign({ f: 'json' }, q), responseType: 'json' }).then((r) => r.data) };
+      let started = false;
+      const start = () => {
+        if (started) return; started = true; $('signin').style.display = 'none';
+        new Portal({ url: CONFIG.portalUrl, authMode: 'immediate' }).load().then((p) => {
+          USER = (p.user && (p.user.fullName || p.user.username)) || ''; const ub = $('userBtn'); ub.hidden = !USER; ub.textContent = USER + ' · ' + t('signout');
+          ub.onclick = () => { esriId.destroyCredentials(); location.reload(); };
+          setAdmin(!!(p.user && p.user.role === 'org_admin'));
+        }).catch(() => {});
+        loadData(false);
+      };
+      esriId.checkSignInStatus(sharing).then(start).catch(() => {
+        if (started) return; $('loading').style.display = 'none'; $('signin').style.display = 'flex';
+        $('signinBtn').onclick = () => esriId.getCredential(sharing).then(start).catch((e) => showError(t('err.signin', (e && e.message) || e)));
+      });
+    }, () => showError(t('err.lib')));
+  }
+  window.LP = { boot, _state: F };
+})();
