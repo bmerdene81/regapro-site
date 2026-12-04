@@ -40,7 +40,7 @@ window.V3 = (function () {
     mn: {
       docTitle: 'Цооногийн 3D орчин · RegaPro', crumb: 'ЭТТ Геотех', title: 'Цооногийн 3D орчин',
       asof: '{0} цооног · {1} нь өрөмдөгдсөн · нийт {2} м', signout: 'Гарах', loading: 'Ачаалж байна…', 'scene.loading': '3D орчин бэлдэж байна…',
-      's.view': 'Харагдац', 's.ground': 'Газрын гадарга', 's.labels': 'Цооногийн нэр', 's.plan': 'Төлөвлөсөн үлдсэн гүн', 's.area': 'Төслийн талбай', 's.lic': 'Лиценз', 's.fault': 'Хагарал', 's.outcrop': 'Илэрц', 's.frac': 'Ан цав (геофизик AC)', 'fr.lo': '< 30°', 'fr.mid': '30–60°', 'fr.hi': '≥ 60°', 'fr.tip': 'Ан цав · {0} м', 'fr.dip': 'налуу {0}° → {1}°', 'c.geo': 'Геофизик', 'c.dev': 'Тэнхлэг (хазайлтаар)', 'c.devV': 'хэмжсэн · хамгийн их {0}°', 'c.frac': 'Ан цав (AC)', 'c.fracV': '{0} ш · налуу {1}–{2}°', 'c.wl': 'Усны түвшин', 's.lyErr': 'ачаалагдсангүй',
+      's.view': 'Харагдац', 's.ground': 'Газрын гадарга', 's.labels': 'Цооногийн нэр', 's.plan': 'Төлөвлөсөн үлдсэн гүн', 's.area': 'Төслийн талбай', 's.lic': 'Лиценз', 's.fault': 'Хагарал', 's.outcrop': 'Гарш', 's.frac': 'Ан цав (геофизик AC)', 'fr.lo': '< 30°', 'fr.mid': '30–60°', 'fr.hi': '≥ 60°', 'fr.tip': 'Ан цав · {0} м', 'fr.dip': 'налуу {0}° → {1}°', 'c.geo': 'Геофизик', 'c.dev': 'Тэнхлэг (хазайлтаар)', 'c.devV': 'хэмжсэн · хамгийн их {0}°', 'c.frac': 'Ан цав (AC)', 'c.fracV': '{0} ш · налуу {1}–{2}°', 'c.wl': 'Усны түвшин', 's.lyErr': 'ачаалагдсангүй',
       's.status': 'Төлөв', 's.holes': 'Цооног', 's.search': 'Цооног хайх', 's.noloc': 'Байршилгүй: {0}', 's.none': 'Олдсонгүй',
       'b.all': 'Бүх цооног', 'b.top': 'Дээрээс', 'b.side': 'Хажуугаас',
       hint: 'Зүүн товч: зөөх · Баруун товч: эргүүлэх · Дугуй: ойртуулах · Газар доорх цооногийг харахын тулд гадаргыг тунгалаг болгоно',
@@ -1666,6 +1666,14 @@ window.V3 = (function () {
     return { img, plan, ve: sec.ve, plotFrac, v3d };
   }
   // 3D харагдацын зураг: одоогийн камераар авч, гарчиг, хойд зүг, тэмдэглэгээ нэмнэ
+  // Гаршийн тэмдэг (нумарсан зурвас) — давхаргын жагсаалт дахь .gsh-тэй ижил
+  function drawBand(cx, x, y, sz) {
+    const k = sz / 24, path = () => { cx.beginPath(); cx.moveTo(x + 5 * k, y + 21 * k); cx.bezierCurveTo(x + 4 * k, y + 14 * k, x + 9 * k, y + 12 * k, x + 11 * k, y + 8 * k); cx.bezierCurveTo(x + 12.5 * k, y + 5 * k, x + 13 * k, y + 4 * k, x + 13 * k, y + 2 * k); };
+    cx.save(); cx.lineCap = 'round';
+    path(); cx.strokeStyle = '#c46a1a'; cx.lineWidth = 7 * k; cx.stroke();
+    path(); cx.strokeStyle = '#e6bb94'; cx.lineWidth = 4.2 * k; cx.stroke();
+    cx.restore();
+  }
   function view3dLegend() {
     const items = [];
     if (SEAM.state === 'ok' && SEAM.on) SEAM.models.filter((M) => !SEAM.ex.has(M.s)).forEach((M) => items.push([SEAM_COLOR[M.s], M.s]));
@@ -1690,7 +1698,7 @@ window.V3 = (function () {
     cv.width = W; cv.height = 10;   // хэмжилтэд зориулсан түр хэмжээ
     LG.seams.forEach(([c, l]) => place(c, l)); if (row.length) { rows.push(row); row = []; x = pad; }
     LG.cols.forEach(([c, l]) => place(c, l)); if (row.length) { rows.push(row); row = []; x = pad; }
-    if (OVL.outcrop && OVL.outcrop.visible && !OVL_ERR.outcrop) place('#c46a1a', t('s.outcrop'));
+    if (OVL.outcrop && OVL.outcrop.visible && !OVL_ERR.outcrop) place('band', t('s.outcrop'));
     const extra = [['#ffd600', t('r.secLine')], ['#e53935', t('sec.fault')]]; if (SEC.data) extra.forEach(([c, l]) => place(c, l)); else place('#e53935', t('sec.fault'));
     if (row.length) rows.push(row);
     const legH = (rows.length * 24 + 58) * s;
@@ -1712,7 +1720,7 @@ window.V3 = (function () {
     // Тэмдэглэгээ
     let y = top + Hs + 22 * s;
     font('700', 13); cx.fillStyle = '#0c2839'; cx.fillText(t('r.legend') + ' · ' + LG.head, pad, y); y += 14 * s;
-    rows.forEach((rw) => { y += 22 * s; rw.forEach(([lx, c, l]) => { cx.fillStyle = c; cx.fillRect(lx, y - 12 * s, 16 * s, 13 * s); cx.strokeStyle = 'rgba(0,0,0,.35)'; cx.lineWidth = 1; cx.strokeRect(lx, y - 12 * s, 16 * s, 13 * s); font('500', 13); cx.fillStyle = '#33404a'; cx.fillText(l, lx + 22 * s, y); }); });
+    rows.forEach((rw) => { y += 22 * s; rw.forEach(([lx, c, l]) => { if (c === 'band') drawBand(cx, lx, y - 14 * s, 17 * s); else { cx.fillStyle = c; cx.fillRect(lx, y - 12 * s, 16 * s, 13 * s); cx.strokeStyle = 'rgba(0,0,0,.35)'; cx.lineWidth = 1; cx.strokeRect(lx, y - 12 * s, 16 * s, 13 * s); } font('500', 13); cx.fillStyle = '#33404a'; cx.fillText(l, lx + 22 * s, y); }); });
     const dataUrl = cv.toDataURL('image/png');
     return { dataUrl, data: dataUrlBytes(dataUrl), w: cv.width, h: cv.height, type: 'png' };
   }
