@@ -19,7 +19,7 @@ window.DM = (function () {
       { id: 'area', url: SVC + 'Project_area/FeatureServer/0', color: [242, 209, 107], width: 2, style: 'solid' },
       { id: 'fault', url: SVC + 'Faults/FeatureServer/0', color: [255, 90, 90], width: 1.4, style: 'short-dash' },
       { id: 'lic', url: SVC + 'License/FeatureServer/0', color: [27, 108, 168], width: 2.2, style: 'solid', fill: 0.1, label: true },
-      { id: 'outcrop', url: SVC + 'Outcrop/FeatureServer/0', color: [196, 106, 26], width: 1.6, style: 'solid', fill: 0.28, point: true, popup: true }
+      { id: 'outcrop', url: SVC + 'Outcrop/FeatureServer/0', color: [196, 106, 26], width: 1.6, style: 'solid', fill: 0.28, point: true, icon: 'band', popup: true }
     ],
     dailyUrl: SVC + 'survey123_de52e203fb8f4910a02c81194d7b2607/FeatureServer/0',
     tzOffsetH: 8
@@ -58,7 +58,7 @@ window.DM = (function () {
       'f.noGroup': 'Бүлэггүй', 'f.none': 'Шүүлтүүргүй', 'f.search': 'Хайлт',
       's.holes': 'Цооног', 's.search': 'Цооног хайх', 's.none': 'Олдсонгүй', 's.nogeo': 'Байршилгүй',
       's.legend': 'Тайлбар', 's.layers': 'Давхарга', 's.labels': 'Цооногийн нэр',
-      's.area': 'Төслийн талбай', 's.lic': 'Тусгай зөвшөөрөл', 's.fault': 'Хагарал', 's.outcrop': 'Илэрц', 's.lyErr': 'ачаалагдсангүй', 's.bm': 'Газрын зураг', 's.exp': 'Экспорт',
+      's.area': 'Төслийн талбай', 's.lic': 'Тусгай зөвшөөрөл', 's.fault': 'Хагарал', 's.outcrop': 'Гарш', 's.lyErr': 'ачаалагдсангүй', 's.bm': 'Газрын зураг', 's.exp': 'Экспорт',
       'cb.status': 'Төлөвөөр', 'cb.prog': 'Хөтөлбөрөөр',
       'bm.img': 'Сансрын зураг', 'bm.imgl': 'Сансар + нэр', 'bm.topo': 'Топограф', 'bm.otm': 'Изохипстэй топо', 'bm.relief': 'Рельеф', 'bm.dark': 'Бараан',
       'lg.hollow': 'Төлөвлөсөн (хоосон)', 'lg.filled': 'Өрөмдсөн / дууссан',
@@ -478,7 +478,8 @@ window.DM = (function () {
       if (!MAP.ov[o.id]) return;
       const s = el('span', null, key);
       const col = 'rgb(' + o.color.join(',') + ')';
-      if (o.point) { const i = el('i', { class: 'sw filled' }, s); i.style.background = col; i.style.borderColor = '#fff'; }
+      if (o.icon === 'band') el('i', { class: 'gsh' }, s);
+      else if (o.point) { const i = el('i', { class: 'sw filled' }, s); i.style.background = col; i.style.borderColor = '#fff'; }
       else el('i', { class: 'ln' + (o.style === 'solid' ? '' : ' dash'), style: 'border-top-color:' + col }, s);
       s.appendChild(document.createTextNode(t('s.' + o.id)));
     });
@@ -1039,6 +1040,14 @@ window.DM = (function () {
     CONFIG.overlays.forEach((o) => {
       if (!UI.layers[o.id] || !MAP.gj[o.id]) return;
       const c = o.color;
+      if (o.icon === 'band') {
+        // Гарш: нумарсан зурвас (дэлгэц дээрх тэмдэгтэй ижил)
+        doc.setLineCap('round');
+        [[c, 2.4], [[230, 187, 148], 1.4]].forEach(([cc, w]) => { doc.setDrawColor(cc[0], cc[1], cc[2]); doc.setLineWidth(w); doc.lines([[1.5, -0.4, 3.5, 0.2, 4.5, -1.4], [0.8, -1.2, 1.7, -1.4, 2.6, -1.6]], x + 0.6, y + 0.6, [1, 1], 'S'); });
+        doc.setLineCap('butt');
+        font('normal', 8, INK); doc.text(t('s.' + o.id), x + 10, y); y += 5;
+        return;
+      }
       doc.setDrawColor(c[0], c[1], c[2]); doc.setLineWidth(0.5);
       if (o.style !== 'solid') doc.setLineDashPattern([1.2, 0.8], 0);
       doc.line(x, y - 1, x + 8, y - 1); doc.setLineDashPattern([], 0);
