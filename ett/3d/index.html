@@ -181,6 +181,9 @@ body{display:flex;flex-direction:column;overflow:hidden}
 .v3 #secMeta.live{color:#c62828;font-weight:600;font-variant-numeric:tabular-nums}
 .v3 .sp-ctl .annbtn[aria-pressed=true]{background:#0f6e6e;border-color:#0f6e6e;color:#fff}
 .v3 .sp-ctl .annbtn[hidden]{display:none}
+.v3 .sp-ctl .cutbtn[aria-pressed=true]{background:#b54900;border-color:#b54900;color:#fff}
+.v3 .sp-ctl .cutbtn[hidden],.v3 .sp-ctl .cutflip[hidden]{display:none}
+.v3 .sp-ctl .cutbtn,.v3 .sp-ctl .cutflip,.v3 .sp-ctl .annbtn{white-space:nowrap}
 .v3 .sp-ann{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 12px 6px;padding:6px 8px;border:1px solid #bdd5df;border-radius:9px;background:#f3fafc;flex:none}
 .v3 .sp-ann[hidden]{display:none}
 .v3 .sp-ann button{display:inline-flex;align-items:center;gap:6px;border:1px solid #b9c9d5;background:#fff;border-radius:6px;padding:3px 9px;font-size:12px;font-weight:600;color:#314456;cursor:pointer}
@@ -364,6 +367,8 @@ body{display:flex;flex-direction:column;overflow:hidden}
         <div class="sp-ctl">
           <label><span data-i18n="sec.buf">Зурвас</span> <select id="secBuf"><option value="100">±100 м</option><option value="250">±250 м</option><option value="500">±500 м</option><option value="1000">±1000 м</option></select></label>
           <label><span data-i18n="sec.ve">Босоо өсгөлт</span> <select id="secVe"><option value="auto" data-i18n="sec.auto">Авто</option><option value="1">×1</option><option value="2">×2</option><option value="5">×5</option><option value="10">×10</option></select></label>
+          <button type="button" id="secCut" class="cutbtn" aria-pressed="false" data-i18n="cut.btn">✂ Тайрах</button>
+          <button type="button" id="secCutFlip" class="cutflip" hidden data-i18n="cut.flip">⇄ Тал солих</button>
           <button type="button" id="secAnn" class="annbtn" aria-pressed="false" data-i18n="an.btn">✎ Тэмдэглэгээ</button>
           <div class="rep"><button type="button" id="secRep" class="repbtn" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg><span data-i18n="r.btn">Тайлан</span><i aria-hidden="true">▾</i></button><div class="repmenu" id="secRepMenu" role="menu" hidden></div></div>
           <button type="button" id="secClose" class="x" aria-label="×">×</button>
@@ -391,7 +396,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
 
 <script src="../shared/tools.js?v=20261202c"></script>
 <script src="../shared/ett.js?v=20261202c"></script>
-<script src="app.js?v=20261204f"></script>
+<script src="app.js?v=20261204g"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: '3d', base: '../' }); V3.boot();</script>
 </body>
