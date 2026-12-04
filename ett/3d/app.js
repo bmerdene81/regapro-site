@@ -81,6 +81,14 @@ window.V3 = (function () {
       'r.legend': 'Тэмдэглэгээ', 'r.org': 'Байгууллага', 'r.drawing': 'Зураг', 'r.hscale': 'Хэвтээ масштаб', 'r.hSection': 'Зүсэлт', 'r.hPlan': 'Байршлын схем',
       'r.xMain': 'Зүсэлт', 'r.xVtx': 'Шугам', 'r.xHoles': 'Цооног', 'r.xSeams': 'Давхарга', 'r.xPicks': 'Цооног-давхарга', 'r.xIv': 'Лог интервал', 'r.xProf': 'Профиль', 'r.xFault': 'Хагарал',
       'r.dxfNote': 'X = зай (м), Y = өндөр (м, д.т.д), масштаб 1:1 · RegaPro',
+
+      's.secs': 'Зүсэлтүүд', 'sl.draw': '+ Зурах', 'sl.par': '⫴ Зэрэгцээ', 'sl.perp': '⊥ Хөндлөн', 'sl.pdf': 'PDF бүгд',
+      'sl.empty': 'Зүсэлт алга. «+ Зурах» дарж газрын зураг дээр шугам татна.', 'sl.pick': 'Зэрэгцээ, хөндлөн зүсэлт гаргахын тулд эхлээд жагсаалтаас нэгийг сонгоно.',
+      'sl.open': 'Нээх · давхар дарж нэр өөрчилнө', 'sl.hide': 'Нуух', 'sl.show': 'Харуулах', 'sl.del': 'Устгах', 'sl.hidden': 'нуусан', 'sl.holes': '{0} цооног',
+      'sl.rename': 'Зүсэлтийн нэр', 'sl.base': 'суурь', 'sl.step': 'Алхам', 'sl.count': 'Тоо', 'sl.side': 'Тал', 'sl.both': 'Хоёр тал', 'sl.left': 'Зүүн', 'sl.right': 'Баруун',
+      'sl.make': 'Үүсгэх', 'sl.cancel': 'Болих', 'sl.undel': '{0} устгасан', 'sl.undo': 'Буцаах', 'sl.n': '{0} зүсэлт', 'sl.parHint': 'Чиглэл нь {0}-ийн эхнээс төгсгөл рүү. Шинэ зүсэлтүүд ижил урт, ижил хэлбэртэй.',
+      'sec.cmp': 'Зэрэгцүүлж харах', 'sec.cross': '{0} огтлол', 'r.cross': 'Огтлолцох зүсэлт', 'r.allTitle': 'Зүсэлтүүдийн байршил', 'r.tSecs': 'Зүсэлтүүд', 'r.secCol': 'Зүсэлт',
+      'rf.pdfall': 'Бүх зүсэлт нэг PDF-д (байршлын зурагтай)', 'rf.allLbl': 'Бүгд',
       'b.sec': 'Зүсэлт', 'sec.title': 'Зүсэлт {0}', 'sec.draw': 'Зүсэлтийн шугам',
       'sec.hint': 'Газар эсвэл цооног дээр дарж шугамын цэгүүдийг нэмнэ (цооног дээр дарвал яг тэр цооногоор дайруулна). 2 ба түүнээс дээш цэг нэмээд «Зүсэлт гаргах» дарна (эсвэл Enter, давхар товшилт). Esc — болих.',
       'sec.make': 'Зүсэлт гаргах', 'sec.cancel': 'Болих', 'sec.meta': '{0} · {1} цооног · зурвас ±{2} м', 'sec.buf': 'Зурвас', 'sec.ve': 'Босоо өсгөлт', 'sec.auto': 'Авто',
@@ -133,6 +141,14 @@ window.V3 = (function () {
       'r.legend': 'Legend', 'r.org': 'Organisation', 'r.drawing': 'Drawing', 'r.hscale': 'Horizontal scale', 'r.hSection': 'Section', 'r.hPlan': 'Location plan',
       'r.xMain': 'Section', 'r.xVtx': 'Line', 'r.xHoles': 'Holes', 'r.xSeams': 'Seams', 'r.xPicks': 'Hole seams', 'r.xIv': 'Log intervals', 'r.xProf': 'Profile', 'r.xFault': 'Faults',
       'r.dxfNote': 'X = distance (m), Y = elevation (m a.s.l.), scale 1:1 · RegaPro',
+
+      's.secs': 'Sections', 'sl.draw': '+ Draw', 'sl.par': '⫴ Parallel', 'sl.perp': '⊥ Cross', 'sl.pdf': 'PDF all',
+      'sl.empty': 'No sections yet. Press “+ Draw” and draw a line on the map.', 'sl.pick': 'Pick a section from the list first to make parallel or cross sections.',
+      'sl.open': 'Open · double-click to rename', 'sl.hide': 'Hide', 'sl.show': 'Show', 'sl.del': 'Delete', 'sl.hidden': 'hidden', 'sl.holes': '{0} holes',
+      'sl.rename': 'Section name', 'sl.base': 'base', 'sl.step': 'Spacing', 'sl.count': 'Count', 'sl.side': 'Side', 'sl.both': 'Both', 'sl.left': 'Left', 'sl.right': 'Right',
+      'sl.make': 'Create', 'sl.cancel': 'Cancel', 'sl.undel': '{0} deleted', 'sl.undo': 'Undo', 'sl.n': '{0} sections', 'sl.parHint': 'Direction runs from the start to the end of {0}. New sections keep its length and shape.',
+      'sec.cmp': 'Compare', 'sec.cross': '{0} crossing', 'r.cross': 'Crossing sections', 'r.allTitle': 'Section locations', 'r.tSecs': 'Sections', 'r.secCol': 'Section',
+      'rf.pdfall': 'All sections in one PDF (with location map)', 'rf.allLbl': 'All',
       'b.sec': 'Section', 'sec.title': 'Section {0}', 'sec.draw': 'Section line',
       'sec.hint': 'Click the ground or a hole to add line points (clicking a hole runs the line exactly through it). Add 2 or more points, then press “Make section” (or Enter, or double-click). Esc — cancel.',
       'sec.make': 'Make section', 'sec.cancel': 'Cancel', 'sec.meta': '{0} · {1} holes · corridor ±{2} m', 'sec.buf': 'Corridor', 'sec.ve': 'Vertical exaggeration', 'sec.auto': 'Auto',
@@ -687,6 +703,7 @@ window.V3 = (function () {
     loc.forEach((h) => { if (h.gz == null) h.gz = h.z || 0; });
     await buildHoleLayers();
     wireView();
+    drawSectionLine();
     if (SF.ct) buildContours();
   }
   async function buildHoleLayers() {
@@ -1195,15 +1212,42 @@ window.V3 = (function () {
      зурвас доторх цооногууд (идэвхтэй лог баганаар), хагарлын огтлолцлыг 2D зүсэлтээр харуулна. */
   const SEC = { drawing: false, pts: [], layer: null, wall: null, data: null, busy: false, faults: null,
     buf: [100, 250, 500, 1000].includes(+store.get('secBuf', 250)) ? +store.get('secBuf', 250) : 250,
-    ve: store.get('secVe', 'auto'), h: Math.min(0.75, Math.max(0.25, +store.get('secH', 0.44) || 0.44)), view: null };
+    ve: store.get('secVe', 'auto'), h: Math.min(0.75, Math.max(0.25, +store.get('secH', 0.44) || 0.44)), view: null,
+    // Олон зүсэлт: list = [{ n: 'A', c: өнгө, pts, hidden, data }], cur = идэвхтэй (SEC.data = cur.data)
+    list: [], cur: null, cmp: false, tok: 0, form: null, undo: null, views: new WeakMap(),
+    parStep: 250, parCnt: 2, parSide: 'both' };
+  { const pp = store.get('secPar', null); if (pp) { if ([100, 250, 500, 1000].includes(+pp.step)) SEC.parStep = +pp.step; if (+pp.cnt >= 1 && +pp.cnt <= 5) SEC.parCnt = +pp.cnt; if (['both', 'l', 'r'].includes(pp.side)) SEC.parSide = pp.side; } }
+  const SEC_COLORS = ['#f2b705', '#1e88e5', '#8e24aa', '#00897b', '#e64a19', '#6d4c41', '#c2185b', '#3949ab', '#7cb342', '#00acc1'];
+  const secNm = (it) => (it ? it.n + '–' + it.n + '′' : '');
+  const curN = () => (SEC.cur ? SEC.cur.n : 'A');
+  const curNm = () => curN() + '–' + curN() + '′';
+  const fileNm = () => String(curN()).replace(/[^0-9A-Za-zА-Яа-яЁёӨөҮү]/g, '') || 'A';
+  function nextSecName() {
+    const used = new Set(SEC.list.map((x) => x.n));
+    for (const c of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') if (!used.has(c)) return c;
+    let i = 1; while (used.has('S' + i)) i++; return 'S' + i;
+  }
+  function nextSecColor() { const used = new Set(SEC.list.map((x) => x.c)); return SEC_COLORS.find((c) => !used.has(c)) || SEC_COLORS[SEC.list.length % SEC_COLORS.length]; }
+  function saveSecs() { store.set('secs', SEC.list.map((x) => ({ n: x.n, c: x.c, pts: x.pts, hidden: !!x.hidden }))); }
+  function loadSecs() {
+    const a = store.get('secs', []); SEC.list = [];
+    (Array.isArray(a) ? a : []).forEach((x) => {
+      if (!x || !Array.isArray(x.pts) || x.pts.length < 2 || !x.pts.every((p) => Array.isArray(p) && isFinite(+p[0]) && isFinite(+p[1]))) return;
+      const n = String(x.n || '').trim().slice(0, 6);
+      SEC.list.push({ n: n && !SEC.list.some((y) => y.n === n) ? n : nextSecName(), c: /^#[0-9a-f]{6}$/i.test(x.c || '') ? x.c : null, pts: x.pts.map((p) => [+p[0], +p[1], p[2] ? String(p[2]) : null]), hidden: !!x.hidden, data: null });
+    });
+    SEC.list.forEach((x) => { if (!x.c) x.c = nextSecColor(); });
+  }
+  async function secData(it) { if (!it.data) it.data = await computeSection(it.pts); return it.data; }
   const hitLayersAll = () => [L_COLLAR, L_TRACE].concat(L_FRAC && L_FRAC.visible ? [L_FRAC] : []).concat(LOG_COLS.filter((c) => L_LOG[c] && L_LOG[c].visible).map((c) => L_LOG[c]));
   const holeHit = (r) => { const x = r.results.find((y) => y.graphic && y.graphic.attributes && y.graphic.attributes.hole); return x ? x.graphic : null; };
   function toggleSection(on) {
     SEC.drawing = on == null ? !SEC.drawing : !!on;
-    if (SEC.drawing) { if (M.on) toggleMeasure(false); select(null); showTip(null); if (!SEC.data) SEC.pts = []; else { SEC.pts = []; closeSectionPanel(true); } }
+    SEC.pts = [];
+    if (SEC.drawing) { if (M.on) toggleMeasure(false); select(null); showTip(null); SEC.form = null; if (!$('secPanel').hidden) closeSectionPanel(); }
     $('btnSec').setAttribute('aria-pressed', String(SEC.drawing));
     $('view').style.cursor = SEC.drawing ? 'crosshair' : '';
-    drawSectionLine(); renderSecDraw();
+    drawSectionLine(); renderSecDraw(); renderSecList();
   }
   async function addSectionPoint(e) {
     let lon, lat, hole = null;
@@ -1214,27 +1258,35 @@ window.V3 = (function () {
     SEC.pts.push([lon, lat, hole]);
     drawSectionLine(); renderSecDraw();
   }
-  const secLetter = (i, n) => (i === 0 ? 'A' : i === n - 1 ? 'A′' : String(i));
+  const secLetter = (i, n, nm) => { nm = nm || curN(); return i === 0 ? nm : i === n - 1 ? nm + '′' : String(i); };
   function drawSectionLine() {
     if (!MAP) return;
     const { GraphicsLayer, Graphic, Polyline, Point } = ESRI;
     if (!SEC.layer) { SEC.layer = new GraphicsLayer({ elevationInfo: { mode: 'on-the-ground' } }); MAP.add(SEC.layer); }
     SEC.layer.removeAll();
-    const P = SEC.pts, sr = { wkid: 4326 };
-    if (P.length >= 2) SEC.layer.add(new Graphic({ geometry: new Polyline({ paths: [P.map((p) => [p[0], p[1]])], spatialReference: sr }), symbol: { type: 'simple-line', color: [255, 214, 0, 1], width: 3 } }));
-    P.forEach((p, i) => {
-      SEC.layer.add(new Graphic({ geometry: new Point({ x: p[0], y: p[1], spatialReference: sr }), symbol: { type: 'simple-marker', color: [255, 214, 0], size: 9, outline: { color: [20, 20, 20], width: 1.2 } } }));
-      if (i === 0 || i === P.length - 1 || P.length > 2) SEC.layer.add(new Graphic({ geometry: new Point({ x: p[0], y: p[1], spatialReference: sr }),
-        symbol: { type: 'point-3d', symbolLayers: [{ type: 'text', text: P.length >= 2 ? secLetter(i, P.length) : 'A', size: 13, material: { color: [255, 214, 0] }, halo: { color: [10, 18, 24, 0.95], size: 1.8 }, font: { weight: 'bold' } }],
-          verticalOffset: { screenLength: 34, maxWorldLength: 1500, minWorldLength: 10 }, callout: { type: 'line', size: 1.2, color: [255, 214, 0, 0.9] } } }));
-    });
+    const sr = { wkid: 4326 };
+    // Нэг зүсэлтийн шугам: идэвхтэй (эсвэл зурж буй) нь бүдүүн, бүх оройтой; бусад нь нимгэн, зөвхөн хоёр үзүүрийн шошготой
+    const one = (P, col, nm, act) => {
+      const rgb = hexArr(col);
+      if (P.length >= 2) SEC.layer.add(new Graphic({ geometry: new Polyline({ paths: [P.map((p) => [p[0], p[1]])], spatialReference: sr }), symbol: { type: 'simple-line', color: rgb.concat(act ? 1 : 0.9), width: act ? 3.4 : 2.2 } }));
+      P.forEach((p, i) => {
+        const end = i === 0 || i === P.length - 1;
+        if (act || end) SEC.layer.add(new Graphic({ geometry: new Point({ x: p[0], y: p[1], spatialReference: sr }), symbol: { type: 'simple-marker', color: rgb, size: act ? 9 : 7, outline: { color: [20, 20, 20], width: 1.2 } } }));
+        if (end || (act && P.length > 2)) SEC.layer.add(new Graphic({ geometry: new Point({ x: p[0], y: p[1], spatialReference: sr }),
+          symbol: { type: 'point-3d', symbolLayers: [{ type: 'text', text: P.length >= 2 ? secLetter(i, P.length, nm) : nm, size: act ? 13 : 11.5, material: { color: rgb }, halo: { color: [10, 18, 24, 0.95], size: 1.8 }, font: { weight: 'bold' } }],
+            verticalOffset: { screenLength: act ? 34 : 26, maxWorldLength: 1500, minWorldLength: 10 }, callout: { type: 'line', size: 1.2, color: rgb.concat(0.9) } } }));
+      });
+    };
+    SEC.list.forEach((it) => { if (!it.hidden && it !== SEC.cur) one(it.pts, it.c, it.n, false); });
+    if (SEC.cur && !SEC.cur.hidden) one(SEC.cur.pts, SEC.cur.c, SEC.cur.n, true);
+    if (SEC.drawing && SEC.pts.length) one(SEC.pts, nextSecColor(), nextSecName(), true);
   }
   function renderSecDraw() {
     const box = $('secDraw'); if (!box) return;
     box.innerHTML = '';
     if (!SEC.drawing) { box.hidden = true; return; }
     box.hidden = false;
-    el('h4', null, box, t('sec.draw'));
+    el('h4', null, box, t('sec.draw') + ' · ' + nextSecName() + '–' + nextSecName() + '′');
     el('p', { class: 'mh' }, box, t('sec.hint'));
     if (SEC.pts.length) {
       const dl = el('dl', null, box);
@@ -1246,7 +1298,7 @@ window.V3 = (function () {
     const b = (k, fn, primary, dis) => { const x = el('button', { type: 'button', class: primary ? 'pri' : null, disabled: dis ? true : null }, bt, t(k)); x.addEventListener('click', fn); };
     b('sec.make', finishSection, true, SEC.pts.length < 2);
     if (SEC.pts.length) b('m.undo', () => { SEC.pts.pop(); drawSectionLine(); renderSecDraw(); });
-    b('sec.cancel', () => { SEC.pts = []; toggleSection(false); });
+    b('sec.cancel', () => toggleSection(false));
   }
   function secFrame(P) {
     const lat0 = P.reduce((a, p) => a + p[1], 0) / P.length, la = lat0 * Math.PI / 180, lon0 = P[0][0];
@@ -1277,12 +1329,199 @@ window.V3 = (function () {
     return SEC.faults;
   }
   async function finishSection() {
-    if (SEC.pts.length < 2 || SEC.busy) return;
+    if (SEC.pts.length < 2) return;
+    const it = { n: nextSecName(), c: nextSecColor(), pts: SEC.pts.slice(), hidden: false, data: null };
+    SEC.list.push(it); SEC.pts = [];
     SEC.drawing = false; $('btnSec').setAttribute('aria-pressed', 'false'); $('view').style.cursor = ''; renderSecDraw();
-    SEC.busy = true; openSectionPanel(); $('secBody').innerHTML = ''; el('div', { class: 'lgmsg sp-wait' }, $('secBody'), t('sec.busy'));
-    try { SEC.data = await computeSection(SEC.pts); drawSectionWall(); renderSection(); }
-    catch (e) { console.warn('section', e); $('secBody').innerHTML = ''; el('div', { class: 'lgmsg sp-wait' }, $('secBody'), t('sec.err', (e && e.message) || e)); }
-    SEC.busy = false;
+    saveSecs(); await activateSec(it);
+  }
+  // Зүсэлтийг идэвхтэй болгож доод самбарт харуулна (өгөгдлийг шаардлагатай үед л тооцно)
+  async function activateSec(it) {
+    if (!it || SEC.list.indexOf(it) < 0) return;
+    const tok = ++SEC.tok;
+    SEC.cmp = false; SEC.cur = it; it.hidden = false; saveSecs();
+    openSectionPanel(); drawSectionLine(); renderSecList(); renderSecTabs();
+    if (!it.data) {
+      SEC.data = null; if (SEC.wall) SEC.wall.removeAll();
+      $('secTtl').textContent = t('sec.title', secNm(it)); $('secMeta').textContent = ''; $('secLeg').innerHTML = '';
+      $('secBody').innerHTML = ''; el('div', { class: 'lgmsg sp-wait' }, $('secBody'), t('sec.busy'));
+      SEC.busy = true;
+      try { await secData(it); }
+      catch (e) { console.warn('section', e); if (tok === SEC.tok) { $('secBody').innerHTML = ''; el('div', { class: 'lgmsg sp-wait' }, $('secBody'), t('sec.err', (e && e.message) || e)); } SEC.busy = false; return; }
+      SEC.busy = false;
+      if (tok !== SEC.tok || SEC.cur !== it) return;
+    }
+    SEC.data = it.data; drawSectionWall(); renderSection(); renderSecList();
+  }
+  // Зурвас доторх цооногийн тоо, урт — жагсаалтад (өгөгдөл тооцоогүй байсан ч)
+  function secInfo(it) {
+    const F = secFrame(it.pts); let n = 0;
+    HOLES.forEach((h) => { if (h.lon != null && F.project(...F.toXY(h.lon, h.lat)).d <= SEC.buf) n++; });
+    return fmtLen(F.L) + ' · ' + t('sl.holes', n);
+  }
+  // Бусад зүсэлттэй огтлолцох цэгүүд (идэвхтэй зүсэлтийн дагуух зай)
+  function secCrossings(it) {
+    const D = it && it.data; if (!D) return [];
+    const out = [];
+    SEC.list.forEach((o) => {
+      if (o === it || o.hidden || o.pts.length < 2) return;
+      const Q = o.pts.map((p) => D.F0.toXY(p[0], p[1]));
+      for (let i = 0; i < Q.length - 1; i++) {
+        const [px, py] = Q[i], [qx, qy] = Q[i + 1];
+        D.F0.segs.forEach((g) => {
+          const rx = g.b[0] - g.a[0], ry = g.b[1] - g.a[1], sx = qx - px, sy = qy - py, den = rx * sy - ry * sx; if (Math.abs(den) < 1e-9) return;
+          const u = ((px - g.a[0]) * sy - (py - g.a[1]) * sx) / den, v = ((px - g.a[0]) * ry - (py - g.a[1]) * rx) / den;
+          if (u >= 0 && u <= 1 && v >= 0 && v <= 1) out.push({ s: g.c0 + u * g.len, it: o });
+        });
+      }
+    });
+    return out.sort((a, b) => a.s - b.s);
+  }
+  // Зэрэгцээ зүсэлтүүд: суурь зүсэлтийг ерөнхий чиглэлд нь перпендикуляр шилжүүлнэ
+  function secAxis(it) {
+    const F = secFrame(it.pts), a = F.V[0], b = F.V[F.V.length - 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    return { F, ux: (b[0] - a[0]) / L, uy: (b[1] - a[1]) / L, nx: -(b[1] - a[1]) / L, ny: (b[0] - a[0]) / L };
+  }
+  function makeParallel() {
+    const base = SEC.cur; if (!base) return;
+    const { F, nx, ny } = secAxis(base), ks = [];
+    for (let k = SEC.parCnt; k >= 1; k--) if (SEC.parSide !== 'r') ks.push(k);
+    for (let k = 1; k <= SEC.parCnt; k++) if (SEC.parSide !== 'l') ks.push(-k);
+    ks.forEach((k) => {
+      const off = k * SEC.parStep;
+      SEC.list.push({ n: nextSecName(), c: nextSecColor(), pts: F.V.map(([x, y]) => { const [lon, lat] = F.toLL(x + nx * off, y + ny * off); return [lon, lat, null]; }), hidden: false, data: null });
+    });
+    SEC.form = null; saveSecs(); drawSectionLine(); renderSecList(); renderSecTabs();
+  }
+  // Хөндлөн зүсэлт: суурь зүсэлтийн голоор, ижил урттай (4 км-ээс ихгүй), перпендикуляр
+  function makePerp() {
+    const base = SEC.cur; if (!base) return;
+    const { F, nx, ny } = secAxis(base), [cx, cy] = F.at(F.L / 2), h = Math.min(F.L, 4000) / 2;
+    const pts = [[cx + nx * h, cy + ny * h], [cx - nx * h, cy - ny * h]].map(([x, y]) => { const [lon, lat] = F.toLL(x, y); return [lon, lat, null]; });
+    const it = { n: nextSecName(), c: nextSecColor(), pts, hidden: false, data: null };
+    SEC.list.push(it); SEC.form = null; saveSecs(); activateSec(it);
+  }
+  function toggleSecHidden(it) {
+    it.hidden = !it.hidden; saveSecs();
+    if (it.hidden && it === SEC.cur) closeSectionPanel(); else { drawSectionLine(); renderSecList(); }
+    renderSecTabs(); if (SEC.cmp) compareSecs();
+  }
+  function deleteSec(it) {
+    const i = SEC.list.indexOf(it); if (i < 0) return;
+    SEC.list.splice(i, 1); SEC.undo = { it, i }; it.data = null;
+    if (it === SEC.cur) closeSectionPanel(); else { saveSecs(); drawSectionLine(); renderSecList(); }
+    renderSecTabs(); if (SEC.cmp) compareSecs();
+  }
+  function undoDelete() {
+    const u = SEC.undo; if (!u) return; SEC.undo = null;
+    if (SEC.list.some((x) => x.n === u.it.n)) u.it.n = nextSecName();
+    SEC.list.splice(Math.min(u.i, SEC.list.length), 0, u.it); saveSecs(); drawSectionLine(); renderSecList(); renderSecTabs();
+  }
+  function renameSec(it, row, btn) {
+    const inp = el('input', { type: 'text', class: 'snin', value: it.n, maxlength: '6', 'aria-label': t('sl.rename') });
+    row.replaceChild(inp, btn); inp.focus(); inp.select();
+    let done = false;
+    const fin = (ok) => {
+      if (done) return; done = true;
+      const v = inp.value.trim().replace(/[′'–\-\s]/g, '').slice(0, 6);
+      if (ok && v && !SEC.list.some((x) => x !== it && x.n === v)) { it.n = v; saveSecs(); }
+      drawSectionLine(); renderSecList(); renderSecTabs(); if (it === SEC.cur && SEC.data) renderSection();
+    };
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); fin(true); } else if (e.key === 'Escape') { e.stopPropagation(); fin(false); } });
+    inp.addEventListener('blur', () => fin(true));
+  }
+  const EYE = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const EYE_OFF = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.9 8.3 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+  // Зүүн самбар: зүсэлтийн жагсаалт ба хэрэгслүүд
+  function renderSecList() {
+    const host = $('secList'); if (!host) return;
+    host.innerHTML = '';
+    if (!SEC.list.length) el('p', { class: 'snote' }, host, t('sl.empty'));
+    SEC.list.forEach((it) => {
+      const row = el('div', { class: 'srow' + (it === SEC.cur ? ' on' : '') + (it.hidden ? ' off' : '') }, host);
+      el('i', { class: 'sc', style: 'background:' + it.c }, row);
+      const nm = el('button', { type: 'button', class: 'snm', title: t('sl.open') }, row, secNm(it));
+      nm.addEventListener('click', () => activateSec(it));
+      nm.addEventListener('dblclick', (e) => { e.preventDefault(); renameSec(it, row, nm); });
+      el('small', null, row, it.hidden ? t('sl.hidden') : secInfo(it));
+      const eye = el('button', { type: 'button', class: 'sic', title: t(it.hidden ? 'sl.show' : 'sl.hide'), 'aria-label': t(it.hidden ? 'sl.show' : 'sl.hide') + ' ' + secNm(it), 'aria-pressed': String(!it.hidden) }, row);
+      eye.innerHTML = it.hidden ? EYE_OFF : EYE; eye.addEventListener('click', () => toggleSecHidden(it));
+      const del = el('button', { type: 'button', class: 'sic del', title: t('sl.del'), 'aria-label': t('sl.del') + ' ' + secNm(it) }, row, '×');
+      del.addEventListener('click', () => deleteSec(it));
+    });
+    if (SEC.undo) {
+      const u = el('div', { class: 'sundo' }, host); el('span', null, u, t('sl.undel', secNm(SEC.undo.it)));
+      const b = el('button', { type: 'button' }, u, t('sl.undo')); b.addEventListener('click', undoDelete);
+    }
+    const bt = el('div', { class: 'sbtns' }, host);
+    const B = (k, fn, dis, on) => { const b = el('button', { type: 'button', disabled: dis ? true : null, 'aria-pressed': on == null ? null : String(on) }, bt, t(k)); b.addEventListener('click', fn); return b; };
+    B('sl.draw', () => toggleSection(true), false, SEC.drawing);
+    B('sl.par', () => { SEC.form = SEC.form === 'par' ? null : 'par'; renderSecList(); }, !SEC.cur, SEC.form === 'par');
+    B('sl.perp', () => makePerp(), !SEC.cur);
+    B('sl.pdf', () => runReport('pdfall'), !SEC.list.some((x) => !x.hidden));
+    if (SEC.form === 'par' && SEC.cur) {
+      const f = el('div', { class: 'spar' }, host);
+      el('div', { class: 'sfh' }, f, t('sl.par').replace(/^\S+\s/, '') + ' · ' + t('sl.base') + ' ' + secNm(SEC.cur));
+      const sel = (k, opts, v) => { const l = el('label', null, f); el('span', null, l, t(k)); const s = el('select', null, l); opts.forEach(([val, lab]) => { const o = el('option', { value: String(val) }, s, lab); if (String(val) === String(v)) o.selected = true; }); return s; };
+      const st = sel('sl.step', [100, 250, 500, 1000].map((v) => [v, v + ' ' + t('u.m')]), SEC.parStep);
+      const ct = sel('sl.count', [1, 2, 3, 4, 5].map((v) => [v, String(v)]), SEC.parCnt);
+      const sd = sel('sl.side', [['both', t('sl.both')], ['l', t('sl.left')], ['r', t('sl.right')]], SEC.parSide);
+      el('p', { class: 'snote' }, f, t('sl.parHint', secNm(SEC.cur)));
+      const fb = el('div', { class: 'sfb' }, f);
+      const go = el('button', { type: 'button', class: 'pri' }, fb, t('sl.make'));
+      go.addEventListener('click', () => { SEC.parStep = +st.value; SEC.parCnt = +ct.value; SEC.parSide = sd.value; store.set('secPar', { step: SEC.parStep, cnt: SEC.parCnt, side: SEC.parSide }); makeParallel(); });
+      const no = el('button', { type: 'button' }, fb, t('sl.cancel')); no.addEventListener('click', () => { SEC.form = null; renderSecList(); });
+    } else if (!SEC.cur && SEC.list.length) el('p', { class: 'snote' }, host, t('sl.pick'));
+  }
+  // Доод самбарын табууд
+  function renderSecTabs() {
+    const host = $('secTabs'); if (!host) return;
+    host.innerHTML = '';
+    SEC.list.forEach((it) => {
+      const b = el('button', { type: 'button', class: 'stab' + (it.hidden ? ' off' : ''), 'aria-pressed': String(!SEC.cmp && it === SEC.cur) }, host);
+      el('i', { style: 'background:' + it.c }, b); b.appendChild(document.createTextNode(secNm(it)));
+      b.addEventListener('click', () => activateSec(it));
+    });
+    if (SEC.list.filter((x) => !x.hidden).length >= 2) {
+      const c = el('button', { type: 'button', class: 'stab cmp', 'aria-pressed': String(SEC.cmp) }, host, '⊞ ' + t('sec.cmp'));
+      c.addEventListener('click', () => { if (SEC.cmp) activateSec(SEC.cur || SEC.list.find((x) => !x.hidden)); else compareSecs(); });
+    }
+  }
+  // Зэрэгцүүлж харах: харагдах бүх зүсэлтийг ижил босоо өсгөлтөөр дээрээс доош
+  async function compareSecs() {
+    const vis = SEC.list.filter((x) => !x.hidden);
+    if (vis.length < 2) { if (SEC.cmp) { SEC.cmp = false; if (SEC.cur) activateSec(SEC.cur); else closeSectionPanel(); } return; }
+    const tok = ++SEC.tok;
+    SEC.cmp = true; if (SEC.wall) SEC.wall.removeAll();
+    openSectionPanel(); renderSecTabs();
+    $('secTtl').textContent = t('sec.cmp'); $('secMeta').textContent = t('sl.n', vis.length); $('secLeg').innerHTML = '';
+    $('secBody').innerHTML = ''; el('div', { class: 'lgmsg sp-wait' }, $('secBody'), t('sec.busy'));
+    try { for (const it of vis) await secData(it); }
+    catch (e) { console.warn('compare', e); if (tok === SEC.tok) { $('secBody').innerHTML = ''; el('div', { class: 'lgmsg sp-wait' }, $('secBody'), t('sec.err', (e && e.message) || e)); } return; }
+    if (tok !== SEC.tok || !SEC.cmp) return;
+    renderCompare(); renderSecList();
+  }
+  function renderCompare() {
+    const vis = SEC.list.filter((x) => !x.hidden && x.data), body = $('secBody'); if (!body) return;
+    body.innerHTML = '';
+    const keepC = SEC.cur, keepD = SEC.data, keepV = SEC.view;
+    const W = Math.max(320, body.clientWidth - 2), perH = Math.max(240, Math.min(420, body.clientHeight - 34));
+    let ve = SEC.ve === 'auto' ? null : +SEC.ve;
+    if (!ve) ve = Math.min(...vis.map((it) => { SEC.cur = it; SEC.data = it.data; return sectionSvg({ W, availH: perH }).ve; }));
+    const seams = new Set(), hsAll = [];
+    vis.forEach((it) => {
+      SEC.cur = it; SEC.data = it.data;
+      const hd = el('button', { type: 'button', class: 'cmph' }, body); el('i', { style: 'background:' + it.c }, hd); el('b', null, hd, secNm(it)); el('small', null, hd, secMeta());
+      hd.addEventListener('click', () => activateSec(it));
+      const r = sectionSvg({ W, availH: perH, ve }); body.appendChild(r.svg);
+      r.seamsShown.forEach((s) => seams.add(s)); hsAll.push(...r.holes);
+    });
+    SEC.cur = keepC; SEC.data = keepD; SEC.view = keepV;
+    const lg = $('secLeg'); lg.innerHTML = '';
+    seams.forEach((s) => { const c = el('span', null, lg); el('i', { style: 'background:' + SEAM_COLOR[s] }, c); c.appendChild(document.createTextNode(s)); });
+    if (seams.size) el('span', { class: 'sep' }, lg);
+    const col = secColumn(); el('span', { class: 'cap' }, lg, t('sec.col', t('cb.' + col)) + ' · ' + t('sec.scale', ve));
+    secLegendItems(col, hsAll).forEach(([c, l]) => { const x = el('span', null, lg); el('i', { style: 'background:' + c }, x); x.appendChild(document.createTextNode(l)); });
   }
   async function computeSection(P) {
     const F0 = secFrame(P), L = F0.L; if (!(L > 1)) throw new Error('length');
@@ -1343,7 +1582,7 @@ window.V3 = (function () {
     stations.forEach((s) => { const [x, y] = D.F0.at(s), [lon, lat] = D.F0.toLL(x, y), [X, Y] = merc(lon, lat); pos.push(X, Y, (zAt(s) + 2) * EX, X, Y, zb * EX); });
     for (let i = 0; i < stations.length - 1; i++) { const t0 = 2 * i, b0 = t0 + 1, t1 = t0 + 2, b1 = t0 + 3; faces.push(t0, b0, t1, t1, b0, b1, t0, t1, b0, t1, b1, b0); }
     SEC.wall.add(new Graphic({ geometry: new Mesh({ spatialReference: { wkid: 3857 }, vertexAttributes: { position: new Float64Array(pos) }, components: [{ faces: new Uint32Array(faces), shading: 'flat' }] }),
-      symbol: { type: 'mesh-3d', symbolLayers: [{ type: 'fill', material: { color: [255, 214, 0, 0.16], colorMixMode: 'replace' }, edges: { type: 'solid', color: [255, 214, 0, 0.85], size: 1 } }] } }));
+      symbol: { type: 'mesh-3d', symbolLayers: [{ type: 'fill', material: { color: hexArr(SEC.cur ? SEC.cur.c : '#ffd600').concat(0.16), colorMixMode: 'replace' }, edges: { type: 'solid', color: hexArr(SEC.cur ? SEC.cur.c : '#ffd600').concat(0.85), size: 1 } }] } }));
   }
   function secRange(D) {
     const hs = D.holes.filter((o) => o.d <= SEC.buf);
@@ -1369,15 +1608,15 @@ window.V3 = (function () {
     const legItems = showL ? D.seams.filter((sm) => SEAM.on && !SEAM.ex.has(sm.s)).map((sm) => [SEAM_COLOR[sm.s] || '#9aa4ad', sm.s]).concat(secLegendItems(colL, hsL)) : [];
     const legPos = []; { let lx = m.l, row = 0; legItems.forEach(([c, l]) => { const w = 28 + l.length * 6.4; if (lx + w > W - m.r && lx > m.l) { lx = m.l; row++; } legPos.push([lx, row, c, l]); lx += w; }); legPos.rows = legItems.length ? row0(legPos) : 0; }
     const { zTop, zBot } = secRange(D), plotW = Math.max(200, W - m.l - m.r), xs = plotW / D.L;
-    let ve = SEC.ve === 'auto' ? null : +SEC.ve;
+    let ve = opts.ve || (SEC.ve === 'auto' ? null : +SEC.ve);
     if (!ve) { const fit = Math.max(60, (opts.availH || 300) - m.t - m.b) / ((zTop - zBot) * xs); ve = [50, 40, 25, 20, 15, 10, 8, 5, 4, 3, 2.5, 2, 1.5, 1].find((v) => v <= fit) || 1; }
     const zs = xs * ve, plotH = (zTop - zBot) * zs;
     const legH = showL ? 18 * legPos.rows + 40 : 0, H = Math.ceil(m.t + plotH + m.b + legH);
     const X = (s) => m.l + s * xs, Z = (z) => m.t + (zTop - z) * zs;
     const svg = S('svg', { xmlns: SVGNS, width: W, height: H, viewBox: `0 0 ${W} ${H}`, 'font-family': "Inter, 'Segoe UI', Arial, sans-serif", class: 'secsvg' });
-    SEC.view = { X, Z, xs, zs, m, zTop, zBot, ve, W, H };
+    SEC.view = { X, Z, xs, zs, m, zTop, zBot, ve, W, H }; SEC.views.set(svg, SEC.view);
     S('rect', { width: W, height: H, fill: '#fff' }, svg);
-    const defs = S('defs', null, svg), clip = S('clipPath', { id: 'secClip' }, defs); S('rect', { x: m.l, y: m.t, width: plotW, height: plotH }, clip);
+    const defs = S('defs', null, svg), clipId = 'secClip' + (++SEC.clipN || (SEC.clipN = 1)), clip = S('clipPath', { id: clipId }, defs); S('rect', { x: m.l, y: m.t, width: plotW, height: plotH }, clip);
     // Сүлжээ
     const g0 = S('g', { 'font-size': 11, fill: '#5b6670' }, svg);
     const zStep = niceStep(zTop - zBot, Math.max(3, plotH / 46)), sStep = niceStep(D.L, Math.max(3, plotW / 110));
@@ -1386,7 +1625,7 @@ window.V3 = (function () {
     S('text', { x: m.l + plotW / 2, y: m.t + plotH + 34, 'text-anchor': 'middle', 'font-size': 11.5, fill: '#33404a', 'font-weight': 600 }, g0, t('sec.axisX'));
     const ya = S('text', { x: 16, y: m.t + plotH / 2, 'text-anchor': 'middle', 'font-size': 11.5, fill: '#33404a', 'font-weight': 600, transform: `rotate(-90 16 ${m.t + plotH / 2})` }, g0, t('sec.axisZ'));
     void ya;
-    const gp = S('g', { 'clip-path': 'url(#secClip)' }, svg);
+    const gp = S('g', { 'clip-path': 'url(#' + clipId + ')' }, svg);
     // Газар доорх хэсэг
     const terr = D.samples.filter((q) => q.z != null);
     S('path', { d: 'M' + terr.map((q) => X(q.s).toFixed(1) + ',' + Z(q.z).toFixed(1)).join('L') + `L${X(D.L)},${m.t + plotH}L${X(0)},${m.t + plotH}Z`, fill: '#f5f0e6' }, gp);
@@ -1411,6 +1650,12 @@ window.V3 = (function () {
       let zt = zTop; let best = Infinity; D.samples.forEach((q) => { if (Math.abs(q.s - s) < best && q.z != null) { best = Math.abs(q.s - s); zt = q.z; } });
       S('line', { x1: X(s), x2: X(s), y1: Z(zt), y2: m.t + plotH, stroke: '#e53935', 'stroke-width': 1.6, 'stroke-dasharray': '7 5', 'data-tip': t('sec.fault') }, gp);
       S('text', { x: X(s) + 4, y: Z(zt) + 14, 'font-size': 10.5, fill: '#c62828', 'font-weight': 700 }, gp, t('sec.fault'));
+    });
+    // Бусад зүсэлттэй огтлолцох цэг
+    secCrossings(SEC.cur).forEach((x) => {
+      const nm = secNm(x.it);
+      S('line', { x1: X(x.s), x2: X(x.s), y1: m.t, y2: m.t + plotH, stroke: x.it.c, 'stroke-width': 1.8, 'stroke-dasharray': '2 3', 'data-tip': t('sec.cross', nm) + ' · ' + nf0.format(x.s) + ' ' + t('u.m') }, gp);
+      S('text', { x: X(x.s) + 4, y: m.t + 14, 'font-size': 10.5, 'font-weight': 700, fill: x.it.c, stroke: '#fff', 'stroke-width': 2.6, 'paint-order': 'stroke', 'pointer-events': 'none' }, gp, nm);
     });
     // Цооногууд
     const col = secColumn(), cw = Math.max(5, Math.min(12, plotW / 90));
@@ -1449,13 +1694,13 @@ window.V3 = (function () {
     });
     // A, A′ ба нугалаа
     const gt = S('g', { 'font-size': 14, 'font-weight': 800, fill: '#0c2839' }, svg);
-    S('text', { x: X(0), y: head + 18, 'text-anchor': 'start' }, gt, 'A');
-    S('text', { x: X(D.L), y: head + 18, 'text-anchor': 'end' }, gt, 'A′');
+    S('text', { x: X(0), y: head + 18, 'text-anchor': 'start' }, gt, curN());
+    S('text', { x: X(D.L), y: head + 18, 'text-anchor': 'end' }, gt, curN() + '′');
     D.bends.forEach((s, i) => { S('path', { d: `M${X(s) - 5},${head + 8}L${X(s) + 5},${head + 8}L${X(s)},${head + 16}Z`, fill: '#0c2839' }, gt); S('text', { x: X(s), y: head + 30, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 600 }, gt, String(i + 1)); S('line', { x1: X(s), x2: X(s), y1: m.t, y2: m.t + plotH, stroke: '#c9d2da', 'stroke-dasharray': '2 3' }, svg); });
     S('rect', { x: m.l, y: m.t, width: plotW, height: plotH, fill: 'none', stroke: '#8d99a4' }, svg);
     S('text', { x: m.l + plotW, y: m.t + plotH + 34, 'text-anchor': 'end', 'font-size': 11, fill: '#5b6670' }, svg, t('sec.scale', ve));
     if (showT) {
-      S('text', { x: m.l, y: 26, 'font-size': 18, 'font-weight': 800, fill: '#0c2839' }, svg, t('sec.title', 'A–A′'));
+      S('text', { x: m.l, y: 26, 'font-size': 18, 'font-weight': 800, fill: '#0c2839' }, svg, t('sec.title', curNm()));
       S('text', { x: m.l, y: 48, 'font-size': 12, fill: '#5b6670' }, svg, secMeta() + ' · ' + t('sec.date') + ' ' + localDate() + ' · ' + t('sec.col', t('cb.' + col)));
       S('text', { x: W - m.r, y: 26, 'font-size': 12, 'text-anchor': 'end', fill: '#5b6670' }, svg, 'RegaPro · ' + t('crumb'));
     }
@@ -1482,14 +1727,16 @@ window.V3 = (function () {
     $('view').parentNode.classList.add('has-sec'); $('view').parentNode.style.setProperty('--sech', Math.round(SEC.h * 100) + '%');
     $('secBuf').value = String(SEC.buf); $('secVe').value = String(SEC.ve);
   }
-  function closeSectionPanel(keepLine) {
+  // Самбарыг хаана (зүсэлтүүд жагсаалтад үлдэнэ)
+  function closeSectionPanel() {
     $('secPanel').hidden = true; $('view').parentNode.classList.remove('has-sec');
-    SEC.data = null; if (SEC.wall) SEC.wall.removeAll();
-    if (!keepLine) { SEC.pts = []; drawSectionLine(); }
+    SEC.tok++; SEC.cur = null; SEC.data = null; SEC.cmp = false; if (SEC.wall) SEC.wall.removeAll();
+    drawSectionLine(); renderSecList(); renderSecTabs();
   }
   function renderSection() {
+    if (SEC.cmp) { renderCompare(); return; }
     const D = SEC.data, body = $('secBody'); if (!D || !body) return;
-    $('secTtl').textContent = t('sec.title', 'A–A′'); $('secMeta').textContent = secMeta();
+    $('secTtl').textContent = t('sec.title', curNm()); $('secMeta').textContent = secMeta();
     body.innerHTML = '';
     const r = sectionSvg({ W: Math.max(320, body.clientWidth - 2), availH: body.clientHeight - 4 });
     body.appendChild(r.svg);
@@ -1500,9 +1747,10 @@ window.V3 = (function () {
     el('span', { class: 'cap' }, lg, t('sec.col', t('cb.' + r.col)));
     secLegendItems(r.col, r.holes).forEach(([c, l]) => { const x = el('span', null, lg); el('i', { style: 'background:' + c }, x); x.appendChild(document.createTextNode(l)); });
     if (D.faults.length) { const x = el('span', null, lg); el('i', { class: 'flt' }, x); x.appendChild(document.createTextNode(t('sec.fault'))); }
+    secCrossings(SEC.cur).forEach((c) => { const x = el('span', null, lg); el('i', { class: 'xs', style: 'border-color:' + c.it.c }, x); x.appendChild(document.createTextNode(t('sec.cross', secNm(c.it)))); });
   }
   function secPointer(e) {
-    const tip = $('secTip'), V = SEC.view, svg = e.currentTarget.querySelector('svg'); if (!V || !svg) return;
+    const tip = $('secTip'), svg = (e.target.closest && e.target.closest('svg')) || e.currentTarget.querySelector('svg'), V = (svg && SEC.views.get(svg)) || SEC.view; if (!V || !svg) return;
     const rc = svg.getBoundingClientRect(), x = e.clientX - rc.left, y = e.clientY - rc.top;
     if (x < V.m.l || y < V.m.t || x > V.W - V.m.r || y > V.H - V.m.b) { tip.hidden = true; return; }
     const s = (x - V.m.l) / V.xs, z = V.zTop - (y - V.m.t) / V.zs;
@@ -1520,7 +1768,7 @@ window.V3 = (function () {
     const keep = SEC.view, body = $('secBody');
     const r = sectionSvg({ W: 1600, availH: Math.max(520, body.clientHeight * 1600 / Math.max(320, body.clientWidth)), exp: true });
     SEC.view = keep;
-    const xml = new XMLSerializer().serializeToString(r.svg), name = 'zuselt_A-A_' + localDate();
+    const xml = new XMLSerializer().serializeToString(r.svg), name = 'zuselt_' + fileNm() + '-' + fileNm() + '_' + localDate();
     if (fmtType === 'svg') { saveBlob(new Blob([xml], { type: 'image/svg+xml' }), name + '.svg'); return; }
     const img = new Image();
     img.onload = () => {
@@ -1532,9 +1780,10 @@ window.V3 = (function () {
   }
   function wireSection() {
     $('btnSec').addEventListener('click', () => toggleSection());
-    $('secClose').addEventListener('click', () => closeSectionPanel(false));
-    $('secBuf').addEventListener('change', (e) => { SEC.buf = +e.target.value; store.set('secBuf', SEC.buf); renderSection(); });
+    $('secClose').addEventListener('click', () => closeSectionPanel());
+    $('secBuf').addEventListener('change', (e) => { SEC.buf = +e.target.value; store.set('secBuf', SEC.buf); renderSection(); renderSecList(); });
     $('secVe').addEventListener('change', (e) => { SEC.ve = e.target.value; store.set('secVe', SEC.ve); renderSection(); });
+    loadSecs(); renderSecList(); renderSecTabs();
     renderRepMenu();
     $('secRep').addEventListener('click', (e) => { e.stopPropagation(); const mm = $('secRepMenu'); mm.hidden = !mm.hidden; $('secRep').setAttribute('aria-expanded', String(!mm.hidden)); });
     document.addEventListener('click', (e) => { const mm = $('secRepMenu'); if (mm && !mm.hidden && !e.target.closest('.rep')) { mm.hidden = true; $('secRep').setAttribute('aria-expanded', 'false'); } });
@@ -1542,7 +1791,7 @@ window.V3 = (function () {
     body.addEventListener('mousemove', secPointer);
     body.addEventListener('mouseleave', () => { $('secTip').hidden = true; });
     body.addEventListener('click', (e) => { const g = e.target.closest && e.target.closest('[data-hole]'); if (g) select(g.getAttribute('data-hole'), false); });
-    if (window.ResizeObserver) new ResizeObserver(debounce(() => { const sp = $('secPanel'); if (SEC.data && sp && !sp.hidden) renderSection(); }, 120)).observe(body);
+    if (window.ResizeObserver) new ResizeObserver(debounce(() => { const sp = $('secPanel'); if ((SEC.data || SEC.cmp) && sp && !sp.hidden) renderSection(); }, 120)).observe(body);
     // Самбарын өндрийг чирж өөрчилнө
     const grip = $('secGrip'), sc = $('view').parentNode;
     grip.addEventListener('pointerdown', (e) => {
@@ -1605,6 +1854,13 @@ window.V3 = (function () {
     const svg = S('svg', { xmlns: SVGNS, width: W, height: H, viewBox: `0 0 ${W} ${H}`, 'font-family': "Inter, 'Segoe UI', Arial, sans-serif" });
     S('rect', { width: W, height: H, fill: '#fbfcfd', stroke: '#8d99a4' }, svg);
     const line = D.P.map((p) => F0.toXY(p[0], p[1]));
+    // Бусад зүсэлт (нимгэн, тасархай)
+    SEC.list.forEach((o) => {
+      if (o === SEC.cur || o.hidden) return;
+      const q = o.pts.map((p) => F0.toXY(p[0], p[1]));
+      S('polyline', { points: q.map((p) => X(p[0]) + ',' + Y(p[1])).join(' '), fill: 'none', stroke: o.c, 'stroke-width': 1.4, 'stroke-dasharray': '5 3' }, svg);
+      [[q[0], o.n], [q[q.length - 1], o.n + '′']].forEach(([p, l]) => { if (X(p[0]) > 8 && X(p[0]) < W - 8 && Y(p[1]) > 12 && Y(p[1]) < H - 4) S('text', { x: X(p[0]), y: Y(p[1]) - 6, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: o.c, stroke: '#fff', 'stroke-width': 2.6, 'paint-order': 'stroke' }, svg, l); });
+    });
     S('polyline', { points: line.map((p) => X(p[0]) + ',' + Y(p[1])).join(' '), fill: 'none', stroke: '#ffd600', 'stroke-opacity': 0.28, 'stroke-width': Math.max(2, 2 * SEC.buf * k), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
     near.forEach((o) => { const p = F0.toXY(o.h.lon, o.h.lat); if (X(p[0]) > 0 && X(p[0]) < W && Y(p[1]) > 0 && Y(p[1]) < H) S('circle', { cx: X(p[0]), cy: Y(p[1]), r: 2.6, fill: '#b9c2ca' }, svg); });
     S('polyline', { points: line.map((p) => X(p[0]) + ',' + Y(p[1])).join(' '), fill: 'none', stroke: '#0c2839', 'stroke-width': 2.2 }, svg);
@@ -1629,10 +1885,11 @@ window.V3 = (function () {
     const shown = D.seams.filter((sm) => SEAM.on && !SEAM.ex.has(sm.s));
     const vs = D.P.map((p, i) => { const u = toUtm(p[1], p[0]); return { n: secLetter(i, D.P.length), lat: p[1], lon: p[0], E: u.e, N: u.n, zone: u.zone, s: i === 0 ? 0 : i === D.P.length - 1 ? D.L : D.bends[i - 1], hole: p[2] || '' }; });
     const zs = D.samples.filter((q) => q.z != null).map((q) => q.z);
-    const name = 'A–A′', file = 'zuselt_A-A_' + date;
+    const name = curNm(), file = 'zuselt_' + fileNm() + '-' + fileNm() + '_' + date;
     const info = [[t('r.len'), fmtLen(D.L)], [t('sec.buf'), '±' + SEC.buf + ' ' + t('u.m')], [t('r.nholes'), String(hs.length)], [t('r.col'), t('cb.' + col)],
       [t('r.ground'), fmt(Math.min(...zs), 0) + '–' + fmt(Math.max(...zs), 0) + ' ' + t('u.masl')], [t('r.seams'), shown.map((s) => s.s).join(', ') || '–'],
-      [t('r.faults'), D.faults.length ? D.faults.map((s) => nf0.format(s) + ' ' + t('u.m')).join(', ') : '–'], [t('r.by'), USER || '–'], [t('sec.date'), date]];
+      [t('r.faults'), D.faults.length ? D.faults.map((s) => nf0.format(s) + ' ' + t('u.m')).join(', ') : '–'],
+      [t('r.cross'), secCrossings(SEC.cur).map((x) => secNm(x.it) + ' · ' + nf0.format(x.s) + ' ' + t('u.m')).join(', ') || '–'], [t('r.by'), USER || '–'], [t('sec.date'), date]];
     const T = (cols, rows, title) => ({ title, cols, rows });
     const vtx = T([{ t: t('r.pt') }, { t: t('r.ch'), k: 'num', d: 0 }, { t: t('r.lat'), k: 'num', d: 6 }, { t: t('r.lon'), k: 'num', d: 6 }, { t: 'UTM E', k: 'num', d: 1 }, { t: 'UTM N', k: 'num', d: 1 }, { t: t('r.hole') }],
       vs.map((v) => [v.n, v.s, v.lat, v.lon, v.E, v.N, v.hole]), t('r.tVtx'));
@@ -1656,13 +1913,13 @@ window.V3 = (function () {
     return { name, file, date, col, info, vtx, holes, seams, picks, ivs, prof, faults, shown: shown.map((s) => s.s), hs, legend: secLegendItems(col, hs) };
   }
   const cellTxt = (v, c) => (v == null || v === '' ? (c.k ? '–' : '') : typeof v === 'string' ? v : c.k === 'int' ? nf0.format(v) : c.k === 'num' ? (c.d === 0 ? nf0 : new Intl.NumberFormat('en-US', { minimumFractionDigits: c.d, maximumFractionDigits: c.d })).format(v) : String(v));
-  async function secImages(R) {
+  async function secImages(R, opts) {
     const body = $('secBody'), keep = SEC.view;
     const sec = sectionSvg({ W: 1500, availH: 720, title: false, legend: true });
     SEC.view = keep;
     const [img, plan] = await Promise.all([svgPng(sec.svg, 2), svgPng(planSvg(560, 400), 3)]);
     const plotFrac = sec.plotW / sec.W;
-    let v3d = null; try { v3d = await view3dImage(); } catch (e) { console.warn('3d shot', e); }
+    let v3d = null; if (!(opts && opts.no3d)) { try { v3d = await view3dImage(); } catch (e) { console.warn('3d shot', e); } }
     return { img, plan, ve: sec.ve, plotFrac, v3d };
   }
   // 3D харагдацын зураг: одоогийн камераар авч, гарчиг, хойд зүг, тэмдэглэгээ нэмнэ
@@ -1705,7 +1962,7 @@ window.V3 = (function () {
     cv.width = W; cv.height = Math.round(top + Hs + legH);
     cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height);
     font('800', 22); cx.fillStyle = '#0c2839'; cx.textBaseline = 'alphabetic';
-    cx.fillText(t('r.v3dTitle') + (SEC.data ? ' · ' + t('sec.title', 'A–A′') : ''), pad, 34 * s);
+    cx.fillText(t('r.v3dTitle') + (SEC.data ? ' · ' + t('sec.title', curNm()) : ''), pad, 34 * s);
     font('400', 13); cx.fillStyle = '#5b6670';
     const meta = [$('asof').textContent, t('sec.date') + ' ' + localDate()].concat(EX !== 1 ? [t('exag.note', EX)] : []).filter(Boolean).join(' · ');
     cx.fillText(meta, pad, 54 * s);
@@ -1734,10 +1991,11 @@ window.V3 = (function () {
     doc.addFileToVFS('Inter-SemiBold.ttf', bold); doc.addFont('Inter-SemiBold.ttf', 'Inter', 'bold');
     doc.setFont('Inter', 'normal');
   }
-  async function repPdf(R, IM) {
+  // opt.doc байвал тухайн баримтын одоогийн хуудсанд зөвхөн зургийн хуудсыг (штамптай) зурна
+  async function repPdf(R, IM, opt) {
     await loadLib('jspdf'); await loadLib('autotable');
-    const doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a3', compress: true });
-    await pdfFonts(doc);
+    const doc = (opt && opt.doc) || new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a3', compress: true });
+    if (!(opt && opt.doc)) await pdfFonts(doc);
     const PW = 420, PH = 297, MG = 12, NAVY = [12, 40, 57], GRAY = [91, 102, 112], INK = [25, 25, 25], LINE = [201, 210, 218];
     const font = (st, sz, c) => { doc.setFont('Inter', st); doc.setFontSize(sz); doc.setTextColor.apply(doc, c); };
     font('bold', 18, NAVY); doc.text(t('sec.title', R.name), MG, 18);
@@ -1778,6 +2036,7 @@ window.V3 = (function () {
       font(i === 1 ? 'bold' : 'normal', i === 1 ? 10 : 8.8, i === 1 ? NAVY : INK); doc.text(String(r[1]), sx + 36, yy + rh / 2 + 1.3);
     });
     doc.setLineWidth(0.15); doc.line(sx + 34, y0, sx + 34, y0 + bh);
+    if (opt && opt.doc) return;
     // 3D харагдац
     if (IM.v3d) {
       doc.addPage(); font('bold', 14, NAVY); doc.text(t('r.v3dTitle'), MG, 16);
@@ -1929,18 +2188,77 @@ window.V3 = (function () {
     const zStep = niceStep(rng.zTop - rng.zBot, 8), sStep = niceStep(D.L, 10);
     for (let z = Math.ceil(rng.zBot / zStep) * zStep; z <= rng.zTop; z += zStep) { line('FRAME', -th, z, 0, z); text('TEXT', -th * 1.4, z - th * 0.35, th * 0.7, nf0.format(z).replace(/,/g, ' '), 0, 2); }
     for (let s = 0; s <= D.L + 1e-6; s += sStep) { line('FRAME', s, rng.zBot, s, rng.zBot - th); text('TEXT', s, rng.zBot - th * 2.4, th * 0.7, nf0.format(s).replace(/,/g, ' '), 0, 1); }
-    text('TEXT', 0, rng.zTop + th * 1.2, th * 1.3, 'A'); text('TEXT', D.L, rng.zTop + th * 1.2, th * 1.3, 'A′', 0, 2);
+    text('TEXT', 0, rng.zTop + th * 1.2, th * 1.3, curN()); text('TEXT', D.L, rng.zTop + th * 1.2, th * 1.3, curN() + '′', 0, 2);
     text('TEXT', 0, rng.zTop + th * 3.4, th * 1.5, t('sec.title', R.name) + ' · ' + R.date);
     text('TEXT', 0, rng.zBot - th * 5, th * 0.8, t('r.dxfNote'));
     g(0, 'ENDSEC'); g(0, 'EOF');
     saveBlob(new Blob([out.join('\r\n') + '\r\n'], { type: 'application/dxf' }), R.file + '.dxf');
   }
-  const REP_FMTS = [['pdf', 'PDF', 'rf.pdf'], ['docx', 'Word', 'rf.docx'], ['xlsx', 'Excel', 'rf.xlsx'], ['csv', 'CSV', 'rf.csv'], ['dxf', 'DXF', 'rf.dxf'], ['png', 'PNG', 'rf.png'], ['svg', 'SVG', 'rf.svg'], ['v3d', '3D', 'rf.v3d']];
+  // Бүх зүсэлтийн байршил (нүүр хуудсанд)
+  function overviewSvg(W, H, vis) {
+    const all = vis.flatMap((it) => it.pts), F = secFrame(all.length >= 2 ? all : all.concat(all)), pad = 40;
+    const P = vis.map((it) => it.pts.map((p) => F.toXY(p[0], p[1]))), flat = P.flat();
+    const x0 = Math.min(...flat.map((p) => p[0])) - 150, x1 = Math.max(...flat.map((p) => p[0])) + 150, y0 = Math.min(...flat.map((p) => p[1])) - 150, y1 = Math.max(...flat.map((p) => p[1])) + 150;
+    const k = Math.min((W - 2 * pad) / (x1 - x0), (H - 2 * pad) / (y1 - y0)), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const X = (x) => W / 2 + (x - cx) * k, Y = (y) => H / 2 - (y - cy) * k, inside = (p) => X(p[0]) > 0 && X(p[0]) < W && Y(p[1]) > 0 && Y(p[1]) < H;
+    const svg = S('svg', { xmlns: SVGNS, width: W, height: H, viewBox: `0 0 ${W} ${H}`, 'font-family': "Inter, 'Segoe UI', Arial, sans-serif" });
+    S('rect', { width: W, height: H, fill: '#fbfcfd', stroke: '#8d99a4' }, svg);
+    HOLES.forEach((h) => { if (h.lon == null) return; const p = F.toXY(h.lon, h.lat); if (inside(p)) S('circle', { cx: X(p[0]), cy: Y(p[1]), r: 2.8, fill: ST_COLOR[h.status] || '#9aa4ad', stroke: '#fff', 'stroke-width': 0.8 }, svg); });
+    vis.forEach((it, i) => {
+      const q = P[i];
+      S('polyline', { points: q.map((p) => X(p[0]) + ',' + Y(p[1])).join(' '), fill: 'none', stroke: it.c, 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
+      [[q[0], it.n], [q[q.length - 1], it.n + '′']].forEach(([p, l]) => S('text', { x: X(p[0]), y: Y(p[1]) - 7, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 800, fill: it.c, stroke: '#fff', 'stroke-width': 3.2, 'paint-order': 'stroke' }, svg, l));
+    });
+    const nx = W - 28, ny = 22;
+    S('path', { d: `M${nx},${ny}L${nx - 8},${ny + 22}L${nx},${ny + 16}L${nx + 8},${ny + 22}Z`, fill: '#0c2839' }, svg);
+    S('text', { x: nx, y: ny + 36, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#0c2839' }, svg, 'N');
+    const sb = niceStep((W - 2 * pad) / k, 3), sw = sb * k;
+    S('rect', { x: pad - 20, y: H - 24, width: sw, height: 5, fill: '#0c2839' }, svg);
+    S('text', { x: pad - 20 + sw + 6, y: H - 19, 'font-size': 10.5, fill: '#33404a' }, svg, sb >= 1000 ? sb / 1000 + ' ' + t('u.km') : sb + ' ' + t('u.m'));
+    return svg;
+  }
+  // Бүх (харагдах) зүсэлтийг нэг PDF-д: нүүр хуудас (байршил + жагсаалт), дараа нь зүсэлт бүрийн A3 хуудас
+  async function repPdfAll() {
+    const vis = SEC.list.filter((x) => !x.hidden); if (!vis.length) return;
+    await loadLib('jspdf'); await loadLib('autotable');
+    for (const it of vis) await secData(it);
+    const keepC = SEC.cur, keepD = SEC.data, keepV = SEC.view, date = localDate();
+    try {
+      const doc = new window.jspdf.jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a3', compress: true });
+      await pdfFonts(doc);
+      const PW = 420, PH = 297, MG = 12, NAVY = [12, 40, 57], GRAY = [91, 102, 112], INK = [25, 25, 25], LINE = [201, 210, 218];
+      const font = (st, sz, c) => { doc.setFont('Inter', st); doc.setFontSize(sz); doc.setTextColor.apply(doc, c); };
+      font('bold', 18, NAVY); doc.text(t('r.allTitle'), MG, 18);
+      font('normal', 9.5, GRAY); doc.text([t('sl.n', vis.length), t('sec.buf') + ' ±' + SEC.buf + ' ' + t('u.m'), t('r.by') + ': ' + (USER || '–'), t('sec.date') + ' ' + date].join('   ·   '), MG, 24.5);
+      font('normal', 9, GRAY); doc.text('RegaPro · ' + t('crumb'), PW - MG, 18, { align: 'right' });
+      const ov = await svgPng(overviewSvg(900, 640, vis), 2.2);
+      const ih = PH - 32 - MG, iw = Math.min(250, ih * ov.w / ov.h), ih2 = iw * ov.h / ov.w;
+      doc.addImage(ov.dataUrl, 'PNG', MG, 30, iw, ih2, undefined, 'FAST');
+      const rows = vis.map((it) => { SEC.cur = it; SEC.data = it.data; const hs = it.data.holes.filter((o) => o.d <= SEC.buf).sort((a, b) => a.s - b.s);
+        return [secNm(it), fmtLen(it.data.L), String(hs.length), hs.map((o) => o.h.hole).join(', '), secCrossings(it).map((x) => secNm(x.it)).join(', ') || '–']; });
+      font('bold', 11, NAVY); doc.text(t('r.tSecs'), MG + iw + 8, 34);
+      doc.autoTable({ startY: 37, head: [[t('r.secCol'), t('r.len'), t('r.nholes'), t('s.holes'), t('r.cross')]], body: rows, margin: { left: MG + iw + 8, right: MG, bottom: 14 }, theme: 'grid',
+        styles: { font: 'Inter', fontSize: 8.5, cellPadding: 1.5, textColor: INK, lineColor: LINE, lineWidth: 0.12, overflow: 'linebreak' },
+        headStyles: { font: 'Inter', fontStyle: 'bold', fillColor: NAVY, textColor: 255 }, columnStyles: { 0: { fontStyle: 'bold', cellWidth: 20 }, 1: { halign: 'right', cellWidth: 20 }, 2: { halign: 'right', cellWidth: 16 }, 4: { cellWidth: 30 } },
+        didParseCell: (c) => { if (c.section === 'body' && c.column.index === 0) c.cell.styles.textColor = hexArr(vis[c.row.index].c); } });
+      for (const it of vis) {
+        SEC.cur = it; SEC.data = it.data;
+        const R = secReport(); R.L = it.data.L;
+        const IM = await secImages(R, { no3d: true });
+        doc.addPage(); await repPdf(R, IM, { doc });
+      }
+      const n = doc.getNumberOfPages();
+      for (let i = 1; i <= n; i++) { doc.setPage(i); font('normal', 7.5, GRAY); doc.text(t('r.tSecs') + ' · ' + date + ' · ' + i + ' / ' + n, PW - MG, PH - 6, { align: 'right' }); }
+      saveBlob(doc.output('blob'), 'zuselt_bugd_' + date + '.pdf');
+    } finally { SEC.cur = keepC; SEC.data = keepD; SEC.view = keepV; }
+  }
+  const REP_FMTS = [['pdf', 'PDF', 'rf.pdf'], ['pdfall', null, 'rf.pdfall'], ['docx', 'Word', 'rf.docx'], ['xlsx', 'Excel', 'rf.xlsx'], ['csv', 'CSV', 'rf.csv'], ['dxf', 'DXF', 'rf.dxf'], ['png', 'PNG', 'rf.png'], ['svg', 'SVG', 'rf.svg'], ['v3d', '3D', 'rf.v3d']];
   async function runReport(kind) {
-    if (!SEC.data) return;
+    if (!SEC.data && kind !== 'pdfall') return;
     const btn = $('secRep'); btn.disabled = true; const lbl = btn.querySelector('span'); const old = lbl.textContent; lbl.textContent = t('r.busy');
     try {
-      if (kind === 'png' || kind === 'svg') exportSection(kind);
+      if (kind === 'pdfall') await repPdfAll();
+      else if (kind === 'png' || kind === 'svg') exportSection(kind);
       else if (kind === 'v3d') { const im = await view3dImage(); saveBlob(new Blob([im.data], { type: 'image/png' }), 'zuselt_3D_' + localDate() + '.png'); }
       else {
         const R = secReport(); R.L = SEC.data.L;
@@ -1957,7 +2275,7 @@ window.V3 = (function () {
     m.innerHTML = '';
     REP_FMTS.forEach(([k, label, desc]) => {
       const b = el('button', { type: 'button', role: 'menuitem' }, m);
-      el('b', null, b, label); el('small', null, b, t(desc));
+      el('b', null, b, label || t('rf.allLbl')); el('small', null, b, t(desc));
       b.addEventListener('click', () => { m.hidden = true; $('secRep').setAttribute('aria-expanded', 'false'); runReport(k); });
     });
   }
@@ -2127,6 +2445,7 @@ window.V3 = (function () {
     const p2 = el('div', null, nt); el('i', { class: 'ln' }, p2); p2.appendChild(document.createTextNode(t('lg.thin')));
   }
   function renderList() {
+    renderSecList();
     const box = $('hList'); box.innerHTML = '';
     const q = F.q.trim().toUpperCase();
     const list = visibleHoles().filter((h) => !q || h.hole.includes(q));
@@ -2208,7 +2527,7 @@ window.V3 = (function () {
     if (USER) $('userBtn').textContent = USER + ' · ' + t('signout');
     if (window.ETT) window.ETT.setLang(LANG);
   }
-  function renderAll() { const keep = OC_LAST; applyI18n(); renderHeader(); renderSurface(); renderLegend(); renderSeams(); renderStatus(); renderList(); renderCard(); renderMeasure(); renderLayerNote(); if (keep && VIEW) openOutcropPopup(keep); }
+  function renderAll() { const keep = OC_LAST; applyI18n(); renderHeader(); renderSurface(); renderLegend(); renderSeams(); renderStatus(); renderList(); renderCard(); renderMeasure(); renderLayerNote(); renderSecList(); renderSecTabs(); renderSecDraw(); if (SEC.cmp || SEC.data) renderSection(); if (keep && VIEW) openOutcropPopup(keep); }
   function showMsg(s, spin) { const m = $('msg'); m.innerHTML = ''; if (!s) { m.style.display = 'none'; return; } m.style.display = 'flex'; if (spin) el('span', { class: 'spin', 'aria-hidden': 'true' }, m); el('span', null, m, s); }
 
   function wire() {
@@ -2219,7 +2538,7 @@ window.V3 = (function () {
     $('lyCt').addEventListener('change', (e) => { SF.ct = e.target.checked; store.set('ct', SF.ct); buildContours(); });
     $('ctInt').addEventListener('change', (e) => { SF.ctInt = +e.target.value; store.set('ctInt', SF.ctInt); if (!SF.ct) { SF.ct = true; store.set('ct', true); } buildContours(); });
     $('btnMeas').addEventListener('click', () => toggleMeasure());
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && M.on) toggleMeasure(false); if (e.key === 'Escape' && SEC.drawing) { SEC.pts = []; toggleSection(false); } if (e.key === 'Enter' && SEC.drawing && SEC.pts.length >= 2) finishSection(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && M.on) toggleMeasure(false); if (e.key === 'Escape' && SEC.drawing) toggleSection(false); if (e.key === 'Enter' && SEC.drawing && SEC.pts.length >= 2) finishSection(); });
     wireSection();
     // Хэсгүүдийг нээж/хааж байсныг санана
     document.querySelectorAll('details[data-k]').forEach((d) => {
