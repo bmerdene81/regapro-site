@@ -102,7 +102,7 @@ window.V3 = (function () {
       'an.lbl': 'Нэр / тайлбар', 'an.ph': 'Жишээ: C3 нүүрсний үе', 'an.undo': '↶ Сүүлийнхийг буцаах', 'an.restore': '↶ Сэргээх', 'an.clear': 'Цэвэрлэх', 'an.cleared': '{0} тэмдэглэгээ арилгалаа. «↶ Сэргээх» дарж буцаана.',
       'an.hint': '{0}: зүсэлт дээр цэгүүд тавиад, сүүлийн цэг дээр давхар дарж дуусгана. Цооногийн заагт ойртоход цэг өөрөө наалдана.',
       'an.hintDr': '{0}: цэг нэмэх эсвэл сүүлийн цэг дээр давхар дарж дуусгана. Esc — цуцлах.', 'an.hintTx': 'Текст: эхлээд нэр / тайлбараа бичээд зүсэлт дээр нэг товшино.',
-      'an.needTx': 'Текстийн нэр / тайлбарыг эхлээд бичнэ үү.', 'an.tip': 'Геологийн тэмдэглэгээ оруулах', 'sec.fault': 'Хагарал',
+      'an.needTx': 'Текстийн нэр / тайлбарыг эхлээд бичнэ үү.', 'an.tip': 'Геологийн тэмдэглэгээ оруулах', 'sec.fault': 'Хагарал', 'sec.oc': 'Гарш', 'r.oc': 'Гарш (зай)',
       'sec.terrain': 'Газрын гадарга', 'sec.off': 'шугамаас {0} м', 'sec.noHoles': 'Зурваст цооног алга — зурвасыг өргөсгөнө үү', 'sec.date': 'Огноо', 'sec.scale': 'Босоо өсгөлт ×{0}',
       'sec.axisX': 'Зай (м)', 'sec.axisZ': 'Өндөр (м, д.т.д)', 'sec.axisD': 'Гүн (м, гадаргаас)', 'sec.note': 'Нүүрсний давхаргын загвар ойролцоо (цооногуудын хооронд TIN); хагарлын шилжилтийг тооцоогүй. Цайвар хэсэг — өрөмдөөгүй гүн.',
       'z.OV': 'Хучаас', 'z.MR': 'Үндсэн тааз', 'z.IR': 'Гол тааз', 'z.CO': 'Нүүрсний давхарга', 'z.IF': 'Гол суурь', 'z.MF': 'Үндсэн суурь', 'z.IB': 'Хоорондын чулуулаг'
@@ -172,7 +172,7 @@ window.V3 = (function () {
       'an.lbl': 'Name / note', 'an.ph': 'e.g. C3 coal seam', 'an.undo': '↶ Undo last', 'an.restore': '↶ Restore', 'an.clear': 'Clear', 'an.cleared': '{0} annotations removed. Press “↶ Restore” to bring them back.',
       'an.hint': '{0}: place points on the section and double-click the last point to finish. Points snap to hole contacts nearby.',
       'an.hintDr': '{0}: add points or double-click the last point to finish. Esc cancels.', 'an.hintTx': 'Text: type the name / note first, then click once on the section.',
-      'an.needTx': 'Type the text first.', 'an.tip': 'Add geological annotations', 'sec.fault': 'Fault',
+      'an.needTx': 'Type the text first.', 'an.tip': 'Add geological annotations', 'sec.fault': 'Fault', 'sec.oc': 'Outcrop', 'r.oc': 'Outcrop (distance)',
       'sec.terrain': 'Ground surface', 'sec.off': '{0} m off the line', 'sec.noHoles': 'No holes in the corridor — widen it', 'sec.date': 'Date', 'sec.scale': 'Vertical exaggeration ×{0}',
       'sec.axisX': 'Distance (m)', 'sec.axisZ': 'Elevation (m a.s.l.)', 'sec.axisD': 'Depth (m below surface)', 'sec.note': 'The coal seam model is approximate (TIN between holes); fault offsets are not modelled. Pale part — not yet drilled.',
       'z.OV': 'Overburden', 'z.MR': 'Main roof', 'z.IR': 'Immediate roof', 'z.CO': 'Coal seam', 'z.IF': 'Immediate floor', 'z.MF': 'Main floor', 'z.IB': 'Interburden'
@@ -1400,6 +1400,20 @@ window.V3 = (function () {
     } catch (e) { SEC.faults = []; }
     return SEC.faults;
   }
+  // Гарш: шугам эсвэл хаалттай хүрээ (талбай) — зүсэлтийн тооцоонд
+  const ocShown = () => !!(OVL.outcrop && OVL.outcrop.visible && !OVL_ERR.outcrop);
+  async function loadOutcrops() {
+    if (SEC.outcrops) return SEC.outcrops;
+    if (!OVL.outcrop || OVL_ERR.outcrop) return [];
+    try {
+      const r = await OVL.outcrop.queryFeatures({ where: '1=1', returnGeometry: true, outSpatialReference: { wkid: 4326 }, outFields: [] });
+      SEC.outcrops = r.features.flatMap((f) => {
+        const ge = f.geometry; if (!ge) return [];
+        return (ge.rings || ge.paths || []).filter((p) => p.length >= 2).map((p) => ({ p, c: !!ge.rings || (p.length > 3 && Math.hypot(p[0][0] - p[p.length - 1][0], p[0][1] - p[p.length - 1][1]) < 1e-7) }));
+      });
+    } catch (e) { return []; }
+    return SEC.outcrops;
+  }
   async function finishSection() {
     if (SEC.pts.length < 2) return;
     const it = { n: nextSecName(), c: nextSecColor(), pts: SEC.pts.slice(), hidden: false, data: null };
@@ -1661,8 +1675,36 @@ window.V3 = (function () {
         });
       }
     });
+    // Гарш: хаалттай хүрээг дайрсан хэсэг (интервал), нээлттэй шугамтай огтлолцох цэг
+    const xings = (Q) => {
+      const out = [];
+      for (let i = 0; i < Q.length - 1; i++) {
+        const [px, py] = Q[i], [qx, qy] = Q[i + 1];
+        F0.segs.forEach((g) => {
+          const rx = g.b[0] - g.a[0], ry = g.b[1] - g.a[1], sx = qx - px, sy = qy - py, den = rx * sy - ry * sx; if (Math.abs(den) < 1e-9) return;
+          const u = ((px - g.a[0]) * sy - (py - g.a[1]) * sx) / den, v = ((px - g.a[0]) * ry - (py - g.a[1]) * rx) / den;
+          if (u >= 0 && u <= 1 && v >= 0 && v <= 1) out.push(g.c0 + u * g.len);
+        });
+      }
+      return out;
+    };
+    const inRing = (Q, x, y) => { let c = false; for (let i = 0, j = Q.length - 1; i < Q.length; j = i++) { const [xi, yi] = Q[i], [xj, yj] = Q[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+    const ocIv = [], ocPt = [];
+    (await loadOutcrops()).forEach(({ p, c }) => {
+      const Q = p.map((q) => F0.toXY(q[0], q[1]));
+      if (!c) { xings(Q).forEach((s) => ocPt.push(s)); return; }
+      const cut = [0, ...xings(Q), L].sort((x, y) => x - y);
+      for (let k = 0; k < cut.length - 1; k++) {
+        const a0 = cut[k], b0 = cut[k + 1]; if (b0 - a0 < 0.3) continue;
+        const [mx, my] = F0.at((a0 + b0) / 2); if (inRing(Q, mx, my)) ocIv.push([a0, b0]);
+      }
+    });
+    ocIv.sort((x, y) => x[0] - y[0]);
+    const oc = { iv: [], pt: [] };
+    ocIv.forEach((q) => { const last = oc.iv[oc.iv.length - 1]; if (last && q[0] <= last[1] + 0.5) last[1] = Math.max(last[1], q[1]); else oc.iv.push(q.slice()); });
+    ocPt.sort((x, y) => x - y).forEach((s) => { if (!oc.pt.length || s - oc.pt[oc.pt.length - 1] > 1) oc.pt.push(s); });
     const bends = F0.segs.slice(1).map((g) => g.c0);
-    return { P: P.slice(), L, samples, seams, holes, faults: faults.sort((a, b) => a - b), bends, F0 };
+    return { P: P.slice(), L, samples, seams, holes, faults: faults.sort((a, b) => a - b), oc, bends, F0 };
   }
   // Ханын дээд ирмэгийн цэгүүд (газрын гадаргын дагуу ≤120 цэг)
   function wallStations(it) {
@@ -1735,7 +1777,8 @@ window.V3 = (function () {
     const head = showT ? 70 : 0, m = { l: 66, r: 58, t: head + 88, b: 44 };
     const colL = secColumn(), hsL = D.holes.filter((o) => o.d <= SEC.buf);
     const AN = (SEC.cur && SEC.cur.an) || [];
-    const legItems = showL ? D.seams.filter((sm) => SEAM.on && !SEAM.ex.has(sm.s)).map((sm) => [SEAM_COLOR[sm.s] || '#9aa4ad', sm.s]).concat(secLegendItems(colL, hsL), glogLegItems(hsL), [...new Set(AN.map((a) => a.t))].map((k) => [ANNO[k].c, t('an.' + k)])) : [];
+    const ocOn = ocShown() && !!D.oc && (D.oc.iv.length + D.oc.pt.length) > 0;
+    const legItems = showL ? D.seams.filter((sm) => SEAM.on && !SEAM.ex.has(sm.s)).map((sm) => [SEAM_COLOR[sm.s] || '#9aa4ad', sm.s]).concat(secLegendItems(colL, hsL), glogLegItems(hsL), [...new Set(AN.map((a) => a.t))].map((k) => [ANNO[k].c, t('an.' + k)]), ocOn ? [['#444441', t('sec.oc')]] : []) : [];
     const legPos = []; { let lx = m.l, row = 0; legItems.forEach(([c, l]) => { const w = 28 + l.length * 6.4; if (lx + w > W - m.r && lx > m.l) { lx = m.l; row++; } legPos.push([lx, row, c, l]); lx += w; }); legPos.rows = legItems.length ? row0(legPos) : 0; }
     const { zTop, zBot } = secRange(D), plotW = Math.max(200, W - m.l - m.r), xs = plotW / D.L;
     let ve = opts.ve || (SEC.ve === 'auto' ? null : +SEC.ve);
@@ -1822,6 +1865,24 @@ window.V3 = (function () {
     glogDraw(hs, gp, X, Z, cw, plotW);
     // Газрын гадаргын шугам
     S('path', { d: 'M' + terr.map((q) => X(q.s).toFixed(1) + ',' + Z(q.z).toFixed(1)).join('L'), fill: 'none', stroke: '#7a5a2b', 'stroke-width': 1.8, 'data-tip': t('sec.terrain') }, gp);
+    // Гарш: газрын шугам дээр нимгэн бараан зураас, гаршийн шугамтай огтлолцох цэгт богино зураас
+    if (ocOn) {
+      const OC = '#444441', go = S('g', { class: 'soc' }, gp);
+      D.oc.iv.forEach(([a0, b0]) => {
+        let pts = [[a0, secZAt(D, a0)]].concat(terr.filter((q) => q.s > a0 && q.s < b0).map((q) => [q.s, q.z]), [[b0, secZAt(D, b0)]]).filter((q) => q[1] != null).map(([s, z]) => [X(s), Z(z)]);
+        if (pts.length < 2) return;
+        if (pts[pts.length - 1][0] - pts[0][0] < 3) { const cx = (pts[0][0] + pts[pts.length - 1][0]) / 2, cy = (pts[0][1] + pts[pts.length - 1][1]) / 2; pts = [[cx - 1.5, cy], [cx + 1.5, cy]]; }
+        const pp = pts.map((q) => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' '), tip = t('sec.oc') + ' · ' + nf0.format(a0) + '–' + nf0.format(b0) + ' ' + t('u.m') + ' (' + nf0.format(b0 - a0) + ' ' + t('u.m') + ')';
+        S('polyline', { points: pp, fill: 'none', stroke: OC, 'stroke-width': 3.5 }, go);
+        S('polyline', { points: pp, fill: 'none', stroke: 'transparent', 'stroke-width': 10, 'data-tip': tip }, go);
+      });
+      D.oc.pt.forEach((s) => {
+        const z = secZAt(D, s); if (z == null) return;
+        const x = X(s), y = Z(z), tip = t('sec.oc') + ' · ' + nf0.format(s) + ' ' + t('u.m');
+        S('line', { x1: x, x2: x, y1: y, y2: y + 7, stroke: OC, 'stroke-width': 1.5 }, go);
+        S('line', { x1: x, x2: x, y1: y - 3, y2: y + 9, stroke: 'transparent', 'stroke-width': 9, 'data-tip': tip }, go);
+      });
+    }
     // Геологийн тэмдэглэгээ
     if (AN.length) { const ga = S('g', { class: 'sanno' }, svg); AN.forEach((a) => anDraw(a, gp, ga, X, Z)); }
     // Цооногийн нэр (гадаргаас дээш, босоо)
@@ -1892,6 +1953,7 @@ window.V3 = (function () {
     secLegendItems(r.col, r.holes).forEach(([c, l]) => { const x = el('span', null, lg); el('i', { style: 'background:' + c }, x); x.appendChild(document.createTextNode(l)); });
     glogLeg(lg, r.holes);
     if (D.faults.length) { const x = el('span', null, lg); el('i', { class: 'flt' }, x); x.appendChild(document.createTextNode(t('sec.fault'))); }
+    if (ocShown() && D.oc && D.oc.iv.length + D.oc.pt.length) { const x = el('span', null, lg); el('i', { class: 'oc' }, x); x.appendChild(document.createTextNode(t('sec.oc'))); }
     [...new Set(((SEC.cur && SEC.cur.an) || []).map((a) => a.t))].forEach((k) => { const x = el('span', null, lg); el('i', { class: 'an', style: 'border-top-color:' + ANNO[k].c + ';border-top-style:' + (ANNO[k].d ? 'dashed' : 'solid') }, x); x.appendChild(document.createTextNode(t('an.' + k))); });
     updAnBar(); cutSync();
     secCrossings(SEC.cur).forEach((c) => { const x = el('span', null, lg); el('i', { class: 'xs', style: 'border-color:' + c.it.c }, x); x.appendChild(document.createTextNode(t('sec.cross', secNm(c.it)))); });
@@ -2003,7 +2065,7 @@ window.V3 = (function () {
     });
     return { pts, tris, keep: M.pts.filter((p, i) => v[i] >= 0) };
   }
-  const cutKey = (it) => [it.n, EX, SEC.buf, secColumn(), SEAM.on ? [...SEAM.ex].join('.') : 'off', SEAM.models ? SEAM.models.length : 0, JSON.stringify(it.an || []), LANG, it.data.L.toFixed(1), GEO3.state, [...SEC.glog.on].join('.'), SEC.glog.mode].join('|');
+  const cutKey = (it) => [it.n, EX, SEC.buf, secColumn(), SEAM.on ? [...SEAM.ex].join('.') : 'off', SEAM.models ? SEAM.models.length : 0, JSON.stringify(it.an || []), LANG, it.data.L.toFixed(1), GEO3.state, [...SEC.glog.on].join('.'), SEC.glog.mode, ocShown()].join('|');
   // Зүсэлтийн зургийг (давхарга, литологи, тэмдэглэгээ) хананы бүтэц (texture) болгоно
   function cutTexture(it, key) {
     if (SEC.cut.busy === key) return; SEC.cut.busy = key;
@@ -2445,6 +2507,7 @@ window.V3 = (function () {
     const info = [[t('r.len'), fmtLen(D.L)], [t('sec.buf'), '±' + SEC.buf + ' ' + t('u.m')], [t('r.nholes'), String(hs.length)], [t('r.col'), t('cb.' + col)],
       [t('r.ground'), fmt(Math.min(...zs), 0) + '–' + fmt(Math.max(...zs), 0) + ' ' + t('u.masl')], [t('r.seams'), shown.map((s) => s.s).join(', ') || '–'],
       [t('r.faults'), D.faults.length ? D.faults.map((s) => nf0.format(s) + ' ' + t('u.m')).join(', ') : '–'],
+      [t('r.oc'), ocShown() && D.oc && D.oc.iv.length + D.oc.pt.length ? D.oc.iv.map(([a0, b0]) => [a0, nf0.format(a0) + '–' + nf0.format(b0)]).concat(D.oc.pt.map((s) => [s, nf0.format(s)])).sort((x, y) => x[0] - y[0]).map((x) => x[1]).join(', ') + ' ' + t('u.m') : '–'],
       [t('r.cross'), secCrossings(SEC.cur).map((x) => secNm(x.it) + ' · ' + nf0.format(x.s) + ' ' + t('u.m')).join(', ') || '–'], [t('r.by'), USER || '–'], [t('sec.date'), date]];
     const T = (cols, rows, title) => ({ title, cols, rows });
     const vtx = T([{ t: t('r.pt') }, { t: t('r.ch'), k: 'num', d: 0 }, { t: t('r.lat'), k: 'num', d: 6 }, { t: t('r.lon'), k: 'num', d: 6 }, { t: 'UTM E', k: 'num', d: 1 }, { t: 'UTM N', k: 'num', d: 1 }, { t: t('r.hole') }],
@@ -2466,7 +2529,8 @@ window.V3 = (function () {
       .concat(shown.flatMap((sm) => [{ t: sm.s + ' ' + t('r.roofS'), k: 'num', d: 1 }, { t: sm.s + ' ' + t('r.floorS'), k: 'num', d: 1 }])),
       D.samples.map((q) => { const u = toUtm(q.lat, q.lon); return [q.s, q.lat, q.lon, u.e, u.n, q.z].concat(sLook.flatMap((m) => { const v = m.get(q.s); return v ? [v.top, v.bot] : [null, null]; })); }), t('r.tProf'));
     const faults = T([{ t: '#', k: 'int' }, { t: t('r.ch'), k: 'num', d: 0 }], D.faults.map((s, i) => [i + 1, s]), t('r.tFault'));
-    return { name, file, date, col, info, vtx, holes, seams, picks, ivs, prof, faults, shown: shown.map((s) => s.s), hs, legend: secLegendItems(col, hs) };
+    const ocRow = ocShown() && D.oc && D.oc.iv.length + D.oc.pt.length > 0;
+    return { ocRow, name, file, date, col, info, vtx, holes, seams, picks, ivs, prof, faults, shown: shown.map((s) => s.s), hs, legend: secLegendItems(col, hs) };
   }
   const cellTxt = (v, c) => (v == null || v === '' ? (c.k ? '–' : '') : typeof v === 'string' ? v : c.k === 'int' ? nf0.format(v) : c.k === 'num' ? (c.d === 0 ? nf0 : new Intl.NumberFormat('en-US', { minimumFractionDigits: c.d, maximumFractionDigits: c.d })).format(v) : String(v));
   async function secImages(R, opts) {
@@ -2580,6 +2644,7 @@ window.V3 = (function () {
     lx = MG + pw + 8; ly += 5.6;
     doc.setDrawColor(229, 57, 53); doc.setLineWidth(0.5); doc.setLineDashPattern([1.5, 1], 0); doc.line(lx, ly - 1.5, lx + 6, ly - 1.5); doc.setLineDashPattern([], 0);
     font('normal', 8.5, INK); doc.text(t('sec.fault'), lx + 8, ly);
+    if (R.ocRow) { const ox = lx + 8 + doc.getTextWidth(t('sec.fault')) + 6; doc.setDrawColor(68, 68, 65); doc.setLineWidth(0.9); doc.line(ox, ly - 1.5, ox + 6, ly - 1.5); doc.text(t('sec.oc'), ox + 8, ly); }
     font('normal', 7.5, GRAY); doc.text(doc.splitTextToSize(t('sec.note'), lxEnd - (MG + pw + 8)), MG + pw + 8, ly + 6);
     // Штамп
     const sx = PW - MG - 124, sw = 124, rows = [[t('r.org'), 'RegaPro · ' + t('crumb')], [t('r.drawing'), t('sec.title', R.name)], [t('r.hscale'), '1:' + nf0.format(hScale)], [t('sec.ve'), '×' + IM.ve],
@@ -2712,7 +2777,7 @@ window.V3 = (function () {
     const D = SEC.data, out = [], L = (layer) => layer.replace(/[^A-Za-z0-9_-]/g, '_');
     const g = (c, v) => out.push(String(c), String(v));
     const n2 = (v) => (Math.round(v * 1000) / 1000).toString();
-    const layers = new Map([['TERRAIN', 34], ['HOLE', 8], ['HOLE_TEXT', 250], ['FAULT', 1], ['FRAME', 8], ['TEXT', 250]]);
+    const layers = new Map([['TERRAIN', 34], ['HOLE', 8], ['HOLE_TEXT', 250], ['FAULT', 1], ['OUTCROP', 250], ['FRAME', 8], ['TEXT', 250]]);
     R.shown.forEach((s) => layers.set('SEAM_' + s, aci(SEAM_COLOR[s])));
     if (R.col !== 'status') layers.set('LOG_' + R.col.toUpperCase(), 7);
     ((SEC.cur && SEC.cur.an) || []).forEach((a) => layers.set('ANNO_' + a.t.toUpperCase(), aci(ANNO[a.t].c)));
@@ -2745,6 +2810,10 @@ window.V3 = (function () {
       pline(ly, a.p); if (a.l) { const q = anMid(a.p); text(ly, q[0], q[1] + th * 0.5, th * 0.8, a.l, 0, 1); }
     });
     D.faults.forEach((s) => { let z = rng.zTop, best = Infinity; zs.forEach((q) => { if (Math.abs(q.s - s) < best) { best = Math.abs(q.s - s); z = q.z; } }); line('FAULT', s, z, s, rng.zBot); text('FAULT', s + th * 0.3, z - th * 1.5, th * 0.7, t('sec.fault')); });
+    if (R.ocRow) {
+      D.oc.iv.forEach(([a0, b0]) => { const q = [[a0, secZAt(D, a0)]].concat(zs.filter((p) => p.s > a0 && p.s < b0).map((p) => [p.s, p.z]), [[b0, secZAt(D, b0)]]).filter((p) => p[1] != null); if (q.length >= 2) pline('OUTCROP', q); });
+      D.oc.pt.forEach((s) => { const z = secZAt(D, s); if (z != null) line('OUTCROP', s, z, s, z - th); });
+    }
     // Хүрээ, тэнхлэг
     pline('FRAME', [[0, rng.zBot], [D.L, rng.zBot], [D.L, rng.zTop], [0, rng.zTop]], true);
     const zStep = niceStep(rng.zTop - rng.zBot, 8), sStep = niceStep(D.L, 10);
@@ -3116,6 +3185,7 @@ window.V3 = (function () {
       if (OVL[o.id] && !OVL_ERR[o.id]) OVL[o.id].visible = e.target.checked;
       saveLy();
       if (!e.target.checked && o.popup) closeOcPopup();
+      if (o.id === 'outcrop' && (SEC.data || SEC.cmp) && !$('secPanel').hidden) renderSection();
     }));
     let tq = null; $('hSearch').addEventListener('input', (e) => { clearTimeout(tq); tq = setTimeout(() => { F.q = e.target.value; renderList(); }, 120); });
     $('hSearch').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const b = document.querySelector('#hList button'); if (b) b.click(); } });
