@@ -184,6 +184,11 @@ body{display:flex;flex-direction:column;overflow:hidden}
 .v3 .sp-ctl .cutbtn[aria-pressed=true]{background:#b54900;border-color:#b54900;color:#fff}
 .v3 .sp-ctl .cutbtn[hidden],.v3 .sp-ctl .cutflip[hidden]{display:none}
 .v3 .sp-ctl .cutbtn,.v3 .sp-ctl .cutflip,.v3 .sp-ctl .annbtn{white-space:nowrap}
+.v3 .glog .chk small{margin-left:auto;color:var(--ink-3);font-size:11px;font-weight:500}
+.v3 .glog .chk input:disabled+.ln,.v3 .glog .chk input:disabled~span{opacity:.45}
+.v3 .glog .seg{margin-top:8px}
+.v3 .glog .seg button{min-height:30px;align-items:center;text-align:center}
+.v3 .glog .msg{font-size:11.5px;color:var(--ink-3);margin-top:7px;line-height:1.4}
 .v3 .sp-ann{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 12px 6px;padding:6px 8px;border:1px solid #bdd5df;border-radius:9px;background:#f3fafc;flex:none}
 .v3 .sp-ann[hidden]{display:none}
 .v3 .sp-ann button{display:inline-flex;align-items:center;gap:6px;border:1px solid #b9c9d5;background:#fff;border-radius:6px;padding:3px 9px;font-size:12px;font-weight:600;color:#314456;cursor:pointer}
@@ -340,6 +345,10 @@ body{display:flex;flex-direction:column;overflow:hidden}
       <summary><h2 data-i18n="s.status">Төлөв</h2></summary>
       <div id="stList"></div>
     </details>
+    <details class="sec glog" data-k="glog" open>
+      <summary><h2 data-i18n="s.glog">Каротаж</h2></summary>
+      <div id="glogBox"></div>
+    </details>
     <div class="sec" style="border-bottom:0;padding-bottom:6px">
       <h2><span data-i18n="s.holes">Цооног</span> <small id="hCount" style="text-transform:none;letter-spacing:0;font-weight:500"></small></h2>
       <input type="search" id="hSearch" data-i18n-ph="s.search" placeholder="Цооног хайх" aria-label="Цооног хайх">
@@ -396,7 +405,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
 
 <script src="../shared/tools.js?v=20261202c"></script>
 <script src="../shared/ett.js?v=20261202c"></script>
-<script src="app.js?v=20261204g"></script>
+<script src="app.js?v=20261205a"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: '3d', base: '../' }); V3.boot();</script>
 </body>
