@@ -619,12 +619,39 @@ window.V3 = (function () {
     fields.forEach((f) => { if (f && f.name) alias[f.name] = f.alias || f.name; });
     return Object.keys(attrs || {}).filter((k) => showField(attrs[k]) && fieldRank(k) < 80).sort((a, b) => fieldRank(a) - fieldRank(b) || a.localeCompare(b)).slice(0, 8).map((k) => [alias[k] || k, showField(attrs[k])]);
   }
-  function overlayRenderer(o, geom) {
-    const c = o.color;
-    if (/point/i.test(geom)) return { type: 'simple', symbol: { type: 'point-3d', symbolLayers: [{ type: 'icon', resource: { primitive: 'circle' }, size: 11, material: { color: c }, outline: { color: [255, 255, 255], size: 1.5 } }] } };
-    if (/line|polyline/i.test(geom)) return { type: 'simple', symbol: { type: 'line-3d', symbolLayers: [{ type: 'line', size: o.width, material: { color: c } }] } };
-    return { type: 'simple', symbol: { type: 'polygon-3d', symbolLayers: [{ type: 'fill', material: { color: c.concat([0.34]) }, outline: { color: c, size: o.width } }] } };
+  // Давхаргын өнгө: сансрын/бараан суурь дээр тод + бараан хүрээ, цайвар (топограф) суурь дээр бараан өнгө
+  function ovlStyle(id) {
+    const lt = lightBm();
+    return ({
+      area: lt ? { c: [201, 151, 0], w: 3 } : { c: [255, 210, 63], w: 3 },
+      lic: lt ? { c: [43, 55, 66], w: 2, dash: true } : { c: [255, 255, 255], w: 2.2, dash: true, halo: [27, 38, 48, 0.75] },
+      fault: lt ? { c: [208, 2, 27], w: 2.8 } : { c: [255, 31, 61], w: 2.8, halo: [42, 0, 6, 0.7] },
+      outcrop: lt ? { c: [20, 20, 22], fill: 0.55, edge: [255, 255, 255], w: 1.6 } : { c: [20, 20, 22], fill: 0.62, edge: [245, 241, 232], w: 1.6 }
+    })[id];
   }
+  const dashPat = { type: 'style', style: 'dash' };
+  function ovlLineSym(st) {
+    const L = [];
+    const under = st.halo || st.edge; if (under) L.push({ type: 'line', size: st.w + 2.4, material: { color: under }, cap: 'round' });
+    const top = { type: 'line', size: st.w, material: { color: st.c }, cap: 'round' }; if (st.dash) top.pattern = dashPat; L.push(top);
+    return { type: 'line-3d', symbolLayers: L };
+  }
+  function ovlFillSym(st) {
+    const L = [];
+    if (st.halo) L.push({ type: 'fill', material: { color: [0, 0, 0, 0] }, outline: { color: st.halo, size: st.w + 2.4 } });
+    const top = { type: 'fill', material: { color: st.fill ? st.c.concat([st.fill]) : [0, 0, 0, 0] }, outline: { color: st.edge || st.c, size: st.w } };
+    if (st.dash) top.outline.pattern = dashPat;
+    L.push(top);
+    return { type: 'polygon-3d', symbolLayers: L };
+  }
+  function ovlRenderer(id, geom) {
+    const st = ovlStyle(id);
+    if (/point/i.test(geom)) return { type: 'simple', symbol: { type: 'point-3d', symbolLayers: [{ type: 'icon', resource: { primitive: 'circle' }, size: 11, material: { color: st.c }, outline: { color: st.edge || [255, 255, 255], size: 1.5 } }] } };
+    if (/line/i.test(geom) || id === 'fault') return { type: 'simple', symbol: ovlLineSym(st) };
+    return { type: 'simple', symbol: ovlFillSym(st) };
+  }
+  function restyleOverlays() { Object.keys(OVL).forEach((id) => { const ly = OVL[id]; if (ly && ly.geometryType) ly.renderer = ovlRenderer(id, ly.geometryType); }); }
+  function overlayRenderer(o, geom) { return ovlRenderer(o.id, geom); }
   function addUnderHoles(ly) {
     if (!MAP || MAP.layers.includes(ly)) return;
     const at = L_TRACE ? MAP.layers.indexOf(L_TRACE) : -1;
@@ -713,11 +740,10 @@ window.V3 = (function () {
     CONFIG.overlays.forEach((o) => {
       if (o.popup) { mountOutcrop(o); return; }
       if (window.V3_FIXTURE) return;
-      const line = { type: 'line-3d', symbolLayers: [{ type: 'line', size: o.width, material: { color: o.color } }] };
-      const fill = { type: 'polygon-3d', symbolLayers: [{ type: 'fill', material: { color: o.color.concat([0]) }, outline: { color: o.color, size: o.width } }] };
-      const ly = new FeatureLayer({ url: o.url, outFields: [], popupEnabled: false, renderer: { type: 'simple', symbol: o.id === 'fault' ? line : fill }, visible: layerChecked(o) });
+      const st = ovlStyle(o.id);
+      const ly = new FeatureLayer({ url: o.url, outFields: [], popupEnabled: false, renderer: { type: 'simple', symbol: o.id === 'fault' ? ovlLineSym(st) : ovlFillSym(st) }, visible: layerChecked(o) });
       OVL[o.id] = ly; MAP.add(ly);
-      ly.when().catch((e) => failOverlay(o, e));
+      ly.when(() => { if (ly.geometryType) ly.renderer = ovlRenderer(o.id, ly.geometryType); }).catch((e) => failOverlay(o, e));
     });
     VIEW = new SceneView({
       container: 'view', map: MAP, qualityProfile: 'high',
@@ -804,6 +830,7 @@ window.V3 = (function () {
     SF.bm = id; store.set('bm', id);
     if (MAP) MAP.basemap = basemapOf(id);
     if (CT.layer) CT.layer.renderer = ctRenderer();
+    restyleOverlays();
     renderSurface();
   }
   function wireView() {
@@ -2456,8 +2483,8 @@ window.V3 = (function () {
   function drawBand(cx, x, y, sz) {
     const k = sz / 24, path = () => { cx.beginPath(); cx.moveTo(x + 5 * k, y + 21 * k); cx.bezierCurveTo(x + 4 * k, y + 14 * k, x + 9 * k, y + 12 * k, x + 11 * k, y + 8 * k); cx.bezierCurveTo(x + 12.5 * k, y + 5 * k, x + 13 * k, y + 4 * k, x + 13 * k, y + 2 * k); };
     cx.save(); cx.lineCap = 'round';
-    path(); cx.strokeStyle = '#c46a1a'; cx.lineWidth = 7 * k; cx.stroke();
-    path(); cx.strokeStyle = '#e6bb94'; cx.lineWidth = 4.2 * k; cx.stroke();
+    path(); cx.strokeStyle = '#1d1d1f'; cx.lineWidth = 7 * k; cx.stroke();
+    path(); cx.strokeStyle = '#58585e'; cx.lineWidth = 4.2 * k; cx.stroke();
     cx.restore();
   }
   function view3dLegend() {
