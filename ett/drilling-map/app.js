@@ -19,7 +19,7 @@ window.DM = (function () {
       { id: 'area', url: SVC + 'Project_area/FeatureServer/0', color: [242, 209, 107], width: 2, style: 'solid' },
       { id: 'fault', url: SVC + 'Faults/FeatureServer/0', color: [255, 90, 90], width: 1.4, style: 'short-dash' },
       { id: 'lic', url: SVC + 'License/FeatureServer/0', color: [27, 108, 168], width: 2.2, style: 'solid', fill: 0.1, label: true },
-      { id: 'outcrop', url: SVC + 'Outcrop/FeatureServer/0', color: [196, 106, 26], width: 1.6, style: 'solid', fill: 0.28, point: true, icon: 'band', popup: true }
+      { id: 'outcrop', url: SVC + 'Outcrop/FeatureServer/0', color: [29, 29, 31], width: 1.6, style: 'solid', fill: 0.55, point: true, icon: 'band', popup: true }
     ],
     dailyUrl: SVC + 'survey123_de52e203fb8f4910a02c81194d7b2607/FeatureServer/0',
     tzOffsetH: 8
@@ -1043,7 +1043,7 @@ window.DM = (function () {
       if (o.icon === 'band') {
         // Гарш: нумарсан зурвас (дэлгэц дээрх тэмдэгтэй ижил)
         doc.setLineCap('round');
-        [[c, 2.4], [[230, 187, 148], 1.4]].forEach(([cc, w]) => { doc.setDrawColor(cc[0], cc[1], cc[2]); doc.setLineWidth(w); doc.lines([[1.5, -0.4, 3.5, 0.2, 4.5, -1.4], [0.8, -1.2, 1.7, -1.4, 2.6, -1.6]], x + 0.6, y + 0.6, [1, 1], 'S'); });
+        [[c, 2.4], [[88, 88, 94], 1.4]].forEach(([cc, w]) => { doc.setDrawColor(cc[0], cc[1], cc[2]); doc.setLineWidth(w); doc.lines([[1.5, -0.4, 3.5, 0.2, 4.5, -1.4], [0.8, -1.2, 1.7, -1.4, 2.6, -1.6]], x + 0.6, y + 0.6, [1, 1], 'S'); });
         doc.setLineCap('butt');
         font('normal', 8, INK); doc.text(t('s.' + o.id), x + 10, y); y += 5;
         return;
