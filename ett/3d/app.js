@@ -93,7 +93,7 @@ window.V3 = (function () {
       'b.sec': 'Зүсэлт', 'sec.title': 'Зүсэлт {0}', 'sec.draw': 'Зүсэлтийн шугам',
       'sec.hint': 'Газар эсвэл цооног дээр дарж шугамын цэгүүдийг нэмнэ (цооног дээр дарвал яг тэр цооногоор дайруулна). 2 ба түүнээс дээш цэг нэмээд «Зүсэлт гаргах» дарна (эсвэл Enter, давхар товшилт). Esc — болих.',
       'sec.make': 'Зүсэлт гаргах', 'sec.cancel': 'Болих', 'sec.meta': '{0} · {1} цооног · зурвас ±{2} м', 'sec.buf': 'Зурвас', 'sec.ve': 'Босоо өсгөлт', 'sec.auto': 'Авто',
-      'sec.col': 'Багана: {0}', 'sec.busy': 'Зүсэлт тооцоолж байна…', 'sec.err': 'Зүсэлт гаргаж чадсангүй: {0}', 'sec.dist': 'Зай', 'sec.elev': 'Өндөр', 'sec.fault': 'Хагарал',
+      'sec.col': 'Багана: {0}', 'sec.busy': 'Зүсэлт тооцоолж байна…', 'sec.err': 'Зүсэлт гаргаж чадсангүй: {0}', 'sec.dist': 'Зай', 'sec.elev': 'Өндөр', 'sec.depth': 'Гүн', 'sec.fault': 'Хагарал',
       'sec.terrain': 'Газрын гадарга', 'sec.off': 'шугамаас {0} м', 'sec.noHoles': 'Зурваст цооног алга — зурвасыг өргөсгөнө үү', 'sec.date': 'Огноо', 'sec.scale': 'Босоо өсгөлт ×{0}',
       'sec.axisX': 'Зай (м)', 'sec.axisZ': 'Өндөр (м, д.т.д)', 'sec.note': 'Нүүрсний давхаргын загвар ойролцоо (цооногуудын хооронд TIN); хагарлын шилжилтийг тооцоогүй. Цайвар хэсэг — өрөмдөөгүй гүн.',
       'z.OV': 'Хучаас', 'z.MR': 'Үндсэн тааз', 'z.IR': 'Гол тааз', 'z.CO': 'Нүүрсний давхарга', 'z.IF': 'Гол суурь', 'z.MF': 'Үндсэн суурь', 'z.IB': 'Хоорондын чулуулаг'
@@ -154,7 +154,7 @@ window.V3 = (function () {
       'b.sec': 'Section', 'sec.title': 'Section {0}', 'sec.draw': 'Section line',
       'sec.hint': 'Click the ground or a hole to add line points (clicking a hole runs the line exactly through it). Add 2 or more points, then press “Make section” (or Enter, or double-click). Esc — cancel.',
       'sec.make': 'Make section', 'sec.cancel': 'Cancel', 'sec.meta': '{0} · {1} holes · corridor ±{2} m', 'sec.buf': 'Corridor', 'sec.ve': 'Vertical exaggeration', 'sec.auto': 'Auto',
-      'sec.col': 'Column: {0}', 'sec.busy': 'Calculating the section…', 'sec.err': 'The section could not be made: {0}', 'sec.dist': 'Distance', 'sec.elev': 'Elevation', 'sec.fault': 'Fault',
+      'sec.col': 'Column: {0}', 'sec.busy': 'Calculating the section…', 'sec.err': 'The section could not be made: {0}', 'sec.dist': 'Distance', 'sec.elev': 'Elevation', 'sec.depth': 'Depth', 'sec.fault': 'Fault',
       'sec.terrain': 'Ground surface', 'sec.off': '{0} m off the line', 'sec.noHoles': 'No holes in the corridor — widen it', 'sec.date': 'Date', 'sec.scale': 'Vertical exaggeration ×{0}',
       'sec.axisX': 'Distance (m)', 'sec.axisZ': 'Elevation (m a.s.l.)', 'sec.note': 'The coal seam model is approximate (TIN between holes); fault offsets are not modelled. Pale part — not yet drilled.',
       'z.OV': 'Overburden', 'z.MR': 'Main roof', 'z.IR': 'Immediate roof', 'z.CO': 'Coal seam', 'z.IF': 'Immediate floor', 'z.MF': 'Main floor', 'z.IB': 'Interburden'
@@ -788,6 +788,7 @@ window.V3 = (function () {
       select(null);
     });
     VIEW.on('double-click', (e) => { if (M.on) e.stopPropagation(); if (SEC.drawing) { e.stopPropagation(); setTimeout(() => { if (SEC.pts.length >= 2) finishSection(); }, 250); } });
+    VIEW.on('pointer-move', (e) => sec3dHover(e));
     VIEW.on('pointer-move', debounce(async (e) => {
       readCoord(e);
       if (M.on || SEC.drawing) { showTip(null); return; }
@@ -799,7 +800,7 @@ window.V3 = (function () {
       const sg = r.results.find((y) => y.graphic && y.graphic.attributes && y.graphic.attributes.seam);
       if (sg) showSeamTip(sg, e.x, e.y); else showTip(null);
     }, 40));
-    VIEW.on('pointer-leave', () => { showTip(null); $('coord').hidden = true; });
+    VIEW.on('pointer-leave', () => { showTip(null); $('coord').hidden = true; if (SEC.from3d) { SEC.from3d = false; secCursorOff(); } });
   }
 
   /* ---------------- Координат (WGS84 · UTM) ба өндөр ---------------- */
@@ -1348,7 +1349,7 @@ window.V3 = (function () {
   async function activateSec(it) {
     if (!it || SEC.list.indexOf(it) < 0) return;
     const tok = ++SEC.tok;
-    SEC.cmp = false; SEC.cur = it; SEC.last = it; it.hidden = false; saveSecs();
+    secCursorOff(); SEC.cmp = false; SEC.cur = it; SEC.last = it; it.hidden = false; saveSecs();
     openSectionPanel(); drawSectionLine(); renderSecList(); renderSecTabs();
     if (!it.data) {
       SEC.data = null; drawSectionWall();
@@ -1530,6 +1531,7 @@ window.V3 = (function () {
   }
   function renderCompare() {
     const vis = SEC.list.filter((x) => !x.hidden && x.data), body = $('secBody'); if (!body) return;
+    secCursorOff();
     body.innerHTML = '';
     const keepC = SEC.cur, keepD = SEC.data, keepV = SEC.view;
     const W = Math.max(320, body.clientWidth - 2), perH = Math.max(240, Math.min(420, body.clientHeight - 34));
@@ -1674,7 +1676,7 @@ window.V3 = (function () {
     const legH = showL ? 18 * legPos.rows + 40 : 0, H = Math.ceil(m.t + plotH + m.b + legH);
     const X = (s) => m.l + s * xs, Z = (z) => m.t + (zTop - z) * zs;
     const svg = S('svg', { xmlns: SVGNS, width: W, height: H, viewBox: `0 0 ${W} ${H}`, 'font-family': "Inter, 'Segoe UI', Arial, sans-serif", class: 'secsvg' });
-    SEC.view = { X, Z, xs, zs, m, zTop, zBot, ve, W, H }; SEC.views.set(svg, SEC.view);
+    SEC.view = { X, Z, xs, zs, m, zTop, zBot, ve, W, H, it: SEC.cur, D }; SEC.views.set(svg, SEC.view);
     S('rect', { width: W, height: H, fill: '#fff' }, svg);
     const defs = S('defs', null, svg), clipId = 'secClip' + (++SEC.clipN || (SEC.clipN = 1)), clip = S('clipPath', { id: clipId }, defs); S('rect', { x: m.l, y: m.t, width: plotW, height: plotH }, clip);
     // Сүлжээ
@@ -1790,6 +1792,7 @@ window.V3 = (function () {
   }
   // Самбарыг хаана (зүсэлтүүд жагсаалтад үлдэнэ)
   function closeSectionPanel() {
+    secCursorOff();
     $('secPanel').hidden = true; $('view').parentNode.classList.remove('has-sec');
     SEC.tok++; SEC.cur = null; SEC.data = null; SEC.cmp = false;
     drawSectionLine(); drawSectionWall(); renderSecList(); renderSecTabs();
@@ -1797,6 +1800,7 @@ window.V3 = (function () {
   function renderSection() {
     if (SEC.cmp) { renderCompare(); return; }
     const D = SEC.data, body = $('secBody'); if (!D || !body) return;
+    secCursorOff();
     $('secTtl').textContent = t('sec.title', curNm()); $('secMeta').textContent = secMeta();
     body.innerHTML = '';
     const r = sectionSvg({ W: Math.max(320, body.clientWidth - 2), availH: body.clientHeight - 4 });
@@ -1810,11 +1814,112 @@ window.V3 = (function () {
     if (D.faults.length) { const x = el('span', null, lg); el('i', { class: 'flt' }, x); x.appendChild(document.createTextNode(t('sec.fault'))); }
     secCrossings(SEC.cur).forEach((c) => { const x = el('span', null, lg); el('i', { class: 'xs', style: 'border-color:' + c.it.c }, x); x.appendChild(document.createTextNode(t('sec.cross', secNm(c.it)))); });
   }
+  /* ---- Хулганы байрлал: зүсэлт ⇄ 3D талбай зэрэг ---- */
+  // Зүсэлтийн дагуух зай s дээрх газрын гадаргын өндөр
+  function secZAt(D, s) {
+    const q = D.samples, n = q.length; if (!n) return null;
+    const k = Math.max(0, Math.min(n - 1, s / D.L * (n - 1))), i = Math.floor(k), j = Math.min(n - 1, i + 1), f = k - i;
+    const a = q[i].z, b = q[j].z; return a == null ? b : b == null ? a : a + (b - a) * f;
+  }
+  // Зүсэлтийн зураг дээрх загалмай (босоо, хэвтээ тасархай шугам, цэг)
+  function secXhair(svg, V, s, z, zt) {
+    let g = svg.querySelector('g.sxh');
+    if (!g) {
+      g = S('g', { class: 'sxh', 'pointer-events': 'none' }, svg);
+      S('line', { class: 'v', stroke: '#e53935', 'stroke-width': 1.2, 'stroke-dasharray': '5 4' }, g);
+      S('line', { class: 'h', stroke: '#e53935', 'stroke-width': 1, 'stroke-dasharray': '2 4', 'stroke-opacity': 0.75 }, g);
+      S('circle', { class: 'gr', r: 4.5, fill: 'none', stroke: '#e53935', 'stroke-width': 1.8 }, g);
+      S('circle', { class: 'pt', r: 4.5, fill: '#e53935', stroke: '#fff', 'stroke-width': 1.6 }, g);
+    }
+    const x = V.X(s), y = V.Z(z), set = (c, o) => { const n = g.querySelector(c); Object.keys(o).forEach((k) => n.setAttribute(k, o[k])); };
+    set('.v', { x1: x, x2: x, y1: V.Z(V.zTop), y2: V.Z(V.zBot) });
+    set('.h', { x1: V.X(0), x2: V.X(V.D.L), y1: y, y2: y });
+    set('.gr', { cx: x, cy: zt == null ? -99 : V.Z(zt) });
+    set('.pt', { cx: x, cy: y });
+    g.style.display = '';
+  }
+  const secXhairOff = () => document.querySelectorAll('#secBody g.sxh').forEach((g) => { g.style.display = 'none'; });
+  // Самбарын дээд мөрөнд: Зай · Өндөр · Гүн
+  function secReadout(s, z, zt) {
+    const mt = $('secMeta'); if (!mt) return;
+    if (SEC.metaKeep == null) SEC.metaKeep = mt.textContent;
+    const dep = zt != null && z <= zt ? zt - z : null;
+    mt.textContent = t('sec.dist') + ' ' + nf0.format(s) + ' ' + t('u.m') + ' · ' + t('sec.elev') + ' ' + nf0.format(z) + ' ' + t('u.m') + (dep != null ? ' · ' + t('sec.depth') + ' ' + nf0.format(dep) + ' ' + t('u.m') : '');
+    mt.classList.add('live');
+  }
+  function secReadoutOff() { const mt = $('secMeta'); if (mt && SEC.metaKeep != null) { mt.textContent = SEC.metaKeep; mt.classList.remove('live'); } SEC.metaKeep = null; }
+  // 3D талбай дээрх тэмдэг: гадарга дээр цагираг, тухайн гүнд цэг, хооронд нь тасархай шугам, шошго
+  function secCursor3d(it, s, z, zt) {
+    if (!MAP || !ESRI || !it || !it.data) return;
+    const { GraphicsLayer, Graphic, Point, Polyline } = ESRI, D = it.data;
+    const [x, y] = D.F0.at(s), [lon, lat] = D.F0.toLL(x, y), g0 = (zt == null ? z : zt) + 2;
+    const dep = zt != null && z <= zt ? zt - z : null;
+    const sr = { wkid: 4326 }, R = [229, 57, 53];
+    if (!SEC.cur3) {
+      SEC.cur3 = new GraphicsLayer({ elevationInfo: { mode: 'absolute-height' }, listMode: 'hide' }); MAP.add(SEC.cur3);
+      SEC.cur3g = {
+        ln: new Graphic({ symbol: { type: 'line-3d', symbolLayers: [{ type: 'line', size: 1.6, material: { color: R }, pattern: { type: 'style', style: 'dash' } }] } }),
+        gr: new Graphic({ symbol: { type: 'point-3d', symbolLayers: [{ type: 'icon', resource: { primitive: 'circle' }, size: 15, material: { color: [0, 0, 0, 0] }, outline: { color: R, size: 2 } }] } }),
+        pt: new Graphic({ symbol: { type: 'point-3d', symbolLayers: [{ type: 'icon', resource: { primitive: 'circle' }, size: 11, material: { color: R }, outline: { color: [255, 255, 255], size: 1.6 } }] } }),
+        lb: new Graphic({})
+      };
+      SEC.cur3.addMany(Object.values(SEC.cur3g));
+    }
+    const G = SEC.cur3g, P = (h) => new Point({ x: lon, y: lat, z: h * EX, spatialReference: sr });
+    G.gr.geometry = P(g0); G.pt.geometry = P(z); G.lb.geometry = P(g0);
+    G.ln.geometry = new Polyline({ paths: [[[lon, lat, g0 * EX], [lon, lat, z * EX]]], hasZ: true, spatialReference: sr });
+    const txt = secNm(it) + ' · ' + nf0.format(s) + ' ' + t('u.m') + (dep != null ? ' · ' + t('sec.depth').toLowerCase() + ' ' + nf0.format(dep) + ' ' + t('u.m') : '');
+    if (G.lb.attributes !== txt) {
+      G.lb.attributes = txt;
+      G.lb.symbol = { type: 'point-3d', symbolLayers: [{ type: 'text', text: txt, size: 11, material: { color: [255, 255, 255] }, halo: { color: [140, 20, 20, 0.95], size: 1.6 }, font: { weight: 'bold' } }],
+        verticalOffset: { screenLength: 30, maxWorldLength: 2000, minWorldLength: 5 }, callout: { type: 'line', size: 1, color: R } };
+    }
+    SEC.cur3.visible = true;
+  }
+  function secCursorOff() { if (SEC.cur3) SEC.cur3.visible = false; secXhairOff(); secReadoutOff(); }
+  // Нэг цэгийг хоёр талд зэрэг харуулна
+  function secCursorAt(svg, V, s, z) {
+    s = Math.max(0, Math.min(V.D.L, s)); z = Math.max(V.zBot, Math.min(V.zTop, z));
+    const zt = secZAt(V.D, s);
+    secXhairOff(); secXhair(svg, V, s, z, zt); secReadout(s, z, zt);
+    if (SEC.rq) cancelAnimationFrame(SEC.rq);
+    SEC.rq = requestAnimationFrame(() => { SEC.rq = 0; secCursor3d(V.it, s, z, zt); });
+  }
+  // 3D талбай дээр зүсэлтийн шугам, хана дээгүүр хулгана явахад зүсэлтийн зураг дээр харуулна
+  function sec3dHover(e) {
+    SEC.hv = e;
+    if (SEC.hvBusy) return;
+    const shown = () => !$('secPanel').hidden && (SEC.data || SEC.cmp) && !SEC.drawing && !M.on;
+    if (!shown() || !SEC.wall) return;
+    SEC.hvBusy = true;
+    (async () => {
+      try {
+        while (SEC.hv) {
+          const ev = SEC.hv; SEC.hv = null;
+          if (!shown()) break;
+          const r = await VIEW.hitTest(ev, { include: [SEC.wall, SEC.layer].filter(Boolean) });
+          let done = false;
+          for (const h of r.results || []) {
+            const nm = h.graphic && h.graphic.attributes && h.graphic.attributes.sec, mp = h.mapPoint; if (!nm || !mp) continue;
+            const svg = [...document.querySelectorAll('#secBody svg.secsvg')].find((sv) => { const V = SEC.views.get(sv); return V && V.it && V.it.n === nm; });
+            if (!svg) continue;
+            const V = SEC.views.get(svg), F = V.D.F0, pr = F.project(...F.toXY(mp.longitude, mp.latitude)); if (!pr) continue;
+            const zt = secZAt(V.D, pr.s), z = h.graphic.layer === SEC.wall && isFinite(mp.z) ? Math.min(zt == null ? Infinity : zt, mp.z / EX) : zt;
+            if (z == null) continue;
+            secCursorAt(svg, V, pr.s, z); SEC.from3d = true; done = true; break;
+          }
+          if (!done && SEC.from3d) { SEC.from3d = false; secCursorOff(); }
+        }
+      } catch (err) { console.warn('hover', err); }
+      SEC.hvBusy = false;
+    })();
+  }
   function secPointer(e) {
     const tip = $('secTip'), svg = (e.target.closest && e.target.closest('svg')) || e.currentTarget.querySelector('svg'), V = (svg && SEC.views.get(svg)) || SEC.view; if (!V || !svg) return;
     const rc = svg.getBoundingClientRect(), x = e.clientX - rc.left, y = e.clientY - rc.top;
-    if (x < V.m.l || y < V.m.t || x > V.W - V.m.r || y > V.H - V.m.b) { tip.hidden = true; return; }
+    if (x < V.m.l || y < V.m.t || x > V.W - V.m.r || y > V.H - V.m.b) { tip.hidden = true; secCursorOff(); return; }
     const s = (x - V.m.l) / V.xs, z = V.zTop - (y - V.m.t) / V.zs;
+    if (V.D && s >= 0 && s <= V.D.L && z >= V.zBot && z <= V.zTop) { SEC.from3d = false; secCursorAt(svg, V, s, z); } else secCursorOff();
     const tg = e.target.closest && e.target.closest('[data-tip]');
     tip.innerHTML = '';
     if (tg) tg.getAttribute('data-tip').split('\n').forEach((ln, i) => el(i ? 'div' : 'b', null, tip, ln));
@@ -1850,7 +1955,7 @@ window.V3 = (function () {
     document.addEventListener('click', (e) => { const mm = $('secRepMenu'); if (mm && !mm.hidden && !e.target.closest('.rep')) { mm.hidden = true; $('secRep').setAttribute('aria-expanded', 'false'); } });
     const body = $('secBody');
     body.addEventListener('mousemove', secPointer);
-    body.addEventListener('mouseleave', () => { $('secTip').hidden = true; });
+    body.addEventListener('mouseleave', () => { $('secTip').hidden = true; secCursorOff(); });
     body.addEventListener('click', (e) => { const g = e.target.closest && e.target.closest('[data-hole]'); if (g) select(g.getAttribute('data-hole'), false); });
     if (window.ResizeObserver) new ResizeObserver(debounce(() => { const sp = $('secPanel'); if ((SEC.data || SEC.cmp) && sp && !sp.hidden) renderSection(); }, 120)).observe(body);
     // Самбарын өндрийг чирж өөрчилнө
