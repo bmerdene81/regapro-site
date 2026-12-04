@@ -280,6 +280,67 @@ body{display:flex;flex-direction:column;overflow:hidden}
   .v3 .side{order:2;max-height:40vh;border-right:0;border-top:1px solid var(--line)}
   .v3 .hint{display:none}
 }
+/* Зүүн самбар: табууд */
+.v3 .side{overflow:hidden}
+.v3 .stabs{display:grid;grid-template-columns:repeat(4,1fr);flex:none;border-bottom:1px solid var(--line);background:#f4f6f8}
+.v3 .stabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;padding:7px 2px 6px;font:600 11.5px/1.15 var(--font);color:var(--ink-3);cursor:pointer;min-width:0}
+.v3 .stabs button svg{width:18px;height:18px}
+.v3 .stabs button:hover{color:var(--ink);background:#eaeff3}
+.v3 .stabs button[aria-selected=true]{color:#1b5e20;background:#fff;box-shadow:inset 0 -2px 0 #2e7d32}
+.v3 .stabs button:focus-visible{outline:2px solid #2e7d32;outline-offset:-2px}
+.v3 .stabs em{position:absolute;top:3px;left:calc(50% + 6px);font:700 10px/14px var(--font);font-style:normal;background:#2e7d32;color:#fff;border-radius:7px;padding:0 4px;min-width:14px;text-align:center}
+.v3 .stabs em[hidden]{display:none}
+.v3 .tpane{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+.v3 .tpane[hidden]{display:none}
+.v3 .tpane .sec{padding:10px 14px}
+.v3 .tpane h2{display:flex;align-items:baseline;justify-content:space-between;gap:8px;text-transform:none;letter-spacing:0;font:600 12.5px/1.25 var(--font);color:var(--ink-2);margin:0 0 7px}
+.v3 .tpane h2 small{font-weight:500;font-size:11.5px;color:var(--ink-3);text-align:right}
+.v3 .tpane .sticky{position:sticky;top:0;z-index:2;background:#fff}
+.v3 .tpane .hhead{border-bottom:0;padding-bottom:0}
+.v3 .tpane .hlist{flex:none;overflow:visible;min-height:0}
+.v3 .tpane .lglist,.v3 .tpane .smlist{max-height:none;overflow:visible}
+.v3 .tpane .ctmsg{padding-left:2px}
+.v3 .tpane .bmgrid{grid-template-columns:repeat(6,1fr);gap:5px}
+.v3 .tpane .bm{position:relative;padding:2px}
+.v3 .tpane .bm i{height:26px}
+.v3 .tpane .bm span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.v3 #cbSeg{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.v3 #cbSeg button{min-height:32px;padding:4px 3px;align-items:center;text-align:center;font-size:11.5px;line-height:1.15}
+.v3 #cbSeg button small{display:none}
+.v3 .lgtog{display:flex;gap:14px}
+.v3 .chips{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:7px}
+.v3 .chips:first-child,.v3 h2+.chips{margin-top:0}
+.v3 .chip{position:relative;display:inline-flex;align-items:center;gap:6px;border:1px solid #cfd8e0;background:#fff;border-radius:14px;padding:3px 10px;font-size:12.5px;color:var(--ink-3);cursor:pointer;user-select:none}
+.v3 .chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.v3 .chip:has(input:checked){background:#e8f2e8;border-color:#86b98f;color:var(--ink)}
+.v3 .chip:has(input:focus-visible){outline:2px solid #2e7d32;outline-offset:1px}
+.v3 .chip i{width:9px;height:9px;border-radius:50%;flex:none}
+.v3 .chip:not(:has(input:checked)) i{opacity:.35}
+.v3 .chip em{font-style:normal;font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.v3 .chips select{border:1px solid #cfd8e0;border-radius:6px;padding:2px 4px;font-size:12.5px;background:#fff}
+.v3 .lyr{display:flex;align-items:center;gap:9px;font-size:13px;padding:4px 0;cursor:pointer}
+.v3 .lyr[hidden]{display:none}
+.v3 .lyr>span:not(.lsw){flex:1 1 auto;min-width:0}
+.v3 .lsw{width:24px;height:15px;border-radius:3px;background:#2b3742;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+.v3 .lsw.lt{background:#f3f6f8;box-shadow:inset 0 0 0 1px #dde3e8;color:#0c2839;font:700 9.5px/1 var(--font)}
+.v3 .lsw b{display:block;width:16px;height:0;border-top:2.5px solid}
+.v3 .lsw b.oc{height:4px;border:0;background:#1d1d1f;box-shadow:0 0 0 1px #f5f1e8;border-radius:1px}
+.v3 input.tg{-webkit-appearance:none;appearance:none;width:30px;height:17px;border-radius:9px;background:#c4ccd3;position:relative;flex:none;cursor:pointer;margin:0;transition:background .15s}
+.v3 input.tg::after{content:'';position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}
+.v3 input.tg:checked{background:#2e7d32}
+.v3 input.tg:checked::after{left:15px}
+.v3 input.tg:focus-visible{outline:2px solid #2e7d32;outline-offset:2px}
+.v3 .sbtns{display:flex;gap:4px}
+.v3 .side input[type=search]{background:#fff;color:#1b2a36}
+.v3 .tpane .rng>span{white-space:nowrap}
+.v3 .lyr>label{flex:1 1 auto;min-width:0;cursor:pointer}
+.v3 .lyr select{border:1px solid #cfd8e0;border-radius:6px;padding:2px 4px;font-size:12.5px;background:#fff;color:#1b2a36}
+.v3 .glog .gmsg{font-size:11.5px;color:var(--ink-3);margin-top:7px;line-height:1.4}
+.v3 .smnote>details>summary{cursor:pointer;color:#1f5fbf;font-weight:600}
+.v3 .sbtns button{flex:1 1 auto;white-space:nowrap;padding:5px 6px}
+.v3 .sbtns button.pri{background:#2e7d32;border-color:#2e7d32;color:#fff}
+.v3 .sbtns button.pri:hover:not(:disabled){background:#276b2b;border-color:#276b2b}
+.v3 .sbtns button.pri[aria-pressed=true]{background:#1b5e20;border-color:#1b5e20}
 .chk[hidden]{display:none!important}
 </style>
 </head>
@@ -302,59 +363,74 @@ body{display:flex;flex-direction:column;overflow:hidden}
 
 <div class="v3">
   <aside class="side" aria-label="Удирдлага">
-    <details class="sec" data-k="bm" open>
-      <summary><h2 data-i18n="s.bm">Газрын зураг</h2></summary>
-      <div class="bmgrid" id="bmGrid" role="radiogroup" aria-label="Газрын зураг"></div>
-    </details>
-    <details class="sec" data-k="rel" open>
-      <summary><h2 data-i18n="s.relief">Рельеф</h2></summary>
-      <div class="rng"><span data-i18n="s.ground">Газрын гадарга</span><input type="range" id="groundOp" min="0" max="100" step="5" value="55" aria-label="Газрын гадаргын тод байдал"><output id="groundOut">55%</output></div>
-      <div class="exrow"><span data-i18n="s.exag">Босоо өсгөлт</span><div class="seg2" id="exSeg" role="radiogroup" aria-label="Босоо өсгөлт"></div></div>
-      <div class="exnote" id="exNote" hidden></div>
-      <label class="chk"><input type="checkbox" id="lyHs"><span data-i18n="s.hs">Рельефийн сүүдэр</span></label>
-      <div class="ctrow">
-        <label class="chk"><input type="checkbox" id="lyCt"><span data-i18n="s.ct">Изохипс</span></label>
-        <select id="ctInt" aria-label="Изохипсийн алхам"><option value="2">2 м</option><option value="5">5 м</option><option value="10">10 м</option><option value="20">20 м</option></select>
-      </div>
-      <div class="ctmsg" id="ctMsg"></div>
-    </details>
-    <details class="sec" data-k="ly" open>
-      <summary><h2 data-i18n="s.layers">Давхарга</h2></summary>
-      <label class="chk"><input type="checkbox" id="lyLabels" checked><span data-i18n="s.labels">Цооногийн нэр</span></label>
-      <label class="chk"><input type="checkbox" id="lyPlan" checked><span class="ln" style="border-color:#9aa4ad"></span><span data-i18n="s.plan">Төлөвлөсөн үлдсэн гүн</span></label>
-      <label class="chk"><input type="checkbox" id="lyArea" checked><span class="ln" style="border-color:#ffd23f;border-top-width:3px"></span><span data-i18n="s.area">Төслийн талбай</span></label>
-      <label class="chk"><input type="checkbox" id="lyLic" checked><span class="ln" style="border-color:#ffffff;border-top-style:dashed;border-top-width:2.5px;background:#2b3742"></span><span data-i18n="s.lic">Лиценз</span></label>
-      <label class="chk"><input type="checkbox" id="lyFault" checked><span class="ln" style="border-color:#ff1f3d;border-top-width:3px"></span><span data-i18n="s.fault">Хагарал</span></label>
-      <label class="chk"><input type="checkbox" id="lyOutcrop" checked><i class="gsh"></i><span data-i18n="s.outcrop">Гарш</span></label>
-      <label class="chk" id="lyFracRow" hidden><input type="checkbox" id="lyFrac" checked><i style="background:linear-gradient(90deg,#2e9e5b 0 33%,#f0a020 33% 66%,#d9412b 66%)" title="< 30° · 30–60° · ≥ 60°"></i><span data-i18n="s.frac">Ан цав (геофизик AC)</span></label>
-      <p class="lynote" id="lyNote" hidden></p>
-    </details>
-    <details class="sec" data-k="secs" open>
-      <summary><h2 data-i18n="s.secs">Зүсэлтүүд</h2></summary>
-      <div class="slist" id="secList"></div>
-    </details>
-    <details class="sec" data-k="col" open>
-      <summary><h2 data-i18n="s.color">Өнгөөр ялгах</h2></summary>
-      <div class="seg" id="cbSeg" role="radiogroup" aria-label="Өнгөөр ялгах"></div>
-      <div class="lgbox" id="lgBox" hidden></div>
-    </details>
-    <details class="sec" data-k="seam" open>
-      <summary><h2 data-i18n="s.seam">Нүүрсний давхарга</h2></summary>
-      <div id="seamBox"></div>
-    </details>
-    <details class="sec" data-k="st" open>
-      <summary><h2 data-i18n="s.status">Төлөв</h2></summary>
-      <div id="stList"></div>
-    </details>
-    <details class="sec glog" data-k="glog" open>
-      <summary><h2 data-i18n="s.glog">Каротаж</h2></summary>
-      <div id="glogBox"></div>
-    </details>
-    <div class="sec" style="border-bottom:0;padding-bottom:6px">
-      <h2><span data-i18n="s.holes">Цооног</span> <small id="hCount" style="text-transform:none;letter-spacing:0;font-weight:500"></small></h2>
-      <input type="search" id="hSearch" data-i18n-ph="s.search" placeholder="Цооног хайх" aria-label="Цооног хайх">
+    <div class="stabs" role="tablist" aria-label="Удирдлага">
+      <button type="button" role="tab" id="tab-map" data-tab="map" aria-controls="pane-map" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span data-i18n="tab.map">Газар</span></button>
+      <button type="button" role="tab" id="tab-holes" data-tab="holes" aria-controls="pane-holes" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></svg><span data-i18n="tab.holes">Цооног</span><em id="tbHoles" hidden></em></button>
+      <button type="button" role="tab" id="tab-geo" data-tab="geo" aria-controls="pane-geo" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 3 8.5l9 4.5 9-4.5L12 4z"/><path d="m3 12.5 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg><span data-i18n="tab.geo">Геологи</span></button>
+      <button type="button" role="tab" id="tab-sec" data-tab="sec" aria-controls="pane-sec" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M3 6v13h18V6"/><path d="M3 11c4 2 8-2 12 0s4 1 6 0"/><path d="M3 15c4 2 8-2 12 0s4 1 6 0"/></svg><span data-i18n="tab.sec">Зүсэлт</span><em id="tbSecs" hidden></em></button>
     </div>
-    <div class="hlist" id="hList"></div>
+    <div class="tpane" id="pane-map" data-pane="map" role="tabpanel" aria-labelledby="tab-map">
+      <div class="sec">
+        <h2><span data-i18n="s.bm">Газрын зураг</span><small id="bmName"></small></h2>
+        <div class="bmgrid" id="bmGrid" role="radiogroup" aria-label="Газрын зураг"></div>
+      </div>
+      <div class="sec">
+        <h2 data-i18n="s.relief">Рельеф</h2>
+        <div class="rng"><span data-i18n="s.ground">Газрын гадарга</span><input type="range" id="groundOp" min="0" max="100" step="5" value="55" aria-label="Газрын гадаргын тод байдал"><output id="groundOut">55%</output></div>
+        <div class="exrow"><span data-i18n="s.exag">Босоо өсгөлт</span><div class="seg2" id="exSeg" role="radiogroup" aria-label="Босоо өсгөлт"></div></div>
+        <div class="exnote" id="exNote" hidden></div>
+        <label class="lyr"><span data-i18n="s.hs">Рельефийн сүүдэр</span><input type="checkbox" class="tg" id="lyHs"></label>
+        <div class="lyr"><label for="lyCt" data-i18n="s.ct">Изохипс</label><select id="ctInt" aria-label="Изохипсийн алхам"><option value="2">2 м</option><option value="5">5 м</option><option value="10">10 м</option><option value="20">20 м</option></select><input type="checkbox" class="tg" id="lyCt"></div>
+        <div class="ctmsg" id="ctMsg"></div>
+      </div>
+      <div class="sec">
+        <h2 data-i18n="s.bounds">Хил хязгаар</h2>
+        <label class="lyr"><span class="lsw"><b style="border-color:#ffd23f;border-top-width:3px"></b></span><span data-i18n="s.area">Төслийн талбай</span><input type="checkbox" class="tg" id="lyArea" checked></label>
+        <label class="lyr"><span class="lsw"><b style="border-color:#fff;border-top-style:dashed"></b></span><span data-i18n="s.lic">Лиценз</span><input type="checkbox" class="tg" id="lyLic" checked></label>
+      </div>
+    </div>
+    <div class="tpane" id="pane-holes" data-pane="holes" role="tabpanel" aria-labelledby="tab-holes" hidden>
+      <div class="sec sticky"><input type="search" id="hSearch" data-i18n-ph="s.search" placeholder="Цооног хайх" aria-label="Цооног хайх"></div>
+      <div class="sec">
+        <h2 data-i18n="s.color">Өнгөөр ялгах</h2>
+        <div class="seg" id="cbSeg" role="radiogroup" aria-label="Өнгөөр ялгах"></div>
+        <div class="lgbox" id="lgBox" hidden></div>
+      </div>
+      <div class="sec">
+        <h2 data-i18n="s.status">Төлөв</h2>
+        <div class="chips" id="stList"></div>
+      </div>
+      <div class="sec">
+        <h2 data-i18n="s.show">Харуулах</h2>
+        <label class="lyr"><span class="lsw lt">Aa</span><span data-i18n="s.labels">Цооногийн нэр</span><input type="checkbox" class="tg" id="lyLabels" checked></label>
+        <label class="lyr"><span class="lsw lt"><b style="width:0;height:11px;border-top:0;border-left:3px solid #b9c2ca"></b></span><span data-i18n="s.plan">Төлөвлөсөн үлдсэн гүн</span><input type="checkbox" class="tg" id="lyPlan" checked></label>
+      </div>
+      <div class="sec hhead"><h2><span data-i18n="s.holes">Цооног</span><small id="hCount"></small></h2></div>
+      <div class="hlist" id="hList"></div>
+    </div>
+    <div class="tpane" id="pane-geo" data-pane="geo" role="tabpanel" aria-labelledby="tab-geo" hidden>
+      <div class="sec">
+        <h2 data-i18n="s.struct">Бүтэц</h2>
+        <label class="lyr"><span class="lsw"><b style="border-color:#ff1f3d;border-top-width:3px"></b></span><span data-i18n="s.fault">Хагарал</span><input type="checkbox" class="tg" id="lyFault" checked></label>
+        <label class="lyr"><span class="lsw"><b class="oc"></b></span><span data-i18n="s.outcrop">Гарш</span><input type="checkbox" class="tg" id="lyOutcrop" checked></label>
+        <label class="lyr" id="lyFracRow" hidden><span class="lsw" style="background:linear-gradient(90deg,#2e9e5b 0 33%,#f0a020 33% 66%,#d9412b 66%)" title="&lt; 30° · 30–60° · ≥ 60°"></span><span data-i18n="s.frac">Ан цав (геофизик AC)</span><input type="checkbox" class="tg" id="lyFrac" checked></label>
+        <p class="lynote" id="lyNote" hidden></p>
+      </div>
+      <div class="sec">
+        <h2 data-i18n="s.seam">Нүүрсний давхарга</h2>
+        <div id="seamBox"></div>
+      </div>
+    </div>
+    <div class="tpane" id="pane-sec" data-pane="sec" role="tabpanel" aria-labelledby="tab-sec" hidden>
+      <div class="sec">
+        <h2 data-i18n="s.secs">Зүсэлтүүд</h2>
+        <div class="slist" id="secList"></div>
+      </div>
+      <div class="sec glog">
+        <h2 data-i18n="s.glog">Каротаж</h2>
+        <div id="glogBox"></div>
+      </div>
+    </div>
   </aside>
   <div class="scene">
     <div id="view" aria-label="3D орчин"></div>
@@ -406,7 +482,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
 
 <script src="../shared/tools.js?v=20261202c"></script>
 <script src="../shared/ett.js?v=20261202c"></script>
-<script src="app.js?v=20261205d"></script>
+<script src="app.js?v=20261205e"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: '3d', base: '../' }); V3.boot();</script>
 </body>
