@@ -497,23 +497,30 @@
     if (exp) { let lx = lw; [[RANGE_C, t('lg.range'), 'line'], [IQR_C, t('lg.iqr')], [MED_C, t('lg.med')]].forEach(([c, l, k]) => { if (k) S('rect', { x: lx, y: H - 14, width: 14, height: 2, fill: c }, svg); else S('rect', { x: lx, y: H - 19, width: 12, height: 10, rx: 2, fill: c }, svg); tx(svg, lx + 18, H - 10, l, { fill: '#191919' }); lx += 34 + l.length * 6.4; }); }
     return svg;
   }
-  // Профайл: X — цооногийн гүн, Y — усны түвшин (газрын гадаргаас доош)
+  // Профайл (босоо): Y — цооногийн гүн (доош), X — усны түвшин (газрын гадаргаас доош)
   function profileChart(h, o) {
     const W = o.W, H = o.H, exp = !!o.exp;
     const pts = h.ok.filter((m) => m.depth != null && m.lvl != null).sort((a, b) => a.depth - b.depth || a.oid - b.oid);
-    const m = { l: 46, r: 14, t: exp ? 50 : 16, b: exp ? 58 : 40 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
-    const nx = nice(0, Math.max(10, ...pts.map((p) => p.depth)), 6), ny = nice(0, Math.max(5, ...pts.map((p) => p.lvl)), 5);
+    const m = { l: 54, r: 18, t: exp ? 92 : 48, b: exp ? 40 : 12 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
+    const ny = nice(0, Math.max(10, ...pts.map((p) => p.depth)), Math.max(5, Math.min(10, Math.round(ph / 60)))), nx = nice(0, Math.max(5, ...pts.map((p) => p.lvl)), Math.max(3, Math.min(6, Math.round(pw / 70))));
     const x = (v) => m.l + v / nx.hi * pw, y = (v) => m.t + v / ny.hi * ph;
     const svg = S('svg', { xmlns: NS, viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': o.title || t('c.profile') });
     if (exp) head(svg, W, H, o);
-    ny.ticks.forEach((v) => { S('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v === 0 ? '#8a96a0' : '#ececec', 'shape-rendering': 'crispEdges' }, svg); tx(svg, m.l - 6, y(v) + 4, fmtI(v), { 'text-anchor': 'end' }); });
-    nx.ticks.forEach((v) => { S('line', { x1: x(v), x2: x(v), y1: m.t, y2: m.t + ph, stroke: '#f3f3f3', 'shape-rendering': 'crispEdges' }, svg); tx(svg, x(v), m.t + ph + 15, fmtI(v), { 'text-anchor': 'middle' }); });
-    tx(svg, m.l + pw / 2, m.t + ph + 32, t('ax.depth'), { 'text-anchor': 'middle', fill: '#191919' });
-    const yl = tx(svg, 12, m.t + ph / 2, t('ax.lvl'), { 'text-anchor': 'middle', fill: '#191919' }); yl.setAttribute('transform', `rotate(-90 12 ${m.t + ph / 2})`);
-    if (h.med != null) { S('line', { x1: m.l, x2: W - m.r, y1: y(h.med), y2: y(h.med), stroke: MED_C, 'stroke-width': 1.2, 'stroke-dasharray': '5 4' }, svg); tx(svg, W - m.r - 4, y(h.med) - 5, t('lg.med') + ' ' + fmt(h.med, 1) + ' ' + t('u.m'), { 'text-anchor': 'end', fill: MED_C, 'font-size': 10.5 }); }
-    const lp = pts.filter((p) => !p.seq); if (lp.length > 1) S('path', { d: 'M' + lp.map((p) => x(p.depth).toFixed(1) + ',' + y(p.lvl).toFixed(1)).join('L'), fill: 'none', stroke: '#9fc3ea', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }, svg);
+    // Гүний (босоо) тэнхлэг
+    ny.ticks.forEach((v) => { S('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v === 0 ? '#8a96a0' : '#f0f0f0', 'shape-rendering': 'crispEdges' }, svg); tx(svg, m.l - 6, y(v) + 4, fmtI(v), { 'text-anchor': 'end' }); });
+    const yl = tx(svg, 13, m.t + ph / 2, t('ax.depth'), { 'text-anchor': 'middle', fill: '#191919' }); yl.setAttribute('transform', `rotate(-90 13 ${m.t + ph / 2})`);
+    // Усны түвшний (хэвтээ) тэнхлэг — дээд талд
+    nx.ticks.forEach((v) => { S('line', { x1: x(v), x2: x(v), y1: m.t, y2: m.t + ph, stroke: v === 0 ? '#c2c2c2' : '#ececec', 'shape-rendering': 'crispEdges' }, svg); tx(svg, x(v), m.t - 7, v % 1 ? fmt(v, 1) : fmtI(v), { 'text-anchor': 'middle' }); });
+    tx(svg, m.l + pw / 2, m.t - 24, t('ax.lvl'), { 'text-anchor': 'middle', fill: '#191919' });
+    if (h.med != null) {
+      S('line', { x1: x(h.med), x2: x(h.med), y1: m.t, y2: m.t + ph, stroke: MED_C, 'stroke-width': 1.2, 'stroke-dasharray': '5 4' }, svg);
+      const lb = t('lg.med') + ' ' + fmt(h.med, 1) + ' ' + t('u.m'), right = x(h.med) + 6 + lb.length * 5.6 < W - m.r;
+      S('rect', { x: right ? x(h.med) + 3 : x(h.med) - 6 - lb.length * 5.6, y: m.t + ph - 19, width: lb.length * 5.6 + 4, height: 15, fill: '#fff', opacity: 0.85 }, svg);
+      tx(svg, right ? x(h.med) + 5 : x(h.med) - 4, m.t + ph - 8, lb, { 'text-anchor': right ? 'start' : 'end', fill: MED_C, 'font-size': 10.5 });
+    }
+    const lp = pts.filter((p) => !p.seq); if (lp.length > 1) S('path', { d: 'M' + lp.map((p) => x(p.lvl).toFixed(1) + ',' + y(p.depth).toFixed(1)).join('L'), fill: 'none', stroke: '#9fc3ea', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }, svg);
     pts.forEach((p) => {
-      const c = S('circle', { cx: x(p.depth), cy: y(p.lvl), r: exp ? 3.6 : 4.2, fill: KIND_C[p.kind] || KIND_C.cased, stroke: p.seq || p.jump ? FLAG_C : '#fff', 'stroke-width': p.seq || p.jump ? 2 : 1.2, tabindex: exp ? null : 0 }, svg);
+      const c = S('circle', { cx: x(p.lvl), cy: y(p.depth), r: exp ? 3.6 : 4.2, fill: KIND_C[p.kind] || KIND_C.cased, stroke: p.seq || p.jump ? FLAG_C : '#fff', 'stroke-width': p.seq || p.jump ? 2 : 1.2, tabindex: exp ? null : 0 }, svg);
       if (!exp) bindTip(c, (T) => {
         tipHead(T, fmtDate(p.s.date) + (p.time ? ' ' + p.time : '') + ' · ' + (p.s.logger || '–'));
         tipRow(T, KIND_C[p.kind], fmt(p.lvl, 2) + ' ' + t('u.m'), t('col.lvl').replace(/ \(.*/, '') + ' · ' + t('kind.' + p.kind).toLowerCase());
@@ -524,7 +531,7 @@
       });
     });
     const lg = [[KIND_C.cased, t('lg.cased')]].concat(pts.some((p) => p.kind === 'open') ? [[KIND_C.open, t('lg.open')]] : []);
-    let lx = m.l; const ly = H - (exp ? 12 : 6);
+    let lx = m.l; const ly = H - 12;
     if (exp) { lg.concat([[MED_C, t('lg.medLine'), 'dash']]).forEach(([c, l, k]) => { if (k) S('line', { x1: lx, x2: lx + 14, y1: ly - 4, y2: ly - 4, stroke: c, 'stroke-dasharray': '4 3', 'stroke-width': 1.5 }, svg); else S('circle', { cx: lx + 6, cy: ly - 4, r: 4, fill: c }, svg); tx(svg, lx + 18, ly, l, { fill: '#191919' }); lx += 34 + l.length * 6.4; }); }
     return svg;
   }
@@ -587,7 +594,7 @@
     el('div', { class: 'ltsub' }, box, fmtDate(ss.date) + (ss.time ? ' · ' + ss.time : '') + ' · ' + (ss.logger || '–') + ' · ' + t('h.casing').toLowerCase() + ' ' + fmt(ss.casing, 2) + ' ' + t('u.m'));
     measTable(el('div', { class: 'tblwrap mt8' }, box), ss.rows, { compact: true });
     const h = FHOLES.find((x) => x.id === ss.hole);
-    if (h && h.ok.some((m) => m.depth != null && m.lvl != null)) { el('div', { class: 'ltsub mt8' }, box, t('c.profile') + ' · ' + h.id); const ch = el('div', { class: 'chart' }, box); requestAnimationFrame(() => { ch.innerHTML = ''; ch.appendChild(profileChart(h, { W: Math.max(300, ch.clientWidth || 400), H: 230 })); }); }
+    if (h && h.ok.some((m) => m.depth != null && m.lvl != null)) { el('div', { class: 'ltsub mt8' }, box, t('c.profile') + ' · ' + h.id); const ch = el('div', { class: 'chart' }, box); requestAnimationFrame(() => { ch.innerHTML = ''; ch.appendChild(profileChart(h, { W: Math.max(300, ch.clientWidth || 400), H: 460 })); }); }
     const b = el('button', { type: 'button', class: 'linkbtn more' }, box, t('more')); b.addEventListener('click', () => openHole(ss.hole));
   }
   // Хэмжилтийн хүснэгт (цооногийн дэлгэрэнгүй, бүртгэл, сүүлийн хэмжилт)
@@ -665,7 +672,7 @@
     const card = el('div', { class: 'pchart' }, box); el('h4', null, card, t('c.profile'));
     const lg = el('div', { class: 'lgw' }, card); [[KIND_C.cased, t('lg.cased'), ''], [KIND_C.open, t('lg.open'), ''], [MED_C, t('lg.medLine'), 'dash']].forEach(([c, l, k]) => { if (c === KIND_C.open && !h.ok.some((m) => m.kind === 'open')) return; const s = el('span', { class: 'lgs' }, lg); const i = el('i', { class: k || 'dot' }, s); i.style.background = k ? 'none' : c; if (k) i.style.borderTop = '2px dashed ' + c; el('span', null, s, l); });
     const ch = el('div', { class: 'chart' }, card);
-    requestAnimationFrame(() => { ch.innerHTML = ''; ch.appendChild(profileChart(h, { W: Math.max(320, ch.clientWidth || 600), H: 300 })); });
+    requestAnimationFrame(() => { ch.innerHTML = ''; ch.appendChild(profileChart(h, { W: Math.max(320, ch.clientWidth || 600), H: Math.max(560, Math.min(820, Math.round((h.maxDepth || 300) * 1.4) + 80)) })); });
     const ms = el('div', { class: 'phsec' }, box); el('h4', null, ms, t('h.meas') + ' · ' + fmtI(h.all.length));
     if (h.nDup) el('div', { class: 'mut' }, ms, t('h.dupHid', fmtI(h.nDup)));
     measTable(el('div', { class: 'tblwrap mwrap' }, ms), h.all.slice().sort((a, b) => b.s.date.localeCompare(a.s.date) || b.s.oid - a.s.oid || b.oid - a.oid), { withDate: true });
@@ -878,7 +885,7 @@
       out.range = rangeChart(R.holes, { W, exp: true, title: t('rep.cRange') });
     }
     if (R.s.lc.length) out.who = hbarChart(R.s.lc, { W, exp: true, title: t('rep.cWho'), color: BAR_C });
-    R.holes.filter((h) => h.ok.some((m) => m.depth != null && m.lvl != null)).forEach((h, i) => { out['p_' + h.id] = profileChart(h, { W, H: 420, exp: true, title: t('rep.cProfile', 4 + i, h.id), sub: fmtDate(h.first) + ' – ' + fmtDate(h.last) + ' · ' + fmtI(h.n) + ' ' + t('u.n') }); });
+    R.holes.filter((h) => h.ok.some((m) => m.depth != null && m.lvl != null)).forEach((h, i) => { out['p_' + h.id] = profileChart(h, { W: 560, H: 820, exp: true, title: t('rep.cProfile', 4 + i, h.id), sub: fmtDate(h.first) + ' – ' + fmtDate(h.last) + ' · ' + fmtI(h.n) + ' ' + t('u.n') }); });
     return out;
   }
   async function repImages(R) { const sv = repSvgs(R), out = {}; for (const k of Object.keys(sv)) out[k] = await svgPng(sv[k], 2); return out; }
@@ -914,7 +921,7 @@
     if (IM.timeline) img(IM.timeline, MG, y, PW - 2 * MG, PH - y - 12);
     if (IM.range || IM.who) { doc.addPage(); y = 12; if (IM.range) y += img(IM.range, MG, y, PW - 2 * MG, IM.who ? 120 : PH - 26) + 6; if (IM.who) img(IM.who, MG, y, PW - 2 * MG, PH - y - 12); }
     const pk = profKeys(IM);
-    for (let i = 0; i < pk.length; i += 2) { doc.addPage(); const hh = (PH - 30) / 2; img(IM[pk[i]], MG, 12, PW - 2 * MG, hh); if (pk[i + 1]) img(IM[pk[i + 1]], MG, 18 + hh, PW - 2 * MG, hh); }
+    for (let i = 0; i < pk.length; i += 2) { doc.addPage(); const cw = (PW - 2 * MG - 8) / 2; img(IM[pk[i]], MG, 12, cw, PH - 24); if (pk[i + 1]) img(IM[pk[i + 1]], MG + cw + 8, 12, cw, PH - 24); }
     const table = (tb, maxRows, colW) => {
       if (!tb || !tb.rows.length) return;
       doc.addPage(); font('bold', 12, NAVY); doc.text(tb.title, MG, 15);
@@ -953,7 +960,7 @@
     if (IM.timeline) kids.push(para([image(IM.timeline, CWmm, 150)], { pb: true }));
     if (IM.range) kids.push(para([image(IM.range, CWmm, 150)], { pb: true }));
     if (IM.who) kids.push(para([image(IM.who, CWmm, 90)]));
-    profKeys(IM).forEach((k, i) => kids.push(para([image(IM[k], CWmm, 82)], { pb: i % 2 === 0 })));
+    profKeys(IM).forEach((k) => kids.push(para([image(IM[k], CWmm, 200)], { pb: true })));
     kids.push(H(R.holeT.title, true), table(R.holeT, [12, 7, 9, 9, 6, 6, 7, 6, 6, 6, 7, 6, 8, 8]));
     kids.push(H(R.measT.title, true), table(R.measT, [9, 6, 11, 11, 7, 7, 6, 7, 7, 18, 14], PDF_MAX));
     if (R.measT.rows.length > PDF_MAX) kids.push(para([run(t('rep.more', fmtI(R.measT.rows.length)), { size: 16, color: '5B6670' })]));
@@ -982,7 +989,7 @@
     ws0.getCell('A2').value = R.period + ' · RegaPro · ' + t('crumb'); ws0.getCell('A2').font = { color: { argb: 'FF5B6670' } };
     R.info.concat([['', '']], R.sum).forEach((p, i) => { const r = ws0.getRow(4 + i); if (!p[0]) return; r.getCell(1).value = p[0]; r.getCell(1).font = { bold: true }; r.getCell(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF3F6F8' } }; r.getCell(2).value = p[1]; r.getCell(2).alignment = { wrapText: true }; });
     let row = 4 + R.info.length + 1 + R.sum.length + 2;
-    ['timeline', 'range', 'who'].concat(profKeys(IM)).forEach((k) => { const im = IM[k]; if (!im) return; const w = 1000, h = Math.round(w * im.h / im.w); ws0.addImage(wb.addImage({ base64: im.dataUrl, extension: 'png' }), { tl: { col: 0, row }, ext: { width: w, height: h } }); row += Math.ceil(h / 20) + 2; });
+    ['timeline', 'range', 'who'].concat(profKeys(IM)).forEach((k) => { const im = IM[k]; if (!im) return; const w = k.startsWith('p_') ? 600 : 1000, h = Math.round(w * im.h / im.w); ws0.addImage(wb.addImage({ base64: im.dataUrl, extension: 'png' }), { tl: { col: 0, row }, ext: { width: w, height: h } }); row += Math.ceil(h / 20) + 2; });
     sheet(t('rep.tHoles'), R.holeT, [16, 9, 12, 12, 9, 9, 11, 9, 9, 9, 12, 10, 12, 12]);
     sheet(t('rep.tMeas'), R.measT, [12, 8, 15, 16, 10, 12, 10, 10, 11, 50, 40], [9, 10]);
     sheet(t('rep.tWho'), R.whoT, [20, 10, 10, 60]);
@@ -1036,7 +1043,7 @@
       doc.autoTable({ startY: 28, body: info, margin: { left: MG, right: MG }, theme: 'grid', styles: { font: 'Inter', fontSize: 9, cellPadding: 1.6, lineColor: LINE, lineWidth: 0.15, textColor: INK, overflow: 'linebreak' }, columnStyles: { 0: { fontStyle: 'bold', fillColor: [243, 246, 248], cellWidth: 50 } } });
       let y = doc.lastAutoTable.finalY + 5;
       if (h.ok.some((m) => m.depth != null && m.lvl != null)) {
-        const im = await svgPng(profileChart(h, { W: 1000, H: 520, exp: true, title: t('c.profile'), sub: h.id }), 2);
+        const im = await svgPng(profileChart(h, { W: 620, H: 900, exp: true, title: t('c.profile'), sub: h.id }), 2);
         const w = PW - 2 * MG, hh = w * im.h / im.w; doc.addImage(im.dataUrl, 'PNG', MG, y, w, hh, undefined, 'FAST'); y += hh + 4;
       }
       if (y > PH - 40) { doc.addPage(); y = 16; }
