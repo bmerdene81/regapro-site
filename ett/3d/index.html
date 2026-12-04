@@ -181,6 +181,51 @@ body{display:flex;flex-direction:column;overflow:hidden}
 .v3 .scene.has-sec .card{bottom:calc(var(--sech,44%) + 12px);max-height:calc(100% - var(--sech,44%) - 70px);overflow:auto}
 .v3 .scene.has-sec .hint{display:none}
 .v3 .scene.has-sec .coord{bottom:calc(var(--sech,44%) + 10px)}
+.v3 .slist{display:flex;flex-direction:column;gap:2px}
+.v3 .srow{display:grid;grid-template-columns:10px auto 1fr auto auto;align-items:center;gap:6px;padding:3px 4px 3px 6px;border-radius:7px}
+.v3 .srow:hover{background:#f3f6f8}
+.v3 .srow.on{background:#e8f2e9;box-shadow:inset 3px 0 0 #2e7d32}
+.v3 .srow.off .snm,.v3 .srow.off .sc{opacity:.45}
+.v3 .srow .sc{width:10px;height:10px;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.v3 .srow .snm{border:0;background:none;padding:2px 0;font:600 13px/1.2 var(--font);color:#0c2839;cursor:pointer;text-align:left;white-space:nowrap}
+.v3 .srow small{color:var(--ink-3);font-size:11.5px;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v3 .srow .sic{border:0;background:none;width:24px;height:24px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;color:#6b7785;cursor:pointer;font-size:16px;line-height:1}
+.v3 .srow .sic:hover{background:#e6ebef;color:#0c2839}
+.v3 .srow .sic.del:hover{color:#c62828}
+.v3 .srow .snin{width:70px;font:600 13px var(--font);border:1px solid #9fb1bf;border-radius:5px;padding:1px 4px}
+.v3 .sbtns{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px}
+.v3 .sbtns button{border:1px solid #cfd8e0;background:#fff;border-radius:7px;padding:5px 6px;font:600 12px var(--font);color:#0c2839;cursor:pointer}
+.v3 .sbtns button:hover:not(:disabled){border-color:#9fb1bf;background:#f6f8fa}
+.v3 .sbtns button:disabled{opacity:.45;cursor:not-allowed}
+.v3 .sbtns button[aria-pressed=true]{background:#e8f2e9;border-color:#2e7d32}
+.v3 .snote{margin:6px 2px 2px;font-size:11.5px;color:var(--ink-3);line-height:1.45}
+.v3 .sundo{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;padding:4px 8px;border-radius:7px;background:#fff3d6;font-size:12px;color:#6b4a00}
+.v3 .sundo button{border:0;background:none;font:700 12px var(--font);color:#0c2839;text-decoration:underline;cursor:pointer}
+.v3 .spar{margin-top:8px;padding:8px;border-radius:8px;background:#f4f6f8;display:flex;flex-direction:column;gap:5px}
+.v3 .spar .sfh{font:600 12.5px var(--font);color:#0c2839}
+.v3 .spar label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink-2)}
+.v3 .spar select{border:1px solid #cfd8e0;border-radius:6px;padding:2px 4px;font-size:12px;background:#fff;min-width:96px}
+.v3 .spar .snote{margin:2px 0}
+.v3 .spar .sfb{display:flex;gap:6px}
+.v3 .spar .sfb button{flex:1;border:1px solid #cfd8e0;background:#fff;border-radius:6px;padding:4px;font:600 12px var(--font);cursor:pointer}
+.v3 .spar .sfb button.pri{background:#2e7d32;border-color:#2e7d32;color:#fff}
+.v3 .sp-tabs{display:flex;gap:4px;padding:10px 12px 0;overflow-x:auto;scrollbar-width:thin}
+.v3 .sp-tabs:empty{display:none}
+.v3 .stab{display:inline-flex;align-items:center;gap:6px;flex:none;border:1px solid #cfd8e0;background:#fff;border-radius:7px;padding:3px 10px;font:600 12.5px var(--font);color:#0c2839;cursor:pointer;white-space:nowrap}
+.v3 .stab i{width:9px;height:9px;border-radius:2px}
+.v3 .stab:hover{border-color:#9fb1bf}
+.v3 .stab[aria-pressed=true]{background:#0c2839;border-color:#0c2839;color:#fff}
+.v3 .stab.off{opacity:.5}
+.v3 .stab.cmp{margin-left:6px}
+.v3 .sp-leg i.xs{width:14px;height:0;border-top:2px dotted;box-shadow:none;border-radius:0}
+.v3 .cmph{display:flex;align-items:baseline;gap:8px;width:100%;border:0;border-top:1px solid #eef1f4;background:#fafbfc;padding:6px 12px;cursor:pointer;text-align:left;font-family:var(--font)}
+.v3 .cmph:first-child{border-top:0}
+.v3 .cmph:hover{background:#f1f5f8}
+.v3 .cmph i{width:10px;height:10px;border-radius:2px;align-self:center}
+.v3 .cmph b{font-size:13.5px;color:#0c2839}
+.v3 .cmph small{font-size:11.5px;color:var(--ink-3)}
+.v3 .sp-tabs,.v3 .sp-head,.v3 .sp-leg{flex:none}
+@media (max-width:700px){.v3 .sp-tabs{padding:6px 8px 0}.v3 .stab{padding:2px 8px;font-size:12px}}
 .v3 .scene{position:relative;min-width:0;min-height:0;background:#0c2131}
 #view{position:absolute;inset:0}
 .v3 .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;color:#cfe0ec;font-size:14px;text-align:center;padding:20px;pointer-events:none;z-index:3}
@@ -255,6 +300,10 @@ body{display:flex;flex-direction:column;overflow:hidden}
       <label class="chk" id="lyFracRow" hidden><input type="checkbox" id="lyFrac" checked><i style="background:linear-gradient(90deg,#2e9e5b 0 33%,#f0a020 33% 66%,#d9412b 66%)" title="< 30° · 30–60° · ≥ 60°"></i><span data-i18n="s.frac">Ан цав (геофизик AC)</span></label>
       <p class="lynote" id="lyNote" hidden></p>
     </details>
+    <details class="sec" data-k="secs" open>
+      <summary><h2 data-i18n="s.secs">Зүсэлтүүд</h2></summary>
+      <div class="slist" id="secList"></div>
+    </details>
     <details class="sec" data-k="col" open>
       <summary><h2 data-i18n="s.color">Өнгөөр ялгах</h2></summary>
       <div class="seg" id="cbSeg" role="radiogroup" aria-label="Өнгөөр ялгах"></div>
@@ -288,6 +337,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
     <div class="meas secdraw" id="secDraw" hidden></div>
     <div class="secpanel" id="secPanel" hidden>
       <div class="sp-grip" id="secGrip" title="↕"></div>
+      <div class="sp-tabs" id="secTabs" role="toolbar" aria-label="Зүсэлтүүд"></div>
       <div class="sp-head">
         <div class="sp-ttl"><b id="secTtl">Зүсэлт A–A′</b><small id="secMeta"></small></div>
         <div class="sp-ctl">
@@ -318,7 +368,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
 
 <script src="../shared/tools.js?v=20261202c"></script>
 <script src="../shared/ett.js?v=20261202c"></script>
-<script src="app.js?v=20261204a"></script>
+<script src="app.js?v=20261204b"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: '3d', base: '../' }); V3.boot();</script>
 </body>
