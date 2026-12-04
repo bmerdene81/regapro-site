@@ -93,7 +93,12 @@ window.V3 = (function () {
       'b.sec': 'Зүсэлт', 'sec.title': 'Зүсэлт {0}', 'sec.draw': 'Зүсэлтийн шугам',
       'sec.hint': 'Газар эсвэл цооног дээр дарж шугамын цэгүүдийг нэмнэ (цооног дээр дарвал яг тэр цооногоор дайруулна). 2 ба түүнээс дээш цэг нэмээд «Зүсэлт гаргах» дарна (эсвэл Enter, давхар товшилт). Esc — болих.',
       'sec.make': 'Зүсэлт гаргах', 'sec.cancel': 'Болих', 'sec.meta': '{0} · {1} цооног · зурвас ±{2} м', 'sec.buf': 'Зурвас', 'sec.ve': 'Босоо өсгөлт', 'sec.auto': 'Авто',
-      'sec.col': 'Багана: {0}', 'sec.busy': 'Зүсэлт тооцоолж байна…', 'sec.err': 'Зүсэлт гаргаж чадсангүй: {0}', 'sec.dist': 'Зай', 'sec.elev': 'Өндөр', 'sec.depth': 'Гүн', 'sec.fault': 'Хагарал',
+      'sec.col': 'Багана: {0}', 'sec.busy': 'Зүсэлт тооцоолж байна…', 'sec.err': 'Зүсэлт гаргаж чадсангүй: {0}', 'sec.dist': 'Зай', 'sec.elev': 'Өндөр', 'sec.depth': 'Гүн',
+      'an.btn': '✎ Тэмдэглэгээ', 'an.horizon': 'Давхарга холбох', 'an.contact': 'Литологийн зааг', 'an.fault': 'Хагарал', 'an.water': 'Усны түвшин', 'an.line': 'Зураас', 'an.text': 'Текст',
+      'an.lbl': 'Нэр / тайлбар', 'an.ph': 'Жишээ: C3 нүүрсний үе', 'an.undo': '↶ Сүүлийнхийг буцаах', 'an.restore': '↶ Сэргээх', 'an.clear': 'Цэвэрлэх', 'an.cleared': '{0} тэмдэглэгээ арилгалаа. «↶ Сэргээх» дарж буцаана.',
+      'an.hint': '{0}: зүсэлт дээр цэгүүд тавиад, сүүлийн цэг дээр давхар дарж дуусгана. Цооногийн заагт ойртоход цэг өөрөө наалдана.',
+      'an.hintDr': '{0}: цэг нэмэх эсвэл сүүлийн цэг дээр давхар дарж дуусгана. Esc — цуцлах.', 'an.hintTx': 'Текст: эхлээд нэр / тайлбараа бичээд зүсэлт дээр нэг товшино.',
+      'an.needTx': 'Текстийн нэр / тайлбарыг эхлээд бичнэ үү.', 'an.tip': 'Геологийн тэмдэглэгээ оруулах', 'sec.fault': 'Хагарал',
       'sec.terrain': 'Газрын гадарга', 'sec.off': 'шугамаас {0} м', 'sec.noHoles': 'Зурваст цооног алга — зурвасыг өргөсгөнө үү', 'sec.date': 'Огноо', 'sec.scale': 'Босоо өсгөлт ×{0}',
       'sec.axisX': 'Зай (м)', 'sec.axisZ': 'Өндөр (м, д.т.д)', 'sec.note': 'Нүүрсний давхаргын загвар ойролцоо (цооногуудын хооронд TIN); хагарлын шилжилтийг тооцоогүй. Цайвар хэсэг — өрөмдөөгүй гүн.',
       'z.OV': 'Хучаас', 'z.MR': 'Үндсэн тааз', 'z.IR': 'Гол тааз', 'z.CO': 'Нүүрсний давхарга', 'z.IF': 'Гол суурь', 'z.MF': 'Үндсэн суурь', 'z.IB': 'Хоорондын чулуулаг'
@@ -154,7 +159,12 @@ window.V3 = (function () {
       'b.sec': 'Section', 'sec.title': 'Section {0}', 'sec.draw': 'Section line',
       'sec.hint': 'Click the ground or a hole to add line points (clicking a hole runs the line exactly through it). Add 2 or more points, then press “Make section” (or Enter, or double-click). Esc — cancel.',
       'sec.make': 'Make section', 'sec.cancel': 'Cancel', 'sec.meta': '{0} · {1} holes · corridor ±{2} m', 'sec.buf': 'Corridor', 'sec.ve': 'Vertical exaggeration', 'sec.auto': 'Auto',
-      'sec.col': 'Column: {0}', 'sec.busy': 'Calculating the section…', 'sec.err': 'The section could not be made: {0}', 'sec.dist': 'Distance', 'sec.elev': 'Elevation', 'sec.depth': 'Depth', 'sec.fault': 'Fault',
+      'sec.col': 'Column: {0}', 'sec.busy': 'Calculating the section…', 'sec.err': 'The section could not be made: {0}', 'sec.dist': 'Distance', 'sec.elev': 'Elevation', 'sec.depth': 'Depth',
+      'an.btn': '✎ Annotate', 'an.horizon': 'Correlate horizon', 'an.contact': 'Lithological contact', 'an.fault': 'Fault', 'an.water': 'Water level', 'an.line': 'Line', 'an.text': 'Text',
+      'an.lbl': 'Name / note', 'an.ph': 'e.g. C3 coal seam', 'an.undo': '↶ Undo last', 'an.restore': '↶ Restore', 'an.clear': 'Clear', 'an.cleared': '{0} annotations removed. Press “↶ Restore” to bring them back.',
+      'an.hint': '{0}: place points on the section and double-click the last point to finish. Points snap to hole contacts nearby.',
+      'an.hintDr': '{0}: add points or double-click the last point to finish. Esc cancels.', 'an.hintTx': 'Text: type the name / note first, then click once on the section.',
+      'an.needTx': 'Type the text first.', 'an.tip': 'Add geological annotations', 'sec.fault': 'Fault',
       'sec.terrain': 'Ground surface', 'sec.off': '{0} m off the line', 'sec.noHoles': 'No holes in the corridor — widen it', 'sec.date': 'Date', 'sec.scale': 'Vertical exaggeration ×{0}',
       'sec.axisX': 'Distance (m)', 'sec.axisZ': 'Elevation (m a.s.l.)', 'sec.note': 'The coal seam model is approximate (TIN between holes); fault offsets are not modelled. Pale part — not yet drilled.',
       'z.OV': 'Overburden', 'z.MR': 'Main roof', 'z.IR': 'Immediate roof', 'z.CO': 'Coal seam', 'z.IF': 'Immediate floor', 'z.MF': 'Main floor', 'z.IB': 'Interburden'
@@ -1233,13 +1243,13 @@ window.V3 = (function () {
     let i = 1; while (used.has('S' + i)) i++; return 'S' + i;
   }
   function nextSecColor() { const used = new Set(SEC.list.map((x) => x.c)); return SEC_COLORS.find((c) => !used.has(c)) || SEC_COLORS[SEC.list.length % SEC_COLORS.length]; }
-  function saveSecs() { store.set('secs', SEC.list.map((x) => ({ n: x.n, c: x.c, pts: x.pts, hidden: !!x.hidden }))); }
+  function saveSecs() { store.set('secs', SEC.list.map((x) => ({ n: x.n, c: x.c, pts: x.pts, hidden: !!x.hidden, an: x.an && x.an.length ? x.an : undefined }))); }
   function loadSecs() {
     const a = store.get('secs', []); SEC.list = [];
     (Array.isArray(a) ? a : []).forEach((x) => {
       if (!x || !Array.isArray(x.pts) || x.pts.length < 2 || !x.pts.every((p) => Array.isArray(p) && isFinite(+p[0]) && isFinite(+p[1]))) return;
       const n = String(x.n || '').trim().slice(0, 6);
-      SEC.list.push({ n: n && !SEC.list.some((y) => y.n === n) ? n : nextSecName(), c: /^#[0-9a-f]{6}$/i.test(x.c || '') ? x.c : null, pts: x.pts.map((p) => [+p[0], +p[1], p[2] ? String(p[2]) : null]), hidden: !!x.hidden, data: null });
+      SEC.list.push({ n: n && !SEC.list.some((y) => y.n === n) ? n : nextSecName(), c: /^#[0-9a-f]{6}$/i.test(x.c || '') ? x.c : null, pts: x.pts.map((p) => [+p[0], +p[1], p[2] ? String(p[2]) : null]), hidden: !!x.hidden, data: null, an: anClean(x.an) });
     });
     SEC.list.forEach((x) => { if (!x.c) x.c = nextSecColor(); });
   }
@@ -1349,7 +1359,7 @@ window.V3 = (function () {
   async function activateSec(it) {
     if (!it || SEC.list.indexOf(it) < 0) return;
     const tok = ++SEC.tok;
-    secCursorOff(); SEC.cmp = false; SEC.cur = it; SEC.last = it; it.hidden = false; saveSecs();
+    secCursorOff(); SEC.an.dr = null; SEC.an.msg = ''; SEC.cmp = false; SEC.cur = it; SEC.last = it; it.hidden = false; saveSecs();
     openSectionPanel(); drawSectionLine(); renderSecList(); renderSecTabs();
     if (!it.data) {
       SEC.data = null; drawSectionWall();
@@ -1551,6 +1561,7 @@ window.V3 = (function () {
     if (seams.size) el('span', { class: 'sep' }, lg);
     const col = secColumn(); el('span', { class: 'cap' }, lg, t('sec.col', t('cb.' + col)) + ' · ' + t('sec.scale', ve));
     secLegendItems(col, hsAll).forEach(([c, l]) => { const x = el('span', null, lg); el('i', { style: 'background:' + c }, x); x.appendChild(document.createTextNode(l)); });
+    updAnBar();
   }
   async function computeSection(P) {
     const F0 = secFrame(P), L = F0.L; if (!(L > 1)) throw new Error('length');
@@ -1639,6 +1650,7 @@ window.V3 = (function () {
       // Хананы гадна хүрээ (доод ирмэг, хоёр үзүүр) — гурвалжны ирмэгийг зурахгүй
       const ring = st.map((q) => [q.lon, q.lat, (q.z + 2) * EX]).concat([[st[st.length - 1].lon, st[st.length - 1].lat, zb * EX], [st[0].lon, st[0].lat, zb * EX], [st[0].lon, st[0].lat, (st[0].z + 2) * EX]]);
       SEC.wall.add(new Graphic({ geometry: new Polyline({ paths: [ring], hasZ: true, spatialReference: { wkid: 4326 } }), symbol: { type: 'line-3d', symbolLayers: [{ type: 'line', size: act ? 2 : 1.2, material: { color: rgb.concat(act ? 0.95 : 0.7) } }] } }));
+      if (it.an && it.an.length) anWall(it);
       SEC.wall.graphics.toArray().slice(n0).forEach((g) => { g.attributes = { sec: it.n }; });
     });
     if (pend.length && !SEC.wzBusy) {
@@ -1667,7 +1679,8 @@ window.V3 = (function () {
     const showT = opts.title != null ? opts.title : exp, showL = opts.legend != null ? opts.legend : exp;
     const head = showT ? 70 : 0, m = { l: 66, r: 30, t: head + 88, b: 44 };
     const colL = secColumn(), hsL = D.holes.filter((o) => o.d <= SEC.buf);
-    const legItems = showL ? D.seams.filter((sm) => SEAM.on && !SEAM.ex.has(sm.s)).map((sm) => [SEAM_COLOR[sm.s] || '#9aa4ad', sm.s]).concat(secLegendItems(colL, hsL)) : [];
+    const AN = (SEC.cur && SEC.cur.an) || [];
+    const legItems = showL ? D.seams.filter((sm) => SEAM.on && !SEAM.ex.has(sm.s)).map((sm) => [SEAM_COLOR[sm.s] || '#9aa4ad', sm.s]).concat(secLegendItems(colL, hsL), [...new Set(AN.map((a) => a.t))].map((k) => [ANNO[k].c, t('an.' + k)])) : [];
     const legPos = []; { let lx = m.l, row = 0; legItems.forEach(([c, l]) => { const w = 28 + l.length * 6.4; if (lx + w > W - m.r && lx > m.l) { lx = m.l; row++; } legPos.push([lx, row, c, l]); lx += w; }); legPos.rows = legItems.length ? row0(legPos) : 0; }
     const { zTop, zBot } = secRange(D), plotW = Math.max(200, W - m.l - m.r), xs = plotW / D.L;
     let ve = opts.ve || (SEC.ve === 'auto' ? null : +SEC.ve);
@@ -1676,7 +1689,8 @@ window.V3 = (function () {
     const legH = showL ? 18 * legPos.rows + 40 : 0, H = Math.ceil(m.t + plotH + m.b + legH);
     const X = (s) => m.l + s * xs, Z = (z) => m.t + (zTop - z) * zs;
     const svg = S('svg', { xmlns: SVGNS, width: W, height: H, viewBox: `0 0 ${W} ${H}`, 'font-family': "Inter, 'Segoe UI', Arial, sans-serif", class: 'secsvg' });
-    SEC.view = { X, Z, xs, zs, m, zTop, zBot, ve, W, H, it: SEC.cur, D }; SEC.views.set(svg, SEC.view);
+    const snap = [];
+    SEC.view = { X, Z, xs, zs, m, zTop, zBot, ve, W, H, it: SEC.cur, D, snap }; SEC.views.set(svg, SEC.view);
     S('rect', { width: W, height: H, fill: '#fff' }, svg);
     const defs = S('defs', null, svg), clipId = 'secClip' + (++SEC.clipN || (SEC.clipN = 1)), clip = S('clipPath', { id: clipId }, defs); S('rect', { x: m.l, y: m.t, width: plotW, height: plotH }, clip);
     // Сүлжээ
@@ -1726,12 +1740,14 @@ window.V3 = (function () {
       const h = o.h, Lg = LOG.by.get(h.hole), rows = col !== 'status' && Lg ? Lg[col] : [];
       const g = S('g', { class: 'shole', 'data-hole': h.hole }, gp);
       const top = o.xz(0), bot = o.xz(o.depth || 1);
+      snap.push(top, bot);
       S('line', { x1: X(top[0]), y1: Z(top[1]), x2: X(bot[0]), y2: Z(bot[1]), stroke: '#8d99a4', 'stroke-width': 1, 'stroke-dasharray': '3 2' }, g);
       const tip0 = h.hole + ' · ' + t('sec.off', nf0.format(o.d));
       if (rows.length) {
         const reach = reachOf(h);
         rows.forEach((rw) => {
           const a = o.xz(rw.f), b = o.xz(rw.t), x = (X(a[0]) + X(b[0])) / 2, y0 = Z(a[1]), y1 = Z(b[1]);
+          snap.push(a, b);
           const below = col !== 'trig' && rw.f >= reach - 1e-6;
           S('rect', { x: (x - cw / 2).toFixed(1), y: y0.toFixed(1), width: cw, height: Math.max(0.6, y1 - y0).toFixed(1), fill: grpColor(col, rw.g), 'fill-opacity': below ? 0.4 : 1,
             'data-tip': tip0 + '\n' + (rw.c || '?') + (col !== 'zone' && lname(rw.g) ? ' — ' + lname(rw.g) : '') + ' · ' + fmt(rw.f) + '–' + fmt(rw.t) + ' ' + t('u.m') }, g);
@@ -1746,6 +1762,8 @@ window.V3 = (function () {
     });
     // Газрын гадаргын шугам
     S('path', { d: 'M' + terr.map((q) => X(q.s).toFixed(1) + ',' + Z(q.z).toFixed(1)).join('L'), fill: 'none', stroke: '#7a5a2b', 'stroke-width': 1.8, 'data-tip': t('sec.terrain') }, gp);
+    // Геологийн тэмдэглэгээ
+    if (AN.length) { const ga = S('g', { class: 'sanno' }, svg); AN.forEach((a) => anDraw(a, gp, ga, X, Z)); }
     // Цооногийн нэр (гадаргаас дээш, босоо)
     const gl = S('g', { 'font-size': 10.5, 'font-weight': 600, fill: '#0c2839' }, svg);
     let lastX = -1e9;
@@ -1792,7 +1810,7 @@ window.V3 = (function () {
   }
   // Самбарыг хаана (зүсэлтүүд жагсаалтад үлдэнэ)
   function closeSectionPanel() {
-    secCursorOff();
+    secCursorOff(); SEC.an.on = false; SEC.an.dr = null; updAnBar();
     $('secPanel').hidden = true; $('view').parentNode.classList.remove('has-sec');
     SEC.tok++; SEC.cur = null; SEC.data = null; SEC.cmp = false;
     drawSectionLine(); drawSectionWall(); renderSecList(); renderSecTabs();
@@ -1802,9 +1820,9 @@ window.V3 = (function () {
     const D = SEC.data, body = $('secBody'); if (!D || !body) return;
     secCursorOff();
     $('secTtl').textContent = t('sec.title', curNm()); $('secMeta').textContent = secMeta();
-    body.innerHTML = '';
+    const st0 = body.scrollTop; body.innerHTML = '';
     const r = sectionSvg({ W: Math.max(320, body.clientWidth - 2), availH: body.clientHeight - 4 });
-    body.appendChild(r.svg);
+    body.appendChild(r.svg); body.scrollTop = st0;
     const lg = $('secLeg'); lg.innerHTML = '';
     if (!r.holes.length) el('span', { class: 'warn' }, lg, t('sec.noHoles'));
     r.seamsShown.forEach((s) => { const c = el('span', null, lg); el('i', { style: 'background:' + SEAM_COLOR[s] }, c); c.appendChild(document.createTextNode(s)); });
@@ -1812,7 +1830,138 @@ window.V3 = (function () {
     el('span', { class: 'cap' }, lg, t('sec.col', t('cb.' + r.col)));
     secLegendItems(r.col, r.holes).forEach(([c, l]) => { const x = el('span', null, lg); el('i', { style: 'background:' + c }, x); x.appendChild(document.createTextNode(l)); });
     if (D.faults.length) { const x = el('span', null, lg); el('i', { class: 'flt' }, x); x.appendChild(document.createTextNode(t('sec.fault'))); }
+    [...new Set(((SEC.cur && SEC.cur.an) || []).map((a) => a.t))].forEach((k) => { const x = el('span', null, lg); el('i', { class: 'an', style: 'border-top-color:' + ANNO[k].c + ';border-top-style:' + (ANNO[k].d ? 'dashed' : 'solid') }, x); x.appendChild(document.createTextNode(t('an.' + k))); });
+    updAnBar();
     secCrossings(SEC.cur).forEach((c) => { const x = el('span', null, lg); el('i', { class: 'xs', style: 'border-color:' + c.it.c }, x); x.appendChild(document.createTextNode(t('sec.cross', secNm(c.it)))); });
+  }
+  /* ---- Геологийн тэмдэглэгээ: цэгийг зүсэлтийн дагуух зай (s) ба өндөр (z)-өөр хадгална ---- */
+  const ANNO = {
+    horizon: { c: '#006d77', w: 2.6, d: '' }, contact: { c: '#b54900', w: 2.3, d: '7 4' }, fault: { c: '#b3261e', w: 3, d: '' },
+    water: { c: '#1261a0', w: 2.4, d: '9 4' }, line: { c: '#5b6673', w: 2.1, d: '' }, text: { c: '#1f2d3d', w: 0, d: '' }
+  };
+  SEC.an = { on: false, tool: 'horizon', dr: null, undo: null, msg: '' };
+  const anR = (v) => Math.round(v * 100) / 100;
+  function anClean(a) {
+    return (Array.isArray(a) ? a : []).map((x) => x && ANNO[x.t] && Array.isArray(x.p) ? { t: x.t, l: String(x.l || '').slice(0, 80), p: x.p.filter((q) => Array.isArray(q) && isFinite(+q[0]) && isFinite(+q[1])).map((q) => [+q[0], +q[1]]) } : null)
+      .filter((x) => x && (x.t === 'text' ? x.p.length && x.l : x.p.length >= 2));
+  }
+  const anMid = (P) => { const n = P.length; return n % 2 ? P[(n - 1) / 2] : [(P[n / 2 - 1][0] + P[n / 2][0]) / 2, (P[n / 2 - 1][1] + P[n / 2][1]) / 2]; };
+  // Нэг тэмдэглэгээг SVG-д зурна (шугам — тайрсан бүлэгт, бичиг — дээд давхаргад)
+  function anDraw(a, lineG, txtG, X, Z) {
+    const st = ANNO[a.t] || ANNO.line, P = a.p;
+    if (a.t === 'text') { if (P[0] && a.l) S('text', { x: X(P[0][0]), y: Z(P[0][1]), 'font-size': 13.5, 'font-weight': 700, fill: st.c, stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke', 'dominant-baseline': 'middle', 'pointer-events': 'none' }, txtG, a.l); return; }
+    if (P.length < 2) return;
+    S('polyline', { points: P.map((q) => X(q[0]).toFixed(1) + ',' + Z(q[1]).toFixed(1)).join(' '), fill: 'none', stroke: st.c, 'stroke-width': st.w, 'stroke-dasharray': st.d || null, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'pointer-events': 'none' }, lineG);
+    if (a.l) { const q = anMid(P); S('text', { x: X(q[0]), y: Z(q[1]) - 8, 'font-size': 12, 'font-weight': 700, fill: st.c, stroke: '#fff', 'stroke-width': 3.5, 'paint-order': 'stroke', 'text-anchor': 'middle', 'pointer-events': 'none' }, txtG, a.l); }
+  }
+  // 3D хананд: зүсэлтийн нугалаа бүрт цэг нэмж хананы дагуу зурна
+  function anPath3d(F, P) {
+    const out = [], bs = F.segs.slice(1).map((g) => g.c0);
+    const push = (s, z) => { const [lon, lat] = F.toLL(...F.at(s)); out.push([lon, lat, z * EX]); };
+    P.forEach((q, i) => {
+      if (i) { const [s0, z0] = P[i - 1], [s1, z1] = q; bs.filter((b) => (b - s0) * (b - s1) < 0).sort((a, b) => (s1 > s0 ? a - b : b - a)).forEach((b) => push(b, z0 + (z1 - z0) * (b - s0) / (s1 - s0))); }
+      push(q[0], q[1]);
+    });
+    return out;
+  }
+  function anWall(it) {
+    const { Graphic, Point, Polyline } = ESRI, F = it.data ? it.data.F0 : secFrame(it.pts), sr = { wkid: 4326 };
+    (it.an || []).forEach((a) => {
+      const st = ANNO[a.t] || ANNO.line, rgb = hexArr(st.c);
+      if (a.t === 'text') {
+        const [lon, lat] = F.toLL(...F.at(a.p[0][0]));
+        SEC.wall.add(new Graphic({ geometry: new Point({ x: lon, y: lat, z: a.p[0][1] * EX, spatialReference: sr }),
+          symbol: { type: 'point-3d', symbolLayers: [{ type: 'text', text: a.l, size: 11, material: { color: rgb }, halo: { color: [255, 255, 255, 0.95], size: 1.6 }, font: { weight: 'bold' } }] } }));
+        return;
+      }
+      const ln = { type: 'line', size: Math.max(1.8, st.w - 0.3), material: { color: rgb }, cap: 'round', join: 'round' };
+      if (st.d) ln.pattern = { type: 'style', style: 'dash' };
+      const path = anPath3d(F, a.p);
+      SEC.wall.add(new Graphic({ geometry: new Polyline({ paths: [path], hasZ: true, spatialReference: sr }), symbol: { type: 'line-3d', symbolLayers: [ln] } }));
+      if (a.l) { const q = anMid(a.p), [lon, lat] = F.toLL(...F.at(q[0]));
+        SEC.wall.add(new Graphic({ geometry: new Point({ x: lon, y: lat, z: q[1] * EX, spatialReference: sr }),
+          symbol: { type: 'point-3d', symbolLayers: [{ type: 'text', text: a.l, size: 10.5, material: { color: rgb }, halo: { color: [255, 255, 255, 0.95], size: 1.5 }, font: { weight: 'bold' } }],
+            verticalOffset: { screenLength: 12, maxWorldLength: 200, minWorldLength: 2 } } })); }
+    });
+  }
+  // Хулганы цэг → (s, z); цооногийн заагт 10 px дотор ойртвол наалдана
+  function anPt(V, x, y) {
+    let s = (x - V.m.l) / V.xs, z = V.zTop - (y - V.m.t) / V.zs, snap = false, best = 10;
+    (V.snap || []).forEach((q) => { const d = Math.hypot(V.X(q[0]) - x, V.Z(q[1]) - y); if (d < best) { best = d; s = q[0]; z = q[1]; snap = true; } });
+    return { s: Math.max(0, Math.min(V.D.L, s)), z, snap };
+  }
+  function anPreview(svg, V, p) {
+    document.querySelectorAll('#secBody g.sdraft').forEach((g) => { if (!svg || g.ownerSVGElement !== svg) g.remove(); });
+    if (!svg || !V) return;
+    let g = svg.querySelector('g.sdraft'); if (!g) g = S('g', { class: 'sdraft', 'pointer-events': 'none' }, svg);
+    while (g.firstChild) g.removeChild(g.firstChild);
+    const dr = SEC.an.dr, st = ANNO[SEC.an.tool] || ANNO.line;
+    if (dr && dr.p.length) {
+      const P = dr.p.concat(p ? [[p.s, p.z]] : []);
+      if (P.length > 1) S('polyline', { points: P.map((q) => V.X(q[0]).toFixed(1) + ',' + V.Z(q[1]).toFixed(1)).join(' '), fill: 'none', stroke: st.c, 'stroke-width': st.w, 'stroke-dasharray': st.d || null, 'stroke-opacity': 0.85, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+      dr.p.forEach((q) => S('circle', { cx: V.X(q[0]), cy: V.Z(q[1]), r: 3.6, fill: st.c, stroke: '#fff', 'stroke-width': 1.2 }, g));
+    }
+    if (p && p.snap) S('circle', { cx: V.X(p.s), cy: V.Z(p.z), r: 7, fill: 'none', stroke: '#0f6e6e', 'stroke-width': 2 }, g);
+  }
+  const anLbl = () => (($('anLbl') && $('anLbl').value) || '').trim().slice(0, 80);
+  function anEvt(e) {
+    const svg = e.target.closest && e.target.closest('svg.secsvg'), V = svg && SEC.views.get(svg); if (!V || !V.D || V.it !== SEC.cur) return null;
+    const rc = svg.getBoundingClientRect(), x = e.clientX - rc.left, y = e.clientY - rc.top;
+    if (x < V.m.l || y < V.m.t || x > V.W - V.m.r || y > V.H - V.m.b) return null;
+    return { svg, V, p: anPt(V, x, y) };
+  }
+  function anClick(e) {
+    const r = anEvt(e); if (!r) return;
+    SEC.an.msg = '';
+    const { svg, V, p } = r;
+    if (SEC.an.tool === 'text') { if (!anLbl()) { anHint(t('an.needTx')); $('anLbl').focus(); return; } anAdd({ t: 'text', l: anLbl(), p: [[anR(p.s), anR(p.z)]] }); return; }
+    const dr = SEC.an.dr || (SEC.an.dr = { p: [] }), last = dr.p[dr.p.length - 1];
+    if (!last || Math.hypot(V.X(last[0]) - V.X(p.s), V.Z(last[1]) - V.Z(p.z)) > 3) dr.p.push([anR(p.s), anR(p.z)]);
+    anPreview(svg, V, p); anHint();
+  }
+  function anFinish() { const dr = SEC.an.dr; if (!dr || dr.p.length < 2 || !SEC.cur) return; SEC.an.dr = null; anAdd({ t: SEC.an.tool, l: anLbl(), p: dr.p }); }
+  function anAdd(a) { const it = SEC.cur; if (!it) return; (it.an || (it.an = [])).push(a); SEC.an.undo = null; saveSecs(); renderSection(); drawSectionWall(); }
+  function anUndo() {
+    const it = SEC.cur; if (!it) return; SEC.an.msg = '';
+    if (SEC.an.dr) { SEC.an.dr = null; anPreview(); anHint(); return; }
+    if (SEC.an.undo && SEC.an.undo.it === it) { it.an = SEC.an.undo.list; SEC.an.undo = null; }
+    else if (it.an && it.an.length) it.an.pop(); else return;
+    saveSecs(); renderSection(); drawSectionWall();
+  }
+  function anClear() {
+    const it = SEC.cur; if (!it || !it.an || !it.an.length) return;
+    const n = it.an.length; SEC.an.undo = { it, list: it.an }; it.an = []; SEC.an.dr = null;
+    saveSecs(); renderSection(); drawSectionWall(); anHint(t('an.cleared', n));
+  }
+  function anHint(msg) {
+    const h = $('anHint'); if (!h) return; const nm = t('an.' + SEC.an.tool);
+    if (msg) SEC.an.msg = msg;
+    h.textContent = SEC.an.msg || (SEC.an.tool === 'text' ? t('an.hintTx') : SEC.an.dr && SEC.an.dr.p.length ? t('an.hintDr', nm) : t('an.hint', nm));
+    h.title = h.textContent;
+  }
+  function buildAnBar() {
+    const bar = $('secAnnBar'); if (!bar) return; bar.innerHTML = '';
+    Object.keys(ANNO).forEach((k) => {
+      const b = el('button', { type: 'button', 'data-t': k, 'aria-pressed': 'false' }, bar);
+      if (k === 'text') el('b', { class: 'tx' }, b, 'T'); else el('i', { style: 'border-top-color:' + ANNO[k].c + ';border-top-style:' + (ANNO[k].d ? 'dashed' : 'solid') }, b);
+      el('span', { 'data-i18n': 'an.' + k }, b, t('an.' + k));
+      b.addEventListener('click', () => { SEC.an.tool = k; SEC.an.dr = null; SEC.an.msg = ''; anPreview(); updAnBar(); });
+    });
+    const lb = el('label', null, bar); el('span', { 'data-i18n': 'an.lbl' }, lb, t('an.lbl'));
+    const inp = el('input', { id: 'anLbl', type: 'text', maxlength: '80', 'data-i18n-ph': 'an.ph', placeholder: t('an.ph') }, lb);
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && SEC.an.dr) { e.preventDefault(); anFinish(); } });
+    el('button', { type: 'button', id: 'anUndo' }, bar, t('an.undo')).addEventListener('click', anUndo);
+    const c = el('button', { type: 'button', id: 'anClear', class: 'dang' }, bar); el('span', { 'data-i18n': 'an.clear' }, c, t('an.clear')); c.addEventListener('click', anClear);
+    el('span', { class: 'h', id: 'anHint' }, bar);
+  }
+  function updAnBar() {
+    const b = $('secAnn'), bar = $('secAnnBar'); if (!b || !bar) return;
+    b.hidden = SEC.cmp || !SEC.cur; b.title = t('an.tip'); b.setAttribute('aria-pressed', String(SEC.an.on));
+    bar.hidden = !SEC.an.on || SEC.cmp || !SEC.cur;
+    $('secBody').classList.toggle('anon', !bar.hidden);
+    bar.querySelectorAll('[data-t]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.t === SEC.an.tool)));
+    const u = $('anUndo'); if (u) u.textContent = SEC.an.undo && SEC.an.undo.it === SEC.cur ? t('an.restore') : t('an.undo');
+    anHint();
   }
   /* ---- Хулганы байрлал: зүсэлт ⇄ 3D талбай зэрэг ---- */
   // Зүсэлтийн дагуух зай s дээрх газрын гадаргын өндөр
@@ -1920,6 +2069,7 @@ window.V3 = (function () {
     if (x < V.m.l || y < V.m.t || x > V.W - V.m.r || y > V.H - V.m.b) { tip.hidden = true; secCursorOff(); return; }
     const s = (x - V.m.l) / V.xs, z = V.zTop - (y - V.m.t) / V.zs;
     if (V.D && s >= 0 && s <= V.D.L && z >= V.zBot && z <= V.zTop) { SEC.from3d = false; secCursorAt(svg, V, s, z); } else secCursorOff();
+    if (SEC.an.on && !SEC.cmp && V.it === SEC.cur && V.D) anPreview(svg, V, anPt(V, x, y));
     const tg = e.target.closest && e.target.closest('[data-tip]');
     tip.innerHTML = '';
     if (tg) tg.getAttribute('data-tip').split('\n').forEach((ln, i) => el(i ? 'div' : 'b', null, tip, ln));
@@ -1955,8 +2105,11 @@ window.V3 = (function () {
     document.addEventListener('click', (e) => { const mm = $('secRepMenu'); if (mm && !mm.hidden && !e.target.closest('.rep')) { mm.hidden = true; $('secRep').setAttribute('aria-expanded', 'false'); } });
     const body = $('secBody');
     body.addEventListener('mousemove', secPointer);
-    body.addEventListener('mouseleave', () => { $('secTip').hidden = true; secCursorOff(); });
-    body.addEventListener('click', (e) => { const g = e.target.closest && e.target.closest('[data-hole]'); if (g) select(g.getAttribute('data-hole'), false); });
+    body.addEventListener('mouseleave', () => { $('secTip').hidden = true; secCursorOff(); if (SEC.an.on) { const g = document.querySelector('#secBody g.sdraft'); if (g && !SEC.an.dr) g.remove(); } });
+    body.addEventListener('click', (e) => { if (SEC.an.on && !SEC.cmp) { anClick(e); return; } const g = e.target.closest && e.target.closest('[data-hole]'); if (g) select(g.getAttribute('data-hole'), false); });
+    body.addEventListener('dblclick', (e) => { if (SEC.an.on && !SEC.cmp) { e.preventDefault(); anFinish(); } });
+    buildAnBar();
+    $('secAnn').addEventListener('click', () => { SEC.an.on = !SEC.an.on; SEC.an.dr = null; SEC.an.msg = ''; anPreview(); updAnBar(); });
     if (window.ResizeObserver) new ResizeObserver(debounce(() => { const sp = $('secPanel'); if ((SEC.data || SEC.cmp) && sp && !sp.hidden) renderSection(); }, 120)).observe(body);
     // Самбарын өндрийг чирж өөрчилнө
     const grip = $('secGrip'), sc = $('view').parentNode;
@@ -2325,6 +2478,7 @@ window.V3 = (function () {
     const layers = new Map([['TERRAIN', 34], ['HOLE', 8], ['HOLE_TEXT', 250], ['FAULT', 1], ['FRAME', 8], ['TEXT', 250]]);
     R.shown.forEach((s) => layers.set('SEAM_' + s, aci(SEAM_COLOR[s])));
     if (R.col !== 'status') layers.set('LOG_' + R.col.toUpperCase(), 7);
+    ((SEC.cur && SEC.cur.an) || []).forEach((a) => layers.set('ANNO_' + a.t.toUpperCase(), aci(ANNO[a.t].c)));
     const zs = D.samples.filter((q) => q.z != null), rng = secRange(D), th = Math.max(2, (rng.zTop - rng.zBot) / 80);
     g(0, 'SECTION'); g(2, 'HEADER'); g(9, '$ACADVER'); g(1, 'AC1009'); g(0, 'ENDSEC');
     g(0, 'SECTION'); g(2, 'TABLES'); g(0, 'TABLE'); g(2, 'LTYPE'); g(70, 1); g(0, 'LTYPE'); g(2, 'CONTINUOUS'); g(70, 0); g(3, 'Solid line'); g(72, 65); g(73, 0); g(40, '0.0'); g(0, 'ENDTAB');
@@ -2347,6 +2501,11 @@ window.V3 = (function () {
       line('HOLE', top[0], top[1], bot[0], bot[1]);
       text('HOLE_TEXT', top[0] + th * 0.4, top[1] + th, th * 0.8, o.h.hole, 90);
       if (R.col !== 'status') { const Lg = LOG.by.get(o.h.hole); (Lg ? Lg[R.col] : []).forEach((r) => { const a = o.xz(r.f), b = o.xz(r.t), x = (a[0] + b[0]) / 2; pline('LOG_' + R.col.toUpperCase(), [[x - cw / 2, a[1]], [x + cw / 2, a[1]], [x + cw / 2, b[1]], [x - cw / 2, b[1]]], true, aci(grpColor(R.col, r.g))); }); }
+    });
+    ((SEC.cur && SEC.cur.an) || []).forEach((a) => {
+      const ly = 'ANNO_' + a.t.toUpperCase();
+      if (a.t === 'text') { text(ly, a.p[0][0], a.p[0][1], th * 0.9, a.l); return; }
+      pline(ly, a.p); if (a.l) { const q = anMid(a.p); text(ly, q[0], q[1] + th * 0.5, th * 0.8, a.l, 0, 1); }
     });
     D.faults.forEach((s) => { let z = rng.zTop, best = Infinity; zs.forEach((q) => { if (Math.abs(q.s - s) < best) { best = Math.abs(q.s - s); z = q.z; } }); line('FAULT', s, z, s, rng.zBot); text('FAULT', s + th * 0.3, z - th * 1.5, th * 0.7, t('sec.fault')); });
     // Хүрээ, тэнхлэг
@@ -2704,7 +2863,7 @@ window.V3 = (function () {
     $('lyCt').addEventListener('change', (e) => { SF.ct = e.target.checked; store.set('ct', SF.ct); buildContours(); });
     $('ctInt').addEventListener('change', (e) => { SF.ctInt = +e.target.value; store.set('ctInt', SF.ctInt); if (!SF.ct) { SF.ct = true; store.set('ct', true); } buildContours(); });
     $('btnMeas').addEventListener('click', () => toggleMeasure());
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && M.on) toggleMeasure(false); if (e.key === 'Escape' && SEC.drawing) toggleSection(false); if (e.key === 'Enter' && SEC.drawing && SEC.pts.length >= 2) finishSection(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && SEC.an.dr) { SEC.an.dr = null; anPreview(); anHint(); return; } if (e.key === 'Escape' && M.on) toggleMeasure(false); if (e.key === 'Escape' && SEC.drawing) toggleSection(false); if (e.key === 'Enter' && SEC.drawing && SEC.pts.length >= 2) finishSection(); });
     wireSection();
     // Хэсгүүдийг нээж/хааж байсныг санана
     document.querySelectorAll('details[data-k]').forEach((d) => {
