@@ -104,7 +104,7 @@ window.V3 = (function () {
       'an.hintDr': '{0}: цэг нэмэх эсвэл сүүлийн цэг дээр давхар дарж дуусгана. Esc — цуцлах.', 'an.hintTx': 'Текст: эхлээд нэр / тайлбараа бичээд зүсэлт дээр нэг товшино.',
       'an.needTx': 'Текстийн нэр / тайлбарыг эхлээд бичнэ үү.', 'an.tip': 'Геологийн тэмдэглэгээ оруулах', 'sec.fault': 'Хагарал',
       'sec.terrain': 'Газрын гадарга', 'sec.off': 'шугамаас {0} м', 'sec.noHoles': 'Зурваст цооног алга — зурвасыг өргөсгөнө үү', 'sec.date': 'Огноо', 'sec.scale': 'Босоо өсгөлт ×{0}',
-      'sec.axisX': 'Зай (м)', 'sec.axisZ': 'Өндөр (м, д.т.д)', 'sec.note': 'Нүүрсний давхаргын загвар ойролцоо (цооногуудын хооронд TIN); хагарлын шилжилтийг тооцоогүй. Цайвар хэсэг — өрөмдөөгүй гүн.',
+      'sec.axisX': 'Зай (м)', 'sec.axisZ': 'Өндөр (м, д.т.д)', 'sec.axisD': 'Гүн (м, гадаргаас)', 'sec.note': 'Нүүрсний давхаргын загвар ойролцоо (цооногуудын хооронд TIN); хагарлын шилжилтийг тооцоогүй. Цайвар хэсэг — өрөмдөөгүй гүн.',
       'z.OV': 'Хучаас', 'z.MR': 'Үндсэн тааз', 'z.IR': 'Гол тааз', 'z.CO': 'Нүүрсний давхарга', 'z.IF': 'Гол суурь', 'z.MF': 'Үндсэн суурь', 'z.IB': 'Хоорондын чулуулаг'
     },
     en: {
@@ -174,7 +174,7 @@ window.V3 = (function () {
       'an.hintDr': '{0}: add points or double-click the last point to finish. Esc cancels.', 'an.hintTx': 'Text: type the name / note first, then click once on the section.',
       'an.needTx': 'Type the text first.', 'an.tip': 'Add geological annotations', 'sec.fault': 'Fault',
       'sec.terrain': 'Ground surface', 'sec.off': '{0} m off the line', 'sec.noHoles': 'No holes in the corridor — widen it', 'sec.date': 'Date', 'sec.scale': 'Vertical exaggeration ×{0}',
-      'sec.axisX': 'Distance (m)', 'sec.axisZ': 'Elevation (m a.s.l.)', 'sec.note': 'The coal seam model is approximate (TIN between holes); fault offsets are not modelled. Pale part — not yet drilled.',
+      'sec.axisX': 'Distance (m)', 'sec.axisZ': 'Elevation (m a.s.l.)', 'sec.axisD': 'Depth (m below surface)', 'sec.note': 'The coal seam model is approximate (TIN between holes); fault offsets are not modelled. Pale part — not yet drilled.',
       'z.OV': 'Overburden', 'z.MR': 'Main roof', 'z.IR': 'Immediate roof', 'z.CO': 'Coal seam', 'z.IF': 'Immediate floor', 'z.MF': 'Main floor', 'z.IB': 'Interburden'
     }
   };
@@ -1705,7 +1705,7 @@ window.V3 = (function () {
   function sectionSvg(opts) {
     const D = SEC.data, W = opts.W, exp = !!opts.exp;
     const showT = opts.title != null ? opts.title : exp, showL = opts.legend != null ? opts.legend : exp;
-    const head = showT ? 70 : 0, m = { l: 66, r: 30, t: head + 88, b: 44 };
+    const head = showT ? 70 : 0, m = { l: 66, r: 58, t: head + 88, b: 44 };
     const colL = secColumn(), hsL = D.holes.filter((o) => o.d <= SEC.buf);
     const AN = (SEC.cur && SEC.cur.an) || [];
     const legItems = showL ? D.seams.filter((sm) => SEAM.on && !SEAM.ex.has(sm.s)).map((sm) => [SEAM_COLOR[sm.s] || '#9aa4ad', sm.s]).concat(secLegendItems(colL, hsL), glogLegItems(hsL), [...new Set(AN.map((a) => a.t))].map((k) => [ANNO[k].c, t('an.' + k)])) : [];
@@ -1724,11 +1724,14 @@ window.V3 = (function () {
     // Сүлжээ
     const g0 = S('g', { 'font-size': 11, fill: '#5b6670' }, svg);
     const zStep = niceStep(zTop - zBot, Math.max(3, plotH / 46)), sStep = niceStep(D.L, Math.max(3, plotW / 110));
-    for (let z = Math.ceil(zBot / zStep) * zStep; z <= zTop; z += zStep) { S('line', { x1: m.l, x2: m.l + plotW, y1: Z(z), y2: Z(z), stroke: '#eef1f4' }, g0); S('text', { x: m.l - 7, y: Z(z) + 4, 'text-anchor': 'end' }, g0, nf0.format(z)); }
+    // Зүүн тэнхлэг — гүн (0 = зүсэлтийн дагуух газрын гадаргын дундаж өндөр), баруун тэнхлэг — өндөр (д.т.д)
+    const zg0 = D.samples.filter((q) => q.z != null), zg = zg0.length ? zg0.reduce((a, q) => a + q.z, 0) / zg0.length : zTop;
+    for (let d = 0; zg - d >= zBot; d += zStep) { if (zg - d > zTop) continue; const y = Z(zg - d); S('line', { x1: m.l, x2: m.l + plotW, y1: y, y2: y, stroke: '#eef1f4' }, g0); S('line', { x1: m.l - 4, x2: m.l, y1: y, y2: y, stroke: '#8d99a4' }, g0); S('text', { x: m.l - 7, y: y + 4, 'text-anchor': 'end', fill: '#33404a', 'font-weight': d ? 400 : 700 }, g0, nf0.format(d)); }
+    for (let z = Math.ceil(zBot / zStep) * zStep; z <= zTop; z += zStep) { S('line', { x1: m.l + plotW, x2: m.l + plotW + 4, y1: Z(z), y2: Z(z), stroke: '#a9b3bc' }, g0); S('text', { x: m.l + plotW + 7, y: Z(z) + 3.5, 'text-anchor': 'start', 'font-size': 10, fill: '#8a96a1' }, g0, nf0.format(z)); }
     for (let s = 0; s <= D.L + 1e-6; s += sStep) { S('line', { x1: X(s), x2: X(s), y1: m.t, y2: m.t + plotH, stroke: '#f1f3f6' }, g0); S('text', { x: X(s), y: m.t + plotH + 16, 'text-anchor': 'middle' }, g0, nf0.format(s)); }
     S('text', { x: m.l + plotW / 2, y: m.t + plotH + 34, 'text-anchor': 'middle', 'font-size': 11.5, fill: '#33404a', 'font-weight': 600 }, g0, t('sec.axisX'));
-    const ya = S('text', { x: 16, y: m.t + plotH / 2, 'text-anchor': 'middle', 'font-size': 11.5, fill: '#33404a', 'font-weight': 600, transform: `rotate(-90 16 ${m.t + plotH / 2})` }, g0, t('sec.axisZ'));
-    void ya;
+    S('text', { x: 16, y: m.t + plotH / 2, 'text-anchor': 'middle', 'font-size': 11.5, fill: '#33404a', 'font-weight': 600, transform: `rotate(-90 16 ${m.t + plotH / 2})` }, g0, t('sec.axisD'));
+    S('text', { x: W - 10, y: m.t + plotH / 2, 'text-anchor': 'middle', 'font-size': 10.5, fill: '#8a96a1', 'font-weight': 600, transform: `rotate(-90 ${W - 10} ${m.t + plotH / 2})` }, g0, t('sec.axisZ'));
     const gp = S('g', { 'clip-path': 'url(#' + clipId + ')' }, svg);
     // Газар доорх хэсэг
     const terr = D.samples.filter((q) => q.z != null);
