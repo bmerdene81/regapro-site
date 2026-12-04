@@ -82,7 +82,8 @@ window.V3 = (function () {
       'r.xMain': 'Зүсэлт', 'r.xVtx': 'Шугам', 'r.xHoles': 'Цооног', 'r.xSeams': 'Давхарга', 'r.xPicks': 'Цооног-давхарга', 'r.xIv': 'Лог интервал', 'r.xProf': 'Профиль', 'r.xFault': 'Хагарал',
       'r.dxfNote': 'X = зай (м), Y = өндөр (м, д.т.д), масштаб 1:1 · RegaPro',
 
-      's.secs': 'Зүсэлтүүд', 'sl.draw': '+ Зурах', 'sl.par': '⫴ Зэрэгцээ', 'sl.perp': '⊥ Хөндлөн', 'sl.pdf': 'PDF бүгд',
+      's.secs': 'Зүсэлтүүд', 'sl.draw': '+ Зурах', 'sl.par': 'Зэрэгцээ', 'sl.perp': 'Хөндлөн', 'sl.pdf': 'PDF',
+      'tab.map': 'Газар', 'tab.holes': 'Цооног', 'tab.geo': 'Геологи', 'tab.sec': 'Зүсэлт', 's.bounds': 'Хил хязгаар', 's.struct': 'Бүтэц', 's.show': 'Харуулах', 'lg.more': '+{0} бусад', 'lg.less': 'Хураах', 'sm.about': 'Загварын тухай',
       'sl.empty': 'Зүсэлт алга. «+ Зурах» дарж газрын зураг дээр шугам татна.', 'sl.pick': 'Зэрэгцээ, хөндлөн зүсэлт гаргахын тулд эхлээд жагсаалтаас нэгийг сонгоно.',
       'sl.open': 'Нээх · давхар дарж нэр өөрчилнө', 'sl.hide': 'Нуух', 'sl.show': 'Харуулах', 'sl.del': 'Устгах', 'sl.hidden': 'нуусан', 'sl.holes': '{0} цооног',
       'sl.rename': 'Зүсэлтийн нэр', 'sl.base': 'суурь', 'sl.step': 'Алхам', 'sl.count': 'Тоо', 'sl.side': 'Тал', 'sl.both': 'Хоёр тал', 'sl.left': 'Зүүн', 'sl.right': 'Баруун',
@@ -152,7 +153,8 @@ window.V3 = (function () {
       'r.xMain': 'Section', 'r.xVtx': 'Line', 'r.xHoles': 'Holes', 'r.xSeams': 'Seams', 'r.xPicks': 'Hole seams', 'r.xIv': 'Log intervals', 'r.xProf': 'Profile', 'r.xFault': 'Faults',
       'r.dxfNote': 'X = distance (m), Y = elevation (m a.s.l.), scale 1:1 · RegaPro',
 
-      's.secs': 'Sections', 'sl.draw': '+ Draw', 'sl.par': '⫴ Parallel', 'sl.perp': '⊥ Cross', 'sl.pdf': 'PDF all',
+      's.secs': 'Sections', 'sl.draw': '+ Draw', 'sl.par': 'Parallel', 'sl.perp': 'Cross', 'sl.pdf': 'PDF',
+      'tab.map': 'Map', 'tab.holes': 'Holes', 'tab.geo': 'Geology', 'tab.sec': 'Sections', 's.bounds': 'Boundaries', 's.struct': 'Structure', 's.show': 'Show', 'lg.more': '+{0} more', 'lg.less': 'Show less', 'sm.about': 'About the model',
       'sl.empty': 'No sections yet. Press “+ Draw” and draw a line on the map.', 'sl.pick': 'Pick a section from the list first to make parallel or cross sections.',
       'sl.open': 'Open · double-click to rename', 'sl.hide': 'Hide', 'sl.show': 'Show', 'sl.del': 'Delete', 'sl.hidden': 'hidden', 'sl.holes': '{0} holes',
       'sl.rename': 'Section name', 'sl.base': 'base', 'sl.step': 'Spacing', 'sl.count': 'Count', 'sl.side': 'Side', 'sl.both': 'Both', 'sl.left': 'Left', 'sl.right': 'Right',
@@ -1239,13 +1241,14 @@ window.V3 = (function () {
     try { buildSeamModels(); drawSeams(); } catch (e) { console.warn('seams', e); SEAM.state = 'err'; }
     renderSeams(); renderCard();
   }
+  let SM_ALL = false;
   function renderSeams() {
     const box = $('seamBox'); if (!box) return;
     box.innerHTML = '';
-    const top = el('label', { class: 'chk' }, box);
-    const cb = el('input', { type: 'checkbox' }, top); cb.checked = SEAM.on;
-    cb.addEventListener('change', () => { SEAM.on = cb.checked; store.set('seamOn', SEAM.on); applySeamVis(); renderSeams(); });
+    const top = el('label', { class: 'lyr' }, box);
     el('span', null, top, t('sm.show'));
+    const cb = el('input', { type: 'checkbox', class: 'tg' }, top); cb.checked = SEAM.on;
+    cb.addEventListener('change', () => { SEAM.on = cb.checked; store.set('seamOn', SEAM.on); applySeamVis(); renderSeams(); });
     if (SEAM.state !== 'ok') { el('div', { class: 'lgmsg' }, box, SEAM.state === 'err' ? t('sm.err') : SEAM.state === 'nolog' ? t('lg.none') : t('sm.wait')); return; }
     const rg = el('div', { class: 'rng' }, box);
     el('span', null, rg, t('sm.op'));
@@ -1253,7 +1256,8 @@ window.V3 = (function () {
     const o = el('output', null, rg, SEAM.op + '%');
     r.addEventListener('input', () => { SEAM.op = +r.value; o.textContent = SEAM.op + '%'; store.set('seamOp', SEAM.op); applySeamVis(); });
     const list = el('div', { class: 'smlist' }, box);
-    SEAM.models.forEach((M) => {
+    const smMany = SEAM.models.length > 9;
+    SEAM.models.slice(0, smMany && !SM_ALL ? 7 : SEAM.models.length).forEach((M) => {
       const lab = el('label', { class: 'chk' }, list);
       const c = el('input', { type: 'checkbox' }, lab); c.checked = !SEAM.ex.has(M.s);
       c.addEventListener('change', () => { if (c.checked) SEAM.ex.delete(M.s); else SEAM.ex.add(M.s); store.set('exSeam', [...SEAM.ex]); applySeamVis(); });
@@ -1265,7 +1269,9 @@ window.V3 = (function () {
     const tg = el('div', { class: 'lgtog' }, box);
     const all = el('button', { type: 'button' }, tg, SEAM.ex.size ? t('lg.allOn') : t('lg.allOff'));
     all.addEventListener('click', () => { if (SEAM.ex.size) SEAM.ex.clear(); else SEAM.models.forEach((M) => SEAM.ex.add(M.s)); store.set('exSeam', [...SEAM.ex]); applySeamVis(); renderSeams(); });
-    const nt = el('div', { class: 'smnote' }, box);
+    if (smMany) { const mb = el('button', { type: 'button', 'aria-expanded': String(SM_ALL) }, tg, SM_ALL ? t('lg.less') : t('lg.more', SEAM.models.length - 7)); mb.addEventListener('click', () => { SM_ALL = !SM_ALL; renderSeams(); }); }
+    const nt0 = el('div', { class: 'smnote' }, box), ab = el('details', null, nt0); el('summary', null, ab, t('sm.about'));
+    const nt = el('div', null, ab);
     el('p', null, nt, t('sm.note'));
     if (SEAM.skipped.length) el('p', null, nt, t('sm.skip', SEAM.skipped.join(', ')));
     if (SEAM.unknown.length) el('p', null, nt, t('sm.unk', SEAM.unknown.join(', ')));
@@ -1311,7 +1317,7 @@ window.V3 = (function () {
   function toggleSection(on) {
     SEC.drawing = on == null ? !SEC.drawing : !!on;
     SEC.pts = [];
-    if (SEC.drawing) { if (M.on) toggleMeasure(false); select(null); showTip(null); SEC.form = null; if (!$('secPanel').hidden) closeSectionPanel(); }
+    if (SEC.drawing) { if (M.on) toggleMeasure(false); select(null); showTip(null); SEC.form = null; if (!$('secPanel').hidden) closeSectionPanel(); setTab('sec'); }
     $('btnSec').setAttribute('aria-pressed', String(SEC.drawing));
     $('view').style.cursor = SEC.drawing ? 'crosshair' : '';
     drawSectionLine(); renderSecDraw(); renderSecList(); renderSecDock();
@@ -1542,11 +1548,11 @@ window.V3 = (function () {
       const b = el('button', { type: 'button' }, u, t('sl.undo')); b.addEventListener('click', undoDelete);
     }
     const bt = el('div', { class: 'sbtns' }, host);
-    const B = (k, fn, dis, on) => { const b = el('button', { type: 'button', disabled: dis ? true : null, 'aria-pressed': on == null ? null : String(on) }, bt, t(k)); b.addEventListener('click', fn); return b; };
-    B('sl.draw', () => toggleSection(true), false, SEC.drawing);
+    const B = (k, fn, dis, on, cls, tip) => { const b = el('button', { type: 'button', class: cls || null, title: tip || null, disabled: dis ? true : null, 'aria-pressed': on == null ? null : String(on) }, bt, t(k)); b.addEventListener('click', fn); return b; };
+    B('sl.draw', () => toggleSection(true), false, SEC.drawing, 'pri');
     B('sl.par', () => { SEC.form = SEC.form === 'par' ? null : 'par'; renderSecList(); }, !baseSec(), SEC.form === 'par');
     B('sl.perp', () => makePerp(), !baseSec());
-    B('sl.pdf', () => runReport('pdfall'), !SEC.list.some((x) => !x.hidden));
+    B('sl.pdf', () => runReport('pdfall'), !SEC.list.some((x) => !x.hidden), null, null, t('rf.pdfall'));
     if (SEC.form === 'par' && baseSec()) {
       const f = el('div', { class: 'spar' }, host);
       el('div', { class: 'sfh' }, f, t('sl.par').replace(/^\S+\s/, '') + ' · ' + t('sl.base') + ' ' + secNm(baseSec()));
@@ -1560,6 +1566,7 @@ window.V3 = (function () {
       go.addEventListener('click', () => { SEC.parStep = +st.value; SEC.parCnt = +ct.value; SEC.parSide = sd.value; store.set('secPar', { step: SEC.parStep, cnt: SEC.parCnt, side: SEC.parSide }); makeParallel(); });
       const no = el('button', { type: 'button' }, fb, t('sl.cancel')); no.addEventListener('click', () => { SEC.form = null; renderSecList(); });
     } else if (!baseSec() && SEC.list.length) el('p', { class: 'snote' }, host, t('sl.pick'));
+    renderTabBadges();
   }
   // Самбар хаалттай үед доод буланд үлдэх товчлуурууд — нэг дарахад зүсэлт буцаж нээгдэнэ
   function renderSecDock() {
@@ -1924,7 +1931,7 @@ window.V3 = (function () {
     return t('sec.meta', fmtLen(D.L), D.holes.filter((o) => o.d <= SEC.buf).length, SEC.buf);
   }
   function openSectionPanel() {
-    const p = $('secPanel'); p.hidden = false;
+    const p = $('secPanel'); p.hidden = false; setTab('sec');
     $('view').parentNode.classList.add('has-sec'); $('view').parentNode.style.setProperty('--sech', Math.round(SEC.h * 100) + '%');
     $('secBuf').value = String(SEC.buf); $('secVe').value = String(SEC.ve);
     renderSecDock();
@@ -2028,7 +2035,7 @@ window.V3 = (function () {
       const b = el('button', { type: 'button', role: 'radio', 'aria-checked': String(SEC.glog.mode === md) }, seg, t('gl.' + md));
       b.addEventListener('click', () => { SEC.glog.mode = md; store.set('glogMode', md); renderGlogBox(); glogRedraw(); });
     });
-    el('div', { class: 'msg' }, box, GEO3.state === 'ok' ? (n ? t('gl.n', n) : t('gl.none')) : GEO3.state === 'none' || GEO3.state === 'err' ? t('gl.none') : t('gl.load'));
+    el('div', { class: 'gmsg' }, box, GEO3.state === 'ok' ? (n ? t('gl.n', n) : t('gl.none')) : GEO3.state === 'none' || GEO3.state === 'err' ? t('gl.none') : t('gl.load'));
   }
   function glogRedraw() { if (SEC.cmp) renderCompare(); else if (SEC.data) renderSection(); if (cutCur()) drawSectionWall(); }
   function glogReady() { renderGlogBox(); if (SEC.cmp || SEC.data) glogRedraw(); }
@@ -2917,9 +2924,10 @@ window.V3 = (function () {
     g.innerHTML = '';
     BASEMAPS.forEach((id) => {
       const b = el('button', { type: 'button', class: 'bm bm-' + id, role: 'radio', 'aria-checked': String(id === SF.bm) }, g);
-      el('i', null, b); el('span', null, b, t('bm.' + id));
+      el('i', null, b); el('span', null, b, t('bm.' + id)); b.title = t('bm.' + id);
       b.addEventListener('click', () => setBasemap(id));
     });
+    if ($('bmName')) $('bmName').textContent = t('bm.' + SF.bm);
     const ex = $('exSeg'); ex.innerHTML = '';
     [1, 1.5, 2, 3].forEach((v) => { const b = el('button', { type: 'button', role: 'radio', 'aria-checked': String(v === EX) }, ex, '×' + v); b.addEventListener('click', () => setExag(v)); });
     $('exNote').hidden = EX === 1; $('exNote').textContent = t('exag.note', EX);
@@ -3009,6 +3017,7 @@ window.V3 = (function () {
     SEL = hole && BYH.has(hole) ? hole : null;
     HL.forEach((x) => x.remove()); HL = [];
     const h = SEL && BYH.get(SEL);
+    if (h && TAB !== 'holes' && !SEC.drawing) setTab('holes');
     if (h && LV.c && h.oidC) {
       HL.push(LV.c.highlight([h.oidC])); if (h.oidT.length) HL.push(LV.t.highlight(h.oidT));
       const c = COLOR_BY; if (c !== 'status' && LV[c] && h.seg && h.seg[c] && h.seg[c].length) HL.push(LV[c].highlight(h.seg[c]));
@@ -3020,11 +3029,36 @@ window.V3 = (function () {
   }
 
   /* ---------------- Хажуугийн хэсэг ---------------- */
+  // Зүүн самбарын табууд: Газар / Цооног / Геологи / Зүсэлт (сүүлд нээснийг санана)
+  const TABS = ['map', 'holes', 'geo', 'sec'];
+  let TAB = TABS.includes(store.get('tab', 'map')) ? store.get('tab', 'map') : 'map', LG_ALL = false;
+  function setTab(k, focus) {
+    if (!TABS.includes(k)) return;
+    TAB = k; store.set('tab', k);
+    document.querySelectorAll('.stabs [role=tab]').forEach((b) => { const on = b.dataset.tab === k; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+    document.querySelectorAll('.tpane').forEach((p) => { p.hidden = p.dataset.pane !== k; });
+  }
+  function renderTabBadges() {
+    const a1 = $('tbHoles'), a2 = $('tbSecs');
+    if (a1) { const n = visibleHoles().filter((h) => h.lon != null).length; a1.textContent = n ? String(n) : ''; a1.hidden = !n; }
+    if (a2) { const n = SEC.list.length; a2.textContent = n ? String(n) : ''; a2.hidden = !n; }
+  }
+  function wireTabs() {
+    const bs = [...document.querySelectorAll('.stabs [role=tab]')];
+    bs.forEach((b, i) => {
+      b.addEventListener('click', () => setTab(b.dataset.tab));
+      b.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+        e.preventDefault(); setTab(bs[(i + d + bs.length) % bs.length].dataset.tab, true);
+      });
+    });
+    setTab(TAB);
+  }
   function renderStatus() {
     const box = $('stList'); box.innerHTML = '';
     const cnt = {}; HOLES.forEach((h) => { cnt[h.status] = (cnt[h.status] || 0) + 1; });
     ST_ORDER.filter((k) => cnt[k]).forEach((k) => {
-      const lab = el('label', { class: 'chk' }, box);
+      const lab = el('label', { class: 'chip' }, box);
       const cb = el('input', { type: 'checkbox' }, lab); cb.checked = !F.exSt.has(k);
       cb.addEventListener('change', () => { if (cb.checked) F.exSt.delete(k); else F.exSt.add(k); store.set('exSt', [...F.exSt]); applyFilter(); renderList(); });
       el('i', { style: 'background:' + ST_COLOR[k] }, lab); el('span', null, lab, t('st.' + k)); el('em', null, lab, String(cnt[k]));
@@ -3035,7 +3069,7 @@ window.V3 = (function () {
     const seg = $('cbSeg'); if (!seg) return;
     seg.innerHTML = '';
     ['status'].concat(LOG_COLS).forEach((m) => {
-      const b = el('button', { type: 'button', role: 'radio', 'aria-checked': String(m === COLOR_BY), disabled: m !== 'status' && (LOG.state === 'none' || LOG.state === 'err') ? true : null }, seg);
+      const b = el('button', { type: 'button', role: 'radio', 'aria-checked': String(m === COLOR_BY), disabled: m !== 'status' && (LOG.state === 'none' || LOG.state === 'err') ? true : null, title: m !== 'status' ? t('cb.' + m) + ' · ' + t('cbs.' + m) : null }, seg);
       el('span', null, b, t('cb.' + m)); if (m !== 'status') el('small', null, b, t('cbs.' + m));
       b.addEventListener('click', () => setColorBy(m));
     });
@@ -3057,9 +3091,11 @@ window.V3 = (function () {
     let items = [...st.groups.entries()];
     if (col === 'zone') items.sort((a, b) => (Z_ORDER.indexOf(a[0]) + 1 || 99) - (Z_ORDER.indexOf(b[0]) + 1 || 99));
     else items.sort((a, b) => b[1] - a[1]);
-    el('div', { class: 'lgsum' }, box, t('lg.holes', st.holes, fmt(st.len, 0)));
+    const sub = t('cbs.' + col);
+    el('div', { class: 'lgsum' }, box, sub.charAt(0).toUpperCase() + sub.slice(1) + ' · ' + t('lg.holes', st.holes, fmt(st.len, 0)));
     const list = el('div', { class: 'lglist' }, box);
-    items.forEach(([g, m]) => {
+    const many = items.length > 9;
+    items.slice(0, many && !LG_ALL ? 7 : items.length).forEach(([g, m]) => {
       const lab = el('label', { class: 'chk' }, list);
       const cb = el('input', { type: 'checkbox' }, lab); cb.checked = !ex.has(g);
       cb.addEventListener('change', () => { if (cb.checked) ex.delete(g); else ex.add(g); store.set('exG_' + col, [...ex]); applyFilter(); });
@@ -3071,6 +3107,7 @@ window.V3 = (function () {
     const tg = el('div', { class: 'lgtog' }, box);
     const all = el('button', { type: 'button' }, tg, ex.size ? t('lg.allOn') : t('lg.allOff'));
     all.addEventListener('click', () => { if (ex.size) ex.clear(); else items.forEach(([g]) => ex.add(g)); store.set('exG_' + col, [...ex]); applyFilter(); renderLegend(); });
+    if (many) { const mb = el('button', { type: 'button', 'aria-expanded': String(LG_ALL) }, tg, LG_ALL ? t('lg.less') : t('lg.more', items.length - 7)); mb.addEventListener('click', () => { LG_ALL = !LG_ALL; renderLegend(); }); }
     const nt = el('div', { class: 'lgnote' }, box);
     if (col !== 'trig') { const p = el('div', null, nt); el('i', { class: 'sw fade' }, p); p.appendChild(document.createTextNode(t('lg.fade'))); }
     const p2 = el('div', null, nt); el('i', { class: 'ln' }, p2); p2.appendChild(document.createTextNode(t('lg.thin')));
@@ -3081,7 +3118,7 @@ window.V3 = (function () {
     const q = F.q.trim().toUpperCase();
     const list = visibleHoles().filter((h) => !q || h.hole.includes(q));
     const withLoc = list.filter((h) => h.lon != null), noLoc = list.filter((h) => h.lon == null);
-    $('hCount').textContent = '· ' + withLoc.length;
+    $('hCount').textContent = String(withLoc.length); renderTabBadges();
     if (!list.length) { el('div', { class: 'noloc' }, box, t('s.none')); return; }
     ST_ORDER.forEach((k) => {
       const g = withLoc.filter((h) => h.status === k); if (!g.length) return;
@@ -3162,6 +3199,7 @@ window.V3 = (function () {
   function showMsg(s, spin) { const m = $('msg'); m.innerHTML = ''; if (!s) { m.style.display = 'none'; return; } m.style.display = 'flex'; if (spin) el('span', { class: 'spin', 'aria-hidden': 'true' }, m); el('span', null, m, s); }
 
   function wire() {
+    wireTabs();
     document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => { LANG = b.dataset.lang; store.set('lang', LANG); renderAll(); }));
     $('groundOp').addEventListener('input', (e) => { const v = +e.target.value; $('groundOut').textContent = v + '%'; if (MAP) MAP.ground.opacity = v / 100; store.set('groundOp', v); });
     $('lyLabels').addEventListener('change', (e) => { if (L_COLLAR) L_COLLAR.labelsVisible = e.target.checked; });
