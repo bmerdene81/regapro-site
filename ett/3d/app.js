@@ -359,7 +359,7 @@ window.V3 = (function () {
     try {
       await rebuildHoles();
       if (SEAM.state === 'ok') drawSeams();
-      if (SEC.data) drawSectionWall();
+      drawSectionWall();
       renderCard();
     } catch (e) { console.warn('geo rebuild', e); }
   }
@@ -703,7 +703,7 @@ window.V3 = (function () {
     loc.forEach((h) => { if (h.gz == null) h.gz = h.z || 0; });
     await buildHoleLayers();
     wireView();
-    drawSectionLine();
+    drawSectionLine(); drawSectionWall();
     if (SF.ct) buildContours();
   }
   async function buildHoleLayers() {
@@ -761,7 +761,7 @@ window.V3 = (function () {
     MAP.ground.layers.removeAll(); MAP.ground.layers.add(makeElevation());
     await rebuildHoles();
     if (SEAM.state === 'ok') drawSeams();
-    if (SEC.data) drawSectionWall();
+    drawSectionWall();
     showMsg('');
   }
   function setBasemap(id) {
@@ -1262,13 +1262,17 @@ window.V3 = (function () {
   function drawSectionLine() {
     if (!MAP) return;
     const { GraphicsLayer, Graphic, Polyline, Point } = ESRI;
-    if (!SEC.layer) { SEC.layer = new GraphicsLayer({ elevationInfo: { mode: 'on-the-ground' } }); MAP.add(SEC.layer); }
+    if (!SEC.layer) { SEC.layer = new GraphicsLayer({ elevationInfo: { mode: 'relative-to-ground', offset: 2 } }); MAP.add(SEC.layer); }
     SEC.layer.removeAll();
     const sr = { wkid: 4326 };
+    // Газрын хэлбэрийг дагахын тулд ~25 м тутамд цэг нэмнэ (орой бүр хэвээр)
+    const dens = (P) => { const out = []; for (let i = 0; i < P.length - 1; i++) { const a = P[i], b = P[i + 1], L = secLength([a, b]), n = Math.min(200, Math.max(1, Math.ceil(L / 25))); for (let k = 0; k < n; k++) out.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); } out.push([P[P.length - 1][0], P[P.length - 1][1]]); return out; };
     // Нэг зүсэлтийн шугам: идэвхтэй (эсвэл зурж буй) нь бүдүүн, бүх оройтой; бусад нь нимгэн, зөвхөн хоёр үзүүрийн шошготой
     const one = (P, col, nm, act) => {
       const rgb = hexArr(col);
-      if (P.length >= 2) SEC.layer.add(new Graphic({ geometry: new Polyline({ paths: [P.map((p) => [p[0], p[1]])], spatialReference: sr }), symbol: { type: 'simple-line', color: rgb.concat(act ? 1 : 0.9), width: act ? 3.4 : 2.2 } }));
+      const w = act ? 4 : 3;
+      if (P.length >= 2) SEC.layer.add(new Graphic({ geometry: new Polyline({ paths: [dens(P)], spatialReference: sr }),
+        symbol: { type: 'line-3d', symbolLayers: [{ type: 'line', size: w + 2.5, material: { color: [12, 24, 32, 0.6] }, cap: 'round', join: 'round' }, { type: 'line', size: w, material: { color: rgb }, cap: 'round', join: 'round' }] } }));
       P.forEach((p, i) => {
         const end = i === 0 || i === P.length - 1;
         if (act || end) SEC.layer.add(new Graphic({ geometry: new Point({ x: p[0], y: p[1], spatialReference: sr }), symbol: { type: 'simple-marker', color: rgb, size: act ? 9 : 7, outline: { color: [20, 20, 20], width: 1.2 } } }));
@@ -1342,7 +1346,7 @@ window.V3 = (function () {
     SEC.cmp = false; SEC.cur = it; it.hidden = false; saveSecs();
     openSectionPanel(); drawSectionLine(); renderSecList(); renderSecTabs();
     if (!it.data) {
-      SEC.data = null; if (SEC.wall) SEC.wall.removeAll();
+      SEC.data = null; drawSectionWall();
       $('secTtl').textContent = t('sec.title', secNm(it)); $('secMeta').textContent = ''; $('secLeg').innerHTML = '';
       $('secBody').innerHTML = ''; el('div', { class: 'lgmsg sp-wait' }, $('secBody'), t('sec.busy'));
       SEC.busy = true;
@@ -1391,7 +1395,7 @@ window.V3 = (function () {
       const off = k * SEC.parStep;
       SEC.list.push({ n: nextSecName(), c: nextSecColor(), pts: F.V.map(([x, y]) => { const [lon, lat] = F.toLL(x + nx * off, y + ny * off); return [lon, lat, null]; }), hidden: false, data: null });
     });
-    SEC.form = null; saveSecs(); drawSectionLine(); renderSecList(); renderSecTabs();
+    SEC.form = null; saveSecs(); drawSectionLine(); drawSectionWall(); renderSecList(); renderSecTabs();
   }
   // Хөндлөн зүсэлт: суурь зүсэлтийн голоор, ижил урттай (4 км-ээс ихгүй), перпендикуляр
   function makePerp() {
@@ -1403,19 +1407,19 @@ window.V3 = (function () {
   }
   function toggleSecHidden(it) {
     it.hidden = !it.hidden; saveSecs();
-    if (it.hidden && it === SEC.cur) closeSectionPanel(); else { drawSectionLine(); renderSecList(); }
+    if (it.hidden && it === SEC.cur) closeSectionPanel(); else { drawSectionLine(); drawSectionWall(); renderSecList(); }
     renderSecTabs(); if (SEC.cmp) compareSecs();
   }
   function deleteSec(it) {
     const i = SEC.list.indexOf(it); if (i < 0) return;
     SEC.list.splice(i, 1); SEC.undo = { it, i }; it.data = null;
-    if (it === SEC.cur) closeSectionPanel(); else { saveSecs(); drawSectionLine(); renderSecList(); }
+    if (it === SEC.cur) closeSectionPanel(); else { saveSecs(); drawSectionLine(); drawSectionWall(); renderSecList(); }
     renderSecTabs(); if (SEC.cmp) compareSecs();
   }
   function undoDelete() {
     const u = SEC.undo; if (!u) return; SEC.undo = null;
     if (SEC.list.some((x) => x.n === u.it.n)) u.it.n = nextSecName();
-    SEC.list.splice(Math.min(u.i, SEC.list.length), 0, u.it); saveSecs(); drawSectionLine(); renderSecList(); renderSecTabs();
+    SEC.list.splice(Math.min(u.i, SEC.list.length), 0, u.it); saveSecs(); drawSectionLine(); drawSectionWall(); renderSecList(); renderSecTabs();
   }
   function renameSec(it, row, btn) {
     const inp = el('input', { type: 'text', class: 'snin', value: it.n, maxlength: '6', 'aria-label': t('sl.rename') });
@@ -1492,14 +1496,14 @@ window.V3 = (function () {
     const vis = SEC.list.filter((x) => !x.hidden);
     if (vis.length < 2) { if (SEC.cmp) { SEC.cmp = false; if (SEC.cur) activateSec(SEC.cur); else closeSectionPanel(); } return; }
     const tok = ++SEC.tok;
-    SEC.cmp = true; if (SEC.wall) SEC.wall.removeAll();
+    SEC.cmp = true; drawSectionWall();
     openSectionPanel(); renderSecTabs();
     $('secTtl').textContent = t('sec.cmp'); $('secMeta').textContent = t('sl.n', vis.length); $('secLeg').innerHTML = '';
     $('secBody').innerHTML = ''; el('div', { class: 'lgmsg sp-wait' }, $('secBody'), t('sec.busy'));
     try { for (const it of vis) await secData(it); }
     catch (e) { console.warn('compare', e); if (tok === SEC.tok) { $('secBody').innerHTML = ''; el('div', { class: 'lgmsg sp-wait' }, $('secBody'), t('sec.err', (e && e.message) || e)); } return; }
     if (tok !== SEC.tok || !SEC.cmp) return;
-    renderCompare(); renderSecList();
+    drawSectionWall(); renderCompare(); renderSecList();
   }
   function renderCompare() {
     const vis = SEC.list.filter((x) => !x.hidden && x.data), body = $('secBody'); if (!body) return;
@@ -1571,18 +1575,50 @@ window.V3 = (function () {
     const bends = F0.segs.slice(1).map((g) => g.c0);
     return { P: P.slice(), L, samples, seams, holes, faults: faults.sort((a, b) => a - b), bends, F0 };
   }
+  // Ханын дээд ирмэгийн цэгүүд (газрын гадаргын дагуу ≤120 цэг)
+  function wallStations(it) {
+    if (it.data) {
+      const q = it.data.samples.filter((p) => p.z != null), k = Math.max(1, Math.ceil(q.length / 120));
+      const out = q.filter((p, i) => i % k === 0 || i === q.length - 1).map((p) => ({ lon: p.lon, lat: p.lat, z: p.z }));
+      return out.length >= 2 ? out : null;
+    }
+    return it.wz && it.wz.length >= 2 ? it.wz : null;
+  }
+  async function loadWallZ(it) {
+    const F = secFrame(it.pts), n = Math.min(120, Math.max(8, Math.ceil(F.L / 40))), pts = [];
+    for (let k = 0; k < n; k++) { const [x, y] = F.at(F.L * k / (n - 1)), [lon, lat] = F.toLL(x, y); pts.push({ lon, lat, z: null }); }
+    await BASE_EL.load();
+    const r = await BASE_EL.queryElevation(new ESRI.Multipoint({ points: pts.map((p) => [p.lon, p.lat]), spatialReference: { wkid: 4326 } }), { returnSampleInfo: false });
+    r.geometry.points.forEach((q, k) => { pts[k].z = q[2]; });
+    it.wz = pts.filter((p) => p.z != null && isFinite(p.z));
+  }
+  const wallDepth = () => Math.max(120, ...HOLES.map((h) => Math.max(h.drilled || 0, h.planned || 0)));
+  // Бүх харагдах зүсэлтийн босоо хана; идэвхтэй нь тод, бусад нь бүдэг
   function drawSectionWall() {
-    const D = SEC.data; if (!D || !MAP) return;
-    const { GraphicsLayer, Graphic, Mesh } = ESRI;
+    if (!MAP || !ESRI) return;
+    const { GraphicsLayer, Graphic, Mesh, Polyline } = ESRI;
     if (!SEC.wall) { SEC.wall = new GraphicsLayer({ elevationInfo: { mode: 'absolute-height' } }); MAP.add(SEC.wall); }
     SEC.wall.removeAll();
-    const zb = secRange(D).zBot, pos = [], faces = [];
-    const zAt = (s) => { let best = D.samples[0]; D.samples.forEach((q) => { if (Math.abs(q.s - s) < Math.abs(best.s - s)) best = q; }); return best.z; };
-    const stations = [0].concat(D.bends, [D.L]);
-    stations.forEach((s) => { const [x, y] = D.F0.at(s), [lon, lat] = D.F0.toLL(x, y), [X, Y] = merc(lon, lat); pos.push(X, Y, (zAt(s) + 2) * EX, X, Y, zb * EX); });
-    for (let i = 0; i < stations.length - 1; i++) { const t0 = 2 * i, b0 = t0 + 1, t1 = t0 + 2, b1 = t0 + 3; faces.push(t0, b0, t1, t1, b0, b1, t0, t1, b0, t1, b1, b0); }
-    SEC.wall.add(new Graphic({ geometry: new Mesh({ spatialReference: { wkid: 3857 }, vertexAttributes: { position: new Float64Array(pos) }, components: [{ faces: new Uint32Array(faces), shading: 'flat' }] }),
-      symbol: { type: 'mesh-3d', symbolLayers: [{ type: 'fill', material: { color: hexArr(SEC.cur ? SEC.cur.c : '#ffd600').concat(0.16), colorMixMode: 'replace' }, edges: { type: 'solid', color: hexArr(SEC.cur ? SEC.cur.c : '#ffd600').concat(0.85), size: 1 } }] } }));
+    const pend = [];
+    SEC.list.forEach((it) => {
+      if (it.hidden) return;
+      const st = wallStations(it);
+      if (!st) { if (!it.data && !it.wz) pend.push(it); return; }
+      const act = it === SEC.cur && !SEC.cmp, rgb = hexArr(it.c);
+      const zb = it.data ? secRange(it.data).zBot : Math.min(...st.map((q) => q.z)) - wallDepth();
+      const pos = [], faces = [];
+      st.forEach((q) => { const [X, Y] = merc(q.lon, q.lat); pos.push(X, Y, (q.z + 2) * EX, X, Y, zb * EX); });
+      for (let i = 0; i < st.length - 1; i++) { const t0 = 2 * i, b0 = t0 + 1, t1 = t0 + 2, b1 = t0 + 3; faces.push(t0, b0, t1, t1, b0, b1, t0, t1, b0, t1, b1, b0); }
+      SEC.wall.add(new Graphic({ geometry: new Mesh({ spatialReference: { wkid: 3857 }, vertexAttributes: { position: new Float64Array(pos) }, components: [{ faces: new Uint32Array(faces), shading: 'flat' }] }),
+        symbol: { type: 'mesh-3d', symbolLayers: [{ type: 'fill', material: { color: rgb.concat(act ? 0.22 : 0.12), colorMixMode: 'replace' } }] } }));
+      // Хананы гадна хүрээ (доод ирмэг, хоёр үзүүр) — гурвалжны ирмэгийг зурахгүй
+      const ring = st.map((q) => [q.lon, q.lat, (q.z + 2) * EX]).concat([[st[st.length - 1].lon, st[st.length - 1].lat, zb * EX], [st[0].lon, st[0].lat, zb * EX], [st[0].lon, st[0].lat, (st[0].z + 2) * EX]]);
+      SEC.wall.add(new Graphic({ geometry: new Polyline({ paths: [ring], hasZ: true, spatialReference: { wkid: 4326 } }), symbol: { type: 'line-3d', symbolLayers: [{ type: 'line', size: act ? 2 : 1.2, material: { color: rgb.concat(act ? 0.95 : 0.7) } }] } }));
+    });
+    if (pend.length && !SEC.wzBusy) {
+      SEC.wzBusy = true;
+      (async () => { for (const it of pend) { try { await loadWallZ(it); } catch (e) { console.warn('wall', e); it.wz = []; } } SEC.wzBusy = false; drawSectionWall(); })();
+    }
   }
   function secRange(D) {
     const hs = D.holes.filter((o) => o.d <= SEC.buf);
@@ -1730,8 +1766,8 @@ window.V3 = (function () {
   // Самбарыг хаана (зүсэлтүүд жагсаалтад үлдэнэ)
   function closeSectionPanel() {
     $('secPanel').hidden = true; $('view').parentNode.classList.remove('has-sec');
-    SEC.tok++; SEC.cur = null; SEC.data = null; SEC.cmp = false; if (SEC.wall) SEC.wall.removeAll();
-    drawSectionLine(); renderSecList(); renderSecTabs();
+    SEC.tok++; SEC.cur = null; SEC.data = null; SEC.cmp = false;
+    drawSectionLine(); drawSectionWall(); renderSecList(); renderSecTabs();
   }
   function renderSection() {
     if (SEC.cmp) { renderCompare(); return; }
@@ -1781,7 +1817,7 @@ window.V3 = (function () {
   function wireSection() {
     $('btnSec').addEventListener('click', () => toggleSection());
     $('secClose').addEventListener('click', () => closeSectionPanel());
-    $('secBuf').addEventListener('change', (e) => { SEC.buf = +e.target.value; store.set('secBuf', SEC.buf); renderSection(); renderSecList(); });
+    $('secBuf').addEventListener('change', (e) => { SEC.buf = +e.target.value; store.set('secBuf', SEC.buf); renderSection(); renderSecList(); drawSectionWall(); });
     $('secVe').addEventListener('change', (e) => { SEC.ve = e.target.value; store.set('secVe', SEC.ve); renderSection(); });
     loadSecs(); renderSecList(); renderSecTabs();
     renderRepMenu();
