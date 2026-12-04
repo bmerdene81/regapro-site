@@ -94,6 +94,9 @@ window.V3 = (function () {
       'sec.hint': 'Газар эсвэл цооног дээр дарж шугамын цэгүүдийг нэмнэ (цооног дээр дарвал яг тэр цооногоор дайруулна). 2 ба түүнээс дээш цэг нэмээд «Зүсэлт гаргах» дарна (эсвэл Enter, давхар товшилт). Esc — болих.',
       'sec.make': 'Зүсэлт гаргах', 'sec.cancel': 'Болих', 'sec.meta': '{0} · {1} цооног · зурвас ±{2} м', 'sec.buf': 'Зурвас', 'sec.ve': 'Босоо өсгөлт', 'sec.auto': 'Авто',
       'sec.col': 'Багана: {0}', 'sec.busy': 'Зүсэлт тооцоолж байна…', 'sec.err': 'Зүсэлт гаргаж чадсангүй: {0}', 'sec.dist': 'Зай', 'sec.elev': 'Өндөр', 'sec.depth': 'Гүн',
+      's.glog': 'Каротаж', 'gl.gamma': 'Гамма', 'gl.den': 'Нягт', 'gl.res': 'Эсэргүүцэл', 'gl.cal': 'Кавернометр', 'gl.son': 'Акустик',
+      'gl.ugamma': 'API', 'gl.uden': 'г/см³', 'gl.ures': 'Ом·м', 'gl.ucal': 'мм', 'gl.uson': 'µs/м', 'gl.one': 'Нэг замд', 'gl.sep': 'Тусдаа',
+      'gl.load': 'Каротажийн өгөгдөл ачаалж байна…', 'gl.none': 'Каротажийн өгөгдөл олдсонгүй.', 'gl.n': '{0} цооногт каротаж бий. Зүсэлт дээр цооногийн хажууд харагдана.',
       'cut.btn': '✂ Тайрах', 'cut.tip': '3D талбайг энэ зүсэлтээр тайрч нэг талыг түр нуух', 'cut.flip': '⇄ Тал солих', 'cut.flipTip': 'Нөгөө талыг нуух',
       'an.btn': '✎ Тэмдэглэгээ', 'an.horizon': 'Давхарга холбох', 'an.contact': 'Литологийн зааг', 'an.fault': 'Хагарал', 'an.water': 'Усны түвшин', 'an.line': 'Зураас', 'an.text': 'Текст',
       'an.lbl': 'Нэр / тайлбар', 'an.ph': 'Жишээ: C3 нүүрсний үе', 'an.undo': '↶ Сүүлийнхийг буцаах', 'an.restore': '↶ Сэргээх', 'an.clear': 'Цэвэрлэх', 'an.cleared': '{0} тэмдэглэгээ арилгалаа. «↶ Сэргээх» дарж буцаана.',
@@ -161,6 +164,9 @@ window.V3 = (function () {
       'sec.hint': 'Click the ground or a hole to add line points (clicking a hole runs the line exactly through it). Add 2 or more points, then press “Make section” (or Enter, or double-click). Esc — cancel.',
       'sec.make': 'Make section', 'sec.cancel': 'Cancel', 'sec.meta': '{0} · {1} holes · corridor ±{2} m', 'sec.buf': 'Corridor', 'sec.ve': 'Vertical exaggeration', 'sec.auto': 'Auto',
       'sec.col': 'Column: {0}', 'sec.busy': 'Calculating the section…', 'sec.err': 'The section could not be made: {0}', 'sec.dist': 'Distance', 'sec.elev': 'Elevation', 'sec.depth': 'Depth',
+      's.glog': 'Geophysical logs', 'gl.gamma': 'Gamma', 'gl.den': 'Density', 'gl.res': 'Resistivity', 'gl.cal': 'Caliper', 'gl.son': 'Sonic',
+      'gl.ugamma': 'API', 'gl.uden': 'g/cc', 'gl.ures': 'Ohm·m', 'gl.ucal': 'mm', 'gl.uson': 'µs/m', 'gl.one': 'One track', 'gl.sep': 'Separate',
+      'gl.load': 'Loading geophysical logs…', 'gl.none': 'No geophysical logs found.', 'gl.n': '{0} holes have logs. Shown next to each hole on the section.',
       'cut.btn': '✂ Cut away', 'cut.tip': 'Cut the 3D scene along this section and hide one side', 'cut.flip': '⇄ Flip side', 'cut.flipTip': 'Hide the other side',
       'an.btn': '✎ Annotate', 'an.horizon': 'Correlate horizon', 'an.contact': 'Lithological contact', 'an.fault': 'Fault', 'an.water': 'Water level', 'an.line': 'Line', 'an.text': 'Text',
       'an.lbl': 'Name / note', 'an.ph': 'e.g. C3 coal seam', 'an.undo': '↶ Undo last', 'an.restore': '↶ Restore', 'an.clear': 'Clear', 'an.cleared': '{0} annotations removed. Press “↶ Restore” to bring them back.',
@@ -243,6 +249,16 @@ window.V3 = (function () {
   let PLACED = null;
   // Геофизик: by — цооног → { dev:[{d,az,tilt}], ac:[{d,az,dip}], meta }
   const GEO3 = { state: 'idle', by: new Map(), err: '' };
+  /* ---- Каротаж (ETT_geophys_data → curves): зүсэлт дээр цооногийн хажууд муруй ---- */
+  const GLOG_KEYS = ['gamma_api', 'ssd_gcc', 'lsd_gcc', 'res_shallow_ohmm', 'res_deep_ohmm', 'caliper_mm', 'sonic60_usm', 'sonic80_usm', 'sonic100_usm'];
+  const GLOG = [
+    { k: 'gamma', f: ['gamma_api'], c: '#1b7f4e', min: 0, max: 300, dp: 0, fill: 'rgba(27,127,78,.16)' },
+    { k: 'den', f: ['lsd_gcc', 'ssd_gcc'], c: '#c0392b', min: 1, max: 3, dp: 2 },
+    { k: 'res', f: ['res_deep_ohmm', 'res_shallow_ohmm'], c: '#6c3ce0', min: 1, max: 10000, log: true, dp: 0 },
+    { k: 'cal', f: ['caliper_mm'], c: '#0c2839', min: 50, max: 300, dp: 0, d: '4 3' },
+    { k: 'son', f: ['sonic80_usm', 'sonic60_usm', 'sonic100_usm'], c: '#1f5fbf', min: 200, max: 800, dp: 0 }
+  ];
+
   let L_FRAC = null;
 
   async function queryAll(url, params) {
@@ -343,7 +359,7 @@ window.V3 = (function () {
     await loadExcel();
     const wb = new window.ExcelJS.Workbook(); await wb.xlsx.load(buf);
     const by = new Map();
-    const get = (h) => { let g = by.get(h); if (!g) { g = { dev: [], ac: [], meta: null }; by.set(h, g); } return g; };
+    const get = (h) => { let g = by.get(h); if (!g) { g = { dev: [], ac: [], meta: null, cv: null }; by.set(h, g); } return g; };
     const sheet = (n) => wb.getWorksheet(n) || wb.worksheets.find((w) => String(w.name || '').toLowerCase() === n) || null;
     const rows = (n, fn) => {
       const ws = sheet(n); if (!ws) return;
@@ -353,6 +369,12 @@ window.V3 = (function () {
     const nn = (v) => { const x = xn(v); return x == null || x <= -998 ? null : x; };
     rows('deviation', (g, v, m) => { const d = nn(v[m.depth_m || 2]); if (d != null) g.dev.push({ d, az: nn(v[m.azimuth_deg]), tilt: nn(v[m.tilt_deg]) }); });
     rows('ac', (g, v, m) => { const d = nn(v[m.depth_m || 2]), dip = nn(v[m.dip_deg]); if (d != null && dip != null) g.ac.push({ d, az: nn(v[m.dip_azimuth_deg]) || 0, dip }); });
+    const wsC = sheet('curves');
+    if (wsC) {
+      const m = {}, tmp = new Map(); wsC.getRow(1).eachCell((c, i) => { const k = xs(c.value); if (k) m[k.toLowerCase()] = i; });
+      wsC.eachRow((r, i) => { if (i === 1) return; const v = r.values, h = normHole(xs(v[m.hole_id || 1])), d = nn(v[m.depth_m || 2]); if (!h || d == null) return; const rec = [d]; GLOG_KEYS.forEach((k) => rec.push(m[k] ? nn(v[m[k]]) : null)); let a = tmp.get(h); if (!a) tmp.set(h, a = []); a.push(rec); });
+      tmp.forEach((a, h) => { a.sort((p, q) => p[0] - q[0]); const n = a.length, cv = { d: new Float64Array(n) }; GLOG_KEYS.forEach((k) => { cv[k] = new Float64Array(n); }); a.forEach((r, i) => { cv.d[i] = r[0]; GLOG_KEYS.forEach((k, j) => { cv[k][i] = r[j + 1] == null ? NaN : r[j + 1]; }); }); get(h).cv = cv; });
+    }
     rows('holes', (g, v, m) => { g.meta = { water: m.water_level_m ? nn(v[m.water_level_m]) : null, company: m.service_company ? xs(v[m.service_company]) : null, date: m.log_date ? xs(v[m.log_date]) : null }; });
     by.forEach((g) => { g.dev.sort((a, b) => a.d - b.d); g.ac.sort((a, b) => a.d - b.d); });
     return by;
@@ -362,9 +384,9 @@ window.V3 = (function () {
     GEO3.state = 'loading';
     try {
       const item = await API.findLog(CONFIG.geoTitle);
-      if (!item) { GEO3.state = 'none'; return; }
-      GEO3.by = await parseGeo3(await API.file(item)); GEO3.state = 'ok';
-    } catch (e) { console.warn('geo', e); GEO3.state = 'err'; GEO3.err = (e && e.message) || String(e); return; }
+      if (!item) { GEO3.state = 'none'; glogReady(); return; }
+      GEO3.by = await parseGeo3(await API.file(item)); GEO3.state = 'ok'; glogReady();
+    } catch (e) { console.warn('geo', e); GEO3.state = 'err'; GEO3.err = (e && e.message) || String(e); glogReady(); return; }
     await PLACED;
     let changed = false;
     GEO3.by.forEach((g, hole) => { const h = BYH.get(hole); if (!h) return; const S = buildSurvey(h, g.dev); if (S) { h.svy = S; changed = true; } if (g.ac.length) changed = true; });
@@ -1564,6 +1586,7 @@ window.V3 = (function () {
     if (seams.size) el('span', { class: 'sep' }, lg);
     const col = secColumn(); el('span', { class: 'cap' }, lg, t('sec.col', t('cb.' + col)) + ' · ' + t('sec.scale', ve));
     secLegendItems(col, hsAll).forEach(([c, l]) => { const x = el('span', null, lg); el('i', { style: 'background:' + c }, x); x.appendChild(document.createTextNode(l)); });
+    glogLeg(lg, hsAll);
     updAnBar(); cutSync();
   }
   async function computeSection(P) {
@@ -1685,7 +1708,7 @@ window.V3 = (function () {
     const head = showT ? 70 : 0, m = { l: 66, r: 30, t: head + 88, b: 44 };
     const colL = secColumn(), hsL = D.holes.filter((o) => o.d <= SEC.buf);
     const AN = (SEC.cur && SEC.cur.an) || [];
-    const legItems = showL ? D.seams.filter((sm) => SEAM.on && !SEAM.ex.has(sm.s)).map((sm) => [SEAM_COLOR[sm.s] || '#9aa4ad', sm.s]).concat(secLegendItems(colL, hsL), [...new Set(AN.map((a) => a.t))].map((k) => [ANNO[k].c, t('an.' + k)])) : [];
+    const legItems = showL ? D.seams.filter((sm) => SEAM.on && !SEAM.ex.has(sm.s)).map((sm) => [SEAM_COLOR[sm.s] || '#9aa4ad', sm.s]).concat(secLegendItems(colL, hsL), glogLegItems(hsL), [...new Set(AN.map((a) => a.t))].map((k) => [ANNO[k].c, t('an.' + k)])) : [];
     const legPos = []; { let lx = m.l, row = 0; legItems.forEach(([c, l]) => { const w = 28 + l.length * 6.4; if (lx + w > W - m.r && lx > m.l) { lx = m.l; row++; } legPos.push([lx, row, c, l]); lx += w; }); legPos.rows = legItems.length ? row0(legPos) : 0; }
     const { zTop, zBot } = secRange(D), plotW = Math.max(200, W - m.l - m.r), xs = plotW / D.L;
     let ve = opts.ve || (SEC.ve === 'auto' ? null : +SEC.ve);
@@ -1765,6 +1788,8 @@ window.V3 = (function () {
       }
       S('circle', { cx: X(top[0]), cy: Z(top[1]), r: 4, fill: ST_COLOR[h.status], stroke: '#fff', 'stroke-width': 1.4, 'data-tip': tip0 }, g);
     });
+    // Каротажийн муруй
+    glogDraw(hs, gp, X, Z, cw, plotW);
     // Газрын гадаргын шугам
     S('path', { d: 'M' + terr.map((q) => X(q.s).toFixed(1) + ',' + Z(q.z).toFixed(1)).join('L'), fill: 'none', stroke: '#7a5a2b', 'stroke-width': 1.8, 'data-tip': t('sec.terrain') }, gp);
     // Геологийн тэмдэглэгээ
@@ -1835,11 +1860,86 @@ window.V3 = (function () {
     if (r.seamsShown.length) el('span', { class: 'sep' }, lg);
     el('span', { class: 'cap' }, lg, t('sec.col', t('cb.' + r.col)));
     secLegendItems(r.col, r.holes).forEach(([c, l]) => { const x = el('span', null, lg); el('i', { style: 'background:' + c }, x); x.appendChild(document.createTextNode(l)); });
+    glogLeg(lg, r.holes);
     if (D.faults.length) { const x = el('span', null, lg); el('i', { class: 'flt' }, x); x.appendChild(document.createTextNode(t('sec.fault'))); }
     [...new Set(((SEC.cur && SEC.cur.an) || []).map((a) => a.t))].forEach((k) => { const x = el('span', null, lg); el('i', { class: 'an', style: 'border-top-color:' + ANNO[k].c + ';border-top-style:' + (ANNO[k].d ? 'dashed' : 'solid') }, x); x.appendChild(document.createTextNode(t('an.' + k))); });
     updAnBar(); cutSync();
     secCrossings(SEC.cur).forEach((c) => { const x = el('span', null, lg); el('i', { class: 'xs', style: 'border-color:' + c.it.c }, x); x.appendChild(document.createTextNode(t('sec.cross', secNm(c.it)))); });
   }
+  SEC.glog = { on: new Set((Array.isArray(store.get('glog', null)) ? store.get('glog', null) : ['gamma', 'den']).filter((k) => GLOG.some((G) => G.k === k))), mode: store.get('glogMode', 'one') === 'sep' ? 'sep' : 'one' };
+  /* ---- Каротажийн муруй: зүсэлт, тайлбар, хулганы утга ---- */
+  const glOn = () => (GEO3.state === 'ok' ? GLOG.filter((G) => SEC.glog.on.has(G.k)) : []);
+  function glSeries(cv, G) { for (const f of G.f) { const a = cv[f]; if (a && a.some((v) => isFinite(v))) return a; } return null; }
+  function glFrac(G, v) {
+    const f = G.log ? (Math.log10(Math.max(v, G.min)) - Math.log10(G.min)) / (Math.log10(G.max) - Math.log10(G.min)) : (v - G.min) / (G.max - G.min);
+    return Math.max(0, Math.min(1, f));
+  }
+  const glRange = (G) => nf0.format(G.min) + '–' + nf0.format(G.max) + ' ' + t('gl.u' + G.k);
+  const glHas = (hs) => hs.some((o) => { const g = GEO3.by.get(o.h.hole); return g && g.cv; });
+  function glogLegItems(hs) { return glHas(hs) ? glOn().map((G) => [G.c, t('gl.' + G.k) + ' ' + glRange(G)]) : []; }
+  function glogLeg(lg, hs) {
+    glogLegItems(hs).forEach(([c, l], i) => { const G = glOn()[i], x = el('span', null, lg); el('i', { class: 'an', style: 'border-top-color:' + c + ';border-top-style:' + (G.d ? 'dashed' : 'solid') }, x); x.appendChild(document.createTextNode(l)); });
+  }
+  // Цооног бүрийн баганын баруун талд зам; «Нэг замд» — бүгд давхцана, «Тусдаа» — муруй бүр өөрийн замтай
+  function glogDraw(hs, gp, X, Z, cw, plotW) {
+    const on = glOn(); if (!on.length) return;
+    const one = SEC.glog.mode !== 'sep', tw = one ? Math.max(30, Math.min(64, plotW / 22)) : Math.max(14, Math.min(30, plotW / 60)), gap = 2;
+    const map = SEC.view.glog = new Map();
+    hs.forEach((o) => {
+      const g3 = GEO3.by.get(o.h.hole), cv = g3 && g3.cv; if (!cv || cv.d.length < 2) return;
+      const ser = on.map((G) => [G, glSeries(cv, G)]).filter((x) => x[1]); if (!ser.length) return;
+      const n = cv.d.length, d0 = cv.d[0], d1 = cv.d[n - 1], nT = one ? 1 : ser.length;
+      const g = S('g', { class: 'sglog', 'data-gl': o.h.hole }, gp);
+      const base = (d) => { const p = o.xz(d); return [X(p[0]) + cw / 2 + 3, Z(p[1])]; };
+      for (let k = 0; k < nT; k++) {
+        const xo = k * (tw + gap), L = [], R = [];
+        for (let i = 0; i <= 24; i++) { const [bx, y] = base(d0 + (d1 - d0) * i / 24); L.push((bx + xo).toFixed(1) + ',' + y.toFixed(1)); R.unshift((bx + xo + tw).toFixed(1) + ',' + y.toFixed(1)); }
+        S('polygon', { points: L.concat(R).join(' '), fill: '#fff', 'fill-opacity': 0.86, stroke: '#b9c4cd', 'stroke-width': 0.6 }, g);
+      }
+      const pxH = Math.abs(base(d1)[1] - base(d0)[1]), step = Math.max(1, Math.floor(n / Math.max(60, pxH * 1.5)));
+      ser.forEach(([G, arr], ti) => {
+        const xo = one ? 0 : ti * (tw + gap), segs = []; let cur = null;
+        for (let i = 0; i < n; i += step) {
+          const v = arr[i]; if (!isFinite(v)) { cur = null; continue; }
+          const [bx, y] = base(cv.d[i]); if (!cur) segs.push(cur = []);
+          cur.push([bx + xo, bx + xo + 1.5 + glFrac(G, v) * (tw - 3), y]);
+        }
+        if (!segs.length) return;
+        if (G.fill) S('path', { d: segs.map((q) => 'M' + (q[0][0] + 1.5).toFixed(1) + ',' + q[0][2].toFixed(1) + q.map((p) => 'L' + p[1].toFixed(1) + ',' + p[2].toFixed(1)).join('') + 'L' + (q[q.length - 1][0] + 1.5).toFixed(1) + ',' + q[q.length - 1][2].toFixed(1) + 'Z').join(''), fill: G.fill, stroke: 'none' }, g);
+        S('path', { d: segs.map((q) => q.map((p, j) => (j ? 'L' : 'M') + p[1].toFixed(1) + ',' + p[2].toFixed(1)).join('')).join(''), fill: 'none', stroke: G.c, 'stroke-width': 1.1, 'stroke-dasharray': G.d || null, 'stroke-linejoin': 'round' }, g);
+      });
+      map.set(o.h.hole, { o, cv, ser });
+    });
+  }
+  function glogTip(tip, gi, z) {
+    const { o, cv, ser } = gi; let lo = cv.d[0], hi = cv.d[cv.d.length - 1];
+    for (let k = 0; k < 26; k++) { const mid = (lo + hi) / 2; if (o.xz(mid)[1] > z) lo = mid; else hi = mid; }
+    const d = (lo + hi) / 2; let a = 0, b = cv.d.length - 1;
+    while (b - a > 1) { const mid = (a + b) >> 1; if (cv.d[mid] < d) a = mid; else b = mid; }
+    const i = Math.abs(cv.d[a] - d) <= Math.abs(cv.d[b] - d) ? a : b;
+    el('b', null, tip, o.h.hole + ' · ' + fmt(d) + ' ' + t('u.m'));
+    ser.forEach(([G, arr]) => { const v = arr[i], r = el('div', null, tip); el('i', { style: 'display:inline-block;width:12px;height:0;border-top:2px ' + (G.d ? 'dashed' : 'solid') + ' ' + G.c + ';margin-right:6px;vertical-align:3px' }, r); r.appendChild(document.createTextNode(t('gl.' + G.k) + ': ' + (isFinite(v) ? v.toFixed(G.dp) : '—') + ' ' + t('gl.u' + G.k))); });
+  }
+  function renderGlogBox() {
+    const box = $('glogBox'); if (!box) return; box.innerHTML = '';
+    const has = new Set(); let n = 0;
+    GEO3.by.forEach((g) => { if (!g.cv) return; n++; GLOG.forEach((G) => { if (glSeries(g.cv, G)) has.add(G.k); }); });
+    GLOG.forEach((G) => {
+      const lb = el('label', { class: 'chk' }, box), cb = el('input', { type: 'checkbox' }, lb);
+      cb.checked = SEC.glog.on.has(G.k); cb.disabled = GEO3.state === 'ok' && !has.has(G.k);
+      el('span', { class: 'ln', style: 'border-color:' + G.c + (G.d ? ';border-top-style:dashed' : '') }, lb);
+      el('span', null, lb, t('gl.' + G.k)); el('small', null, lb, t('gl.u' + G.k));
+      cb.addEventListener('change', () => { if (cb.checked) SEC.glog.on.add(G.k); else SEC.glog.on.delete(G.k); store.set('glog', [...SEC.glog.on]); glogRedraw(); });
+    });
+    const seg = el('div', { class: 'seg', role: 'radiogroup', 'aria-label': t('s.glog') }, box);
+    ['one', 'sep'].forEach((md) => {
+      const b = el('button', { type: 'button', role: 'radio', 'aria-checked': String(SEC.glog.mode === md) }, seg, t('gl.' + md));
+      b.addEventListener('click', () => { SEC.glog.mode = md; store.set('glogMode', md); renderGlogBox(); glogRedraw(); });
+    });
+    el('div', { class: 'msg' }, box, GEO3.state === 'ok' ? (n ? t('gl.n', n) : t('gl.none')) : GEO3.state === 'none' || GEO3.state === 'err' ? t('gl.none') : t('gl.load'));
+  }
+  function glogRedraw() { if (SEC.cmp) renderCompare(); else if (SEC.data) renderSection(); if (cutCur()) drawSectionWall(); }
+  function glogReady() { renderGlogBox(); if (SEC.cmp || SEC.data) glogRedraw(); }
   /* ---- Тайрах: идэвхтэй зүсэлтийн шугамаар 3D-г огтолж нэг талыг түр нууна ---- */
   // side: нуух тал (+1 = A→A′ чиглэлийн зүүн, −1 = баруун)
   SEC.cut = { on: false, side: 1, n: null, tex: null, busy: null };
@@ -1873,7 +1973,7 @@ window.V3 = (function () {
     });
     return { pts, tris, keep: M.pts.filter((p, i) => v[i] >= 0) };
   }
-  const cutKey = (it) => [it.n, EX, SEC.buf, secColumn(), SEAM.on ? [...SEAM.ex].join('.') : 'off', SEAM.models ? SEAM.models.length : 0, JSON.stringify(it.an || []), LANG, it.data.L.toFixed(1)].join('|');
+  const cutKey = (it) => [it.n, EX, SEC.buf, secColumn(), SEAM.on ? [...SEAM.ex].join('.') : 'off', SEAM.models ? SEAM.models.length : 0, JSON.stringify(it.an || []), LANG, it.data.L.toFixed(1), GEO3.state, [...SEC.glog.on].join('.'), SEC.glog.mode].join('|');
   // Зүсэлтийн зургийг (давхарга, литологи, тэмдэглэгээ) хананы бүтэц (texture) болгоно
   function cutTexture(it, key) {
     if (SEC.cut.busy === key) return; SEC.cut.busy = key;
@@ -2174,9 +2274,10 @@ window.V3 = (function () {
     const s = (x - V.m.l) / V.xs, z = V.zTop - (y - V.m.t) / V.zs;
     if (V.D && s >= 0 && s <= V.D.L && z >= V.zBot && z <= V.zTop) { SEC.from3d = false; secCursorAt(svg, V, s, z); } else secCursorOff();
     if (SEC.an.on && !SEC.cmp && V.it === SEC.cur && V.D) anPreview(svg, V, anPt(V, x, y));
-    const tg = e.target.closest && e.target.closest('[data-tip]');
+    const tg = e.target.closest && e.target.closest('[data-tip]'), gl = e.target.closest && e.target.closest('[data-gl]'), gi = gl && V.glog && V.glog.get(gl.getAttribute('data-gl'));
     tip.innerHTML = '';
-    if (tg) tg.getAttribute('data-tip').split('\n').forEach((ln, i) => el(i ? 'div' : 'b', null, tip, ln));
+    if (gi) glogTip(tip, gi, z);
+    else if (tg) tg.getAttribute('data-tip').split('\n').forEach((ln, i) => el(i ? 'div' : 'b', null, tip, ln));
     el('div', { class: 'd' }, tip, t('sec.dist') + ' ' + nf0.format(s) + ' ' + t('u.m') + ' · ' + t('sec.elev') + ' ' + nf0.format(z) + ' ' + t('u.m'));
     tip.hidden = false;
     const pr = $('secPanel').getBoundingClientRect(), tw = tip.offsetWidth;
@@ -2212,7 +2313,7 @@ window.V3 = (function () {
     body.addEventListener('mouseleave', () => { $('secTip').hidden = true; secCursorOff(); if (SEC.an.on) { const g = document.querySelector('#secBody g.sdraft'); if (g && !SEC.an.dr) g.remove(); } });
     body.addEventListener('click', (e) => { if (SEC.an.on && !SEC.cmp) { anClick(e); return; } const g = e.target.closest && e.target.closest('[data-hole]'); if (g) select(g.getAttribute('data-hole'), false); });
     body.addEventListener('dblclick', (e) => { if (SEC.an.on && !SEC.cmp) { e.preventDefault(); anFinish(); } });
-    buildAnBar();
+    buildAnBar(); renderGlogBox();
     $('secCut').addEventListener('click', () => setCut(!SEC.cut.on));
     $('secCutFlip').addEventListener('click', () => { if (!SEC.cut.on) return; SEC.cut.side = -SEC.cut.side; cutApply(); });
     $('secAnn').addEventListener('click', () => { SEC.an.on = !SEC.an.on; SEC.an.dr = null; SEC.an.msg = ''; anPreview(); updAnBar(); });
@@ -2958,7 +3059,7 @@ window.V3 = (function () {
     if (USER) $('userBtn').textContent = USER + ' · ' + t('signout');
     if (window.ETT) window.ETT.setLang(LANG);
   }
-  function renderAll() { const keep = OC_LAST; applyI18n(); renderHeader(); renderSurface(); renderLegend(); renderSeams(); renderStatus(); renderList(); renderCard(); renderMeasure(); renderLayerNote(); renderSecList(); renderSecTabs(); renderSecDraw(); if (SEC.cmp || SEC.data) renderSection(); if (keep && VIEW) openOutcropPopup(keep); }
+  function renderAll() { const keep = OC_LAST; applyI18n(); renderHeader(); renderSurface(); renderLegend(); renderSeams(); renderStatus(); renderGlogBox(); renderList(); renderCard(); renderMeasure(); renderLayerNote(); renderSecList(); renderSecTabs(); renderSecDraw(); if (SEC.cmp || SEC.data) renderSection(); if (keep && VIEW) openOutcropPopup(keep); }
   function showMsg(s, spin) { const m = $('msg'); m.innerHTML = ''; if (!s) { m.style.display = 'none'; return; } m.style.display = 'flex'; if (spin) el('span', { class: 'spin', 'aria-hidden': 'true' }, m); el('span', null, m, s); }
 
   function wire() {
