@@ -45,6 +45,8 @@
   const famOf = (k) => TESTS.find((x) => x.k === k).fam;
   const DONE_C = '#2e9e5b', PART_C = '#9fd4b4', OVER_C = '#dc3c3d';
   const CU_FILL = '#e4e8ec', CU_EDGE = '#7d8a96';   // нөхөж оруулсан (catch-up) багана
+  // Өдөр тутмын бүртгэл: шинжилгээ бүрийн өнгө (бүлгийн өнгөний хүрээнд)
+  const TC = { prep: '#8a5cd1', mc: '#2a7fd4', dens: '#5aa9e6', sg: '#7fc4c9', bts: '#e07b24', ucs: '#f2b134', tri: '#b5532a', dsh: '#8c6d3f', slk: '#1f9e74', msn: '#7a6fd6' };
 
   /* ---------------- Хэл ---------------- */
   const I18N = {
@@ -73,6 +75,7 @@
       'h.search': 'Цооног хайх', 'h.count': '{0} цооног', 'h.pick': 'Жагсаалтаас цооног сонгоно уу', 'h.sum': '{0} – {1} · {2} бүртгэл · {3} шинжилгээ', 'h.entries': 'Бүртгэлүүд', 'h.samples': 'Захиалгад {0} дээж',
       'h.noOrder': 'Энэ цооног ажлын захиалгад алга (лабын нэмэлт шинжилгээ)', 'h.timeline': 'Хийсэн шинжилгээ огноогоор',
       'd.search': 'Огноо, цооног, хүн, тэмдэглэлээр хайх', 'd.count': '{0} бүртгэл · {1} шинжилгээ',
+      'dy.holes': 'Цооног', 'dy.holesHint': 'сонгоход доорх бүх хэсэг шүүгдэнэ', 'dy.all': 'Бүгд', 'dy.allHoles': 'Бүх цооног', 'dy.prog': '{0} — захиалгын гүйцэтгэл', 'dy.progSub': 'хийсэн / захиалсан · бүх хугацаа', 'dy.chart': 'Өдөр бүр, шинжилгээгээр', 'dy.chartHint': 'баганад дарвал тэр өдрийн мөр тодорно · тайлбар дээр дарвал шинжилгээг нууна', 'dy.sum': 'Цооног бүрээр нийт', 'dy.sumSub': 'сонгосон хугацаанд · мөр дээр дарвал тэр цооногийг сонгоно', 'dy.days': 'Өдөр', 'dy.noPlan': 'захиалгагүй', 'dy.dayOn': '{0}-ний мөрүүд тодорсон', 'dy.clear': 'Арилгах',
       'sev.critical': 'Ноцтой', 'sev.serious': 'Анхаарах', 'sev.warning': 'Сануулга', 'sev.info': 'Мэдээлэл',
       'dq.total': 'Нийт асуудал', 'dq.ok': 'Асуудал илрээгүй',
       'dq.over': 'Захиалгаас илүү хийгдсэн', 'dq.over.w': 'Цооногийн тухайн шинжилгээний хийсэн нийт тоо ажлын захиалгынхаас их. Бүртгэлийн тоо буруу эсвэл захиалга дутуу байж болно.',
@@ -117,6 +120,7 @@
       'h.search': 'Find hole', 'h.count': '{0} holes', 'h.pick': 'Pick a hole from the list', 'h.sum': '{0} – {1} · {2} entries · {3} tests', 'h.entries': 'Entries', 'h.samples': '{0} samples in the order',
       'h.noOrder': 'This hole is not in the work order (extra lab tests)', 'h.timeline': 'Tests done by date',
       'd.search': 'Search date, hole, person, note', 'd.count': '{0} entries · {1} tests',
+      'dy.holes': 'Hole', 'dy.holesHint': 'select to filter everything below', 'dy.all': 'All', 'dy.allHoles': 'All holes', 'dy.prog': '{0} — work order progress', 'dy.progSub': 'done / ordered · all time', 'dy.chart': 'Per day, by test', 'dy.chartHint': 'click a bar to highlight that day · click the legend to hide a test', 'dy.sum': 'Totals by hole', 'dy.sumSub': 'in the period · click a row to select the hole', 'dy.days': 'Days', 'dy.noPlan': 'not ordered', 'dy.dayOn': 'Rows of {0} highlighted', 'dy.clear': 'Clear',
       'sev.critical': 'Critical', 'sev.serious': 'Serious', 'sev.warning': 'Warning', 'sev.info': 'Info',
       'dq.total': 'Total issues', 'dq.ok': 'No issues found',
       'dq.over': 'More done than ordered', 'dq.over.w': 'The total done for the hole and test exceeds the work order. The entry may be wrong or the order incomplete.',
@@ -223,6 +227,7 @@
   let FROWS = [], FHOLES = [];
   const F = { preset: 'all', from: null, to: null, exHole: new Set(), test: null };
   let TAB = 'overview', SELH = null, BIN = store.get('lp_bin', 'auto');
+  let DSEL = '', DDAY = null; const DHIDE = new Set();   // Өдөр тутмын бүртгэл: сонгосон цооног, тодруулсан өдөр, нуусан шинжилгээ
   const SS = { hq: '', dq: '' };
 
   /* ---------------- Өгөгдөл ---------------- */
@@ -615,7 +620,7 @@
     TK.forEach((k) => el('th', { scope: 'col', class: 'num', title: t('t.' + k) }, thr, t('ts.' + k))); el('th', { scope: 'col', class: 'num' }, thr, t('col.sum')); el('th', { scope: 'col' }, thr, t('col.note'));
     const body = el('tbody', null, tb);
     rows.slice(0, 1500).forEach((r) => {
-      const tr = el('tr', null, body);
+      const tr = el('tr', o.hl && o.hl(r) ? { class: 'hl' } : null, body);
       el('td', { class: 'nw' }, tr, fmtDate(r.date));
       if (!o.noHole) { const td = el('td', { class: 'nw' }, tr); const b = el('button', { type: 'button', class: 'linkbtn' }, td, r.hole); b.addEventListener('click', () => openHole(r.hole)); }
       el('td', { class: 'opt nw' }, tr, r.name || '–');
@@ -626,12 +631,96 @@
     return tb;
   }
   function renderDays() {
+    if (DSEL && !FHOLES.includes(DSEL)) { DSEL = ''; DDAY = null; }
+    const base = FROWS.filter((r) => !DSEL || r.hole === DSEL);
+    renderDayHoles(); renderDayGauges(); renderDayChart(base.filter((r) => !r.dup)); renderDaySum();
     const q = SS.dq.trim().toLowerCase();
-    const rows = FROWS.filter((r) => !q || (r.date + ' ' + r.hole + ' ' + r.name + ' ' + r.note).toLowerCase().includes(q)).slice().reverse();
-    $('daySub').textContent = '· ' + t('d.count', fmtI(rows.length), fmtI(rows.filter((r) => !r.dup).reduce((a, r) => a + r.n, 0)));
+    const rows = base.filter((r) => !q || (r.date + ' ' + r.hole + ' ' + r.name + ' ' + r.note).toLowerCase().includes(q)).slice().reverse();
+    $('daySub').textContent = '· ' + (DSEL ? DSEL + ' · ' : '') + t('d.count', fmtI(rows.length), fmtI(rows.filter((r) => !r.dup).reduce((a, r) => a + r.n, 0)));
     const w = $('dayTbl'); w.innerHTML = '';
+    const db = $('dyDay'); db.innerHTML = '';
+    if (DDAY) { el('span', null, db, t('dy.dayOn', DDAY.label)); const x = el('button', { type: 'button', class: 'linkbtn' }, db, t('dy.clear')); x.addEventListener('click', () => { DDAY = null; renderDays(); }); }
     if (!rows.length) { el('div', { class: 'empty' }, w, t('noData')); return; }
-    dayTable(w, rows);
+    dayTable(w, rows, { noHole: !!DSEL, hl: DDAY ? (r) => r.date >= DDAY.a && r.date <= DDAY.b : null });
+    if (DDAY) { const tr = w.querySelector('tr.hl'); if (tr) tr.scrollIntoView({ block: 'nearest' }); }
+  }
+  function dsel(h) { DSEL = h; DDAY = null; renderDays(); }
+  function renderDayHoles() {
+    const box = $('dyHoles'); box.innerHTML = '';
+    const cnt = new Map(); FROWS.forEach((r) => { if (!r.dup) cnt.set(r.hole, (cnt.get(r.hole) || 0) + 1); });
+    const add = (h, label, n) => { const b = el('button', { type: 'button', class: n ? null : 'z', 'aria-pressed': String(DSEL === h) }, box, label); el('small', null, b, fmtI(n)); b.addEventListener('click', () => dsel(h)); };
+    add('', t('dy.all'), [...cnt.values()].reduce((a, b) => a + b, 0));
+    FHOLES.forEach((h) => add(h, h, cnt.get(h) || 0));
+  }
+  function renderDayGauges() {
+    $('dyProgT').textContent = t('dy.prog', DSEL || t('dy.allHoles'));
+    const g = $('dyGauges'); g.innerHTML = '';
+    progress(DSEL ? [DSEL] : FHOLES).forEach((p) => {
+      const pc = pctN(p.done, p.plan), c = el('div', { class: 'dyc' }, g);
+      c.appendChild(ring(p.plan ? pc : null, 54, pc >= 100 ? DONE_C : TC[p.k]));
+      const tx2 = el('div', null, c); el('b', null, tx2, t('ts.' + p.k));
+      el('span', null, tx2, p.plan ? fmtI(p.done) + ' / ' + fmtI(p.plan) : (p.extra ? fmtI(p.extra) + ' · ' : '') + t('dy.noPlan'));
+      c.title = t('t.' + p.k) + (p.plan ? ': ' + fmtI(p.done) + ' / ' + fmtI(p.plan) + ' (' + pctF(p.done, p.plan) + ')' : '');
+    });
+  }
+  // Өдөр (7 хоног) бүрт шинжилгээ бүр тусдаа багана; нөхөж оруулсан хэсэг тасархай
+  function renderDayChart(rows) {
+    const lg = $('dyLegend'); lg.innerHTML = '';
+    TK.forEach((k) => { const s = el('button', { type: 'button', class: 'lgs lgb', 'aria-pressed': String(!DHIDE.has(k)), title: t('t.' + k) }, lg); el('i', { style: 'background:' + TC[k] }, s); el('span', null, s, t('ts.' + k)); s.addEventListener('click', () => { if (DHIDE.has(k)) DHIDE.delete(k); else DHIDE.add(k); renderDays(); }); });
+    if (rows.some((r) => r.cu)) { const s = el('span', { class: 'lgs', title: t('c.cuTip') }, lg); el('i', { class: 'cu' }, s); el('span', null, s, t('c.cu')); }
+    const bin = binOf(F.from, F.to), keyOf = (d) => (bin === 'week' ? weekStart(d) : d);
+    $('dyChartSub').textContent = '· ' + fmtDate(F.from) + ' – ' + fmtDate(F.to) + (bin === 'week' ? ' · ' + t('b.week') : '');
+    const c = $('dyChart'); c.innerHTML = '';
+    if (!rows.length) { el('div', { class: 'empty' }, c, t('noData')); return; }
+    const keys = TK.filter((k) => !DHIDE.has(k));
+    const W = Math.max(360, c.clientWidth || 700), H = 300, m = { l: 44, r: 12, t: 12, b: 34 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
+    const a = keyOf(F.from), b = keyOf(F.to), step = bin === 'week' ? 7 : 1, n = Math.max(1, dayDiff(a, b) / step + 1);
+    const by = new Map(); rows.forEach((r) => { const k = keyOf(r.date); if (!by.has(k)) by.set(k, { c: zero(), cu: zero(), rows: [] }); const x = by.get(k); TK.forEach((t2) => { x[r.cu ? 'cu' : 'c'][t2] += r.c[t2]; }); x.rows.push(r); });
+    const mx = Math.max(1, ...[...by.values()].map((v) => Math.max(0, ...keys.map((k) => v.c[k] + v.cu[k])))), ny = nice(0, mx, 4);
+    const slot = pw / n, x = (k) => m.l + (dayDiff(a, k) / step + 0.5) * slot, y = (v) => m.t + ph - v / ny.hi * ph;
+    const svg = S('svg', { xmlns: NS, viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': t('dy.chart') });
+    ny.ticks.forEach((v) => { S('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v === 0 ? '#c2c2c2' : '#ececec', 'shape-rendering': 'crispEdges' }, svg); tx(svg, m.l - 6, y(v) + 4, fmtI(v), { 'text-anchor': 'end' }); });
+    let mo = a.slice(0, 7) + '-01'; if (mo < a) mo = nextMonth(mo);
+    if (n <= 62) { const every = n <= 16 ? 1 : n <= 35 ? 3 : 7; for (let i = 0; i < n; i += every) { const k = addDays(a, i * step); tx(svg, x(k), H - 12, fmtDate(k, 'short'), { 'text-anchor': 'middle', 'font-size': 10.5 }); } }
+    else { let lastX = -1e9; for (let g2 = 0; g2 < 40 && mo <= b; g2++, mo = nextMonth(mo)) { const xx = x(mo); if (xx - lastX > 44) { tx(svg, xx, H - 12, LANG === 'en' ? MONTHS_EN[+mo.slice(5, 7) - 1] : mo.slice(0, 7), { 'font-size': 10.5 }); lastX = xx; } } }
+    [...by.entries()].forEach(([k, v]) => {
+      const on = keys.filter((kk) => v.c[kk] + v.cu[kk] > 0); if (!on.length) return;
+      const gw = Math.min(slot * 0.86, on.length * 14), bw = Math.max(1.2, gw / on.length), x0 = x(k) - gw / 2;
+      const isSel = DDAY && DDAY.k === k;
+      const g = S('g', { tabindex: 0, class: 'dyb' + (isSel ? ' sel' : ''), style: 'cursor:pointer' }, svg);
+      if (isSel) S('rect', { x: x(k) - slot / 2, y: m.t, width: slot, height: ph, fill: '#e8f0f7' }, g);
+      on.forEach((kk, i) => {
+        const xx = x0 + i * bw, v1 = v.c[kk], v2 = v.cu[kk];
+        if (v1) S('rect', { x: xx, y: y(v1), width: Math.max(0.8, bw - (bw > 3 ? 1 : 0)), height: Math.max(0.8, y(0) - y(v1)), fill: TC[kk] }, g);
+        if (v2) S('rect', { x: xx + 0.5, y: y(v1 + v2) + 0.5, width: Math.max(0.5, bw - (bw > 3 ? 2 : 1)), height: Math.max(0.5, y(v1) - y(v1 + v2) - 1), fill: CU_FILL, stroke: TC[kk], 'stroke-dasharray': '3 2' }, g);
+      });
+      S('rect', { x: x(k) - slot / 2, y: m.t, width: slot, height: ph, fill: 'transparent' }, g);
+      const lab = bin === 'week' ? fmtDate(k) + ' – ' + fmtDate(addDays(k, 6)) : fmtDate(k);
+      bindTip(g, (T) => { tipHead(T, lab + ' · ' + fmtI(keys.reduce((s2, kk) => s2 + v.c[kk] + v.cu[kk], 0))); keys.forEach((kk) => { const tot = v.c[kk] + v.cu[kk]; if (tot) tipRow(T, TC[kk], fmtI(tot), t('t.' + kk) + (v.cu[kk] ? ' · ' + t('c.cu') + ' ' + fmtI(v.cu[kk]) : '')); }); tipSep(T); el('div', { style: 'font-size:11.5px' }, T, uniq(v.rows.map((r) => r.hole)).join(', ')); });
+      const pick = () => { DDAY = isSel ? null : { k, a: k, b: bin === 'week' ? addDays(k, 6) : k, label: lab }; renderDays(); };
+      g.addEventListener('click', pick); g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+    });
+    c.appendChild(svg);
+  }
+  function renderDaySum() {
+    const w = $('dySum'); w.innerHTML = '';
+    const by = new Map(); FROWS.forEach((r) => { if (r.dup) return; if (!by.has(r.hole)) by.set(r.hole, { c: zero(), d: new Set(), n: 0 }); const x = by.get(r.hole); TK.forEach((k) => { x.c[k] += r.c[k]; }); x.d.add(r.date); x.n += r.n; });
+    const hs = FHOLES.filter((h) => by.has(h));
+    if (!hs.length) { el('div', { class: 'empty' }, w, t('noData')); return; }
+    const tb = el('table', { class: 'tbl dtbl dsum' }, w), thr = el('tr', null, el('thead', null, tb));
+    el('th', { scope: 'col' }, thr, t('col.hole')); el('th', { scope: 'col', class: 'num' }, thr, t('dy.days'));
+    TK.forEach((k) => el('th', { scope: 'col', class: 'num', title: t('t.' + k) }, thr, t('ts.' + k))); el('th', { scope: 'col', class: 'num' }, thr, t('col.sum'));
+    const body = el('tbody', null, tb), tot = { c: zero(), d: new Set(), n: 0 };
+    hs.forEach((h) => {
+      const x = by.get(h), tr = el('tr', { class: DSEL === h ? 'sel' : null, tabindex: 0 }, body);
+      el('td', { class: 'hole' }, tr, h); el('td', { class: 'num' }, tr, fmtI(x.d.size));
+      TK.forEach((k) => { el('td', { class: 'num' }, tr, x.c[k] ? fmtI(x.c[k]) : ''); tot.c[k] += x.c[k]; });
+      el('td', { class: 'num', style: 'font-weight:700' }, tr, fmtI(x.n)); x.d.forEach((d) => tot.d.add(d)); tot.n += x.n;
+      const go = () => dsel(DSEL === h ? '' : h); tr.addEventListener('click', go); tr.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+    });
+    const ft = el('tr', null, el('tfoot', null, tb));
+    el('td', null, ft, t('dy.allHoles')); el('td', { class: 'num' }, ft, fmtI(tot.d.size));
+    TK.forEach((k) => el('td', { class: 'num' }, ft, tot.c[k] ? fmtI(tot.c[k]) : '')); el('td', { class: 'num' }, ft, fmtI(tot.n));
   }
 
   /* ---------------- 4. Өгөгдлийн чанар ---------------- */
