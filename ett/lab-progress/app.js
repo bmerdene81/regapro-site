@@ -53,7 +53,7 @@
       asof: 'Сүүлийн бүртгэл: {0} · {1} цооног · ажлын захиалга {2} дээж', updated: 'Шинэчилсэн {0}', refresh: 'Шинэчлэх', signout: 'Гарах',
       'exp.btn': 'Тайлан татах', cancel: 'Болих', filters: 'Шүүлтүүр', clear: 'Цэвэрлэх', loading: 'Өгөгдөл ачаалж байна…', noData: 'Сонгосон хугацаанд бүртгэл алга',
       'tab.overview': 'Тойм', 'tab.holes': 'Цооногоор', 'tab.days': 'Өдөр тутмын бүртгэл', 'tab.dq': 'Өгөгдлийн чанар',
-      'f.period': 'Хугацаа', 'f.from': 'Эхлэх', 'f.to': 'Дуусах', 'f.hole': 'Цооног', 'f.periodNote': 'Хугацаа нь өдөр тутмын хийсэн тоонд нөлөөлнө. Ажлын захиалгын гүйцэтгэл үргэлж нийт дүнгээр.',
+      'f.period': 'Хугацаа', 'f.month': 'Сараар', 'f.older': 'Өмнөх сарууд…', 'f.mTip': '{0}: {1} шинжилгээ', 'f.from': 'Эхлэх', 'f.to': 'Дуусах', 'f.hole': 'Цооног', 'f.periodNote': 'Хугацаа нь өдөр тутмын хийсэн тоонд нөлөөлнө. Ажлын захиалгын гүйцэтгэл үргэлж нийт дүнгээр.',
       'p.30': '30 хоног', 'p.90': '90 хоног', 'p.year': 'Энэ он', 'p.all': 'Бүгд',
       'b.day': 'Өдөр', 'b.week': '7 хоног',
       't.prep': 'Дээж бэлтгэл', 't.mc': 'Чийг', 't.dens': 'Нягт', 't.sg': 'Хувийн жин', 't.bts': 'Хагарлын бат бэх', 't.ucs': 'Нэг тэнхлэгийн шахалт', 't.tri': 'Гурван тэнхлэг', 't.dsh': 'Шууд зүсэлт', 't.slk': 'Бутралтын тэсвэр', 't.msn': 'Чийгэнд мэдрэг',
@@ -97,7 +97,7 @@
       asof: 'Latest entry: {0} · {1} holes · work order {2} samples', updated: 'Updated {0}', refresh: 'Refresh', signout: 'Sign out',
       'exp.btn': 'Download report', cancel: 'Cancel', filters: 'Filters', clear: 'Clear', loading: 'Loading data…', noData: 'No entries in the selected period',
       'tab.overview': 'Overview', 'tab.holes': 'By hole', 'tab.days': 'Daily entries', 'tab.dq': 'Data quality',
-      'f.period': 'Period', 'f.from': 'From', 'f.to': 'To', 'f.hole': 'Hole', 'f.periodNote': 'The period affects daily counts. Work order progress is always the overall total.',
+      'f.period': 'Period', 'f.month': 'By month', 'f.older': 'Earlier months…', 'f.mTip': '{0}: {1} tests', 'f.from': 'From', 'f.to': 'To', 'f.hole': 'Hole', 'f.periodNote': 'The period affects daily counts. Work order progress is always the overall total.',
       'p.30': '30 days', 'p.90': '90 days', 'p.year': 'This year', 'p.all': 'All',
       'b.day': 'Day', 'b.week': 'Week',
       't.prep': 'Sample prep', 't.mc': 'Moisture', 't.dens': 'Density', 't.sg': 'Specific gravity', 't.bts': 'Tensile (BTS)', 't.ucs': 'Uniaxial (UCS)', 't.tri': 'Triaxial', 't.dsh': 'Direct shear', 't.slk': 'Slake durability', 't.msn': 'Moisture sensitivity',
@@ -308,10 +308,39 @@
   function setPreset(p) {
     F.preset = p;
     const end = DATA_MAX || ubDate(Date.now());
-    if (p === 'all') { F.from = DATA_MIN || end; F.to = end; }
+    if (/^m:\d{4}-\d{2}$/.test(p)) { const ym = p.slice(2), last = addDays(nextMonth(ym + '-01'), -1); F.from = ym + '-01'; F.to = last < end ? last : end; }
+    else if (p === 'all') { F.from = DATA_MIN || end; F.to = end; }
     else if (p === 'year') { F.from = end.slice(0, 4) + '-01-01'; F.to = end; }
     else { F.from = addDays(end, -(+p - 1)); F.to = end; }
     if (DATA_MIN && F.from < DATA_MIN) F.from = DATA_MIN;
+  }
+  // Сараар: сүүлийн 4 сар товчоор (одоогийн сар үргэлж), түүнээс өмнөх бүртгэлтэй сарууд жагсаалтаар
+  const MONTHS_MN = (m) => (+m) + '-р сар';
+  function monthLabel(ym, withYear) {
+    const y = ym.slice(0, 4), m = +ym.slice(5, 7);
+    if (LANG === 'en') return MONTHS_EN[m - 1] + (withYear ? ' ' + y : '');
+    return (withYear ? y + ' · ' : '') + MONTHS_MN(m);
+  }
+  function monthList() {
+    const now = ubDate(Date.now()).slice(0, 7), first = (DATA_MIN || ubDate(Date.now())).slice(0, 7), out = [];
+    const hs = new Set(HOLES.filter((h) => !F.exHole.has(h))), cnt = new Map();
+    ROWS.forEach((r) => { if (!r.dup && hs.has(r.hole)) { const k = r.date.slice(0, 7); cnt.set(k, (cnt.get(k) || 0) + r.n); } });
+    for (let ym = first, g = 0; ym <= now && g < 240; ym = nextMonth(ym + '-01').slice(0, 7), g++) out.push({ ym, n: cnt.get(ym) || 0 });
+    return { now, list: out };
+  }
+  function renderMonths() {
+    const box = $('months'), sel = $('mOlder'); if (!box || !sel) return;
+    const { now, list } = monthList(), yr = now.slice(0, 4), recent = list.slice(-4), older = list.slice(0, -4).filter((x) => x.n > 0).reverse();
+    box.innerHTML = '';
+    recent.forEach((x) => {
+      const b = el('button', { type: 'button', 'data-m': x.ym, 'aria-pressed': String(F.preset === 'm:' + x.ym), title: t('f.mTip', monthLabel(x.ym, true), fmtI(x.n)) }, box, monthLabel(x.ym, x.ym.slice(0, 4) !== yr));
+      el('small', null, b, fmtI(x.n));
+    });
+    sel.innerHTML = '';
+    el('option', { value: '' }, sel, t('f.older'));
+    older.forEach((x) => { const o = el('option', { value: x.ym }, sel, monthLabel(x.ym, x.ym.slice(0, 4) !== yr) + ' · ' + fmtI(x.n)); if (F.preset === 'm:' + x.ym) o.selected = true; });
+    sel.style.display = older.length ? '' : 'none';
+    sel.classList.toggle('on', older.some((x) => F.preset === 'm:' + x.ym));
   }
   function compute() {
     FHOLES = HOLES.filter((h) => !F.exHole.has(h));
@@ -336,6 +365,7 @@
     compute();
     document.querySelectorAll('#presets button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.days === F.preset)));
     $('dFrom').value = F.from || ''; $('dTo').value = F.to || '';
+    renderMonths();
     const lr = ROWS[ROWS.length - 1], ns = [...SAMPLES.values()].reduce((a, b) => a + b, 0);
     $('asof').textContent = lr ? t('asof', fmtDate(lr.date), fmtI(HOLES.length), fmtI(ns)) : '';
     $('updated').textContent = LAST ? t('updated', ubNow()) : '';
@@ -797,6 +827,8 @@
   function wire() {
     document.querySelectorAll('.tabs [role=tab]').forEach((b) => b.addEventListener('click', () => setTab(b.id.slice(2))));
     $('presets').addEventListener('click', (e) => { const b = e.target.closest('button[data-days]'); if (!b || !ROWS.length) return; setPreset(b.dataset.days); update(); });
+    $('months').addEventListener('click', (e) => { const b = e.target.closest('button[data-m]'); if (!b || !ROWS.length) return; setPreset('m:' + b.dataset.m); update(); });
+    $('mOlder').addEventListener('change', (e) => { if (!e.target.value || !ROWS.length) return; setPreset('m:' + e.target.value); update(); });
     const onDate = () => { let a = $('dFrom').value, b = $('dTo').value; if (!a || !b) return; if (a > b) { const x = a; a = b; b = x; } F.from = a; F.to = b; F.preset = 'custom'; update(); };
     $('dFrom').addEventListener('change', onDate); $('dTo').addEventListener('change', onDate);
     $('clearAll').addEventListener('click', () => { F.exHole.clear(); F.test = null; setPreset('all'); renderFilters(); update(); });
