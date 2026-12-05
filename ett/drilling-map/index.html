@@ -114,6 +114,67 @@ body{display:flex;flex-direction:column;overflow:hidden}
 .detail .barlab{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink-2);margin-top:4px}
 .detail .note{margin-top:8px;color:var(--ink-2);font-size:12.5px;white-space:pre-wrap}
 #signin{z-index:3000}
+/* Зүүн самбар: табууд (3D-тэй ижил загвар) */
+.side-body{display:flex;flex-direction:column;overflow:hidden}
+.stabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 30px;flex:none;border-bottom:1px solid var(--line);background:#f4f6f8}
+.stabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;padding:7px 2px 6px;font:600 11.5px/1.15 var(--font);color:var(--ink-3);cursor:pointer;min-width:0}
+.stabs button svg{width:18px;height:18px}
+.stabs button:hover{color:var(--ink);background:#eaeff3}
+.stabs button[aria-selected=true]{color:#1b5e20;background:#fff;box-shadow:inset 0 -2px 0 #2e7d32}
+.stabs button:focus-visible{outline:2px solid #2e7d32;outline-offset:-2px}
+.stabs em{position:absolute;top:3px;left:calc(50% + 6px);font:700 10px/14px var(--font);font-style:normal;background:#2e7d32;color:#fff;border-radius:7px;padding:0 4px;min-width:14px;text-align:center}
+.stabs em[hidden]{display:none}
+.stabs .stog{justify-content:center;border-left:1px solid var(--line);padding:0}
+.stabs .stog svg{width:16px;height:16px;transition:transform .15s}
+.tpane{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+.tpane[hidden]{display:none}
+.tpane h2{display:flex;align-items:baseline;justify-content:space-between;gap:8px;text-transform:none;letter-spacing:0;font:600 12.5px/1.25 var(--font);color:var(--ink-2);margin:10px 0 6px}
+.tpane .sec>h2:first-child,.tpane .fhead h2{margin-top:0}
+.tpane h2 small{font-weight:500;font-size:11.5px;color:var(--ink-3)}
+.tpane .fhead{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+.tpane .sticky{position:sticky;top:0;z-index:2;background:#fff}
+.tpane .srch{background:#fff;color:var(--ink)}
+.tpane .datepick input{background:#fff;color:var(--ink);color-scheme:light}
+.tpane .kpis{gap:5px}
+.tpane .kpi{padding:5px 7px}
+.tpane .kpi .v{font-size:15px}
+.tpane .lg{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}
+.tpane .xbtn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.tpane .xbtn .btn{padding:6px 4px;min-width:0}
+.tpane .bmgrid{grid-template-columns:repeat(6,1fr);gap:5px;margin-top:0}
+.tpane .bm{position:relative;padding:2px}
+.tpane .bm i{height:26px}
+.tpane .bm span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.side .chips{display:flex;flex-wrap:wrap;gap:5px}
+.side .chips .chip{position:relative;display:inline-flex;align-items:center;gap:6px;border:1px solid #cfd8e0;background:#fff;border-radius:14px;padding:3px 10px;font-size:12.5px;color:var(--ink-3);cursor:pointer;user-select:none;white-space:nowrap}
+.side .chips .chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.side .chips .chip:has(input:checked){background:#e8f2e8;border-color:#86b98f;color:var(--ink)}
+.side .chips .chip:has(input:focus-visible){outline:2px solid #2e7d32;outline-offset:1px}
+.side .chips .chip:not(:has(input:checked)) .sw{opacity:.35}
+.side .chips .chip em{font-style:normal;font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.lyr{display:flex;align-items:center;gap:9px;font-size:13px;padding:5px 0;cursor:pointer}
+.lyr>span:not(.lsw){flex:1 1 auto;min-width:0}
+.lsw{width:24px;height:15px;border-radius:3px;background:#f3f6f8;box-shadow:inset 0 0 0 1px #dde3e8;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden;color:#0c2839;font:700 9.5px/1 var(--font)}
+.lsw b{display:block;width:16px;height:0;border-top:2.5px solid}
+.lsw b.oc{height:4px;border:0;background:#1d1d1f;border-radius:1px}
+input.tg{-webkit-appearance:none;appearance:none;width:30px;height:17px;border-radius:9px;background:#c4ccd3;position:relative;flex:none;cursor:pointer;margin:0;transition:background .15s}
+input.tg::after{content:'';position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}
+input.tg:checked{background:#2e7d32}
+input.tg:checked::after{left:15px}
+input.tg:focus-visible{outline:2px solid #2e7d32;outline-offset:2px}
+.dm.side-min .tpane,.dm.side-min #err,.dm.side-min #note{display:none!important}
+@media (min-width:901px){
+  .dm.side-min{grid-template-columns:46px minmax(0,1fr)}
+  .dm.side-min .side{background:#f4f6f8}
+  .dm.side-min .stabs{grid-template-columns:1fr;border-bottom:0}
+  .dm.side-min .stabs .stog{order:-1;border-left:0;border-bottom:1px solid var(--line);height:36px}
+  .dm.side-min .stabs .stog svg{transform:rotate(180deg)}
+  .dm.side-min .stabs [role=tab]{padding:11px 0}
+  .dm.side-min .stabs [role=tab] span{display:none}
+  .dm.side-min .stabs [role=tab][aria-selected=true]{box-shadow:inset 3px 0 0 #2e7d32}
+  .dm.side-min .stabs em{top:4px;left:calc(50% + 4px)}
+}
+@media (max-width:900px){.stabs .stog{display:none}.stabs{grid-template-columns:repeat(4,minmax(0,1fr))}.side.open .side-body{max-height:calc(58vh - 52px)}}
 @media (max-width:900px){
   .dm{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
   .stage{order:-1;min-height:0}
@@ -161,60 +222,68 @@ body{display:flex;flex-direction:column;overflow:hidden}
       <span class="tx" id="peekTx" data-i18n="peek0">Цооногийн жагсаалт</span>
     </button>
     <div class="side-body" id="sideBody">
+      <div class="stabs" role="tablist" aria-label="Удирдлага">
+        <button type="button" role="tab" id="tab-sum" data-tab="sum" aria-controls="pane-sum" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span data-i18n="tab.sum">Тойм</span></button>
+        <button type="button" role="tab" id="tab-flt" data-tab="flt" aria-controls="pane-flt" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4L3 5z"/></svg><span data-i18n="tab.flt">Шүүлтүүр</span><em id="tbFlt" hidden></em></button>
+        <button type="button" role="tab" id="tab-holes" data-tab="holes" aria-controls="pane-holes" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></svg><span data-i18n="tab.holes">Цооног</span><em id="tbHoles" hidden></em></button>
+        <button type="button" role="tab" id="tab-map" data-tab="map" aria-controls="pane-map" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span data-i18n="tab.map">Газар</span></button>
+        <button type="button" class="stog" id="sideTog" aria-expanded="true" aria-label="Самбарыг хураах" title="Самбарыг хураах"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg></button>
+      </div>
       <div id="err" role="alert" hidden></div>
       <p id="note" hidden></p>
-      <div class="sec">
-        <h2 data-i18n="s.kpi">Товч</h2>
-        <div class="kpis" id="kpis"></div>
-      </div>
-      <div class="sec">
-        <div class="fhead"><h2 data-i18n="filters">Шүүлтүүр</h2><button class="linkbtn" id="clearAll" type="button" data-i18n="clear">Цэвэрлэх</button></div>
-        <h2 data-i18n="f.program">Хөтөлбөр</h2>
-        <div id="progList"></div>
-        <h2 style="margin-top:10px" data-i18n="f.status">Төлөв</h2>
-        <div id="statusList"></div>
-        <h2 style="margin-top:10px" data-i18n="f.group">Бүлэг</h2>
-        <div id="groupList"></div>
-        <h2 style="margin-top:10px" data-i18n="f.date">Сүүлийн мэдээний огноо</h2>
-        <div class="datepick">
-          <input type="date" id="repDate">
-          <button class="linkbtn" id="repLatest" type="button" data-i18n="f.latest">Сүүлийн өдөр</button>
+      <div class="tpane" id="pane-sum" data-pane="sum" role="tabpanel" aria-labelledby="tab-sum">
+        <div class="sec"><div class="kpis" id="kpis"></div></div>
+        <div class="sec">
+          <h2 data-i18n="s.legend">Тайлбар</h2>
+          <div class="seg" id="cbSeg" role="radiogroup"></div>
+          <div class="lg" id="legend"></div>
+          <div class="lgkey" id="lgKey"></div>
         </div>
-        <p class="hint" id="dateHint"></p>
+        <div class="sec">
+          <h2 data-i18n="s.exp">Экспорт</h2>
+          <div class="xbtn">
+            <button class="btn" id="exCsv" type="button" disabled>CSV</button>
+            <button class="btn" id="exXlsx" type="button" disabled>Excel</button>
+            <button class="btn" id="exPng" type="button" disabled>PNG</button>
+            <button class="btn primary" id="exPdf" type="button" disabled>A3 PDF</button>
+          </div>
+          <p id="expStat" role="status" aria-live="polite"></p>
+        </div>
       </div>
-      <div class="sec">
-        <h2 data-i18n="s.holes">Цооног</h2>
-        <input class="srch" id="q" type="search" data-i18n-ph="s.search" placeholder="Цооног хайх" aria-label="Цооног хайх" autocomplete="off">
+      <div class="tpane" id="pane-flt" data-pane="flt" role="tabpanel" aria-labelledby="tab-flt" hidden>
+        <div class="sec">
+          <div class="fhead"><h2 data-i18n="f.program">Хөтөлбөр</h2><button class="linkbtn" id="clearAll" type="button" data-i18n="clear">Цэвэрлэх</button></div>
+          <div class="chips" id="progList"></div>
+          <h2 data-i18n="f.status">Төлөв</h2>
+          <div class="chips" id="statusList"></div>
+          <h2 data-i18n="f.group">Бүлэг</h2>
+          <div class="chips" id="groupList"></div>
+          <h2 data-i18n="f.date">Сүүлийн мэдээний огноо</h2>
+          <div class="datepick">
+            <input type="date" id="repDate">
+            <button class="linkbtn" id="repLatest" type="button" data-i18n="f.latest">Сүүлийн өдөр</button>
+          </div>
+          <p class="hint" id="dateHint"></p>
+        </div>
+      </div>
+      <div class="tpane" id="pane-holes" data-pane="holes" role="tabpanel" aria-labelledby="tab-holes" hidden>
+        <div class="sec sticky"><input class="srch" id="q" type="search" data-i18n-ph="s.search" placeholder="Цооног хайх" aria-label="Цооног хайх" autocomplete="off"></div>
         <div class="hlist" id="hList"></div>
       </div>
-      <div class="sec">
-        <h2 data-i18n="s.legend">Тайлбар</h2>
-        <div class="seg" id="cbSeg" role="radiogroup"></div>
-        <div class="lg" id="legend"></div>
-        <div class="lgkey" id="lgKey"></div>
-      </div>
-      <div class="sec">
-        <h2 data-i18n="s.layers">Давхарга</h2>
-        <label class="chk"><input type="checkbox" id="lyLabels"><span data-i18n="s.labels">Цооногийн нэр</span></label>
-        <label class="chk"><input type="checkbox" id="lyArea"><i class="ln" style="border-top-color:#d4b45a"></i><span data-i18n="s.area">Төслийн талбай</span></label>
-        <label class="chk"><input type="checkbox" id="lyLic"><i class="ln" style="border-top-color:#1b6ca8"></i><span data-i18n="s.lic">Тусгай зөвшөөрөл</span></label>
-        <label class="chk"><input type="checkbox" id="lyFault"><i class="ln dash" style="border-top-color:#ff5a5a"></i><span data-i18n="s.fault">Хагарал</span></label>
-        <label class="chk"><input type="checkbox" id="lyOutcrop"><i class="gsh"></i><span data-i18n="s.outcrop">Гарш</span></label>
-        <p class="hint" id="lyNote" hidden></p>
-      </div>
-      <details class="sec bmsec" open>
-        <summary><h2 data-i18n="s.bm">Газрын зураг</h2></summary>
-        <div class="bmgrid" id="bmGrid" role="radiogroup"></div>
-      </details>
-      <div class="sec">
-        <h2 data-i18n="s.exp">Экспорт</h2>
-        <div class="xbtn">
-          <button class="btn" id="exCsv" type="button" disabled>CSV</button>
-          <button class="btn" id="exXlsx" type="button" disabled>Excel</button>
-          <button class="btn" id="exPng" type="button" disabled>PNG</button>
-          <button class="btn primary" id="exPdf" type="button" disabled>A3 PDF</button>
+      <div class="tpane" id="pane-map" data-pane="map" role="tabpanel" aria-labelledby="tab-map" hidden>
+        <div class="sec">
+          <h2><span data-i18n="s.bm">Газрын зураг</span><small id="bmName"></small></h2>
+          <div class="bmgrid" id="bmGrid" role="radiogroup"></div>
         </div>
-        <p id="expStat" role="status" aria-live="polite"></p>
+        <div class="sec">
+          <h2 data-i18n="s.layers">Давхарга</h2>
+          <label class="lyr"><span class="lsw lt">Aa</span><span data-i18n="s.labels">Цооногийн нэр</span><input type="checkbox" class="tg" id="lyLabels"></label>
+          <label class="lyr"><span class="lsw"><b style="border-color:#d4b45a"></b></span><span data-i18n="s.area">Төслийн талбай</span><input type="checkbox" class="tg" id="lyArea"></label>
+          <label class="lyr"><span class="lsw"><b style="border-color:#1b6ca8"></b></span><span data-i18n="s.lic">Тусгай зөвшөөрөл</span><input type="checkbox" class="tg" id="lyLic"></label>
+          <label class="lyr"><span class="lsw"><b style="border-color:#ff5a5a;border-top-style:dashed"></b></span><span data-i18n="s.fault">Хагарал</span><input type="checkbox" class="tg" id="lyFault"></label>
+          <label class="lyr"><span class="lsw"><b class="oc"></b></span><span data-i18n="s.outcrop">Гарш</span><input type="checkbox" class="tg" id="lyOutcrop"></label>
+          <p class="hint" id="lyNote" hidden></p>
+        </div>
       </div>
     </div>
   </aside>
@@ -239,7 +308,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
 <script src="../shared/tools.js?v=20261202c"></script>
 <script src="../shared/ett.js?v=20261202c"></script>
 <script src="../shared/lib/leaflet/leaflet.js"></script>
-<script src="app.js?v=20261205b"></script>
+<script src="app.js?v=20261205c"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'drilling-map', base: '../' }); DM.boot();</script>
 </body>
