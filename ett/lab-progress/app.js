@@ -75,7 +75,7 @@
       'h.search': 'Цооног хайх', 'h.count': '{0} цооног', 'h.pick': 'Жагсаалтаас цооног сонгоно уу', 'h.sum': '{0} – {1} · {2} бүртгэл · {3} шинжилгээ', 'h.entries': 'Бүртгэлүүд', 'h.samples': 'Захиалгад {0} дээж',
       'h.noOrder': 'Энэ цооног ажлын захиалгад алга (лабын нэмэлт шинжилгээ)', 'h.timeline': 'Хийсэн шинжилгээ огноогоор',
       'd.search': 'Огноо, цооног, хүн, тэмдэглэлээр хайх', 'd.count': '{0} бүртгэл · {1} шинжилгээ',
-      'dy.holes': 'Цооног', 'dy.holesHint': 'сонгоход доорх бүх хэсэг шүүгдэнэ', 'dy.all': 'Бүгд', 'dy.allHoles': 'Бүх цооног', 'dy.prog': '{0} — захиалгын гүйцэтгэл', 'dy.progSub': 'хийсэн / захиалсан · бүх хугацаа', 'dy.chart': 'Өдөр бүр, шинжилгээгээр', 'dy.chartHint': 'баганад дарвал тэр өдрийн мөр тодорно · тайлбар дээр дарвал шинжилгээг нууна', 'dy.sum': 'Цооног бүрээр нийт', 'dy.sumSub': 'сонгосон хугацаанд · мөр дээр дарвал тэр цооногийг сонгоно', 'dy.days': 'Өдөр', 'dy.noPlan': 'захиалгагүй', 'dy.dayOn': '{0}-ний мөрүүд тодорсон', 'dy.clear': 'Арилгах',
+      'dy.holes': 'Цооног', 'dy.holesHint': 'сонгоход доорх бүх хэсэг шүүгдэнэ', 'dy.all': 'Бүгд', 'dy.allHoles': 'Бүх цооног', 'dy.prog': '{0} — захиалгын гүйцэтгэл', 'dy.progSub': 'хийсэн / захиалсан · бүх хугацаа', 'dy.progAt': '{0}-ний байдлаар · цайвар — өмнө нь, тод — сонгосон хугацаанд', 'dy.perTip': 'Сонгосон хугацаанд: +{0} ({1})', 'dy.chart': 'Өдөр бүр, шинжилгээгээр', 'dy.chartHint': 'баганад дарвал тэр өдрийн мөр тодорно · тайлбар дээр дарвал шинжилгээг нууна', 'dy.sum': 'Цооног бүрээр нийт', 'dy.sumSub': 'сонгосон хугацаанд · мөр дээр дарвал тэр цооногийг сонгоно', 'dy.days': 'Өдөр', 'dy.noPlan': 'захиалгагүй', 'dy.dayOn': '{0}-ний мөрүүд тодорсон', 'dy.clear': 'Арилгах',
       'sev.critical': 'Ноцтой', 'sev.serious': 'Анхаарах', 'sev.warning': 'Сануулга', 'sev.info': 'Мэдээлэл',
       'dq.total': 'Нийт асуудал', 'dq.ok': 'Асуудал илрээгүй',
       'dq.over': 'Захиалгаас илүү хийгдсэн', 'dq.over.w': 'Цооногийн тухайн шинжилгээний хийсэн нийт тоо ажлын захиалгынхаас их. Бүртгэлийн тоо буруу эсвэл захиалга дутуу байж болно.',
@@ -120,7 +120,7 @@
       'h.search': 'Find hole', 'h.count': '{0} holes', 'h.pick': 'Pick a hole from the list', 'h.sum': '{0} – {1} · {2} entries · {3} tests', 'h.entries': 'Entries', 'h.samples': '{0} samples in the order',
       'h.noOrder': 'This hole is not in the work order (extra lab tests)', 'h.timeline': 'Tests done by date',
       'd.search': 'Search date, hole, person, note', 'd.count': '{0} entries · {1} tests',
-      'dy.holes': 'Hole', 'dy.holesHint': 'select to filter everything below', 'dy.all': 'All', 'dy.allHoles': 'All holes', 'dy.prog': '{0} — work order progress', 'dy.progSub': 'done / ordered · all time', 'dy.chart': 'Per day, by test', 'dy.chartHint': 'click a bar to highlight that day · click the legend to hide a test', 'dy.sum': 'Totals by hole', 'dy.sumSub': 'in the period · click a row to select the hole', 'dy.days': 'Days', 'dy.noPlan': 'not ordered', 'dy.dayOn': 'Rows of {0} highlighted', 'dy.clear': 'Clear',
+      'dy.holes': 'Hole', 'dy.holesHint': 'select to filter everything below', 'dy.all': 'All', 'dy.allHoles': 'All holes', 'dy.prog': '{0} — work order progress', 'dy.progSub': 'done / ordered · all time', 'dy.progAt': 'as of {0} · light — earlier, solid — in the selected period', 'dy.perTip': 'In the selected period: +{0} ({1})', 'dy.chart': 'Per day, by test', 'dy.chartHint': 'click a bar to highlight that day · click the legend to hide a test', 'dy.sum': 'Totals by hole', 'dy.sumSub': 'in the period · click a row to select the hole', 'dy.days': 'Days', 'dy.noPlan': 'not ordered', 'dy.dayOn': 'Rows of {0} highlighted', 'dy.clear': 'Clear',
       'sev.critical': 'Critical', 'sev.serious': 'Serious', 'sev.warning': 'Warning', 'sev.info': 'Info',
       'dq.total': 'Total issues', 'dq.ok': 'No issues found',
       'dq.over': 'More done than ordered', 'dq.over.w': 'The total done for the hole and test exceeds the work order. The entry may be wrong or the order incomplete.',
@@ -416,6 +416,26 @@
     tx(svg, size / 2, size / 2 + 4.5, p == null ? '–' : p + '%', { 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#191919' });
     return svg;
   }
+  // Хоёр өнгөтэй цагираг: цайвар = өмнө нь хийсэн, тод = сонгосон хугацаанд хийсэн
+  function ring2(pb, pm, label, size, color) {
+    const r = size / 2 - 5, c = 2 * Math.PI * r, svg = S('svg', { viewBox: `0 0 ${size} ${size}`, width: size, height: size, 'aria-hidden': 'true' });
+    const cx = size / 2, rot = `rotate(-90 ${cx} ${cx})`, fa = Math.min(1, Math.max(0, pb / 100)), fb = Math.min(1 - fa, Math.max(0, pm / 100));
+    S('circle', { cx, cy: cx, r, fill: 'none', stroke: '#eef1f4', 'stroke-width': 7 }, svg);
+    if (fa > 0) S('circle', { cx, cy: cx, r, fill: 'none', stroke: color, 'stroke-opacity': 0.32, 'stroke-width': 7, 'stroke-dasharray': (c * fa).toFixed(1) + ' ' + c.toFixed(1), transform: rot }, svg);
+    if (fb > 0) S('circle', { cx, cy: cx, r, fill: 'none', stroke: color, 'stroke-width': 7, 'stroke-dasharray': Math.max(1, c * fb).toFixed(1) + ' ' + c.toFixed(1), 'stroke-dashoffset': (-c * fa).toFixed(1), transform: rot }, svg);
+    tx(svg, cx, cx + 4.5, label == null ? '–' : label + '%', { 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#191919' });
+    return svg;
+  }
+  // Сонгосон хугацааны эцэс дэх гүйцэтгэл: өмнө нь + хугацаанд (цооног бүрээр захиалгаар хязгаарлана)
+  function periodProgress(holes) {
+    const hs = new Set(holes), whole = (!DATA_MIN || F.from <= DATA_MIN) && F.to >= ubDate(Date.now()), acc = new Map();
+    ROWS.forEach((r) => { if (r.dup || !hs.has(r.hole) || r.date > F.to) return; if (!acc.has(r.hole)) acc.set(r.hole, { b: zero(), p: zero() }); const x = acc.get(r.hole), tg = r.date < F.from ? x.b : x.p; TK.forEach((k) => { tg[k] += r.c[k]; }); });
+    return TK.map((k) => {
+      let plan = 0, bef = 0, cum = 0, extra = 0;
+      holes.forEach((h) => { const pv = (PLAN.get(h) || {})[k] || 0, x = acc.get(h), b = x ? x.b[k] : 0, p = x ? x.p[k] : 0; if (pv) { plan += pv; bef += Math.min(pv, b); cum += Math.min(pv, b + p); } else extra += b + p; });
+      return { k, plan, bef, cum, per: cum - bef, extra, whole };
+    });
+  }
   // Өдөр / 7 хоног бүрийн хийсэн шинжилгээ: бүлгээр давхарласан багана
   function binOf(from, to) { return BIN === 'auto' ? (dayDiff(from, to) > 120 ? 'week' : 'day') : BIN; }
   function dailyChart(rows, o) {
@@ -653,14 +673,22 @@
     FHOLES.forEach((h) => add(h, h, cnt.get(h) || 0));
   }
   function renderDayGauges() {
+    const pp = periodProgress(DSEL ? [DSEL] : FHOLES), whole = pp[0].whole;
     $('dyProgT').textContent = t('dy.prog', DSEL || t('dy.allHoles'));
+    $('dyProgS').textContent = whole ? t('dy.progSub') : t('dy.progAt', fmtDate(F.to));
     const g = $('dyGauges'); g.innerHTML = '';
-    progress(DSEL ? [DSEL] : FHOLES).forEach((p) => {
-      const pc = pctN(p.done, p.plan), c = el('div', { class: 'dyc' }, g);
-      c.appendChild(ring(p.plan ? pc : null, 54, pc >= 100 ? DONE_C : TC[p.k]));
+    pp.forEach((p) => {
+      const pc = pctN(p.cum, p.plan), c = el('div', { class: 'dyc' }, g), col = pc >= 100 ? DONE_C : TC[p.k];
+      c.appendChild(p.plan ? ring2(p.bef / p.plan * 100, p.per / p.plan * 100, pc, 54, col) : ring(null, 54, TC[p.k]));
       const tx2 = el('div', null, c); el('b', null, tx2, t('ts.' + p.k));
-      el('span', null, tx2, p.plan ? fmtI(p.done) + ' / ' + fmtI(p.plan) : (p.extra ? fmtI(p.extra) + ' · ' : '') + t('dy.noPlan'));
-      c.title = t('t.' + p.k) + (p.plan ? ': ' + fmtI(p.done) + ' / ' + fmtI(p.plan) + ' (' + pctF(p.done, p.plan) + ')' : '');
+      el('span', null, tx2, p.plan ? fmtI(p.cum) + ' / ' + fmtI(p.plan) : (p.extra ? fmtI(p.extra) + ' · ' : '') + t('dy.noPlan'));
+      let tip = t('t.' + p.k) + (p.plan ? ': ' + fmtI(p.cum) + ' / ' + fmtI(p.plan) + ' (' + pctF(p.cum, p.plan) + ')' : '');
+      if (!whole && p.plan) {
+        const q = p.per / p.plan * 100, qs = p.per > 0 && q < 1 ? '<1%' : Math.round(q) + '%';
+        const e = el('em', p.per ? null : { class: 'z' }, tx2); el('i', { style: 'background:' + col }, e); el('span', null, e, '+' + fmtI(p.per) + ' · +' + qs);
+        tip += ' · ' + t('dy.perTip', fmtI(p.per), qs);
+      }
+      c.title = tip;
     });
   }
   // Өдөр (7 хоног) бүрт шинжилгээ бүр тусдаа багана; нөхөж оруулсан хэсэг тасархай
