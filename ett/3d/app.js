@@ -83,7 +83,7 @@ window.V3 = (function () {
       'r.dxfNote': 'X = зай (м), Y = өндөр (м, д.т.д), масштаб 1:1 · RegaPro',
 
       's.secs': 'Зүсэлтүүд', 'sl.draw': '+ Зурах', 'sl.par': 'Зэрэгцээ', 'sl.perp': 'Хөндлөн', 'sl.pdf': 'PDF',
-      'tab.map': 'Газар', 'tab.holes': 'Цооног', 'tab.geo': 'Геологи', 'tab.sec': 'Зүсэлт', 's.bounds': 'Хил хязгаар', 's.struct': 'Бүтэц', 's.show': 'Харуулах', 'lg.more': '+{0} бусад', 'lg.less': 'Хураах', 'sm.about': 'Загварын тухай',
+      'tab.map': 'Газар', 'tab.holes': 'Цооног', 'tab.geo': 'Геологи', 'tab.sec': 'Зүсэлт', 's.bounds': 'Хил хязгаар', 's.struct': 'Бүтэц', 's.show': 'Харуулах', 'lg.more': '+{0} бусад', 'lg.less': 'Хураах', 'sm.about': 'Загварын тухай', 'side.close': 'Самбарыг хураах', 'side.open': 'Самбарыг дэлгэх', 'fs.on': 'Бүтэн дэлгэцээр харах', 'fs.off': 'Бүтэн дэлгэцээс гарах (Esc)',
       'sl.empty': 'Зүсэлт алга. «+ Зурах» дарж газрын зураг дээр шугам татна.', 'sl.pick': 'Зэрэгцээ, хөндлөн зүсэлт гаргахын тулд эхлээд жагсаалтаас нэгийг сонгоно.',
       'sl.open': 'Нээх · давхар дарж нэр өөрчилнө', 'sl.hide': 'Нуух', 'sl.show': 'Харуулах', 'sl.del': 'Устгах', 'sl.hidden': 'нуусан', 'sl.holes': '{0} цооног',
       'sl.rename': 'Зүсэлтийн нэр', 'sl.base': 'суурь', 'sl.step': 'Алхам', 'sl.count': 'Тоо', 'sl.side': 'Тал', 'sl.both': 'Хоёр тал', 'sl.left': 'Зүүн', 'sl.right': 'Баруун',
@@ -154,7 +154,7 @@ window.V3 = (function () {
       'r.dxfNote': 'X = distance (m), Y = elevation (m a.s.l.), scale 1:1 · RegaPro',
 
       's.secs': 'Sections', 'sl.draw': '+ Draw', 'sl.par': 'Parallel', 'sl.perp': 'Cross', 'sl.pdf': 'PDF',
-      'tab.map': 'Map', 'tab.holes': 'Holes', 'tab.geo': 'Geology', 'tab.sec': 'Sections', 's.bounds': 'Boundaries', 's.struct': 'Structure', 's.show': 'Show', 'lg.more': '+{0} more', 'lg.less': 'Show less', 'sm.about': 'About the model',
+      'tab.map': 'Map', 'tab.holes': 'Holes', 'tab.geo': 'Geology', 'tab.sec': 'Sections', 's.bounds': 'Boundaries', 's.struct': 'Structure', 's.show': 'Show', 'lg.more': '+{0} more', 'lg.less': 'Show less', 'sm.about': 'About the model', 'side.close': 'Collapse panel', 'side.open': 'Expand panel', 'fs.on': 'Full screen', 'fs.off': 'Exit full screen (Esc)',
       'sl.empty': 'No sections yet. Press “+ Draw” and draw a line on the map.', 'sl.pick': 'Pick a section from the list first to make parallel or cross sections.',
       'sl.open': 'Open · double-click to rename', 'sl.hide': 'Hide', 'sl.show': 'Show', 'sl.del': 'Delete', 'sl.hidden': 'hidden', 'sl.holes': '{0} holes',
       'sl.rename': 'Section name', 'sl.base': 'base', 'sl.step': 'Spacing', 'sl.count': 'Count', 'sl.side': 'Side', 'sl.both': 'Both', 'sl.left': 'Left', 'sl.right': 'Right',
@@ -753,6 +753,7 @@ window.V3 = (function () {
       popupEnabled: true
     });
     VIEW.ui.move(['zoom', 'navigation-toggle', 'compass'], 'top-right');
+    addFsButton();
     return VIEW.when();
   }
   async function placeHoles() {
@@ -3039,20 +3040,63 @@ window.V3 = (function () {
     document.querySelectorAll('.tpane').forEach((p) => { p.hidden = p.dataset.pane !== k; });
   }
   function renderTabBadges() {
+    document.querySelectorAll('.stabs [role=tab]').forEach((b) => { const s = b.querySelector('span'); if (s) b.title = s.textContent; });
+    if ($('sideTog')) setSideMin(SIDE_MIN); fsUpdate();
     const a1 = $('tbHoles'), a2 = $('tbSecs');
     if (a1) { const n = visibleHoles().filter((h) => h.lon != null).length; a1.textContent = n ? String(n) : ''; a1.hidden = !n; }
     if (a2) { const n = SEC.list.length; a2.textContent = n ? String(n) : ''; a2.hidden = !n; }
   }
+  // Самбарыг хураах: зөвхөн табын тэмдгүүд үлдэнэ (sideMin-д санана)
+  let SIDE_MIN = store.get('sideMin', false) === true;
+  function setSideMin(on) {
+    SIDE_MIN = !!on; store.set('sideMin', SIDE_MIN);
+    const v = document.querySelector('.v3'); if (v) v.classList.toggle('side-min', SIDE_MIN);
+    const b = $('sideTog'); if (b) { const s = t(SIDE_MIN ? 'side.open' : 'side.close'); b.setAttribute('aria-expanded', String(!SIDE_MIN)); b.title = s; b.setAttribute('aria-label', s); }
+  }
+  // Бүтэн дэлгэц: 3D талбай (зүсэлтийн самбартайгаа). Fullscreen API байхгүй бол CSS-ээр дэлгэцийг дүүргэнэ
+  const FS = { fake: false, btn: null };
+  const fsOn = () => !!(document.fullscreenElement || document.webkitFullscreenElement) || FS.fake;
+  function fsUpdate() {
+    const b = FS.btn; if (!b) return; const on = fsOn(), s = t(on ? 'fs.off' : 'fs.on');
+    b.title = s; b.setAttribute('aria-label', s); b.setAttribute('aria-pressed', String(on));
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (on ? '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>' : '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>') + '</svg>';
+  }
+  function setFs(on) {
+    const sc = document.querySelector('.v3 .scene'); if (!sc) return;
+    const real = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+    const fake = () => { if (real() || FS.fake) return; FS.fake = true; sc.classList.add('fs-fake'); fsUpdate(); };
+    if (on) {
+      const req = sc.requestFullscreen || sc.webkitRequestFullscreen;
+      // Зарим орчинд (апп доторх хөтөч) хүсэлт хариугүй өнгөрдөг → 0.7 с-ийн дараа цонхыг дүүргэнэ
+      if (req) { try { Promise.resolve(req.call(sc)).catch(fake); } catch (e) { fake(); } setTimeout(fake, 700); }
+      else fake();
+    } else {
+      if (FS.fake) { FS.fake = false; sc.classList.remove('fs-fake'); }
+      if (real()) { const ex = document.exitFullscreen || document.webkitExitFullscreen; if (ex) Promise.resolve(ex.call(document)).catch(() => {}); }
+    }
+    fsUpdate();
+  }
+  function addFsButton() {
+    if (!VIEW || FS.btn) return;
+    const b = document.createElement('div');
+    b.className = 'esri-widget--button esri-widget esri-interactive fsbtn'; b.setAttribute('role', 'button'); b.tabIndex = 0;
+    b.addEventListener('click', () => setFs(!fsOn()));
+    b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setFs(!fsOn()); } });
+    FS.btn = b; fsUpdate(); VIEW.ui.add(b, { position: 'top-right', index: 0 });
+  }
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach((ev) => document.addEventListener(ev, () => { if ((document.fullscreenElement || document.webkitFullscreenElement) && FS.fake) { FS.fake = false; const sc = document.querySelector('.v3 .scene'); if (sc) sc.classList.remove('fs-fake'); } fsUpdate(); }));
   function wireTabs() {
     const bs = [...document.querySelectorAll('.stabs [role=tab]')];
     bs.forEach((b, i) => {
-      b.addEventListener('click', () => setTab(b.dataset.tab));
+      b.addEventListener('click', () => { if (SIDE_MIN) setSideMin(false); setTab(b.dataset.tab); });
       b.addEventListener('keydown', (e) => {
         const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
         e.preventDefault(); setTab(bs[(i + d + bs.length) % bs.length].dataset.tab, true);
       });
     });
     setTab(TAB);
+    const tg = $('sideTog'); if (tg) tg.addEventListener('click', () => setSideMin(!SIDE_MIN));
+    setSideMin(SIDE_MIN);
   }
   function renderStatus() {
     const box = $('stList'); box.innerHTML = '';
@@ -3207,7 +3251,7 @@ window.V3 = (function () {
     $('lyCt').addEventListener('change', (e) => { SF.ct = e.target.checked; store.set('ct', SF.ct); buildContours(); });
     $('ctInt').addEventListener('change', (e) => { SF.ctInt = +e.target.value; store.set('ctInt', SF.ctInt); if (!SF.ct) { SF.ct = true; store.set('ct', true); } buildContours(); });
     $('btnMeas').addEventListener('click', () => toggleMeasure());
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && SEC.an.dr) { SEC.an.dr = null; anPreview(); anHint(); return; } if (e.key === 'Escape' && M.on) toggleMeasure(false); if (e.key === 'Escape' && SEC.drawing) toggleSection(false); if (e.key === 'Enter' && SEC.drawing && SEC.pts.length >= 2) finishSection(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && FS.fake) { setFs(false); return; } if (e.key === 'Escape' && SEC.an.dr) { SEC.an.dr = null; anPreview(); anHint(); return; } if (e.key === 'Escape' && M.on) toggleMeasure(false); if (e.key === 'Escape' && SEC.drawing) toggleSection(false); if (e.key === 'Enter' && SEC.drawing && SEC.pts.length >= 2) finishSection(); });
     wireSection();
     // Хэсгүүдийг нээж/хааж байсныг санана
     document.querySelectorAll('details[data-k]').forEach((d) => {
