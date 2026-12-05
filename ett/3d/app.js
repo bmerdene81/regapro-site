@@ -83,7 +83,7 @@ window.V3 = (function () {
       'r.dxfNote': 'X = зай (м), Y = өндөр (м, д.т.д), масштаб 1:1 · RegaPro',
 
       's.secs': 'Зүсэлтүүд', 'sl.draw': '+ Зурах', 'sl.par': 'Зэрэгцээ', 'sl.perp': 'Хөндлөн', 'sl.pdf': 'PDF',
-      'tab.map': 'Газар', 'tab.holes': 'Цооног', 'tab.geo': 'Геологи', 'tab.sec': 'Зүсэлт', 's.bounds': 'Хил хязгаар', 's.struct': 'Бүтэц', 's.show': 'Харуулах', 'lg.more': '+{0} бусад', 'lg.less': 'Хураах', 'sm.about': 'Загварын тухай', 'side.close': 'Самбарыг хураах', 'side.open': 'Самбарыг дэлгэх', 'fs.on': 'Бүтэн дэлгэцээр харах', 'fs.off': 'Бүтэн дэлгэцээс гарах (Esc)',
+      'tab.map': 'Газар', 'tab.holes': 'Цооног', 'tab.geo': 'Геологи', 'tab.sec': 'Зүсэлт', 's.bounds': 'Хил хязгаар', 's.struct': 'Бүтэц', 's.show': 'Харуулах', 'lg.more': '+{0} бусад', 'lg.less': 'Хураах', 'sm.about': 'Загварын тухай', 'side.close': 'Самбарыг хураах', 's.clip': 'Ажлын талбайн гадна талыг нуух', 'side.open': 'Самбарыг дэлгэх', 'fs.on': 'Бүтэн дэлгэцээр харах', 'fs.off': 'Бүтэн дэлгэцээс гарах (Esc)',
       'sl.empty': 'Зүсэлт алга. «+ Зурах» дарж газрын зураг дээр шугам татна.', 'sl.pick': 'Зэрэгцээ, хөндлөн зүсэлт гаргахын тулд эхлээд жагсаалтаас нэгийг сонгоно.',
       'sl.open': 'Нээх · давхар дарж нэр өөрчилнө', 'sl.hide': 'Нуух', 'sl.show': 'Харуулах', 'sl.del': 'Устгах', 'sl.hidden': 'нуусан', 'sl.holes': '{0} цооног',
       'sl.rename': 'Зүсэлтийн нэр', 'sl.base': 'суурь', 'sl.step': 'Алхам', 'sl.count': 'Тоо', 'sl.side': 'Тал', 'sl.both': 'Хоёр тал', 'sl.left': 'Зүүн', 'sl.right': 'Баруун',
@@ -154,7 +154,7 @@ window.V3 = (function () {
       'r.dxfNote': 'X = distance (m), Y = elevation (m a.s.l.), scale 1:1 · RegaPro',
 
       's.secs': 'Sections', 'sl.draw': '+ Draw', 'sl.par': 'Parallel', 'sl.perp': 'Cross', 'sl.pdf': 'PDF',
-      'tab.map': 'Map', 'tab.holes': 'Holes', 'tab.geo': 'Geology', 'tab.sec': 'Sections', 's.bounds': 'Boundaries', 's.struct': 'Structure', 's.show': 'Show', 'lg.more': '+{0} more', 'lg.less': 'Show less', 'sm.about': 'About the model', 'side.close': 'Collapse panel', 'side.open': 'Expand panel', 'fs.on': 'Full screen', 'fs.off': 'Exit full screen (Esc)',
+      'tab.map': 'Map', 'tab.holes': 'Holes', 'tab.geo': 'Geology', 'tab.sec': 'Sections', 's.bounds': 'Boundaries', 's.struct': 'Structure', 's.show': 'Show', 'lg.more': '+{0} more', 'lg.less': 'Show less', 'sm.about': 'About the model', 'side.close': 'Collapse panel', 's.clip': 'Hide outside the work area', 'side.open': 'Expand panel', 'fs.on': 'Full screen', 'fs.off': 'Exit full screen (Esc)',
       'sl.empty': 'No sections yet. Press “+ Draw” and draw a line on the map.', 'sl.pick': 'Pick a section from the list first to make parallel or cross sections.',
       'sl.open': 'Open · double-click to rename', 'sl.hide': 'Hide', 'sl.show': 'Show', 'sl.del': 'Delete', 'sl.hidden': 'hidden', 'sl.holes': '{0} holes',
       'sl.rename': 'Section name', 'sl.base': 'base', 'sl.step': 'Spacing', 'sl.count': 'Count', 'sl.side': 'Side', 'sl.both': 'Both', 'sl.left': 'Left', 'sl.right': 'Right',
@@ -754,6 +754,7 @@ window.V3 = (function () {
     });
     VIEW.ui.move(['zoom', 'navigation-toggle', 'compass'], 'top-right');
     addFsButton();
+    VIEW.when(() => loadClip());
     return VIEW.when();
   }
   async function placeHoles() {
@@ -2979,10 +2980,31 @@ window.V3 = (function () {
   }
   function debounce(fn, ms) { let tm = null; return (...a) => { clearTimeout(tm); tm = setTimeout(() => fn(...a), ms); }; }
   function visibleHoles() { return HOLES.filter((h) => !F.exSt.has(h.status)); }
+  /* ---- Ажлын талбайгаар хязгаарлах: гадна талыг бараан маскаар бүрхэж, гадна цооногийг 3D-ээс нууна (жагсаалтад үлдэнэ) ---- */
+  const CLIP = { ring: null, layer: null, on: store.get('clip', true) !== false };
+  const inRingLL = (R0, x, y) => { let c = false; for (let i = 0, j = R0.length - 1; i < R0.length; j = i++) { const [xi, yi] = R0[i], [xj, yj] = R0[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+  const clipOut = () => (CLIP.on && CLIP.ring ? HOLES.filter((h) => h.lon != null && !inRingLL(CLIP.ring, h.lon, h.lat)).map((h) => h.hole) : []);
+  // Хязгаар: хэрэглэгчийн зурсан тэгш өнцөгт (2026-12-05; лицензийн хүрээ + баруун тийш ~1.5 км) — [баруун, өмнөд, зүүн, хойд] (WGS84)
+  const CLIP_BOX = [105.3320, 43.5891, 105.4814, 43.6583];
+  function loadClip() {
+    if (!VIEW || CLIP.layer || window.V3_FIXTURE) return;
+    const [bx0, by0, bx1, by1] = CLIP_BOX;
+    CLIP.ring = [[bx0, by0], [bx1, by0], [bx1, by1], [bx0, by1], [bx0, by0]];   // цагийн зүүний эсрэг = нүх
+    const m = 0.8, outer = [[bx0 - m, by0 - m], [bx0 - m, by1 + m], [bx1 + m, by1 + m], [bx1 + m, by0 - m], [bx0 - m, by0 - m]];   // цагийн зүүний дагуу = гадна хүрээ
+    CLIP.layer = new ESRI.GraphicsLayer({ elevationInfo: { mode: 'on-the-ground' }, listMode: 'hide' });
+    CLIP.layer.add(new ESRI.Graphic({ geometry: new ESRI.Polygon({ rings: [outer, CLIP.ring], spatialReference: { wkid: 4326 } }), symbol: { type: 'simple-fill', color: [12, 33, 49, 1], outline: { color: [255, 255, 255, 0.55], width: 1 } } }));
+    CLIP.layer.visible = CLIP.on;
+    MAP.add(CLIP.layer);
+    // Маск үргэлж хамгийн дээр байна (газарт наалттай давхаргуудыг бүрхэнэ)
+    MAP.layers.on('change', () => { const i = MAP.layers.indexOf(CLIP.layer); if (i >= 0 && i !== MAP.layers.length - 1) MAP.reorder(CLIP.layer, MAP.layers.length - 1); });
+    const row = $('clipRow'); if (row) row.hidden = false;
+    applyFilter();
+  }
+  function setClip(on) { CLIP.on = !!on; store.set('clip', CLIP.on); if (CLIP.layer) CLIP.layer.visible = CLIP.on; applyFilter(); }
   function applyFilter() {
     if (!L_COLLAR) return;
     const sts = ST_ORDER.filter((k) => !F.exSt.has(k));
-    const cx = cutHoles(), w = (sts.length ? "status IN ('" + sts.join("','") + "')" : '1=0') + (cx.length ? " AND hole NOT IN ('" + cx.map((h) => String(h).replace(/'/g, "''")).join("','") + "')" : '');
+    const cx = [...new Set(cutHoles().concat(clipOut()))], w = (sts.length ? "status IN ('" + sts.join("','") + "')" : '1=0') + (cx.length ? " AND hole NOT IN ('" + cx.map((h) => String(h).replace(/'/g, "''")).join("','") + "')" : '');
     L_COLLAR.definitionExpression = w;
     L_TRACE.definitionExpression = w + ($('lyPlan').checked ? '' : " AND kind <> 'plan'");
     if (L_FRAC) { L_FRAC.definitionExpression = w; L_FRAC.visible = !!($('lyFrac') && $('lyFrac').checked); }
@@ -2995,7 +3017,7 @@ window.V3 = (function () {
   }
   // Бүх цооногийг багтаасан камер: төвөөс өнцгөөр, хүрээний өргөн ба гүнээр зай тооцно
   function frameAll(tilt) {
-    const vh = visibleHoles().filter((h) => h.lon != null); if (!vh.length || !VIEW) return;
+    const out = new Set(clipOut()), vh0 = visibleHoles().filter((h) => h.lon != null), vh = vh0.some((h) => !out.has(h.hole)) ? vh0.filter((h) => !out.has(h.hole)) : vh0; if (!vh.length || !VIEW) return;
     const xs = vh.map((h) => h.lon), ys = vh.map((h) => h.lat);
     const cLon = (Math.min(...xs) + Math.max(...xs)) / 2, cLat = (Math.min(...ys) + Math.max(...ys)) / 2, kx = 111320 * Math.cos(cLat * Math.PI / 180);
     const W = Math.max((Math.max(...xs) - Math.min(...xs)) * kx, (Math.max(...ys) - Math.min(...ys)) * 111320, 600);
@@ -3259,6 +3281,7 @@ window.V3 = (function () {
       d.addEventListener('toggle', () => store.set('open_' + d.dataset.k, d.open));
     });
     $('lyPlan').addEventListener('change', applyFilter);
+    if ($('lyClip')) { $('lyClip').checked = CLIP.on; $('lyClip').addEventListener('change', (e) => setClip(e.target.checked)); }
     if ($('lyFrac')) { $('lyFrac').checked = store.get('frac', true) !== false; $('lyFrac').addEventListener('change', (e) => { store.set('frac', e.target.checked); applyFilter(); }); }
     const savedLy = store.get('ly', null);
     if (savedLy && typeof savedLy === 'object') CONFIG.overlays.forEach((o) => { if (savedLy[o.id] != null && $(o.chk)) $(o.chk).checked = !!savedLy[o.id]; });
