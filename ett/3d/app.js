@@ -18,7 +18,7 @@ window.V3 = (function () {
       { id: 'gt', url: SVC + 'GT_planned/FeatureServer/0', fields: 'Label,Planned_Depth,Completed_Depth,GT_status,Elevation' }
     ],
     overlays: [
-      { id: 'area', url: SVC + 'Project_area/FeatureServer/0', color: [242, 209, 107], width: 2.5, chk: 'lyArea' },
+      { id: 'area', url: SVC + 'Project_area/FeatureServer/0', color: [242, 209, 107], width: 2.5, chk: 'lyArea', where: "Type IS NULL OR Type <> 'SEC LINES'" },   // давхаргад «SEC LINES» шугамууд нэмэгдсэн — зөвхөн хүрээг харуулна
       { id: 'lic', url: SVC + 'License/FeatureServer/0', color: [255, 255, 255], width: 1.8, chk: 'lyLic' },
       { id: 'fault', url: SVC + 'Faults/FeatureServer/0', color: [255, 90, 90], width: 2, chk: 'lyFault' },
       { id: 'outcrop', url: SVC + 'Outcrop/FeatureServer/0', color: [196, 106, 26], width: 1.6, chk: 'lyOutcrop', popup: true }
@@ -743,7 +743,7 @@ window.V3 = (function () {
       if (o.popup) { mountOutcrop(o); return; }
       if (window.V3_FIXTURE) return;
       const st = ovlStyle(o.id);
-      const ly = new FeatureLayer({ url: o.url, outFields: [], popupEnabled: false, renderer: { type: 'simple', symbol: o.id === 'fault' ? ovlLineSym(st) : ovlFillSym(st) }, visible: layerChecked(o) });
+      const ly = new FeatureLayer({ url: o.url, definitionExpression: o.where || null, outFields: [], popupEnabled: false, renderer: { type: 'simple', symbol: o.id === 'fault' ? ovlLineSym(st) : ovlFillSym(st) }, visible: layerChecked(o) });
       OVL[o.id] = ly; MAP.add(ly);
       ly.when(() => { if (ly.geometryType) ly.renderer = ovlRenderer(o.id, ly.geometryType); }).catch((e) => failOverlay(o, e));
     });
