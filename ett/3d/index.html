@@ -331,6 +331,26 @@ body{display:flex;flex-direction:column;overflow:hidden}
 .v3 input.tg:checked::after{left:15px}
 .v3 input.tg:focus-visible{outline:2px solid #2e7d32;outline-offset:2px}
 .v3 .sbtns{display:flex;gap:4px}
+.v3 .stabs{grid-template-columns:repeat(4,minmax(0,1fr)) 30px}
+.v3 .stabs .stog{display:flex;align-items:center;justify-content:center;border-left:1px solid var(--line);padding:0;color:var(--ink-3)}
+.v3 .stabs .stog svg{width:16px;height:16px;transition:transform .15s}
+.v3.side-min .tpane{display:none!important}
+@media (min-width:901px){
+  .v3.side-min{grid-template-columns:46px minmax(0,1fr)}
+  .v3.side-min .side{background:#f4f6f8}
+  .v3.side-min .stabs{grid-template-columns:1fr;border-bottom:0}
+  .v3.side-min .stabs .stog{order:-1;border-left:0;border-bottom:1px solid var(--line);height:36px}
+  .v3.side-min .stabs .stog svg{transform:rotate(180deg)}
+  .v3.side-min .stabs [role=tab]{padding:11px 0}
+  .v3.side-min .stabs [role=tab] span{display:none}
+  .v3.side-min .stabs [role=tab][aria-selected=true]{box-shadow:inset 3px 0 0 #2e7d32}
+  .v3.side-min .stabs em{top:4px;left:calc(50% + 4px)}
+}
+@media (max-width:900px){.v3 .stabs .stog svg{transform:rotate(-90deg)}.v3.side-min .stabs .stog svg{transform:rotate(90deg)}}
+.v3 .fsbtn{display:flex;align-items:center;justify-content:center;cursor:pointer}
+.v3 .fsbtn svg{width:16px;height:16px}
+.v3 .scene:fullscreen{width:100%;height:100%}
+.v3 .scene.fs-fake{position:fixed;inset:0;z-index:2000}
 .v3 .side input[type=search]{background:#fff;color:#1b2a36}
 .v3 .tpane .rng>span{white-space:nowrap}
 .v3 .lyr>label{flex:1 1 auto;min-width:0;cursor:pointer}
@@ -368,6 +388,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
       <button type="button" role="tab" id="tab-holes" data-tab="holes" aria-controls="pane-holes" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></svg><span data-i18n="tab.holes">Цооног</span><em id="tbHoles" hidden></em></button>
       <button type="button" role="tab" id="tab-geo" data-tab="geo" aria-controls="pane-geo" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 3 8.5l9 4.5 9-4.5L12 4z"/><path d="m3 12.5 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg><span data-i18n="tab.geo">Геологи</span></button>
       <button type="button" role="tab" id="tab-sec" data-tab="sec" aria-controls="pane-sec" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M3 6v13h18V6"/><path d="M3 11c4 2 8-2 12 0s4 1 6 0"/><path d="M3 15c4 2 8-2 12 0s4 1 6 0"/></svg><span data-i18n="tab.sec">Зүсэлт</span><em id="tbSecs" hidden></em></button>
+      <button type="button" class="stog" id="sideTog" aria-expanded="true" aria-controls="pane-map pane-holes pane-geo pane-sec" aria-label="Самбарыг хураах" title="Самбарыг хураах"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></svg></button>
     </div>
     <div class="tpane" id="pane-map" data-pane="map" role="tabpanel" aria-labelledby="tab-map">
       <div class="sec">
@@ -482,7 +503,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
 
 <script src="../shared/tools.js?v=20261202c"></script>
 <script src="../shared/ett.js?v=20261202c"></script>
-<script src="app.js?v=20261205e"></script>
+<script src="app.js?v=20261205f"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: '3d', base: '../' }); V3.boot();</script>
 </body>
