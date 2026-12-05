@@ -99,6 +99,26 @@ body:not(.is-admin) .adm{display:none !important}
 .mOlder{width:100%;margin:0 0 8px;padding:5px 8px;border:1px solid #cfd8e0;border-radius:8px;background:#fff;color:var(--ink);font-size:12.5px;color-scheme:light}
 .mOlder.on{border-color:var(--navy-800);box-shadow:inset 0 0 0 1px var(--navy-800)}
 .dates input{background:#fff;color:var(--ink);color-scheme:light}
+/* Өдөр тутмын бүртгэл (dashboard маягаар) */
+.dyh button small{font-weight:500;color:#8a96a1;margin-left:5px}
+.dyh button[aria-pressed="true"] small{color:#c9dbe8}
+.dyh button.z:not([aria-pressed="true"]){opacity:.55}
+.rtools input[type=search]{background:#fff;color:var(--ink);color-scheme:light}
+.dyg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.dyc{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 8px;min-width:0}
+.dyc svg{flex:none;display:block}
+.dyc b{display:block;font:700 13px/1.25 var(--font);color:var(--ink)}
+.dyc span{display:block;font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.lgb{border:0;background:none;padding:2px 0;cursor:pointer;font:inherit}
+.lgb[aria-pressed="false"]{opacity:.38}.lgb[aria-pressed="false"] span{text-decoration:line-through}
+.dyb:focus{outline:none}.dyb:focus-visible rect:last-child{stroke:#0c2839;stroke-width:1.5}
+.dtbl tr.hl td{background:#fff6d6!important}
+.dyday{font-size:12.5px;color:var(--ink-2);display:flex;gap:10px;align-items:center}
+.dyday:not(:empty){margin:-2px 0 8px}
+.dsum tbody tr{cursor:pointer}.dsum tbody tr:hover td{background:#eef4f8}
+.dsum tr.sel td{background:#e8f2e8!important}.dsum tr.sel td:first-child{box-shadow:inset 3px 0 0 #2e7d32}
+.dsum tfoot td{font-weight:700;border-top:2px solid var(--line);background:#fafbfc;position:sticky;bottom:0}
+#dayTbl{max-height:min(460px,max(320px,calc(100vh - 380px)))}
 @media (max-width:1180px){.row-c{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:1100px){.splist{grid-template-columns:minmax(0,1fr)}.tdet{position:static;max-height:none}}
 @media (max-width:700px){.htbl .opt,.dtbl .opt{display:none}.tbars{grid-template-columns:110px minmax(0,1fr) 78px}.fmts.f3{grid-template-columns:minmax(0,1fr)}}
@@ -201,11 +221,30 @@ body:not(.is-admin) .adm{display:none !important}
     <!-- 3. Өдөр тутмын бүртгэл -->
     <section class="panel" id="p-days" role="tabpanel" aria-labelledby="t-days">
       <div class="card">
+        <div class="hd"><h2><span data-i18n="dy.holes">Цооног</span> <small data-i18n="dy.holesHint">сонгоход доорх бүх хэсэг шүүгдэнэ</small></h2></div>
+        <div class="presets dyh" id="dyHoles"></div>
+      </div>
+      <div class="card mt">
+        <div class="hd"><h2><span id="dyProgT"></span> <small data-i18n="dy.progSub">хийсэн / захиалсан · бүх хугацаа</small></h2></div>
+        <div class="dyg" id="dyGauges"></div>
+      </div>
+      <div class="card mt">
+        <div class="hd"><h2><span data-i18n="dy.chart">Өдөр бүр, шинжилгээгээр</span> <small id="dyChartSub"></small></h2></div>
+        <p class="hint2" data-i18n="dy.chartHint">баганад дарвал тэр өдрийн мөр тодорно · тайлбар дээр дарвал шинжилгээг нууна</p>
+        <div class="lgw" id="dyLegend"></div>
+        <div class="chart mt8" id="dyChart"></div>
+      </div>
+      <div class="card mt">
         <div class="hd">
           <h2><span data-i18n="tab.days">Өдөр тутмын бүртгэл</span> <small id="daySub"></small></h2>
           <div class="rtools"><input type="search" id="daySearch" data-i18n-ph="d.search" placeholder="Огноо, цооног, хүн, тэмдэглэлээр хайх" aria-label="Хайх"></div>
         </div>
+        <div class="dyday" id="dyDay"></div>
         <div class="tblwrap" id="dayTbl"></div>
+      </div>
+      <div class="card mt">
+        <div class="hd"><h2><span data-i18n="dy.sum">Цооног бүрээр нийт</span> <small data-i18n="dy.sumSub">сонгосон хугацаанд · мөр дээр дарвал тэр цооногийг сонгоно</small></h2></div>
+        <div class="tblwrap" id="dySum"></div>
       </div>
     </section>
 
@@ -246,7 +285,7 @@ body:not(.is-admin) .adm{display:none !important}
 
 <script src="../shared/tools.js?v=20261203a"></script>
 <script src="../shared/ett.js?v=20261203a"></script>
-<script src="app.js?v=20261206a"></script>
+<script src="app.js?v=20261206b"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'lab-progress', base: '../' }); LP.boot();</script>
 </body>
