@@ -44,6 +44,7 @@
   const FAM_C = { prep: '#8a5cd1', phys: '#2a7fd4', str: '#e07b24', dur: '#1f9e74' };
   const famOf = (k) => TESTS.find((x) => x.k === k).fam;
   const DONE_C = '#2e9e5b', PART_C = '#9fd4b4', OVER_C = '#dc3c3d';
+  const CU_FILL = '#e4e8ec', CU_EDGE = '#7d8a96';   // нөхөж оруулсан (catch-up) багана
 
   /* ---------------- Хэл ---------------- */
   const I18N = {
@@ -59,7 +60,7 @@
       'ts.prep': 'Бэлтгэл', 'ts.mc': 'Чийг', 'ts.dens': 'Нягт', 'ts.sg': 'SG', 'ts.bts': 'BTS', 'ts.ucs': 'UCS', 'ts.tri': 'Гурван т.', 'ts.dsh': 'Зүсэлт', 'ts.slk': 'Slake', 'ts.msn': 'Ч. мэдрэг',
       'fam.prep': 'Дээж бэлтгэл', 'fam.phys': 'Физик шинж (чийг, нягт, SG)', 'fam.str': 'Бат бэх (BTS, UCS, гурван т., зүсэлт)', 'fam.dur': 'Тэсвэр (Slake, чийгэнд мэдрэг)',
       'u.n': 'ш', 'u.d': 'хоног', 'u.w': '7 хоног',
-      'k.total': 'Хийсэн шинжилгээ', 'k.totalSub': '{0} бүртгэл · {1} өдөр', 'k.week': 'Сүүлийн 7 хоногт', 'k.weekSub': 'өмнөх 7 хоногт {0}',
+      'k.total': 'Хийсэн шинжилгээ', 'k.totalSub': '{0} бүртгэл · {1} өдөр', 'k.week': 'Сүүлийн 7 хоногт', 'k.weekSub': 'өмнөх 7 хоногт {0}', 'k.cuNote': 'нөхөж оруулсан {0} тооцоогүй', 'c.cu': 'Нөхөж оруулсан (өмнө хийсэн)', 'c.cuTip': 'Өмнө хийсэн шинжилгээг энэ өдөр нөхөж оруулсан — хурд, сүүлийн 7 хоногт тооцохгүй',
       'k.prog': 'Ажлын захиалга', 'k.progSub': '{0} / {1} шинжилгээ хийгдсэн', 'k.left': 'Үлдсэн', 'k.leftSub': 'хамгийн их: {0}',
       'k.last': 'Сүүлийн бүртгэл', 'k.lastSub': '{0} · {1}',
       'c.prog': 'Ажлын захиалгын гүйцэтгэл', 'c.progSub': 'хийсэн / захиалсан · үлдсэн · сүүлийн 4 долоо хоногийн хурдаар дуусах огноо',
@@ -103,7 +104,7 @@
       'ts.prep': 'Prep', 'ts.mc': 'Moist', 'ts.dens': 'Density', 'ts.sg': 'SG', 'ts.bts': 'BTS', 'ts.ucs': 'UCS', 'ts.tri': 'Triaxial', 'ts.dsh': 'Shear', 'ts.slk': 'Slake', 'ts.msn': 'Moist sens',
       'fam.prep': 'Sample prep', 'fam.phys': 'Physical (moisture, density, SG)', 'fam.str': 'Strength (BTS, UCS, triaxial, shear)', 'fam.dur': 'Durability (slake, moisture sens.)',
       'u.n': '', 'u.d': 'days', 'u.w': 'week',
-      'k.total': 'Tests done', 'k.totalSub': '{0} entries · {1} days', 'k.week': 'Last 7 days', 'k.weekSub': 'previous 7 days {0}',
+      'k.total': 'Tests done', 'k.totalSub': '{0} entries · {1} days', 'k.week': 'Last 7 days', 'k.weekSub': 'previous 7 days {0}', 'k.cuNote': '{0} catch-up not counted', 'c.cu': 'Catch-up (done earlier)', 'c.cuTip': 'Tests done earlier, entered on this day — not counted in pace or last 7 days',
       'k.prog': 'Work order', 'k.progSub': '{0} / {1} tests done', 'k.left': 'Remaining', 'k.leftSub': 'most: {0}',
       'k.last': 'Latest entry', 'k.lastSub': '{0} · {1}',
       'c.prog': 'Work order progress', 'c.progSub': 'done / ordered · remaining · finish date at the last 4 weeks’ pace',
@@ -226,6 +227,8 @@
 
   /* ---------------- Өгөгдөл ---------------- */
   // Ажлын захиалга: дээж бүрт тухайн шинжилгээний талбар хоосон биш бол захиалсан гэж тооцно
+  // Нөхөж оруулсан (catch-up) мөр: өмнө хийсэн үр дүнг оруулсан өдрийн огноогоор бүртгэсэн — нийт дүнд орно, хурд/7 хоног/графикт тусад нь
+  const isCatchUp = (note) => /нөхөж|catch[\s-]?up/i.test(note || '');
   const ordered = (v) => v != null && String(v).trim() !== '' && String(v).trim() !== '0';
   function ingest(drRows, woRows) {
     PLAN = new Map(); SAMPLES = new Map();
@@ -240,14 +243,14 @@
       let date = a.Testing_Date; if (typeof date === 'number') date = ubDate(date); date = date ? String(date).slice(0, 10) : null;
       const c = {}; TESTS.forEach((x) => { const v = num(a[x.dr]); c[x.k] = v != null && v > 0 ? v : 0; });
       const note = String(a['Note__Нэмэлт_тэмдэглэгээ_'] || a.Note || '').trim();
-      return { oid: a.FID != null ? a.FID : a.OBJECTID, date, hole: normHole(a.DRILLHOLE_ID) || '?', name: String(a.Name || '').trim(), c, n: sumT(c), note };
+      return { oid: a.FID != null ? a.FID : a.OBJECTID, date, hole: normHole(a.DRILLHOLE_ID) || '?', name: String(a.Name || '').trim(), c, n: sumT(c), note, cu: isCatchUp(note) };
     }).filter((r) => r.date).sort((a, b) => a.date.localeCompare(b.date) || a.oid - b.oid);
     // давхардал: ижил огноо, цооног, тоо
     const seen = new Map();
     ROWS.forEach((r) => { const k = r.date + '|' + r.hole + '|' + TK.map((x) => r.c[x]).join(','); r.dup = seen.has(k) && r.n > 0 ? seen.get(k) : null; if (!seen.has(k)) seen.set(k, r); });
     // Цооног бүрийн нийт хийсэн (бүх хугацаа)
     DONE = new Map(); LASTD = new Map();
-    ROWS.forEach((r) => { if (!DONE.has(r.hole)) DONE.set(r.hole, zero()); const d = DONE.get(r.hole); TK.forEach((k) => { d[k] += r.c[k]; if (r.c[k]) { const lk = r.hole + '|' + k; if (!LASTD.has(lk) || LASTD.get(lk) < r.date) LASTD.set(lk, r.date); } }); });
+    ROWS.forEach((r) => { if (!DONE.has(r.hole)) DONE.set(r.hole, zero()); const d = DONE.get(r.hole); TK.forEach((k) => { d[k] += r.c[k]; if (r.c[k] && !r.cu) { const lk = r.hole + '|' + k; if (!LASTD.has(lk) || LASTD.get(lk) < r.date) LASTD.set(lk, r.date); } }); });
     HOLES = uniq([...PLAN.keys(), ...DONE.keys()]).sort((a, b) => TYPES.indexOf(typeOf(a)) - TYPES.indexOf(typeOf(b)) || a.localeCompare(b));
     DATA_MIN = ROWS.length ? ROWS[0].date : null; DATA_MAX = ROWS.length ? ROWS[ROWS.length - 1].date : null;
     const today = ubDate(Date.now()); if (!DATA_MAX || DATA_MAX < today) DATA_MAX = today;
@@ -287,7 +290,7 @@
     return TESTS.map((x) => {
       let plan = 0, done = 0, doneP = 0, over = 0, last = null, recent = 0;
       holes.forEach((h) => { const p = PLAN.get(h), d = DONE.get(h); const pv = p ? p[x.k] : 0, dv = d ? d[x.k] : 0; if (pv) { plan += pv; done += Math.min(dv, pv); doneP += dv; if (dv > pv) over += dv - pv; } const l = LASTD.get(h + '|' + x.k); if (l && (!last || l > last)) last = l; });
-      ROWS.forEach((r) => { if (hs.has(r.hole) && !r.dup && r.date >= p0 && r.date <= end && PLAN.has(r.hole)) recent += r.c[x.k]; });
+      ROWS.forEach((r) => { if (hs.has(r.hole) && !r.dup && !r.cu && r.date >= p0 && r.date <= end && PLAN.has(r.hole)) recent += r.c[x.k]; });
       const left = Math.max(0, plan - done), perWeek = recent / (CONFIG.paceDays / 7);
       const eta = left > 0 && perWeek > 0 ? addDays(end, Math.ceil(left / perWeek * 7)) : null;
       const stale = left > 0 && (!last || dayDiff(last, end) > CONFIG.staleDays);
@@ -384,10 +387,10 @@
     const W = o.W, exp = !!o.exp, H = o.H || 300, m = { l: 44, r: 12, t: exp ? 52 : 14, b: 34 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
     const bin = o.bin, keyOf = (d) => (bin === 'week' ? weekStart(d) : d);
     const a = keyOf(o.from), b = keyOf(o.to), step = bin === 'week' ? 7 : 1, n = Math.max(1, dayDiff(a, b) / step + 1);
-    const by = new Map(); rows.forEach((r) => { if (r.dup) return; const k = keyOf(r.date); if (!by.has(k)) by.set(k, { c: zero(), rows: [] }); const x = by.get(k); TK.forEach((t2) => { x.c[t2] += r.c[t2]; }); x.rows.push(r); });
+    const by = new Map(); rows.forEach((r) => { if (r.dup) return; const k = keyOf(r.date); if (!by.has(k)) by.set(k, { c: zero(), cu: zero(), rows: [] }); const x = by.get(k); TK.forEach((t2) => { x[r.cu ? 'cu' : 'c'][t2] += r.c[t2]; }); x.rows.push(r); });
     const keys = F.test ? [F.test] : TK;
     const famSum = (c) => { const o2 = {}; FAMS.forEach((f) => { o2[f] = 0; }); keys.forEach((k) => { o2[famOf(k)] += c[k]; }); return o2; };
-    const mx = Math.max(1, ...[...by.values()].map((v) => keys.reduce((s, k) => s + v.c[k], 0))), ny = nice(0, mx, 4);
+    const mx = Math.max(1, ...[...by.values()].map((v) => keys.reduce((s, k) => s + v.c[k] + v.cu[k], 0))), ny = nice(0, mx, 4);
     const x = (k) => m.l + (dayDiff(a, k) / step + 0.5) / n * pw, bw = Math.max(1.5, Math.min(26, pw / n - (n > 60 ? 1 : 3))), y = (v) => m.t + ph - v / ny.hi * ph;
     const svg = S('svg', { xmlns: NS, viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': o.title || t('c.daily') });
     if (exp) head(svg, W, H, o);
@@ -395,15 +398,17 @@
     let mo = a.slice(0, 7) + '-01'; if (mo < a) mo = nextMonth(mo); let lastX = -1e9;
     for (let g = 0; g < 40 && mo <= b; g++, mo = nextMonth(mo)) { const xx = x(mo); if (xx - lastX > 44) { tx(svg, xx, H - 12, LANG === 'en' ? MONTHS_EN[+mo.slice(5, 7) - 1] : mo.slice(0, 7), { 'font-size': 10.5 }); lastX = xx; } S('line', { x1: xx, x2: xx, y1: m.t + ph, y2: m.t + ph + 5, stroke: '#c2c2c2' }, svg); }
     [...by.entries()].forEach(([k, v]) => {
-      const fs = famSum(v.c), tot = FAMS.reduce((s, f) => s + fs[f], 0); if (!tot) return;
+      const fs = famSum(v.c), tot = FAMS.reduce((s, f) => s + fs[f], 0), cuN = keys.reduce((s, kk) => s + v.cu[kk], 0); if (!tot && !cuN) return;
       const g = S('g', { tabindex: exp ? null : 0 }, svg); let acc = 0;
       FAMS.forEach((f) => { if (!fs[f]) return; const y0 = y(acc + fs[f]), y1 = y(acc); S('rect', { x: x(k) - bw / 2, y: y0, width: bw, height: Math.max(0.8, y1 - y0 - (acc ? 1 : 0)), fill: FAM_C[f] }, g); acc += fs[f]; });
+      if (cuN) { const y0 = y(acc + cuN), y1 = y(acc), hh = Math.max(0.8, y1 - y0 - (acc ? 1 : 0)); S('rect', { x: x(k) - bw / 2 + 0.5, y: y0 + 0.5, width: Math.max(0.5, bw - 1), height: Math.max(0.5, hh - 1), fill: CU_FILL, stroke: CU_EDGE, 'stroke-width': 1, 'stroke-dasharray': '3 2' }, g); }
       if (!exp) {
         S('rect', { x: x(k) - Math.max(bw, 6) / 2, y: m.t, width: Math.max(bw, 6), height: ph, fill: 'transparent' }, g);
-        bindTip(g, (T) => { tipHead(T, (bin === 'week' ? fmtDate(k) + ' – ' + fmtDate(addDays(k, 6)) : fmtDate(k)) + ' · ' + fmtI(tot)); keys.forEach((tk) => { if (v.c[tk]) tipRow(T, FAM_C[famOf(tk)], fmtI(v.c[tk]), t('t.' + tk)); }); tipSep(T); el('div', { style: 'font-size:11.5px' }, T, uniq(v.rows.map((r) => r.hole)).join(', ')); });
+        bindTip(g, (T) => { tipHead(T, (bin === 'week' ? fmtDate(k) + ' – ' + fmtDate(addDays(k, 6)) : fmtDate(k)) + ' · ' + fmtI(tot + cuN)); keys.forEach((tk) => { if (v.c[tk]) tipRow(T, FAM_C[famOf(tk)], fmtI(v.c[tk]), t('t.' + tk)); }); if (cuN) { tipSep(T); keys.forEach((tk) => { if (v.cu[tk]) tipRow(T, CU_FILL, fmtI(v.cu[tk]), t('t.' + tk) + ' · ' + t('c.cu')); }); el('div', { style: 'font-size:11.5px;max-width:240px' }, T, t('c.cuTip')); } tipSep(T); el('div', { style: 'font-size:11.5px' }, T, uniq(v.rows.map((r) => r.hole)).join(', ')); });
       }
     });
-    if (exp) { let lx = m.l; FAMS.forEach((f) => { S('rect', { x: lx, y: 34, width: 11, height: 11, rx: 2, fill: FAM_C[f] }, svg); const l = t('fam.' + f).split(' (')[0]; tx(svg, lx + 15, 44, l, { fill: '#191919' }); lx += 30 + l.length * 6.6; }); }
+    if (exp) { let lx = m.l; FAMS.forEach((f) => { S('rect', { x: lx, y: 34, width: 11, height: 11, rx: 2, fill: FAM_C[f] }, svg); const l = t('fam.' + f).split(' (')[0]; tx(svg, lx + 15, 44, l, { fill: '#191919' }); lx += 30 + l.length * 6.6; });
+      if (rows.some((r) => r.cu && !r.dup)) { S('rect', { x: lx + 0.5, y: 34.5, width: 10, height: 10, rx: 2, fill: CU_FILL, stroke: CU_EDGE, 'stroke-dasharray': '3 2' }, svg); tx(svg, lx + 15, 44, t('c.cu'), { fill: '#191919' }); } }
     return svg;
   }
   // Тайланд: шинжилгээ бүрийн гүйцэтгэлийн хэвтээ багана
@@ -433,12 +438,13 @@
     const box = $('kpis'); box.innerHTML = '';
     const P = progress(FHOLES), rows = FROWS.filter((r) => !r.dup);
     const keys = F.test ? [F.test] : TK, sumK = (rs) => rs.reduce((a, r) => a + keys.reduce((s, k) => s + r.c[k], 0), 0);
-    const end = ubDate(Date.now()), w1 = sumK(ROWS.filter((r) => !r.dup && FHOLES.includes(r.hole) && r.date > addDays(end, -7))), w0 = sumK(ROWS.filter((r) => !r.dup && FHOLES.includes(r.hole) && r.date > addDays(end, -14) && r.date <= addDays(end, -7)));
+    const end = ubDate(Date.now()), w1 = sumK(ROWS.filter((r) => !r.dup && !r.cu && FHOLES.includes(r.hole) && r.date > addDays(end, -7))), w0 = sumK(ROWS.filter((r) => !r.dup && !r.cu && FHOLES.includes(r.hole) && r.date > addDays(end, -14) && r.date <= addDays(end, -7)));
+    const wcu = sumK(ROWS.filter((r) => !r.dup && r.cu && FHOLES.includes(r.hole) && r.date > addDays(end, -7)));
     const pl = P.filter((p) => keys.includes(p.k)).reduce((a, p) => a + p.plan, 0), dn = P.filter((p) => keys.includes(p.k)).reduce((a, p) => a + p.done, 0);
     const lr = FROWS[FROWS.length - 1];
     kpi(box, t('k.total') + (F.test ? ' · ' + t('ts.' + F.test) : ''), fmtI(sumK(rows)), '', [t('k.totalSub', fmtI(rows.length), fmtI(uniq(rows.map((r) => r.date)).length))]);
     const wl = el('span'); const d = w1 - w0; if (w0 || w1) { const s = el('span', { class: d >= 0 ? 'up' : 'dn' }, wl, (d >= 0 ? '▲ ' : '▼ ') + fmtI(Math.abs(d))); s.setAttribute('aria-label', d >= 0 ? '+' : '−'); wl.appendChild(document.createTextNode(' · ' + t('k.weekSub', fmtI(w0)))); }
-    kpi(box, t('k.week'), fmtI(w1), '', [wl]);
+    kpi(box, t('k.week'), fmtI(w1), '', wcu ? [wl, t('k.cuNote', fmtI(wcu))] : [wl]);
     kpi(box, t('k.prog'), pctF(dn, pl), '', [t('k.progSub', fmtI(dn), fmtI(pl))], 'hero');
     const big = P.filter((p) => keys.includes(p.k)).sort((a, b) => b.left - a.left)[0];
     kpi(box, t('k.left'), fmtI(pl - dn), '', big && big.left ? [t('k.leftSub', t('t.' + big.k) + ' ' + fmtI(big.left))] : []);
@@ -472,6 +478,7 @@
     const lg = $('famLegend'); lg.innerHTML = '';
     const keys = F.test ? [F.test] : TK, fams = uniq(keys.map(famOf));
     fams.forEach((f) => { const s = el('span', { class: 'lgs' }, lg); el('i', { style: 'background:' + FAM_C[f] }, s); el('span', null, s, F.test ? t('t.' + F.test) : t('fam.' + f)); });
+    if (rows.some((r) => r.cu && keys.some((k) => r.c[k]))) { const s = el('span', { class: 'lgs', title: t('c.cuTip') }, lg); el('i', { class: 'cu' }, s); el('span', null, s, t('c.cu')); }
     const bin = binOf(F.from, F.to);
     document.querySelectorAll('#binSeg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.b === bin)));
     $('dailySub').textContent = fmtDate(F.from) + ' – ' + fmtDate(F.to);
