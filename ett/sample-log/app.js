@@ -20,7 +20,7 @@
       { id: 'gt', url: SVC + 'GT_planned/FeatureServer/0', fields: 'Label,Planned_Depth,Completed_Depth,GT_status,Elevation' }
     ],
     overlays: [
-      { id: 'area', url: SVC + 'Project_area/FeatureServer/0', color: [242, 209, 107], width: 2, style: 'solid' },
+      { id: 'area', url: SVC + 'Project_area/FeatureServer/0', color: [242, 209, 107], width: 2, style: 'solid', where: "Type IS NULL OR Type <> 'SEC LINES'" },   // «SEC LINES» шугамуудыг харуулахгүй
       { id: 'lic', url: SVC + 'License/FeatureServer/0', color: [255, 255, 255], width: 1.6, style: 'dash' },
       { id: 'fault', url: SVC + 'Faults/FeatureServer/0', color: [255, 90, 90], width: 1.4, style: 'short-dash' }
     ],
@@ -712,7 +712,7 @@
   // Талбай, лиценз, хагарлын давхаргыг нэг удаа татаж, том ба жижиг газрын зурагт хуваалцана
   function overlayData() {
     if (!MAP.ovP) MAP.ovP = Promise.all(CONFIG.overlays.map(async (o) => {
-      try { const d = await API.get(o.url + '/query', { f: 'geojson', where: '1=1', outFields: 'FID', returnGeometry: true, outSR: 4326 }); return d && d.features && d.features.length ? { o, d } : null; } catch (e) { return null; }
+      try { const d = await API.get(o.url + '/query', { f: 'geojson', where: o.where || '1=1', outFields: 'FID', returnGeometry: true, outSR: 4326 }); return d && d.features && d.features.length ? { o, d } : null; } catch (e) { return null; }
     })).then((a) => a.filter(Boolean));
     return MAP.ovP;
   }
