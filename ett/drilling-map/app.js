@@ -16,7 +16,7 @@ window.DM = (function () {
       { id: 'gt', url: SVC + 'GT_planned/FeatureServer/0', fields: 'Label,Planned_Depth,Completed_Depth,GT_status,Elevation' }
     ],
     overlays: [
-      { id: 'area', url: SVC + 'Project_area/FeatureServer/0', color: [242, 209, 107], width: 2, style: 'solid' },
+      { id: 'area', url: SVC + 'Project_area/FeatureServer/0', color: [242, 209, 107], width: 2, style: 'solid', where: "Type IS NULL OR Type <> 'SEC LINES'" },   // «SEC LINES» шугамуудыг харуулахгүй
       { id: 'fault', url: SVC + 'Faults/FeatureServer/0', color: [255, 90, 90], width: 1.4, style: 'short-dash' },
       { id: 'lic', url: SVC + 'License/FeatureServer/0', color: [27, 108, 168], width: 2.2, style: 'solid', fill: 0.1, label: true },
       { id: 'outcrop', url: SVC + 'Outcrop/FeatureServer/0', color: [29, 29, 31], width: 1.6, style: 'solid', fill: 0.55, point: true, icon: 'band', popup: true }
@@ -581,10 +581,10 @@ window.DM = (function () {
     const body = rows.map((r) => '<div><b>' + esc(r[0]) + '</b> ' + esc(r[1]) + '</div>').join('');
     return '<div class="ovpop"><strong>' + esc(title) + '</strong>' + body + '</div>';
   }
-  async function queryGeo(url) {
+  async function queryGeo(url, where) {
     let off = 0, all = [];
     for (let i = 0; i < 40; i++) {
-      const d = await API.get(url + '/query', { f: 'geojson', where: '1=1', outFields: '*', returnGeometry: true, outSR: 4326, resultOffset: off, resultRecordCount: 2000 });
+      const d = await API.get(url + '/query', { f: 'geojson', where: where || '1=1', outFields: '*', returnGeometry: true, outSR: 4326, resultOffset: off, resultRecordCount: 2000 });
       if (d && d.error) throw new Error(d.error.message || 'query');
       const feats = (d && d.features) || [];
       all = all.concat(feats);
@@ -622,7 +622,7 @@ window.DM = (function () {
       try {
         const meta = await API.get(o.url, { f: 'json' });
         if (meta && meta.error) throw new Error(meta.error.message || 'layer');
-        const feats = await queryGeo(o.url);
+        const feats = await queryGeo(o.url, o.where);
         if (!feats.length) return;
         MAP.gj[o.id] = feats;
         MAP.meta[o.id] = { geom: (meta && meta.geometryType) || '', fields: (meta && meta.fields) || [] };
