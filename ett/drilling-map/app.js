@@ -53,6 +53,7 @@ window.DM = (function () {
       asof: '{0} цооног · сүүлийн мэдээ {1}', updated: 'Шинэчилсэн {0}',
       peek0: 'Цооногийн жагсаалт', peek: '{0} цооног · сүүлийн мэдээ {1}',
       's.kpi': 'Товч', filters: 'Шүүлтүүр', clear: 'Цэвэрлэх',
+      'tab.sum': 'Тойм', 'tab.flt': 'Шүүлтүүр', 'tab.holes': 'Цооног', 'tab.map': 'Газар', 'side.close': 'Самбарыг хураах', 'side.open': 'Самбарыг дэлгэх',
       'f.program': 'Хөтөлбөр', 'f.status': 'Төлөв', 'f.group': 'Бүлэг', 'f.date': 'Сүүлийн мэдээний огноо',
       'f.latest': 'Сүүлийн өдөр', 'f.dateHint': 'Сүүлд энэ өдөр мэдээ ирсэн цооногийг үлдээнэ. Хамгийн сүүлийн мэдээ: {0}.',
       'f.noGroup': 'Бүлэггүй', 'f.none': 'Шүүлтүүргүй', 'f.search': 'Хайлт',
@@ -97,6 +98,7 @@ window.DM = (function () {
       asof: '{0} holes · latest report {1}', updated: 'Updated {0}',
       peek0: 'Hole list', peek: '{0} holes · latest report {1}',
       's.kpi': 'Summary', filters: 'Filters', clear: 'Clear',
+      'tab.sum': 'Overview', 'tab.flt': 'Filters', 'tab.holes': 'Holes', 'tab.map': 'Map', 'side.close': 'Collapse panel', 'side.open': 'Expand panel',
       'f.program': 'Programme', 'f.status': 'Status', 'f.group': 'Group', 'f.date': 'Date of last daily report',
       'f.latest': 'Latest day', 'f.dateHint': 'Keeps holes whose latest report is this day. Latest report in the data: {0}.',
       'f.noGroup': 'No group', 'f.none': 'No filters', 'f.search': 'Search',
@@ -376,7 +378,7 @@ window.DM = (function () {
     return HOLES.filter((h) => !F.exProg.has(h.prog) && !F.exSt.has(h.status) && !F.exGroup.has(gKey(h)) && !(F.q && h.hole.indexOf(F.q) < 0 && String(h.group || '').toUpperCase().indexOf(F.q) < 0));
   }
   function chk(box, label, count, on, color, fn) {
-    const lab = el('label', { class: 'chk' }, box);
+    const lab = el('label', { class: 'chip' }, box);
     const cb = el('input', { type: 'checkbox' }, lab); cb.checked = on;
     cb.addEventListener('change', () => fn(cb.checked));
     if (color) { const i = el('i', { class: 'sw filled' }, lab); i.style.background = color; i.style.borderColor = '#fff'; }
@@ -427,6 +429,7 @@ window.DM = (function () {
     mv.appendChild(document.createTextNode(' ')); const sm = el('small', null, mv, t('u.m')); mv.appendChild(sm);
     card(t('k.active'), LAST_DATE ? fmtI(k.active) : '–', LAST_DATE ? fmtDate(LAST_DATE) : t('k.noRep'));
     $('peekTx').textContent = HOLES.length ? t('peek', fmtI(FH.length), LAST_DATE ? fmtDate(LAST_DATE) : '–') : t('peek0');
+    renderTabBadges();
   }
   function depthTxt(h) {
     const d = h.drilled != null ? fmt(h.drilled, 0) : '–';
@@ -657,6 +660,7 @@ window.DM = (function () {
     UI.basemap = id; savePref('bm', id);
     applyBasemap();
     document.querySelectorAll('#bmGrid button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.bm === id)));
+    if ($('bmName')) $('bmName').textContent = t('bm.' + id);
   }
   function renderBasemap() {
     const host = $('bmGrid'); if (!host) return;
@@ -665,9 +669,10 @@ window.DM = (function () {
     BM_ORDER.forEach((id) => {
       const b = el('button', { type: 'button', class: 'bm bm-' + id, role: 'radio', 'data-bm': id, 'aria-checked': String(id === UI.basemap) }, host);
       el('i', { 'aria-hidden': 'true' }, b);
-      el('span', null, b, t('bm.' + id));
+      el('span', null, b, t('bm.' + id)); b.title = t('bm.' + id);
       b.addEventListener('click', () => setBasemap(id));
     });
+    if ($('bmName')) $('bmName').textContent = t('bm.' + UI.basemap);
   }
   function setColorBy(mode) {
     UI.colorBy = mode === 'prog' ? 'prog' : 'status'; savePref('cb', UI.colorBy);
@@ -680,6 +685,7 @@ window.DM = (function () {
   function selectHole(id, fly) {
     const h = BYH.get(id); if (!h) return;
     SEL = id; scrollSel = true; writeUrl(id); showNote('');
+    if (TAB !== 'holes') setTab('holes');
     renderList(); refreshMarkers(); renderDetail(h);
     if (fly && h.lon != null && MAP.map) {
       const z = Math.max(MAP.map.getZoom(), 15);
@@ -1083,6 +1089,40 @@ window.DM = (function () {
   }
 
   /* ---------------- Удирдлага ---------------- */
+  // Зүүн самбарын табууд: Тойм / Шүүлтүүр / Цооног / Газар (сүүлд нээснийг санана)
+  const TABS = ['sum', 'flt', 'holes', 'map'];
+  let TAB = TABS.indexOf(pref('tab', 'sum')) >= 0 ? pref('tab', 'sum') : 'sum';
+  let SIDE_MIN = pref('sideMin', false) === true;
+  function setTab(k, focus) {
+    if (TABS.indexOf(k) < 0) return;
+    TAB = k; savePref('tab', k);
+    document.querySelectorAll('.stabs [role=tab]').forEach((b) => { const on = b.dataset.tab === k; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+    document.querySelectorAll('.tpane').forEach((p) => { p.hidden = p.dataset.pane !== k; });
+  }
+  function setSideMin(on) {
+    SIDE_MIN = !!on; savePref('sideMin', SIDE_MIN);
+    $('dm').classList.toggle('side-min', SIDE_MIN);
+    const b = $('sideTog'); if (b) { const s = t(SIDE_MIN ? 'side.open' : 'side.close'); b.setAttribute('aria-expanded', String(!SIDE_MIN)); b.title = s; b.setAttribute('aria-label', s); }
+    setTimeout(() => { if (MAP.map) MAP.map.invalidateSize(); }, 60);
+  }
+  function renderTabBadges() {
+    document.querySelectorAll('.stabs [role=tab]').forEach((b) => { const s = b.querySelector('span'); if (s) b.title = s.textContent; });
+    const a1 = $('tbFlt'), a2 = $('tbHoles');
+    if (a1) { const n = (F.exProg.size ? 1 : 0) + (F.exSt.size ? 1 : 0) + (F.exGroup.size ? 1 : 0) + (F.date ? 1 : 0); a1.textContent = n ? String(n) : ''; a1.hidden = !n; }
+    if (a2) { a2.textContent = HOLES.length ? fmtI(FH.length) : ''; a2.hidden = !HOLES.length; }
+  }
+  function wireTabs() {
+    const bs = Array.from(document.querySelectorAll('.stabs [role=tab]'));
+    bs.forEach((b, i) => {
+      b.addEventListener('click', () => { if (SIDE_MIN) setSideMin(false); setTab(b.dataset.tab); });
+      b.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+        e.preventDefault(); setTab(bs[(i + d + bs.length) % bs.length].dataset.tab, true);
+      });
+    });
+    $('sideTog').addEventListener('click', () => setSideMin(!SIDE_MIN));
+    setTab(TAB); setSideMin(SIDE_MIN);
+  }
   function setSheet(open) {
     $('side').classList.toggle('open', open);
     $('peek').setAttribute('aria-expanded', String(open));
@@ -1096,10 +1136,11 @@ window.DM = (function () {
     });
   }
   function wire() {
+    wireTabs();
     document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => {
       LANG = b.dataset.lang === 'en' ? 'en' : 'mn'; saveLang(LANG);
       if (window.ETT && ETT.setLang) ETT.setLang(LANG);
-      applyI18n(); segFill(); renderBasemap();
+      applyI18n(); segFill(); renderBasemap(); setSideMin(SIDE_MIN); renderTabBadges();
       if (HOLES.length) { renderFilters(); renderDateHint(); renderKpis(); renderList(); renderLegend(); renderLayerNotes(); if (SEL && BYH.has(SEL)) renderDetail(BYH.get(SEL)); }
     }));
     $('refreshBtn').addEventListener('click', () => { if (API) loadAll(true); });
