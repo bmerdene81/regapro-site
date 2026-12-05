@@ -787,7 +787,9 @@ window.V3 = (function () {
       }
     });
     const fields = [{ name: 'oid', type: 'oid' }, { name: 'hole', type: 'string' }, { name: 'status', type: 'string' }, { name: 'kind', type: 'string' }];
-    const icon = (hex) => ({ type: 'point-3d', symbolLayers: [{ type: 'icon', resource: { primitive: 'circle' }, size: 11, material: { color: hexRgb(hex) }, outline: { color: [255, 255, 255], size: 1.5 } }] });
+    // Аман хэсгийн тэмдгийг дэлгэцэнд бага зэрэг өргөнө — бүдүүвч гадарга (100% тод) цэгийг дарахгүй
+    const icon = (hex) => ({ type: 'point-3d', symbolLayers: [{ type: 'icon', resource: { primitive: 'circle' }, size: 11, material: { color: hexRgb(hex) }, outline: { color: [255, 255, 255], size: 1.5 } }],
+      verticalOffset: { screenLength: 9, maxWorldLength: 80, minWorldLength: 1 }, callout: { type: 'line', size: 1, color: [255, 255, 255, 0.85], border: { color: [8, 28, 41, 0.5] } } });
     L_COLLAR = new FeatureLayer({
       source: collars, objectIdField: 'oid', fields, geometryType: 'point', hasZ: true, spatialReference: { wkid: 4326 },
       elevationInfo: { mode: 'absolute-height' }, popupEnabled: false, outFields: ['*'],
