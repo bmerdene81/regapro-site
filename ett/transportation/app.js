@@ -29,7 +29,7 @@
   /* ---------------- Хэл ---------------- */
   const I18N = {
     mn: {
-      docTitle: 'Дээж тээвэрлэлт · RegaPro', crumb: 'ЭТТ Геотех', title: 'Дээж тээвэрлэлт',
+      docTitle: 'Дээж тээвэрлэлт · RegaPro', crumb: 'ЭТТ Геотехникийн судалгаа', title: 'Дээж тээвэрлэлт',
       asof: 'Сүүлийн тээвэрлэлт: {0} · {1} бүртгэл', updated: 'Шинэчилсэн {0}', refresh: 'Шинэчлэх', signout: 'Гарах',
       'tab.overview': 'Тойм', 'tab.trips': 'Тээвэрлэлт', 'tab.holes': 'Цооног ба дээж', 'tab.dq': 'Өгөгдлийн чанар',
       filters: 'Шүүлтүүр', clear: 'Цэвэрлэх', 'f.period': 'Хугацаа', 'f.from': 'Эхлэх', 'f.to': 'Дуусах', 'f.kind': 'Дээжийн төрөл', 'f.status': 'Төлөв',
@@ -91,14 +91,14 @@
       'rep.cVol': 'Зураг 1. Тээвэрлэсэн дээж', 'rep.cHoles': 'Зураг 2. Цооног бүрээр', 'rep.cTransit': 'Зураг 3. Замын хугацаа',
       'rep.more': '… нийт {0} мөр, бүгд Excel тайланд', 'rep.xMain': 'Тойм', 'rep.diffType': 'Зөрүүний төрөл',
       'act.title': 'ДЭЭЖ ТЭЭВЭРЛЭЛТИЙН АКТ', 'act.sub': 'Sample transportation · Chain of custody', 'act.no': 'Тээвэрлэлт №{0}', 'act.info': 'Ерөнхий мэдээлэл', 'act.cont': 'Савны жагсаалт',
-      'act.total': 'Нийт', 'act.sign': 'Хүлээлцсэн', 'act.noSig': '(гарын үсэг хавсаргаагүй)', 'act.made': 'Бэлтгэсэн: {0} · RegaPro · ЭТТ Геотех', 'act.diff': 'Зөрүү', 'act.none': 'Зөрүүгүй',
+      'act.total': 'Нийт', 'act.sign': 'Хүлээлцсэн', 'act.noSig': '(гарын үсэг хавсаргаагүй)', 'act.made': 'Бэлтгэсэн: {0} · RegaPro · ЭТТ Геотехникийн судалгаа', 'act.diff': 'Зөрүү', 'act.none': 'Зөрүүгүй',
       'act.dT': 'Илгээсэн огноо, цаг', 'act.rT': 'Хүлээн авсан огноо, цаг', 'act.holes': 'Цооног', 'act.nC': 'Савны тоо', 'act.nS': 'Дээжийн тоо (илгээсэн / хүлээн авсан)',
       'signin.h': 'Нэвтрэх шаардлагатай', 'signin.btn': 'Нэвтрэх',
       'err.lib': 'Шаардлагатай сан ачаалагдсангүй. Интернэт холболтоо шалгаад дахин ачаална уу.', 'err.load': 'Өгөгдөл ачаалж чадсангүй: {0}', 'err.signin': 'Нэвтэрч чадсангүй: {0}',
       wd: ['Ням', 'Даваа', 'Мягмар', 'Лхагва', 'Пүрэв', 'Баасан', 'Бямба'], wd2: ['Ня', 'Да', 'Мя', 'Лх', 'Пү', 'Ба', 'Бя'], prev: '‹ Өмнөх', next: 'Дараах ›'
     },
     en: {
-      docTitle: 'Sample transport · RegaPro', crumb: 'ETT Geotech', title: 'Sample transport',
+      docTitle: 'Sample transport · RegaPro', crumb: 'ETT Geotechnical Investigation', title: 'Sample transport',
       asof: 'Latest shipment: {0} · {1} records', updated: 'Updated {0}', refresh: 'Refresh', signout: 'Sign out',
       'tab.overview': 'Overview', 'tab.trips': 'Shipments', 'tab.holes': 'Holes & samples', 'tab.dq': 'Data quality',
       filters: 'Filters', clear: 'Clear', 'f.period': 'Period', 'f.from': 'From', 'f.to': 'To', 'f.kind': 'Sample type', 'f.status': 'Status',
@@ -160,7 +160,7 @@
       'rep.cVol': 'Figure 1. Samples shipped', 'rep.cHoles': 'Figure 2. By hole', 'rep.cTransit': 'Figure 3. Transit time',
       'rep.more': '… {0} rows in total, all in the Excel report', 'rep.xMain': 'Summary', 'rep.diffType': 'Discrepancy',
       'act.title': 'SAMPLE TRANSPORT FORM', 'act.sub': 'Chain of custody', 'act.no': 'Shipment No. {0}', 'act.info': 'General', 'act.cont': 'Coolers',
-      'act.total': 'Total', 'act.sign': 'Hand-over', 'act.noSig': '(no signature attached)', 'act.made': 'Prepared: {0} · RegaPro · ETT Geotech', 'act.diff': 'Discrepancies', 'act.none': 'None',
+      'act.total': 'Total', 'act.sign': 'Hand-over', 'act.noSig': '(no signature attached)', 'act.made': 'Prepared: {0} · RegaPro · ETT Geotechnical Investigation', 'act.diff': 'Discrepancies', 'act.none': 'None',
       'act.dT': 'Dispatched', 'act.rT': 'Received', 'act.holes': 'Holes', 'act.nC': 'Coolers', 'act.nS': 'Samples (dispatched / received)',
       'signin.h': 'Sign-in required', 'signin.btn': 'Sign in',
       'err.lib': 'A required library did not load. Check the connection and reload.', 'err.load': 'Could not load the data: {0}', 'err.signin': 'Sign-in failed: {0}',
