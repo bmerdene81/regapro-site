@@ -14,6 +14,8 @@
     appId: 'nZpUBgxKIR0dSIDO',
     daily: SV + 'daily_report/FeatureServer/0',
     order: SV + 'Work_order/FeatureServer/0',
+    insp: SV + 'Sample_inspection/FeatureServer/0',   // Sample_Inspection.xlsx-ийн хуулбар
+    resp: SV + 'ETT_response/FeatureServer/0',        // ЭТТ-ийн хариу (сайтаас нэмэгдэнэ)
     tzOffsetH: 8,
     refreshMin: 15,
     paceDays: 28,      // дуусах огноог тооцох хурд: сүүлийн 4 долоо хоног
@@ -54,7 +56,7 @@
       docTitle: 'Лаборатори · RegaPro', crumb: 'ЭТТ Геотехникийн судалгаа', title: 'Лаборатори',
       asof: 'Сүүлийн бүртгэл: {0} · {1} цооног · ажлын захиалга {2} дээж', updated: 'Шинэчилсэн {0}', refresh: 'Шинэчлэх', signout: 'Гарах',
       'exp.btn': 'Тайлан татах', cancel: 'Болих', filters: 'Шүүлтүүр', clear: 'Цэвэрлэх', loading: 'Өгөгдөл ачаалж байна…', noData: 'Сонгосон хугацаанд бүртгэл алга',
-      'tab.overview': 'Тойм', 'tab.holes': 'Цооногоор', 'tab.days': 'Өдөр тутмын бүртгэл', 'tab.orders': 'Захиалгын хуудас', 'tab.dq': 'Өгөгдлийн чанар',
+      'tab.overview': 'Тойм', 'tab.holes': 'Цооногоор', 'tab.days': 'Өдөр тутмын бүртгэл', 'tab.orders': 'Захиалгын хуудас', 'tab.insp': 'Дээжийн бүртгэл (ЭТТ хариу)', 'tab.dq': 'Өгөгдлийн чанар',
       'wo.k.samples': 'Дээж', 'wo.k.samplesSub': '{0} нь шинжилгээтэй', 'wo.k.tests': 'Захиалсан шинжилгээ', 'wo.k.testsSub': 'дээжинд дунджаар {0}',
       'wo.k.done': 'Хийгдсэн (хуудсаар)', 'wo.k.doneSub': '{0} / {1} · үлдсэн {2}', 'wo.k.depth': 'Гүн', 'wo.k.left': 'Үлдсэн дээж', 'wo.k.leftSub': 'дор хаяж нэг шинжилгээ үлдсэн',
       'wo.onlyOrd': 'Зөвхөн шинжилгээтэй', 'wo.onlyLeft': 'Зөвхөн үлдсэн', 'wo.lith': 'Литологи', 'wo.test': 'Шинжилгээ', 'wo.any': 'бүгд', 'wo.search': 'Дээж, лабын дугаараар хайх',
@@ -63,6 +65,22 @@
       'wo.sum': 'Цооног бүрээр', 'wo.sumSub': 'мөр дээр дарвал тэр цооногийг сонгоно', 'wo.list': 'Дээжийн жагсаалт', 'wo.src': 'Захиалгын хуудаснаас (All work order.xlsx) шөнө бүр шинэчлэгдэнэ · хугацааны шүүлтүүр энд үйлчлэхгүй',
       'wo.cp': 'Conf.', 'wo.ns': 'Normal', 'wo.dl': 'Татах', 'wo.dlX': 'Excel', 'wo.dlC': 'CSV', 'wo.f.hole': 'Цооног', 'wo.f.from': 'Эхлэх, м', 'wo.f.to': 'Дуусах, м', 'wo.f.ord': 'Захиалга', 'wo.f.done': 'Хийгдсэн',
       'dq.woOdd': 'Захиалгагүй атлаа «хийгдсэн»', 'dq.woOdd.w': 'Захиалгын хуудасны баруун хүснэгтэд «хийгдсэн» гэж тэмдэглэсэн боловч зүүн талд захиалаагүй шинжилгээ.',
+      'si.src': 'Sample_Inspection.xlsx-ээс цаг тутам шинэчлэгдэнэ', 'si.at': 'сүүлд {0}', 'si.err': 'Дээжийн бүртгэл ачаалагдсангүй: {0}',
+      'si.k.reg': 'Бүртгэсэн дээж', 'si.k.regSub': '{0} цооног', 'si.k.q': 'Лабын асуулга', 'si.k.qSub': 'Flag = Yes', 'si.k.wait': 'Хариу хүлээж буй', 'si.k.waitSub': 'хамгийн удаан {0} хоног', 'si.k.waitNone': 'бүгд хариулагдсан',
+      'si.k.done': 'Хариулсан', 'si.k.no': 'Туршилт хийхгүй', 'si.k.noSub': 'Testing = No',
+      'si.qs': 'Лабын асуулга', 'si.qsSub': 'Хариу шууд хадгалагдаж, лабынхан энд харна. Сүүлд өгсөн хариу хүчинтэй.', 'si.st.wait': 'Хариу хүлээж буй', 'si.st.done': 'Хариулсан', 'si.st.all': 'Бүгд',
+      'si.q.tri2': 'Гурван тэнхлэг · 2 дээж үлдсэн', 'si.q.tri1': 'Гурван тэнхлэг · 1 дээж үлдсэн', 'si.q.tri0': 'Гурван тэнхлэг хийх боломжгүй', 'si.q.dsh': 'Шилжээс гарахгүй', 'si.q.other': 'Бусад',
+      'si.search': 'Дээж, лабын №, тэмдэглэлээр хайх', 'si.all': 'Харагдаж буйг бүгдийг сонгох', 'si.selN': '{0} сонгосон', 'si.bulk': 'Сонгосонд нэг хариу өгөх', 'si.close': 'Өмнө нь шийдэгдсэн гэж хаах', 'si.closeSure': 'Дахин дарж баталгаажуулна ({0})',
+      'si.bulkFor': 'Сонгосон {0} асуулгад нэг хариу', 'si.count': '{0} асуулга', 'si.none': 'Хариу хүлээж буй асуулга алга', 'si.noMatch': 'Тохирох асуулга алга', 'si.pick': '{0}-ийг сонгох',
+      'si.b.wait': '{0} хоног хүлээж байна', 'si.b.done': 'Хариулсан', 'si.b.changed': 'Асуулт шинэчлэгдсэн', 'si.order': 'Захиалга', 'si.noWo': 'Захиалгын хуудсанд энэ дээж алга', 'si.xShort': 'захиалгагүй хийсэн',
+      'si.hint': 'Лаб {0} хийсэн байна (захиалгагүй) — шийдэгдсэн байж магадгүй.', 'si.ett': 'ЭТТ:', 'si.prev': 'Өмнөх хариу:', 'si.nAns': '{0} удаа хариулсан',
+      'si.d.order': 'Захиалгаар хийх', 'si.d.existing': 'Байгаа дээжээр хийх', 'si.d.substitute': 'Өөр туршилтаар солих', 'si.d.skip': 'Хийхгүй', 'si.d.closed': 'Өмнө нь шийдэгдсэн', 'si.d.reopen': 'Дахин нээсэн',
+      'si.dec': 'ЭТТ-ийн шийдвэр', 'si.tests': 'Солих туршилт', 'si.cm': 'Тайлбар', 'si.cmPh': 'Тайлбар (заавал биш)', 'si.save': 'Хариу хадгалах', 'si.saving': 'Хадгалж байна…', 'si.change': 'Хариу өөрчлөх',
+      'si.e.dec': 'Шийдвэрээ сонгоно уу', 'si.e.tests': 'Солих туршилтаа сонгоно уу', 'si.e.save': 'Хадгалж чадсангүй: {0}',
+      'si.reg': 'Бүртгэлийн жагсаалт', 'si.r.all': 'Бүгд', 'si.r.no': 'Туршилт хийхгүй', 'si.r.q': 'Асуулгатай', 'si.regSearch': 'Дээж, цооног, тэмдэглэлээр хайх',
+      'si.c.note': 'Тэмдэглэл', 'si.c.test': 'Туршилт', 'si.c.q': 'Асуулга', 'si.c.dup': 'Duplicate CM', 'si.c.temp': 'Өрөө 1 / 2, °C', 'si.c.who': 'Бүртгэсэн', 'si.no': 'Хийхгүй',
+      'si.f.dec': 'ЭТТ шийдвэр', 'si.f.tests': 'Солих туршилт', 'si.f.cm': 'ЭТТ тайлбар', 'si.f.by': 'Хариулсан', 'si.f.at': 'Хариулсан огноо',
+      'dq.siWait': 'ЭТТ-ийн хариу хүлээж буй асуулга', 'dq.siWait.w': 'Лабын асуулга (Flag = Yes) 3-аас олон хоног хариугүй байна.',
       'dq.woDiff': 'Хуудас ба бүртгэлийн зөрүү', 'dq.woDiff.w': 'Захиалгын хуудасны «хийгдсэн» тэмдгийн тоо өдөр тутмын бүртгэлийн нийлбэрээс зөрж байна.', 'dq.woDiffV': '{0}: хуудсаар {1}, бүртгэлээр {2}',
       'f.period': 'Хугацаа', 'f.month': 'Сараар', 'f.older': 'Өмнөх сарууд…', 'f.mTip': '{0}: {1} шинжилгээ', 'f.from': 'Эхлэх', 'f.to': 'Дуусах', 'f.hole': 'Цооног', 'f.periodNote': 'Хугацаа нь өдөр тутмын хийсэн тоонд нөлөөлнө. Ажлын захиалгын гүйцэтгэл үргэлж нийт дүнгээр.',
       'p.30': '30 хоног', 'p.90': '90 хоног', 'p.year': 'Энэ он', 'p.all': 'Бүгд',
@@ -108,7 +126,7 @@
       docTitle: 'Laboratory · RegaPro', crumb: 'ETT Geotechnical Investigation', title: 'Laboratory',
       asof: 'Latest entry: {0} · {1} holes · work order {2} samples', updated: 'Updated {0}', refresh: 'Refresh', signout: 'Sign out',
       'exp.btn': 'Download report', cancel: 'Cancel', filters: 'Filters', clear: 'Clear', loading: 'Loading data…', noData: 'No entries in the selected period',
-      'tab.overview': 'Overview', 'tab.holes': 'By hole', 'tab.days': 'Daily entries', 'tab.orders': 'Work orders', 'tab.dq': 'Data quality',
+      'tab.overview': 'Overview', 'tab.holes': 'By hole', 'tab.days': 'Daily entries', 'tab.orders': 'Work orders', 'tab.insp': 'Sample register (ETT reply)', 'tab.dq': 'Data quality',
       'wo.k.samples': 'Samples', 'wo.k.samplesSub': '{0} with tests', 'wo.k.tests': 'Tests ordered', 'wo.k.testsSub': '{0} per sample on average',
       'wo.k.done': 'Done (per sheet)', 'wo.k.doneSub': '{0} / {1} · {2} left', 'wo.k.depth': 'Depth', 'wo.k.left': 'Samples left', 'wo.k.leftSub': 'at least one test left',
       'wo.onlyOrd': 'With tests only', 'wo.onlyLeft': 'Remaining only', 'wo.lith': 'Lithology', 'wo.test': 'Test', 'wo.any': 'all', 'wo.search': 'Search sample or lab number',
@@ -117,6 +135,22 @@
       'wo.sum': 'By hole', 'wo.sumSub': 'click a row to select the hole', 'wo.list': 'Sample list', 'wo.src': 'From the work order sheets (All work order.xlsx), updated nightly · the period filter does not apply here',
       'wo.cp': 'Conf.', 'wo.ns': 'Normal', 'wo.dl': 'Download', 'wo.dlX': 'Excel', 'wo.dlC': 'CSV', 'wo.f.hole': 'Hole', 'wo.f.from': 'From, m', 'wo.f.to': 'To, m', 'wo.f.ord': 'Ordered', 'wo.f.done': 'Done',
       'dq.woOdd': 'Marked done but not ordered', 'dq.woOdd.w': 'The right-hand table of the work order marks the test done, but it is not ordered on the left.',
+      'si.src': 'Updated hourly from Sample_Inspection.xlsx', 'si.at': 'last {0}', 'si.err': 'Could not load the sample register: {0}',
+      'si.k.reg': 'Registered samples', 'si.k.regSub': '{0} holes', 'si.k.q': 'Lab questions', 'si.k.qSub': 'Flag = Yes', 'si.k.wait': 'Awaiting reply', 'si.k.waitSub': 'oldest {0} days', 'si.k.waitNone': 'all answered',
+      'si.k.done': 'Answered', 'si.k.no': 'Not tested', 'si.k.noSub': 'Testing = No',
+      'si.qs': 'Lab questions', 'si.qsSub': 'Replies are saved right away and the lab sees them here. The latest reply counts.', 'si.st.wait': 'Awaiting reply', 'si.st.done': 'Answered', 'si.st.all': 'All',
+      'si.q.tri2': 'Triaxial · 2 specimens left', 'si.q.tri1': 'Triaxial · 1 specimen left', 'si.q.tri0': 'Triaxial not possible', 'si.q.dsh': 'No shear specimen', 'si.q.other': 'Other',
+      'si.search': 'Search sample, lab no., note', 'si.all': 'Select all shown', 'si.selN': '{0} selected', 'si.bulk': 'Reply to selected', 'si.close': 'Close as resolved earlier', 'si.closeSure': 'Click again to confirm ({0})',
+      'si.bulkFor': 'One reply for {0} selected questions', 'si.count': '{0} questions', 'si.none': 'No questions awaiting a reply', 'si.noMatch': 'No matching questions', 'si.pick': 'Select {0}',
+      'si.b.wait': 'waiting {0} days', 'si.b.done': 'Answered', 'si.b.changed': 'Question changed', 'si.order': 'Order', 'si.noWo': 'Sample not on the work order', 'si.xShort': 'done, not ordered',
+      'si.hint': 'The lab already did {0} (not ordered) — this may be resolved.', 'si.ett': 'ETT:', 'si.prev': 'Previous reply:', 'si.nAns': 'answered {0} times',
+      'si.d.order': 'Test as ordered', 'si.d.existing': 'Test with remaining specimens', 'si.d.substitute': 'Replace with other tests', 'si.d.skip': 'Do not test', 'si.d.closed': 'Resolved earlier', 'si.d.reopen': 'Reopened',
+      'si.dec': 'ETT decision', 'si.tests': 'Replacement tests', 'si.cm': 'Comment', 'si.cmPh': 'Comment (optional)', 'si.save': 'Save reply', 'si.saving': 'Saving…', 'si.change': 'Change reply',
+      'si.e.dec': 'Choose a decision', 'si.e.tests': 'Choose the replacement tests', 'si.e.save': 'Could not save: {0}',
+      'si.reg': 'Register', 'si.r.all': 'All', 'si.r.no': 'Not tested', 'si.r.q': 'With question', 'si.regSearch': 'Search sample, hole, note',
+      'si.c.note': 'Note', 'si.c.test': 'Testing', 'si.c.q': 'Question', 'si.c.dup': 'Duplicate CM', 'si.c.temp': 'Room 1 / 2, °C', 'si.c.who': 'Registered by', 'si.no': 'No',
+      'si.f.dec': 'ETT decision', 'si.f.tests': 'Replacement tests', 'si.f.cm': 'ETT comment', 'si.f.by': 'Answered by', 'si.f.at': 'Answered at',
+      'dq.siWait': 'Lab questions awaiting ETT reply', 'dq.siWait.w': 'A lab question (Flag = Yes) has had no reply for more than 3 days.',
       'dq.woDiff': 'Sheet vs daily entries', 'dq.woDiff.w': 'The number of done marks on the work order differs from the daily entry total.', 'dq.woDiffV': '{0}: sheet {1}, entries {2}',
       'f.period': 'Period', 'f.month': 'By month', 'f.older': 'Earlier months…', 'f.mTip': '{0}: {1} tests', 'f.from': 'From', 'f.to': 'To', 'f.hole': 'Hole', 'f.periodNote': 'The period affects daily counts. Work order progress is always the overall total.',
       'p.30': '30 days', 'p.90': '90 days', 'p.year': 'This year', 'p.all': 'All',
@@ -304,8 +338,11 @@
     const main = $('main'); if (isRefresh) main.classList.add('busy');
     $('refreshBtn').disabled = true;
     try {
-      const [dr, wo] = await Promise.all([queryAll(CONFIG.daily, 'FID'), queryAll(CONFIG.order, 'ObjectId')]);
+      const soft = (p) => p.catch((e) => ({ err: (e && e.message) || String(e) }));
+      const [dr, wo, si, er] = await Promise.all([queryAll(CONFIG.daily, 'FID'), queryAll(CONFIG.order, 'ObjectId'), soft(queryAll(CONFIG.insp, 'OBJECTID')), soft(queryAll(CONFIG.resp, 'OBJECTID'))]);
       ingest(dr, wo);
+      SI_ERR = si.err || er.err || ''; ingestSI(si.err ? [] : si); ingestResp(er.err ? [] : er);
+      if (API.info) API.info(CONFIG.insp).then((d) => { const ei = (d && d.editingInfo) || {}; SI_AT = ei.dataLastEditDate || ei.lastEditDate || null; if (TAB === 'insp') renderInsp(); }).catch(() => {});
       if (!F.from || F.preset !== 'custom') setPreset(F.preset === 'custom' ? 'all' : F.preset);
       showError(''); $('loading').style.display = 'none';
       renderFilters(); update(); deepGo();
@@ -406,7 +443,7 @@
   }
 
   /* ---------------- Табууд ---------------- */
-  const TABS = ['days', 'overview', 'holes', 'orders', 'dq'];
+  const TABS = ['days', 'overview', 'holes', 'orders', 'insp', 'dq'];
   let ADMIN = false, WANT_DQ = false;
   function setAdmin(v) {
     ADMIN = !!v; document.body.classList.toggle('is-admin', ADMIN);
@@ -429,6 +466,7 @@
     else if (TAB === 'holes') renderHoles();
     else if (TAB === 'days') renderDays();
     else if (TAB === 'orders') renderOrders();
+    else if (TAB === 'insp') renderInsp();
     else if (TAB === 'dq') renderDQ();
   }
   function openHole(id) { SELH = id; if (F.exHole.has(id)) { F.exHole.delete(id); renderFilters(); compute(); } setTab('holes'); }
@@ -939,6 +977,220 @@
     } catch (e) { alert(t('exp.err', e && e.message ? e.message : e)); } finally { btn.disabled = false; }
   }
 
+  /* ---------------- 4б. Дээжийн бүртгэл (ЭТТ хариу) ---------------- */
+  // Sample_Inspection.xlsx → Sample_inspection (notebook цаг тутам). ЭТТ-ийн хариу → ETT_response (зөвхөн нэмэгдэнэ; сүүлийнх нь хүчинтэй)
+  let SI = [], SI_ERR = '', SI_AT = null, RESP = new Map(), WOBY = new Map();
+  const IS = { st: 'wait', ty: '', q: '', sel: new Set(), vis: [], reg: 'all', rq: '', open: new Set(), bulk: false, arm: false };
+  const FORM = new Map();   // дээж (эсвэл 'bulk') → бөглөж буй хариу
+  const SI_MAX = 300;
+  const DEC = ['order', 'existing', 'substitute', 'skip'];
+  const QTYPES = ['tri2', 'tri1', 'tri0', 'dsh', 'other'];
+  function qType(note) {   // лабын асуултыг төрөлд ангилна
+    const n = String(note || '').toLowerCase();
+    if (/shear|зүсэлт|шилжээс/.test(n)) return 'dsh';
+    if (/(^|[^0-9])2\s*ш?\s*дээж\s*(нь\s*)?(гарах|гарсан|үлдсэн)|(^|[^0-9])2\s*дээж\s*үлдсэн/.test(n)) return 'tri2';
+    if (/(^|[^0-9])1\s*ш?\s*дээж\s*(нь\s*)?(гарах|гарсан|үлдсэн)|(^|[^0-9])1\s*дээж\s*үлдсэн/.test(n)) return 'tri1';
+    if (/тэнхлэг|тэнхэлг|хөндлөнгийн даралт/.test(n)) return 'tri0';
+    return 'other';
+  }
+  const siHole = (h) => { h = normHole(h); return /^ETSBH/i.test(h) && HOLES.includes('Бусад (ETSBH)') ? 'Бусад (ETSBH)' : h; };
+  const sStr = (v) => (v == null ? '' : String(v).trim());
+  function ingestSI(rows) {
+    SI = (rows || []).map((r) => {
+      const a = r.attributes || r, note = sStr(a.note);
+      return { oid: a.OBJECTID, hole: siHole(a.hole_id), raw: sStr(a.hole_id), date: sStr(a.insp_date).slice(0, 10), sid: sStr(a.sample_id), lab: sStr(a.lab_code), note,
+        no: sStr(a.testing).toLowerCase() === 'no', flag: +a.flag === 1, dup: sStr(a.dup_cm), t1: num(a.room1_t), t2: num(a.room2_t), who: sStr(a.registrar), row: a.row_no || 0, nh: sStr(a.note_hash), qt: qType(note) };
+    }).filter((x) => x.sid).sort((p, q) => p.date.localeCompare(q.date) || p.row - q.row);
+    WOBY = new Map(); WO.forEach((r) => WOBY.set(r.sid, r));
+  }
+  function ingestResp(rows) {
+    RESP = new Map();
+    (rows || []).map((r) => r.attributes || r).sort((p, q) => (p.CreationDate || 0) - (q.CreationDate || 0) || p.OBJECTID - q.OBJECTID).forEach((a) => {
+      const sid = sStr(a.sample_id); if (!sid) return;
+      const x = { dec: sStr(a.decision), tests: sStr(a.tests).split(',').map((s) => s.trim()).filter(Boolean), cm: sStr(a.comment), nh: sStr(a.note_hash), by: sStr(a.Creator), at: a.CreationDate || null };
+      const R = RESP.get(sid) || { hist: [] }; R.hist.push(x); R.last = x; RESP.set(sid, R);
+    });
+  }
+  function siState(x) {   // wait · done · changed (хариулсны дараа асуулт өөрчлөгдсөн)
+    const R = RESP.get(x.sid), L = R && R.last;
+    if (!L || L.dec === 'reopen') return 'wait';
+    return L.nh && x.nh && L.nh !== x.nh ? 'changed' : 'done';
+  }
+  const siWaiting = (x) => siState(x) !== 'done';
+  const siAge = (x) => (x.date ? Math.max(0, dayDiff(x.date, ubDate(Date.now()))) : 0);
+  const siWhen = (ms) => (ms ? ubIso(ms).replace('T', ' ') : '');
+  function siScope() { const hs = new Set(FHOLES), known = new Set(HOLES); return SI.filter((x) => hs.has(x.hole) || !known.has(x.hole)); }
+  const decText = (L) => t('si.d.' + L.dec) + (L.dec === 'substitute' && L.tests.length ? ' → ' + L.tests.map((k) => t('t.' + k)).join(', ') : '');
+
+  function renderInsp() {
+    const eb = $('siErr'); eb.hidden = !SI_ERR; eb.textContent = SI_ERR ? t('si.err', SI_ERR) : '';
+    $('siSrc').textContent = t('si.src') + (SI_AT ? ' · ' + t('si.at', siWhen(SI_AT)) : '');
+    const sc = siScope(), qs = sc.filter((x) => x.flag), wait = qs.filter(siWaiting), done = qs.length - wait.length;
+    const box = $('siKpis'); box.innerHTML = '';
+    kpi(box, t('si.k.reg'), fmtI(sc.length), '', [t('si.k.regSub', fmtI(new Set(sc.map((x) => x.hole)).size))]);
+    kpi(box, t('si.k.q'), fmtI(qs.length), '', [t('si.k.qSub')]);
+    kpi(box, t('si.k.wait'), fmtI(wait.length), '', [wait.length ? t('si.k.waitSub', fmtI(Math.max(...wait.map(siAge)))) : t('si.k.waitNone')], wait.length ? 'warnk' : 'hero');
+    kpi(box, t('si.k.done'), fmtI(done), '', [pctF(done, qs.length)]);
+    kpi(box, t('si.k.no'), fmtI(sc.filter((x) => x.no).length), '', [t('si.k.noSub')]);
+    renderInspQ(qs); renderInspReg(sc);
+  }
+  function chipRow(box, keys, cur, label, count, pick) {
+    box.innerHTML = '';
+    keys.forEach((k) => { const n = count(k); if (n == null) return; const b = el('button', { type: 'button', class: 'wtg', 'aria-pressed': String(cur === k) }, box, label(k) + ' '); el('small', null, b, fmtI(n)); b.addEventListener('click', () => pick(k)); });
+  }
+  function renderInspQ(qs) {
+    const inSt = (x, st) => st === 'all' || (st === 'wait' ? siWaiting(x) : !siWaiting(x));
+    chipRow($('siSt'), ['wait', 'done', 'all'], IS.st, (k) => t('si.st.' + k), (k) => qs.filter((x) => inSt(x, k)).length, (k) => { IS.st = k; IS.sel.clear(); IS.bulk = false; renderInsp(); });
+    const bySt = qs.filter((x) => inSt(x, IS.st));
+    chipRow($('siTy'), QTYPES, IS.ty, (k) => t('si.q.' + k), (k) => { const n = bySt.filter((x) => x.qt === k).length; return n || IS.ty === k ? n : null; }, (k) => { IS.ty = IS.ty === k ? '' : k; IS.sel.clear(); renderInsp(); });
+    const q = IS.q.trim().toLowerCase();
+    const list = bySt.filter((x) => (!IS.ty || x.qt === IS.ty) && (!q || (x.sid + ' ' + x.lab + ' ' + x.note).toLowerCase().includes(q)));
+    const lastAt = (x) => { const R = RESP.get(x.sid); return (R && R.last && R.last.at) || 0; };
+    list.sort(IS.st === 'done' ? (a, b) => lastAt(b) - lastAt(a) : (a, b) => a.date.localeCompare(b.date) || a.sid.localeCompare(b.sid));
+    // Бөөнөөр хариулах / хаах
+    IS.vis = list.filter(siWaiting).map((x) => x.sid);
+    const vis = new Set(IS.vis); [...IS.sel].forEach((s) => { if (!vis.has(s)) IS.sel.delete(s); });
+    const all = $('siAll'); all.checked = IS.vis.length > 0 && IS.sel.size === IS.vis.length; all.indeterminate = IS.sel.size > 0 && IS.sel.size < IS.vis.length;
+    $('siBulk').hidden = !IS.vis.length;
+    $('siSelN').textContent = t('si.selN', fmtI(IS.sel.size));
+    $('siBulkAns').hidden = !IS.sel.size; $('siBulkClose').hidden = !IS.sel.size;
+    $('siBulkClose').textContent = IS.arm ? t('si.closeSure', fmtI(IS.sel.size)) : t('si.close');
+    const bf = $('siBulkForm'); bf.innerHTML = ''; bf.hidden = !(IS.bulk && IS.sel.size);
+    if (IS.bulk && IS.sel.size) ansForm(bf, null, [...IS.sel]);
+    // Асуулгын картууд
+    $('siSub').textContent = '· ' + t('si.count', fmtI(list.length));
+    const w = $('siList'); w.innerHTML = '';
+    if (!list.length) { el('div', { class: 'empty' }, w, SI_ERR ? '–' : t(IS.st === 'wait' && !q && !IS.ty ? 'si.none' : 'si.noMatch')); return; }
+    list.slice(0, 200).forEach((x) => qCard(w, x));
+  }
+  function qCard(w, x) {
+    const st = siState(x), R = RESP.get(x.sid), L = R && R.last, wo = WOBY.get(x.sid);
+    const c = el('article', { class: 'qc' + (st === 'done' ? ' qok' : '') }, w);
+    const hd = el('div', { class: 'qh' }, c);
+    if (st !== 'done') {
+      const cb = el('input', { type: 'checkbox', 'aria-label': t('si.pick', x.sid) }, hd); cb.checked = IS.sel.has(x.sid);
+      cb.addEventListener('change', () => { if (cb.checked) IS.sel.add(x.sid); else IS.sel.delete(x.sid); IS.arm = false; renderInsp(); });
+    }
+    const nm = el('div', { class: 'qn' }, hd);
+    const href = window.ETT && window.ETT.sampleHref ? window.ETT.sampleHref(x.sid) : '';
+    if (href) el('a', { class: 'ett-slink', href }, nm, x.sid); else el('b', null, nm, x.sid);
+    const dep = wo && wo.from != null && wo.to != null ? fmt(wo.from, 2) + '–' + fmt(wo.to, 2) + unitM() : '';
+    el('span', { class: 'qm' }, nm, ' · ' + [x.lab, dep, wo && wo.lith, fmtDate(x.date), x.who].filter(Boolean).join(' · '));
+    el('span', { class: 'qb ' + (st === 'done' ? 'd' : st === 'changed' ? 'c' : 'l') }, hd, st === 'done' ? t('si.b.done') : st === 'changed' ? t('si.b.changed') : t('si.b.wait', fmtI(siAge(x))));
+    el('blockquote', { class: 'qt' }, c, x.note || '–');
+    if (wo) {
+      const ch = el('div', { class: 'qo' }, c); el('span', { class: 'qk' }, ch, t('si.order') + ':');
+      TK.forEach((k) => {
+        if (!wo.o[k] && !(WO_DONE && wo.d[k])) return;
+        const s = !WO_DONE ? 'o' : wo.o[k] && wo.d[k] ? 'd' : wo.o[k] ? 'l' : 'x';
+        el('span', { class: 'qtag ' + s, title: t('wo.lg' + s.toUpperCase()) }, ch, t('t.' + k) + (s === 'x' ? ' · ' + t('si.xShort') : ''));
+      });
+      const extra = WO_DONE ? TK.filter((k) => wo.d[k] && !wo.o[k]) : [];
+      if (extra.length && st !== 'done') el('div', { class: 'qhint' }, c, t('si.hint', extra.map((k) => t('t.' + k)).join(', ')));
+    } else el('div', { class: 'qo qk' }, c, t('si.noWo'));
+    if (L && L.dec !== 'reopen') {
+      const d = el('div', { class: 'qa' + (st === 'changed' ? ' old' : '') }, c);
+      el('b', null, d, (st === 'changed' ? t('si.prev') : t('si.ett')) + ' ' + decText(L));
+      if (L.cm) el('div', null, d, L.cm);
+      el('div', { class: 'qm' }, d, [L.by, siWhen(L.at), R.hist.length > 1 ? t('si.nAns', fmtI(R.hist.length)) : ''].filter(Boolean).join(' · '));
+    }
+    if (st !== 'done' || IS.open.has(x.sid)) ansForm(el('div', { class: 'qf' }, c), x, [x.sid]);
+    else { const b = el('button', { type: 'button', class: 'linkbtn qchg' }, c, t('si.change')); b.addEventListener('click', () => { IS.open.add(x.sid); renderInsp(); }); }
+  }
+  function ansForm(box, x, sids) {
+    const key = x ? x.sid : 'bulk';
+    const f = FORM.get(key) || { dec: '', tests: new Set(), cm: '' }; FORM.set(key, f);
+    if (!x) el('div', { class: 'qk' }, box, t('si.bulkFor', fmtI(sids.length)));
+    const db = el('div', { class: 'qd' }, box); el('span', { class: 'qk' }, db, t('si.dec'));
+    DEC.forEach((k) => { const b = el('button', { type: 'button', class: 'wtg', 'aria-pressed': String(f.dec === k) }, db, t('si.d.' + k)); b.addEventListener('click', () => { f.dec = k; renderInsp(); }); });
+    if (f.dec === 'substitute') {
+      const tb = el('div', { class: 'qd' }, box); el('span', { class: 'qk' }, tb, t('si.tests'));
+      TK.filter((k) => k !== 'prep').forEach((k) => { const b = el('button', { type: 'button', class: 'wtg', 'aria-pressed': String(f.tests.has(k)) }, tb, t('t.' + k)); b.addEventListener('click', () => { if (f.tests.has(k)) f.tests.delete(k); else f.tests.add(k); renderInsp(); }); });
+    }
+    const row = el('div', { class: 'qrow' }, box);
+    const ta = el('textarea', { rows: 2, maxlength: 2000, placeholder: t('si.cmPh'), 'aria-label': t('si.cm') }, row); ta.value = f.cm;
+    ta.addEventListener('input', () => { f.cm = ta.value; });
+    const sv = el('button', { type: 'button', class: 'btn primary' }, row, t('si.save'));
+    if (x && IS.open.has(x.sid)) { const cx = el('button', { type: 'button', class: 'btn' }, row, t('cancel')); cx.addEventListener('click', () => { IS.open.delete(x.sid); FORM.delete(key); renderInsp(); }); }
+    const msg = el('div', { class: 'qmsg', role: 'status' }, box);
+    const bad = (k) => { msg.textContent = t(k); msg.className = 'qmsg err'; };
+    sv.addEventListener('click', async () => {
+      if (!f.dec) return bad('si.e.dec');
+      if (f.dec === 'substitute' && !f.tests.size) return bad('si.e.tests');
+      sv.disabled = true; msg.textContent = t('si.saving'); msg.className = 'qmsg';
+      try {
+        await respAdd(sids.map((sid) => ({ sid, dec: f.dec, tests: f.dec === 'substitute' ? [...f.tests] : [], cm: f.cm.trim() })));
+        FORM.delete(key); sids.forEach((s) => { IS.sel.delete(s); IS.open.delete(s); }); if (!x) IS.bulk = false;
+        await respReload(); renderInsp();
+      } catch (e) { sv.disabled = false; msg.textContent = t('si.e.save', (e && e.message) || e); msg.className = 'qmsg err'; }
+    });
+  }
+  async function respAdd(list) {
+    const by = new Map(SI.map((x) => [x.sid, x]));
+    const feats = list.map((r) => { const x = by.get(r.sid) || {}; return { attributes: { sample_id: r.sid, hole_id: x.raw || null, decision: r.dec, tests: r.tests.join(',') || null, comment: r.cm ? r.cm.slice(0, 2000) : null, note_hash: x.nh || null } }; });
+    for (let i = 0; i < feats.length; i += 100) {
+      const d = await API.add(CONFIG.resp, feats.slice(i, i + 100));
+      if (!d || d.error) throw new Error((d && d.error && d.error.message) || 'addFeatures');
+      const bad = (d.addResults || []).filter((r) => !r.success);
+      if (bad.length) throw new Error((bad[0].error && bad[0].error.description) || 'addFeatures');
+    }
+  }
+  async function respReload() { ingestResp(await queryAll(CONFIG.resp, 'OBJECTID')); DQ_CACHE = null; }
+  async function siBulkClose(btn) {
+    if (!IS.sel.size) return;
+    if (!IS.arm) { IS.arm = true; btn.textContent = t('si.closeSure', fmtI(IS.sel.size)); setTimeout(() => { if (IS.arm) { IS.arm = false; if (TAB === 'insp') renderInsp(); } }, 6000); return; }
+    IS.arm = false; btn.disabled = true; const m = $('siBulkMsg'); m.textContent = t('si.saving'); m.className = 'qmsg';
+    try { await respAdd([...IS.sel].map((sid) => ({ sid, dec: 'closed', tests: [], cm: '' }))); IS.sel.clear(); IS.bulk = false; await respReload(); m.textContent = ''; renderInsp(); }
+    catch (e) { m.textContent = t('si.e.save', (e && e.message) || e); m.className = 'qmsg err'; }
+    finally { btn.disabled = false; }
+  }
+  function siRows() {
+    const q = IS.rq.trim().toLowerCase();
+    return siScope().filter((x) => (IS.reg === 'all' || (IS.reg === 'no' ? x.no : x.flag)) && (!q || (x.sid + ' ' + x.lab + ' ' + x.note + ' ' + x.hole).toLowerCase().includes(q))).slice().reverse();
+  }
+  function renderInspReg(sc) {
+    const cnt = { all: sc.length, no: sc.filter((x) => x.no).length, q: sc.filter((x) => x.flag).length };
+    chipRow($('siRegF'), ['all', 'no', 'q'], IS.reg, (k) => t('si.r.' + k), (k) => cnt[k], (k) => { IS.reg = k; renderInsp(); });
+    const rows = siRows();
+    $('siRegSub').textContent = '· ' + t('wo.count', fmtI(rows.length));
+    const w = $('siReg'), more = $('siRegMore');
+    if (!rows.length) { w.innerHTML = ''; el('div', { class: 'empty' }, w, t('noData')); more.hidden = true; return; }
+    const cols = [['col.date'], ['col.hole'], ['wo.c.sample'], ['wo.c.lab', 'opt'], ['si.c.note'], ['si.c.test'], ['si.c.q'], ['si.c.dup', 'opt'], ['si.c.temp', 'num opt'], ['si.c.who', 'opt']];
+    let h = '<table class="tbl dtbl sireg"><thead><tr>' + cols.map(([k, c]) => '<th scope="col"' + (c ? ' class="' + c + '"' : '') + '>' + escH(t(k)) + '</th>').join('') + '</tr></thead><tbody>';
+    rows.slice(0, SI_MAX).forEach((x) => {
+      const st = x.flag ? siState(x) : '', R = RESP.get(x.sid);
+      const qcell = x.flag ? '<span class="qtag ' + (st === 'done' ? 'd' : 'l') + '" title="' + escH(st === 'done' && R ? decText(R.last) : '') + '">' + escH(t(st === 'done' ? 'si.b.done' : 'si.st.wait')) + '</span>' : '';
+      h += '<tr><td class="nw">' + escH(fmtDate(x.date)) + '</td><td class="nw">' + escH(x.hole) + '</td><td class="nw">' + escH(x.sid) + '</td><td class="nw opt">' + escH(x.lab) + '</td>'
+        + '<td class="note2" title="' + escH(x.note) + '">' + escH(x.note.length > 140 ? x.note.slice(0, 140) + '…' : x.note) + '</td>'
+        + '<td>' + (x.no ? '<span class="qtag x">' + escH(t('si.no')) + '</span>' : '') + '</td><td>' + qcell + '</td><td class="opt">' + escH(x.dup) + '</td>'
+        + '<td class="num opt nw">' + [x.t1, x.t2].map((v) => (v == null ? '–' : fmt(v, 1))).join(' / ') + '</td><td class="opt nw">' + escH(x.who) + '</td></tr>';
+    });
+    w.innerHTML = h + '</tbody></table>';
+    more.hidden = rows.length <= SI_MAX; more.textContent = t('wo.more', fmtI(SI_MAX));
+  }
+  async function siExport(kind) {
+    const rows = siRows(); if (!rows.length) return;
+    const head = [t('col.date'), t('col.hole'), t('wo.c.sample'), t('wo.c.lab'), t('si.c.note'), 'Testing', 'Flag', t('si.c.dup'), t('si.c.temp') + ' 1', t('si.c.temp') + ' 2', t('si.c.who'), t('si.f.dec'), t('si.f.tests'), t('si.f.cm'), t('si.f.by'), t('si.f.at')];
+    const data = rows.map((x) => { const R = RESP.get(x.sid), L = R && R.last && R.last.dec !== 'reopen' ? R.last : null;
+      return [x.date, x.raw || x.hole, x.sid, x.lab, x.note, x.no ? 'No' : '', x.flag ? 'Yes' : '', x.dup, x.t1, x.t2, x.who, L ? t('si.d.' + L.dec) : '', L ? L.tests.map((k) => t('t.' + k)).join(', ') : '', L ? L.cm : '', L ? L.by : '', L ? siWhen(L.at) : '']; });
+    const name = 'sample_register_' + ubDate(Date.now());
+    if (kind === 'csv') {
+      const q = (v) => (v == null ? '' : /[",\n;]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v));
+      saveBlob(new Blob(['﻿' + [head].concat(data).map((r) => r.map(q).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }), name + '.csv');
+      return;
+    }
+    const btn = $('siXlsx'); btn.disabled = true;
+    try {
+      await loadLib('exceljs');
+      const wb = new window.ExcelJS.Workbook(); wb.creator = 'RegaPro'; wb.created = new Date();
+      const ws = wb.addWorksheet('Sample register', { views: [{ state: 'frozen', ySplit: 1, xSplit: 3 }] });
+      ws.addRow(head).font = { bold: true }; data.forEach((r) => ws.addRow(r));
+      ws.columns.forEach((c, i) => { c.width = [11, 14, 22, 11, 60, 8, 6, 12, 9, 9, 14, 20, 24, 40, 18, 16][i] || 12; });
+      ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: head.length } };
+      saveBlob(new Blob([await wb.xlsx.writeBuffer()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), name + '.xlsx');
+    } catch (e) { alert(t('exp.err', e && e.message ? e.message : e)); } finally { btn.disabled = false; }
+  }
+
   /* ---------------- 5. Өгөгдлийн чанар ---------------- */
   let DQ_CACHE = null;
   function runChecks() {
@@ -959,6 +1211,9 @@
       const diff = [];
       FHOLES.forEach((h) => { const rh = wr.filter((r) => r.hole === h); if (!rh.length) return; const dd = DONE.get(h) || zero(); TK.forEach((k) => { const n = rh.filter((r) => r.o[k] && r.d[k]).length; if (n !== dd[k] && (n || dd[k])) diff.push({ date: '', hole: h, who: '', val: t('dq.woDiffV', t('t.' + k), fmtI(n), fmtI(dd[k])) }); }); });
       add('woDiff', 'info', diff);
+    }
+    if (SI.length) {   // ЭТТ-ийн хариу хүлээж буй лабын асуулга
+      add('siWait', 'warning', siScope().filter((x) => x.flag && siWaiting(x) && siAge(x) > 3).map((x) => ({ date: x.date, hole: x.hole, who: x.who, val: x.sid + ' · ' + t('si.b.wait', fmtI(siAge(x))) + ' · ' + x.note.slice(0, 80) })));
     }
     DQ_CACHE = { l: LANG, h: FHOLES, c: C };
     return C;
@@ -1152,6 +1407,12 @@
     $('woTest').addEventListener('change', (e) => { WS.test = e.target.value; renderOrders(); });
     let wq = null; $('woSearch').addEventListener('input', (e) => { clearTimeout(wq); wq = setTimeout(() => { WS.q = e.target.value; if (TAB === 'orders') renderOrders(); }, 160); });
     $('woXlsx').addEventListener('click', () => woExport('xlsx')); $('woCsv').addEventListener('click', () => woExport('csv'));
+    let sq = null; $('siSearch').addEventListener('input', (e) => { clearTimeout(sq); sq = setTimeout(() => { IS.q = e.target.value; if (TAB === 'insp') renderInsp(); }, 160); });
+    let rq = null; $('siRegSearch').addEventListener('input', (e) => { clearTimeout(rq); rq = setTimeout(() => { IS.rq = e.target.value; if (TAB === 'insp') renderInsp(); }, 160); });
+    $('siAll').addEventListener('change', (e) => { IS.sel.clear(); if (e.target.checked) IS.vis.forEach((s) => IS.sel.add(s)); IS.arm = false; renderInsp(); });
+    $('siBulkAns').addEventListener('click', () => { IS.bulk = !IS.bulk; renderInsp(); });
+    $('siBulkClose').addEventListener('click', (e) => siBulkClose(e.currentTarget));
+    $('siXlsx').addEventListener('click', () => siExport('xlsx')); $('siCsv').addEventListener('click', () => siExport('csv'));
     let dq = null; $('daySearch').addEventListener('input', (e) => { clearTimeout(dq); dq = setTimeout(() => { SS.dq = e.target.value; if (TAB === 'days') renderDays(); }, 160); });
     $('refreshBtn').addEventListener('click', () => { if (API) loadData(true); });
     $('filterToggle').addEventListener('click', () => { const f = $('filters'); const o = !f.classList.contains('open'); f.classList.toggle('open', o); $('filterToggle').setAttribute('aria-expanded', String(o)); });
@@ -1172,14 +1433,18 @@
       const fx = window.LP_FIXTURE;
       USER = fx.user || ''; if (USER) { $('userBtn').hidden = false; $('userBtn').textContent = USER + ' · ' + t('signout'); }
       if (fx.now) Date.now = () => fx.now;
-      ingest(fx.dr, fx.wo); setPreset(fx.preset || 'all'); $('loading').style.display = 'none'; renderFilters(); update(); setAdmin(fx.admin !== false); deepGo();
+      ingest(fx.dr, fx.wo); ingestSI(fx.si || []); ingestResp(fx.er || []); setPreset(fx.preset || 'all'); $('loading').style.display = 'none'; renderFilters(); update(); setAdmin(fx.admin !== false); deepGo();
       return;
     }
     if (typeof window.require !== 'function') { showError(t('err.lib')); return; }
     window.require(['esri/identity/OAuthInfo', 'esri/identity/IdentityManager', 'esri/request', 'esri/portal/Portal'], (OAuthInfo, esriId, esriRequest, Portal) => {
       const sharing = CONFIG.portalUrl + '/sharing';
       esriId.registerOAuthInfos([new OAuthInfo({ appId: CONFIG.appId, portalUrl: CONFIG.portalUrl, popup: false, flowType: 'auto', redirectUri: location.origin + location.pathname })]);
-      API = { query: (url, q) => esriRequest(url + '/query', { query: Object.assign({ f: 'json' }, q), responseType: 'json' }).then((r) => r.data) };
+      API = {
+        query: (url, q) => esriRequest(url + '/query', { query: Object.assign({ f: 'json' }, q), responseType: 'json' }).then((r) => r.data),
+        info: (url) => esriRequest(url, { query: { f: 'json' }, responseType: 'json' }).then((r) => r.data),
+        add: (url, features) => esriRequest(url + '/addFeatures', { method: 'post', query: { f: 'json', features: JSON.stringify(features) }, responseType: 'json' }).then((r) => r.data)
+      };
       let started = false;
       const start = () => {
         if (started) return; started = true; $('signin').style.display = 'none';
