@@ -25,7 +25,7 @@
   /* ---------------- Хэл ---------------- */
   const I18N = {
     mn: {
-      docTitle: 'Run-ийн мэдээлэл · RegaPro', crumb: 'ЭТТ Геотех', title: 'Run-ийн мэдээлэл',
+      docTitle: 'Run-ийн мэдээлэл · RegaPro', crumb: 'ЭТТ Геотехникийн судалгаа', title: 'Run-ийн мэдээлэл',
       asof: 'Сүүлийн бүртгэл: {0} · {1} run · {2} цооног', updated: 'Шинэчилсэн {0}', refresh: 'Шинэчлэх', signout: 'Гарах',
       'tab.overview': 'Тойм', 'tab.holes': 'Цооногоор', 'tab.runs': 'Run-ий жагсаалт', 'tab.daily': 'Өдрөөр', 'tab.dq': 'Өгөгдлийн чанар',
       filters: 'Шүүлтүүр', clear: 'Цэвэрлэх', 'f.period': 'Хугацаа', 'f.from': 'Эхлэх', 'f.to': 'Дуусах', 'f.holes': 'Цооног', 'f.none': 'Бүгдийг арилгах', 'f.all': 'Бүгдийг сонгох',
@@ -70,7 +70,7 @@
       'u.m': 'м', 'u.pcs': 'ш', wd: ['Ня', 'Да', 'Мя', 'Лх', 'Пү', 'Ба', 'Бя']
     },
     en: {
-      docTitle: 'Run info · RegaPro', crumb: 'ETT Geotech', title: 'Run info',
+      docTitle: 'Run info · RegaPro', crumb: 'ETT Geotechnical Investigation', title: 'Run info',
       asof: 'Latest record: {0} · {1} runs · {2} holes', updated: 'Updated {0}', refresh: 'Refresh', signout: 'Sign out',
       'tab.overview': 'Overview', 'tab.holes': 'By hole', 'tab.runs': 'Run list', 'tab.daily': 'By day', 'tab.dq': 'Data quality',
       filters: 'Filters', clear: 'Clear', 'f.period': 'Period', 'f.from': 'From', 'f.to': 'To', 'f.holes': 'Hole', 'f.none': 'Clear all', 'f.all': 'Select all',
