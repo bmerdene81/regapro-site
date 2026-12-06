@@ -27,7 +27,7 @@
   /* ---------------- Хэл ---------------- */
   const I18N = {
     mn: {
-      docTitle: 'Усны түвшин · RegaPro', crumb: 'ЭТТ Геотех', title: 'Усны түвшин',
+      docTitle: 'Усны түвшин · RegaPro', crumb: 'ЭТТ Геотехникийн судалгаа', title: 'Усны түвшин',
       asof: 'Сүүлийн хэмжилт: {0} · {1} цооног', updated: 'Шинэчилсэн {0}', refresh: 'Шинэчлэх', signout: 'Гарах',
       download: 'Тайлан татах', 'exp.btn': 'Тайлан татах', cancel: 'Болих', filters: 'Шүүлтүүр', clear: 'Цэвэрлэх', loading: 'Өгөгдөл ачаалж байна…', noData: 'Сонгосон хугацаанд хэмжилт алга',
       'tab.overview': 'Тойм', 'tab.holes': 'Цооног', 'tab.sessions': 'Хэмжилтүүд', 'tab.dq': 'Өгөгдлийн чанар',
@@ -94,7 +94,7 @@
       'all': 'Бүгд', 'yes': 'Тийм', 'no': 'Үгүй'
     },
     en: {
-      docTitle: 'Water level · RegaPro', crumb: 'ETT Geotech', title: 'Water level',
+      docTitle: 'Water level · RegaPro', crumb: 'ETT Geotechnical Investigation', title: 'Water level',
       asof: 'Latest measurement: {0} · {1} holes', updated: 'Updated {0}', refresh: 'Refresh', signout: 'Sign out',
       download: 'Download report', 'exp.btn': 'Download report', cancel: 'Cancel', filters: 'Filters', clear: 'Clear', loading: 'Loading data…', noData: 'No measurements in the selected period',
       'tab.overview': 'Overview', 'tab.holes': 'Holes', 'tab.sessions': 'Measurements', 'tab.dq': 'Data quality',
