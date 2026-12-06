@@ -22,8 +22,8 @@
 
   const STR = {
     mn: {
-      docTitle: 'ЭТТ хэрэгслийн төв · RegaPro', hubTitle: 'ЭТТ Геотех — Хэрэгслийн төв', hubSub: 'regapro.com/ett',
-      checking: 'Нэвтрэлт шалгаж байна…', gateKick: 'ЭТТ ГЕОТЕХ', gateTitle: 'Хэрэгслийн төв',
+      docTitle: 'ЭТТ хэрэгслийн төв · RegaPro', hubTitle: 'ЭТТ Геотехникийн судалгаа — Хэрэгслийн төв', hubSub: 'regapro.com/ett',
+      checking: 'Нэвтрэлт шалгаж байна…', gateKick: 'ЭТТ ГЕОТЕХНИКИЙН СУДАЛГАА', gateTitle: 'Хэрэгслийн төв',
       gateLead: 'Өрөмдлөг, дээжлэлт, лабораторийн ажлын хэрэгслүүд нэг дор.',
       gateB1: 'Өдөр тутмын өрөмдлөгийн тайлан', gateB2: 'Удахгүй: чулуулгийн дээжлэлт, дээж тээвэрлэлт, дээжийн жагсаалт…',
       signinH: 'Нэвтрэх', signinP: 'Нэг удаа нэвтэрвэл бүх хэрэгсэлд нэвтэрсэн хэвээр байна.',
@@ -36,10 +36,10 @@
       tools: 'Хэрэгслүүд', 'st.ready': 'Бэлэн', 'st.soon': 'Удахгүй', 'st.planned': 'Төлөвлөгөө',
       legacyNow: 'Одоогоор: хуучин dashboard ↗', legacyShort: 'Хуучин dashboard ↗', noTools: 'Хайлтад тохирох хэрэгсэл алга.',
       news: 'Сүүлийн шинэчлэлт', links: 'Шуурхай холбоос', lS123: 'Маягтууд ↗', lAgol: 'Өгөгдлийн портал ↗', lLegacy: 'Хуучин dashboard ↗', lSite: 'RegaPro сайт',
-      signout: 'Гарах', navHome: 'ЭТТ', navHub: 'Төв', navAll: 'Бүгд', navLabel: 'ЭТТ хэрэгслүүд', crumb: 'ЭТТ хэрэгслийн төв',
+      signout: 'Гарах', navHome: 'ЭТТ', navHub: 'Төв', navAll: 'Бүгд', navLabel: 'ЭТТ хэрэгслүүд', navSoon: 'удахгүй', crumb: 'ЭТТ хэрэгслийн төв',
       errLib: 'Шаардлагатай сан ачаалагдсангүй. Интернэт холболтоо шалгаад дахин ачаална уу.', errSignin: 'Нэвтэрч чадсангүй: {0}',
       uM: 'м', uPcs: 'ш',
-      crumbHub: 'ЭТТ Геотех', eyebrow: 'Хэрэгслийн төв', heroA: 'Өрөмдлөг, дээжлэлтийн мэдээлэл —', heroB: 'нэг дор, бодит цагаар',
+      crumbHub: 'ЭТТ Геотехникийн судалгаа', eyebrow: 'Хэрэгслийн төв', heroA: 'Өрөмдлөг, дээжлэлтийн мэдээлэл —', heroB: 'нэг дор, бодит цагаар',
       heroLead: 'Хээрээс ирсэн мэдээлэл тайлан, график, газрын зураг болж шууд харагдана. Бүх хэрэгсэл нэг нэвтрэлтээр.',
       ctaDaily: 'Өдөр тутмын тайлан', ctaTools: 'Бүх хэрэгсэл', toolsEyebrow: 'Хэрэгслүүд', toolsTitle: 'Ажлын хэсэг бүрт — нэг хэрэгсэл',
       toolsLead: 'Бэлэн болсон хэрэгсэл шууд нээгдэнэ. Бусад нь шинээр хийгдэх хүртэл хуучин dashboard-оор ажиллана.',
@@ -48,8 +48,8 @@
       lkHole: 'Энэ цооног бусад хэрэгсэлд:', lkMenu: '{0} — бусад хэрэгсэлд', lkSample: 'Дээжийн паспорт ↗', lkSampleT: '{0} — дээжийн жагсаалтад нээх'
     },
     en: {
-      docTitle: 'ETT tools hub · RegaPro', hubTitle: 'ETT Geotech — Tools hub', hubSub: 'regapro.com/ett',
-      checking: 'Checking sign-in…', gateKick: 'ETT GEOTECH', gateTitle: 'Tools hub',
+      docTitle: 'ETT tools hub · RegaPro', hubTitle: 'ETT Geotechnical Investigation — Tools hub', hubSub: 'regapro.com/ett',
+      checking: 'Checking sign-in…', gateKick: 'ETT GEOTECHNICAL INVESTIGATION', gateTitle: 'Tools hub',
       gateLead: 'Drilling, sampling and laboratory tools in one place.',
       gateB1: 'Daily drilling report', gateB2: 'Coming: rock sampling, sample transport, sample list…',
       signinH: 'Sign in', signinP: 'Sign in once and every tool stays signed in.',
@@ -62,10 +62,10 @@
       tools: 'Tools', 'st.ready': 'Ready', 'st.soon': 'Soon', 'st.planned': 'Planned',
       legacyNow: 'For now: old dashboard ↗', legacyShort: 'Old dashboard ↗', noTools: 'No tools match your search.',
       news: 'Recent updates', links: 'Quick links', lS123: 'Forms ↗', lAgol: 'Data portal ↗', lLegacy: 'Old dashboard ↗', lSite: 'RegaPro website',
-      signout: 'Sign out', navHome: 'ETT', navHub: 'Hub', navAll: 'All', navLabel: 'ETT tools', crumb: 'ETT tools hub',
+      signout: 'Sign out', navHome: 'ETT', navHub: 'Hub', navAll: 'All', navLabel: 'ETT tools', navSoon: 'soon', crumb: 'ETT tools hub',
       errLib: 'A required library did not load. Check the connection and reload.', errSignin: 'Sign-in failed: {0}',
       uM: 'm', uPcs: '',
-      crumbHub: 'ETT Geotech', eyebrow: 'Tools hub', heroA: 'Drilling and sampling data —', heroB: 'in one place, in real time',
+      crumbHub: 'ETT Geotechnical Investigation', eyebrow: 'Tools hub', heroA: 'Drilling and sampling data —', heroB: 'in one place, in real time',
       heroLead: 'Field data shows up straight away as reports, charts and maps. Every tool with one sign-in.',
       ctaDaily: 'Daily report', ctaTools: 'All tools', toolsEyebrow: 'Tools', toolsTitle: 'One tool for each part of the work',
       toolsLead: 'Ready tools open straight away. The rest keep running on the old dashboard until they are rebuilt.',
@@ -96,21 +96,76 @@
     log: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3M9 11h6M9 15h4"/>',
     lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
-    cube: '<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>'
+    cube: '<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',
+    drill: '<path d="M12 2v12M8 4h8M6 9h12"/><path d="M9 14h6l-3 7z"/>'
   };
   const icon = (name) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (ICONS[name] || ICONS.grid) + '</svg>';
 
-  /* ---------- Хэрэгсэл доторх зүүн цэс ---------- */
-  let NAV = null;
+  /* ---------- Хэрэгсэл доторх зүүн цэс ----------
+     window.ETT_NAV байвал бүлгээр (олон хэрэгсэлтэй бүлэг дарахад / хулгана барихад
+     баруун талд дэд цэс гарна), байхгүй бол хуучнаар хэрэгсэл бүрээр. */
+  let NAV = null, FLY = null, FLY_T = null;
+  const navItems = (g) => (g.items || []).map((it) => {
+    if (typeof it === 'string') it = { tool: it };
+    if (it.soon) return { soon: true, label: it[LANG] || it.mn };
+    const x = tools().find((y) => y.id === it.tool);
+    if (!x || !(x.status === 'ready' || x.status === 'soon' || (NAV && x.id === NAV.active))) return null;
+    return { id: x.id, label: it[LANG] || (it.mn && LANG === 'mn' ? it.mn : '') || tx(x).name, path: x.path + (it.q ? '?' + it.q : ''), q: !!it.q, icon: x.icon };
+  }).filter(Boolean);
   function renderNav() {
     if (!NAV) return;
     const { el, active, base } = NAV;
-    const items = tools().filter((x) => x.status === 'ready' || x.status === 'soon' || x.id === active);
+    closeFly(true);
     el.setAttribute('aria-label', t('navLabel'));
-    el.innerHTML =
-      '<a class="ett-home" href="' + esc(base) + '" title="' + esc(t('crumb')) + '">' + icon('home') + '<b>' + esc(t('navHome')) + '</b></a><hr>' +
-      items.map((x) => '<a href="' + esc(base + x.path) + '"' + (x.id === active ? ' aria-current="page"' : '') + ' title="' + esc(tx(x).name) + '">' + icon(x.icon) + '<span>' + esc(tx(x).short) + '</span></a>').join('') +
-      '<div class="ett-fill"></div><a href="' + esc(base) + '#tools" title="' + esc(t('tools')) + '">' + icon('grid') + '<span>' + esc(t('navAll')) + '</span></a>';
+    const head = '<a class="ett-home" href="' + esc(base) + '" title="' + esc(t('crumb')) + '">' + icon('home') + '<b>' + esc(t('navHome')) + '</b></a><hr>';
+    const tail = '<div class="ett-fill"></div><a href="' + esc(base) + '#tools" title="' + esc(t('tools')) + '">' + icon('grid') + '<span>' + esc(t('navAll')) + '</span></a>';
+    const groups = window.ETT_NAV;
+    if (!Array.isArray(groups) || !groups.length) {
+      const items = tools().filter((x) => x.status === 'ready' || x.status === 'soon' || x.id === active);
+      el.innerHTML = head + items.map((x) => '<a href="' + esc(base + x.path) + '"' + (x.id === active ? ' aria-current="page"' : '') + ' title="' + esc(tx(x).name) + '">' + icon(x.icon) + '<span>' + esc(tx(x).short) + '</span></a>').join('') + tail;
+      return;
+    }
+    el.innerHTML = head + groups.map((g, i) => {
+      const gi = g[LANG] || g.mn, its = navItems(g), live = its.filter((x) => !x.soon), on = live.some((x) => x.id === active);
+      if (!live.length) return '';
+      if (its.length === 1) return '<a href="' + esc(base + live[0].path) + '"' + (on ? ' aria-current="page"' : '') + ' title="' + esc(gi.name) + '">' + icon(g.icon) + '<span>' + esc(gi.short) + '</span></a>';
+      return '<button type="button" class="ett-g' + (on ? ' on' : '') + '" data-g="' + i + '" aria-haspopup="true" aria-expanded="false" title="' + esc(gi.name) + '">' + icon(g.icon) + '<span>' + esc(gi.short) + '</span></button>';
+    }).join('') + tail;
+  }
+  function closeFly(now) {
+    clearTimeout(FLY_T); FLY_T = null;
+    if (!FLY) return;
+    const b = FLY.btn; FLY.el.remove(); FLY = null;
+    if (b) b.setAttribute('aria-expanded', 'false');
+    document.removeEventListener('pointerdown', flyDown, true); document.removeEventListener('keydown', flyKey, true);
+    if (now === 'focus' && b) b.focus();
+  }
+  function flyDown(e) { if (FLY && !FLY.el.contains(e.target) && !FLY.btn.contains(e.target)) closeFly(); }
+  function flyKey(e) {
+    if (!FLY) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeFly('focus'); return; }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      const ls = [...FLY.el.querySelectorAll('a')]; if (!ls.length) return;
+      e.preventDefault(); const i = ls.indexOf(document.activeElement);
+      ls[(i < 0 ? (e.key === 'ArrowDown' ? 0 : ls.length - 1) : (i + (e.key === 'ArrowDown' ? 1 : -1) + ls.length) % ls.length)].focus();
+    }
+  }
+  function openFly(btn, focusFirst) {
+    if (FLY && FLY.btn === btn) { clearTimeout(FLY_T); return; }
+    closeFly();
+    const g = window.ETT_NAV[+btn.dataset.g], gi = g[LANG] || g.mn, { active, base } = NAV;
+    const el = document.createElement('div'); el.className = 'ett-fly'; el.setAttribute('role', 'menu'); el.setAttribute('aria-label', gi.name);
+    el.innerHTML = '<div class="ett-fly-h">' + esc(gi.name) + '</div>' + navItems(g).map((x) => x.soon
+      ? '<span class="ett-fly-i soon" aria-disabled="true">' + esc(x.label) + '<em>' + esc(t('navSoon')) + '</em></span>'
+      : '<a class="ett-fly-i" role="menuitem" href="' + esc(base + x.path) + '"' + (x.id === active && !x.q ? ' aria-current="page"' : '') + '>' + esc(x.label) + '</a>').join('');
+    document.body.appendChild(el);
+    const r = btn.getBoundingClientRect(), h = el.offsetHeight;
+    el.style.top = Math.max(8, Math.min(r.top, window.innerHeight - h - 8)) + 'px';
+    el.addEventListener('mouseenter', () => clearTimeout(FLY_T));
+    el.addEventListener('mouseleave', () => { FLY_T = setTimeout(closeFly, 220); });
+    FLY = { el, btn }; btn.setAttribute('aria-expanded', 'true');
+    document.addEventListener('pointerdown', flyDown, true); document.addEventListener('keydown', flyKey, true);
+    if (focusFirst) { const a = el.querySelector('a'); if (a) a.focus(); }
   }
   function mountNav(opts) {
     const o = Object.assign({ active: '', base: '../' }, opts || {});
@@ -118,6 +173,11 @@
     document.body.insertBefore(el, document.body.firstChild);
     document.body.classList.add('ett-has-rail');
     NAV = { el, active: o.active, base: o.base };
+    el.addEventListener('click', (e) => { const b = e.target.closest('.ett-g'); if (!b) return; if (!(FLY && FLY.btn === b)) openFly(b, e.detail === 0); else if (e.detail === 0) { const a = FLY.el.querySelector('a'); if (a) a.focus(); } });
+    el.addEventListener('keydown', (e) => { const b = e.target.closest('.ett-g'); if (b && e.key === 'ArrowDown') { e.preventDefault(); openFly(b, true); } });
+    el.addEventListener('mouseover', (e) => { const b = e.target.closest('.ett-g'); if (b && matchMedia('(hover: hover)').matches) openFly(b, false); });
+    el.addEventListener('mouseout', (e) => { const b = e.target.closest('.ett-g'); if (b && FLY && FLY.btn === b && !(e.relatedTarget && (b.contains(e.relatedTarget) || FLY.el.contains(e.relatedTarget)))) { clearTimeout(FLY_T); FLY_T = setTimeout(closeFly, 220); } });
+    el.addEventListener('scroll', () => closeFly(), { passive: true });
     renderNav();
   }
   function setLang(l) { LANG = l === 'en' ? 'en' : 'mn'; renderNav(); closePop(); }
