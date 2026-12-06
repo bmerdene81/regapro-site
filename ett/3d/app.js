@@ -38,7 +38,7 @@ window.V3 = (function () {
   /* ---------------- Хэл ---------------- */
   const I18N = {
     mn: {
-      docTitle: 'Цооногийн 3D орчин · RegaPro', crumb: 'ЭТТ Геотех', title: 'Цооногийн 3D орчин',
+      docTitle: 'Цооногийн 3D орчин · RegaPro', crumb: 'ЭТТ Геотехникийн судалгаа', title: 'Цооногийн 3D орчин',
       asof: '{0} цооног · {1} нь өрөмдөгдсөн · нийт {2} м', signout: 'Гарах', loading: 'Ачаалж байна…', 'scene.loading': '3D орчин бэлдэж байна…',
       's.view': 'Харагдац', 's.ground': 'Газрын гадарга', 's.labels': 'Цооногийн нэр', 's.plan': 'Төлөвлөсөн үлдсэн гүн', 's.area': 'Төслийн талбай', 's.lic': 'Лиценз', 's.fault': 'Хагарал', 's.outcrop': 'Гарш', 's.frac': 'Ан цав (геофизик AC)', 'fr.lo': '< 30°', 'fr.mid': '30–60°', 'fr.hi': '≥ 60°', 'fr.tip': 'Ан цав · {0} м', 'fr.dip': 'налуу {0}° → {1}°', 'c.geo': 'Геофизик', 'c.dev': 'Тэнхлэг (хазайлтаар)', 'c.devV': 'хэмжсэн · хамгийн их {0}°', 'c.frac': 'Ан цав (AC)', 'c.fracV': '{0} ш · налуу {1}–{2}°', 'c.wl': 'Усны түвшин', 's.lyErr': 'ачаалагдсангүй',
       's.status': 'Төлөв', 's.holes': 'Цооног', 's.search': 'Цооног хайх', 's.noloc': 'Байршилгүй: {0}', 's.none': 'Олдсонгүй',
@@ -109,7 +109,7 @@ window.V3 = (function () {
       'z.OV': 'Хучаас', 'z.MR': 'Үндсэн тааз', 'z.IR': 'Гол тааз', 'z.CO': 'Нүүрсний давхарга', 'z.IF': 'Гол суурь', 'z.MF': 'Үндсэн суурь', 'z.IB': 'Хоорондын чулуулаг'
     },
     en: {
-      docTitle: 'Drillhole 3D · RegaPro', crumb: 'ETT Geotech', title: 'Drillhole 3D',
+      docTitle: 'Drillhole 3D · RegaPro', crumb: 'ETT Geotechnical Investigation', title: 'Drillhole 3D',
       asof: '{0} holes · {1} drilled · {2} m in total', signout: 'Sign out', loading: 'Loading…', 'scene.loading': 'Preparing the 3D scene…',
       's.view': 'View', 's.ground': 'Ground surface', 's.labels': 'Hole names', 's.plan': 'Remaining planned depth', 's.area': 'Project area', 's.lic': 'Licence', 's.fault': 'Faults', 's.outcrop': 'Outcrop', 's.frac': 'Fractures (geophysics AC)', 'fr.lo': '< 30°', 'fr.mid': '30–60°', 'fr.hi': '≥ 60°', 'fr.tip': 'Fracture · {0} m', 'fr.dip': 'dip {0}° → {1}°', 'c.geo': 'Geophysics', 'c.dev': 'Hole path (deviation)', 'c.devV': 'surveyed · max {0}°', 'c.frac': 'Fractures (AC)', 'c.fracV': '{0} · dip {1}–{2}°', 'c.wl': 'Water level', 's.lyErr': 'did not load',
       's.status': 'Status', 's.holes': 'Holes', 's.search': 'Search holes', 's.noloc': 'No location: {0}', 's.none': 'Nothing found',
@@ -3056,7 +3056,9 @@ window.V3 = (function () {
   /* ---------------- Хажуугийн хэсэг ---------------- */
   // Зүүн самбарын табууд: Газар / Цооног / Геологи / Зүсэлт (сүүлд нээснийг санана)
   const TABS = ['map', 'holes', 'geo', 'sec'];
-  let TAB = TABS.includes(store.get('tab', 'map')) ? store.get('tab', 'map') : 'map', LG_ALL = false;
+  // ?tab=sec гэх мэт: зүүн цэсний «Зүсэлт»-ээс шууд тухайн табыг нээнэ
+  const Q_TAB = (() => { try { const q = new URLSearchParams(location.search).get('tab'); return TABS.includes(q) ? q : null; } catch (e) { return null; } })();
+  let TAB = Q_TAB || (TABS.includes(store.get('tab', 'map')) ? store.get('tab', 'map') : 'map'), LG_ALL = false;
   function setTab(k, focus) {
     if (!TABS.includes(k)) return;
     TAB = k; store.set('tab', k);
@@ -3071,7 +3073,7 @@ window.V3 = (function () {
     if (a2) { const n = SEC.list.length; a2.textContent = n ? String(n) : ''; a2.hidden = !n; }
   }
   // Самбарыг хураах: зөвхөн табын тэмдгүүд үлдэнэ (sideMin-д санана)
-  let SIDE_MIN = store.get('sideMin', false) === true;
+  let SIDE_MIN = Q_TAB ? false : store.get('sideMin', false) === true;
   function setSideMin(on) {
     SIDE_MIN = !!on; store.set('sideMin', SIDE_MIN);
     const v = document.querySelector('.v3'); if (v) v.classList.toggle('side-min', SIDE_MIN);
