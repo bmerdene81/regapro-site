@@ -151,9 +151,9 @@ body:not(.is-admin) .adm{display:none !important}
 </header>
 
 <nav class="tabs" role="tablist" aria-label="Хэсгүүд">
-  <button role="tab" id="t-overview" aria-controls="p-overview" aria-selected="true" data-i18n="tab.overview">Тойм</button>
+  <button role="tab" id="t-days" aria-controls="p-days" aria-selected="true" data-i18n="tab.days">Өдөр тутмын бүртгэл</button>
+  <button role="tab" id="t-overview" aria-controls="p-overview" aria-selected="false" data-i18n="tab.overview">Тойм</button>
   <button role="tab" id="t-holes" aria-controls="p-holes" aria-selected="false" data-i18n="tab.holes">Цооногоор</button>
-  <button role="tab" id="t-days" aria-controls="p-days" aria-selected="false" data-i18n="tab.days">Өдөр тутмын бүртгэл</button>
   <button role="tab" id="t-dq" class="adm" aria-controls="p-dq" aria-selected="false" data-i18n="tab.dq">Өгөгдлийн чанар</button>
   <button class="btn fbtn" type="button" id="filterToggle" aria-expanded="false" data-i18n="filters">Шүүлтүүр</button>
 </nav>
@@ -189,7 +189,7 @@ body:not(.is-admin) .adm{display:none !important}
     <div id="loading"><span class="spin" aria-hidden="true"></span> <span data-i18n="loading">Өгөгдөл ачаалж байна…</span></div>
 
     <!-- 1. Тойм -->
-    <section class="panel on" id="p-overview" role="tabpanel" aria-labelledby="t-overview">
+    <section class="panel" id="p-overview" role="tabpanel" aria-labelledby="t-overview">
       <div class="grid kpis" id="kpis"></div>
       <div class="card mt">
         <div class="hd"><h2><span data-i18n="c.prog">Ажлын захиалгын гүйцэтгэл</span> <small data-i18n="c.progSub">хийсэн / захиалсан · үлдсэн · сүүлийн 4 долоо хоногийн хурдаар дуусах огноо</small></h2></div>
@@ -225,7 +225,7 @@ body:not(.is-admin) .adm{display:none !important}
     </section>
 
     <!-- 3. Өдөр тутмын бүртгэл -->
-    <section class="panel" id="p-days" role="tabpanel" aria-labelledby="t-days">
+    <section class="panel on" id="p-days" role="tabpanel" aria-labelledby="t-days">
       <div class="grid kpis" id="dyKpis"></div>
       <div class="card mt">
         <div class="hd"><h2><span data-i18n="dy.holes">Цооног</span> <small data-i18n="dy.holesHint">сонгоход бүх хэсэг шүүгдэнэ</small></h2></div>
@@ -292,7 +292,7 @@ body:not(.is-admin) .adm{display:none !important}
 
 <script src="../shared/tools.js?v=20261203a"></script>
 <script src="../shared/ett.js?v=20261203a"></script>
-<script src="app.js?v=20261206d"></script>
+<script src="app.js?v=20261206e"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'lab-progress', base: '../' }); LP.boot();</script>
 </body>
