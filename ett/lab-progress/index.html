@@ -14,7 +14,24 @@
 <link rel="stylesheet" href="../shared/tool.css?v=20261128b">
 <style>
 body:not(.is-admin) .adm{display:none !important}
-#kpis,#dyKpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+#kpis,#dyKpis,#woKpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.wotools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px}
+.wotools label{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-2)}
+.wotools select,.wotools input[type=search]{font:inherit;font-size:13px;padding:6px 8px;border:1px solid #cfd8e0;border-radius:8px;background:#fff;color:var(--ink);color-scheme:light}
+.wotools input[type=search]{min-width:220px}.wotools .fill{flex:1}
+.wtg{border:1px solid #cfd8e0;background:#fff;border-radius:999px;padding:5px 11px;font:600 12.5px/1.2 var(--font);color:var(--ink-2);cursor:pointer}
+.wtg[aria-pressed="true"]{background:#e8f2e8;border-color:#9fd4b4;color:#1e5e2c}
+.wolg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink-2);margin-bottom:6px}
+.wotbl{max-height:620px}.wotbl .tbl td,.wotbl .tbl th{padding:5px 6px}
+.wotbl th.wc,.wotbl td.wc{text-align:center;width:40px;padding-left:2px;padding-right:2px}
+.wotbl th.wc{text-transform:none;letter-spacing:0}
+.wotbl tr.tot td{font-weight:700;background:#f3f6f8!important;font-size:12px;line-height:1.2;font-variant-numeric:tabular-nums}
+.wotbl tr.tot .sub{font-weight:500;color:var(--ink-3);font-size:11px}
+.wotbl td.nw{white-space:nowrap}.wotbl td.ok{color:#1e5e2c;font-weight:700}
+.wotbl a.ett-slink{color:var(--navy-600,#1b4560);font-weight:600;text-decoration:none}.wotbl a.ett-slink:hover{text-decoration:underline}
+.wi{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px}
+.wi.o{background:#2a7fd4}.wi.d{background:#2e9e5b}.wi.l{border:2px solid #e07b24;box-sizing:border-box}.wi.x{background:#dc3c3d;width:8px;height:8px}
+.wsum tbody tr{cursor:pointer}.wsum tbody tr:hover td{background:#eef4f8}.wsum tfoot td{font-weight:700;border-top:1px solid var(--line)}
 .kbar{height:8px;border-radius:4px;background:#e3ebe5;display:flex;overflow:hidden}.kbar i{display:block;height:100%}.kbar i.b{background:#a9d6b6}.kbar i.p{background:#2e8b33}
 .kpi .kbw{margin:6px 0 2px}
 .kpi .sub2{font-size:12.5px;color:var(--ink-2)}
@@ -127,7 +144,7 @@ body:not(.is-admin) .adm{display:none !important}
 #dayTbl{max-height:min(460px,max(320px,calc(100vh - 380px)))}
 @media (max-width:1180px){.row-c{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:1100px){.splist{grid-template-columns:minmax(0,1fr)}.tdet{position:static;max-height:none}}
-@media (max-width:700px){.htbl .opt,.dtbl .opt{display:none}.tbars{grid-template-columns:110px minmax(0,1fr) 78px}.fmts.f3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.htbl .opt,.dtbl .opt,.wotbl .opt{display:none}.tbars{grid-template-columns:110px minmax(0,1fr) 78px}.fmts.f3{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -154,6 +171,7 @@ body:not(.is-admin) .adm{display:none !important}
   <button role="tab" id="t-days" aria-controls="p-days" aria-selected="true" data-i18n="tab.days">Өдөр тутмын бүртгэл</button>
   <button role="tab" id="t-overview" aria-controls="p-overview" aria-selected="false" data-i18n="tab.overview">Тойм</button>
   <button role="tab" id="t-holes" aria-controls="p-holes" aria-selected="false" data-i18n="tab.holes">Цооногоор</button>
+  <button role="tab" id="t-orders" aria-controls="p-orders" aria-selected="false" data-i18n="tab.orders">Захиалгын хуудас</button>
   <button role="tab" id="t-dq" class="adm" aria-controls="p-dq" aria-selected="false" data-i18n="tab.dq">Өгөгдлийн чанар</button>
   <button class="btn fbtn" type="button" id="filterToggle" aria-expanded="false" data-i18n="filters">Шүүлтүүр</button>
 </nav>
@@ -256,6 +274,35 @@ body:not(.is-admin) .adm{display:none !important}
     </section>
 
     <!-- 4. Өгөгдлийн чанар -->
+    <!-- 4. Захиалгын хуудас -->
+    <section class="panel" id="p-orders" role="tabpanel" aria-labelledby="t-orders">
+      <div class="grid kpis" id="woKpis"></div>
+      <div class="card mt">
+        <div class="hd"><h2><span data-i18n="dy.holes">Цооног</span> <small data-i18n="wo.src">Захиалгын хуудаснаас шөнө бүр шинэчлэгдэнэ</small></h2></div>
+        <div class="presets dyh" id="woHoles"></div>
+      </div>
+      <div class="card mt" id="woSumCard">
+        <div class="hd"><h2><span data-i18n="wo.sum">Цооног бүрээр</span> <small data-i18n="wo.sumSub">мөр дээр дарвал тэр цооногийг сонгоно</small></h2></div>
+        <div class="tblwrap" id="woSum"></div>
+      </div>
+      <div class="card mt">
+        <div class="hd"><h2><span data-i18n="wo.list">Дээжийн жагсаалт</span> <small id="woSub"></small></h2></div>
+        <div class="wotools">
+          <button type="button" class="wtg" id="woOrd" aria-pressed="true" data-i18n="wo.onlyOrd">Зөвхөн шинжилгээтэй</button>
+          <button type="button" class="wtg" id="woLeft" aria-pressed="false" data-i18n="wo.onlyLeft">Зөвхөн үлдсэн</button>
+          <label><span data-i18n="wo.lith">Литологи</span> <select id="woLith"></select></label>
+          <label><span data-i18n="wo.test">Шинжилгээ</span> <select id="woTest"></select></label>
+          <input type="search" id="woSearch" data-i18n-ph="wo.search" placeholder="Дээж, лабын дугаараар хайх" aria-label="Хайх">
+          <span class="fill"></span>
+          <button type="button" class="btn" id="woXlsx"><span aria-hidden="true">⤓</span> <span data-i18n="wo.dlX">Excel</span></button>
+          <button type="button" class="btn" id="woCsv"><span aria-hidden="true">⤓</span> <span data-i18n="wo.dlC">CSV</span></button>
+        </div>
+        <div class="wolg" id="woLegend"></div>
+        <div class="tblwrap wotbl" id="woTbl"></div>
+        <p class="hint2" id="woMore" hidden></p>
+      </div>
+    </section>
+
     <section class="panel adm" id="p-dq" role="tabpanel" aria-labelledby="t-dq">
       <div class="grid kpis dqk" id="dqKpis"></div>
       <div id="dqList"></div>
@@ -290,9 +337,9 @@ body:not(.is-admin) .adm{display:none !important}
   </div>
 </dialog>
 
-<script src="../shared/tools.js?v=20261206n"></script>
+<script src="../shared/tools.js?v=20261206o"></script>
 <script src="../shared/ett.js?v=20261206n"></script>
-<script src="app.js?v=20261206n"></script>
+<script src="app.js?v=20261206o"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'lab-progress', base: '../' }); LP.boot();</script>
 </body>
