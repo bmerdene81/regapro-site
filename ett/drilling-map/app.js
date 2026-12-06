@@ -47,7 +47,7 @@ window.DM = (function () {
 
   const I18N = {
     mn: {
-      docTitle: 'Өрөмдлөгийн зураг · RegaPro', crumb: 'ЭТТ Геотех', title: 'Өрөмдлөгийн зураг',
+      docTitle: 'Өрөмдлөгийн зураг · RegaPro', crumb: 'ЭТТ Геотехникийн судалгаа', title: 'Өрөмдлөгийн зураг',
       refresh: 'Шинэчлэх', signout: 'Гарах',
       checking: 'Нэвтрэлт шалгаж байна…', loading: 'Өгөгдөл ачаалж байна…',
       asof: '{0} цооног · сүүлийн мэдээ {1}', updated: 'Шинэчилсэн {0}',
@@ -92,7 +92,7 @@ window.DM = (function () {
       'err.map': 'Газрын зураг нээгдсэнгүй.'
     },
     en: {
-      docTitle: 'Drilling map · RegaPro', crumb: 'ETT Geotech', title: 'Drilling map',
+      docTitle: 'Drilling map · RegaPro', crumb: 'ETT Geotechnical Investigation', title: 'Drilling map',
       refresh: 'Refresh', signout: 'Sign out',
       checking: 'Checking sign-in…', loading: 'Loading data…',
       asof: '{0} holes · latest report {1}', updated: 'Updated {0}',
