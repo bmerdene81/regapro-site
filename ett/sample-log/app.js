@@ -40,7 +40,7 @@
   /* ---------------- Хэл ---------------- */
   const I18N = {
     mn: {
-      docTitle: 'Дээжийн бүртгэл · RegaPro', crumb: 'ЭТТ Геотех', title: 'Дээжийн бүртгэл',
+      docTitle: 'Дээжийн бүртгэл · RegaPro', crumb: 'ЭТТ Геотехникийн судалгаа', title: 'Дээжийн бүртгэл',
       asof: '{0} цооног · {1} төлөвлөгөө · сүүлд шинэчилсэн төлөвлөгөө {2}', updated: 'Шинэчилсэн {0}', refresh: 'Шинэчлэх', signout: 'Гарах',
       'tab.overview': 'Тойм', 'tab.holes': 'Цооногийн бүртгэл', 'tab.plan': 'Дээжлэлтийн төлөвлөгөө', 'tab.dq': 'Өгөгдлийн чанар',
       filters: 'Шүүлтүүр', clear: 'Цэвэрлэх', 'f.status': 'Төлөв', 'f.program': 'Хөтөлбөр', 'f.group': 'Бүлэг', 'f.plan': 'Төлөвлөгөө (PDF)',
@@ -94,7 +94,7 @@
       'exp.s.summary': 'Хураангуй', 'exp.s.register': 'Цооногийн бүртгэл', 'exp.s.progress': 'Гүний гүйцэтгэл', 'exp.s.details': 'Цооног тус бүрийн дэлгэрэнгүй',
       'exp.s.samples': 'Дээжлэлтийн хэсгээр', 'exp.s.plans': 'Төлөвлөгөөний жагсаалт', 'exp.s.dq': 'Өгөгдлийн чанар',
       'exp.rep': 'Дээжийн бүртгэлийн тайлан', 'exp.made': 'Үүсгэсэн: {0}', 'exp.scopeInfo': 'Хамрах хүрээ', 'exp.holesInfo': 'Цооног', 'exp.filtersInfo': 'Шүүлтүүр', 'exp.noFilter': 'Шүүлтүүргүй',
-      'exp.page': '{0} / {1}', 'exp.footer': 'RegaPro · ЭТТ Геотех · Дээжийн бүртгэл', 'exp.summarySheet': 'Хураангуй', 'exp.records': 'Цооног', 'exp.charts': 'График',
+      'exp.page': '{0} / {1}', 'exp.footer': 'RegaPro · ЭТТ Геотехникийн судалгаа · Дээжийн бүртгэл', 'exp.summarySheet': 'Хураангуй', 'exp.records': 'Цооног', 'exp.charts': 'График',
       'exp.statusT': 'Төлөвөөр', 'exp.progT': 'Хөтөлбөр ба бүлгээр', 'exp.unitT': 'Дээжлэлтийн хэсгээр', 'exp.nothing': 'Мэдээлэл алга.',
       'signin.h': 'Нэвтрэх шаардлагатай', 'signin.btn': 'Нэвтрэх',
       'err.lib': 'Шаардлагатай сан ачаалагдсангүй. Интернэт холболтоо шалгаад дахин ачаална уу.', 'err.load': 'Өгөгдөл ачаалж чадсангүй: {0}', 'err.signin': 'Нэвтэрч чадсангүй: {0}', 'err.part': 'Зарим өгөгдөл ачаалагдсангүй ({0}). Бусад нь хэвийн.',
@@ -125,7 +125,7 @@
       'col.from': 'Эхлэх, м', 'col.to': 'Дуусах, м', 'col.tyPlan': 'ТҮ төл.', 'col.tyDone': 'ТҮ авсан', 'col.pltPlan': 'PLT төл.', 'col.pltDone': 'PLT хийсэн', 'col.state': 'Төлөв', 'col.note': 'Тэмдэглэл', 'col.lith': 'Литологи', 'col.ints': 'Бүрэн интервал'
     },
     en: {
-      docTitle: 'Sample log · RegaPro', crumb: 'ETT Geotech', title: 'Sample log',
+      docTitle: 'Sample log · RegaPro', crumb: 'ETT Geotechnical Investigation', title: 'Sample log',
       asof: '{0} holes · {1} plans · latest plan update {2}', updated: 'Updated {0}', refresh: 'Refresh', signout: 'Sign out',
       'tab.overview': 'Overview', 'tab.holes': 'Hole register', 'tab.plan': 'Sampling plan', 'tab.dq': 'Data quality',
       filters: 'Filters', clear: 'Clear', 'f.status': 'Status', 'f.program': 'Programme', 'f.group': 'Group', 'f.plan': 'Plan (PDF)',
@@ -179,7 +179,7 @@
       'exp.s.summary': 'Summary', 'exp.s.register': 'Hole register', 'exp.s.progress': 'Depth progress', 'exp.s.details': 'Per-hole detail',
       'exp.s.samples': 'By sampling unit', 'exp.s.plans': 'Plan list', 'exp.s.dq': 'Data quality',
       'exp.rep': 'Sample log report', 'exp.made': 'Created: {0}', 'exp.scopeInfo': 'Scope', 'exp.holesInfo': 'Holes', 'exp.filtersInfo': 'Filters', 'exp.noFilter': 'No filters',
-      'exp.page': '{0} / {1}', 'exp.footer': 'RegaPro · ETT Geotech · Sample log', 'exp.summarySheet': 'Summary', 'exp.records': 'Holes', 'exp.charts': 'Charts',
+      'exp.page': '{0} / {1}', 'exp.footer': 'RegaPro · ETT Geotechnical Investigation · Sample log', 'exp.summarySheet': 'Summary', 'exp.records': 'Holes', 'exp.charts': 'Charts',
       'exp.statusT': 'By status', 'exp.progT': 'By programme and group', 'exp.unitT': 'By sampling unit', 'exp.nothing': 'Nothing to show.',
       'signin.h': 'Sign-in required', 'signin.btn': 'Sign in',
       'err.lib': 'A required library did not load. Check the connection and reload.', 'err.load': 'Could not load the data: {0}', 'err.signin': 'Sign-in failed: {0}', 'err.part': 'Some data did not load ({0}). The rest works.',
