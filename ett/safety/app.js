@@ -26,7 +26,7 @@
   /* ---------------- Хэл ---------------- */
   const I18N = {
     mn: {
-      docTitle: 'Аюулгүй ажиллагаа · RegaPro', crumb: 'ЭТТ Геотех', title: 'Аюулгүй ажиллагаа',
+      docTitle: 'Аюулгүй ажиллагаа · RegaPro', crumb: 'ЭТТ Геотехникийн судалгаа', title: 'Аюулгүй ажиллагаа',
       asof: 'Сүүлийн тайлан: {0} · {1} тайлан', updated: 'Шинэчилсэн {0}', refresh: 'Шинэчлэх', signout: 'Гарах',
       'tab.overview': 'Тойм', 'tab.reports': '7 хоногийн тайлан', 'tab.people': 'Ажилтнууд', 'tab.dq': 'Өгөгдлийн чанар',
       filters: 'Шүүлтүүр', clear: 'Цэвэрлэх', 'f.period': 'Хугацаа', 'f.from': 'Эхлэх', 'f.to': 'Дуусах', 'f.prog': 'Хөтөлбөр', 'f.theme': 'Сэдэв',
@@ -76,13 +76,13 @@
       'rep.tReports': '7 хоногийн тайлангууд', 'rep.tPeople': 'Ажилтнууд', 'rep.tGaps': 'Тайлангүй 7 хоног', 'rep.tThemes': 'Сэдэв', 'rep.tDq': 'Өгөгдлийн чанар',
       'rep.cWeeks': 'Зураг 1. Долоо хоног бүрийн тайлан', 'rep.cActs': 'Зураг 2. Хийгдсэн ажил', 'rep.cThemes': 'Зураг 3. ХАБ-ын мэдээлэлд дурдсан сэдэв', 'rep.cMatrix': 'Зураг 4. Ажилтан бүрийн ирц',
       'rep.more': '… нийт {0} мөр, бүгд Excel тайланд', 'rep.xMain': 'Тойм',
-      'wr.title': '7 ХОНОГИЙН ХАБЭА-Н ТАЙЛАН', 'wr.sub': 'Weekly HSE report · ЭТТ Геотех', 'wr.made': 'Бэлтгэсэн: {0} · RegaPro · ЭТТ Геотех', 'wr.photos': 'Зураг', 'wr.sig': 'Гарын үсэг', 'wr.noSig': '(гарын үсэг хавсаргаагүй)',
+      'wr.title': '7 ХОНОГИЙН ХАБЭА-Н ТАЙЛАН', 'wr.sub': 'Weekly HSE report · ЭТТ Геотехникийн судалгаа', 'wr.made': 'Бэлтгэсэн: {0} · RegaPro · ЭТТ Геотехникийн судалгаа', 'wr.photos': 'Зураг', 'wr.sig': 'Гарын үсэг', 'wr.noSig': '(гарын үсэг хавсаргаагүй)',
       'signin.h': 'Нэвтрэх шаардлагатай', 'signin.btn': 'Нэвтрэх',
       'err.lib': 'Шаардлагатай сан ачаалагдсангүй. Интернэт холболтоо шалгаад дахин ачаална уу.', 'err.load': 'Өгөгдөл ачаалж чадсангүй: {0}', 'err.signin': 'Нэвтэрч чадсангүй: {0}',
       wd: ['Ням', 'Даваа', 'Мягмар', 'Лхагва', 'Пүрэв', 'Баасан', 'Бямба'], prev: '‹ Өмнөх', next: 'Дараах ›'
     },
     en: {
-      docTitle: 'Safety · RegaPro', crumb: 'ETT Geotech', title: 'Safety',
+      docTitle: 'Safety · RegaPro', crumb: 'ETT Geotechnical Investigation', title: 'Safety',
       asof: 'Latest report: {0} · {1} reports', updated: 'Updated {0}', refresh: 'Refresh', signout: 'Sign out',
       'tab.overview': 'Overview', 'tab.reports': 'Weekly reports', 'tab.people': 'People', 'tab.dq': 'Data quality',
       filters: 'Filters', clear: 'Clear', 'f.period': 'Period', 'f.from': 'From', 'f.to': 'To', 'f.prog': 'Program', 'f.theme': 'Topic',
@@ -132,7 +132,7 @@
       'rep.tReports': 'Weekly reports', 'rep.tPeople': 'People', 'rep.tGaps': 'Weeks without a report', 'rep.tThemes': 'Topics', 'rep.tDq': 'Data quality',
       'rep.cWeeks': 'Figure 1. Weekly reports', 'rep.cActs': 'Figure 2. Work done', 'rep.cThemes': 'Figure 3. Topics in the HSE notes', 'rep.cMatrix': 'Figure 4. Attendance by person',
       'rep.more': '… {0} rows in total, all in the Excel report', 'rep.xMain': 'Summary',
-      'wr.title': 'WEEKLY HSE REPORT', 'wr.sub': 'ETT Geotech', 'wr.made': 'Prepared: {0} · RegaPro · ETT Geotech', 'wr.photos': 'Photos', 'wr.sig': 'Signature', 'wr.noSig': '(no signature attached)',
+      'wr.title': 'WEEKLY HSE REPORT', 'wr.sub': 'ETT Geotechnical Investigation', 'wr.made': 'Prepared: {0} · RegaPro · ETT Geotechnical Investigation', 'wr.photos': 'Photos', 'wr.sig': 'Signature', 'wr.noSig': '(no signature attached)',
       'signin.h': 'Sign-in required', 'signin.btn': 'Sign in',
       'err.lib': 'A required library did not load. Check the connection and reload.', 'err.load': 'Could not load the data: {0}', 'err.signin': 'Sign-in failed: {0}',
       wd: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], prev: '‹ Previous', next: 'Next ›'
