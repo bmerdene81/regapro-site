@@ -31,6 +31,35 @@ body:not(.is-admin) .adm{display:none !important}
 .wotbl a.ett-slink{color:var(--navy-600,#1b4560);font-weight:600;text-decoration:none}.wotbl a.ett-slink:hover{text-decoration:underline}
 .wi{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px}
 .wi.o{background:#2a7fd4}.wi.d{background:#2e9e5b}.wi.l{border:2px solid #e07b24;box-sizing:border-box}.wi.x{background:#dc3c3d;width:8px;height:8px}
+#siKpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.kpi.warnk{background:#fffaf2;border:1px solid #f3dfbd}.kpi.warnk .val{color:#8a4b00}
+.sierr{background:#fdecec;color:#a32d2d;border:1px solid #f7c1c1;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:13px}
+.wotools .wtg small{font-weight:500;color:var(--ink-3);margin-left:2px}.wotools .wtg[aria-pressed="true"] small{color:#1e5e2c}
+.sibulk{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 10px;font-size:12.5px;color:var(--ink-2)}
+.sibulk label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}.sibulk input,.qh input{width:16px;height:16px;accent-color:#1b4560;margin:0;color-scheme:light}.sibulk .btn[hidden]{display:none}
+.qc{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;margin-bottom:8px}
+.qc.qok{background:#fbfdfb}.qc.qbulk{border:2px solid #9fc4e4;background:#f5f9fd}
+.qh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qn{flex:1;min-width:0;font-size:13.5px;line-height:1.35}.qn b,.qn a{font-weight:700}
+.qn a.ett-slink{color:var(--navy-600,#1b4560);text-decoration:none}.qn a.ett-slink:hover{text-decoration:underline}
+.qm{color:var(--ink-3);font-size:12px;font-weight:400}
+.qb{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.qb.l{background:#fff4e5;color:#8a4b00}.qb.d{background:#e8f2e8;color:#1e5e2c}.qb.c{background:#eeedfe;color:#3c3489}
+.qt{margin:8px 0;padding:8px 10px;background:#f4f6f8;border-radius:8px;font-size:13px;line-height:1.5;color:var(--ink)}
+.qo{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px}
+.qk{color:var(--ink-3);font-size:12px;margin-right:2px}
+.qtag{display:inline-block;font-size:11.5px;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.qtag.d{background:#e8f2e8;color:#1e5e2c}.qtag.l{background:#fff4e5;color:#8a4b00}.qtag.x{background:#fdecec;color:#a32d2d}.qtag.o{background:#e6f1fb;color:#0c447c}
+.qhint{font-size:12px;color:#185fa5;margin-top:6px}
+.qa{border-left:3px solid #2e9e5b;padding:4px 10px;margin-top:8px;font-size:13px;line-height:1.45}.qa b{color:#1e5e2c}
+.qa.old{border-left-color:#b4b2a9;color:var(--ink-2)}.qa.old b{color:var(--ink-2)}
+.qf{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}.qchg{margin-top:6px;font-size:12.5px}
+.qd{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.qrow{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.qrow textarea{flex:1;min-width:220px;font:inherit;font-size:13px;padding:6px 8px;border:1px solid #cfd8e0;border-radius:8px;min-height:38px;resize:vertical;background:#fff;color:var(--ink);color-scheme:light}
+.qmsg{font-size:12px;color:var(--ink-3);margin-top:4px}.qmsg.err{color:#a32d2d}.qmsg:empty{display:none}
+.sinote{font-size:12px;color:var(--ink-3);margin:6px 0 0}
+.sireg td.note2{max-width:420px}
 .wsum tbody tr{cursor:pointer}.wsum tbody tr:hover td{background:#eef4f8}.wsum tfoot td{font-weight:700;border-top:1px solid var(--line)}
 .kbar{height:8px;border-radius:4px;background:#e3ebe5;display:flex;overflow:hidden}.kbar i{display:block;height:100%}.kbar i.b{background:#a9d6b6}.kbar i.p{background:#2e8b33}
 .kpi .kbw{margin:6px 0 2px}
@@ -173,6 +202,7 @@ body:not(.is-admin) .adm{display:none !important}
   <button role="tab" id="t-overview" aria-controls="p-overview" aria-selected="false" data-i18n="tab.overview">Тойм</button>
   <button role="tab" id="t-holes" aria-controls="p-holes" aria-selected="false" data-i18n="tab.holes">Цооногоор</button>
   <button role="tab" id="t-orders" aria-controls="p-orders" aria-selected="false" data-i18n="tab.orders">Захиалгын хуудас</button>
+  <button role="tab" id="t-insp" aria-controls="p-insp" aria-selected="false" data-i18n="tab.insp">Дээжийн бүртгэл (ЭТТ хариу)</button>
   <button role="tab" id="t-dq" class="adm" aria-controls="p-dq" aria-selected="false" data-i18n="tab.dq">Өгөгдлийн чанар</button>
   <button class="btn fbtn" type="button" id="filterToggle" aria-expanded="false" data-i18n="filters">Шүүлтүүр</button>
 </nav>
@@ -274,7 +304,6 @@ body:not(.is-admin) .adm{display:none !important}
       </div>
     </section>
 
-    <!-- 4. Өгөгдлийн чанар -->
     <!-- 4. Захиалгын хуудас -->
     <section class="panel" id="p-orders" role="tabpanel" aria-labelledby="t-orders">
       <div class="grid kpis" id="woKpis"></div>
@@ -304,6 +333,42 @@ body:not(.is-admin) .adm{display:none !important}
       </div>
     </section>
 
+    <!-- 5. Дээжийн бүртгэл (ЭТТ хариу) -->
+    <section class="panel" id="p-insp" role="tabpanel" aria-labelledby="t-insp">
+      <div class="sierr" id="siErr" role="alert" hidden></div>
+      <div class="grid kpis" id="siKpis"></div>
+      <div class="card mt">
+        <div class="hd"><h2><span data-i18n="si.qs">Лабын асуулга</span> <small id="siSub"></small></h2></div>
+        <p class="hint2" data-i18n="si.qsSub">Хариу шууд хадгалагдаж, лабынхан энд харна. Сүүлд өгсөн хариу хүчинтэй.</p>
+        <div class="wotools" id="siSt"></div>
+        <div class="wotools" id="siTy"></div>
+        <div class="wotools"><input type="search" id="siSearch" data-i18n-ph="si.search" placeholder="Дээж, лабын №, тэмдэглэлээр хайх" aria-label="Хайх"></div>
+        <div class="sibulk" id="siBulk">
+          <label><input type="checkbox" id="siAll"> <span data-i18n="si.all">Харагдаж буйг бүгдийг сонгох</span></label>
+          <span id="siSelN"></span>
+          <button type="button" class="btn" id="siBulkAns" data-i18n="si.bulk" hidden>Сонгосонд нэг хариу өгөх</button>
+          <button type="button" class="btn" id="siBulkClose" hidden>Өмнө нь шийдэгдсэн гэж хаах</button>
+          <span class="qmsg" id="siBulkMsg" role="status"></span>
+        </div>
+        <div class="qc qbulk" id="siBulkForm" hidden></div>
+        <div id="siList"></div>
+        <p class="sinote" id="siSrc"></p>
+      </div>
+      <div class="card mt">
+        <div class="hd"><h2><span data-i18n="si.reg">Бүртгэлийн жагсаалт</span> <small id="siRegSub"></small></h2></div>
+        <div class="wotools">
+          <span id="siRegF"></span>
+          <input type="search" id="siRegSearch" data-i18n-ph="si.regSearch" placeholder="Дээж, цооног, тэмдэглэлээр хайх" aria-label="Хайх">
+          <span class="fill"></span>
+          <button type="button" class="btn" id="siXlsx"><span aria-hidden="true">⤓</span> <span data-i18n="wo.dlX">Excel</span></button>
+          <button type="button" class="btn" id="siCsv"><span aria-hidden="true">⤓</span> <span data-i18n="wo.dlC">CSV</span></button>
+        </div>
+        <div class="tblwrap wotbl" id="siReg"></div>
+        <p class="hint2" id="siRegMore" hidden></p>
+      </div>
+    </section>
+
+    <!-- 6. Өгөгдлийн чанар -->
     <section class="panel adm" id="p-dq" role="tabpanel" aria-labelledby="t-dq">
       <div class="grid kpis dqk" id="dqKpis"></div>
       <div id="dqList"></div>
@@ -338,9 +403,9 @@ body:not(.is-admin) .adm{display:none !important}
   </div>
 </dialog>
 
-<script src="../shared/tools.js?v=20261206o"></script>
+<script src="../shared/tools.js?v=20261206q"></script>
 <script src="../shared/ett.js?v=20261206n"></script>
-<script src="app.js?v=20261206p"></script>
+<script src="app.js?v=20261206q"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'lab-progress', base: '../' }); LP.boot();</script>
 </body>
