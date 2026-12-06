@@ -27,7 +27,7 @@
   /* ---------------- Хэл ---------------- */
   const I18N = {
     mn: {
-      docTitle: 'Мониторинг · RegaPro', crumb: 'ЭТТ Геотех', title: 'Мониторинг', sub2: 'Дээж хадгалалтын температур',
+      docTitle: 'Мониторинг · RegaPro', crumb: 'ЭТТ Геотехникийн судалгаа', title: 'Мониторинг', sub2: 'Дээж хадгалалтын температур',
       asof: 'Сүүлийн хяналт: {0} · {1} бүртгэл', updated: 'Шинэчилсэн {0}', refresh: 'Шинэчлэх', signout: 'Гарах',
       'tab.overview': 'Тойм', 'tab.loc': 'Байршлаар', 'tab.recs': 'Хэмжилтүүд', 'tab.alerts': 'Анхааруулга', 'tab.dq': 'Өгөгдлийн чанар',
       filters: 'Шүүлтүүр', clear: 'Цэвэрлэх', 'f.period': 'Хугацаа', 'f.from': 'Эхлэх', 'f.to': 'Дуусах', 'f.loc': 'Байршил', 'f.person': 'Хянасан хүн',
@@ -78,7 +78,7 @@
       wd: ['Ня', 'Да', 'Мя', 'Лх', 'Пү', 'Ба', 'Бя']
     },
     en: {
-      docTitle: 'Monitoring · RegaPro', crumb: 'ETT Geotech', title: 'Monitoring', sub2: 'Sample storage temperature',
+      docTitle: 'Monitoring · RegaPro', crumb: 'ETT Geotechnical Investigation', title: 'Monitoring', sub2: 'Sample storage temperature',
       asof: 'Latest check: {0} · {1} records', updated: 'Updated {0}', refresh: 'Refresh', signout: 'Sign out',
       'tab.overview': 'Overview', 'tab.loc': 'By location', 'tab.recs': 'Records', 'tab.alerts': 'Alerts', 'tab.dq': 'Data quality',
       filters: 'Filters', clear: 'Clear', 'f.period': 'Period', 'f.from': 'From', 'f.to': 'To', 'f.loc': 'Location', 'f.person': 'Checked by',
