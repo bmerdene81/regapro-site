@@ -180,7 +180,7 @@
     el.addEventListener('scroll', () => closeFly(), { passive: true });
     renderNav();
   }
-  function setLang(l) { LANG = l === 'en' ? 'en' : 'mn'; renderNav(); closePop(); }
+  function setLang(l) { LANG = l === 'en' ? 'en' : 'mn'; renderNav(); closePop(); fxUpd(); }
 
 
   /* ---------- Хэрэгсэл хооронд холбох ----------
@@ -442,6 +442,142 @@
       });
     }, () => { show('gate'); gateError(t('errLib')); });
   }
+
+  /* ---------- Шүүлтүүрийн самбар: хэсгүүдийг хураах (бүх хэрэгсэлд) ----------
+     aside.filters > .fsec бүрийн h3 дээр дарахад хэсэг эвхэгдэнэ. Хураасан үед
+     баруун талд товч төлөв («Бүгд (9)», «2 / 4», «30 хоног»). Төлвийг хэрэгсэл
+     бүрээр localStorage-д санана. 12-оос олон мөртэй жагсаалтад хайлт нэмнэ. */
+  const FX_STR = {
+    mn: { all: 'Бүгд', collapse: 'Хураах', expand: 'Дэлгэх', collapseT: 'Бүх хэсгийг хураах', expandT: 'Бүх хэсгийг дэлгэх', find: 'Хайх…', days: 'хоног' },
+    en: { all: 'All', collapse: 'Collapse', expand: 'Expand', collapseT: 'Collapse all sections', expandT: 'Expand all sections', find: 'Search…', days: 'days' }
+  };
+  const fxT = (k) => (FX_STR[LANG] || FX_STR.mn)[k];
+  let FXS = null;
+  function fxCss() {
+    if (document.getElementById('ett-fx-css')) return;
+    const s = document.createElement('style'); s.id = 'ett-fx-css';
+    s.textContent = '.filters .fsec.fx{position:relative}'
+      + '.filters .fsec.fx h3{cursor:pointer;user-select:none;display:flex;align-items:center;gap:7px;padding-right:84px;border-radius:4px}'
+      + '.filters .fsec.fx>.fx-head:not(h3) h3{flex:1;padding-right:8px}'
+      + '.filters .fsec.fx h3:hover{color:var(--navy-600)}'
+      + '.filters .fsec.fx h3:focus-visible{outline:2px solid var(--navy-600);outline-offset:2px}'
+      + '.filters .fsec.fx h3::before{content:"";flex:none;width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);margin:-4px 1px 0 2px;transition:transform .15s}'
+      + '.filters .fsec.fx.fx-c h3::before{transform:rotate(-45deg);margin-top:0}'
+      + '.filters .fsec.fx.fx-c>:not(.fx-head):not(.fx-sum){display:none!important}'
+      + '.filters .fsec.fx.fx-c>.fx-head{margin-bottom:0!important}'
+      + '.filters .fsec.fx.fx-c>.fx-head>:not(h3){display:none!important}'
+      + '.filters .fsec.fx.fx-c h3{margin-bottom:0}'
+      + '.fx-sum{position:absolute;right:0;top:10px;max-width:86px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none;font-size:11.5px;line-height:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}'
+      + '.fx-sum.on{color:var(--navy-600);font-weight:700}'
+      + '.fx-sum.on::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:1px}'
+      + '.filters .fsec.fx-ctl:not(.fx-c)>.fx-sum{display:none}'
+      + '.fx-find{display:block;width:100%;min-height:30px;padding:4px 8px;border:1px solid #cfd8e0;border-radius:8px;font-size:12.5px;margin:2px 0 6px;background:#fff}'
+      + '.fx-hide{display:none!important}'
+      + '.filters>.fhead .fx-all{margin-left:auto;margin-right:12px;white-space:nowrap;color:var(--ink-3);font-weight:600}';
+    document.head.appendChild(s);
+  }
+  function fxSummary(sec) {
+    const boxes = [...sec.querySelectorAll('input[type=checkbox]')].filter((b) => !b.closest('.fx-head'));
+    if (boxes.length) {
+      const n = boxes.length, k = boxes.filter((b) => b.checked).length;
+      return k === n ? [fxT('all') + (n > 1 ? ' (' + n + ')' : ''), false] : [k + ' / ' + n, true];
+    }
+    const pr = sec.querySelector('[aria-pressed="true"]');
+    if (pr) {
+      const v = pr.dataset.days || pr.dataset.v || '', tx = pr.textContent.trim();
+      return [/^\d+$/.test(tx) ? tx + ' ' + fxT('days') : tx, !/all/i.test(v)];
+    }
+    const ds = [...sec.querySelectorAll('input[type=date]')].map((i) => i.value).filter(Boolean);
+    if (ds.length) return [ds.map((d) => d.slice(5)).join(' – '), true];
+    const r = sec.querySelector('input[type=radio]:checked');
+    if (r) { const l = r.closest('label'); return [((l && l.textContent) || r.value || '').trim(), false]; }
+    const sel = sec.querySelector('select');
+    if (sel && sel.selectedIndex >= 0 && sel.options[sel.selectedIndex]) return [sel.options[sel.selectedIndex].text, sel.selectedIndex > 0];
+    const tx = [...sec.querySelectorAll('input[type=search],input[type=text]')].find((i) => i.value && !i.classList.contains('fx-find'));
+    return tx ? ['«' + tx.value + '»', true] : ['', false];
+  }
+  function fxUpd() {
+    if (!FXS) return;
+    FXS.busy = true;
+    FXS.list.forEach((o) => {
+      const [txt, on] = fxSummary(o.sec);
+      if (o.sum.textContent !== txt) o.sum.textContent = txt;
+      const cls = 'fx-sum' + (on ? ' on' : '');
+      if (o.sum.className !== cls) o.sum.className = cls;
+      if (o.h.offsetParent) { const top = o.h.offsetTop + 'px'; if (o.sum.style.top !== top) o.sum.style.top = top; }
+      if (o.find) {
+        if (o.find.placeholder !== fxT('find')) o.find.placeholder = fxT('find');
+        const q = o.find.value.trim().toLowerCase();
+        o.sec.querySelectorAll('.chk').forEach((row) => {
+          const hide = !!q && !row.textContent.toLowerCase().includes(q);
+          if (row.classList.contains('fx-hide') !== hide) row.classList.toggle('fx-hide', hide);
+        });
+      } else {
+        const rows = o.sec.querySelectorAll('.chk');
+        if (rows.length > 12) {
+          const holder = rows[0].parentElement;
+          const inp = document.createElement('input');
+          inp.type = 'search'; inp.className = 'fx-find'; inp.placeholder = fxT('find'); inp.setAttribute('aria-label', fxT('find'));
+          (holder === o.sec ? o.sec.insertBefore(inp, rows[0]) : holder.parentElement.insertBefore(inp, holder));
+          o.find = inp;
+        }
+      }
+    });
+    if (FXS.all) {
+      const k = FXS.list.every((o) => o.sec.classList.contains('fx-c')) ? 'expand' : 'collapse';
+      if (FXS.all.textContent !== fxT(k)) { FXS.all.textContent = fxT(k); FXS.all.title = fxT(k + 'T'); }
+    }
+    FXS.busy = false;
+  }
+  function fxSchedule() { if (!FXS || FXS.raf) return; FXS.raf = requestAnimationFrame(() => { FXS.raf = 0; fxUpd(); }); }
+  function fxInit() {
+    const box = document.querySelector('aside.filters');
+    if (!box || box.dataset.fx) return;
+    const key = 'ett_fx:' + location.pathname.replace(/index\.html$/, '');
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { saved = {}; }
+    const save = () => { try { localStorage.setItem(key, JSON.stringify(saved)); } catch (e) { /* хаалттай */ } };
+    const list = [];
+    [...box.children].filter((s) => s.classList.contains('fsec') && !s.classList.contains('fbtns')).forEach((sec, i) => {
+      const h = sec.querySelector(':scope > h3, :scope > .fhead > h3');
+      if (!h) return;
+      const head = h.parentElement === sec ? h : h.parentElement;
+      head.classList.add('fx-head'); sec.classList.add('fx');
+      if (head !== h) sec.classList.add('fx-ctl');
+      const id = h.getAttribute('data-i18n') || 's' + i;
+      const sum = document.createElement('span'); sum.className = 'fx-sum'; sum.setAttribute('aria-hidden', 'true');
+      sec.appendChild(sum);
+      const c = Object.prototype.hasOwnProperty.call(saved, id) ? !!saved[id] : list.length >= 2;
+      sec.classList.toggle('fx-c', c);
+      h.tabIndex = 0; h.setAttribute('role', 'button'); h.setAttribute('aria-expanded', String(!c));
+      const o = { sec, h, sum, id, find: null };
+      o.set = (v) => { sec.classList.toggle('fx-c', v); h.setAttribute('aria-expanded', String(!v)); saved[id] = v; };
+      h.addEventListener('click', () => { o.set(!sec.classList.contains('fx-c')); save(); fxUpd(); });
+      h.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); h.click(); } });
+      list.push(o);
+    });
+    if (!list.length) return;
+    box.dataset.fx = '1'; fxCss();
+    FXS = { box, list, all: null, raf: 0, busy: false };
+    const top = box.querySelector(':scope > .fhead');
+    if (top && list.length > 2) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'linkbtn fx-all';
+      const clr = top.querySelector('button');
+      top.insertBefore(b, clr || null);
+      b.addEventListener('click', () => { const c = !list.every((o) => o.sec.classList.contains('fx-c')); list.forEach((o) => o.set(c)); save(); fxUpd(); });
+      FXS.all = b;
+    }
+    ['change', 'input'].forEach((ev) => box.addEventListener(ev, fxSchedule));
+    box.addEventListener('click', () => setTimeout(fxSchedule, 0));
+    new MutationObserver((recs) => {
+      if (FXS.busy) return;
+      if (recs.every((r) => r.target.closest && r.target.closest('.fx-sum, .fx-all'))) return;
+      fxSchedule();
+    }).observe(box, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-pressed', 'checked', 'hidden', 'disabled'] });
+    fxUpd();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fxInit); else fxInit();
 
   window.ETT = { CFG, icon, mountNav, setLang, hub, t, lang: () => LANG, toolHref, sampleHref, holeLinks, holeMenu, holeButton, sampleLink, deepLink, takeDeepLink, flashRow, normHoleId };
 })();
