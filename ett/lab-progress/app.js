@@ -75,7 +75,7 @@
       'h.search': 'Цооног хайх', 'h.count': '{0} цооног', 'h.pick': 'Жагсаалтаас цооног сонгоно уу', 'h.sum': '{0} – {1} · {2} бүртгэл · {3} шинжилгээ', 'h.entries': 'Бүртгэлүүд', 'h.samples': 'Захиалгад {0} дээж',
       'h.noOrder': 'Энэ цооног ажлын захиалгад алга (лабын нэмэлт шинжилгээ)', 'h.timeline': 'Хийсэн шинжилгээ огноогоор',
       'd.search': 'Огноо, цооног, хүн, тэмдэглэлээр хайх', 'd.count': '{0} бүртгэл · {1} шинжилгээ',
-      'dy.holes': 'Цооног', 'dy.holesHint': 'сонгоход бүх хэсэг шүүгдэнэ', 'dy.kAt': '{0}-ний байдлаар', 'dy.kIn': 'энэ хугацаанд', 'dy.kAvg': 'Өдөрт дунджаар', 'dy.kProg': 'Захиалгын гүйцэтгэл', 'dy.kAvgSub': 'ажилласан {0} өдрөөр', 'dy.all': 'Бүгд', 'dy.allHoles': 'Бүх цооног', 'dy.prog': '{0} — захиалгын гүйцэтгэл', 'dy.progSub': 'хийсэн / захиалсан · бүх хугацаа', 'dy.progAt': '{0}-ний байдлаар · цайвар — өмнө нь, тод — сонгосон хугацаанд', 'dy.perTip': 'Сонгосон хугацаанд: +{0} ({1})', 'dy.chart': 'Өдөр бүр, шинжилгээгээр', 'dy.chartHint': 'баганад дарвал тэр өдрийн мөр тодорно · тайлбар дээр дарвал шинжилгээг нууна', 'dy.sum': 'Цооног бүрээр нийт', 'dy.sumSub': 'сонгосон хугацаанд · мөр дээр дарвал тэр цооногийг сонгоно', 'dy.days': 'Өдөр', 'dy.noPlan': 'захиалгагүй', 'dy.dayOn': '{0}-ний мөрүүд тодорсон', 'dy.clear': 'Арилгах',
+      'dy.holes': 'Цооног', 'dy.holesHint': 'сонгоход бүх хэсэг шүүгдэнэ', 'dy.kAt': '{0}-ний байдлаар', 'dy.kIn': 'энэ хугацаанд', 'dy.kAvg': 'Өдөрт дунджаар', 'dy.kProg': 'Захиалгын гүйцэтгэл', 'dy.kHoles': '{0} цооног', 'dy.kHolesTip': 'Энэ хугацаанд ажилласан цооног: {0}', 'dy.kNone': 'энэ хугацаанд бүртгэлгүй', 'dy.kAvgSub': 'ажилласан {0} өдрөөр', 'dy.all': 'Бүгд', 'dy.allHoles': 'Бүх цооног', 'dy.prog': '{0} — захиалгын гүйцэтгэл', 'dy.progSub': 'хийсэн / захиалсан · бүх хугацаа', 'dy.progAt': '{0}-ний байдлаар · цайвар — өмнө нь, тод — сонгосон хугацаанд', 'dy.perTip': 'Сонгосон хугацаанд: +{0} ({1})', 'dy.chart': 'Өдөр бүр, шинжилгээгээр', 'dy.chartHint': 'баганад дарвал тэр өдрийн мөр тодорно · тайлбар дээр дарвал шинжилгээг нууна', 'dy.sum': 'Цооног бүрээр нийт', 'dy.sumSub': 'сонгосон хугацаанд · мөр дээр дарвал тэр цооногийг сонгоно', 'dy.days': 'Өдөр', 'dy.noPlan': 'захиалгагүй', 'dy.dayOn': '{0}-ний мөрүүд тодорсон', 'dy.clear': 'Арилгах',
       'sev.critical': 'Ноцтой', 'sev.serious': 'Анхаарах', 'sev.warning': 'Сануулга', 'sev.info': 'Мэдээлэл',
       'dq.total': 'Нийт асуудал', 'dq.ok': 'Асуудал илрээгүй',
       'dq.over': 'Захиалгаас илүү хийгдсэн', 'dq.over.w': 'Цооногийн тухайн шинжилгээний хийсэн нийт тоо ажлын захиалгынхаас их. Бүртгэлийн тоо буруу эсвэл захиалга дутуу байж болно.',
@@ -120,7 +120,7 @@
       'h.search': 'Find hole', 'h.count': '{0} holes', 'h.pick': 'Pick a hole from the list', 'h.sum': '{0} – {1} · {2} entries · {3} tests', 'h.entries': 'Entries', 'h.samples': '{0} samples in the order',
       'h.noOrder': 'This hole is not in the work order (extra lab tests)', 'h.timeline': 'Tests done by date',
       'd.search': 'Search date, hole, person, note', 'd.count': '{0} entries · {1} tests',
-      'dy.holes': 'Hole', 'dy.holesHint': 'select to filter everything', 'dy.kAt': 'as of {0}', 'dy.kIn': 'in this period', 'dy.kAvg': 'Per day (avg)', 'dy.kProg': 'Work order progress', 'dy.kAvgSub': 'over {0} working days', 'dy.all': 'All', 'dy.allHoles': 'All holes', 'dy.prog': '{0} — work order progress', 'dy.progSub': 'done / ordered · all time', 'dy.progAt': 'as of {0} · light — earlier, solid — in the selected period', 'dy.perTip': 'In the selected period: +{0} ({1})', 'dy.chart': 'Per day, by test', 'dy.chartHint': 'click a bar to highlight that day · click the legend to hide a test', 'dy.sum': 'Totals by hole', 'dy.sumSub': 'in the period · click a row to select the hole', 'dy.days': 'Days', 'dy.noPlan': 'not ordered', 'dy.dayOn': 'Rows of {0} highlighted', 'dy.clear': 'Clear',
+      'dy.holes': 'Hole', 'dy.holesHint': 'select to filter everything', 'dy.kAt': 'as of {0}', 'dy.kIn': 'in this period', 'dy.kAvg': 'Per day (avg)', 'dy.kProg': 'Work order progress', 'dy.kHoles': '{0} holes', 'dy.kHolesTip': 'Holes worked in this period: {0}', 'dy.kNone': 'no entries in this period', 'dy.kAvgSub': 'over {0} working days', 'dy.all': 'All', 'dy.allHoles': 'All holes', 'dy.prog': '{0} — work order progress', 'dy.progSub': 'done / ordered · all time', 'dy.progAt': 'as of {0} · light — earlier, solid — in the selected period', 'dy.perTip': 'In the selected period: +{0} ({1})', 'dy.chart': 'Per day, by test', 'dy.chartHint': 'click a bar to highlight that day · click the legend to hide a test', 'dy.sum': 'Totals by hole', 'dy.sumSub': 'in the period · click a row to select the hole', 'dy.days': 'Days', 'dy.noPlan': 'not ordered', 'dy.dayOn': 'Rows of {0} highlighted', 'dy.clear': 'Clear',
       'sev.critical': 'Critical', 'sev.serious': 'Serious', 'sev.warning': 'Warning', 'sev.info': 'Info',
       'dq.total': 'Total issues', 'dq.ok': 'No issues found',
       'dq.over': 'More done than ordered', 'dq.over.w': 'The total done for the hole and test exceeds the work order. The entry may be wrong or the order incomplete.',
@@ -156,6 +156,7 @@
   const fmtI = (v) => fmt(v, 0);
   const pctN = (a, b) => (b ? (a >= b ? 100 : Math.min(99, Math.floor(a / b * 100))) : null);   // бүрэн биш бол 100% гэж харуулахгүй
   const pctF = (a, b) => { const p = pctN(a, b); return p == null ? '–' : p + '%'; };
+  const perQ = (bef, cum, plan) => { const d = pctN(cum, plan) - pctN(bef, plan); return cum > bef && d < 1 ? '<1%' : d + '%'; };   // харуулсан хоёр хувийн зөрүү
   const ubIso = (ms) => new Date(ms + CONFIG.tzOffsetH * 3600e3).toISOString().slice(0, 16);
   const ubDate = (ms) => ubIso(ms).slice(0, 10);
   const ubNow = () => ubIso(Date.now()).slice(11, 16);
@@ -674,22 +675,35 @@
     FHOLES.forEach((h) => add(h, h, cnt.get(h) || 0));
   }
   // Дээд талын үзүүлэлтүүд: хугацаа + сонгосон цооногоор
+  // Дээд талын үзүүлэлтүүд. Хугацаа сонгосон (бүх хугацаа биш) ба цооног сонгоогүй үед
+  // «Захиалгын гүйцэтгэл», «Үлдсэн» нь зөвхөн тухайн хугацаанд ажилласан цооногоор тооцогдоно.
   function renderDayKpis(rows, pp) {
     const box = $('dyKpis'); box.innerHTML = '';
     const tot = rows.reduce((a, r) => a + r.n, 0), days = uniq(rows.map((r) => r.date)).length, whole = pp[0].whole;
-    const plan = pp.reduce((a, p) => a + p.plan, 0), cum = pp.reduce((a, p) => a + p.cum, 0), bef = pp.reduce((a, p) => a + p.bef, 0), per = cum - bef;
+    const scoped = !whole && !DSEL, act = scoped ? FHOLES.filter((h) => PLAN.has(h) && rows.some((r) => r.hole === h)) : null;
+    const P = scoped ? (act.length ? periodProgress(act) : null) : pp;
+    const plan = P ? P.reduce((a, p) => a + p.plan, 0) : 0, cum = P ? P.reduce((a, p) => a + p.cum, 0) : 0, bef = P ? P.reduce((a, p) => a + p.bef, 0) : 0, per = cum - bef;
+    const sfx = scoped && act.length ? ' · ' + t('dy.kHoles', fmtI(act.length)) : '';
     kpi(box, t('k.total'), fmtI(tot), '', [t('k.totalSub', fmtI(rows.length), fmtI(days))]);
-    const lines = [plan ? fmtI(cum) + ' / ' + fmtI(plan) + (whole ? '' : ' · ' + t('dy.kAt', fmtDate(F.to))) : t('dy.noPlan')];
+    const lines = [plan ? fmtI(cum) + ' / ' + fmtI(plan) + (whole ? '' : ' · ' + t('dy.kAt', fmtDate(F.to))) : t(scoped ? 'dy.kNone' : 'dy.noPlan')];
     if (plan) {
       const bar = el('div', { class: 'kbar', role: 'img', 'aria-label': pctF(cum, plan) });
       el('i', { class: 'b', style: 'width:' + (bef / plan * 100).toFixed(2) + '%' }, bar); el('i', { class: 'p', style: 'width:' + (per / plan * 100).toFixed(2) + '%' }, bar);
       lines.push(bar);
-      if (!whole) { const q = per / plan * 100, qs = per > 0 && q < 1 ? '<1%' : Math.round(q) + '%', sp = el('span'); el('span', { class: per ? 'up' : null }, sp, '+' + fmtI(per) + ' · +' + qs); sp.appendChild(document.createTextNode(' ' + t('dy.kIn'))); lines.push(sp); }
+      if (!whole) { const sp = el('span'); el('span', { class: per ? 'up' : null }, sp, '+' + fmtI(per) + ' · +' + perQ(bef, cum, plan)); sp.appendChild(document.createTextNode(' ' + t('dy.kIn'))); lines.push(sp); }
     }
-    const hc = kpi(box, t('dy.kProg'), plan ? pctF(cum, plan) : '–', '', lines, 'hero');
+    const hc = kpi(box, t('dy.kProg') + sfx, plan ? pctF(cum, plan) : '–', '', lines, 'hero');
     const kb = hc.querySelector('.kbar'); if (kb) kb.parentNode.classList.add('kbw');
-    const big = pp.map((p) => ({ k: p.k, left: Math.max(0, p.plan - p.cum) })).sort((a, b) => b.left - a.left)[0];
-    kpi(box, t('k.left'), plan ? fmtI(plan - cum) : '–', '', big && big.left ? [t('k.leftSub', t('t.' + big.k) + ' ' + fmtI(big.left))] : []);
+    let sub = [];
+    if (scoped && act.length) {
+      const lh = act.map((h) => ({ h, left: periodProgress([h]).reduce((a, p) => a + Math.max(0, p.plan - p.cum), 0) })).sort((a, b) => b.left - a.left);
+      sub = [lh.slice(0, 3).map((x) => x.h + ' ' + fmtI(x.left)).join(' · ') + (lh.length > 3 ? ' · +' + fmtI(lh.length - 3) : '')];
+    } else if (P) {
+      const big = P.map((p) => ({ k: p.k, left: Math.max(0, p.plan - p.cum) })).sort((a, b) => b.left - a.left)[0];
+      if (big && big.left) sub = [t('k.leftSub', t('t.' + big.k) + ' ' + fmtI(big.left))];
+    }
+    const lc = kpi(box, t('k.left') + sfx, plan ? fmtI(plan - cum) : '–', '', sub);
+    if (sfx) hc.title = lc.title = t('dy.kHolesTip', act.join(', '));
     kpi(box, t('dy.kAvg'), days ? fmtI(Math.round(tot / days)) : '–', '', days ? [t('dy.kAvgSub', fmtI(days))] : []);
   }
   function renderDayGauges(pp) {
@@ -704,7 +718,7 @@
       el('span', null, tx2, p.plan ? fmtI(p.cum) + ' / ' + fmtI(p.plan) : (p.extra ? fmtI(p.extra) + ' · ' : '') + t('dy.noPlan'));
       let tip = t('t.' + p.k) + (p.plan ? ': ' + fmtI(p.cum) + ' / ' + fmtI(p.plan) + ' (' + pctF(p.cum, p.plan) + ')' : '');
       if (!whole && p.plan) {
-        const q = p.per / p.plan * 100, qs = p.per > 0 && q < 1 ? '<1%' : Math.round(q) + '%';
+        const qs = perQ(p.bef, p.cum, p.plan);
         const e = el('em', p.per ? null : { class: 'z' }, tx2); el('i', { style: 'background:' + col }, e); el('span', null, e, '+' + fmtI(p.per) + ' · +' + qs);
         tip += ' · ' + t('dy.perTip', fmtI(p.per), qs);
       }
