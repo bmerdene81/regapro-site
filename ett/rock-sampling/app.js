@@ -24,7 +24,7 @@
   /* ---------------- Хэл ---------------- */
   const I18N = {
     mn: {
-      docTitle: 'Чулуулгийн дээжлэлт · RegaPro', crumb: 'ЭТТ Геотех', title: 'Чулуулгийн дээжлэлт',
+      docTitle: 'Чулуулгийн дээжлэлт · RegaPro', crumb: 'ЭТТ Геотехникийн судалгаа', title: 'Чулуулгийн дээжлэлт',
       asof: 'Сүүлийн дээжлэлт: {0} · {1} дээж · {2} цооног', updated: 'Шинэчилсэн {0}', refresh: 'Шинэчлэх', signout: 'Гарах',
       'tab.overview': 'Тойм', 'tab.holes': 'Цооногоор', 'tab.samples': 'Дээжийн жагсаалт', 'tab.coolers': 'Сав', 'tab.dq': 'Өгөгдлийн чанар',
       filters: 'Шүүлтүүр', clear: 'Цэвэрлэх', 'f.period': 'Хугацаа', 'f.from': 'Эхлэх', 'f.to': 'Дуусах', 'f.holes': 'Цооног', 'f.none': 'Бүгдийг арилгах', 'f.all': 'Бүгдийг сонгох',
@@ -67,7 +67,7 @@
       'u.m': 'м', 'u.cm': 'см', 'u.pcs': 'ш', wd: ['Ня', 'Да', 'Мя', 'Лх', 'Пү', 'Ба', 'Бя']
     },
     en: {
-      docTitle: 'Rock sampling · RegaPro', crumb: 'ETT Geotech', title: 'Rock sampling',
+      docTitle: 'Rock sampling · RegaPro', crumb: 'ETT Geotechnical Investigation', title: 'Rock sampling',
       asof: 'Latest sampling: {0} · {1} samples · {2} holes', updated: 'Updated {0}', refresh: 'Refresh', signout: 'Sign out',
       'tab.overview': 'Overview', 'tab.holes': 'By hole', 'tab.samples': 'Sample list', 'tab.coolers': 'Coolers', 'tab.dq': 'Data quality',
       filters: 'Filters', clear: 'Clear', 'f.period': 'Period', 'f.from': 'From', 'f.to': 'To', 'f.holes': 'Hole', 'f.none': 'Clear all', 'f.all': 'Select all',
