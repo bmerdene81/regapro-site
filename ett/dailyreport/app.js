@@ -44,7 +44,7 @@
   const I18N = {
     mn: {
       docTitle: 'Өрөмдлөгийн өдөр тутмын тайлан · RegaPro',
-      title: 'ETT Geotech — Өрөмдлөгийн өдөр тутмын тайлан', crumb: 'ЭТТ Геотех', title2: 'Өрөмдлөгийн өдөр тутмын тайлан',
+      title: 'ЭТТ Геотехникийн судалгаа — Өрөмдлөгийн өдөр тутмын тайлан', crumb: 'ЭТТ Геотехникийн судалгаа', title2: 'Өрөмдлөгийн өдөр тутмын тайлан',
       asof: 'Мэдээллийн огноо: {0} · Улаанбаатарын цаг (UTC+8)',
       updated: 'Шинэчилсэн {0}', refresh: 'Шинэчлэх',
       'tab.overview': 'Өдрийн тойм', 'tab.holes': 'Цооногийн явц', 'tab.prod': 'Бүтээмж', 'tab.dq': 'Өгөгдлийн чанар',
@@ -142,7 +142,7 @@
     },
     en: {
       docTitle: 'Daily Drilling Report · RegaPro',
-      title: 'ETT Geotech — Daily Drilling Report', crumb: 'ETT Geotech', title2: 'Daily Drilling Report',
+      title: 'ETT Geotechnical Investigation — Daily Drilling Report', crumb: 'ETT Geotechnical Investigation', title2: 'Daily Drilling Report',
       asof: 'Data as of {0} · Mongolia time (UTC+8)',
       updated: 'Updated {0}', refresh: 'Refresh',
       'tab.overview': 'Daily overview', 'tab.holes': 'Hole progress', 'tab.prod': 'Productivity', 'tab.dq': 'Data quality',
