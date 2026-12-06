@@ -666,7 +666,7 @@
     o = o || {};
     const tb = el('table', { class: 'tbl dtbl' }, wrap), thr = el('tr', null, el('thead', null, tb));
     el('th', { scope: 'col' }, thr, t('col.date')); if (!o.noHole) el('th', { scope: 'col' }, thr, t('col.hole')); el('th', { scope: 'col', class: 'opt' }, thr, t('col.name'));
-    TK.forEach((k) => el('th', { scope: 'col', class: 'num', title: t('t.' + k) }, thr, t('ts.' + k))); el('th', { scope: 'col', class: 'num' }, thr, t('col.sum')); el('th', { scope: 'col' }, thr, t('col.note'));
+    TK.forEach((k) => el('th', { scope: 'col', class: 'num tw' }, thr, t('t.' + k))); el('th', { scope: 'col', class: 'num' }, thr, t('col.sum')); el('th', { scope: 'col' }, thr, t('col.note'));
     const body = el('tbody', null, tb);
     rows.slice(0, 1500).forEach((r) => {
       const tr = el('tr', o.hl && o.hl(r) ? { class: 'hl' } : null, body);
@@ -742,7 +742,7 @@
     pp.forEach((p) => {
       const pc = pctN(p.cum, p.plan), c = el('div', { class: 'dyc' }, g), col = pc >= 100 ? DONE_C : TC[p.k];
       c.appendChild(p.plan ? ring2(p.bef / p.plan * 100, p.per / p.plan * 100, pc, 54, col) : ring(null, 54, TC[p.k]));
-      const tx2 = el('div', null, c); el('b', null, tx2, t('ts.' + p.k));
+      const tx2 = el('div', null, c); el('b', null, tx2, t('t.' + p.k));
       el('span', null, tx2, p.plan ? fmtI(p.cum) + ' / ' + fmtI(p.plan) : (p.extra ? fmtI(p.extra) + ' · ' : '') + t('dy.noPlan'));
       let tip = t('t.' + p.k) + (p.plan ? ': ' + fmtI(p.cum) + ' / ' + fmtI(p.plan) + ' (' + pctF(p.cum, p.plan) + ')' : '');
       if (!whole && p.plan) {
@@ -756,7 +756,7 @@
   // Өдөр (7 хоног) бүрт шинжилгээ бүр тусдаа багана; нөхөж оруулсан хэсэг тасархай
   function renderDayChart(rows) {
     const lg = $('dyLegend'); lg.innerHTML = '';
-    TK.forEach((k) => { const s = el('button', { type: 'button', class: 'lgs lgb', 'aria-pressed': String(!DHIDE.has(k)), title: t('t.' + k) }, lg); el('i', { style: 'background:' + TC[k] }, s); el('span', null, s, t('ts.' + k)); s.addEventListener('click', () => { if (DHIDE.has(k)) DHIDE.delete(k); else DHIDE.add(k); renderDays(); }); });
+    TK.forEach((k) => { const s = el('button', { type: 'button', class: 'lgs lgb', 'aria-pressed': String(!DHIDE.has(k)), title: t('t.' + k) }, lg); el('i', { style: 'background:' + TC[k] }, s); el('span', null, s, t('t.' + k)); s.addEventListener('click', () => { if (DHIDE.has(k)) DHIDE.delete(k); else DHIDE.add(k); renderDays(); }); });
     if (rows.some((r) => r.cu)) { const s = el('span', { class: 'lgs', title: t('c.cuTip') }, lg); el('i', { class: 'cu' }, s); el('span', null, s, t('c.cu')); }
     const bin = binOf(F.from, F.to), keyOf = (d) => (bin === 'week' ? weekStart(d) : d);
     $('dyChartSub').textContent = '· ' + fmtDate(F.from) + ' – ' + fmtDate(F.to) + (bin === 'week' ? ' · ' + t('b.week') : '');
@@ -799,7 +799,7 @@
     if (!hs.length) { el('div', { class: 'empty' }, w, t('noData')); return; }
     const tb = el('table', { class: 'tbl dtbl dsum' }, w), thr = el('tr', null, el('thead', null, tb));
     el('th', { scope: 'col' }, thr, t('col.hole')); el('th', { scope: 'col', class: 'num' }, thr, t('dy.days'));
-    TK.forEach((k) => el('th', { scope: 'col', class: 'num', title: t('t.' + k) }, thr, t('ts.' + k))); el('th', { scope: 'col', class: 'num' }, thr, t('col.sum'));
+    TK.forEach((k) => el('th', { scope: 'col', class: 'num tw' }, thr, t('t.' + k))); el('th', { scope: 'col', class: 'num' }, thr, t('col.sum'));
     const body = el('tbody', null, tb), tot = { c: zero(), d: new Set(), n: 0 };
     hs.forEach((h) => {
       const x = by.get(h), tr = el('tr', { class: DSEL === h ? 'sel' : null, tabindex: 0 }, body);
