@@ -51,15 +51,15 @@
   /* ---------------- Хэл ---------------- */
   const I18N = {
     mn: {
-      docTitle: 'Лабын гүйцэтгэл · RegaPro', crumb: 'ЭТТ Геотех', title: 'Лабын гүйцэтгэл',
+      docTitle: 'Лаборатори · RegaPro', crumb: 'ЭТТ Геотехникийн судалгаа', title: 'Лаборатори',
       asof: 'Сүүлийн бүртгэл: {0} · {1} цооног · ажлын захиалга {2} дээж', updated: 'Шинэчилсэн {0}', refresh: 'Шинэчлэх', signout: 'Гарах',
       'exp.btn': 'Тайлан татах', cancel: 'Болих', filters: 'Шүүлтүүр', clear: 'Цэвэрлэх', loading: 'Өгөгдөл ачаалж байна…', noData: 'Сонгосон хугацаанд бүртгэл алга',
       'tab.overview': 'Тойм', 'tab.holes': 'Цооногоор', 'tab.days': 'Өдөр тутмын бүртгэл', 'tab.dq': 'Өгөгдлийн чанар',
       'f.period': 'Хугацаа', 'f.month': 'Сараар', 'f.older': 'Өмнөх сарууд…', 'f.mTip': '{0}: {1} шинжилгээ', 'f.from': 'Эхлэх', 'f.to': 'Дуусах', 'f.hole': 'Цооног', 'f.periodNote': 'Хугацаа нь өдөр тутмын хийсэн тоонд нөлөөлнө. Ажлын захиалгын гүйцэтгэл үргэлж нийт дүнгээр.',
       'p.30': '30 хоног', 'p.90': '90 хоног', 'p.year': 'Энэ он', 'p.all': 'Бүгд',
       'b.day': 'Өдөр', 'b.week': '7 хоног',
-      't.prep': 'Дээж бэлтгэл', 't.mc': 'Чийг', 't.dens': 'Нягт', 't.sg': 'Хувийн жин', 't.bts': 'Хагарлын бат бэх', 't.ucs': 'Нэг тэнхлэгийн шахалт', 't.tri': 'Гурван тэнхлэг', 't.dsh': 'Шууд зүсэлт', 't.slk': 'Бутралтын тэсвэр', 't.msn': 'Чийгэнд мэдрэг',
-      'ts.prep': 'Бэлтгэл', 'ts.mc': 'Чийг', 'ts.dens': 'Нягт', 'ts.sg': 'SG', 'ts.bts': 'BTS', 'ts.ucs': 'UCS', 'ts.tri': 'Гурван т.', 'ts.dsh': 'Зүсэлт', 'ts.slk': 'Slake', 'ts.msn': 'Ч. мэдрэг',
+      't.prep': 'Дээж бэлтгэл', 't.mc': 'Чийг', 't.dens': 'Нягт', 't.sg': 'Хувийн жин', 't.bts': 'Суналтын бат бэх', 't.ucs': 'Нэг тэнхлэгийн шахалт', 't.tri': 'Гурван тэнхлэг', 't.dsh': 'Шилжээс', 't.slk': 'Слайк', 't.msn': 'Чийгний мэдрэмтгий',
+      'ts.prep': 'Бэлтгэл', 'ts.mc': 'Чийг', 'ts.dens': 'Нягт', 'ts.sg': 'SG', 'ts.bts': 'BTS', 'ts.ucs': 'UCS', 'ts.tri': 'Гурван т.', 'ts.dsh': 'Шилжээс', 'ts.slk': 'Слайк', 'ts.msn': 'Ч. мэдрэмтгий',
       'fam.prep': 'Дээж бэлтгэл', 'fam.phys': 'Физик шинж (чийг, нягт, SG)', 'fam.str': 'Бат бэх (BTS, UCS, гурван т., зүсэлт)', 'fam.dur': 'Тэсвэр (Slake, чийгэнд мэдрэг)',
       'u.n': 'ш', 'u.d': 'хоног', 'u.w': '7 хоног',
       'k.total': 'Хийсэн шинжилгээ', 'k.totalSub': '{0} бүртгэл · {1} өдөр', 'k.week': 'Сүүлийн 7 хоногт', 'k.weekSub': 'өмнөх 7 хоногт {0}', 'k.cuNote': 'нөхөж оруулсан {0} тооцоогүй', 'c.cu': 'Нөхөж оруулсан (өмнө хийсэн)', 'c.cuTip': 'Өмнө хийсэн шинжилгээг энэ өдөр нөхөж оруулсан — хурд, сүүлийн 7 хоногт тооцохгүй',
@@ -96,7 +96,7 @@
       'all': 'Бүгд', 'none': '–', 'type.WTSBH': 'WTSBH', 'type.OBH': 'OBH', 'type.lab': 'Лабын нэмэлт'
     },
     en: {
-      docTitle: 'Lab progress · RegaPro', crumb: 'ETT Geotech', title: 'Lab progress',
+      docTitle: 'Laboratory · RegaPro', crumb: 'ETT Geotechnical Investigation', title: 'Laboratory',
       asof: 'Latest entry: {0} · {1} holes · work order {2} samples', updated: 'Updated {0}', refresh: 'Refresh', signout: 'Sign out',
       'exp.btn': 'Download report', cancel: 'Cancel', filters: 'Filters', clear: 'Clear', loading: 'Loading data…', noData: 'No entries in the selected period',
       'tab.overview': 'Overview', 'tab.holes': 'By hole', 'tab.days': 'Daily entries', 'tab.dq': 'Data quality',
