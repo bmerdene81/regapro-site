@@ -54,7 +54,16 @@
       docTitle: 'Лаборатори · RegaPro', crumb: 'ЭТТ Геотехникийн судалгаа', title: 'Лаборатори',
       asof: 'Сүүлийн бүртгэл: {0} · {1} цооног · ажлын захиалга {2} дээж', updated: 'Шинэчилсэн {0}', refresh: 'Шинэчлэх', signout: 'Гарах',
       'exp.btn': 'Тайлан татах', cancel: 'Болих', filters: 'Шүүлтүүр', clear: 'Цэвэрлэх', loading: 'Өгөгдөл ачаалж байна…', noData: 'Сонгосон хугацаанд бүртгэл алга',
-      'tab.overview': 'Тойм', 'tab.holes': 'Цооногоор', 'tab.days': 'Өдөр тутмын бүртгэл', 'tab.dq': 'Өгөгдлийн чанар',
+      'tab.overview': 'Тойм', 'tab.holes': 'Цооногоор', 'tab.days': 'Өдөр тутмын бүртгэл', 'tab.orders': 'Захиалгын хуудас', 'tab.dq': 'Өгөгдлийн чанар',
+      'wo.k.samples': 'Дээж', 'wo.k.samplesSub': '{0} нь шинжилгээтэй', 'wo.k.tests': 'Захиалсан шинжилгээ', 'wo.k.testsSub': 'дээжинд дунджаар {0}',
+      'wo.k.done': 'Хийгдсэн (хуудсаар)', 'wo.k.doneSub': '{0} / {1} · үлдсэн {2}', 'wo.k.depth': 'Гүн', 'wo.k.left': 'Үлдсэн дээж', 'wo.k.leftSub': 'дор хаяж нэг шинжилгээ үлдсэн',
+      'wo.onlyOrd': 'Зөвхөн шинжилгээтэй', 'wo.onlyLeft': 'Зөвхөн үлдсэн', 'wo.lith': 'Литологи', 'wo.test': 'Шинжилгээ', 'wo.any': 'бүгд', 'wo.search': 'Дээж, лабын дугаараар хайх',
+      'wo.c.sample': 'Дээж', 'wo.c.lab': 'Лабын №', 'wo.c.depth': 'Гүн, м', 'wo.c.thk': 'Зузаан', 'wo.c.lith': 'Лит.', 'wo.c.press': 'Даралт', 'wo.c.state': 'Хийгдсэн', 'wo.c.withT': 'Шинжилгээтэй', 'wo.total': 'Нийт',
+      'wo.lgO': 'захиалсан', 'wo.lgD': 'хийгдсэн', 'wo.lgL': 'үлдсэн', 'wo.lgX': 'захиалгагүй атлаа «хийгдсэн»', 'wo.count': '{0} дээж', 'wo.more': 'Эхний {0} мөрийг харуулж байна — шүүлтүүрээр нарийсгана уу (татах файлд бүгд орно)',
+      'wo.sum': 'Цооног бүрээр', 'wo.sumSub': 'мөр дээр дарвал тэр цооногийг сонгоно', 'wo.list': 'Дээжийн жагсаалт', 'wo.src': 'Захиалгын хуудаснаас (All work order.xlsx) шөнө бүр шинэчлэгдэнэ · хугацааны шүүлтүүр энд үйлчлэхгүй',
+      'wo.cp': 'Conf.', 'wo.ns': 'Normal', 'wo.dl': 'Татах', 'wo.dlX': 'Excel', 'wo.dlC': 'CSV', 'wo.f.hole': 'Цооног', 'wo.f.from': 'Эхлэх, м', 'wo.f.to': 'Дуусах, м', 'wo.f.ord': 'Захиалга', 'wo.f.done': 'Хийгдсэн',
+      'dq.woOdd': 'Захиалгагүй атлаа «хийгдсэн»', 'dq.woOdd.w': 'Захиалгын хуудасны баруун хүснэгтэд «хийгдсэн» гэж тэмдэглэсэн боловч зүүн талд захиалаагүй шинжилгээ.',
+      'dq.woDiff': 'Хуудас ба бүртгэлийн зөрүү', 'dq.woDiff.w': 'Захиалгын хуудасны «хийгдсэн» тэмдгийн тоо өдөр тутмын бүртгэлийн нийлбэрээс зөрж байна.', 'dq.woDiffV': '{0}: хуудсаар {1}, бүртгэлээр {2}',
       'f.period': 'Хугацаа', 'f.month': 'Сараар', 'f.older': 'Өмнөх сарууд…', 'f.mTip': '{0}: {1} шинжилгээ', 'f.from': 'Эхлэх', 'f.to': 'Дуусах', 'f.hole': 'Цооног', 'f.periodNote': 'Хугацаа нь өдөр тутмын хийсэн тоонд нөлөөлнө. Ажлын захиалгын гүйцэтгэл үргэлж нийт дүнгээр.',
       'p.30': '30 хоног', 'p.90': '90 хоног', 'p.year': 'Энэ он', 'p.all': 'Бүгд',
       'b.day': 'Өдөр', 'b.week': '7 хоног',
@@ -99,7 +108,16 @@
       docTitle: 'Laboratory · RegaPro', crumb: 'ETT Geotechnical Investigation', title: 'Laboratory',
       asof: 'Latest entry: {0} · {1} holes · work order {2} samples', updated: 'Updated {0}', refresh: 'Refresh', signout: 'Sign out',
       'exp.btn': 'Download report', cancel: 'Cancel', filters: 'Filters', clear: 'Clear', loading: 'Loading data…', noData: 'No entries in the selected period',
-      'tab.overview': 'Overview', 'tab.holes': 'By hole', 'tab.days': 'Daily entries', 'tab.dq': 'Data quality',
+      'tab.overview': 'Overview', 'tab.holes': 'By hole', 'tab.days': 'Daily entries', 'tab.orders': 'Work orders', 'tab.dq': 'Data quality',
+      'wo.k.samples': 'Samples', 'wo.k.samplesSub': '{0} with tests', 'wo.k.tests': 'Tests ordered', 'wo.k.testsSub': '{0} per sample on average',
+      'wo.k.done': 'Done (per sheet)', 'wo.k.doneSub': '{0} / {1} · {2} left', 'wo.k.depth': 'Depth', 'wo.k.left': 'Samples left', 'wo.k.leftSub': 'at least one test left',
+      'wo.onlyOrd': 'With tests only', 'wo.onlyLeft': 'Remaining only', 'wo.lith': 'Lithology', 'wo.test': 'Test', 'wo.any': 'all', 'wo.search': 'Search sample or lab number',
+      'wo.c.sample': 'Sample', 'wo.c.lab': 'Lab no.', 'wo.c.depth': 'Depth, m', 'wo.c.thk': 'Thk', 'wo.c.lith': 'Lith.', 'wo.c.press': 'Pressure', 'wo.c.state': 'Done', 'wo.c.withT': 'With tests', 'wo.total': 'Total',
+      'wo.lgO': 'ordered', 'wo.lgD': 'done', 'wo.lgL': 'remaining', 'wo.lgX': 'marked done but not ordered', 'wo.count': '{0} samples', 'wo.more': 'Showing the first {0} rows — narrow the filters (downloads include all)',
+      'wo.sum': 'By hole', 'wo.sumSub': 'click a row to select the hole', 'wo.list': 'Sample list', 'wo.src': 'From the work order sheets (All work order.xlsx), updated nightly · the period filter does not apply here',
+      'wo.cp': 'Conf.', 'wo.ns': 'Normal', 'wo.dl': 'Download', 'wo.dlX': 'Excel', 'wo.dlC': 'CSV', 'wo.f.hole': 'Hole', 'wo.f.from': 'From, m', 'wo.f.to': 'To, m', 'wo.f.ord': 'Ordered', 'wo.f.done': 'Done',
+      'dq.woOdd': 'Marked done but not ordered', 'dq.woOdd.w': 'The right-hand table of the work order marks the test done, but it is not ordered on the left.',
+      'dq.woDiff': 'Sheet vs daily entries', 'dq.woDiff.w': 'The number of done marks on the work order differs from the daily entry total.', 'dq.woDiffV': '{0}: sheet {1}, entries {2}',
       'f.period': 'Period', 'f.month': 'By month', 'f.older': 'Earlier months…', 'f.mTip': '{0}: {1} tests', 'f.from': 'From', 'f.to': 'To', 'f.hole': 'Hole', 'f.periodNote': 'The period affects daily counts. Work order progress is always the overall total.',
       'p.30': '30 days', 'p.90': '90 days', 'p.year': 'This year', 'p.all': 'All',
       'b.day': 'Day', 'b.week': 'Week',
@@ -224,7 +242,7 @@
   const TYPES = ['WTSBH', 'OBH', 'lab'];
 
   /* ---------------- Төлөв ---------------- */
-  let API = null, USER = '', ROWS = [], PLAN = new Map(), SAMPLES = new Map(), HOLES = [], DONE = new Map(), LASTD = new Map(), DATA_MIN = null, DATA_MAX = null, LAST = 0;
+  let API = null, USER = '', ROWS = [], WO = [], WO_DONE = false, PLAN = new Map(), SAMPLES = new Map(), HOLES = [], DONE = new Map(), LASTD = new Map(), DATA_MIN = null, DATA_MAX = null, LAST = 0;
   let FROWS = [], FHOLES = [];
   const F = { preset: 'all', from: null, to: null, exHole: new Set(), test: null };
   let TAB = 'days', SELH = null, BIN = store.get('lp_bin', 'auto');
@@ -244,6 +262,15 @@
       const p = PLAN.get(h); SAMPLES.set(h, SAMPLES.get(h) + 1);
       TESTS.forEach((x) => { if (ordered(a[x.wo])) p[x.k]++; });
     });
+    // Захиалгын хуудасны мөр бүр (дээж): захиалсан ба «хийгдсэн» (Done_*) тэмдэг
+    WO_DONE = woRows.some((r) => { const a = r.attributes || r; return Object.prototype.hasOwnProperty.call(a, 'Done_Prep'); });
+    WO = woRows.map((r) => {
+      const a = r.attributes || r, h = normHole(a.Hole_ID); if (!h) return null;
+      const o = {}, d = {}; let no = 0;
+      TESTS.forEach((x) => { o[x.k] = ordered(a[x.wo]); d[x.k] = ordered(a['Done_' + x.wo]); if (o[x.k]) no++; });
+      const str = (v) => (v == null ? '' : String(v).trim());
+      return { hole: h, sid: str(a.Sample_ID), lab: str(a.Lab_ID), from: num(a.From_), to: num(a.To_), thk: num(a.Thk), lith: str(a.Lithology), cp: str(a.Conf_pre), ns: str(a.Normal_stress), o, d, no };
+    }).filter(Boolean).sort((p, q) => p.hole.localeCompare(q.hole) || (p.from == null ? 1e9 : p.from) - (q.from == null ? 1e9 : q.from) || p.sid.localeCompare(q.sid));
     ROWS = drRows.map((r) => {
       const a = r.attributes || r;
       let date = a.Testing_Date; if (typeof date === 'number') date = ubDate(date); date = date ? String(date).slice(0, 10) : null;
@@ -379,7 +406,7 @@
   }
 
   /* ---------------- Табууд ---------------- */
-  const TABS = ['days', 'overview', 'holes', 'dq'];
+  const TABS = ['days', 'overview', 'holes', 'orders', 'dq'];
   let ADMIN = false, WANT_DQ = false;
   function setAdmin(v) {
     ADMIN = !!v; document.body.classList.toggle('is-admin', ADMIN);
@@ -401,6 +428,7 @@
     if (TAB === 'overview') renderOverview();
     else if (TAB === 'holes') renderHoles();
     else if (TAB === 'days') renderDays();
+    else if (TAB === 'orders') renderOrders();
     else if (TAB === 'dq') renderDQ();
   }
   function openHole(id) { SELH = id; if (F.exHole.has(id)) { F.exHole.delete(id); renderFilters(); compute(); } setTab('holes'); }
@@ -785,7 +813,133 @@
     TK.forEach((k) => el('td', { class: 'num' }, ft, tot.c[k] ? fmtI(tot.c[k]) : '')); el('td', { class: 'num' }, ft, fmtI(tot.n));
   }
 
-  /* ---------------- 4. Өгөгдлийн чанар ---------------- */
+  /* ---------------- 4. Захиалгын хуудас ---------------- */
+  // All work order.xlsx-ийн дээж бүр: захиалсан шинжилгээ, баруун хүснэгтийн «хийгдсэн» тэмдэг (Done_*)
+  const WS = { sel: '', q: '', lith: '', test: '', ord: true, left: false };
+  const WO_MAX = 400;
+  const woLeft = (r) => TK.some((k) => r.o[k] && !r.d[k]);
+  const woDoneN = (r) => TK.filter((k) => r.o[k] && r.d[k]).length;
+  const escH = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const unitM = () => (LANG === 'en' ? ' m' : ' м');
+  function woFiltered() {
+    const hs = new Set(FHOLES), q = WS.q.trim().toLowerCase();
+    return WO.filter((r) => hs.has(r.hole) && (!WS.sel || r.hole === WS.sel) && (!WS.ord || r.no) && (!WS.left || !WO_DONE || woLeft(r))
+      && (!WS.lith || r.lith === WS.lith) && (!WS.test || r.o[WS.test]) && (!q || (r.sid + ' ' + r.lab).toLowerCase().includes(q)));
+  }
+  function renderOrders() {
+    const hs = new Set(FHOLES), base = WO.filter((r) => hs.has(r.hole));
+    if (WS.sel && !base.some((r) => r.hole === WS.sel)) WS.sel = '';
+    const hb = $('woHoles'); hb.innerHTML = '';
+    const cnt = new Map(); base.forEach((r) => cnt.set(r.hole, (cnt.get(r.hole) || 0) + 1));
+    const chip = (h, label, n) => { const b = el('button', { type: 'button', 'aria-pressed': String(WS.sel === h) }, hb, label); el('small', null, b, fmtI(n)); b.addEventListener('click', () => { WS.sel = h; renderOrders(); }); };
+    chip('', t('dy.all'), base.length);
+    FHOLES.filter((h) => cnt.has(h)).forEach((h) => chip(h, h, cnt.get(h)));
+    const scope = base.filter((r) => !WS.sel || r.hole === WS.sel);
+    // Үзүүлэлтүүд
+    const box = $('woKpis'); box.innerHTML = '';
+    const withT = scope.filter((r) => r.no), nT = scope.reduce((a, r) => a + r.no, 0);
+    kpi(box, t('wo.k.samples'), fmtI(scope.length), '', [t('wo.k.samplesSub', fmtI(withT.length))]);
+    kpi(box, t('wo.k.tests'), fmtI(nT), '', withT.length ? [t('wo.k.testsSub', fmt(nT / withT.length, 1))] : []);
+    if (WO_DONE) {
+      const nD = scope.reduce((a, r) => a + woDoneN(r), 0);
+      kpi(box, t('wo.k.done'), pctF(nD, nT), '', [t('wo.k.doneSub', fmtI(nD), fmtI(nT), fmtI(nT - nD))], 'hero');
+      kpi(box, t('wo.k.left'), fmtI(scope.filter(woLeft).length), '', [t('wo.k.leftSub')]);
+    }
+    const fr = scope.map((r) => r.from).filter((v) => v != null), to = scope.map((r) => r.to).filter((v) => v != null);
+    const lc = new Map(); scope.forEach((r) => { if (r.lith) lc.set(r.lith, (lc.get(r.lith) || 0) + 1); });
+    kpi(box, t('wo.k.depth'), fr.length ? fmt(Math.min(...fr), 0) + '–' + fmt(Math.max(...to), 0) + unitM() : '–', '', [[...lc.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => k + ' ' + fmtI(n)).join(' · ')]);
+    // Цооног бүрээр (зөвхөн «Бүгд» үед)
+    $('woSumCard').hidden = !!WS.sel;
+    if (!WS.sel) renderWoSum(base);
+    // Шүүлтүүрүүд
+    $('woOrd').setAttribute('aria-pressed', String(WS.ord));
+    $('woLeft').hidden = !WO_DONE; $('woLeft').setAttribute('aria-pressed', String(WS.left && WO_DONE));
+    const ls = $('woLith'), liths = [...lc.keys()].sort();
+    if (WS.lith && !liths.includes(WS.lith)) WS.lith = '';
+    ls.innerHTML = ''; el('option', { value: '' }, ls, t('wo.any')); liths.forEach((k) => el('option', { value: k }, ls, k + ' (' + fmtI(lc.get(k)) + ')')); ls.value = WS.lith;
+    const ts = $('woTest'); ts.innerHTML = ''; el('option', { value: '' }, ts, t('wo.any')); TESTS.forEach((x) => el('option', { value: x.k }, ts, t('t.' + x.k))); ts.value = WS.test;
+    // Тайлбар
+    const lg = $('woLegend'); lg.innerHTML = '';
+    const li = (c, k) => { const s = el('span', null, lg); el('i', { class: 'wi ' + c }, s); el('span', null, s, ' ' + t(k)); };
+    if (WO_DONE) { li('d', 'wo.lgD'); li('l', 'wo.lgL'); li('x', 'wo.lgX'); } else li('o', 'wo.lgO');
+    renderWoTable(woFiltered());
+  }
+  function renderWoSum(base) {
+    const w = $('woSum'); w.innerHTML = '';
+    const by = new Map(); base.forEach((r) => { if (!by.has(r.hole)) by.set(r.hole, { n: 0, nt: 0, o: 0, d: 0, left: 0 }); const x = by.get(r.hole); x.n++; if (r.no) x.nt++; x.o += r.no; x.d += woDoneN(r); if (woLeft(r)) x.left++; });
+    const hs = FHOLES.filter((h) => by.has(h)); if (!hs.length) { el('div', { class: 'empty' }, w, t('noData')); return; }
+    const tb = el('table', { class: 'tbl wsum' }, w), thr = el('tr', null, el('thead', null, tb));
+    const cols = [['col.hole'], ['wo.k.samples', 'num'], ['wo.c.withT', 'num'], ['col.plan', 'num']];
+    if (WO_DONE) cols.push(['col.done', 'num'], ['col.left', 'num'], ['wo.k.left', 'num']);
+    cols.forEach(([k, c]) => el('th', { scope: 'col', class: c || null }, thr, t(k)));
+    const body = el('tbody', null, tb), tot = { n: 0, nt: 0, o: 0, d: 0, left: 0 };
+    hs.forEach((h) => {
+      const x = by.get(h), tr = el('tr', { tabindex: 0 }, body); Object.keys(tot).forEach((k) => { tot[k] += x[k]; });
+      el('td', { class: 'hole' }, tr, h); el('td', { class: 'num' }, tr, fmtI(x.n)); el('td', { class: 'num' }, tr, fmtI(x.nt)); el('td', { class: 'num' }, tr, fmtI(x.o));
+      if (WO_DONE) {
+        const td = el('td', { class: 'num' }, tr); td.textContent = fmtI(x.d) + ' · ' + pctF(x.d, x.o);
+        el('td', { class: 'num' }, tr, fmtI(x.o - x.d)); el('td', { class: 'num' }, tr, fmtI(x.left));
+      }
+      const go = () => { WS.sel = h; renderOrders(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+      tr.addEventListener('click', go); tr.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+    });
+    const ft = el('tr', null, el('tfoot', null, tb));
+    el('td', null, ft, t('wo.total')); el('td', { class: 'num' }, ft, fmtI(tot.n)); el('td', { class: 'num' }, ft, fmtI(tot.nt)); el('td', { class: 'num' }, ft, fmtI(tot.o));
+    if (WO_DONE) { el('td', { class: 'num' }, ft, fmtI(tot.d) + ' · ' + pctF(tot.d, tot.o)); el('td', { class: 'num' }, ft, fmtI(tot.o - tot.d)); el('td', { class: 'num' }, ft, fmtI(tot.left)); }
+  }
+  function renderWoTable(rows) {
+    $('woSub').textContent = '· ' + (WS.sel ? WS.sel + ' · ' : '') + t('wo.count', fmtI(rows.length));
+    const w = $('woTbl'), more = $('woMore');
+    if (!rows.length) { w.innerHTML = ''; el('div', { class: 'empty' }, w, t('noData')); more.hidden = true; return; }
+    const shown = rows.slice(0, WO_MAX), href = (id) => (window.ETT && window.ETT.sampleHref ? window.ETT.sampleHref(id) : '');
+    let h = '<table class="tbl"><thead><tr><th scope="col">' + escH(t('wo.c.sample')) + '</th><th scope="col" class="opt">' + escH(t('wo.c.lab')) + '</th><th scope="col" class="num">' + escH(t('wo.c.depth')) + '</th><th scope="col">' + escH(t('wo.c.lith')) + '</th>';
+    TESTS.forEach((x) => { h += '<th scope="col" class="wc" title="' + escH(t('t.' + x.k)) + '">' + escH(t('ts.' + x.k)) + '</th>'; });
+    h += (WO_DONE ? '<th scope="col" class="num">' + escH(t('wo.c.state')) + '</th>' : '') + '<th scope="col" class="opt">' + escH(t('wo.c.press')) + '</th></tr></thead><tbody>';
+    // Нийт мөр (шүүлтүүрийн дагуу бүх мөрөөр)
+    h += '<tr class="tot"><td colspan="4">' + escH(t('wo.total')) + '</td>';
+    TESTS.forEach((x) => { const o = rows.filter((r) => r.o[x.k]).length, d = rows.filter((r) => r.o[x.k] && r.d[x.k]).length; h += '<td class="wc">' + (o ? (WO_DONE ? fmtI(d) + '<br><span class="sub">/ ' + fmtI(o) + '</span>' : fmtI(o)) : '') + '</td>'; });
+    if (WO_DONE) { const o = rows.reduce((a, r) => a + r.no, 0), d = rows.reduce((a, r) => a + woDoneN(r), 0); h += '<td class="num">' + pctF(d, o) + '</td>'; }
+    h += '<td class="opt"></td></tr>';
+    shown.forEach((r) => {
+      const hr = href(r.sid), dep = r.from != null && r.to != null ? fmt(r.from, 2) + '–' + fmt(r.to, 2) : '–';
+      h += '<tr><td class="nw">' + (hr ? '<a class="ett-slink" href="' + escH(hr) + '">' + escH(r.sid) + '</a>' : escH(r.sid)) + '</td><td class="opt nw">' + escH(r.lab) + '</td><td class="num">' + dep + '</td><td>' + escH(r.lith) + '</td>';
+      TESTS.forEach((x) => {
+        const o = r.o[x.k], d = r.d[x.k], nm = t('t.' + x.k);
+        let c = '', tip = '';
+        if (o && !WO_DONE) { c = 'o'; tip = t('wo.lgO'); } else if (o && d) { c = 'd'; tip = t('wo.lgD'); } else if (o) { c = 'l'; tip = t('wo.lgL'); } else if (d) { c = 'x'; tip = t('wo.lgX'); }
+        h += '<td class="wc">' + (c ? '<i class="wi ' + c + '" title="' + escH(nm + ': ' + tip) + '"></i>' : '') + '</td>';
+      });
+      if (WO_DONE) h += '<td class="num' + (r.no && woDoneN(r) === r.no ? ' ok' : '') + '">' + (r.no ? woDoneN(r) + '/' + r.no : '') + '</td>';
+      const pr = [r.cp ? t('wo.cp') + ' ' + r.cp : '', r.ns ? t('wo.ns') + ' ' + r.ns : ''].filter(Boolean).join(' · ');
+      h += '<td class="opt nw">' + escH(pr) + '</td></tr>';
+    });
+    w.innerHTML = h + '</tbody></table>';
+    more.hidden = rows.length <= WO_MAX; more.textContent = t('wo.more', fmtI(WO_MAX));
+  }
+  async function woExport(kind) {
+    const rows = woFiltered(); if (!rows.length) return;
+    const head = [t('wo.f.hole'), t('wo.c.sample'), t('wo.c.lab'), t('wo.f.from'), t('wo.f.to'), t('wo.c.thk'), t('wo.lith')]
+      .concat(TESTS.map((x) => t('wo.f.ord') + ': ' + t('t.' + x.k))).concat(WO_DONE ? TESTS.map((x) => t('wo.f.done') + ': ' + t('t.' + x.k)) : []).concat(['Conf. pre.', 'Normal stress']);
+    const data = rows.map((r) => [r.hole, r.sid, r.lab, r.from, r.to, r.thk, r.lith].concat(TESTS.map((x) => (r.o[x.k] ? 1 : null))).concat(WO_DONE ? TESTS.map((x) => (r.d[x.k] ? 1 : null)) : []).concat([r.cp || null, r.ns || null]));
+    const name = 'lab_work_orders_' + (WS.sel || 'all') + '_' + ubDate(Date.now());
+    if (kind === 'csv') {
+      const q = (v) => (v == null ? '' : /[",\n;]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v));
+      saveBlob(new Blob(['﻿' + [head].concat(data).map((r) => r.map(q).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }), name + '.csv');
+      return;
+    }
+    const btn = $('woXlsx'); btn.disabled = true;
+    try {
+      await loadLib('exceljs');
+      const wb = new window.ExcelJS.Workbook(); wb.creator = 'RegaPro'; wb.created = new Date();
+      const ws = wb.addWorksheet(t('tab.orders').slice(0, 31), { views: [{ state: 'frozen', ySplit: 1, xSplit: 2 }] });
+      ws.addRow(head).font = { bold: true }; data.forEach((r) => ws.addRow(r));
+      ws.columns.forEach((c, i) => { c.width = i < 3 ? 22 : i < 7 ? 10 : 9; });
+      ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: head.length } };
+      saveBlob(new Blob([await wb.xlsx.writeBuffer()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), name + '.xlsx');
+    } catch (e) { alert(t('exp.err', e && e.message ? e.message : e)); } finally { btn.disabled = false; }
+  }
+
+  /* ---------------- 5. Өгөгдлийн чанар ---------------- */
   let DQ_CACHE = null;
   function runChecks() {
     if (DQ_CACHE && DQ_CACHE.l === LANG && DQ_CACHE.h === FHOLES) return DQ_CACHE.c;
@@ -799,6 +953,13 @@
     add('noOrder', 'info', rs.filter((r) => !PLAN.has(r.hole) && r.n).map((r) => ({ date: r.date, hole: r.hole, who: r.name, val: fmtI(r.n) + ' ' + t('u.n') })));
     add('noName', 'info', rs.filter((r) => !r.name).map((r) => ({ date: r.date, hole: r.hole, who: '', val: '#' + r.oid })));
     add('stale', 'info', progress(FHOLES).filter((p) => p.stale).map((p) => ({ date: p.last || '', hole: '', who: '', val: t('t.' + p.k) + ' · ' + fmtI(p.left) + ' ' + t('col.left').toLowerCase() })));
+    if (WO_DONE) {   // захиалгын хуудасны «хийгдсэн» тэмдэг
+      const wr = WO.filter((r) => hs.has(r.hole));
+      add('woOdd', 'warning', wr.filter((r) => TK.some((k) => r.d[k] && !r.o[k])).map((r) => ({ date: '', hole: r.hole, who: '', val: r.sid + ' · ' + TK.filter((k) => r.d[k] && !r.o[k]).map((k) => t('ts.' + k)).join(', ') })));
+      const diff = [];
+      FHOLES.forEach((h) => { const rh = wr.filter((r) => r.hole === h); if (!rh.length) return; const dd = DONE.get(h) || zero(); TK.forEach((k) => { const n = rh.filter((r) => r.o[k] && r.d[k]).length; if (n !== dd[k] && (n || dd[k])) diff.push({ date: '', hole: h, who: '', val: t('dq.woDiffV', t('t.' + k), fmtI(n), fmtI(dd[k])) }); }); });
+      add('woDiff', 'info', diff);
+    }
     DQ_CACHE = { l: LANG, h: FHOLES, c: C };
     return C;
   }
@@ -985,6 +1146,12 @@
     $('clearAll').addEventListener('click', () => { F.exHole.clear(); F.test = null; setPreset('all'); renderFilters(); update(); });
     $('binSeg').addEventListener('click', (e) => { const b = e.target.closest('button[data-b]'); if (!b) return; BIN = b.dataset.b; store.set('lp_bin', BIN); renderDaily(FROWS.filter((r) => !r.dup)); });
     let hq = null; $('holeSearch').addEventListener('input', (e) => { clearTimeout(hq); hq = setTimeout(() => { SS.hq = e.target.value; if (TAB === 'holes') renderHoles(); }, 160); });
+    $('woOrd').addEventListener('click', () => { WS.ord = !WS.ord; renderOrders(); });
+    $('woLeft').addEventListener('click', () => { WS.left = !WS.left; renderOrders(); });
+    $('woLith').addEventListener('change', (e) => { WS.lith = e.target.value; renderOrders(); });
+    $('woTest').addEventListener('change', (e) => { WS.test = e.target.value; renderOrders(); });
+    let wq = null; $('woSearch').addEventListener('input', (e) => { clearTimeout(wq); wq = setTimeout(() => { WS.q = e.target.value; if (TAB === 'orders') renderOrders(); }, 160); });
+    $('woXlsx').addEventListener('click', () => woExport('xlsx')); $('woCsv').addEventListener('click', () => woExport('csv'));
     let dq = null; $('daySearch').addEventListener('input', (e) => { clearTimeout(dq); dq = setTimeout(() => { SS.dq = e.target.value; if (TAB === 'days') renderDays(); }, 160); });
     $('refreshBtn').addEventListener('click', () => { if (API) loadData(true); });
     $('filterToggle').addEventListener('click', () => { const f = $('filters'); const o = !f.classList.contains('open'); f.classList.toggle('open', o); $('filterToggle').setAttribute('aria-expanded', String(o)); });
@@ -1000,6 +1167,7 @@
   function boot() {
     applyI18n(); wire();
     const h = location.hash.slice(1); if (TABS.includes(h)) setTab(h, true);
+    { let qt = null; try { qt = new URLSearchParams(location.search).get('tab'); } catch (e) { /* хуучин хөтөч */ } if (TABS.includes(qt)) { setTab(qt, true); history.replaceState(null, '', location.pathname + '#' + qt); } }
     if (window.LP_FIXTURE) { // зөвхөн локал туршилтад
       const fx = window.LP_FIXTURE;
       USER = fx.user || ''; if (USER) { $('userBtn').hidden = false; $('userBtn').textContent = USER + ' · ' + t('signout'); }
