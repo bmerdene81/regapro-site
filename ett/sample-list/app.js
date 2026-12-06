@@ -45,7 +45,7 @@
   /* ---------------- Хэл ---------------- */
   const I18N = {
     mn: {
-      docTitle: 'Дээжийн жагсаалт · RegaPro', crumb: 'ЭТТ Геотех', title: 'Дээжийн жагсаалт',
+      docTitle: 'Дээжийн жагсаалт · RegaPro', crumb: 'ЭТТ Геотехникийн судалгаа', title: 'Дээжийн жагсаалт',
       asof: 'Сүүлийн дээжлэлт: {0} · {1} дээж · {2} цооног', updated: 'Шинэчилсэн {0}', refresh: 'Шинэчлэх', signout: 'Гарах',
       download: 'Тайлан татах', 'exp.btn': 'Тайлан татах', cancel: 'Болих', filters: 'Шүүлтүүр', clear: 'Цэвэрлэх', loading: 'Өгөгдөл ачаалж байна…', noData: 'Сонгосон шүүлтүүрт дээж алга',
       'tab.overview': 'Тойм', 'tab.samples': 'Дээж', 'tab.holes': 'Цооног', 'tab.tests': 'Туршилт', 'tab.dq': 'Өгөгдлийн чанар',
@@ -56,7 +56,7 @@
       'st.tested.d': 'Ядаж нэг туршилтын үр дүн орсон', 'st.lab.d': 'Лабд хүлээн авсан, туршилт хүлээгдэж буй', 'st.transit.d': 'Илгээсэн, лабд хүлээн авсан бүртгэлгүй', 'st.field.d': 'Тээвэрлэлтийн бүртгэлд ороогүй',
       'stg.logged': 'Дээжилсэн', 'stg.sent': 'Илгээсэн', 'stg.recv': 'Лабд хүлээн авсан', 'stg.insp': 'Лабын үзлэг', 'stg.tested': 'Туршсан',
       'u.d': 'хоног', 'u.m': 'м', 'u.s': 'дээж', 'u.r': 'үр дүн',
-      'tst.mc': 'Чийгшил', 'tst.dens': 'Нягт', 'tst.sg': 'Хувийн жин', 'tst.ucs': 'Нэг тэнхлэгт шахалт', 'tst.bts': 'Суналт (Бразил)', 'tst.tri': 'Гурван тэнхлэгт шахалт', 'tst.dsh': 'Шууд шилжилт', 'tst.slk': 'Ус тэсвэрлэлт (slake)', 'tst.msn': 'Чийгт мэдрэмж',
+      'tst.mc': 'Чийгшил', 'tst.dens': 'Нягт', 'tst.sg': 'Хувийн жин', 'tst.ucs': 'Нэг тэнхлэгт шахалт', 'tst.bts': 'Суналтын бат бэх', 'tst.tri': 'Гурван тэнхлэгт шахалт', 'tst.dsh': 'Шилжээс', 'tst.slk': 'Слайк', 'tst.msn': 'Чийгний мэдрэмтгий',
       'ts.mc': 'W', 'ts.dens': 'ρ', 'ts.sg': 'SG', 'ts.ucs': 'UCS', 'ts.bts': 'BTS', 'ts.tri': 'TRI', 'ts.dsh': 'DS', 'ts.slk': 'SDI', 'ts.msn': 'MS',
       'tv.mc': 'Чийг, %', 'tv.dens': 'Нягт, g/cm³', 'tv.sg': 'Хувийн жин', 'tv.ucs': 'σc, MPa', 'tv.bts': 'σt, MPa', 'tv.tri': 'σ1, MPa', 'tv.dsh': 'c, MPa', 'tv.slk': 'Id2, %', 'tv.msn': 'Үнэлгээ',
       't2.dens': 'хуурай', 't2.sg': 'шингээлт %', 't2.ucs': 'Esec GPa', 't2.tri': 'σ3', 't2.dsh': 'φ°', 't2.slk': 'төрөл',
@@ -112,7 +112,7 @@
       'err.lib': 'Шаардлагатай сан ачаалагдсангүй. Холболтоо шалгаад дахин ачаална уу.', 'err.load': 'Өгөгдөл ачаалж чадсангүй: {0}', 'err.part': 'Зарим өгөгдөл ачаалагдсангүй: {0}', 'err.signin': 'Нэвтэрч чадсангүй: {0}'
     },
     en: {
-      docTitle: 'Sample list · RegaPro', crumb: 'ETT Geotech', title: 'Sample list',
+      docTitle: 'Sample list · RegaPro', crumb: 'ETT Geotechnical Investigation', title: 'Sample list',
       asof: 'Latest sampling: {0} · {1} samples · {2} holes', updated: 'Updated {0}', refresh: 'Refresh', signout: 'Sign out',
       download: 'Download report', 'exp.btn': 'Download report', cancel: 'Cancel', filters: 'Filters', clear: 'Clear', loading: 'Loading data…', noData: 'No samples match the filters',
       'tab.overview': 'Overview', 'tab.samples': 'Samples', 'tab.holes': 'Holes', 'tab.tests': 'Tests', 'tab.dq': 'Data quality',
