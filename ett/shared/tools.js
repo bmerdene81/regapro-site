@@ -30,8 +30,8 @@ window.ETT_TOOLS = [
     mn: { name: 'Дээжийн жагсаалт', short: 'Дээжийн жагс.', desc: 'Дээж бүрийн паспорт: дээжилснээс лабд хүрч, туршигдах хүртэлх явц, тээвэрлэлт, лабын үзлэг, 9 төрлийн туршилтын үр дүн. Цооног × туршилт, хайлт, цооногийн тайлан (PDF), PDF · Word · Excel тайлан.', tabs: ['Тойм', 'Дээж', 'Цооног', 'Туршилт', 'Өгөгдлийн чанар'] },
     en: { name: 'Sample list', short: 'Samples', desc: 'A passport for every sample: progress from sampling to lab receipt and testing, transport, lab inspection and results of 9 test types. Hole × test matrix, search, hole report (PDF), PDF · Word · Excel reports.', tabs: ['Overview', 'Samples', 'Holes', 'Tests', 'Data quality'] } },
   { id: 'lab-progress', section: 'pulse', path: 'lab-progress/', status: 'ready', icon: 'flask', legacy: 'Lab progress',
-    mn: { name: 'Лабын гүйцэтгэл', short: 'Лабын гүйцэтгэл', desc: 'Ажлын захиалгын шинжилгээ бүрийн гүйцэтгэл, хурд, дуусах огноо, өдөр тутмын бүртгэл, цооног × шинжилгээ. PDF · Excel · CSV тайлан.', tabs: ['Тойм', 'Цооногоор', 'Өдөр тутмын бүртгэл', 'Өгөгдлийн чанар'] },
-    en: { name: 'Lab progress', short: 'Lab progress', desc: 'Work-order progress for every test, pace and finish date, daily entries, hole × test. PDF · Excel · CSV reports.', tabs: ['Overview', 'By hole', 'Daily entries', 'Data quality'] } },
+    mn: { name: 'Лаборатори', short: 'Лаборатори', desc: 'Ажлын захиалгын шинжилгээ бүрийн гүйцэтгэл, хурд, дуусах огноо, өдөр тутмын бүртгэл, цооног × шинжилгээ. PDF · Excel · CSV тайлан.', tabs: ['Тойм', 'Цооногоор', 'Өдөр тутмын бүртгэл', 'Өгөгдлийн чанар'] },
+    en: { name: 'Laboratory', short: 'Laboratory', desc: 'Work-order progress for every test, pace and finish date, daily entries, hole × test. PDF · Excel · CSV reports.', tabs: ['Overview', 'By hole', 'Daily entries', 'Data quality'] } },
   { id: 'drilling-map', section: 'strata', path: 'drilling-map/', status: 'ready', icon: 'map', legacy: 'Drilling Map',
     mn: { name: 'Өрөмдлөгийн зураг', short: 'Газрын зураг', desc: 'Цооногийн байршил, төлөв, өрөмдсөн метр газрын зураг дээр. Шүүлтүүр, өдрийн явц, CSV · Excel · PNG · A3 PDF.' },
     en: { name: 'Drilling map', short: 'Map', desc: 'Drillhole locations, status and metres drilled on a map. Filters, daily progress, CSV · Excel · PNG · A3 PDF.' } },
@@ -44,6 +44,24 @@ window.ETT_TOOLS = [
 ];
 
 /* Бүтээгдэхүүний хэсгүүд. tools — харагдах дараалал. Тоог хуудас өөрөө тоолно. */
+/* Зүүн цэсний бүлгүүд (2026-12-06). items: хэрэгслийн id, эсвэл
+   { tool, mn, en, q } — нэрийг өөрчлөх / хаягт ?q нэмэх, { soon: true, mn, en } — удахгүй (идэвхгүй).
+   Нэг л идэвхтэй хэрэгсэлтэй бүлэг шууд холбоос болно. */
+window.ETT_NAV = [
+  { id: 'drill', icon: 'drill', mn: { name: 'Өрөмдлөг ба дээжлэлт', short: 'Өрөмдлөг, дээжлэлт' }, en: { name: 'Drilling and sampling', short: 'Drilling' },
+    items: [{ soon: true, mn: 'Дээжлэлтийн төлөвлөгөө', en: 'Sampling plan' }, 'dailyreport', 'run-info', 'rock-sampling'] },
+  { id: 'samples', icon: 'list', mn: { name: 'Дээжийн бүртгэл', short: 'Дээжийн бүртгэл' }, en: { name: 'Sample register', short: 'Samples' },
+    items: ['sample-list', 'sample-log'] },
+  { id: 'monitor', icon: 'truck', mn: { name: 'Мониторинг ба тээвэр', short: 'Мониторинг тээвэр' }, en: { name: 'Monitoring and transport', short: 'Monitoring' },
+    items: ['monitoring', 'transportation', 'water-depth'] },
+  { id: 'lab', icon: 'flask', mn: { name: 'Лаборатори', short: 'Лаборатори' }, en: { name: 'Laboratory', short: 'Lab' },
+    items: [{ soon: true, mn: 'Захиалгын хуудас', en: 'Work orders' }, { soon: true, mn: 'Захиалгын хуудас үүсгэх', en: 'Create a work order' }, { tool: 'lab-progress', mn: 'Гүйцэтгэл', en: 'Progress' }] },
+  { id: 'hse', icon: 'shield', mn: { name: 'ХАБ', short: 'ХАБ' }, en: { name: 'HSE', short: 'HSE' },
+    items: ['safety'] },
+  { id: 'map3d', icon: 'map', mn: { name: 'Газрын зураг ба 3Д', short: 'Газрын зураг, 3Д' }, en: { name: 'Map and 3D', short: 'Map, 3D' },
+    items: ['drilling-map', '3d', { tool: '3d', mn: 'Зүсэлт', en: 'Sections', q: 'tab=sec' }] }
+];
+
 window.ETT_SECTIONS = [
   { id: 'pulse', accent: '#3fd0b0', iconBg: '#124e48', mark: 'Pulse', icon: 'pulse',
     tools: ['dailyreport', 'monitoring', 'transportation', 'safety', 'sample-list', 'lab-progress'],
