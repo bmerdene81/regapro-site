@@ -226,7 +226,7 @@
   let API = null, USER = '', ROWS = [], PLAN = new Map(), SAMPLES = new Map(), HOLES = [], DONE = new Map(), LASTD = new Map(), DATA_MIN = null, DATA_MAX = null, LAST = 0;
   let FROWS = [], FHOLES = [];
   const F = { preset: 'all', from: null, to: null, exHole: new Set(), test: null };
-  let TAB = 'overview', SELH = null, BIN = store.get('lp_bin', 'auto');
+  let TAB = 'days', SELH = null, BIN = store.get('lp_bin', 'auto');
   let DSEL = '', DDAY = null; const DHIDE = new Set();   // Өдөр тутмын бүртгэл: сонгосон цооног, тодруулсан өдөр, нуусан шинжилгээ
   const SS = { hq: '', dq: '' };
 
@@ -378,17 +378,17 @@
   }
 
   /* ---------------- Табууд ---------------- */
-  const TABS = ['overview', 'holes', 'days', 'dq'];
+  const TABS = ['days', 'overview', 'holes', 'dq'];
   let ADMIN = false, WANT_DQ = false;
   function setAdmin(v) {
     ADMIN = !!v; document.body.classList.toggle('is-admin', ADMIN);
     if (ADMIN && WANT_DQ && ROWS.length) { setTab('dq'); return; }
-    if (!ADMIN && TAB === 'dq') setTab('overview');
+    if (!ADMIN && TAB === 'dq') setTab('days');
     DQ_CACHE = null; if (ROWS.length) renderTab();
   }
   function setTab(name, noHash) {
-    if (!TABS.includes(name)) name = 'overview';
-    if (name === 'dq' && !ADMIN) { WANT_DQ = true; name = 'overview'; noHash = true; } else WANT_DQ = false;
+    if (!TABS.includes(name)) name = 'days';
+    if (name === 'dq' && !ADMIN) { WANT_DQ = true; name = 'days'; noHash = true; } else WANT_DQ = false;
     TAB = name;
     document.querySelectorAll('.tabs [role=tab]').forEach((b) => b.setAttribute('aria-selected', String(b.id === 't-' + name)));
     document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('on', p.id === 'p-' + name));
