@@ -35,6 +35,9 @@ window.ETT_TOOLS = [
   { id: 'drilling-map', section: 'strata', path: 'drilling-map/', status: 'ready', icon: 'map', legacy: 'Drilling Map',
     mn: { name: 'Өрөмдлөгийн зураг', short: 'Газрын зураг', desc: 'Цооногийн байршил, төлөв, өрөмдсөн метр газрын зураг дээр. Шүүлтүүр, өдрийн явц, CSV · Excel · PNG · A3 PDF.' },
     en: { name: 'Drilling map', short: 'Map', desc: 'Drillhole locations, status and metres drilled on a map. Filters, daily progress, CSV · Excel · PNG · A3 PDF.' } },
+  { id: 'sampling-plan', section: 'log', path: 'sampling-plan/', status: 'ready', icon: 'log',
+    mn: { name: 'Дээжлэлтийн төлөвлөгөө', short: 'Төлөвлөгөө', desc: 'Цооногийн логийн Excel-ээс бүс (MR, IR, давхарга, IF, MF, IB), бүс тус бүрд авах ТҮ дээж, PLT туршилтын тоог тооцно. Лог, хүснэгт, Excel · PDF.', tabs: ['Төлөвлөгөө гаргах', 'Дүрэм ба шалгалт'] },
+    en: { name: 'Sampling plan', short: 'Plan', desc: 'From a hole log Excel file: zones (MR, IR, seam, IF, MF, IB) and the lab samples and PLT tests for each zone. Log, table, Excel · PDF.', tabs: ['Create plan', 'Rules and checks'] } },
   { id: 'sample-log', section: 'log', path: 'sample-log/', status: 'ready', icon: 'log', legacy: 'Sample Log',
     mn: { name: 'Дээжийн бүртгэл', short: 'Дээжийн бүртгэл', desc: 'Цооног бүрийн лог багана (Lith, ZONE, Trigtek, GT дээж, PLT), дээжлэлтийн төлөвлөгөө ба гүйцэтгэл, газрын зураг. Word · Excel · PDF тайлан.', tabs: ['Тойм', 'Цооногийн бүртгэл', 'Дээжлэлтийн төлөвлөгөө', 'Өгөгдлийн чанар'] },
     en: { name: 'Sample log', short: 'Sample log', desc: 'Strater-style log columns (Lith, Zone, Trigtek, GT samples, PLT), sampling plan and progress, map for every hole. Word · Excel · PDF reports.', tabs: ['Overview', 'Hole register', 'Sampling plan', 'Data quality'] } },
@@ -49,7 +52,7 @@ window.ETT_TOOLS = [
    Нэг л идэвхтэй хэрэгсэлтэй бүлэг шууд холбоос болно. */
 window.ETT_NAV = [
   { id: 'drill', icon: 'drill', mn: { name: 'Өрөмдлөг ба дээжлэлт', short: 'Өрөмдлөг, дээжлэлт' }, en: { name: 'Drilling and sampling', short: 'Drilling' },
-    items: [{ soon: true, mn: 'Дээжлэлтийн төлөвлөгөө', en: 'Sampling plan' }, 'dailyreport', 'run-info', 'rock-sampling'] },
+    items: ['sampling-plan', 'dailyreport', 'run-info', 'rock-sampling'] },
   { id: 'samples', icon: 'list', mn: { name: 'Дээжийн бүртгэл', short: 'Дээжийн бүртгэл' }, en: { name: 'Sample register', short: 'Samples' },
     items: ['sample-list', 'sample-log'] },
   { id: 'monitor', icon: 'truck', mn: { name: 'Мониторинг ба тээвэр', short: 'Мониторинг тээвэр' }, en: { name: 'Monitoring and transport', short: 'Monitoring' },
@@ -68,7 +71,7 @@ window.ETT_SECTIONS = [
     mn: { tag: 'Хяналтын / Оффисын программ', kicker: 'БОДИТ ЦАГИЙН ХЯНАЛТ / REAL-TIME MONITORING', desc: 'Өрөмдлөг, дээжлэлтийн мэдээлэл — нэг дор, бодит цагаар.', chips: ['Шууд дашбоард', 'MN / EN', 'Тайлан гаргах'] },
     en: { tag: 'Monitoring / office software', kicker: 'REAL-TIME MONITORING', desc: 'Drilling and sampling data — in one place, in real time.', chips: ['Live dashboard', 'MN / EN', 'Produce reports'] } },
   { id: 'log', accent: '#e8892b', iconBg: '#e8892b', mark: 'Log', icon: 'log',
-    tools: ['rock-sampling', 'run-info', 'sample-log', 'water-depth'],
+    tools: ['rock-sampling', 'run-info', 'sample-log', 'sampling-plan', 'water-depth'],
     mn: { tag: 'Хээрийн программ', kicker: 'ХЭЭРИЙН ЦАХИМ БҮРТГЭЛ / DIGITAL LOGGING', desc: 'Керний хайрцагаас өгөгдлийн сан руу — цаасгүйгээр.', chips: ['Офлайн ажиллана', 'MN / EN', 'Мэдээлэл татах'] },
     en: { tag: 'Field software', kicker: 'DIGITAL LOGGING', desc: 'From the core box into the database — without paper.', chips: ['Works offline', 'MN / EN', 'Download data'] } },
   { id: 'strata', accent: '#f2c230', iconBg: '#1c3d2e', mark: 'Strata', icon: 'strata',
@@ -83,6 +86,7 @@ window.ETT_SECTIONS = [
 window.ETT_LAB_ONLY_HOLES = ['WTSBH_26229', 'WTSBH_26238', 'WTSBH_26231'];
 
 window.ETT_NEWS = [
+  { date: '2026-12-07', tool: 'sampling-plan', mn: 'Шинэ хэрэгсэл: дээжлэлтийн төлөвлөгөө — цооногийн логоос бүс, ТҮ дээж, PLT-ийн тоог ерөнхий зааврын дагуу тооцож, лог, Excel, PDF гаргана; өмнөх төлөвлөгөөнүүдийг харьцуулна.', en: 'New tool: sampling plan — zones, lab samples and PLT tests from a hole log by the General Guideline, as a log, Excel and PDF; compare the existing plans.' },
   { date: '2026-12-07', tool: 'lab-progress', mn: 'Лаборатори: «Чанарын хяналт QC/QA» таб — QC Checker-ийн бүх шалгалтын алдаа нэг дор, нээлттэй/засагдсан, туршилт, цооногоор, «юу хийх» зөвлөмжтэй', en: 'Laboratory: new «Quality control QC/QA» tab — all QC Checker issues in one place, open/fixed, by test and hole, with what to do' },
   { date: '2026-12-03', tool: 'lab-progress', mn: 'Шинэ хэрэгсэл: лабын гүйцэтгэл — ажлын захиалгын шинжилгээ бүрийн гүйцэтгэл, хурд, дуусах огноо, цооног × шинжилгээ', en: 'New tool: lab progress — work-order progress per test, pace and finish date, hole × test' },
   { date: '2026-12-02', tool: 'drilling-map', mn: 'Шинэ хэрэгсэл: өрөмдлөгийн зураг — цооногийн байршил, төлөв, гүний гүйцэтгэл, өдрийн мэдээ, шүүлтүүр, CSV · Excel · PNG · A3 байршлын зураг', en: 'New tool: drilling map — hole locations, status, depth progress, daily reports, filters, CSV · Excel · PNG · A3 location plan' },
