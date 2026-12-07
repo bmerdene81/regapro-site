@@ -50,7 +50,7 @@
   /* i18n:on */
   const zoneTag = (z) => z ? '<span class="ztag" style="background:' + (ZC[z] || '#9aa4ad') + ';color:' + (z === 'CO' || z === 'IF' ? '#3d2a00' : '#fff') + '">' + esc(z) + '</span>' : '<span class="sm">–</span>';
   const RC = ['#c9d6e3', '#9fb9d4', '#6f97c2', '#4479b0', '#245d99', '#173f6e', '#0e2a4c'];
-  const DEF = { baseTarget: 70, countTri: true, split: 300, rateS: 65, rateD: 88, rateV: 88, triS: 22, triD: 12, triMin: 0.40, triLith: 'SS ST GV MS', ucsMin: 0.20, excl: 'ZM CG TF ZT ZC', dshPer: 1, dshLith: 'SS ST GV CO MS', msPct: 80, stStep: 0, slkZones: 'IR IF MR MF', zonePct: 100, zIR: 4.5, zMR: 5, zIF: 4.5, zMF: 5, seamGap: 3, pS: '2.0, 3.5, 7.0', pD: '3.5, 7.0, 14.0', split2: 600, pV: '4.5, 9.0, 18.0' };
+  const DEF = { baseTarget: 70, countTri: true, split: 300, rateS: 65, rateD: 88, rateV: 88, triS: 22, triD: 12, triMin: 0.40, triN: 3, triLen: 125, triFrac: true, triLith: 'SS ST GV MS', ucsMin: 0.20, excl: 'ZM CG TF ZT ZC', dshPer: 1, dshLith: 'SS ST GV CO MS', msPct: 80, stStep: 0, slkZones: 'IR IF MR MF', zonePct: 100, zIR: 4.5, zMR: 5, zIF: 4.5, zMF: 5, seamGap: 3, pS: '2.0, 3.5, 7.0', pD: '3.5, 7.0, 14.0', split2: 600, pV: '4.5, 9.0, 18.0' };
   let R = Object.assign({}, DEF);
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -65,6 +65,41 @@
   const isOne = (c) => condKey(c) === '1 piece solid';
   const isBroken = (c) => /broken/.test(condKey(c));
   const isSolidish = (c) => /solid/.test(condKey(c)) || condKey(c) === '1 piece fractured';
+  // Гурван тэнхлэг: 1 туршилтад triN дээж × triLen мм зүснэ (3 × 125 = 375 мм) + зүсэлтийн илүү → 1 бүтэн, ≥ triMin (40 см).
+  // 1 ан цавтайг зөвхөн зайлшгүй үед (бүлэгт 1 бүтэн дээж байхгүй): ан цав хаана ч байсан 3 × 125 мм гарах урт = 40 + 12.5 = 52.5 см.
+  const isFrac1 = (c) => condKey(c) === '1 piece fractured';
+  const triMm = () => Math.max(Math.round(R.triMin * 1000), R.triN * R.triLen), triFracMm = () => triMm() + R.triLen;
+  const cmTxt = (mm) => fmt(mm / 10, mm % 10 ? 1 : 0);
+  function triFit(s) {
+    const mm = s.thk == null ? null : Math.round(s.thk * 1000);
+    if (!s.cond) return 'nocond';
+    const one = isOne(s.cond), fr = isFrac1(s.cond);
+    if (!one && !fr) return 'broken';
+    if (mm == null || mm < (one ? triMm() : triFracMm())) return one ? 'short' : 'fshort';
+    if (!list(R.triLith).includes(String(s.lith || '').toUpperCase())) return 'lith';
+    return one ? 'ok' : 'frac';
+  }
+  const TRI_BAD = ['short', 'fshort', 'broken'];   // бүтэн биш / богино (өмнөх захиалгыг шалгахад)
+  function triMsg(s, f) {
+    const mm = s.thk == null ? null : Math.round(s.thk * 1000);
+    switch (f || triFit(s)) {
+      case 'frac': return $f('1 ан цавтай — зөвхөн зайлшгүй үед; ан цав {0} × {1} мм-ийн зүсэлтэд саад болохгүйг зургаас шалгана', R.triN, R.triLen);
+      case 'lith': return $f('{0} литологи гурван тэнхлэгийн жагсаалтад ({1}) байхгүй', s.lith || '?', list(R.triLith).join(', '));
+      case 'nocond': return $t('бүтэн эсэх тодорхойгүй — зургаас шалгана');
+      case 'short': return mm == null ? $t('урт тодорхойгүй') : $f('{0} см < {1} см ({2} × {3} мм + зүсэлт)', cmTxt(mm), cmTxt(triMm()), R.triN, R.triLen);
+      case 'fshort': return mm == null ? $t('урт тодорхойгүй') : $f('1 ан цавтай, {0} см < {1} см — ан цав зүсэлтэд саад болно', cmTxt(mm), cmTxt(triFracMm()));
+      case 'broken': return $f('{0} — 1 бүтэн биш', condMn(s.cond));
+    }
+    return '';
+  }
+  const triMark = (s, set) => { if (!(set || s.tests).has('tri')) return ''; const f = triFit(s); return f === 'ok' ? '' : '<span class="trw' + (f === 'frac' ? ' fr' : '') + '" title="' + esc($t('Гурван тэнхлэг') + ': ' + triMsg(s, f)) + '">⚠</span>'; };
+  const triNote = (o, set) => { if (!set || !set.has('tri')) return ''; const f = triFit(o); return f === 'ok' ? '' : '<div class="sp-why sp-warn' + (f === 'frac' ? ' fr' : '') + '"><b>⚠ ' + $t('Гурван тэнхлэг') + ':</b> ' + esc(triMsg(o, f)) + '</div>'; };
+  function triWarn(arr) {
+    const bad = arr.filter((s) => s.tests.has('tri') && triFit(s) !== 'ok');
+    if (bad.length === 1) toast('⚠ ' + bad[0].sid.replace(/^.*-GT-?/i, '') + ' · ' + $t('Гурван тэнхлэг') + ': ' + triMsg(bad[0]));
+    else if (bad.length) toast($f('⚠ {0} дээж гурван тэнхлэгт тохирохгүй — ⚠ тэмдэгтэй мөрийг шалгана', bad.length));
+    return bad.length;
+  }
   const maskToSet = (m) => new Set(TK.filter((k, i) => m & (1 << i)));
   const pkgOf = (set) => (set.has('ucs') || set.has('bts') ? 'U' : '') + (set.has('tri') ? 'T' : '') + (set.has('dsh') ? 'S' : '') + (set.has('slk') ? 'L' : '');
   function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2600); }
@@ -205,12 +240,12 @@
     inferZones(ss); const triL = new Set(list(R.triLith)), ex = new Set(list(R.excl)), dshL = new Set(list(R.dshLith));
     ss.forEach((s) => { s.tests = new Set(); s.why = []; s.auto = true; s.grp = grpOf(s); });
     const okRock = (s) => !ex.has(s.lith);
-    const triOK = (s) => s.thk != null && s.thk >= R.triMin && triL.has(s.lith) && (s.cond ? isOne(s.cond) : true);
+    const triOK = (s) => triFit(s) === 'ok';   // 1 бүтэн, ≥ triMin ба triN × triLen; төлөв тодорхойгүй бол сонгохгүй
     const ucsOK = (s) => s.thk != null && s.thk >= R.ucsMin && okRock(s) && (s.cond ? isSolidish(s.cond) : true);
     const byD = ss.slice().sort((a, b) => (a.f || 0) - (b.f || 0));
     const groups = [...new Set(byD.map((s) => s.grp))];
     // 1. Гурван тэнхлэг: бүлэг бүрээс 1, дараа нь алхмаар
-    groups.forEach((g) => { const c = byD.filter((s) => s.grp === g && triOK(s)); if (c.length) add(c[Math.floor(c.length / 2)], BASE.concat('tri'), ['triG', g]); });
+    groups.forEach((g) => { const c = byD.filter((s) => s.grp === g && triOK(s)); if (c.length) add(c[Math.floor(c.length / 2)], BASE.concat('tri'), ['triG', g]); else if (R.triFrac) { const fr = byD.filter((s) => s.grp === g && triFit(s) === 'frac').sort((a, b) => b.thk - a.thk); if (fr.length) add(fr[0], BASE.concat('tri'), ['triF', g]); } });
     let lt = -1e9; byD.forEach((s) => { const st = band(s) ? R.triD : R.triS; if (st > 0 && triOK(s) && !s.tests.has('tri') && s.f - lt >= st) add(s, BASE.concat('tri'), ['triS', st]); if (s.tests.has('tri')) lt = s.f; });
     // 2. Үндсэн багц (UCS + BTS): гүнээр хувь, адил төстэйг алгасна
     [0, 1, 2].forEach((b) => {
@@ -242,7 +277,7 @@
   function toggle(s, k) {
     if (s.tests.has(k)) { s.tests.delete(k); if ([...s.tests].every((x) => BASE.includes(x))) { if (!['ucs', 'bts', 'tri', 'dsh'].some((x) => s.tests.has(x)) && !s.tests.has('slk')) s.tests.clear(); } }
     else { s.tests.add(k); s.tests.add('prep'); if (['ucs', 'bts', 'tri', 'dsh', 'mc', 'dens', 'sg'].includes(k)) BASE.forEach((x) => s.tests.add(x)); }
-    s.auto = false; s.why = [['man']]; s.cp = s.tests.has('tri') ? press(s) : ''; s.ns = s.tests.has('dsh') ? press(s) : '';
+    s.auto = false; s.why = [['man']]; s.cp = s.tests.has('tri') ? press(s) : ''; s.ns = s.tests.has('dsh') ? press(s) : ''; if (k === 'tri' && s.tests.has('tri')) triWarn([s]);
   }
   function setPkg(s, p) {
     if (p === 'none') s.tests.clear();
@@ -260,7 +295,7 @@
     const bands = [0, 1, 2].map((b) => ss.filter((s) => s.f != null && band(s) === b)), pBand = bands.map(pp), nBand = bands.map((a) => a.length);
     const ms = ss.filter((s) => s.lith === 'MS'), msS = ms.filter((s) => s.tests.has('slk')).length;
     const zset = new Set(list(R.slkZones)), zs = ss.filter((s) => zset.has(s.zone)), zS = zs.filter((s) => s.tests.has('slk')).length, zInf = ss.some((s) => s.zoneInf);
-    return { zN: zs.length, zS, zInf, N, b, pB: pct(b, N), groups, miss, exN, pBand, nBand, pS: pp(sh), pD: pp(dp), nS: sh.length, nD: dp.length, ms: ms.length, msS, noPhoto: ss.filter((s) => s.photo === false).length, noCond: ss.filter((s) => !s.cond).length, tested: ss.filter((s) => s.tests.size).length, man: ss.filter((s) => !s.auto).length };
+    return { zN: zs.length, zS, zInf, N, b, pB: pct(b, N), groups, miss, exN, pBand, nBand, pS: pp(sh), pD: pp(dp), nS: sh.length, nD: dp.length, ms: ms.length, msS, noPhoto: ss.filter((s) => s.photo === false).length, noCond: ss.filter((s) => !s.cond).length, triBad: ss.filter((s) => s.tests.has('tri') && !['ok', 'frac'].includes(triFit(s))).length, triFr: ss.filter((s) => s.tests.has('tri') && triFit(s) === 'frac').length, tested: ss.filter((s) => s.tests.size).length, man: ss.filter((s) => !s.auto).length };
   }
 
   /* ---------- рендер: таб ---------- */
@@ -356,7 +391,8 @@
     const fr = (a, n) => (n ? a + ' / ' + n : '–');
     let ctab = crow($t('<b>Үндсэн багц</b>'), '<b>' + st.pB + '%</b>', st.pB >= R.baseTarget, '<b>' + sn.pB + '%</b>', sn.pB >= R.baseTarget, '≥ ' + R.baseTarget + '%');
     [0, 1, 2].forEach((b) => { if (!st.nB[b]) return; const rate = [R.rateS, R.rateD, R.rateV][b]; ctab += crow('&nbsp;&nbsp;' + bandLbl(b).replace($t(' м-ээс доош'), $t('+ м')) + ' <span class="sm">(' + st.nB[b] + ')</span>', st.pBand[b] + '%', st.pBand[b] >= rate, sn.pBand[b] + '%', sn.pBand[b] >= rate, rate + '%'); });
-    ctab += crow($t('Гурван тэнхлэг'), st.cnt.tri, null, sn.cnt.tri, null, $t('бүлэг бүрээс')) + crow($t('Шилжээс'), st.cnt.dsh, null, sn.cnt.dsh, null, $t('бүлэг бүрээс')) +
+    const tbP = sh.rows.filter((r) => r.o.has('tri') && TRI_BAD.includes(triFit(r))).length, tbN = temp.filter((s) => s.tests.has('tri') && TRI_BAD.includes(triFit(s))).length;
+    ctab += crow($t('Гурван тэнхлэг'), st.cnt.tri, null, sn.cnt.tri, null, $t('бүлэг бүрээс')) + crow('&nbsp;&nbsp;<span title="' + esc($f('1 бүтэн, ≥ {0} см ({1} × {2} мм + зүсэлт) биш', cmTxt(triMm()), R.triN, R.triLen)) + '">' + $t('бүтэн биш / богино') + '</span>', tbP, tbP ? false : null, tbN, tbN ? false : true, '0') + crow($t('Шилжээс'), st.cnt.dsh, null, sn.cnt.dsh, null, $t('бүлэг бүрээс')) +
       crow($t('Слайк бүс <span class="sm" title="') + esc(list(R.slkZones).join(', ')) + '">(IR…)</span>', fr(st.zS, st.zN), st.zN ? pct(st.zS, st.zN) >= R.zonePct : null, fr(sn.zS, sn.zN), sn.zN ? pct(sn.zS, sn.zN) >= R.zonePct : null, R.zonePct + '%') +
       crow($t('Слайк MS'), fr(st.msS, st.ms), st.ms ? pct(st.msS, st.ms) >= R.msPct : null, fr(sn.msS, sn.ms), sn.ms ? pct(sn.msS, sn.ms) >= R.msPct : null, '≥ ' + R.msPct + '%') +
       crow($t('Шинжилгээтэй'), pct(st.tested, st.N) + '%', null, pct(sn.tested, sn.N) + '%', null, '') + crow($t('Шинжилгээ'), fmt(st.tests), null, fmt(sn.tests), null, '');
@@ -502,7 +538,7 @@
       $t('<div class="sec"><h3>2. Зарчим</h3><table class="rt">') +
       $t('<tr><td><span class="sw" style="background:#f2b134"></span>Үндсэн багц<span class="cn">Чийг, Нягт, UCS, BTS · нийт дээжийн</span></td><td>≥ ') + inp('baseTarget') + ' %</td></tr>' +
       $t('<tr><td colspan="2">Гүнээр, %<span class="cn">0–') + R.split + ' / ' + R.split + '–' + R.split2 + ' / ' + R.split2 + $t('+ м · дээд хэсэгт адил төстэйг алгасна</span><div class="r3">') + inp('rateS', 40) + inp('rateD', 40) + inp('rateV', 40) + '</div></td></tr>' +
-      $t('<tr><td><span class="sw" style="background:#b5532a"></span>Гурван тэнхлэг<span class="cn">бүлэг бүрээс 1 + алхам, м · ≥ ') + Math.round(R.triMin * 100) + $t(' см, 1 бүтэн</span></td><td>') + inp('triS', 44) + ' / ' + inp('triD', 44) + '</td></tr>' +
+      $t('<tr><td><span class="sw" style="background:#b5532a"></span>Гурван тэнхлэг<span class="cn">бүлэг бүрээс 1 + алхам, м · 1 бүтэн, ≥ ') + cmTxt(triMm()) + $t(' см (') + R.triN + ' × ' + R.triLen + $t(' мм)</span></td><td>') + inp('triS', 44) + ' / ' + inp('triD', 44) + '</td></tr>' +
       $t('<tr><td><span class="sw" style="background:#8c6d3f"></span>Шилжээс<span class="cn">бүлэг бүрээс · ан цавтай / хагархай</span></td><td>') + inp('dshPer', 44) + '</td></tr>' +
       $t('<tr><td><span class="sw" style="background:#1f9e74"></span>Слайк + Ч. мэдр.<span class="cn">') + esc(list(R.slkZones).join(', ')) + $t(' бүсийн дээж, %</span></td><td>') + inp('zonePct', 52) + ' %</td></tr>' +
       $t('<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;+ MS дээжийн<span class="cn">бүхэл, бутарсан</span></td><td>') + inp('msPct', 52) + ' %</td></tr></table>' +
@@ -516,8 +552,10 @@
       '<li>' + ic(!c.zN || pct(c.zS, c.zN) >= R.zonePct, true) + '<span>' + esc(list(R.slkZones).join('/')) + $t(' бүсийн Слайк <b>') + (c.zN ? c.zS + ' / ' + c.zN : '–') + $t('</b><small>зорилт ') + R.zonePct + '%' + (c.zInf ? $t(' · бүсийг нүүрсний дээжээс тооцоолсон') : '') + '</small></span></li>' +
       '<li>' + ic(!c.ms || pct(c.msS, c.ms) >= R.msPct, true) + $t('<span>MS-ийн Слайк <b>') + (c.ms ? c.msS + ' / ' + c.ms : '–') + $t('</b><small>зорилт ≥ ') + R.msPct + '%</small></span></li>' +
       (c.noPhoto ? '<li>' + ic(false, true) + $t('<span>Зураггүй дээж <b>') + c.noPhoto + $t('</b><small>зургаар шалгаж баталгаажуулна</small></span></li>') : '') +
+      (c.triBad ? '<li>' + ic(false, true) + $t('<span>Гурван тэнхлэг тохиромжгүй дээж дээр <b>') + c.triBad + '</b><small>' + $f('1 бүтэн, ≥ {0} см ({1} × {2} мм + зүсэлт) байх ёстой — ⚠ мөрийг шалгана', cmTxt(triMm()), R.triN, R.triLen) + '</small></span></li>' : '') +
+      (c.triFr ? '<li>' + ic(false, true) + $t('<span>Гурван тэнхлэг 1 ан цавтай дээж дээр <b>') + c.triFr + $t('</b><small>бүлэгт 1 бүтэн дээж алга — ан цав зүсэлтэд саад болохгүйг зургаас шалгана</small></span></li>') : '') +
       (c.exN ? '<li>' + ic(false, false) + $t('<span>Шинжлэхгүй литологи <b>') + c.exN + '</b><small>' + esc(R.excl) + $t(' — бүлгийн шалгуурт тооцоогүй</small></span></li>') : '') +
-      (c.noCond ? '<li>' + ic(false, false) + $t('<span>Төлөв тодорхойгүй <b>') + c.noCond + $t('</b><small>бүтэн / хагархай мэдээлэлгүй — зузаанаар л шүүсэн</small></span></li>') : '') + '</ul></div>' +
+      (c.noCond ? '<li>' + ic(false, false) + $t('<span>Төлөв тодорхойгүй <b>') + c.noCond + $t('</b><small>бүтэн / хагархай мэдээлэлгүй — гурван тэнхлэгт сонгохгүй, бусдыг уртаар шүүсэн</small></span></li>') : '') + '</ul></div>' +
       $t('<div class="sec"><h3>4. Хянах, татах</h3><div class="revf"><span>Бэлтгэсэн</span><input id="prepBy" value="') + esc(S.prep) + $t('" placeholder="Нэр"><span>Хянасан</span><input id="revBy" value="') + esc(S.rev) + $t('" placeholder="ЭТТ мэргэжилтэн"></div>') +
       $t('<button class="btn primary w" type="button" id="xlsBtn">⤓ Excel — лабын загвараар</button><button class="btn w" type="button" id="prnBtn">⎙ Хэвлэх / PDF</button></div>');
     // гол хэсэг
@@ -552,7 +590,7 @@
     $('fSel').onchange = (e) => { S.filt = e.target.value; drawTable(); };
     $('gSel').onchange = (e) => { S.grp = e.target.value; drawTable(); };
     $('qIn').oninput = (e) => { S.q = e.target.value; drawTable(); };
-    $('bulk').onchange = (e) => { const v = e.target.value; if (!v) return; if (!S.checked.size) { toast($t('Эхлээд мөр сонгоно уу')); e.target.value = ''; return; } S.samples.forEach((s, i) => { if (S.checked.has(i)) setPkg(s, v); }); S.checked.clear(); renderMake(); toast($t('Сонгосон мөрүүдийг шинэчиллээ')); };
+    $('bulk').onchange = (e) => { const v = e.target.value; if (!v) return; if (!S.checked.size) { toast($t('Эхлээд мөр сонгоно уу')); e.target.value = ''; return; } const sel = S.samples.filter((s, i) => S.checked.has(i)); sel.forEach((s) => setPkg(s, v)); S.checked.clear(); renderMake(); if (!triWarn(sel)) toast($t('Сонгосон мөрүүдийг шинэчиллээ')); };
     $('logbox').addEventListener('click', (e) => { const svg = e.target.closest('svg'); if (!svg) return; const r = svg.getBoundingClientRect(), m = (e.clientY - r.top - LOGY.top) / LOGY.px; let bi = -1, bd = 1e9; S.samples.forEach((s, i) => { const dd = Math.abs((s.f || 0) - m); if (dd < bd) { bd = dd; bi = i; } }); if (bi >= 0) { S.cur = bi; drawTable(true); drawDet(); drawLogCursor(); openDet(); } });
     $('logbox').addEventListener('mousemove', (e) => { const svg = e.target.closest('svg'); if (!svg) { hideTip(); return; } const r = svg.getBoundingClientRect(), m = (e.clientY - r.top - LOGY.top) / LOGY.px; let bi = -1, bd = 1e9; S.samples.forEach((x, i) => { if (x.f == null) return; const d = Math.abs(x.f - m); if (d < bd) { bd = d; bi = i; } }); if (bi < 0 || bd > Math.max(1.5, 8 / LOGY.px)) { hideTip(); return; } const x = S.samples[bi]; showTip(tipFor({ sid: x.sid, f: x.f, t: x.t, thk: x.thk, lith: x.lith, zone: x.zone, zoneInf: x.zoneInf, cond: x.cond, prev: x.prev, tests: x.tests, cp: x.cp, ns: x.ns, com: x.com }), e.clientX, e.clientY, false); });
     $('logbox').addEventListener('mouseleave', () => hideTip());
@@ -612,7 +650,7 @@
     rv.forEach(([s, i]) => {
       const short = s.sid.replace(/^.*-GT-?/i, '');
       h += '<tr data-i="' + i + '" class="' + (s.tests.size ? '' : 'res') + (i === S.cur ? ' cur' : '') + '"><td><input type="checkbox" data-c="' + i + '"' + (S.checked.has(i) ? ' checked' : '') + '></td><td class="sid" title="' + esc(s.sid) + '">' + esc(short || s.sid) + (s.photo === false ? $t(' <span title="зураггүй" style="color:#c97a00">◌</span>') : '') + '</td><td class="num">' + fmt(s.f, 2) + '–' + fmt(s.t, 2) + '</td><td class="num">' + fmt(s.thk, 2) + '</td><td>' + lithTag(s.lith) + '</td><td title="' + esc((ZN[s.zone] || '') + (s.zoneInf ? $t(' (тооцоолсон)') : '')) + '">' + zoneTag(s.zone) + '</td>' +
-        (hasR ? '<td>' + (s.r != null ? '<span class="rlv" style="background:' + RC[s.r - 1] + '">R' + s.r + '</span>' : '') + '</td>' : '') + '<td>' + esc(condMn(s.cond)) + '</td>' +
+        (hasR ? '<td>' + (s.r != null ? '<span class="rlv" style="background:' + RC[s.r - 1] + '">R' + s.r + '</span>' : '') + '</td>' : '') + '<td>' + esc(condMn(s.cond)) + triMark(s) + '</td>' +
         T.map((t) => '<td class="t" data-k="' + t.k + '">' + (s.tests.has(t.k) ? '<span style="background:' + t.c + '"' + (s.prev && s.prev.has(t.k) ? ' class="pv"' : '') + '></span>' : '<span class="e' + (s.prev && s.prev.has(t.k) ? ' pv' : '') + '"></span>') + '</td>').join('') +
         (prev ? '<td class="pvc">' + (s.prev ? ['U', 'T', 'S', 'L'].filter((c) => pkgOf(s.prev).includes(c)).map((c) => '<i style="background:' + PKG[c].c + '" title="' + PKG[c].n + '"></i>').join('') : '') + '</td>' : '') + '<td>' + (s.auto ? '' : $t('<span class="man">гараар</span>')) + '</td></tr>';
     });
@@ -671,11 +709,11 @@
     if (opt.edit) {
       h += $t('<div class="sp-t"><span class="k">Шинжилгээ</span><span class="chips">') + T.map((t) => '<button type="button" data-k="' + t.k + '" class="' + (o.tests.has(t.k) ? 'on' : '') + '"><i style="background:' + (o.tests.has(t.k) ? t.c : '#dde3e8') + '"></i>' + t.n + '</button>').join('') + '</span></div>';
       if (o.prev) h += $t('<div class="sp-why"><b>Өмнө:</b> ') + esc(tnames(o.prev)) + '</div>';
-      h += $t('<div class="sp-why"><b>Яагаад:</b> ') + esc((o.why || []).map(whyTxt).join('; ') || $t('адил төстэй дээж ойрхон шинжилгээтэй, эсвэл нөхцөл хангаагүй тул нөөц')) + '</div>';
+      h += $t('<div class="sp-why"><b>Яагаад:</b> ') + esc((o.why || []).map(whyTxt).join('; ') || $t('адил төстэй дээж ойрхон шинжилгээтэй, эсвэл нөхцөл хангаагүй тул нөөц')) + '</div>' + triNote(o, o.tests);
     } else if (opt.past) {
       let dn = '';
       if (o.done && o.prev && o.prev.size) { const dd = [...o.prev].filter((k) => o.done.has(k)); dn = dd.length + ' / ' + o.prev.size + (dd.length < o.prev.size ? $t(' · үлдсэн: ') + esc(T.filter((t) => o.prev.has(t.k) && !o.done.has(t.k)).map((t) => t.n).join(', ')) : ''); }
-      h += '<div class="sp-l">' + kv($t('Захиалсан'), esc(tnames(o.prev))) + kv($t('Шинэ дүрмээр'), esc(tnames(o.tests))) + kv($t('Хийгдсэн'), dn) + kv($t('Тэмдэглэл'), esc(o.com || '')) + '</div>';
+      h += '<div class="sp-l">' + kv($t('Захиалсан'), esc(tnames(o.prev))) + kv($t('Шинэ дүрмээр'), esc(tnames(o.tests))) + kv($t('Хийгдсэн'), dn) + kv($t('Тэмдэглэл'), esc(o.com || '')) + '</div>' + triNote(o, o.prev);
     }
     h += '<div class="sp-ft">' + (noPh ? '' : $t('<button type="button" class="btn sm" data-pz="fs">Бүтэн дэлгэцээр</button>')) + '<span class="hint">' + (noPh ? '' : $t('Дугуйгаар томруулж, чирж зөөнө · 2 дарвал томорно · ')) + (opt.keys || '↑ ↓') + $t(' дараагийн дээж</span></div></div></div>');
     return h;
@@ -722,6 +760,7 @@
     switch (w[0]) {
       case 'triG': return $f('Гурван тэнхлэг — бүлгийн төлөөлөл ({0})', grpLbl(w[1]));
       case 'triS': return $f('Гурван тэнхлэг — {0} м тутамд', w[1]);
+      case 'triF': return $f('Гурван тэнхлэг — бүлгийн төлөөлөл ({0}); 1 бүтэн дээж алга тул 1 ан цавтай, ≥ {1} см', grpLbl(w[1]), cmTxt(triFracMm()));
       case 'baseB': return $f('Үндсэн багц ({0})', bandLbl(w[1]));
       case 'baseT': return $f('Үндсэн багц — {0}%-ийг хангах', w[1]);
       case 'dshG': return $t('Шилжээс — бүлгийн төлөөлөл');
@@ -821,8 +860,8 @@
     if (c) {
       const info = [[$t('Захиалгын хуудас — ') + hole], [], [$t('Огноо'), new Date().toISOString().slice(0, 10)], [$t('Бэлтгэсэн'), S.prep || ''], [$t('Хянасан'), S.rev || ''], [],
         [$t('Шалгуур'), $t('Утга'), $t('Зорилт')], [$t('Үндсэн багц') + (R.countTri ? $t(' (гурван тэнхлэг орно)') : ''), c.pB + '%', '≥ ' + R.baseTarget + '%'], [$t('Гүнээр (') + [0, 1, 2].filter((k) => c.nBand[k]).map(bandLbl).join(' → ') + ')', c.pBand.filter((v, k) => c.nBand[k]).map((v) => (v == null ? '–' : v + '%')).join(' → '), $t('доош нягт')],
-        [$t('Бүлгийн төлөөлөл'), (c.groups.length - c.miss.length) + ' / ' + c.groups.length, $t('бүгд')], [list(R.slkZones).join('/') + $t(' бүсийн Слайк'), c.zN ? c.zS + ' / ' + c.zN : '–', R.zonePct + '%'], [$t('MS-ийн Слайк'), c.ms ? c.msS + ' / ' + c.ms : '–', '≥ ' + R.msPct + '%'], [$t('Шинжилгээтэй дээж'), c.tested + ' / ' + c.N, ''], [$t('Гараар засварласан'), c.man, ''], [],
-        [$t('Шинжилгээ'), $t('Тоо')]].concat(T.map((t) => [t.x, rows.filter((r) => r.tests.has(t.k)).length])).concat([[], [$t('Дүрэм')], [$t('Гүнээр (0–') + R.split + ' / ' + R.split + '–' + R.split2 + ' / ' + R.split2 + $t('+ м), %'), R.rateS + ' / ' + R.rateD + ' / ' + R.rateV], [$t('Гурван тэнхлэгийн алхам, м'), R.triS + ' / ' + R.triD], [$t('Шилжээс бүлэг бүрээс'), R.dshPer], [$t('Даралт, МПа'), '< ' + R.split + $t(' м: ') + R.pS + ' | ' + R.split + '–' + R.split2 + $t(' м: ') + R.pD + ' | ≥ ' + R.split2 + $t(' м: ') + R.pV]]);
+        [$t('Бүлгийн төлөөлөл'), (c.groups.length - c.miss.length) + ' / ' + c.groups.length, $t('бүгд')], [list(R.slkZones).join('/') + $t(' бүсийн Слайк'), c.zN ? c.zS + ' / ' + c.zN : '–', R.zonePct + '%'], [$t('MS-ийн Слайк'), c.ms ? c.msS + ' / ' + c.ms : '–', '≥ ' + R.msPct + '%'], [$t('Шинжилгээтэй дээж'), c.tested + ' / ' + c.N, ''], [$t('Гараар засварласан'), c.man, '']].concat(c.triBad ? [[$t('Гурван тэнхлэг тохиромжгүй дээж дээр'), c.triBad, '0']] : []).concat(c.triFr ? [[$t('Гурван тэнхлэг 1 ан цавтай дээж дээр'), c.triFr, $t('зургаар шалгах')]] : []).concat([[],
+        [$t('Шинжилгээ'), $t('Тоо')]].concat(T.map((t) => [t.x, rows.filter((r) => r.tests.has(t.k)).length])).concat([[], [$t('Дүрэм')], [$t('Гүнээр (0–') + R.split + ' / ' + R.split + '–' + R.split2 + ' / ' + R.split2 + $t('+ м), %'), R.rateS + ' / ' + R.rateD + ' / ' + R.rateV], [$t('Гурван тэнхлэгийн алхам, м'), R.triS + ' / ' + R.triD], [$t('Гурван тэнхлэгийн дээж'), $f('1 бүтэн, ≥ {2} см ({0} × {1} мм + зүсэлт)', R.triN, R.triLen, cmTxt(triMm())) + (R.triFrac ? $f('; зайлшгүй үед 1 ан цавтай ≥ {0} см', cmTxt(triFracMm())) : '')], [$t('Шилжээс бүлэг бүрээс'), R.dshPer], [$t('Даралт, МПа'), '< ' + R.split + $t(' м: ') + R.pS + ' | ' + R.split + '–' + R.split2 + $t(' м: ') + R.pD + ' | ≥ ' + R.split2 + $t(' м: ') + R.pV]]));
       sheets.push({ name: $t('Мэдээлэл'), aoa: info, cols: [36, 22, 14], bold: [1, 7] });
     }
     try { await saveXlsx(sheets, fname); toast(fname + '.xlsx'); }
@@ -844,14 +883,16 @@
     let h = $t('<div class="rgrid"><div class="card rcard"><h3>Ерөнхий зааварчилгаа</h3><ol>') +
       $t('<li>Дээжийн фото зураг, литологийн багана, литологийн үндсэн тодорхойлолт; нэмэлтээр каротаж.</li><li>Төлөөлөл болох дээжийг литологийн болон хатуулгийн бүс бүрээс сонгоно.</li>') +
       $t('<li>Адил шинжтэй дээжийг алгасна, ялангуяа 0–300 м-т; 300 м-ээс доош туршилтыг түлхүү хийнэ.</li><li>Нийт дээжийн ≥ 70%-д багц туршилт: нягт, чийг, нэг тэнхлэг, суналтын бат бэх.</li>') +
-      $t('<li>Слайк, Ч. мэдрэмтгийг IF, IR, MF, MR бүсийн дээжинд заавал, мөн ихэнх MS дээжинд (бүхэл, бутарсан) хийнэ; бусад туршилтын бутарсан үлдэгдэлд хийж болно.</li><li>Гурван тэнхлэгийн дээж хамгийн багадаа 40 см урттай байна.</li></ol><p class="hint">Програм санал болгоно — ЭТТ-ийн мэргэжилтэн засварлаж, хянаж баталгаажуулна.</p></div>') +
+      $t('<li>Слайк, Ч. мэдрэмтгийг IF, IR, MF, MR бүсийн дээжинд заавал, мөн ихэнх MS дээжинд (бүхэл, бутарсан) хийнэ; бусад туршилтын бутарсан үлдэгдэлд хийж болно.</li><li>') + $f('Гурван тэнхлэгийн 1 туршилтад {0} дээж (тус бүр {1} мм) зүсдэг тул 1 бүтэн, ≥ {2} см (зүсэлтийн илүүтэй) дээж сонгоно. 1 ан цавтай дээжийг зөвхөн бүлэгт бүтэн дээж байхгүй, зайлшгүй үед, ≥ {3} см бол авна (ан цав хаана ч байсан {0} × {1} мм гарна) — зургаас шалгана. 2 ба түүнээс олон хэсэгтэй, хагархай, төлөв тодорхойгүй дээж дээр хийхгүй.', R.triN, R.triLen, cmTxt(triMm()), cmTxt(triFracMm())) + $t('</li></ol><p class="hint">Програм санал болгоно — ЭТТ-ийн мэргэжилтэн засварлаж, хянаж баталгаажуулна.</p></div>') +
       $t('<div class="card rcard"><h3>Тохиргоо</h3><table class="rt">') +
       $t('<tr><td>Үндсэн багц<span class="cn">нийт дээжийн</span></td><td>≥ ') + n('baseTarget', '%', 1) + '</td></tr>' +
       $t('<tr><td>Гурван тэнхлэгийг үндсэн багцад тооцох</td><td><input type="checkbox" data-r="countTri"') + (R.countTri ? ' checked' : '') + '></td></tr>' +
       $t('<tr><td>Гүний хил</td><td>') + n('split', $t('м'), 10) + '</td></tr>' +
       $t('<tr><td>Үндсэн багц — гүнээр, %<span class="cn">0–') + R.split + ' / ' + R.split + '–' + R.split2 + ' / ' + R.split2 + $t('+ м</span></td><td>') + n('rateS', '', 1) + ' ' + n('rateD', '', 1) + ' ' + n('rateV', '', 1) + '</td></tr>' +
       $t('<tr><td>Гурван тэнхлэгийн алхам<span class="cn">хилээс дээш / доош</span></td><td>') + n('triS') + ' / ' + n('triD', $t('м')) + '</td></tr>' +
-      $t('<tr><td>Гурван тэнхлэг — хамгийн бага урт</td><td>') + n('triMin', $t('м'), 0.01) + '</td></tr>' +
+      $t('<tr><td>Гурван тэнхлэг — хамгийн бага урт<span class="cn">1 бүтэн; дээжний урт + зүсэлт</span></td><td>') + n('triMin', $t('м'), 0.005) + '</td></tr>' +
+      $t('<tr><td>Гурван тэнхлэг — 1 туршилтын дээж<span class="cn">тоо × урт</span></td><td>') + n('triN', '', 1) + ' × ' + n('triLen', $t('мм'), 1) + '</td></tr>' +
+      $t('<tr><td>Гурван тэнхлэг — 1 ан цавтайг зайлшгүй үед<span class="cn">бүлэгт 1 бүтэн дээж байхгүй, ≥ ') + cmTxt(triFracMm()) + $t(' см</span></td><td><input type="checkbox" data-r="triFrac"') + (R.triFrac ? ' checked' : '') + '></td></tr>' +
       $t('<tr><td>Гурван тэнхлэг — литологи</td><td>') + tx('triLith') + '</td></tr>' +
       $t('<tr><td>UCS, BTS — хамгийн бага урт</td><td>') + n('ucsMin', $t('м'), 0.01) + '</td></tr>' +
       $t('<tr><td>Шинжлэхгүй литологи<span class="cn">үндсэн багцаас хасах</span></td><td>') + tx('excl') + '</td></tr>' +
@@ -870,11 +911,11 @@
       $t('<tr><td>Даралт<span class="cn">') + R.split2 + $t(' м-ээс доош</span></td><td>') + tx('pV') + '</td></tr></table></div></div>';
     h += $t('<div class="card mt rcard"><h3>Шинжилгээний багц</h3><table class="cmp"><thead><tr><th>Багц</th><th>Шинжилгээ</th><th>Тохирох дээж</th><th>Тэмдэглэл</th></tr></thead><tbody>') +
       $t('<tr><td><b>Үндсэн (UCS + BTS)</b></td><td>Prep, Чийг, Нягт, Хувийн жин, UCS, BTS</td><td>бүтэн / 1 ан цавтай, ≥ ') + R.ucsMin + $t(' м; ') + esc(R.excl) + $t(' биш</td><td>0–') + R.split + $t(' м-т адил төстэйг алгасна</td></tr>') +
-      $t('<tr><td><b>Гурван тэнхлэг</b></td><td>Prep, Чийг, Нягт, Хувийн жин, Triaxial</td><td>1 бүтэн, ≥ ') + Math.round(R.triMin * 100) + $t(' см; ') + esc(R.triLith) + $t('</td><td>Conf. Pre. гүнээр</td></tr>') +
+      $t('<tr><td><b>Гурван тэнхлэг</b></td><td>Prep, Чийг, Нягт, Хувийн жин, Triaxial</td><td>1 бүтэн, ≥ ') + cmTxt(triMm()) + $t(' см (') + R.triN + ' × ' + R.triLen + $t(' мм)') + (R.triFrac ? $t('; зайлшгүй үед 1 ан цавтай ≥ ') + cmTxt(triFracMm()) + $t(' см') : '') + '; ' + esc(R.triLith) + $t('</td><td>Conf. Pre. гүнээр</td></tr>') +
       $t('<tr><td><b>Шилжээс</b></td><td>Prep, Чийг, Нягт, Хувийн жин, Shear</td><td>ан цавтай / хагархай; ') + esc(R.dshLith) + $t('</td><td>Normal Stress гүнээр</td></tr>') +
       $t('<tr><td><b>Слайк + Ч. мэдр.</b></td><td>Prep, Slake, Moist. Sens.</td><td>') + esc(list(R.slkZones).join(', ')) + $t(' бүсийн бүх дээж; ихэнх MS (бүхэл, бутарсан)</td><td>өөр багцтай давхар болно</td></tr>') +
       $t('<tr><td><b>Нөөц</b></td><td>—</td><td>адил төстэй, ойрхон дээж</td><td>дараа нэмж захиалж болно</td></tr></tbody></table>') +
-      $t('<p class="hint">Дээжийн төлөв тодорхойгүй үед («Чулуулгийн дээжлэлт»-тэй тулгагдаагүй дээж) зөвхөн урт, литологиор шүүнэ.</p></div>');
+      $t('<p class="hint">Дээжийн төлөв тодорхойгүй үед («Чулуулгийн дээжлэлт»-тэй тулгагдаагүй дээж) зөвхөн урт, литологиор шүүнэ; гурван тэнхлэгт сонгохгүй.</p></div>');
     h += $t('<div class="card mt rcard"><h3>Excel-ийн загвар</h3><p class="hint" style="margin:0 0 8px">ЭТТ-ийн захиалгын хуудастай ижил 21 багана — лабын нэгдсэн захиалгын файлд шууд хуулна. Lab ID = хэсгийн тоо (1/2/3/B), Comment = дээжийн төлөв. 2-р хуудас «Мэдээлэл»: бэлтгэсэн, хянасан, шалгуур, дүрэм.</p>') +
       '<div class="tblwrap"><table class="tbl" style="font-size:11.5px"><thead><tr>' + HDR.map((x) => '<th style="text-transform:none;letter-spacing:0">' + x + '</th>').join('') + '</tr></thead><tbody><tr><td>OBH_00001</td><td>OBH_00001-GT-005</td><td>23.11</td><td>23.70</td><td>0.59</td><td>1</td><td>ST</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>1 piece solid</td></tr></tbody></table></div></div>';
     $('main').innerHTML = h;
