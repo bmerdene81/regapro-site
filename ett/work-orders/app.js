@@ -269,7 +269,7 @@
     document.querySelectorAll('#tabs [data-t]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.t === S.tab)));
     document.querySelector('.layout').classList.toggle('full', S.tab === 'past');
     $('aside').style.maxHeight = '';
-    hideTip();
+    hideTip(); closePicker();
     if (!LOADED && S.tab !== 'rules') { $('aside').innerHTML = ''; $('main').innerHTML = ''; return; }
     if (S.tab === 'past') renderPast(); else if (S.tab === 'make') renderMake(); else renderRules();
   }
@@ -377,7 +377,7 @@
     { const k = sh.rows.findIndex((r) => r.f != null && r.o && r.o.size); openPast(k >= 0 ? k : 0); }
     attFor(sh.rows.map((r) => r.oid));   // цооногийн зургийн жагсаалтыг урьдчилан
     $('pZoom').onclick = (e) => { const b = e.target.closest('[data-z]'); if (!b) return; S.logZ = b.dataset.z; $('pZoom').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); drawPastLog(); };
-    $('pReplan').onclick = () => { loadSource('wo:' + S.past); setTab('make'); toast(holeLbl(S.past) + $t(' — шинэ дүрмээр санал болголоо')); };
+    $('pReplan').onclick = () => { loadSource(ETT.holes.some((h) => h.h === S.past) ? 'ett:' + S.past : 'wo:' + S.past); setTab('make'); toast(holeLbl(S.past) + $t(' — шинэ дүрмээр санал болголоо')); };
     $('pTpl').onclick = () => { applyTemplate(sh, st); toast(holeLbl(sh.name) + $t('-ийн харьцааг дүрэмд хуулсан')); };
     $('pXls').onclick = () => exportLab(sh.name, sh.rows.map((r) => ({ hole: r.hole, sid: r.sid, f: r.f, t: r.t, thk: r.thk, lab: r.lab, lith: r.lith, tests: r.o, cp: r.cp, ns: r.ns, com: r.com })), null);
   }
@@ -494,15 +494,11 @@
     if (!S.src) loadSource(defaultSrc());
     if (S.cur == null && S.samples.length) S.cur = 0;
     const c = crit(), A = $('aside');
-    const wn = new Set(WO.map((x) => x.name));
-    const opts = (ETT.holes.length ? '<optgroup label="' + $t('ЭТТ-ийн дээжлэлтээс') + '">' + ETT.holes.map((h) => '<option value="ett:' + esc(h.h) + '"' + (S.src === 'ett:' + h.h ? ' selected' : '') + '>' + esc(h.h) + ' · ' + h.samples.length + ' ' + $t('дээж') + (wn.has(h.h) ? ' · ' + $t('захиалгатай') : '') + '</option>').join('') + '</optgroup>' : '') +
-      (WO.length ? '<optgroup label="' + $t('Өмнөх захиалгын дээжээр (дахин бодох)') + '">' + WO.map((sh) => '<option value="wo:' + esc(sh.name) + '"' + (S.src === 'wo:' + sh.name ? ' selected' : '') + '>' + esc(holeLbl(sh.name)) + ' · ' + sh.rows.length + ' ' + $t('дээж') + '</option>').join('') + '</optgroup>' : '') +
-      (S.src === 'file' ? '<option value="file" selected>' + esc(S.hole) + ' (' + $t('файл') + ')</option>' : '') + (!S.src ? '<option value="" selected>–</option>' : '');
+    // эх: цооног сонгогч (pickLbl / openPicker)
     const inp = (k, w) => '<input type="' + (typeof DEF[k] === 'number' ? 'number' : 'text') + '" data-r="' + k + '" value="' + esc(R[k]) + '"' + (w ? ' style="width:' + w + 'px"' : '') + (typeof DEF[k] === 'number' ? ' step="any" min="0"' : '') + '>';
     const ic = (good, warn) => '<span class="ic ' + (good ? 'ok">✓' : warn ? 'wn">!' : 'in">i') + '</span>';
     A.innerHTML = $t('<div class="ahd">Захиалга <button class="linkbtn" type="button" id="resetAll">Анхдагч дүрэм</button></div>') +
-      $t('<div class="sec"><h3>1. Дээж</h3><select class="sel" id="srcSel">') + opts + '</select>' +
-      $t('<label class="btn w" style="cursor:pointer">⤒ Excel файл оруулах<input type="file" id="fileIn" accept=".xlsx,.xls,.csv" hidden></label><p class="hint">Sample ID, From, To, Thk, Lith · + Zone, Comment, Strength</p></div>') +
+      $t('<div class="sec"><h3>1. Цооног</h3><button type="button" class="hpick" id="hpBtn" aria-haspopup="dialog" aria-expanded="false">') + pickLbl() + '</button><p class="hint">' + $t('Дээжийн бүртгэлээс өрөмдсөн цооног сонгоно') + '</p></div>' +
       $t('<div class="sec"><h3>2. Зарчим</h3><table class="rt">') +
       $t('<tr><td><span class="sw" style="background:#f2b134"></span>Үндсэн багц<span class="cn">Чийг, Нягт, UCS, BTS · нийт дээжийн</span></td><td>≥ ') + inp('baseTarget') + ' %</td></tr>' +
       $t('<tr><td colspan="2">Гүнээр, %<span class="cn">0–') + R.split + ' / ' + R.split + '–' + R.split2 + ' / ' + R.split2 + $t('+ м · дээд хэсэгт адил төстэйг алгасна</span><div class="r3">') + inp('rateS', 40) + inp('rateD', 40) + inp('rateV', 40) + '</div></td></tr>' +
@@ -546,8 +542,7 @@
     sizeMake(); drawMakeLog(); drawTable(); drawDet();
     $('mZoom').onclick = (e) => { const b = e.target.closest('[data-z]'); if (!b) return; S.mkZ = b.dataset.z; $('mZoom').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); drawMakeLog(); };
     // үйлдэл
-    $('srcSel').onchange = (e) => { loadSource(e.target.value); renderMake(); };
-    $('fileIn').onchange = (e) => { const f = e.target.files[0]; if (f) readFile(f); };
+    $('hpBtn').onclick = (e) => { e.stopPropagation(); openPicker(); };
     $('runBtn').onclick = () => { suggest(); renderMake(); toast($t('Дүрмээр санал болголоо')); };
     $('resetAll').onclick = () => { R = Object.assign({}, DEF); suggest(); renderMake(); toast($t('Анхдагч дүрэм')); };
     document.querySelectorAll('#aside [data-r]').forEach((inp) => inp.addEventListener('change', () => { const k = inp.dataset.r; R[k] = inp.type === 'checkbox' ? inp.checked : inp.type === 'number' ? Number(inp.value) : inp.value; S.dirty = true; if (k === 'countTri') { renderMake(); } else renderMake(); }));
@@ -666,7 +661,7 @@
       '<div class="phv">' + (noPh ? '<div class="phv-none">' + (o.oid == null ? $t('Энэ дээж «Чулуулгийн дээжлэлт»-д олдсонгүй — зураггүй') : $t('Зураг хавсаргаагүй — дээжийг шалгаж баталгаажуулна')) + '</div>'
         : '<div class="phv-img"><div class="phv-none"><span class="spin" aria-hidden="true"></span>&nbsp; ' + $t('Зураг ачаалж байна…') + '</div></div>' +
         (list.length > 1 ? $t('<div class="phv-pg"><button type="button" data-pg="-1" title="Өмнөх зураг">‹</button><span>') + (pi + 1) + ' / ' + list.length + $t('</span><button type="button" data-pg="1" title="Дараагийн зураг">›</button></div>') : '')) +
-      '<div class="phv-id">' + esc(o.sid) + '</div>' +
+      (noPh ? '<div class="phv-id">' + esc(o.sid) + '</div>' : '') +
       (noPh ? '' : $t('<div class="phv-zoom"><button type="button" data-pz="-" title="Жижигрүүлэх">−</button><span class="pz">100%</span><button type="button" data-pz="+" title="Томруулах">+</button><button type="button" data-pz="fs" title="Бүтэн дэлгэцээр">⤢</button></div>')) + '</div>' +
       '<div class="sp-info"><div class="sp-h"><h3 title="' + esc(o.sid) + '">' + esc(o.sid) + '</h3>' + (opt.nav ? $t('<span class="sp-nav"><button type="button" data-nav="-1" title="Өмнөх дээж (↑)">‹</button><button type="button" data-nav="1" title="Дараагийн дээж (↓)">›</button></span>') : '') + '</div>' +
       '<div class="sp-m">' + esc(o.hole || holeOf(o.sid)) + ' · ' + fmt(o.f, 2) + '–' + fmt(o.t, 2) + $t(' м (') + fmt(o.thk, 2) + $t(' м)') + (o.oid != null ? ' · <a class="sp-link" href="' + esc(passHref(o.sid)) + '" target="_blank" rel="noopener">' + $t('Дээжийн паспорт ↗') + '</a>' : '') + '</div>' +
@@ -738,6 +733,59 @@
     return w.join(' ');
   }
 
+  /* ---------- цооног сонгох: Дээжийн бүртгэл («Чулуулгийн дээжлэлт»)-ийн өрөмдсөн цооног ---------- */
+  const normHole = (h) => String(h || '').trim().toUpperCase().replace(/\s+/g, '').replace(/-/g, '_');
+  const ubDate = (ms) => (ms ? new Date(ms + 8 * 3600e3).toISOString().slice(0, 10) : '');
+  function pickLbl() {
+    if (!S.src) return '<b>' + $t('Цооног сонгох') + '</b><i aria-hidden="true">▾</i>';
+    const d = Math.max(0, ...S.samples.map((s) => s.t || 0));
+    return '<b>' + esc(S.hole) + '</b><span>' + S.samples.length + ' ' + $t('дээж') + ' · ' + fmt(d, 0) + $t(' м') + '</span><i aria-hidden="true">▾</i>';
+  }
+  function pickRows() {
+    const rows = ETT.holes.map((h) => {
+      const sh = WO.find((x) => x.name === h.h), set = sh ? new Set(sh.rows.map((r) => normSid(r.sid))) : null;
+      return { src: 'ett:' + h.h, h: h.h, n: h.samples.length, d: Math.max(0, ...h.samples.map((s) => s.t || 0)), last: h.last, ord: set ? h.samples.filter((s) => set.has(normSid(s.sid))).length : null };
+    });
+    const have = new Set(ETT.holes.map((h) => h.h));
+    WO.filter((sh) => !have.has(sh.name)).forEach((sh) => rows.push({ src: 'wo:' + sh.name, h: holeLbl(sh.name), n: null, d: Math.max(0, ...sh.rows.map((r) => r.t || 0)), last: 0, ord: sh.rows.length, only: true }));
+    return rows;
+  }
+  let PICK = null;
+  function closePicker() { if (!PICK) return; PICK.remove(); PICK = null; document.removeEventListener('pointerdown', pickOut, true); const b = $('hpBtn'); if (b) b.setAttribute('aria-expanded', 'false'); }
+  function pickOut(e) { if (PICK && !PICK.contains(e.target) && !e.target.closest('#hpBtn')) closePicker(); }
+  function openPicker() {
+    if (PICK) { closePicker(); return; }
+    const b = $('hpBtn'); if (!b) return;
+    const p = document.createElement('div'); p.className = 'hpp'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', $t('Өрөмдсөн цооног'));
+    p.innerHTML = '<div class="hpp-h"><b>' + $t('Өрөмдсөн цооног') + '</b><span class="sm">' + $t('Дээжийн бүртгэлээс') + ' · ' + ETT.holes.length + '</span><input type="search" id="hpQ" placeholder="' + $t('Цооног хайх') + '" autocomplete="off"></div>' +
+      '<div class="hpp-b" id="hpB"></div><p class="hint">' + $t('«Захиалга» — өмнөх захиалгад орсон дээж / цооногийн бүх дээж. Цооног сонгоход бүх дээж нь ачаалагдаж, дүрмээр санал болгоно.') + '</p>';
+    document.body.appendChild(p); PICK = p; b.setAttribute('aria-expanded', 'true');
+    const r = b.getBoundingClientRect();
+    p.style.left = Math.max(8, Math.min(r.left, innerWidth - p.offsetWidth - 8)) + 'px'; p.style.top = (r.bottom + 6) + 'px';
+    p.style.maxHeight = Math.max(280, innerHeight - r.bottom - 18) + 'px';
+    const q = $('hpQ');
+    const draw = () => {
+      const s = normHole(q.value), rows = pickRows().filter((x) => !s || normHole(x.h).includes(s));
+      $('hpB').innerHTML = rows.length ? '<table class="tbl hpt"><thead><tr><th>' + $t('Цооног') + '</th><th class="num">' + $t('Дээж') + '</th><th class="num">' + $t('Гүн, м') + '</th><th>' + $t('Сүүлд дээжилсэн') + '</th><th>' + $t('Захиалга') + '</th></tr></thead><tbody>' +
+        rows.map((x) => '<tr data-src="' + esc(x.src) + '" class="' + (x.src === S.src ? 'on' : '') + '"><td class="hole">' + esc(x.h) + '</td><td class="num">' + (x.n == null ? '–' : x.n) + '</td><td class="num">' + fmt(x.d, 0) + '</td><td>' + (x.last ? ubDate(x.last) : '–') + '</td><td>' +
+          (x.only ? '<span class="sm">' + $t('зөвхөн захиалга') + ' · ' + x.ord + '</span>' : x.ord == null ? '<span class="sm">–</span>' : '<span class="pill ' + (x.ord < x.n ? 'wn' : 'ok') + '">' + x.ord + ' / ' + x.n + '</span>') + '</td></tr>').join('') + '</tbody></table>'
+        : '<p class="hint">' + $t('Цооног олдсонгүй') + '</p>';
+    };
+    draw(); q.addEventListener('input', draw); q.focus();
+    q.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closePicker(); b.focus(); } if (e.key === 'Enter') { const tr = $('hpB').querySelector('tr[data-src]'); if (tr) pickSrc(tr.dataset.src); } });
+    $('hpB').addEventListener('click', (e) => { const tr = e.target.closest('tr[data-src]'); if (tr) pickSrc(tr.dataset.src); });
+    setTimeout(() => document.addEventListener('pointerdown', pickOut, true), 0);
+  }
+  function pickSrc(src) { closePicker(); loadSource(src); renderMake(); window.scrollTo(0, 0); toast($f('{0}: {1} дээж ачааллаа', S.hole, S.samples.length)); }
+  // ?hole=BTEBH_26006 — бусад хэрэгслийн «Захиалгын хуудас» холбоосоос
+  function applyDeep() {
+    const d = window.ETT && window.ETT.takeDeepLink ? window.ETT.takeDeepLink() : null;
+    if (!d || !d.hole) return;
+    const h = ETT.holes.find((x) => normHole(x.h) === normHole(d.hole)), sh = h ? null : WO.find((x) => normHole(x.name) === normHole(d.hole));
+    if (!h && !sh) { setTimeout(() => toast($f('{0} цооног дээжийн бүртгэлд олдсонгүй', d.hole)), 300); return; }
+    S.tab = 'make'; loadSource(h ? 'ett:' + h.h : 'wo:' + sh.name);
+    try { history.replaceState(null, '', location.pathname + location.search + '#make'); } catch (e) { /* файл:// */ }
+  }
   /* ---------- Excel: ExcelJS (../shared/lib), хэрэгтэй үед л ачаална ---------- */
   let XLP = null;
   function excel() {
@@ -751,66 +799,6 @@
     });
     return XLP;
   }
-  const cellV = (v) => {
-    if (v == null || v instanceof Date || typeof v !== 'object') return v;
-    if ('result' in v) return cellV(v.result);
-    if (v.richText) return v.richText.map((x) => x.text).join('');
-    if ('text' in v) return v.text;
-    return null;
-  };
-  function parseCsv(t) {
-    const first = t.split('\n')[0] || '', sep = (first.match(/;/g) || []).length > (first.match(/,/g) || []).length ? ';' : ',';
-    const out = []; let row = [], f = '', q = false;
-    for (let i = 0; i < t.length; i++) {
-      const c = t[i];
-      if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
-      else if (c === '"') q = true; else if (c === sep) { row.push(f); f = ''; } else if (c === '\n') { row.push(f); out.push(row); row = []; f = ''; } else if (c !== '\r') f += c;
-    }
-    if (f !== '' || row.length) { row.push(f); out.push(row); }
-    return out.map((r) => r.map((v) => (v === '' ? null : v)));
-  }
-  async function sheetsOf(file) {
-    const buf = await file.arrayBuffer();
-    if (/\.csv$/i.test(file.name)) return [{ n: file.name, a: parseCsv(new TextDecoder().decode(buf).replace(/^﻿/, '')) }];
-    const X = await excel(), wb = new X.Workbook(); await wb.xlsx.load(buf);
-    return wb.worksheets.map((ws) => {
-      const a = [];
-      ws.eachRow({ includeEmpty: true }, (row, n) => { const v = row.values || [], r = []; for (let i = 1; i < v.length; i++) r.push(cellV(v[i])); a[n - 1] = r; });
-      for (let i = 0; i < a.length; i++) if (!a[i]) a[i] = [];
-      return { n: ws.name, a };
-    });
-  }
-
-  /* ---------- файл оруулах ---------- */
-  async function readFile(file) {
-    let sheets;
-    try { sheets = await sheetsOf(file); } catch (err) { toast($f('Файл уншиж чадсангүй: {0}', (err && err.message) || err)); return; }
-    try {
-      let best = null;
-      sheets.forEach(({ n, a }) => { if (best) return; for (let i = 0; i < Math.min(10, a.length); i++) { const row = (a[i] || []).map((v) => String(v == null ? '' : v).trim().toLowerCase()); if (row.some((v) => /sample/.test(v)) && row.some((v) => /^_?from$/.test(v))) { best = { a, i, n }; break; } } });
-      if (!best) { toast($t('«Sample ID», «From» багана олдсонгүй')); return; }
-      const hdr = best.a[best.i].map((v) => String(v == null ? '' : v).trim().toLowerCase());
-      const col = (...re) => hdr.findIndex((v) => re.some((r) => r.test(v)));
-      const C = { sid: col(/^sample[ _]?id$/, /^sample$/), hole: col(/^hole[ _]?id$/, /^drillhole/), f: col(/^_?from$/), t: col(/^_?to$/), thk: col(/^thk$/, /^thickness$/), lith: col(/^lithology$/, /^lith/), cond: col(/^comment$/, /condition/), r: col(/^strenght$/, /^strength$/), lab: col(/^lab[ _]?id$/), zone: col(/^zone$/, /sampling[ _]?unit/, /^бүс$/) };
-      const num = (v) => { const x = parseFloat(String(v == null ? '' : v).replace(',', '.')); return isFinite(x) ? x : null; };
-      const out = [];
-      for (let i = best.i + 1; i < best.a.length; i++) {
-        const r = best.a[i] || []; const sid = r[C.sid]; if (sid == null || String(sid).trim() === '' || /нийт|total/i.test(String(r[0] || ''))) continue;
-        const f = num(r[C.f]), t = num(r[C.t]); let cond = C.cond >= 0 ? String(r[C.cond] || '').trim() : ''; if (!CMN[condKey(cond)]) cond = '';
-        const rr = C.r >= 0 ? /R?([1-7])/i.exec(String(r[C.r] || '')) : null;
-        const zone = C.zone >= 0 ? String(r[C.zone] || '').trim().toUpperCase().replace(/^O[BV]$/, 'OB').replace(/^S\d.*$/, 'CO') : '';
-        out.push(enrich(mk({ sid: String(sid).trim(), f, t, thk: C.thk >= 0 ? num(r[C.thk]) : (f != null && t != null ? Math.round((t - f) * 100) / 100 : null), lith: C.lith >= 0 ? String(r[C.lith] || '').trim().toUpperCase() : '', cond, r: rr ? +rr[1] : null, lab: C.lab >= 0 ? String(r[C.lab] || '') : '', zone: ZC[zone] ? zone : '', hole: C.hole >= 0 ? String(r[C.hole] || '') : '' })));
-      }
-      if (!out.length) { toast($t('Дээж олдсонгүй')); return; }
-      S.src = 'file'; S.cur = null; S.checked.clear(); S.L = null; S.curves = null; S.grp = '';
-      S.hole = (out[0].hole || out[0].sid.replace(/-GT-?\d+.*$/i, '')) || file.name.replace(/\.\w+$/, '');
-      S.samples = out.sort((a, b) => (a.f || 0) - (b.f || 0));
-      const nm = out.filter((s) => s.oid != null).length, n = out.length, sn = best.n, fn = file.name;
-      S.srcNote = () => $f('{0} · «{1}» хуудас — {2} дээж. Файл хөтчөөс гарахгүй.', fn, sn, n) + (nm ? ' ' + $f('«Чулуулгийн дээжлэлт»-тэй тулгасан: {0} / {1}.', nm, n) : '');
-      suggest(); renderMake(); toast($f('{0} дээж ачааллаа', n)); needPhotos(S.samples);
-    } catch (err) { toast($f('Файл уншиж чадсангүй: {0}', (err && err.message) || err)); }
-  }
-
   /* ---------- Excel (лабын загвар) ---------- */
   const HDR = ['Hole ID', 'Sample ID', 'From', 'To', 'Thk', 'Lab ID', 'Lithology'].concat(T.map((t) => t.x)).concat(['Conf. Pre.', 'Normal Stress', 'Note', 'Comment']);
   const sheetName = (s, used) => { let b = String(s || 'Sheet').replace(/[[\]:*?/\\]/g, '_').slice(0, 31) || 'Sheet', n = b, i = 2; while (used.has(n)) n = b.slice(0, 28) + ' ' + i++; used.add(n); return n; };
@@ -964,7 +952,7 @@
     const rb = $('refreshBtn'); if (rb) rb.disabled = true;
     try {
       const [ps, ss, ws] = await Promise.all([queryAll(CONFIG.svc + '/0', P_FIELDS, 'objectid'), queryAll(CONFIG.svc + '/1', S_FIELDS, 'objectid'), queryAll(CONFIG.wo, W_FIELDS, 'ObjectId')]);
-      ingest(ps, ss, ws); showError(''); $('loading').style.display = 'none'; render();
+      ingest(ps, ss, ws); showError(''); $('loading').style.display = 'none'; applyDeep(); render();
     } catch (e) { showError($f('Өгөгдөл ачаалж чадсангүй: {0}', (e && e.message) || e)); }
     finally { if (rb) rb.disabled = false; }
   }
@@ -997,7 +985,7 @@
         blob: (url) => fetch(fx.photo(url)).then((r) => r.blob())
       };
       USER = fx.user || ''; if (USER) { $('userBtn').hidden = false; $('userBtn').textContent = USER + ' · ' + $t('Гарах'); }
-      ingest(fx.parents, fx.samples, fx.orders); $('loading').style.display = 'none'; render();
+      ingest(fx.parents, fx.samples, fx.orders); $('loading').style.display = 'none'; applyDeep(); render();
       return;
     }
     if (typeof window.require !== 'function') { showError($t('Шаардлагатай сан ачаалагдсангүй. Холболтоо шалгаад дахин ачаална уу.')); return; }
