@@ -332,7 +332,8 @@
     'water-depth': (h) => '?hole=' + h + '#holes',
     '3d': (h) => '#' + h,
     'drilling-map': (h) => '?hole=' + h,
-    'lab-progress': (h) => '?hole=' + h + '#holes'
+    'lab-progress': (h) => '?hole=' + h + '#holes',
+    'work-orders': (h) => '?hole=' + h + '#make'
   };
   const normHoleId = (h) => String(h || '').trim().toUpperCase().replace(/\s+/g, '').replace(/-/g, '_');
   function toolHref(id, o) {
