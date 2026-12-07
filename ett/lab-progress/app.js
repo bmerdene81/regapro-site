@@ -16,6 +16,7 @@
     order: SV + 'Work_order/FeatureServer/0',
     insp: SV + 'Sample_inspection/FeatureServer/0',   // Sample_Inspection.xlsx-ийн хуулбар
     resp: SV + 'ETT_response/FeatureServer/0',        // ЭТТ-ийн хариу (сайтаас нэмэгдэнэ)
+    qa: SV + 'Lab_QA/FeatureServer/0',                 // QC/QA алдааны нэгдсэн жагсаалт (QA_web.xlsx, сард 1 удаа)
     tzOffsetH: 8,
     refreshMin: 15,
     paceDays: 28,      // дуусах огноог тооцох хурд: сүүлийн 4 долоо хоног
@@ -193,6 +194,43 @@
       'all': 'All', 'none': '–', 'type.WTSBH': 'WTSBH', 'type.OBH': 'OBH', 'type.lab': 'Lab extra'
     }
   };
+
+  Object.assign(I18N.mn, {
+    'tab.qa': 'Чанарын хяналт QC/QA', 'qa.err': 'QC/QA жагсаалт ачаалагдсангүй: {0}', 'qa.wait': 'QC/QA жагсаалтыг ачаалж байна…',
+    'qa.src': 'QC Checker-ийн бүх тайлан (сарын QA-1, QC ажиллалт, бие даасан шалгалт) нэгтгэсэн, сард нэг удаа шинэчлэгдэнэ', 'qa.built': 'файл {0}',
+    'qa.k.open': 'Нээлттэй асуудал', 'qa.k.openSub': '{0} цооногт', 'qa.k.fixed': 'Засагдсан', 'qa.k.fixedSub': '{0} / {1} асуудал',
+    'qa.k.sevSub.N': 'нээлттэй · үр дүнд нөлөөлнө', 'qa.k.sevSub.E': 'нээлттэй · засах ёстой', 'qa.k.sevSub.W': 'нээлттэй · шалгах',
+    'qa.sev.N': 'Ноцтой', 'qa.sev.E': 'Алдаа', 'qa.sev.W': 'Анхаарах',
+    'qa.st.open': 'Нээлттэй', 'qa.st.fixed': 'Засагдсан', 'qa.st.all': 'Бүгд', 'qa.st1.open': 'Нээлттэй', 'qa.st1.fixed': 'Засагдсан',
+    'qa.kind.all': 'Бүх шалгалт', 'qa.kind.QA1': 'Сарын QA-1', 'qa.kind.QC': 'QC Checker', 'qa.kind.IQA': 'Бие даасан шалгалт',
+    'qa.f.st': 'Төлөв', 'qa.f.kind': 'Шалгалт', 'qa.f.sev': 'Хүндрэл', 'qa.f.hole': 'Цооног', 'qa.f.test': 'Туршилт', 'qa.f.et': 'Алдаа', 'qa.reset': 'Шүүлтүүр цэвэрлэх',
+    'qa.byTest': 'Туршилтаар', 'qa.byType': 'Хамгийн их давтагдсан алдаа', 'qa.barSub': 'мөр дээр дарвал шүүнэ', 'qa.tipOn': 'Дарвал энэгээр шүүнэ', 'qa.tipOff': 'Дарвал шүүлтүүрийг арилгана',
+    'qa.holes': 'Цооногоор', 'qa.holesSub': 'мөр дээр дарвал тэр цооногийг сонгоно', 'qa.c.open': 'Нээлттэй', 'qa.c.fixed': 'Засагдсан', 'qa.c.fixedPct': 'Засагдсан %', 'qa.c.lastSeen': 'Сүүлд илэрсэн',
+    'qa.list': 'Алдааны жагсаалт', 'qa.count': '{0} асуудал', 'qa.search': 'Дээж, алдаа, ажилтнаар хайх', 'qa.more': 'Эхний {0} мөрийг харууллаа. Бүгдийг Excel-ээр татна уу.',
+    'qa.c.sev': 'Хүндрэл', 'qa.c.sample': 'Дээж', 'qa.c.test': 'Туршилт', 'qa.c.err': 'Алдаа', 'qa.c.val': 'Excel утга', 'qa.c.fix': 'Юу хийх', 'qa.c.where': 'Байршил', 'qa.c.who': 'Гүйцэтгэсэн', 'qa.c.state': 'Төлөв',
+    'qa.expect': 'Байх ёстой:', 'qa.fixHow': 'Засах арга:', 'qa.checked': 'Хянасан:', 'qa.row': '{0}-р мөр', 'qa.seenTip': 'Анх {0} · сүүлд {1} · {2} удаа илэрсэн',
+    'qa.x.lab': 'Лабын дугаар', 'qa.x.date': 'Туршсан огноо', 'qa.x.col': 'Багана', 'qa.x.code': 'Код', 'qa.x.descr': 'Тайлбар', 'qa.x.file': 'Excel файл', 'qa.x.cell': 'Нүд / мөр', 'qa.x.tested': 'Гүйцэтгэсэн',
+    'qa.x.kind': 'Шалгалтын төрөл', 'qa.x.src': 'Эх тайлан', 'qa.x.first': 'Анх илэрсэн', 'qa.x.last': 'Сүүлд илэрсэн', 'qa.x.n': 'Удаа',
+    'qa.t.daily': 'Өдрийн тайлан', 'qa.t.other': 'Бусад'
+  });
+  Object.assign(I18N.en, {
+    'tab.qa': 'Quality control QC/QA', 'qa.err': 'QC/QA list did not load: {0}', 'qa.wait': 'Loading the QC/QA list…',
+    'qa.src': 'All QC Checker reports (monthly QA-1, QC runs, independent checks) combined, updated monthly', 'qa.built': 'file {0}',
+    'qa.k.open': 'Open issues', 'qa.k.openSub': 'in {0} holes', 'qa.k.fixed': 'Fixed', 'qa.k.fixedSub': '{0} of {1} issues',
+    'qa.k.sevSub.N': 'open · affects results', 'qa.k.sevSub.E': 'open · must be fixed', 'qa.k.sevSub.W': 'open · to check',
+    'qa.sev.N': 'Critical', 'qa.sev.E': 'Error', 'qa.sev.W': 'Warning',
+    'qa.st.open': 'Open', 'qa.st.fixed': 'Fixed', 'qa.st.all': 'All', 'qa.st1.open': 'Open', 'qa.st1.fixed': 'Fixed',
+    'qa.kind.all': 'All checks', 'qa.kind.QA1': 'Monthly QA-1', 'qa.kind.QC': 'QC Checker', 'qa.kind.IQA': 'Independent check',
+    'qa.f.st': 'Status', 'qa.f.kind': 'Check', 'qa.f.sev': 'Severity', 'qa.f.hole': 'Hole', 'qa.f.test': 'Test', 'qa.f.et': 'Error', 'qa.reset': 'Clear filters',
+    'qa.byTest': 'By test', 'qa.byType': 'Most frequent errors', 'qa.barSub': 'click a row to filter', 'qa.tipOn': 'Click to filter by this', 'qa.tipOff': 'Click to clear the filter',
+    'qa.holes': 'By hole', 'qa.holesSub': 'click a row to select the hole', 'qa.c.open': 'Open', 'qa.c.fixed': 'Fixed', 'qa.c.fixedPct': 'Fixed %', 'qa.c.lastSeen': 'Last seen',
+    'qa.list': 'Issue list', 'qa.count': '{0} issues', 'qa.search': 'Search sample, error, staff', 'qa.more': 'Showing the first {0} rows. Download Excel for all.',
+    'qa.c.sev': 'Severity', 'qa.c.sample': 'Sample', 'qa.c.test': 'Test', 'qa.c.err': 'Error', 'qa.c.val': 'Excel value', 'qa.c.fix': 'What to do', 'qa.c.where': 'Location', 'qa.c.who': 'Tested by', 'qa.c.state': 'Status',
+    'qa.expect': 'Should be:', 'qa.fixHow': 'How to fix:', 'qa.checked': 'Checked:', 'qa.row': 'row {0}', 'qa.seenTip': 'First {0} · last {1} · seen {2} times',
+    'qa.x.lab': 'Lab ID', 'qa.x.date': 'Test date', 'qa.x.col': 'Column', 'qa.x.code': 'Code', 'qa.x.descr': 'Description', 'qa.x.file': 'Excel file', 'qa.x.cell': 'Cell / row', 'qa.x.tested': 'Tested by',
+    'qa.x.kind': 'Check type', 'qa.x.src': 'Source report', 'qa.x.first': 'First seen', 'qa.x.last': 'Last seen', 'qa.x.n': 'Times',
+    'qa.t.daily': 'Daily report', 'qa.t.other': 'Other'
+  });
   const store = {
     get(k, d) { try { const v = localStorage.getItem('dr_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem('dr_' + k, JSON.stringify(v)); } catch (e) { /* хаалттай */ } }
@@ -345,6 +383,7 @@
       if (API.info) API.info(CONFIG.insp).then((d) => { const ei = (d && d.editingInfo) || {}; SI_AT = ei.dataLastEditDate || ei.lastEditDate || null; if (TAB === 'insp') renderInsp(); }).catch(() => {});
       if (!F.from || F.preset !== 'custom') setPreset(F.preset === 'custom' ? 'all' : F.preset);
       showError(''); $('loading').style.display = 'none';
+      if (isRefresh && QA_ST === 'ok') QA_ST = 'idle';
       renderFilters(); update(); deepGo();
       if (ADMIN && WANT_DQ) setTab('dq', true);
     } catch (e) { showError(t('err.load', (e && e.message) || e)); }
@@ -443,7 +482,7 @@
   }
 
   /* ---------------- Табууд ---------------- */
-  const TABS = ['days', 'overview', 'holes', 'orders', 'insp', 'dq'];
+  const TABS = ['days', 'overview', 'holes', 'orders', 'insp', 'qa', 'dq'];
   let ADMIN = false, WANT_DQ = false;
   function setAdmin(v) {
     ADMIN = !!v; document.body.classList.toggle('is-admin', ADMIN);
@@ -467,6 +506,7 @@
     else if (TAB === 'days') renderDays();
     else if (TAB === 'orders') renderOrders();
     else if (TAB === 'insp') renderInsp();
+    else if (TAB === 'qa') renderQA();
     else if (TAB === 'dq') renderDQ();
   }
   function openHole(id) { SELH = id; if (F.exHole.has(id)) { F.exHole.delete(id); renderFilters(); compute(); } setTab('holes'); }
@@ -977,6 +1017,168 @@
     } catch (e) { alert(t('exp.err', e && e.message ? e.message : e)); } finally { btn.disabled = false; }
   }
 
+  /* ---------------- 5. Чанарын хяналт QC/QA ---------------- */
+  // QC Checker-ийн бүх тайлан (QA-1 сарын, QC ажиллалт, бие даасан шалгалт) → QA_web.xlsx → Lab_QA хүснэгт
+  let QA = [], QA_ERR = '', QA_ST = 'idle', QA_BUILT = '';
+  const QS = { st: 'open', kind: '', sev: new Set(['N', 'E', 'W']), test: '', et: '', hole: '', q: '' };
+  const QA_MAX = 300;
+  const SEVS = ['N', 'E', 'W'];
+  const SEV_C = { N: '#c62828', E: '#ef6c00', W: '#f2b134' };   // статус өнгө (ноцтой · алдаа · анхаарах)
+  const QA_KINDS = ['QA1', 'QC', 'IQA'];
+  const qaTest = (k) => (TK.includes(k) ? t('t.' + k) : t('qa.t.' + (k || 'other')));
+  const qStr = (v) => (v == null ? '' : String(v).trim());
+  function ingestQA(rows) {
+    QA = (rows || []).map((r) => {
+      const a = r.attributes || r;
+      return { sev: SEVS.includes(a.sev) ? a.sev : 'W', tk: qStr(a.tkey) || 'other', test: qStr(a.test), hole: normHole(a.hole), sid: qStr(a.sam_id), lab: qStr(a.lab_id), date: qStr(a.t_date).slice(0, 10),
+        col: qStr(a.col), code: qStr(a.code), et: qStr(a.etype) || qStr(a.code) || '–', descr: qStr(a.descr), xval: qStr(a.xval), expect: qStr(a.expect), fix: qStr(a.fix), tested: qStr(a.tested), checked: qStr(a.checked),
+        xfile: qStr(a.xfile), xrow: a.xrow, cell: qStr(a.cell), kind: QA_KINDS.includes(a.kind) ? a.kind : 'QC', src: qStr(a.src), first: qStr(a.first_seen), last: qStr(a.last_seen), n: +a.n_seen || 1, st: a.status === 'fixed' ? 'fixed' : 'open' };
+    });
+    QA_BUILT = (rows || []).reduce((m, r) => { const b = qStr((r.attributes || r).built); return b > m ? b : m; }, '');
+    QA_ST = 'ok';
+  }
+  async function loadQA() {
+    if (QA_ST === 'loading') return; QA_ST = 'loading';
+    try { ingestQA(await queryAll(CONFIG.qa, 'ObjectId')); QA_ERR = ''; } catch (e) { QA_ERR = (e && e.message) || String(e); QA_ST = 'err'; }
+    if (TAB === 'qa') renderQA();
+  }
+  function qaScope() { const hs = new Set(FHOLES), known = new Set(HOLES); return QA.filter((x) => !x.hole || hs.has(x.hole) || !known.has(x.hole)); }
+  function qaPass(x, skip) {
+    const sk = new Set([].concat(skip || []));
+    return (sk.has('st') || QS.st === 'all' || x.st === QS.st) && (sk.has('kind') || !QS.kind || x.kind === QS.kind) && (sk.has('sev') || QS.sev.has(x.sev))
+      && (sk.has('test') || !QS.test || x.tk === QS.test) && (sk.has('et') || !QS.et || x.et === QS.et) && (sk.has('hole') || !QS.hole || x.hole === QS.hole);
+  }
+  function qaSearch(rows) {
+    const q = QS.q.trim().toLowerCase(); if (!q) return rows;
+    return rows.filter((x) => (x.sid + ' ' + x.lab + ' ' + x.hole + ' ' + x.et + ' ' + x.descr + ' ' + x.tested + ' ' + x.checked + ' ' + x.col).toLowerCase().includes(q));
+  }
+  const sevBadge = (s) => '<span class="qsev s' + s + '">' + escH(t('qa.sev.' + s)) + '</span>';
+  function qaChip(box, label, on, n, fn, color) {
+    const b = el('button', { type: 'button', class: 'wtg', 'aria-pressed': String(!!on) }, box);
+    if (color) el('i', { class: 'qdot', style: 'background:' + color }, b);
+    b.appendChild(document.createTextNode(label)); if (n != null) el('small', null, b, fmtI(n));
+    b.addEventListener('click', fn); return b;
+  }
+  function renderQA() {
+    const eb = $('qaErr'); eb.hidden = !QA_ERR; eb.textContent = QA_ERR ? t('qa.err', QA_ERR) : '';
+    if (QA_ST === 'idle') { loadQA(); }
+    const wait = $('qaWait'); wait.hidden = QA_ST !== 'loading' && QA_ST !== 'idle';
+    $('qaBody').hidden = QA_ST !== 'ok';
+    if (QA_ST !== 'ok') return;
+    const sc = qaScope();
+    if (QS.hole && !sc.some((x) => x.hole === QS.hole)) QS.hole = '';
+    // Үзүүлэлтүүд (шүүлтүүрээс үл хамаарна, зөвхөн цооногоор)
+    const box = $('qaKpis'); box.innerHTML = '';
+    const open = sc.filter((x) => x.st === 'open'), fixed = sc.length - open.length, bySev = (s) => open.filter((x) => x.sev === s).length;
+    kpi(box, t('qa.k.open'), fmtI(open.length), '', [t('qa.k.openSub', fmtI(new Set(open.map((x) => x.hole).filter(Boolean)).size))], 'hero');
+    SEVS.forEach((s) => { const c = kpi(box, '', fmtI(bySev(s)), '', [t('qa.k.sevSub.' + s)]); c.querySelector('.lbl').innerHTML = '<span class="qdot" style="background:' + SEV_C[s] + '"></span> ' + escH(t('qa.sev.' + s)); });
+    kpi(box, t('qa.k.fixed'), pctF(fixed, sc.length), '', [t('qa.k.fixedSub', fmtI(fixed), fmtI(sc.length))]);
+    $('qaSrc').textContent = t('qa.src') + (QA_BUILT ? ' · ' + t('qa.built', QA_BUILT) : '');
+    // Шүүлтүүр
+    const fs = $('qaSt'); fs.innerHTML = '';
+    [['open', 'qa.st.open'], ['fixed', 'qa.st.fixed'], ['all', 'qa.st.all']].forEach(([v, k]) => qaChip(fs, t(k), QS.st === v, sc.filter((x) => qaPass(x, 'st') && (v === 'all' || x.st === v)).length, () => { QS.st = v; renderQA(); }));
+    const fk = $('qaKind'); fk.innerHTML = '';
+    qaChip(fk, t('qa.kind.all'), !QS.kind, null, () => { QS.kind = ''; renderQA(); });
+    QA_KINDS.forEach((k) => qaChip(fk, t('qa.kind.' + k), QS.kind === k, sc.filter((x) => qaPass(x, 'kind') && x.kind === k).length, () => { QS.kind = QS.kind === k ? '' : k; renderQA(); }));
+    const fv = $('qaSev'); fv.innerHTML = '';
+    SEVS.forEach((s) => qaChip(fv, t('qa.sev.' + s), QS.sev.has(s), sc.filter((x) => qaPass(x, 'sev') && x.sev === s).length, () => { if (QS.sev.has(s) && QS.sev.size > 1) QS.sev.delete(s); else QS.sev.add(s); renderQA(); }, SEV_C[s]));
+    // Идэвхтэй шүүлтүүрүүд (график, хүснэгтээс сонгосон)
+    const act = $('qaAct'); act.innerHTML = '';
+    const pill = (label, clear) => { const b = el('button', { type: 'button', class: 'qpill' }, act, label + ' ✕'); b.addEventListener('click', clear); };
+    if (QS.hole) pill(t('qa.f.hole') + ': ' + QS.hole, () => { QS.hole = ''; renderQA(); });
+    if (QS.test) pill(t('qa.f.test') + ': ' + qaTest(QS.test), () => { QS.test = ''; renderQA(); });
+    if (QS.et) pill(t('qa.f.et') + ': ' + QS.et, () => { QS.et = ''; renderQA(); });
+    act.hidden = !act.children.length;
+    renderQABars($('qaByTest'), sc.filter((x) => qaPass(x, 'test')), (x) => x.tk, (k) => qaTest(k), QS.test, (k) => { QS.test = QS.test === k ? '' : k; renderQA(); }, 12);
+    renderQABars($('qaByType'), sc.filter((x) => qaPass(x, 'et')), (x) => x.et, (k) => k, QS.et, (k) => { QS.et = QS.et === k ? '' : k; renderQA(); }, 10);
+    renderQAHoles(sc.filter((x) => qaPass(x, ['hole', 'st'])));
+    renderQAList(qaSearch(sc.filter((x) => qaPass(x))));
+  }
+  // Хэвтээ багана (N · E · W давхарласан), мөр дээр дарвал шүүнэ
+  function renderQABars(box, rows, keyOf, labelOf, sel, onPick, top) {
+    box.innerHTML = '';
+    const m = new Map(); rows.forEach((x) => { const k = keyOf(x); if (!m.has(k)) m.set(k, { N: 0, E: 0, W: 0, n: 0 }); const o = m.get(k); o[x.sev]++; o.n++; });
+    let list = [...m.entries()].sort((a, b) => b[1].n - a[1].n);
+    if (sel && !list.slice(0, top).some(([k]) => k === sel)) { const s = list.find(([k]) => k === sel); list = list.slice(0, top - 1).concat(s ? [s] : []); } else list = list.slice(0, top);
+    if (!list.length) { el('div', { class: 'empty' }, box, t('noData')); return; }
+    const mx = Math.max(...list.map(([, o]) => o.n));
+    list.forEach(([k, o]) => {
+      const r = el('button', { type: 'button', class: 'qbar' + (sel === k ? ' on' : ''), 'aria-pressed': String(sel === k) }, box);
+      el('span', { class: 'ql', title: labelOf(k) }, r, labelOf(k));
+      const tr = el('span', { class: 'qtr' }, r);
+      SEVS.forEach((s) => { if (o[s]) el('i', { style: 'width:' + (o[s] / mx * 100) + '%;background:' + SEV_C[s] }, tr); });
+      el('b', null, r, fmtI(o.n));
+      bindTip(r, (T) => { tipHead(T, labelOf(k)); SEVS.forEach((s) => { if (o[s]) tipRow(T, SEV_C[s], fmtI(o[s]), t('qa.sev.' + s)); }); tipSep(T); el('div', null, T, t(sel === k ? 'qa.tipOff' : 'qa.tipOn')); });
+      r.addEventListener('click', () => { tipHide(); onPick(k); });
+    });
+  }
+  function renderQAHoles(rows) {
+    const w = $('qaHoles'); w.innerHTML = '';
+    const by = new Map(); rows.forEach((x) => { const h = x.hole || '–'; if (!by.has(h)) by.set(h, { N: 0, E: 0, W: 0, open: 0, fixed: 0, last: '' }); const o = by.get(h); if (x.st === 'open') { o.open++; o[x.sev]++; } else o.fixed++; if (x.last > o.last) o.last = x.last; });
+    const hs = [...by.keys()].sort((a, b) => by.get(b).open - by.get(a).open || a.localeCompare(b));
+    if (!hs.length) { el('div', { class: 'empty' }, w, t('noData')); return; }
+    const tb = el('table', { class: 'tbl wsum' }, w), thr = el('tr', null, el('thead', null, tb));
+    [['col.hole'], ['qa.c.open', 'num'], ['qa.sev.N', 'num'], ['qa.sev.E', 'num'], ['qa.sev.W', 'num'], ['qa.c.fixed', 'num'], ['qa.c.fixedPct', 'num'], ['qa.c.lastSeen', 'opt']].forEach(([k, c]) => el('th', { scope: 'col', class: c || null }, thr, t(k)));
+    const body = el('tbody', null, tb);
+    hs.forEach((h) => {
+      const o = by.get(h), tr = el('tr', { tabindex: 0, class: QS.hole === h ? 'sel' : null }, body);
+      el('td', { class: 'hole' }, tr, h); el('td', { class: 'num' }, tr, fmtI(o.open));
+      SEVS.forEach((s) => { const td = el('td', { class: 'num' }, tr, o[s] ? fmtI(o[s]) : ''); if (o[s] && s === 'N') td.classList.add('qn'); });
+      el('td', { class: 'num' }, tr, fmtI(o.fixed)); el('td', { class: 'num' }, tr, pctF(o.fixed, o.open + o.fixed)); el('td', { class: 'opt nw' }, tr, o.last ? o.last.slice(0, 10) : '–');
+      const go = () => { if (h === '–') return; QS.hole = QS.hole === h ? '' : h; renderQA(); };
+      tr.addEventListener('click', go); tr.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+    });
+  }
+  function renderQAList(rows) {
+    rows = rows.slice().sort((a, b) => SEVS.indexOf(a.sev) - SEVS.indexOf(b.sev) || (b.last || '').localeCompare(a.last || '') || a.sid.localeCompare(b.sid));
+    $('qaSub').textContent = '· ' + t('qa.count', fmtI(rows.length));
+    const w = $('qaTbl'), more = $('qaMore');
+    if (!rows.length) { w.innerHTML = ''; el('div', { class: 'empty' }, w, t('noData')); more.hidden = true; return; }
+    const href = (id) => (id && window.ETT && window.ETT.sampleHref ? window.ETT.sampleHref(id) : '');
+    let h = '<table class="tbl qtbl"><thead><tr>' + ['qa.c.sev', 'qa.c.sample', 'qa.c.test', 'qa.c.err', 'qa.c.val', 'qa.c.fix', 'qa.c.where', 'qa.c.who', 'qa.c.state']
+      .map((k, i) => '<th scope="col"' + ([2, 6, 7].includes(i) ? ' class="opt"' : '') + '>' + escH(t(k)) + '</th>').join('') + '</tr></thead><tbody>';
+    rows.slice(0, QA_MAX).forEach((x) => {
+      const hr = href(x.sid), where = [x.xfile, x.cell || (x.xrow ? t('qa.row', x.xrow) : '')].filter(Boolean).join(' · ');
+      h += '<tr><td>' + sevBadge(x.sev) + '</td>'
+        + '<td class="nw">' + (x.sid ? (hr ? '<a class="ett-slink" href="' + escH(hr) + '">' + escH(x.sid) + '</a>' : escH(x.sid)) : '–') + (x.lab ? '<div class="sub">' + escH(x.lab) + '</div>' : '') + (x.date ? '<div class="sub">' + escH(x.date) + '</div>' : '') + '</td>'
+        + '<td class="opt nw">' + escH(qaTest(x.tk)) + (x.col ? '<div class="sub">' + escH(x.col) + '</div>' : '') + '</td>'
+        + '<td class="qerr"><b>' + escH(x.et) + '</b>' + (x.descr && x.descr !== x.et ? '<div class="sub">' + escH(x.descr) + '</div>' : '') + '</td>'
+        + '<td class="nw">' + escH(x.xval || '–') + '</td>'
+        + '<td class="qfix">' + (x.expect ? '<div><span class="k">' + escH(t('qa.expect')) + '</span> ' + escH(x.expect) + '</div>' : '') + (x.fix ? '<div><span class="k">' + escH(t('qa.fixHow')) + '</span> ' + escH(x.fix) + '</div>' : '') + (!x.expect && !x.fix ? '–' : '') + '</td>'
+        + '<td class="opt">' + escH(where || '–') + '</td>'
+        + '<td class="opt nw">' + escH(x.tested || '–') + (x.checked ? '<div class="sub">' + escH(t('qa.checked')) + ' ' + escH(x.checked) + '</div>' : '') + '</td>'
+        + '<td class="nw"><span class="qst ' + x.st + '">' + escH(t('qa.st1.' + x.st)) + '</span><div class="sub" title="' + escH(t('qa.seenTip', x.first, x.last, x.n)) + '">' + escH((x.first || '').slice(0, 10)) + (x.last && x.last.slice(0, 10) !== (x.first || '').slice(0, 10) ? ' → ' + escH(x.last.slice(0, 10)) : '') + (x.n > 1 ? ' · ' + x.n + '×' : '') + '</div></td></tr>';
+    });
+    w.innerHTML = h + '</tbody></table>';
+    more.hidden = rows.length <= QA_MAX; more.textContent = t('qa.more', fmtI(QA_MAX));
+  }
+  async function qaExport(kind) {
+    const rows = qaSearch(qaScope().filter((x) => qaPass(x))); if (!rows.length) return;
+    const head = ['qa.c.sev', 'col.hole', 'qa.c.sample', 'qa.x.lab', 'qa.x.date', 'qa.c.test', 'qa.x.col', 'qa.x.code', 'qa.c.err', 'qa.x.descr', 'qa.c.val', 'qa.expect', 'qa.fixHow', 'qa.x.file', 'qa.x.cell', 'qa.x.tested', 'qa.checked', 'qa.x.kind', 'qa.x.src', 'qa.x.first', 'qa.x.last', 'qa.x.n', 'qa.c.state'].map((k) => t(k).replace(/:$/, ''));
+    const data = rows.map((x) => [t('qa.sev.' + x.sev), x.hole, x.sid, x.lab, x.date, qaTest(x.tk), x.col, x.code, x.et, x.descr, x.xval, x.expect, x.fix, x.xfile, x.cell || (x.xrow || ''), x.tested, x.checked, t('qa.kind.' + x.kind), x.src, x.first, x.last, x.n, t('qa.st1.' + x.st)]);
+    const name = 'lab_qa_' + (QS.hole || 'all') + '_' + ubDate(Date.now());
+    if (kind === 'csv') {
+      const q = (v) => (v == null ? '' : /[",\n;]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v));
+      saveBlob(new Blob(['﻿' + [head].concat(data).map((r) => r.map(q).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }), name + '.csv');
+      return;
+    }
+    const btn = $('qaXlsx'); btn.disabled = true;
+    try {
+      await loadLib('exceljs');
+      const wb = new window.ExcelJS.Workbook(); wb.creator = 'RegaPro'; wb.created = new Date();
+      const ws = wb.addWorksheet('QC-QA', { views: [{ state: 'frozen', ySplit: 1, xSplit: 3 }] });
+      ws.addRow(head).font = { bold: true }; data.forEach((r) => ws.addRow(r));
+      ws.columns.forEach((c, i) => { c.width = [9, 13, 22, 12, 11, 14, 12, 10, 30, 40, 14, 26, 32, 18, 10, 16, 16, 14, 26, 16, 16, 6, 12][i] || 12; });
+      ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: head.length } };
+      saveBlob(new Blob([await wb.xlsx.writeBuffer()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), name + '.xlsx');
+    } catch (e) { alert(t('exp.err', e && e.message ? e.message : e)); } finally { btn.disabled = false; }
+  }
+  function wireQA() {
+    let qq = null; $('qaSearch').addEventListener('input', (e) => { clearTimeout(qq); qq = setTimeout(() => { QS.q = e.target.value; renderQA(); }, 180); });
+    $('qaXlsx').addEventListener('click', () => qaExport('xlsx')); $('qaCsv').addEventListener('click', () => qaExport('csv'));
+    $('qaReset').addEventListener('click', () => { Object.assign(QS, { st: 'open', kind: '', test: '', et: '', hole: '', q: '' }); QS.sev = new Set(SEVS); $('qaSearch').value = ''; renderQA(); });
+  }
+
   /* ---------------- 4б. Дээжийн бүртгэл (ЭТТ хариу) ---------------- */
   // Sample_Inspection.xlsx → Sample_inspection (notebook цаг тутам). ЭТТ-ийн хариу → ETT_response (зөвхөн нэмэгдэнэ; сүүлийнх нь хүчинтэй)
   let SI = [], SI_ERR = '', SI_AT = null, RESP = new Map(), WOBY = new Map();
@@ -1426,14 +1628,14 @@
 
   /* ---------------- Эхлэл ---------------- */
   function boot() {
-    applyI18n(); wire();
+    applyI18n(); wire(); wireQA();
     const h = location.hash.slice(1); if (TABS.includes(h)) setTab(h, true);
     { let qt = null; try { qt = new URLSearchParams(location.search).get('tab'); } catch (e) { /* хуучин хөтөч */ } if (TABS.includes(qt)) { setTab(qt, true); history.replaceState(null, '', location.pathname + '#' + qt); } }
     if (window.LP_FIXTURE) { // зөвхөн локал туршилтад
       const fx = window.LP_FIXTURE;
       USER = fx.user || ''; if (USER) { $('userBtn').hidden = false; $('userBtn').textContent = USER + ' · ' + t('signout'); }
       if (fx.now) Date.now = () => fx.now;
-      ingest(fx.dr, fx.wo); ingestSI(fx.si || []); ingestResp(fx.er || []); setPreset(fx.preset || 'all'); $('loading').style.display = 'none'; renderFilters(); update(); setAdmin(fx.admin !== false); deepGo();
+      ingest(fx.dr, fx.wo); ingestSI(fx.si || []); ingestResp(fx.er || []); if (fx.qa) ingestQA(fx.qa); setPreset(fx.preset || 'all'); $('loading').style.display = 'none'; renderFilters(); update(); setAdmin(fx.admin !== false); deepGo();
       return;
     }
     if (typeof window.require !== 'function') { showError(t('err.lib')); return; }

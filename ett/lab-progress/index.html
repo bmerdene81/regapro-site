@@ -172,6 +172,25 @@ body:not(.is-admin) .adm{display:none !important}
 .dsum tr.sel td{background:#e8f2e8!important}.dsum tr.sel td:first-child{box-shadow:inset 3px 0 0 #2e7d32}
 .dsum tfoot td{font-weight:700;border-top:2px solid var(--line);background:#fafbfc;position:sticky;bottom:0}
 #dayTbl{max-height:min(460px,max(320px,calc(100vh - 380px)))}
+#qaKpis{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.qdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+.qfrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0}.qfrow .qfl{width:74px;font-size:12px;color:var(--ink-3);font-weight:600}.qfrow .wotools{margin:3px 0}
+.qpill{border:1px solid #9fc3ea;background:#eaf3fc;color:#174a7c;border-radius:999px;padding:4px 10px;font:600 12px/1.2 var(--font);cursor:pointer}
+.qgrid{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:14px}
+.qbars{display:flex;flex-direction:column;gap:2px}
+.qbar{display:grid;grid-template-columns:150px minmax(0,1fr) 54px;gap:8px;align-items:center;background:none;border:0;border-radius:6px;padding:4px 6px;font:13px/1.3 var(--font);color:var(--ink);text-align:left;cursor:pointer}
+.qbars.wide .qbar{grid-template-columns:minmax(150px,240px) minmax(0,1fr) 54px}
+.qbar:hover{background:#f1f5f8}.qbar.on{background:#eaf3fc;outline:1px solid #9fc3ea}
+.qbar .ql{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qbar b{text-align:right;font-variant-numeric:tabular-nums}
+.qbar .qtr{display:flex;height:14px;gap:2px;align-items:stretch}.qbar .qtr i{display:block;height:100%;border-radius:3px;min-width:3px}
+.qsev{display:inline-block;border-radius:6px;padding:2px 7px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.qsev.sN{background:#fde3e1;color:#9b1c1c}.qsev.sE{background:#fdebd9;color:#8a3d00}.qsev.sW{background:#fdf3d2;color:#6b5000}
+.qst{font-weight:700;font-size:12px}.qst.open{color:#9b1c1c}.qst.fixed{color:#1e7a3c}
+.qtbl td{vertical-align:top}.qtbl .sub{font-size:11.5px;color:var(--ink-3);margin-top:2px}
+.qtbl .qerr{min-width:220px;max-width:380px}.qtbl .qfix{min-width:220px;max-width:360px;font-size:12.5px}.qtbl .qfix .k{color:var(--ink-3);font-weight:600}
+.qhtbl{max-height:380px}.qhtbl .qn{color:#9b1c1c;font-weight:700}.wsum tbody tr.sel td{background:#eaf3fc}
+@media (max-width:1000px){.qgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.qtbl .opt,.qhtbl .opt{display:none}.qbar,.qbars.wide .qbar{grid-template-columns:110px minmax(0,1fr) 46px}}
 @media (max-width:1180px){.row-c{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:1100px){.splist{grid-template-columns:minmax(0,1fr)}.tdet{position:static;max-height:none}}
 @media (max-width:700px){.htbl .opt,.dtbl .opt,.wotbl .opt{display:none}.tbars{grid-template-columns:110px minmax(0,1fr) 78px}.fmts.f3{grid-template-columns:minmax(0,1fr)}}
@@ -203,6 +222,7 @@ body:not(.is-admin) .adm{display:none !important}
   <button role="tab" id="t-holes" aria-controls="p-holes" aria-selected="false" data-i18n="tab.holes">Цооногоор</button>
   <button role="tab" id="t-orders" aria-controls="p-orders" aria-selected="false" data-i18n="tab.orders">Захиалгын хуудас</button>
   <button role="tab" id="t-insp" aria-controls="p-insp" aria-selected="false" data-i18n="tab.insp">Дээжийн бүртгэл (ЭТТ хариу)</button>
+  <button role="tab" id="t-qa" aria-controls="p-qa" aria-selected="false" data-i18n="tab.qa">Чанарын хяналт QC/QA</button>
   <button role="tab" id="t-dq" class="adm" aria-controls="p-dq" aria-selected="false" data-i18n="tab.dq">Өгөгдлийн чанар</button>
   <button class="btn fbtn" type="button" id="filterToggle" aria-expanded="false" data-i18n="filters">Шүүлтүүр</button>
 </nav>
@@ -368,7 +388,43 @@ body:not(.is-admin) .adm{display:none !important}
       </div>
     </section>
 
-    <!-- 6. Өгөгдлийн чанар -->
+    <!-- 6. Чанарын хяналт QC/QA -->
+    <section class="panel" id="p-qa" role="tabpanel" aria-labelledby="t-qa">
+      <div class="sierr" id="qaErr" role="alert" hidden></div>
+      <div class="card" id="qaWait" hidden><span data-i18n="qa.wait">QC/QA жагсаалтыг ачаалж байна…</span></div>
+      <div id="qaBody" hidden>
+        <div class="grid kpis" id="qaKpis"></div>
+        <p class="sinote" id="qaSrc"></p>
+        <div class="card mt">
+          <div class="qfrow"><span class="qfl" data-i18n="qa.f.st">Төлөв</span><span class="wotools qch" id="qaSt"></span></div>
+          <div class="qfrow"><span class="qfl" data-i18n="qa.f.kind">Шалгалт</span><span class="wotools qch" id="qaKind"></span></div>
+          <div class="qfrow"><span class="qfl" data-i18n="qa.f.sev">Хүндрэл</span><span class="wotools qch" id="qaSev"></span></div>
+          <div class="qfrow" id="qaAct" hidden></div>
+        </div>
+        <div class="qgrid mt">
+          <div class="card"><div class="hd"><h2><span data-i18n="qa.byTest">Туршилтаар</span> <small data-i18n="qa.barSub">мөр дээр дарвал шүүнэ</small></h2></div><div class="qbars" id="qaByTest"></div></div>
+          <div class="card"><div class="hd"><h2><span data-i18n="qa.byType">Хамгийн их давтагдсан алдаа</span> <small data-i18n="qa.barSub">мөр дээр дарвал шүүнэ</small></h2></div><div class="qbars wide" id="qaByType"></div></div>
+        </div>
+        <div class="card mt">
+          <div class="hd"><h2><span data-i18n="qa.holes">Цооногоор</span> <small data-i18n="qa.holesSub">мөр дээр дарвал тэр цооногийг сонгоно</small></h2></div>
+          <div class="tblwrap qhtbl" id="qaHoles"></div>
+        </div>
+        <div class="card mt">
+          <div class="hd"><h2><span data-i18n="qa.list">Алдааны жагсаалт</span> <small id="qaSub"></small></h2></div>
+          <div class="wotools">
+            <input type="search" id="qaSearch" data-i18n-ph="qa.search" placeholder="Дээж, алдаа, ажилтнаар хайх" aria-label="Хайх">
+            <button type="button" class="wtg" id="qaReset" data-i18n="qa.reset">Шүүлтүүр цэвэрлэх</button>
+            <span class="fill"></span>
+            <button type="button" class="btn" id="qaXlsx"><span aria-hidden="true">⤓</span> <span data-i18n="wo.dlX">Excel</span></button>
+            <button type="button" class="btn" id="qaCsv"><span aria-hidden="true">⤓</span> <span data-i18n="wo.dlC">CSV</span></button>
+          </div>
+          <div class="tblwrap wotbl" id="qaTbl"></div>
+          <p class="hint2" id="qaMore" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Өгөгдлийн чанар -->
     <section class="panel adm" id="p-dq" role="tabpanel" aria-labelledby="t-dq">
       <div class="grid kpis dqk" id="dqKpis"></div>
       <div id="dqList"></div>
@@ -403,9 +459,9 @@ body:not(.is-admin) .adm{display:none !important}
   </div>
 </dialog>
 
-<script src="../shared/tools.js?v=20261206q"></script>
+<script src="../shared/tools.js?v=20261207a"></script>
 <script src="../shared/ett.js?v=20261206n"></script>
-<script src="app.js?v=20261206q"></script>
+<script src="app.js?v=20261207a"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'lab-progress', base: '../' }); LP.boot();</script>
 </body>
