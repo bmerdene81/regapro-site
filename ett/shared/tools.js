@@ -55,7 +55,7 @@ window.ETT_NAV = [
   { id: 'monitor', icon: 'truck', mn: { name: 'Мониторинг ба тээвэр', short: 'Мониторинг тээвэр' }, en: { name: 'Monitoring and transport', short: 'Monitoring' },
     items: ['monitoring', 'transportation', 'water-depth'] },
   { id: 'lab', icon: 'flask', mn: { name: 'Лаборатори', short: 'Лаборатори' }, en: { name: 'Laboratory', short: 'Lab' },
-    items: [{ tool: 'lab-progress', mn: 'Захиалгын хуудас', en: 'Work orders', q: 'tab=orders' }, { tool: 'lab-progress', mn: 'Дээжийн бүртгэл (ЭТТ хариу)', en: 'Sample register (ETT reply)', q: 'tab=insp' }, { soon: true, mn: 'Захиалгын хуудас үүсгэх', en: 'Create a work order' }, { tool: 'lab-progress', mn: 'Гүйцэтгэл', en: 'Progress' }] },
+    items: [{ tool: 'lab-progress', mn: 'Захиалгын хуудас', en: 'Work orders', q: 'tab=orders' }, { tool: 'lab-progress', mn: 'Дээжийн бүртгэл (ЭТТ хариу)', en: 'Sample register (ETT reply)', q: 'tab=insp' }, { tool: 'lab-progress', mn: 'Чанарын хяналт QC/QA', en: 'Quality control QC/QA', q: 'tab=qa' }, { soon: true, mn: 'Захиалгын хуудас үүсгэх', en: 'Create a work order' }, { tool: 'lab-progress', mn: 'Гүйцэтгэл', en: 'Progress' }] },
   { id: 'hse', icon: 'shield', mn: { name: 'ХАБ', short: 'ХАБ' }, en: { name: 'HSE', short: 'HSE' },
     items: ['safety'] },
   { id: 'map3d', icon: 'map', mn: { name: 'Газрын зураг ба 3Д', short: 'Газрын зураг, 3Д' }, en: { name: 'Map and 3D', short: 'Map, 3D' },
@@ -83,6 +83,7 @@ window.ETT_SECTIONS = [
 window.ETT_LAB_ONLY_HOLES = ['WTSBH_26229', 'WTSBH_26238', 'WTSBH_26231'];
 
 window.ETT_NEWS = [
+  { date: '2026-12-07', tool: 'lab-progress', mn: 'Лаборатори: «Чанарын хяналт QC/QA» таб — QC Checker-ийн бүх шалгалтын алдаа нэг дор, нээлттэй/засагдсан, туршилт, цооногоор, «юу хийх» зөвлөмжтэй', en: 'Laboratory: new «Quality control QC/QA» tab — all QC Checker issues in one place, open/fixed, by test and hole, with what to do' },
   { date: '2026-12-03', tool: 'lab-progress', mn: 'Шинэ хэрэгсэл: лабын гүйцэтгэл — ажлын захиалгын шинжилгээ бүрийн гүйцэтгэл, хурд, дуусах огноо, цооног × шинжилгээ', en: 'New tool: lab progress — work-order progress per test, pace and finish date, hole × test' },
   { date: '2026-12-02', tool: 'drilling-map', mn: 'Шинэ хэрэгсэл: өрөмдлөгийн зураг — цооногийн байршил, төлөв, гүний гүйцэтгэл, өдрийн мэдээ, шүүлтүүр, CSV · Excel · PNG · A3 байршлын зураг', en: 'New tool: drilling map — hole locations, status, depth progress, daily reports, filters, CSV · Excel · PNG · A3 location plan' },
   { date: '2026-12-01', tool: 'sample-list', mn: 'Шинэ хэрэгсэл: дээжийн жагсаалт — дээж бүрийн явц (дээжилсэн → илгээсэн → лабд хүрсэн → туршсан), лабын үзлэг, 9 төрлийн туршилтын үр дүн, цооног × туршилтын хүснэгт, цооногийн тайлан (PDF), PDF · Word · Excel · CSV тайлан', en: 'New tool: sample list — progress of every sample (sampled → dispatched → at lab → tested), lab inspection, results of 9 test types, hole × test matrix, hole report (PDF), PDF · Word · Excel · CSV reports' },
