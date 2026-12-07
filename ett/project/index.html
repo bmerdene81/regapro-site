@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Төслийн тойм · RegaPro</title>
+<link rel="icon" href="../../images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/ett.css?v=20261207d">
+<link rel="stylesheet" href="../shared/tool.css?v=20261128b">
+<style>
+.wrap1{max-width:1480px;margin:0 auto;padding:16px 20px 32px}
+.draft{display:flex;align-items:center;gap:8px;background:#fff8e1;border:1px solid #f3d27a;color:#6b4a00;border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:14px}
+.draft b{font-weight:700}
+.row-p{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:14px}
+.mt{margin-top:14px}
+/* Төслийн товч */
+.pj h2.big{font:700 22px/1.25 var(--font-head);margin:0 0 4px;color:var(--navy-800)}
+.pj .lead{color:var(--ink-2);font-size:14px;line-height:1.55;margin:6px 0 12px;max-width:72ch}
+.kv{display:grid;grid-template-columns:150px minmax(0,1fr);gap:7px 14px;font-size:13.5px;margin:0}
+.kv dt{color:var(--ink-3);font-weight:600}.kv dd{margin:0;color:var(--ink)}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px 2px 8px;white-space:nowrap}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st.ok{background:#e7f4ea;color:#1e5e2c}.st.go{background:#e6f0fb;color:#1b4f8a}.st.risk{background:#fff4e5;color:#8a5200}.st.late{background:#fdecea;color:#8c1d18}.st.na{background:#eef1f4;color:#5b6670}
+/* KPI */
+#kpis{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.kpi .val{font-size:30px}
+.pbar{height:7px;border-radius:99px;background:#e8edf1;overflow:hidden;margin-top:8px}
+.pbar i{display:block;height:100%;border-radius:99px;background:var(--green-700)}
+.kpi .dl{margin-top:6px}
+/* Ажлын хэсгүүд */
+.ws td{vertical-align:middle}
+.ws .n{color:var(--ink-3);font-weight:700;width:26px}
+.ws .nm b{display:block;font-weight:600}.ws .nm span{display:block;color:var(--ink-2);font-size:12.5px;margin-top:2px}
+.ws .pr{min-width:170px}
+.ws .pr .pbar{margin-top:4px}
+.ws .pr small{font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.tl{display:flex;flex-wrap:wrap;gap:4px}
+.tl a{font-size:12px;font-weight:600;text-decoration:none;background:#eef4f8;color:#21455c;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.tl a:hover{background:#dce9f2}
+.tests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tst{border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.tst b{display:block;font-size:13px}.tst span{font-size:12px;color:var(--ink-2)}
+.tst .pbar{height:5px;margin-top:6px}
+.ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.6}
+.ul li::marker{color:var(--green-700)}
+/* Гант */
+.gwrap{overflow-x:auto}
+#gantt svg{display:block}
+.glg{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink)}
+.glg span{display:inline-flex;align-items:center;gap:6px}
+.glg i{width:22px;height:10px;border-radius:3px;display:inline-block}
+.glg i.pl{background:#e3eaf0;border:1px solid #b9c7d3}.glg i.ac{background:var(--green-700)}.glg i.fc{background:repeating-linear-gradient(45deg,#7fbf86 0 4px,#b9dfbe 4px 8px)}
+.glg i.ms{width:11px;height:11px;transform:rotate(45deg);border-radius:2px;background:var(--navy-700)}
+.glg i.td{width:2px;height:14px;background:#d93025;border-radius:0}
+/* Баг */
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pc{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.av{width:42px;height:42px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font:700 14px/1 var(--font);color:#fff}
+.pc b{display:block;font-size:14px}.pc .rl{font-size:12.5px;color:var(--ink-2)}.pc .org{font-size:12px;color:var(--ink-3);margin-top:4px}
+.pc .ct{font-size:12.5px;margin-top:6px;color:var(--navy-600)}
+.grp{font:700 12px/1.3 var(--font);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);margin:4px 0 8px}
+/* Баримт */
+.docs td .ic{display:inline-flex;width:30px;height:30px;border-radius:7px;align-items:center;justify-content:center;font:700 10px/1 var(--font);color:#fff;margin-right:10px;vertical-align:middle}
+.docs td.nm{white-space:nowrap}
+@media (max-width:1100px){.row-p{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){#kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi .val{font-size:24px}.tests{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap1{padding:12px}.kv{grid-template-columns:minmax(0,1fr)}.kv dt{margin-top:4px}.ws .hide-s{display:none}.pj h2.big{font-size:19px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../" aria-label="ЭТТ хэрэгслийн төв · RegaPro"><img class="logo-w" src="../../images/logo-horizontal-white.png" alt="RegaPro" width="150" height="30"><img class="logo-d" src="../../images/logo-horizontal.png" alt="" width="150" height="30"></a>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="ttl">
+    <h1><a class="ett-crumb" href="../" data-i18n="crumb">ЭТТ Геотехникийн судалгаа</a><span class="ett-crumb-sep" aria-hidden="true">›</span><span data-i18n="title">Төслийн тойм</span></h1>
+    <div class="sub" id="asof"></div>
+  </div>
+  <div class="acts">
+    <button class="tbtn dl" id="printBtn" type="button"><span aria-hidden="true">⤓</span> <span data-i18n="print">PDF / Хэвлэх</span></button>
+    <div class="lang" role="group" aria-label="Хэл / Language">
+      <button type="button" data-lang="mn" aria-pressed="true">MN</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+<nav class="tabs" role="tablist" aria-label="Хэсгүүд">
+  <button role="tab" id="t-scope" aria-controls="p-scope" aria-selected="true" data-i18n="tab.scope">Ажлын цар хүрээ</button>
+  <button role="tab" id="t-schedule" aria-controls="p-schedule" aria-selected="false" data-i18n="tab.schedule">Хуваарь</button>
+  <button role="tab" id="t-team" class="optB" aria-controls="p-team" aria-selected="false" data-i18n="tab.team">Баг, холбоо барих</button>
+  <button role="tab" id="t-docs" class="optB" aria-controls="p-docs" aria-selected="false" data-i18n="tab.docs">Баримт бичиг</button>
+</nav>
+
+<div class="wrap1">
+  <div class="draft" role="note"><span aria-hidden="true">✎</span><span data-i18n="draft">Загвар: нэр, тоо, огноо бүгд жишээ. Бодит агуулгаар солино.</span></div>
+
+  <!-- 1. Ажлын цар хүрээ -->
+  <section class="panel on" id="p-scope" role="tabpanel" aria-labelledby="t-scope">
+    <div class="row-p">
+      <div class="card pj" id="pjCard"></div>
+      <div class="card"><div class="hd"><h2 data-i18n="c.next">Гол үе шат</h2><a href="?tab=schedule" class="linkbtn" data-goto="schedule" data-i18n="c.allSched">Бүтэн хуваарь →</a></div><div id="msMini"></div></div>
+    </div>
+    <div class="grid kpis mt" id="kpis"></div>
+    <div class="card mt">
+      <div class="hd"><h2><span data-i18n="c.ws">Ажлын хэсгүүд</span> <small data-i18n="c.wsSub">төлөвлөгөө ба гүйцэтгэл</small></h2></div>
+      <div class="tblwrap" style="max-height:none" id="wsTbl"></div>
+    </div>
+    <div class="row-p mt">
+      <div class="card"><div class="hd"><h2><span data-i18n="c.tests">Лабораторийн туршилт</span> <small data-i18n="c.testsSub">захиалсан ба хийгдсэн</small></h2></div><div class="tests" id="tests"></div></div>
+      <div class="card"><div class="hd"><h2 data-i18n="c.excl">Хамрахгүй зүйл, таамаглал</h2></div><ul class="ul" id="excl"></ul></div>
+    </div>
+  </section>
+
+  <!-- 2. Хуваарь -->
+  <section class="panel" id="p-schedule" role="tabpanel" aria-labelledby="t-schedule">
+    <div class="card">
+      <div class="hd"><h2><span data-i18n="c.gantt">Төслийн хуваарь</span> <small id="ganttSub"></small></h2><div class="glg" id="glg"></div></div>
+      <div class="gwrap"><div id="gantt"></div></div>
+    </div>
+    <div class="card mt">
+      <div class="hd"><h2 data-i18n="c.ms">Гол үе шат</h2></div>
+      <div class="tblwrap" style="max-height:none" id="msTbl"></div>
+    </div>
+  </section>
+
+  <!-- 3. Баг -->
+  <section class="panel" id="p-team" role="tabpanel" aria-labelledby="t-team">
+    <div class="card" id="teamBox"></div>
+  </section>
+
+  <!-- 4. Баримт бичиг -->
+  <section class="panel" id="p-docs" role="tabpanel" aria-labelledby="t-docs">
+    <div class="card"><div class="hd"><h2 data-i18n="c.docs">Баримт бичиг ба тайлан</h2></div><div class="tblwrap" style="max-height:none" id="docTbl"></div></div>
+  </section>
+</div>
+
+<script src="../shared/tools.js?v=20261207d"></script>
+<script src="../shared/ett.js?v=20261207d"></script>
+<script src="app.js?v=20261206p"></script>
+<script>if (window.ETT) ETT.mountNav({ active: 'project', base: '../' }); PRJ.boot();</script>
+</body>
+</html>
