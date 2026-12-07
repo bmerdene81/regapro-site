@@ -6,8 +6,8 @@
    ===================================================================== */
 window.ETT_TOOLS = [
   { id: 'work-orders', section: 'pulse', path: 'work-orders/', status: 'ready', icon: 'order', legacy: 'Work orders',
-    mn: { name: 'Захиалгын хуудас', short: 'Захиалгын хуудас', desc: 'Лабын ажлын захиалга: одоо байгаа захиалга, шинээр үүсгэх, хянах, батлах, лабд илгээх.', tabs: ['Одоо байгаа захиалга', 'Захиалга үүсгэх'] },
-    en: { name: 'Work orders', short: 'Work orders', desc: 'Lab work orders: existing orders, create, review, approve and send to the lab.', tabs: ['Existing work orders', 'Create work order'] } },
+    mn: { name: 'Захиалгын хуудас', short: 'Захиалгын хуудас', desc: 'Лабын шинжилгээний захиалга: өмнөх захиалгыг шалгуураар харьцуулах, дээжийн зурагтай лог, дүрмээр шинэ захиалга бэлдэх, Excel (лабын загвар).', tabs: ['Өмнөх захиалга', 'Захиалга бэлдэх', 'Дүрэм ба зарчим'] },
+    en: { name: 'Work orders', short: 'Work orders', desc: 'Lab test orders: past orders against the criteria, sample log with photos, rule-based new order, Excel in the lab template.', tabs: ['Past orders', 'Prepare order', 'Rules & principles'] } },
   { id: 'project', section: 'pulse', path: 'project/', status: 'ready', icon: 'proj', legacy: 'Project overview',
     mn: { name: 'Төслийн тойм', short: 'Төсөл', desc: 'Ажлын цар хүрээний товч, төлөвлөгөө ба гүйцэтгэл, төслийн хуваарь (Гант), гол үе шат, баг, баримт бичиг.', tabs: ['Ажлын цар хүрээ', 'Хуваарь', 'Баг, холбоо барих', 'Баримт бичиг'] },
     en: { name: 'Project overview', short: 'Project', desc: 'Scope of work summary, planned vs actual, project schedule (Gantt), milestones, team and documents.', tabs: ['Scope of work', 'Schedule', 'Team & contacts', 'Documents'] } },
@@ -139,6 +139,7 @@ window.ETT_TABS = {
   'transportation': [['overview', 'Тойм', 'Overview'], ['trips', 'Тээвэрлэлт', 'Shipments'], ['holes', 'Цооног ба дээж', 'Holes & samples'], ['dq', 'Өгөгдлийн чанар', 'Data quality', 1]],
   'water-depth': [['overview', 'Тойм', 'Overview'], ['holes', 'Цооног', 'Holes'], ['sessions', 'Хэмжилтүүд', 'Measurements'], ['dq', 'Өгөгдлийн чанар', 'Data quality', 1]],
   'drilling-map': [['sum', 'Тойм', 'Overview'], ['flt', 'Шүүлтүүр', 'Filters'], ['holes', 'Цооног', 'Holes'], ['map', 'Газар', 'Map']],
-  '3d': [['map', 'Газар', 'Map'], ['holes', 'Цооног', 'Holes'], ['geo', 'Геологи', 'Geology'], ['sec', 'Зүсэлт', 'Sections']]
+  '3d': [['map', 'Газар', 'Map'], ['holes', 'Цооног', 'Holes'], ['geo', 'Геологи', 'Geology'], ['sec', 'Зүсэлт', 'Sections']],
+  'work-orders': [['past', 'Өмнөх захиалга', 'Past orders'], ['make', 'Захиалга бэлдэх', 'Prepare order'], ['rules', 'Дүрэм ба зарчим', 'Rules & principles']]
 };
 window.ETT_TAB_QUERY = ['drilling-map', '3d'];
