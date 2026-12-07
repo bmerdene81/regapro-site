@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Дээжлэлтийн төлөвлөгөө · RegaPro</title>
+<link rel="icon" href="../../images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/ett.css?v=20261206n">
+<link rel="stylesheet" href="../shared/tool.css?v=20261128b">
+<style>
+[hidden]{display:none!important}
+#kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.kpi .sub2{font-size:12.5px;color:var(--ink-2)}
+.kpi.hero{background:linear-gradient(135deg,#eef8ef,#fff 70%);border:1px solid #cfe6d2}
+.kpi.plt .val{color:#7b2fbe}.kpi.ty .val{color:#1f5fbf}
+.kpi.good .val{color:#1e5e2c}.kpi.warn .val{color:#b26a00}
+/* Зүүн самбар — нарийн, жижиг */
+@media (min-width:1101px){.layout{grid-template-columns:200px minmax(0,1fr);gap:12px}}
+.filters{padding:10px 10px 12px;font-size:12px}
+.filters h3{font-size:10.5px}
+.filters .fsec{padding:8px 0}
+.filters .hint{font-size:10.5px}
+/* Файл оруулах */
+.drop{border:2px dashed #b9c6d0;border-radius:10px;background:#f8fafb;padding:8px 8px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:#2e8b33;background:#eef8ef}
+.drop b{display:block;font-size:12px;line-height:1.3;color:var(--ink)}.drop span{display:block;font-size:10.5px;color:var(--ink-3);margin-top:2px}
+.drop svg{width:18px;height:18px;color:#2e8b33;margin-bottom:2px}
+.fileinfo{font-size:12.5px;color:var(--ink-2);margin-top:8px;word-break:break-all}.fileinfo b{color:var(--ink)}
+.minis{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.mini{font:inherit;font-size:11.5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;cursor:pointer;color:var(--ink)}
+.mini:hover{border-color:#7fb3d5}
+/* Дүрэм */
+.pre{display:flex;flex-direction:column;gap:6px}
+.pre label{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:7px 9px;cursor:pointer;font-size:13px;background:#fff}
+.pre label:has(input:checked){border-color:#2e8b33;background:#f1f9f2}
+.pre label b{display:block;font-size:13px}.pre label small{display:block;color:var(--ink-3);font-size:11.5px;line-height:1.35;margin-top:1px}
+.pre input{margin-top:3px}
+.pre .one{border:1px solid #2e8b33;background:#f1f9f2;border-radius:8px;padding:5px 7px}.pre .one small{display:block;color:var(--ink-3);font-size:10.5px;line-height:1.35}
+.ztbl{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:2px}
+.ztbl th{font-weight:600;color:var(--ink-3);font-size:10px;text-align:center;padding:2px 2px 4px;line-height:1.2}
+.ztbl th:first-child{text-align:left}
+.ztbl td{padding:1px}
+.ztbl td:first-child{font-weight:700;white-space:nowrap}
+.ztbl td:first-child i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.ztbl input{width:100%;min-width:0;box-sizing:border-box;border:1px solid #cfd8e0;border-radius:5px;padding:2px 3px;font:inherit;font-size:11.5px;text-align:right;background:#fff}
+.ztbl input:disabled{background:#f2f4f6;color:#9aa4ad;border-color:#e3e7eb}
+.ztbl input.chg{border-color:#f2a600;background:#fff8e6}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:4px 6px;align-items:center;font-size:11.5px;margin-top:6px}
+.opts input[type=number]{width:100%;box-sizing:border-box;border:1px solid #cfd8e0;border-radius:5px;padding:2px 3px;font:inherit;font-size:11.5px;text-align:right}
+.opts .ck{grid-column:1/-1;display:flex;gap:7px;align-items:center}
+.opts .wide{grid-column:1/-1}.opts span.wide{margin-top:4px}
+.opts input[type=text]{font-size:11.5px;padding:3px 5px}
+.hint{font-size:11.5px;color:var(--ink-3);line-height:1.4;margin-top:6px}
+/* Цооног */
+.hchips{display:flex;flex-wrap:wrap;gap:6px}
+.hchip{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.hchip small{color:var(--ink-3);font-size:11.5px}
+.hchip[aria-pressed=true]{background:#0c2839;color:#fff;border-color:#0c2839}.hchip[aria-pressed=true] small{color:#c9d6df}
+.seams{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sm{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:12.5px;background:#fff;cursor:pointer;user-select:none}
+.sm b{font-size:12.5px}.sm small{color:var(--ink-3)}
+.sm.off{opacity:.62;background:#f6f7f9}
+.sm .sw{width:9px;height:9px;border-radius:2px;background:#f2a600}
+.sm.auto b::after{content:" *";color:#b26a00}
+/* Лог */
+.logbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:12.5px;border:0;background:#fff;padding:4px 10px;cursor:pointer;color:var(--ink)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:#0c2839;color:#fff}
+.logwrap{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:14px;align-items:start;margin-top:10px}
+.logbox{overflow:auto;max-height:max(620px,calc(100vh - 230px));border:1px solid var(--line);border-radius:10px;background:#fff}
+.logbox svg{display:block}
+.logbox .hd2{position:sticky;top:0;z-index:2;background:#fff}
+.lint{cursor:pointer}.lint:hover rect.box{fill:#fffbe6}
+.lint.sel rect.box{fill:#fff3c4}
+#ivTbl{max-height:max(620px,calc(100vh - 230px))}
+.ivt td.n,.ivt th.n{text-align:right;font-variant-numeric:tabular-nums}
+.ivt td.z{font-weight:700;white-space:nowrap}
+.ivt td.z i{display:inline-block;width:4px;height:14px;border-radius:2px;margin-right:6px;vertical-align:-2px}
+.ivt tbody tr{cursor:pointer}
+.ivt tbody tr.sel td{background:#fff3c4!important}
+.ivt input.nin{width:46px;border:1px solid transparent;border-radius:5px;padding:1px 4px;font:inherit;font-size:13px;text-align:right;background:transparent;color:#1f5fbf;font-weight:700}
+.ivt input.nin:hover,.ivt input.nin:focus{border-color:#9fc3e6;background:#fff}
+.ivt input.nin.ovr{background:#fff3c4;border-color:#f2a600}
+.ivt td.plt{color:#7b2fbe;font-weight:700}
+.ivt td.mix{color:var(--ink-3);font-size:12px}
+.ivt tfoot td{font-weight:700;background:#f3f6f8}
+.warnbox{border:1px solid #f3d9a8;background:#fff8e6;border-radius:10px;padding:9px 12px;font-size:12.5px;color:#6b4a00;margin-top:12px}
+.warnbox ul{margin:4px 0 0;padding-left:18px}
+.empty2{padding:46px 20px;text-align:center}
+.empty2 h2{margin:6px 0 6px;font:700 20px/1.3 var(--font);color:var(--ink)}
+.empty2 p{margin:0 auto;max-width:640px;color:var(--ink-2);font-size:14px;line-height:1.55}
+.empty2 .cols{display:inline-grid;grid-template-columns:repeat(6,auto);gap:0;margin:16px auto 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:12.5px}
+.empty2 .cols span{padding:6px 10px;background:#f3f6f8;font-weight:700;border-right:1px solid var(--line)}
+.empty2 .cols span:last-child{border-right:0}
+.empty2 .cols em{padding:5px 10px;font-style:normal;color:var(--ink-2);border-right:1px solid var(--line);border-top:1px solid var(--line)}
+.empty2 .cols em:nth-child(6n+12){border-right:0}
+.empty2 .acts2{display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.zleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--ink-2);margin-top:8px}
+.zleg span{display:inline-flex;align-items:center;gap:5px}.zleg i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.filters .zsec{padding:10px 0;border-top:1px solid var(--line)}
+.rbtn{margin-top:8px}
+.ivt{font-size:12.5px}
+.ivt th{font-size:10.5px;white-space:normal;line-height:1.2;vertical-align:bottom}
+.ivt td{padding:4px 6px;vertical-align:middle}
+.ivt input.nin{height:22px;padding:0 4px}
+@media (max-width:1760px){.ivt .opt{display:none}}
+.ivt.plist .opt{display:table-cell}@media (max-width:900px){.ivt.plist .opt{display:none}}
+.ivt td small{display:block;font-size:11px;color:var(--ink-3);font-weight:400}
+.ivt td.dep{white-space:nowrap}
+.ztbl{table-layout:fixed}
+.ztbl{table-layout:fixed}.ztbl col.c0{width:28%}.ztbl col.c1,.ztbl col.c2{width:19%}.ztbl col.c3,.ztbl col.c4{width:17%}
+.ztbl td:first-child{font-size:11px;overflow:hidden;text-overflow:clip}.ztbl td:first-child i{width:8px;height:8px;margin-right:3px}
+.ztbl input[type=number],.opts input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.ztbl input::-webkit-inner-spin-button,.ztbl input::-webkit-outer-spin-button,.opts input::-webkit-inner-spin-button,.opts input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.ztbl input{padding:3px 3px}
+.plist td.dt{color:var(--muted,#5b6b78);font-size:12px;white-space:nowrap}.pdfonly{margin-top:8px}
+.plist tbody tr{cursor:pointer}.plist tbody tr.sel td{background:#e8f2e8!important}.plist td.z{font-weight:700}
+#pastList{max-height:340px}#pastList:focus{outline:none}#pastList:focus-visible{outline:2px solid #2e8b33;outline-offset:2px}
+#pCmp{overflow-x:auto}
+/* Төлөвлөгөөнүүд: өргөн дэлгэцэнд хоёр цонх — зүүн талд жагсаалт, баруун талд лог */
+@media (min-width:1280px){
+  .psplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+  .psplit>.card{position:sticky;top:58px;height:calc(100vh - 74px);min-height:560px;display:flex;flex-direction:column;box-sizing:border-box;margin-top:0}
+  .psplit>.card>*{flex:none}
+  .psplit #pastList{flex:1 1 auto;min-height:0;max-height:none}
+  .psplit #pastDet .logwrap{flex:1 1 auto;min-height:0;margin-top:8px}
+  .psplit #pastLog,.psplit #pastTbl{max-height:none;height:100%;box-sizing:border-box}
+  .plistcard,#pastDet{container-type:inline-size}
+  @container (max-width:1120px){#pastDet .logwrap{grid-template-columns:minmax(0,1fr)}#pastTbl{display:none}}
+  @container (max-width:860px){.ivt.plist .opt{display:none}}
+  @container (max-width:760px){.cmpt th,.cmpt td{padding:3px 3px}.cmpt{font-size:11.5px}.cmpt th{font-size:10.5px}}
+  /* баруун тал: толгой, харьцуулалт жижиг — лог илүү өндөр */
+  #pastDet{padding-top:10px;padding-bottom:10px}
+  #pastDet .hd{margin-bottom:4px;align-items:center;gap:6px}
+  #pastDet .hd h2{font-size:15px;margin:0}
+  #pastDet .logbar{gap:4px}
+  #pastDet .btn{min-height:28px;padding:3px 10px;font-size:12px}
+  #pastDet .seg button{padding:3px 8px;font-size:12px}
+  #pZleg{display:none}
+}
+#pastTbl{max-height:max(620px,calc(100vh - 230px))}
+.cmpt{margin:2px 0 6px;width:100%;font-size:12px}.cmpt th,.cmpt td{padding:3px 6px;white-space:nowrap}.cmpt th{font-size:11px;color:var(--ink-2)}.cmpt th i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px}
+.cmpt td.b{font-weight:700}.cmpt tr.gen td{color:#1e5e2c;background:#f1f9f2}
+/* Дүрмийн таб */
+.rules{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
+.rules h3{margin:0 0 6px;font:700 15px/1.3 var(--font)}
+.rules p,.rules li{font-size:13.5px;line-height:1.55;color:var(--ink)}
+.rules ol,.rules ul{padding-left:20px;margin:6px 0}
+.ctbl{width:100%;border-collapse:collapse;font-size:13px}
+.ctbl th,.ctbl td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+.ctbl td.n,.ctbl th.n{text-align:right}
+.ctbl td.ok{color:#1e5e2c;font-weight:700}
+#tip{position:fixed;z-index:50;pointer-events:none;background:#fff;border:1px solid #d5dde3;border-radius:8px;box-shadow:0 6px 18px rgba(12,40,57,.15);padding:7px 10px;font-size:12.5px;display:none;max-width:280px}
+#tip b{display:block;margin-bottom:3px}#tip div{display:flex;justify-content:space-between;gap:12px}#tip div span{color:var(--ink-3)}
+@media (max-width:1280px){.logwrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1100px){.rules{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.ivt .opt{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../" aria-label="ЭТТ хэрэгслийн төв · RegaPro"><img class="logo-w" src="../../images/logo-horizontal-white.png" alt="RegaPro" width="150" height="30"><img class="logo-d" src="../../images/logo-horizontal.png" alt="" width="150" height="30"></a>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="ttl">
+    <h1><a class="ett-crumb" href="../" data-i18n="crumb">ЭТТ Геотехникийн судалгаа</a><span class="ett-crumb-sep" aria-hidden="true">›</span><span data-i18n="title">Дээжлэлтийн төлөвлөгөө</span></h1>
+    <div class="sub" id="asof" data-i18n="sub">Логоос бүс, ТҮ дээж, PLT-ийн төлөвлөгөө гаргана</div>
+  </div>
+  <div class="acts">
+    <button class="tbtn dl" id="xlsBtnTop" type="button" disabled><span aria-hidden="true">⤓</span> <span data-i18n="exp.xlsx">Excel татах</span></button>
+    <button class="tbtn" id="pdfBtnTop" type="button" disabled><span aria-hidden="true">⤓</span> <span data-i18n="exp.pdf">PDF татах</span></button>
+    <div class="lang" role="group" aria-label="Хэл / Language">
+      <button type="button" data-lang="mn" aria-pressed="true">MN</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Хэсгүүд">
+  <button role="tab" id="t-past" aria-controls="p-past" aria-selected="true" data-i18n="tab.past">Төлөвлөгөөнүүд</button>
+  <button role="tab" id="t-gen" aria-controls="p-gen" aria-selected="false" data-i18n="tab.gen">Төлөвлөгөө гаргах</button>
+  <button role="tab" id="t-rules" aria-controls="p-rules" aria-selected="false" data-i18n="tab.rules">Ерөнхий заавар</button>
+  <button class="btn fbtn" type="button" id="filterToggle" aria-expanded="false" data-i18n="settings">Тохиргоо</button>
+</nav>
+
+<div class="layout">
+  <aside class="filters" id="filters" aria-label="Тохиргоо">
+    <div class="fsec">
+      <h3 data-i18n="f.file">1. Логийн файл</h3>
+      <div class="drop" id="drop" role="button" tabindex="0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+        <b data-i18n="drop.b">Excel эсвэл CSV файл чирж оруулах</b>
+        <span data-i18n="drop.s">эсвэл энд дарж сонгох</span>
+        </div>
+      <input type="file" id="file" accept=".xlsx,.xlsm,.csv,.txt" hidden>
+      <div class="fileinfo" id="fileinfo"></div>
+      <div class="minis">
+        <button class="mini" type="button" id="tplBtn" data-i18n="tpl">Загвар файл</button>
+        <button class="mini" type="button" id="demoBtn" data-i18n="demo">Жишээгээр турших</button>
+      </div>
+    </div>
+    <div class="fsec">
+      <h3 data-i18n="f.rule">2. Ерөнхий заавар</h3>
+      <div class="pre" id="presets"></div>
+    </div>
+    <div class="zsec">
+      <h3 data-i18n="f.zones">3. Бүс тус бүрд</h3>
+      <table class="ztbl" id="ztbl"></table>
+      <div class="opts" id="opts"></div>
+      <div class="hint" data-i18n="f.hint">Дээж = интервалын зузаан ÷ «1 дээж / м», дээш бүхэлчилнэ (доод, дээд хязгаартай). PLT = дээж × 2.</div>
+      <div class="rbtn"><button class="linkbtn" id="resetBtn" type="button" data-i18n="reset">Анхдагч руу буцаах</button></div>
+    </div>
+    <div class="fsec fbtns">
+      <button class="btn primary" id="xlsBtn" type="button" disabled><span aria-hidden="true">⤓</span> <span data-i18n="exp.xlsx">Excel татах</span></button>
+      <button class="btn" id="pdfBtn" type="button" disabled><span aria-hidden="true">⤓</span> <span data-i18n="exp.pdf">PDF татах</span></button>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div id="errbox" role="alert"></div>
+
+    <section class="panel" id="p-gen" role="tabpanel" aria-labelledby="t-gen">
+      <div class="card empty2" id="empty">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#2e8b33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M7 7h10M7 12h10M7 17h10"/></svg>
+        <h2 data-i18n="e.h">Цооногийн логоос дээжлэлтийн төлөвлөгөө</h2>
+        <p data-i18n="e.p">Логийн Excel файлаа оруулахад давхарга бүрийн дээвэр, улны бүс (MR, IR, IF, MF), завсрын (IB) ба дээд хучаас (OB) бүсийг тогтоож, бүс тус бүрд авах ТҮ дээж, PLT туршилтын тоог тооцно. Үр дүнг логоор харуулж, Excel, PDF болгон татна.</p>
+        <div class="cols" aria-hidden="true"><span>Hole ID</span><span>From</span><span>To</span><span>Thickness</span><span>Lithology</span><span>Seam</span><em>DEMO_01</em><em>120.40</em><em>125.55</em><em>5.15</em><em>CO</em><em>S1</em></div>
+        <div class="acts2"><button class="btn primary" type="button" id="pickBtn" data-i18n="e.pick">Файл сонгох</button><button class="btn" type="button" id="demoBtn2" data-i18n="demo">Жишээгээр турших</button><button class="btn" type="button" id="tplBtn2" data-i18n="tpl">Загвар файл</button></div>
+      </div>
+
+      <div id="res" hidden>
+        <div class="grid kpis" id="kpis"></div>
+        <div class="card mt">
+          <div class="hd"><h2><span data-i18n="c.holes">Цооног</span> <small id="holeSub"></small></h2></div>
+          <div class="hchips" id="hchips"></div>
+          <div class="seams" id="seams"></div>
+          <div class="hint" data-i18n="c.seamHint">Давхарга дээр дарж бүсчлэх / бүсчлэхгүйг сонгоно. * — SEAM баганагүй тул нүүрсний (CO) давхаргаас автоматаар тодорхойлсон.</div>
+          <div id="warn"></div>
+        </div>
+        <div class="card mt">
+          <div class="hd">
+            <h2><span id="logH"></span> <small id="logSub"></small></h2>
+            <div class="logbar">
+              <div class="seg" id="scaleSeg"></div>
+              <div class="seg"><button type="button" id="zOut" aria-label="−">−</button><button type="button" id="zIn" aria-label="+">+</button></div>
+            </div>
+          </div>
+          <div class="zleg" id="zleg"></div>
+          <div class="logwrap">
+            <div class="logbox" id="logbox"></div>
+            <div class="tblwrap rwrap" id="ivTbl"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel on" id="p-past" role="tabpanel" aria-labelledby="t-past">
+      <div class="psplit">
+      <div class="card plistcard">
+        <div class="hd">
+          <h2><span data-i18n="p.h">Төлөвлөгөөнүүд</span> <small id="pStatus"></small></h2>
+          <div class="logbar"><button class="btn" type="button" id="pEtt" hidden data-i18n="p.ett">ETT-ээс ачаалах</button><button class="btn" type="button" id="pFile" data-i18n="p.file">Файл нээх</button><input type="file" id="pastFile" accept=".xlsx,.xlsm" hidden></div>
+        </div>
+        <div class="warnbox" id="pErr" hidden></div>
+        <div class="hint" data-i18n="p.hint">ETT_log_data.xlsx (PLAN, ZONE, LITH) эсвэл төлөвлөгөөний Excel.</div>
+        <div class="tblwrap rwrap mt" id="pastList" tabindex="0"></div>
+        <div class="hint pdfonly" id="pNote" hidden></div>
+        <div class="hint" data-i18n="p.listHint"></div>
+      </div>
+      <div class="card mt" id="pastDet" hidden>
+        <div class="hd">
+          <h2><span id="pLogH"></span> <small id="pLogSub"></small></h2>
+          <div class="logbar">
+            <button class="btn primary" type="button" id="pUse" data-i18n="p.use">Энэ логоор төлөвлөгөө гаргах →</button>
+            <div class="seg" id="pScaleSeg"></div>
+            <div class="seg"><button type="button" id="pzOut" aria-label="−">−</button><button type="button" id="pzIn" aria-label="+">+</button></div>
+          </div>
+        </div>
+        <div id="pCmp"></div>
+        <div class="zleg" id="pZleg"></div>
+        <div class="logwrap">
+          <div class="logbox" id="pastLog"></div>
+          <div class="tblwrap rwrap" id="pastTbl"></div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="panel" id="p-rules" role="tabpanel" aria-labelledby="t-rules">
+      <div class="rules" id="rulesBox"></div>
+    </section>
+  </main>
+</div>
+
+<div id="tip" role="tooltip"></div>
+
+<script src="../shared/tools.js?v=20261207c"></script>
+<script src="../shared/ett.js?v=20261206n"></script>
+<script src="engine.js?v=20261207a"></script>
+<script src="app.js?v=20261207c"></script>
+<script>if (window.ETT) ETT.mountNav({ active: 'sampling-plan', base: '../' }); SP.boot();</script>
+</body>
+</html>
