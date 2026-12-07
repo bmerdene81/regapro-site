@@ -5,6 +5,12 @@
    section: 'pulse' (GeoPulse) · 'log' (GeoLog) · 'strata' (GeoStrata)
    ===================================================================== */
 window.ETT_TOOLS = [
+  { id: 'work-orders', section: 'pulse', path: 'work-orders/', status: 'ready', icon: 'order', legacy: 'Work orders',
+    mn: { name: 'Захиалгын хуудас', short: 'Захиалгын хуудас', desc: 'Лабын ажлын захиалга: одоо байгаа захиалга, шинээр үүсгэх, хянах, батлах, лабд илгээх.', tabs: ['Одоо байгаа захиалга', 'Захиалга үүсгэх'] },
+    en: { name: 'Work orders', short: 'Work orders', desc: 'Lab work orders: existing orders, create, review, approve and send to the lab.', tabs: ['Existing work orders', 'Create work order'] } },
+  { id: 'project', section: 'pulse', path: 'project/', status: 'ready', icon: 'proj', legacy: 'Project overview',
+    mn: { name: 'Төслийн тойм', short: 'Төсөл', desc: 'Ажлын цар хүрээний товч, төлөвлөгөө ба гүйцэтгэл, төслийн хуваарь (Гант), гол үе шат, баг, баримт бичиг.', tabs: ['Ажлын цар хүрээ', 'Хуваарь', 'Баг, холбоо барих', 'Баримт бичиг'] },
+    en: { name: 'Project overview', short: 'Project', desc: 'Scope of work summary, planned vs actual, project schedule (Gantt), milestones, team and documents.', tabs: ['Scope of work', 'Schedule', 'Team & contacts', 'Documents'] } },
   { id: 'dailyreport', section: 'pulse', path: 'dailyreport/', status: 'ready', icon: 'chart', legacy: 'Daily Report',
     mn: { name: 'Өдөр тутмын тайлан', short: 'Өдөр тутмын', desc: 'Өрөмдсөн метр, дээж, ээлжийн бүтээмж, өгөгдлийн чанар. PDF · Word · Excel тайлан татах.', tabs: ['Өдрийн тойм', 'Цооногийн явц', 'Бүтээмж', 'Өгөгдлийн чанар'] },
     en: { name: 'Daily report', short: 'Daily', desc: 'Metres drilled, samples, shift productivity, data quality. PDF · Word · Excel export.', tabs: ['Daily overview', 'Hole progress', 'Productivity', 'Data quality'] } },
@@ -47,22 +53,37 @@ window.ETT_TOOLS = [
 ];
 
 /* Бүтээгдэхүүний хэсгүүд. tools — харагдах дараалал. Тоог хуудас өөрөө тоолно. */
-/* Зүүн цэсний бүлгүүд (2026-12-06). items: хэрэгслийн id, эсвэл
+/* Зүүн цэс (2026-12-06, шинэчилсэн): бүлэг бүр НЭГ товч (дэлгэдэг дэд цэсгүй), өөрийн өнгөтэй (color).
+   Товч нь бүлгийн эхний хэрэгслийг нээнэ. Бүлэг 2+ хэрэгсэлтэй бол хуудасны таб мөрөнд бүлгийн
+   бүх хэрэгслийн табууд хажуу хажуудаа (хэрэгсэл бүр гарчигтай) харагдана — ETT_TABS-аас.
+   1 хэрэгсэлтэй бүлэг: өөрийн таб мөр хэвээр (гарчиггүй); hide = нуух таб, soonTabs = «удахгүй» таб.
+   q / soon мөрүүд цэсэнд харагдахгүй.
+   Хуучин тайлбар: items: хэрэгслийн id, эсвэл
    { tool, mn, en, q } — нэрийг өөрчлөх / хаягт ?q нэмэх, { soon: true, mn, en } — удахгүй (идэвхгүй).
    Нэг л идэвхтэй хэрэгсэлтэй бүлэг шууд холбоос болно. */
 window.ETT_NAV = [
-  { id: 'drill', icon: 'drill', mn: { name: 'Өрөмдлөг ба дээжлэлт', short: 'Өрөмдлөг, дээжлэлт' }, en: { name: 'Drilling and sampling', short: 'Drilling' },
-    items: ['sampling-plan', 'dailyreport', 'run-info', 'rock-sampling'] },
-  { id: 'samples', icon: 'list', mn: { name: 'Дээжийн бүртгэл', short: 'Дээжийн бүртгэл' }, en: { name: 'Sample register', short: 'Samples' },
+  { id: 'project', color: '#8fd16a', icon: 'sched', mn: { name: 'Төслийн тойм', short: 'Төсөл' }, en: { name: 'Project overview', short: 'Project' }, items: ['project'] },
+  /* Дээжлэлтийн төлөвлөгөө — тусдаа хэрэгсэл (ett/sampling-plan/) */
+  { id: 'plan', color: '#f2c230', icon: 'corecol', mn: { name: 'Дээжлэлтийн төлөвлөгөө', short: 'Дээжийн төлөвлөгөө' }, en: { name: 'Sampling plan', short: 'Sampling plan' },
+    items: ['sampling-plan'] },
+  { id: 'drill', color: '#f59e4c', icon: 'rig', mn: { name: 'Өрөмдлөг', short: 'Өрөмдлөг' }, en: { name: 'Drilling', short: 'Drilling' },
+    items: ['dailyreport', 'run-info', 'rock-sampling'] },
+  { id: 'samples', color: '#f2c230', icon: 'corebox', mn: { name: 'Дээжийн бүртгэл', short: 'Дээжийн бүртгэл' }, en: { name: 'Sample register', short: 'Samples' },
     items: ['sample-list', 'sample-log'] },
-  { id: 'monitor', icon: 'truck', mn: { name: 'Мониторинг ба тээвэр', short: 'Мониторинг тээвэр' }, en: { name: 'Monitoring and transport', short: 'Monitoring' },
+  { id: 'monitor', color: '#3fd0b0', icon: 'trend', mn: { name: 'Мониторинг ба тээвэр', short: 'Мониторинг тээвэр' }, en: { name: 'Monitoring and transport', short: 'Monitoring' },
     items: ['monitoring', 'transportation', 'water-depth'] },
-  { id: 'lab', icon: 'flask', mn: { name: 'Лаборатори', short: 'Лаборатори' }, en: { name: 'Laboratory', short: 'Lab' },
-    items: [{ tool: 'lab-progress', mn: 'Захиалгын хуудас', en: 'Work orders', q: 'tab=orders' }, { tool: 'lab-progress', mn: 'Дээжийн бүртгэл (ЭТТ хариу)', en: 'Sample register (ETT reply)', q: 'tab=insp' }, { tool: 'lab-progress', mn: 'Чанарын хяналт QC/QA', en: 'Quality control QC/QA', q: 'tab=qa' }, { soon: true, mn: 'Захиалгын хуудас үүсгэх', en: 'Create a work order' }, { tool: 'lab-progress', mn: 'Гүйцэтгэл', en: 'Progress' }] },
-  { id: 'hse', icon: 'shield', mn: { name: 'ХАБ', short: 'ХАБ' }, en: { name: 'HSE', short: 'HSE' },
+  /* Захиалгын хуудас — өөрийн хуудас (одоо байгаа / үүсгэх); Лабораторийн өнгөтэй */
+  { id: 'orders', color: '#b49cff', icon: 'stamp', mn: { name: 'Захиалгын хуудас', short: 'Захиалгын хуудас' }, en: { name: 'Work orders', short: 'Work orders' },
+    items: ['work-orders'] },
+  { id: 'lab', color: '#b49cff', icon: 'crackcore', mn: { name: 'Лаборатори', short: 'Лаборатори' }, en: { name: 'Laboratory', short: 'Lab' },
+    items: ['lab-progress'], hide: ['orders'], /* «Захиалгын хуудас» таб тусдаа хуудас руу шилжсэн */
+    soonTabs: [{ before: 'dq', mn: 'Нэгдсэн хүснэгт', en: 'Summary sheet' }] },
+  { id: 'hse', color: '#ff8a80', icon: 'shield', mn: { name: 'ХАБ', short: 'ХАБ' }, en: { name: 'HSE', short: 'HSE' },
     items: ['safety'] },
-  { id: 'map3d', icon: 'map', mn: { name: 'Газрын зураг ба 3Д', short: 'Газрын зураг, 3Д' }, en: { name: 'Map and 3D', short: 'Map, 3D' },
-    items: ['drilling-map', '3d', { tool: '3d', mn: 'Зүсэлт', en: 'Sections', q: 'tab=sec' }] }
+  { id: 'map', color: '#5fb4ff', icon: 'maph', mn: { name: 'Өрөмдлөгийн зураг', short: 'Газрын зураг' }, en: { name: 'Drilling map', short: 'Map' },
+    items: ['drilling-map'] },
+  { id: '3d', color: '#f48fc0', icon: 'block', mn: { name: 'Цооногийн 3D орчин', short: '3D орчин' }, en: { name: 'Drillhole 3D', short: '3D' },
+    items: ['3d'] }
 ];
 
 window.ETT_SECTIONS = [
@@ -104,3 +125,20 @@ window.ETT_NEWS = [
   { date: '2026-11-26', tool: 'dailyreport', mn: 'Метр, дээж нэг графикт; ээлжийн график Бүтээмж табд', en: 'Metres and samples in one chart; shift chart in the Productivity tab' },
   { date: '2026-11-26', tool: 'dailyreport', mn: 'PDF, Word, Excel тайлан татах', en: 'Download reports as PDF, Word, Excel' }
 ];
+
+/* Хэрэгсэл бүрийн табууд (2026-12-06) — нэг бүлгийн хуудсанд бусад хэрэгслийн табыг холбоос болгон харуулахад.
+   [түлхүүр, MN, EN, 1 = зөвхөн админ]. Түлхүүр = товчны id-ийн «t-» дараах хэсэг (эсвэл data-tab).
+   Хэрэгсэл бүр табаа хаягийн #түлхүүр-ээс нээдэг; ETT_TAB_QUERY дахь хэрэгслүүд ?tab=түлхүүр ашиглана. */
+window.ETT_TABS = {
+  'dailyreport': [['overview', 'Өдрийн тойм', 'Daily overview'], ['holes', 'Цооногийн явц', 'Hole progress'], ['prod', 'Бүтээмж', 'Productivity'], ['dq', 'Өгөгдлийн чанар', 'Data quality', 1]],
+  'run-info': [['overview', 'Тойм', 'Overview'], ['holes', 'Цооногоор', 'By hole'], ['runs', 'Run-ий жагсаалт', 'Run list'], ['daily', 'Өдрөөр', 'By day'], ['dq', 'Өгөгдлийн чанар', 'Data quality', 1]],
+  'rock-sampling': [['overview', 'Тойм', 'Overview'], ['holes', 'Цооногоор', 'By hole'], ['samples', 'Дээжийн жагсаалт', 'Sample list'], ['coolers', 'Сав', 'Coolers'], ['dq', 'Өгөгдлийн чанар', 'Data quality', 1]],
+  'sample-list': [['overview', 'Тойм', 'Overview'], ['samples', 'Дээж', 'Samples'], ['holes', 'Цооног', 'Holes'], ['tests', 'Туршилт', 'Tests'], ['dq', 'Өгөгдлийн чанар', 'Data quality', 1]],
+  'sample-log': [['overview', 'Тойм', 'Overview'], ['holes', 'Цооногийн бүртгэл', 'Hole register'], ['plan', 'Дээжлэлтийн төлөвлөгөө', 'Sampling plan'], ['dq', 'Өгөгдлийн чанар', 'Data quality', 1]],
+  'monitoring': [['overview', 'Тойм', 'Overview'], ['loc', 'Байршлаар', 'By location'], ['recs', 'Хэмжилтүүд', 'Records'], ['alerts', 'Анхааруулга', 'Alerts'], ['dq', 'Өгөгдлийн чанар', 'Data quality', 1]],
+  'transportation': [['overview', 'Тойм', 'Overview'], ['trips', 'Тээвэрлэлт', 'Shipments'], ['holes', 'Цооног ба дээж', 'Holes & samples'], ['dq', 'Өгөгдлийн чанар', 'Data quality', 1]],
+  'water-depth': [['overview', 'Тойм', 'Overview'], ['holes', 'Цооног', 'Holes'], ['sessions', 'Хэмжилтүүд', 'Measurements'], ['dq', 'Өгөгдлийн чанар', 'Data quality', 1]],
+  'drilling-map': [['sum', 'Тойм', 'Overview'], ['flt', 'Шүүлтүүр', 'Filters'], ['holes', 'Цооног', 'Holes'], ['map', 'Газар', 'Map']],
+  '3d': [['map', 'Газар', 'Map'], ['holes', 'Цооног', 'Holes'], ['geo', 'Геологи', 'Geology'], ['sec', 'Зүсэлт', 'Sections']]
+};
+window.ETT_TAB_QUERY = ['drilling-map', '3d'];
