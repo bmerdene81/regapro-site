@@ -31,6 +31,29 @@ a.ett-fly-i[aria-current=page]{background:var(--ett-navy-600);color:#fff;box-sha
 .ett-rail .ett-home b{font:800 11px/1 var(--ett-font-head);letter-spacing:.06em}
 .ett-rail hr{border:0;border-top:1px solid #1e3b4f;margin:6px 6px;width:auto}
 .ett-rail .ett-fill{flex:1 1 auto}
+/* Хуудасны таб мөр (2026-12-06): үндсэн загвар (цагаан, саарал бичиг, сонгосон нь бараан + ногоон зураас).
+   Хэрэгсэл бүрийн нэр бүлгийн өнгөн тууз дээр төвлөрсөн; одоогийн хэрэгслийнх тод. --gcd: цайвар дээр уншигдах бараан хувилбар. */
+body.ett-gc{--gcd:color-mix(in srgb,var(--gc) 55%,#000)}
+body.ett-grp .tabs.ett-grow{align-items:stretch;gap:0;padding:0 8px;flex-wrap:wrap}
+.tabs.ett-grow .ett-cl{display:flex;flex-direction:column;flex:none;padding:0 4px;border-left:1px solid var(--ett-line)}
+.tabs.ett-grow .ett-cl:first-child{border-left:0}
+.tabs.ett-grow .ett-cl-h{display:block;margin:7px 2px 0;padding:4px 8px;border-radius:6px;background:color-mix(in srgb,var(--gc) 20%,#fff);color:var(--gcd);
+  font:700 10.5px/1.2 var(--ett-font);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;text-align:center}
+.tabs.ett-grow .ett-cl.on .ett-cl-h{background:var(--gc);color:var(--ett-navy-900)}
+.tabs.ett-grow .ett-cl-t{display:flex;justify-content:center}
+body.ett-grp .tabs.ett-grow button,.tabs.ett-grow .ett-gtab{padding:7px 7px 8px;font:600 12.5px/1.25 var(--ett-font);white-space:nowrap;border:0;border-bottom:3px solid transparent;background:none;color:var(--ett-ink-2);text-decoration:none;cursor:pointer}
+body.ett-grp .tabs.ett-grow button:hover,.tabs.ett-grow .ett-gtab:hover{color:var(--ett-navy-800)}
+body.ett-grp .tabs.ett-grow button[aria-selected="true"],.tabs.ett-grow .ett-px[aria-current=true]{color:var(--ett-navy-800);border-bottom-color:var(--ett-green-700)}
+.tabs.ett-grow .ett-gtab:focus-visible,.tabs.ett-grow .ett-px:focus-visible{outline:2px solid var(--ett-green-500);outline-offset:-2px}
+body:not(.is-admin) .tabs.ett-grow .ett-gtab.adm{display:none}
+body.ett-grp .ett-tname{display:none}
+.tabs .ett-soon-tab{display:inline-flex;align-items:center;gap:6px;padding:12px 16px 10px;border-bottom:3px solid transparent;font-weight:600;color:var(--ett-ink-3);white-space:nowrap;cursor:default}
+.tabs .ett-soon-tab em{font-style:normal;font-size:11px;font-weight:600;color:var(--ett-ink-3);border:1px solid #c9d2da;border-radius:6px;padding:0 5px}
+@media (max-width:900px){body.ett-grp .tabs.ett-grow{flex-wrap:nowrap}}
+/* Газрын зураг / 3D: самбар дэлгэгдсэн үед табууд дээд мөрөнд (хураасан үед самбарын дүрс табууд хэвээр) */
+body.ett-grp .dm:not(.side-min) .stabs [role=tab],body.ett-grp .v3:not(.side-min) .stabs [role=tab]{display:none}
+body.ett-grp .dm:not(.side-min) .stabs,body.ett-grp .v3:not(.side-min) .stabs{grid-template-columns:1fr 30px}
+body.ett-grp .dm:not(.side-min) .stabs .stog,body.ett-grp .v3:not(.side-min) .stabs .stog{grid-column:2}
 body.ett-has-rail{padding-left:76px}
 .ett-crumb{color:#a9cbe0;text-decoration:none;font-weight:600}
 .ett-crumb:hover{color:#fff;text-decoration:underline}
