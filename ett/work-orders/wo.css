@@ -277,3 +277,8 @@ a.sp-link{cursor:pointer}
 .hpt tbody tr{cursor:pointer}.hpt tbody tr:hover td{background:#eef4f8}
 .hpt tr.on td{background:#eaf4ec!important}.hpt tr.on td:first-child{box-shadow:inset 3px 0 0 var(--green-700)}
 .hpp>.hint{margin:6px 0 0;font-size:11.5px}
+/* гурван тэнхлэг — тохиромжгүй дээж */
+.trw{display:inline-block;margin-left:4px;color:#c0392b;font-weight:700;cursor:help;line-height:1}
+.trw.fr{color:#c97a00}
+.sp-why.sp-warn{color:#a3271b;background:#fdf0ee;border-radius:4px;padding:4px 6px}
+.sp-why.sp-warn.fr{color:#8a4b00;background:#fff6e5}
