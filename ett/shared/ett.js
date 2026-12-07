@@ -97,6 +97,19 @@
     lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
     search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
     cube: '<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',
+    /* Цэсний бүлгийн дүрсүүд (2026-12-06) */
+    sched: '<path d="M4 4v16h16"/><path d="M7.5 8h6M10.5 12h7M8.5 16h5"/>',
+    corecol: '<rect x="9" y="3" width="6" height="18" rx="1.5"/><path d="M9 8h6M9 12.5h6M9 17h6"/><path d="M4 5.5h2.5M4 10h2.5M4 14.8h2.5M4 19h2.5"/>',
+    rig: '<path d="M8 19L12 3.5 16 19"/><path d="M9.6 13h4.8M10.7 8.5h2.6"/><path d="M5 19h14"/><path d="M12 19v3"/>',
+    corebox: '<rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3 9.8h18M3 14.2h18"/><path d="M9 5.5v4.3M15.5 9.8v4.4M7 14.2v4.3M12.5 14.2v4.3"/>',
+    crackcore: '<ellipse cx="12" cy="5" rx="5" ry="2"/><path d="M7 5v14a5 2 0 0 0 10 0V5"/><path d="M11.2 8l1.6 2.8-1.8 2.6 1.8 2.6-1 1.8"/>',
+    maph: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><circle cx="6" cy="11" r="1.1"/><circle cx="12" cy="13.5" r="1.1"/><circle cx="17.5" cy="9.5" r="1.1"/>',
+    block: '<path d="M12 3l8.5 4.3L12 11.6 3.5 7.3z"/><path d="M3.5 7.3v9.4L12 21l8.5-4.3V7.3"/><path d="M3.5 12l8.5 4.3 8.5-4.3M12 11.6V21"/>',
+    trend: '<path d="M3 20h18"/><path d="M4 16l4-5 4 3 5-6"/><circle cx="19" cy="6" r="2"/>',
+    stamp: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3v5h5v3"/><path d="M8.5 10h5M8.5 13h3"/><circle cx="17" cy="17" r="3.8"/><path d="M15.4 17l1.1 1.1 2-2.2"/>',
+    order: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+    plan: '<path d="M9 3h6v4H9z"/><path d="M15 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/>',
+    proj: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18M11 13v2h2v-2"/>',
     drill: '<path d="M12 2v12M8 4h8M6 9h12"/><path d="M9 14h6l-3 7z"/>'
   };
   const icon = (name) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (ICONS[name] || ICONS.grid) + '</svg>';
@@ -125,12 +138,126 @@
       el.innerHTML = head + items.map((x) => '<a href="' + esc(base + x.path) + '"' + (x.id === active ? ' aria-current="page"' : '') + ' title="' + esc(tx(x).name) + '">' + icon(x.icon) + '<span>' + esc(tx(x).short) + '</span></a>').join('') + tail;
       return;
     }
+    /* 2026-12-06: бүлэг бүр НЭГ товч (дэлгэдэг цэсгүй), цэсний үндсэн загвартай (өнгөгүй).
+       Идэвхтэй хэрэгслийн бүлгийн хуудсанд таб мөрийг renderGroupRow бүтээнэ (бүлгийн өнгө g.color). */
+    let cur = null;
     el.innerHTML = head + groups.map((g, i) => {
-      const gi = g[LANG] || g.mn, its = navItems(g), live = its.filter((x) => !x.soon), on = live.some((x) => x.id === active);
+      const gi = g[LANG] || g.mn, st = '';
+      if (g.tool && g.tab) { // хэрэгслийн нэг таб руу шууд товч (жишээ нь Дээжлэлтийн төлөвлөгөө)
+        const x = tools().find((y) => y.id === g.tool); if (!x) return '';
+        const q = (window.ETT_TAB_QUERY || []).includes(x.id);
+        return '<a class="ett-c" data-gi="' + i + '" href="' + esc(base + x.path + (q ? '?tab=' : '#') + g.tab) + '"' + st + ' title="' + esc(gi.name) + '">' + icon(g.icon) + '<span>' + esc(gi.short) + '</span></a>';
+      }
+      const live = groupTools(g, active);
       if (!live.length) return '';
-      if (its.length === 1) return '<a href="' + esc(base + live[0].path) + '"' + (on ? ' aria-current="page"' : '') + ' title="' + esc(gi.name) + '">' + icon(g.icon) + '<span>' + esc(gi.short) + '</span></a>';
-      return '<button type="button" class="ett-g' + (on ? ' on' : '') + '" data-g="' + i + '" aria-haspopup="true" aria-expanded="false" title="' + esc(gi.name) + '">' + icon(g.icon) + '<span>' + esc(gi.short) + '</span></button>';
+      const on = live.some((x) => x.id === active);
+      if (on) cur = g;
+      return '<a class="ett-c" data-gi="' + i + '" href="' + esc(base + live[0].path) + '"' + (on ? ' aria-current="page"' : '') + st + ' title="' + esc(gi.name) + '">' + icon(g.icon) + '<span>' + esc(gi.short) + '</span></a>';
     }).join('') + tail;
+    if (cur) renderGroupRow(cur);
+    tabButtons(groups, active, cur);
+  }
+  /* ---------- Бүлгийн хуудас (2026-12-06) ----------
+     Бүлгийн хэрэгслүүд (давхардалгүй; q / soon мөргүй). */
+  const groupTools = (g, active) => {
+    const seen = new Set();
+    return (g.items || []).map((it) => (typeof it === 'string' ? it : (it && !it.soon && !it.q ? it.tool : null)))
+      .filter((id) => id && !seen.has(id) && seen.add(id))
+      .map((id) => tools().find((y) => y.id === id))
+      .filter((x) => x && (x.status === 'ready' || x.id === active));
+  };
+  /* Хуудасны таб мөр: бүлэг 2+ хэрэгсэлтэй бол бүх хэрэгслийн табууд хажуу хажуудаа, хэрэгсэл бүр гарчигтай.
+     Одоогийн хэрэгслийн табууд нь өөрийнх нь товчнууд (app.js-ийн click ажиллана); бусад нь холбоос
+     (#түлхүүр, эсвэл ETT_TAB_QUERY-д ?tab=түлхүүр). Газрын зураг / 3D-д таб самбарын дотор байдаг тул
+     дээд мөрөнд орлуулагч товч (ett-px) гаргаж, самбарын табыг дарж, сонголтыг нь дагана.
+     1 хэрэгсэлтэй бүлэг: хуудасны өөрийн таб мөр хэвээр, гарчиггүй (singleTabs). */
+  function renderGroupRow(g) {
+    const { active, base } = NAV, gi = g[LANG] || g.mn, live = groupTools(g, active);
+    if (!live.length) return;
+    if (live.length < 2) { singleTabs(g); return; }
+    if (g.color) { document.body.style.setProperty('--gc', g.color); document.body.classList.add('ett-gc'); }
+    const REG = window.ETT_TABS || {}, QRY = window.ETT_TAB_QUERY || [];
+    const lbl = (tool, k) => { const r = (REG[tool] || []).find((x) => x[0] === k); return r ? (LANG === 'en' ? r[2] : r[1]) : k; };
+    let row = NAV.row;
+    if (!row) {
+      const top = document.querySelector('body > header.top');
+      if (!top) return;
+      row = document.querySelector('body > nav.tabs');
+      const own = row ? Array.from(row.querySelectorAll(':scope > [role=tab]')) : [];
+      const side = row ? [] : Array.from(document.querySelectorAll('.stabs [role=tab][data-tab]'));
+      if (!row) { row = document.createElement('nav'); row.className = 'tabs'; top.after(row); }
+      const rest = Array.from(row.children).filter((c) => !own.includes(c));
+      row.textContent = '';
+      row.classList.add('ett-grow');
+      live.forEach((x) => {
+        const cl = document.createElement('div'); cl.className = 'ett-cl' + (x.id === active ? ' on' : ''); cl.dataset.tool = x.id;
+        const h = document.createElement('b'); h.className = 'ett-cl-h'; cl.appendChild(h);
+        const tb = document.createElement('div'); tb.className = 'ett-cl-t'; cl.appendChild(tb);
+        if (x.id === active) {
+          own.forEach((b) => tb.appendChild(b));
+          side.forEach((sb) => {
+            const px = document.createElement('button'); px.type = 'button'; px.className = 'ett-px'; px.dataset.k = sb.dataset.tab;
+            const sync = () => px.setAttribute('aria-current', String(sb.getAttribute('aria-selected') === 'true'));
+            sync(); new MutationObserver(sync).observe(sb, { attributes: true, attributeFilter: ['aria-selected'] });
+            px.addEventListener('click', () => sb.click());
+            tb.appendChild(px);
+          });
+        }
+        row.appendChild(cl);
+      });
+      rest.forEach((c) => row.appendChild(c));
+      document.body.classList.add('ett-grp');
+      NAV.row = row;
+      const on = row.querySelector('.ett-cl.on');
+      if (on && row.scrollWidth > row.clientWidth) requestAnimationFrame(() => { row.scrollLeft = Math.max(0, on.offsetLeft - 8); });
+    }
+    row.setAttribute('aria-label', gi.name);
+    row.querySelectorAll('.ett-cl').forEach((cl) => {
+      const x = tools().find((y) => y.id === cl.dataset.tool); if (!x) return;
+      cl.querySelector('.ett-cl-h').textContent = tx(x).name;
+      if (x.id === active) { cl.querySelectorAll('.ett-px').forEach((px) => { px.textContent = lbl(x.id, px.dataset.k); }); return; }
+      const q = QRY.includes(x.id);
+      cl.querySelector('.ett-cl-t').innerHTML = (REG[x.id] || []).map((r) => '<a class="ett-gtab' + (r[3] ? ' adm' : '') + '" href="' + esc(base + x.path + (q ? '?tab=' : '#') + r[0]) + '">' + esc(LANG === 'en' ? r[2] : r[1]) + '</a>').join('');
+    });
+    const h1 = document.querySelector('body > header.top h1');
+    if (h1) {
+      let gn = h1.querySelector('.ett-gname');
+      if (!gn) {
+        const tn = h1.lastElementChild;
+        if (tn && !tn.classList.contains('ett-crumb') && !tn.classList.contains('ett-crumb-sep')) tn.classList.add('ett-tname');
+        gn = document.createElement('span'); gn.className = 'ett-gname'; h1.appendChild(gn);
+      }
+      gn.textContent = gi.name;
+    }
+  }
+  /* 1 хэрэгсэлтэй бүлэг: өөрийн таб мөрөнд таб нуух (g.hide) ба «удахгүй» таб нэмэх (g.soonTabs) */
+  function singleTabs(g) {
+    const row = document.querySelector('body > nav.tabs'); if (!row) return;
+    if (!NAV.single) {
+      (g.hide || []).forEach((k) => { const b = document.getElementById('t-' + k); if (b) b.hidden = true; });
+      (g.soonTabs || []).forEach((st, i) => {
+        const sp = document.createElement('span'); sp.className = 'ett-soon-tab'; sp.dataset.si = i; sp.setAttribute('aria-disabled', 'true');
+        const before = st.before ? document.getElementById('t-' + st.before) : null;
+        row.insertBefore(sp, before && before.parentNode === row ? before : null);
+      });
+      NAV.single = true;
+    }
+    row.querySelectorAll('.ett-soon-tab').forEach((sp) => { const st = (g.soonTabs || [])[+sp.dataset.si]; if (st) sp.innerHTML = esc(st[LANG] || st.mn) + '<em>' + esc(t('navSoon')) + '</em>'; });
+  }
+  /* Таб руу шууд товч: тухайн таб нээлттэй үед цэсэнд тэр товч идэвхтэй (бүлгийн товчны оронд) */
+  function tabButtons(groups, active, cur) {
+    (NAV.tabObs || []).forEach((o) => o.disconnect()); NAV.tabObs = [];
+    const links = groups.map((g, i) => ({ g, i })).filter((x) => x.g.tool === active && x.g.tab)
+      .map((x) => ({ btn: document.getElementById('t-' + x.g.tab), me: NAV.el.querySelector('a[data-gi="' + x.i + '"]') })).filter((x) => x.btn && x.me);
+    if (!links.length) return;
+    const grp = cur ? NAV.el.querySelector('a[data-gi="' + groups.indexOf(cur) + '"]') : null;
+    const sync = () => {
+      let any = false;
+      links.forEach((x) => { const on = x.btn.getAttribute('aria-selected') === 'true'; any = any || on; if (on) x.me.setAttribute('aria-current', 'page'); else x.me.removeAttribute('aria-current'); });
+      if (grp) { if (any) grp.removeAttribute('aria-current'); else grp.setAttribute('aria-current', 'page'); }
+    };
+    sync();
+    links.forEach((x) => { const o = new MutationObserver(sync); o.observe(x.btn, { attributes: true, attributeFilter: ['aria-selected'] }); NAV.tabObs.push(o); });
   }
   function closeFly(now) {
     clearTimeout(FLY_T); FLY_T = null;
@@ -179,6 +306,12 @@
     el.addEventListener('mouseout', (e) => { const b = e.target.closest('.ett-g'); if (b && FLY && FLY.btn === b && !(e.relatedTarget && (b.contains(e.relatedTarget) || FLY.el.contains(e.relatedTarget)))) { clearTimeout(FLY_T); FLY_T = setTimeout(closeFly, 220); } });
     el.addEventListener('scroll', () => closeFly(), { passive: true });
     renderNav();
+    /* ?tab=түлхүүр — самбарын табтай хэрэгсэлд (бусад хэрэгсэл #түлхүүр-ээ өөрөө уншдаг) */
+    const qt = (() => { try { return new URLSearchParams(location.search).get('tab'); } catch (e) { return null; } })();
+    if (qt) window.addEventListener('load', () => setTimeout(() => {
+      const b = Array.from(document.querySelectorAll('.stabs [role=tab][data-tab]')).find((x) => x.dataset.tab === qt);
+      if (b && b.getAttribute('aria-selected') !== 'true') b.click();
+    }, 0));
   }
   function setLang(l) { LANG = l === 'en' ? 'en' : 'mn'; renderNav(); closePop(); fxUpd(); }
 
