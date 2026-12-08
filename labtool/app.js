@@ -25,7 +25,7 @@ window.LAB = (function () {
       checking: 'Нэвтрэлт шалгаж байна…',
       signinBtn: 'ArcGIS эрхээр нэвтрэх',
       hubH: 'RegaPro Лабын хэрэгслүүд',
-      hubLead: 'Ачааллын хурд шалгагч нээлттэй. Бусад хэрэгсэл удахгүй.',
+      hubLead: 'Ачааллын хурд шалгагч болон лабын тайлан нээлттэй. Бусад хэрэгсэл удахгүй.',
       hello: 'Сайн байна уу, {0}', helloAnon: 'Сайн байна уу',
       soon: 'Удахгүй', ready: 'Бэлэн', open: 'Нээх →', signout: 'Гарах',
       errLib: 'Шаардлагатай сан ачаалагдсангүй. Интернэт холболтоо шалгаад дахин ачаална уу.',
@@ -42,7 +42,7 @@ window.LAB = (function () {
       checking: 'Checking sign-in…',
       signinBtn: 'Sign in with ArcGIS',
       hubH: 'RegaPro Lab Tools',
-      hubLead: 'The load speed checker is open. The other tools are not ready yet.',
+      hubLead: 'The load speed checker and the lab report generator are open. The other tools are not ready yet.',
       hello: 'Hello, {0}', helloAnon: 'Hello',
       soon: 'Coming soon', ready: 'Ready', open: 'Open →', signout: 'Sign out',
       errLib: 'A required library did not load. Check the connection and reload.',
@@ -69,7 +69,7 @@ window.LAB = (function () {
       en: { name: 'TY Data QC Checker', desc: 'Compares entered data with the raw data and charts, then writes a QC report.' }
     },
     {
-      group: 'make', icon: 'doc',
+      group: 'make', icon: 'doc', ready: true, path: 'report/',
       mn: { name: 'Лабын тайлан гаргагч (PDF)', desc: 'Зургаан лабораторийн тайланг PDF болгон гаргана.' },
       en: { name: 'Six LAB Report Generator', desc: 'Builds the six laboratory reports as PDF.' }
     },

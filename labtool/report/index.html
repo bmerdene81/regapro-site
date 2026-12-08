@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Лабын тайлан гаргагч · RegaPro</title>
+<link rel="icon" href="../../images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../ett/shared/ett.css?v=20261208a">
+<link rel="stylesheet" href="../../ett/shared/hub.css?v=20261208a">
+<style>
+.rp{background:#090d16;color:#fff;min-height:100vh}
+.rp main{position:relative;padding:28px 0 48px}
+.rp .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.rp .back{color:#a9e28f;font-weight:600;text-decoration:none}
+.rp h1{margin:10px 0 6px;font:800 clamp(1.5rem,2.4vw,2rem)/1.2 var(--ett-font-head)}
+.rp .lead{margin:0 0 16px;color:rgba(224,246,255,.78);max-width:820px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tabs button,.checks button{border:1px solid rgba(125,211,252,.35);background:rgba(255,255,255,.04);color:#fff;border-radius:999px;padding:8px 14px;font:700 13px var(--ett-font);cursor:pointer}
+.tabs button[aria-selected=true],.checks button[aria-pressed=true]{background:#2e8b33;border-color:#2e8b33}
+.panel{display:none}
+.panel.on{display:block}
+.box{border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:8px 0}
+.row label.lbl{min-width:180px;color:#dce6ec;font-weight:600}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.drop{flex:1 1 280px;min-height:44px;border:1px dashed rgba(125,211,252,.45);border-radius:10px;padding:8px 12px;color:#cfefff;background:rgba(255,255,255,.03)}
+.filebtn{position:relative;overflow:hidden}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border-radius:10px;border:0;font:700 13px var(--ett-font);cursor:pointer}
+.btn.pri{background:#2e8b33;color:#fff}
+.btn.ghost{background:transparent;color:#fff;border:1px solid #3d5b70}
+.btn:disabled{opacity:.45;cursor:default}
+.txt{min-height:36px;border-radius:8px;border:1px solid #3d5b70;background:#0c2839;color:#fff;padding:4px 8px}
+.hint{color:#8fa5b4;font-size:13px}
+.summary{margin:8px 0 0;font-weight:600}
+.summary.bad{color:#ffa094}
+.summary.ok{color:#8fe07a}
+.notice{border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.1);color:#fde68a;border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.notice strong{color:#fff}
+.assets{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.assets span{font-size:12px;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.06)}
+.assets span.ok{color:#c6f0b4}
+.assets span.miss{color:#fde68a}
+.tablewrap{overflow:auto;max-height:52vh;background:#fff;color:#191919;border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid #e6edf2;text-align:left;white-space:nowrap}
+th{position:sticky;top:0;background:#0c2839;color:#fff}
+td.notes{white-space:normal;min-width:220px}
+.ok{color:#1d6f42;font-weight:700}
+.warn{color:#8a5a00;font-weight:700}
+.err{color:#a1261c;font-weight:700}
+.pdfbox{margin-top:12px;background:#fff;border-radius:12px;overflow:hidden;min-height:480px}
+.pdfbox iframe{width:100%;height:720px;border:0;background:#fff}
+.gate{padding:48px 0;color:#dce6ec}
+details.help summary{cursor:pointer;font-weight:700;color:#a9e28f}
+details.help .body{margin-top:10px;color:rgba(224,246,255,.86);font-size:14px}
+@media (max-width:760px){.rp .wrap{padding:0 16px}.row label.lbl{min-width:0;flex:1 1 100%}}
+</style>
+</head>
+<body class="hub rp">
+<header class="top">
+  <a class="brand" href="../../" aria-label="RegaPro"><img src="../../images/logo-horizontal-white.png" alt="RegaPro" width="150" height="30"></a>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="ttl"><span data-t="title">Лабын тайлан гаргагч</span><small>regapro.com/labtool/report</small></div>
+  <div class="acts">
+    <div class="lang" role="group" aria-label="Хэл / Language">
+      <button type="button" data-lang="mn" aria-pressed="true">MN</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="tbtn" id="userBtn" type="button" hidden></button>
+  </div>
+</header>
+<main id="app" hidden>
+  <div class="wrap">
+    <a class="back" href="../" data-t="back">← Лабын хэрэгслүүд</a>
+    <h1 data-t="h1">Лабын тайлан гаргагч (PDF)</h1>
+    <p class="lead" data-t="lead">Six LAB V27. Суналт, UCS, гурван тэнхлэгт (cohesion), шууд зүсэлт, slake, чийгийн мэдрэмж. Excel хөтөч дээрээ үлдэнэ.</p>
+    <div class="notice" id="assetNotice" hidden></div>
+    <div class="tabs" role="tablist">
+      <button type="button" id="tabB" aria-selected="true" data-t="tabB">Үндсэн тайлан</button>
+      <button type="button" id="tabI" aria-selected="false" data-t="tabI">Дотоод хяналт</button>
+    </div>
+    <section class="panel on" id="panelB">
+      <div class="box gb">
+        <div class="row"><label class="lbl" data-t="excel">Excel файлууд</label><div class="drop" id="nameB">—</div><label class="btn ghost filebtn"><span data-t="pick">Сонгох</span><input id="filesB" type="file" accept=".xlsx,.xlsm" multiple></label></div>
+        <div class="checks" id="typesB"></div>
+        <div class="row">
+          <label class="lbl" for="hole" data-t="hole">Цооног</label><input class="txt" id="hole" value="WTSBH_26001">
+          <label for="scope" data-t="scope">Хамрах</label>
+          <select class="txt" id="scope"><option value="date" data-t="scopeDate">Нэг өдөр</option><option value="month" data-t="scopeMonth">Сар</option><option value="all" data-t="scopeAll">Бүх огноо</option></select>
+          <input class="txt" id="day" type="date" value="2026-07-10">
+          <input class="txt" id="month" type="month" value="2026-07">
+        </div>
+        <div class="row">
+          <label for="dup" data-t="dup">Давхардсан</label>
+          <select class="txt" id="dup"><option value="all">Бүгд</option><option value="exclude">Хасах</option><option value="only">Зөвхөн давхардсан</option></select>
+          <label for="reportDate" data-t="rdate">Тайлангийн огноо</label><input class="txt" id="reportDate" type="date" value="2026-07-31">
+          <label class="chk"><input id="sign" type="checkbox"> <span data-t="sign">Гарын үсэгтэй</span></label>
+        </div>
+        <p class="hint" data-t="hint">Гарын үсэг анхдагчаар хаалттай. Асаавал зөвхөн QC Baljinnyam.G, QA Jamsran.G дээр тавина. Блоктой мөр байвал PDF гарахгүй.</p>
+        <div class="row"><button class="btn pri" id="runB" type="button" data-t="qc">QC шалгах</button><button class="btn ghost" id="pdfB" type="button" disabled data-t="pdf">PDF үүсгэх</button></div>
+        <p class="summary" id="sumB"></p>
+      </div>
+    </section>
+    <section class="panel" id="panelI">
+      <div class="box gb">
+        <div class="row"><label class="lbl" data-t="excel">Excel файлууд</label><div class="drop" id="nameI">—</div><label class="btn ghost filebtn"><span data-t="pick">Сонгох</span><input id="filesI" type="file" accept=".xlsx,.xlsm" multiple></label></div>
+        <div class="checks" id="typesI"></div>
+        <div class="row">
+          <label class="lbl" for="batch" data-t="batch">Багц</label><input class="txt" id="batch" value="26_07">
+          <label for="reportDateI" data-t="rdate">Тайлангийн огноо</label><input class="txt" id="reportDateI" type="date" value="2026-07-31">
+        </div>
+        <p class="hint" data-t="ihint">Дотоод хяналт нь YY_MM багцаар (жишээ нь 26_10-A-1) суналт, UCS, гурван тэнхлэгийг шалгана. Triaxial мөр бүр нэг хуудас.</p>
+        <div class="row"><button class="btn pri" id="runI" type="button" data-t="qc">QC шалгах</button><button class="btn ghost" id="pdfI" type="button" disabled data-t="pdf">PDF үүсгэх</button></div>
+        <p class="summary" id="sumI"></p>
+      </div>
+    </section>
+    <div class="box gb">
+      <div class="tablewrap"><table id="grid"><thead></thead><tbody></tbody></table></div>
+      <div class="pdfbox" id="pdfBox" hidden><iframe id="pdfFrame" title="PDF"></iframe></div>
+    </div>
+    <details class="help">
+      <summary data-t="help">Заавар</summary>
+      <div class="body">
+        <p data-t="s1">05–10 дугаартай Excel-ээ сонгоно. Нягт, чийг, хувийн жин, температурын файл хамт байж болно.</p>
+        <p data-t="s2">Төрлөө сонгоод QC шалгана. Дараа нь PDF татна. Зураг байхгүй бол зургийн нүд хоосон үлдэнэ.</p>
+        <p data-t="s3">Лого, MNAS тэмдэг, гарын үсгийг байгууллагын ETT_lab_report_assets багцаас авна. Олдохгүй бол дөрвөн файлаа энд сонгоно. Тэдгээр зураг репод орохгүй.</p>
+      </div>
+    </details>
+  </div>
+</main>
+<p class="gate wrap" id="gate" hidden></p>
+<script src="engine.js?v=20261208a"></script>
+<script src="app.js?v=20261208a"></script>
+<script src="https://js.arcgis.com/4.32/"></script>
+<script>RP.boot();</script>
+</body>
+</html>
