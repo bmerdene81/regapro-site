@@ -1584,8 +1584,8 @@
         if (PS.stop) return;
         if (h.kind === 'directory') { if (depth < 5) await walk(h, path.concat(name), depth + 1, ins >= 0 ? ins : (isInsp(name) ? path.length : -1)); }
         else if (ins >= 0 && /\.(jpe?g|png)$/i.test(name)) {
-          const hole = ins > 0 ? path[ins - 1] : (root.name || '');
-          out.push({ h, name, hole, key: (hole + '/' + name).toLowerCase() });
+          const hole = ins > 0 ? path[ins - 1] : (isInsp(root.name) ? '' : (root.name || ''));
+          out.push({ h, name, hole, key: name.toLowerCase() });   // файлын нэр (лабын №) давтагддаггүй тул түлхүүр нь нэр
           if (out.length % 100 === 0) tick(out.length);
         }
       }
@@ -1602,9 +1602,13 @@
     return { blob, w, h };
   }
   const psChk = (d, what) => { if (!d || d.error) throw new Error((d && d.error && (d.error.message || (d.error.details || []).join(' '))) || what); return d; };
+  function psHole(name) {   // нэг цооногийн хавтсыг сонгосон үед цооногийг лабын №-оос олно
+    const m = /^(\d{5})_/.exec(name); if (!m) return '';
+    const h = HOLES.find((x) => x.includes(m[1])) || (SI.find((x) => x.lab.startsWith(m[1] + '_')) || {}).raw; return h || '';
+  }
   async function psOne(A, it, row) {
     const file = it.file, img = await psShrink(file), m = PS_RE.exec(it.name);
-    const attrs = { photo_key: it.hole + '/' + it.name, hole_dir: it.hole, lab_code: m ? m[1] : it.name.replace(/\.[^.]+$/, ''), variant: m && m[2] ? m[2] : null, file_name: it.name,
+    const attrs = { photo_key: it.name, hole_dir: it.hole || psHole(it.name), lab_code: m ? m[1] : it.name.replace(/\.[^.]+$/, ''), variant: m && m[2] ? m[2] : null, file_name: it.name,
       file_size: file.size, file_mtime: file.lastModified, img_w: img.w, img_h: img.h, uploaded: Date.now() };
     const att = () => { const fd = new FormData(); fd.append('attachment', img.blob, it.name.replace(/\.[^.]+$/, '') + '.jpg'); return fd; };
     if (!row) {
@@ -1650,7 +1654,7 @@
       if (!files.length) throw new Error(t('ps.e.none'));
       psMsg(t('ps.cmp'));
       const rows = await phRows(A, CONFIG.phot, 'OBJECTID,photo_key,file_size,file_mtime', 'OBJECTID'), have = new Map();
-      rows.forEach((r) => have.set(sStr(r.photo_key).toLowerCase(), r));
+      rows.forEach((r) => have.set(sStr(r.photo_key).split('/').pop().toLowerCase(), r));
       const seen = new Set();
       for (let i = 0; i < files.length; i++) {
         const it = files[i]; if (seen.has(it.key)) continue; seen.add(it.key);
