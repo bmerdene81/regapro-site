@@ -45,6 +45,12 @@ body:not(.is-admin) .adm{display:none !important}
 .qm{color:var(--ink-3);font-size:12px;font-weight:400}
 .qb{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
 .qb.l{background:#fff4e5;color:#8a4b00}.qb.d{background:#e8f2e8;color:#1e5e2c}.qb.c{background:#eeedfe;color:#3c3489}
+.qph{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.qph .thumb{width:112px;height:84px;border-radius:8px}
+.sireg td.phc{padding-top:4px;padding-bottom:4px;color:#8a949d;text-align:center}.thumb.sm{width:52px;height:40px}
+.pdlg footer .linkbtn{font:inherit;font-weight:600;background:none;border:0;color:#9bd59d;white-space:nowrap;padding:0;cursor:pointer;text-decoration:underline}.pdlg footer .linkbtn:disabled{opacity:.5;cursor:wait}
+.pscard .pstat{font-size:12.5px;color:#5b6670}.pscard .btn[hidden]{display:none}.psbar{height:10px;border-radius:5px;background:#eef1f4;overflow:hidden;margin:10px 0 4px}.psbar i{display:block;height:100%;width:0;background:#2e7d32;transition:width .3s}
+.psmsg{margin:6px 0 0;font-size:13px;white-space:pre-line;color:var(--ink)}.psmsg:empty{display:none}.psmsg.ok{color:#1b6e2a}.psmsg.warn{color:#8a5a00}.psmsg.err{color:#b3261e}
+.pserr{margin:6px 0 0;padding-left:18px;font-size:12px;color:#b3261e;max-height:180px;overflow:auto}.pserr li.h{list-style:none;margin-left:-18px;font-weight:600}
 .qt{margin:8px 0;padding:8px 10px;background:#f4f6f8;border-radius:8px;font-size:13px;line-height:1.5;color:var(--ink)}
 .qo{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px}
 .qk{color:var(--ink-3);font-size:12px;margin-right:2px}
@@ -358,6 +364,19 @@ body:not(.is-admin) .adm{display:none !important}
     <section class="panel" id="p-insp" role="tabpanel" aria-labelledby="t-insp">
       <div class="sierr" id="siErr" role="alert" hidden></div>
       <div class="grid kpis" id="siKpis"></div>
+      <div class="card mt adm pscard" id="psCard">
+        <div class="hd"><h2><span data-i18n="ps.h">Дээжийн зураг шинэчлэх</span> <small data-i18n="ps.only">зөвхөн админд харагдана</small></h2></div>
+        <p class="hint2" data-i18n="ps.sub">Компьютер дээрх OneDrive-ийн «2. Sample Photos» хавтаснаас шинэ зургийг сайт руу хуулна.</p>
+        <div class="wotools">
+          <button type="button" class="btn primary" id="psGo" data-i18n="ps.go">Зураг шинэчлэх</button>
+          <button type="button" class="btn" id="psPick" data-i18n="ps.pick">Хавтас солих</button>
+          <button type="button" class="btn" id="psStop" data-i18n="ps.stop" hidden>Зогсоох</button>
+          <span class="pstat" id="psDir"></span>
+        </div>
+        <div class="psbar" id="psBar" hidden><i></i></div>
+        <p class="psmsg" id="psMsg" role="status" aria-live="polite"></p>
+        <ul class="pserr" id="psErr" hidden></ul>
+      </div>
       <div class="card mt">
         <div class="hd"><h2><span data-i18n="si.qs">Лабын асуулга</span> <small id="siSub"></small></h2></div>
         <p class="hint2" data-i18n="si.qsSub">Хариу шууд хадгалагдаж, лабынхан энд харна. Сүүлд өгсөн хариу хүчинтэй.</p>
@@ -443,6 +462,16 @@ body:not(.is-admin) .adm{display:none !important}
   </div>
 </div>
 
+<dialog id="photoDlg" aria-labelledby="photoTtl">
+  <div class="pdlg">
+    <header><h2 id="photoTtl"></h2><span id="photoCount"></span><button type="button" id="photoClose" data-i18n-al="ph.close" aria-label="Хаах">×</button></header>
+    <div class="pbody"><div id="photoBox"></div>
+      <button class="pnav" id="photoPrev" type="button" data-i18n-al="ph.prev" aria-label="Өмнөх">‹</button>
+      <button class="pnav" id="photoNext" type="button" data-i18n-al="ph.next" aria-label="Дараах">›</button></div>
+    <footer><p id="photoNote"></p><button type="button" class="linkbtn" id="photoFull" data-i18n="ph.full">Бүтэн хэмжээгээр татах</button></footer>
+  </div>
+</dialog>
+
 <dialog id="expDlg" aria-labelledby="expH">
   <div class="dlg">
     <header><h2 id="expH" data-i18n="exp.title">Тайлан татах</h2><button type="button" id="expClose" aria-label="Хаах">×</button></header>
@@ -462,7 +491,7 @@ body:not(.is-admin) .adm{display:none !important}
 
 <script src="../shared/tools.js?v=20261207e"></script>
 <script src="../shared/ett.js?v=20261207f"></script>
-<script src="app.js?v=20261207b"></script>
+<script src="app.js?v=20261208a"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'lab-progress', base: '../' }); LP.boot();</script>
 </body>

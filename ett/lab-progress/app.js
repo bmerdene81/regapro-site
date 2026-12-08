@@ -16,6 +16,9 @@
     order: SV + 'Work_order/FeatureServer/0',
     insp: SV + 'Sample_inspection/FeatureServer/0',   // Sample_Inspection.xlsx-ийн хуулбар
     resp: SV + 'ETT_response/FeatureServer/0',        // ЭТТ-ийн хариу (сайтаас нэмэгдэнэ)
+    sph: SV + 'service_810a15df63ab45f48b17368b74562228/FeatureServer/1',   // хуучин дээжийн зураг (8-р сар хүртэл, хавсралт)
+    phot: SV + 'Sample_photos/FeatureServer/0',       // дээжийн зураг: OneDrive «00.Sample Inspection» → сайтын «Зураг шинэчлэх» (админ)
+    phMax: 2048,       // хуулахдаа зургийн урт талыг ийм px болгож багасгана
     qa: SV + 'Lab_QA/FeatureServer/0',                 // QC/QA алдааны нэгдсэн жагсаалт (QA_web.xlsx, сард 1 удаа)
     tzOffsetH: 8,
     refreshMin: 15,
@@ -80,6 +83,13 @@
       'si.e.dec': 'Шийдвэрээ сонгоно уу', 'si.e.tests': 'Солих туршилтаа сонгоно уу', 'si.e.save': 'Хадгалж чадсангүй: {0}',
       'si.reg': 'Бүртгэлийн жагсаалт', 'si.r.all': 'Бүгд', 'si.r.no': 'Туршилт хийхгүй', 'si.r.q': 'Асуулгатай', 'si.regSearch': 'Дээж, цооног, тэмдэглэлээр хайх',
       'si.c.note': 'Тэмдэглэл', 'si.c.test': 'Туршилт', 'si.c.q': 'Асуулга', 'si.c.dup': 'Duplicate CM', 'si.c.temp': 'Өрөө 1 / 2, °C', 'si.c.who': 'Бүртгэсэн', 'si.no': 'Хийхгүй',
+      'si.c.ph': 'Зураг', 'si.r.ph': 'Зурагтай', 'si.k.phSub': '{0} нь зурагтай', 'si.phOf': 'Дээжийн зураг: {0}', 'ph.n': '{0}/{1}', 'ph.loading': 'Зураг ачаалж байна…', 'ph.err': 'Зураг ачаалагдсангүй', 'ph.full': 'Бүтэн хэмжээгээр татах', 'ph.prev': 'Өмнөх', 'ph.next': 'Дараах', 'ph.close': 'Хаах',
+      'ps.h': 'Дээжийн зураг шинэчлэх', 'ps.only': 'зөвхөн админд харагдана', 'ps.sub': 'Компьютер дээрх OneDrive-ийн «2. Sample Photos» хавтаснаас цооног бүрийн «00.Sample Inspection» доторх шинэ болон өөрчлөгдсөн зургийг уншиж сайт руу хуулна. Өдөрт нэг удаа дарахад хангалттай.',
+      'ps.go': 'Зураг шинэчлэх', 'ps.pick': 'Хавтас солих', 'ps.stop': 'Зогсоох', 'ps.dir': 'Хавтас: {0}', 'ps.noDir': 'Хавтас сонгоогүй — эхний удаа «2. Sample Photos» хавтсыг сонгоно', 'ps.last': 'сүүлд {0}',
+      'ps.scan': 'Хавтас уншиж байна… {0} зураг', 'ps.cmp': 'Сайт дээрх зурагтай тулгаж байна…', 'ps.plan': '{0} зураг · {1} шинэ · {2} өөрчлөгдсөн', 'ps.up': 'Хуулж байна {0}/{1} · {2}', 'ps.eta': '≈{0} мин үлдсэн',
+      'ps.done': 'Дууслаа: {0} шинэ, {1} шинэчилсэн, {2} алдаа. Нийт {3} зураг сайт дээр.', 'ps.none': 'Шинэ зураг алга — хавтсын {0} зураг бүгд сайт дээр байна.', 'ps.stopped': 'Зогсоолоо: {0}/{1} хуулагдсан. Дахин дарахад үлдсэнээс нь үргэлжилнэ.',
+      'ps.missing': '{0} зураг сайт дээр байгаа ч хавтаст олдсонгүй (устгаагүй).', 'ps.e.browser': 'Энэ үйлдэл компьютерийн Chrome эсвэл Edge хөтөч дээр ажиллана.', 'ps.e.perm': 'Хавтас унших зөвшөөрөл өгөгдсөнгүй.',
+      'ps.e.none': 'Сонгосон хавтаст «Sample Inspection» хавтас олдсонгүй. «2. Sample Photos» хавтсыг сонгоно уу.', 'ps.e.fail': 'Алдаа: {0}', 'ps.e.n': '{0} зураг хуулагдсангүй (дахин дарахад дахин оролдоно):', 'ps.leave': 'Зураг хуулж байна — хуудсыг хаавал зогсоно.',
       'si.f.dec': 'ЭТТ шийдвэр', 'si.f.tests': 'Солих туршилт', 'si.f.cm': 'ЭТТ тайлбар', 'si.f.by': 'Хариулсан', 'si.f.at': 'Хариулсан огноо',
       'dq.siWait': 'ЭТТ-ийн хариу хүлээж буй асуулга', 'dq.siWait.w': 'Лабын асуулга (Flag = Yes) 3-аас олон хоног хариугүй байна.',
       'dq.woDiff': 'Хуудас ба бүртгэлийн зөрүү', 'dq.woDiff.w': 'Захиалгын хуудасны «хийгдсэн» тэмдгийн тоо өдөр тутмын бүртгэлийн нийлбэрээс зөрж байна.', 'dq.woDiffV': '{0}: хуудсаар {1}, бүртгэлээр {2}',
@@ -150,6 +160,13 @@
       'si.e.dec': 'Choose a decision', 'si.e.tests': 'Choose the replacement tests', 'si.e.save': 'Could not save: {0}',
       'si.reg': 'Register', 'si.r.all': 'All', 'si.r.no': 'Not tested', 'si.r.q': 'With question', 'si.regSearch': 'Search sample, hole, note',
       'si.c.note': 'Note', 'si.c.test': 'Testing', 'si.c.q': 'Question', 'si.c.dup': 'Duplicate CM', 'si.c.temp': 'Room 1 / 2, °C', 'si.c.who': 'Registered by', 'si.no': 'No',
+      'si.c.ph': 'Photo', 'si.r.ph': 'With photo', 'si.k.phSub': '{0} with photo', 'si.phOf': 'Sample photo: {0}', 'ph.n': '{0}/{1}', 'ph.loading': 'Loading photo…', 'ph.err': 'Photo could not be loaded', 'ph.full': 'Download full size', 'ph.prev': 'Previous', 'ph.next': 'Next', 'ph.close': 'Close',
+      'ps.h': 'Update sample photos', 'ps.only': 'visible to admins only', 'ps.sub': 'Reads new and changed photos from each hole\'s «00.Sample Inspection» folder inside the OneDrive «2. Sample Photos» folder on this computer and copies them to the site. Once a day is enough.',
+      'ps.go': 'Update photos', 'ps.pick': 'Change folder', 'ps.stop': 'Stop', 'ps.dir': 'Folder: {0}', 'ps.noDir': 'No folder chosen — pick «2. Sample Photos» the first time', 'ps.last': 'last {0}',
+      'ps.scan': 'Reading folder… {0} photos', 'ps.cmp': 'Comparing with photos on the site…', 'ps.plan': '{0} photos · {1} new · {2} changed', 'ps.up': 'Uploading {0}/{1} · {2}', 'ps.eta': '≈{0} min left',
+      'ps.done': 'Done: {0} new, {1} updated, {2} failed. {3} photos on the site.', 'ps.none': 'No new photos — all {0} photos in the folder are on the site.', 'ps.stopped': 'Stopped: {0}/{1} uploaded. Press again to continue with the rest.',
+      'ps.missing': '{0} photos are on the site but not in the folder (not deleted).', 'ps.e.browser': 'This works in desktop Chrome or Edge.', 'ps.e.perm': 'Permission to read the folder was not granted.',
+      'ps.e.none': 'No «Sample Inspection» folder found in the chosen folder. Pick «2. Sample Photos».', 'ps.e.fail': 'Error: {0}', 'ps.e.n': '{0} photos failed (they will be retried next time):', 'ps.leave': 'Uploading photos — closing the page stops it.',
       'si.f.dec': 'ETT decision', 'si.f.tests': 'Replacement tests', 'si.f.cm': 'ETT comment', 'si.f.by': 'Answered by', 'si.f.at': 'Answered at',
       'dq.siWait': 'Lab questions awaiting ETT reply', 'dq.siWait.w': 'A lab question (Flag = Yes) has had no reply for more than 3 days.',
       'dq.woDiff': 'Sheet vs daily entries', 'dq.woDiff.w': 'The number of done marks on the work order differs from the daily entry total.', 'dq.woDiffV': '{0}: sheet {1}, entries {2}',
@@ -384,6 +401,7 @@
       if (!F.from || F.preset !== 'custom') setPreset(F.preset === 'custom' ? 'all' : F.preset);
       showError(''); $('loading').style.display = 'none';
       if (isRefresh && QA_ST === 'ok') QA_ST = 'idle';
+      if (isRefresh) PH_STALE = true;
       renderFilters(); update(); deepGo();
       if (ADMIN && WANT_DQ) setTab('dq', true);
     } catch (e) { showError(t('err.load', (e && e.message) || e)); }
@@ -1197,7 +1215,7 @@
   /* ---------------- 4б. Дээжийн бүртгэл (ЭТТ хариу) ---------------- */
   // Sample_Inspection.xlsx → Sample_inspection (notebook цаг тутам). ЭТТ-ийн хариу → ETT_response (зөвхөн нэмэгдэнэ; сүүлийнх нь хүчинтэй)
   let SI = [], SI_ERR = '', SI_AT = null, RESP = new Map(), WOBY = new Map();
-  const IS = { st: 'wait', ty: '', q: '', sel: new Set(), vis: [], reg: 'all', rq: '', open: new Set(), bulk: false, arm: false };
+  const IS = { st: 'wait', ty: '', q: '', sel: new Set(), vis: [], phv: [], reg: 'all', rq: '', open: new Set(), bulk: false, arm: false };
   const FORM = new Map();   // дээж (эсвэл 'bulk') → бөглөж буй хариу
   const SI_MAX = 300;
   const DEC = ['order', 'existing', 'substitute', 'skip'];
@@ -1244,7 +1262,8 @@
     $('siSrc').textContent = t('si.src') + (SI_AT ? ' · ' + t('si.at', siWhen(SI_AT)) : '');
     const sc = siScope(), qs = sc.filter((x) => x.flag), wait = qs.filter(siWaiting), done = qs.length - wait.length;
     const box = $('siKpis'); box.innerHTML = '';
-    kpi(box, t('si.k.reg'), fmtI(sc.length), '', [t('si.k.regSub', fmtI(new Set(sc.map((x) => x.hole)).size))]);
+    loadPh(); if (ADMIN && !PS.run) psUi();
+    kpi(box, t('si.k.reg'), fmtI(sc.length), '', [t('si.k.regSub', fmtI(new Set(sc.map((x) => x.hole)).size))].concat(PH_ST === 'ok' ? [t('si.k.phSub', fmtI(sc.filter(hasPh).length))] : []));
     kpi(box, t('si.k.q'), fmtI(qs.length), '', [t('si.k.qSub')]);
     kpi(box, t('si.k.wait'), fmtI(wait.length), '', [wait.length ? t('si.k.waitSub', fmtI(Math.max(...wait.map(siAge)))) : t('si.k.waitNone')], wait.length ? 'warnk' : 'hero');
     kpi(box, t('si.k.done'), fmtI(done), '', [pctF(done, qs.length)]);
@@ -1278,7 +1297,8 @@
     $('siSub').textContent = '· ' + t('si.count', fmtI(list.length));
     const w = $('siList'); w.innerHTML = '';
     if (!list.length) { el('div', { class: 'empty' }, w, SI_ERR ? '–' : t(IS.st === 'wait' && !q && !IS.ty ? 'si.none' : 'si.noMatch')); return; }
-    list.slice(0, 200).forEach((x) => qCard(w, x));
+    IS.phv = list.slice(0, 200);
+    IS.phv.forEach((x) => qCard(w, x));
   }
   function qCard(w, x) {
     const st = siState(x), R = RESP.get(x.sid), L = R && R.last, wo = WOBY.get(x.sid);
@@ -1295,6 +1315,7 @@
     el('span', { class: 'qm' }, nm, ' · ' + [x.lab, dep, wo && wo.lith, fmtDate(x.date), x.who].filter(Boolean).join(' · '));
     el('span', { class: 'qb ' + (st === 'done' ? 'd' : st === 'changed' ? 'c' : 'l') }, hd, st === 'done' ? t('si.b.done') : st === 'changed' ? t('si.b.changed') : t('si.b.wait', fmtI(siAge(x))));
     el('blockquote', { class: 'qt' }, c, x.note || '–');
+    phStrip(c, x);
     if (wo) {
       const ch = el('div', { class: 'qo' }, c); el('span', { class: 'qk' }, ch, t('si.order') + ':');
       TK.forEach((k) => {
@@ -1363,26 +1384,28 @@
   }
   function siRows() {
     const q = IS.rq.trim().toLowerCase();
-    return siScope().filter((x) => (IS.reg === 'all' || (IS.reg === 'no' ? x.no : x.flag)) && (!q || (x.sid + ' ' + x.lab + ' ' + x.note + ' ' + x.hole).toLowerCase().includes(q))).slice().reverse();
+    return siScope().filter((x) => (IS.reg === 'all' || (IS.reg === 'no' ? x.no : IS.reg === 'ph' ? hasPh(x) : x.flag)) && (!q || (x.sid + ' ' + x.lab + ' ' + x.note + ' ' + x.hole).toLowerCase().includes(q))).slice().reverse();
   }
   function renderInspReg(sc) {
-    const cnt = { all: sc.length, no: sc.filter((x) => x.no).length, q: sc.filter((x) => x.flag).length };
-    chipRow($('siRegF'), ['all', 'no', 'q'], IS.reg, (k) => t('si.r.' + k), (k) => cnt[k], (k) => { IS.reg = k; renderInsp(); });
+    const cnt = { all: sc.length, no: sc.filter((x) => x.no).length, q: sc.filter((x) => x.flag).length, ph: PH_ST === 'ok' ? sc.filter(hasPh).length : null };
+    if (IS.reg === 'ph' && PH_ST !== 'ok') IS.reg = 'all';
+    chipRow($('siRegF'), ['all', 'no', 'q', 'ph'], IS.reg, (k) => t('si.r.' + k), (k) => cnt[k], (k) => { IS.reg = k; renderInsp(); });
     const rows = siRows();
     $('siRegSub').textContent = '· ' + t('wo.count', fmtI(rows.length));
     const w = $('siReg'), more = $('siRegMore');
     if (!rows.length) { w.innerHTML = ''; el('div', { class: 'empty' }, w, t('noData')); more.hidden = true; return; }
-    const cols = [['col.date'], ['col.hole'], ['wo.c.sample'], ['wo.c.lab', 'opt'], ['si.c.note'], ['si.c.test'], ['si.c.q'], ['si.c.dup', 'opt'], ['si.c.temp', 'num opt'], ['si.c.who', 'opt']];
+    const cols = [['col.date'], ['col.hole'], ['wo.c.sample'], ['si.c.ph'], ['wo.c.lab', 'opt'], ['si.c.note'], ['si.c.test'], ['si.c.q'], ['si.c.dup', 'opt'], ['si.c.temp', 'num opt'], ['si.c.who', 'opt']];
     let h = '<table class="tbl dtbl sireg"><thead><tr>' + cols.map(([k, c]) => '<th scope="col"' + (c ? ' class="' + c + '"' : '') + '>' + escH(t(k)) + '</th>').join('') + '</tr></thead><tbody>';
     rows.slice(0, SI_MAX).forEach((x) => {
       const st = x.flag ? siState(x) : '', R = RESP.get(x.sid);
       const qcell = x.flag ? '<span class="qtag ' + (st === 'done' ? 'd' : 'l') + '" title="' + escH(st === 'done' && R ? decText(R.last) : '') + '">' + escH(t(st === 'done' ? 'si.b.done' : 'si.st.wait')) + '</span>' : '';
-      h += '<tr><td class="nw">' + escH(fmtDate(x.date)) + '</td><td class="nw">' + escH(x.hole) + '</td><td class="nw">' + escH(x.sid) + '</td><td class="nw opt">' + escH(x.lab) + '</td>'
+      h += '<tr><td class="nw">' + escH(fmtDate(x.date)) + '</td><td class="nw">' + escH(x.hole) + '</td><td class="nw">' + escH(x.sid) + '</td><td class="phc" data-k="' + escH(x.sid) + '">' + (PH_ST === 'ok' ? (hasPh(x) ? '' : '–') : PH_ST === 'load' ? '…' : '') + '</td><td class="nw opt">' + escH(x.lab) + '</td>'
         + '<td class="note2" title="' + escH(x.note) + '">' + escH(x.note.length > 140 ? x.note.slice(0, 140) + '…' : x.note) + '</td>'
         + '<td>' + (x.no ? '<span class="qtag x">' + escH(t('si.no')) + '</span>' : '') + '</td><td>' + qcell + '</td><td class="opt">' + escH(x.dup) + '</td>'
         + '<td class="num opt nw">' + [x.t1, x.t2].map((v) => (v == null ? '–' : fmt(v, 1))).join(' / ') + '</td><td class="opt nw">' + escH(x.who) + '</td></tr>';
     });
     w.innerHTML = h + '</tbody></table>';
+    if (PH_ST === 'ok') { const shown = rows.slice(0, SI_MAX), by = new Map(shown.map((x) => [x.sid, x])); w.querySelectorAll('td.phc').forEach((td) => { const x = by.get(td.dataset.k); if (x && hasPh(x)) phThumb(td, x, photosOf(x)[0], shown, 'sm'); }); }
     more.hidden = rows.length <= SI_MAX; more.textContent = t('wo.more', fmtI(SI_MAX));
   }
   async function siExport(kind) {
@@ -1406,6 +1429,268 @@
       ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: head.length } };
       saveBlob(new Blob([await wb.xlsx.writeBuffer()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), name + '.xlsx');
     } catch (e) { alert(t('exp.err', e && e.message ? e.message : e)); } finally { btn.disabled = false; }
+  }
+
+  /* ---- Дээжийн зураг (00.Sample Inspection → хавсралт) ---- */
+  // Зураг нь дээжийн QR код (эсвэл лабын дугаар)-аар холбогдоно. Табыг анх нээхэд л ачаална.
+  let PH = new Map(), PHN = new Map(), PH_ST = 'idle', PH_STALE = false, PH_BUSY = false;   // PH_ST: idle · load · ok · err
+  const BLOBS = new Map();
+  const phKey = (s) => sStr(s).toUpperCase();
+  const phApi = () => (window.LP_FIXTURE && window.LP_FIXTURE.phApi) || API;
+  // Шинэ хүснэгтэд байвал түүнийг, үгүй бол хуучныг харуулна
+  const photosOf = (x) => (x.lab && PHN.get(phKey(x.lab))) || PH.get(phKey(x.sid)) || (x.lab ? PH.get('L:' + phKey(x.lab)) : null) || [];
+  const hasPh = (x) => photosOf(x).length > 0;
+  async function phRows(A, url, fields, oid) {
+    let off = 0, rows = [];
+    for (let g = 0; g < 40; g++) {
+      const d = await A.get(url + '/query', { where: '1=1', outFields: fields, orderByFields: oid, resultOffset: off, resultRecordCount: 1000, returnGeometry: false });
+      if (d.error) throw new Error(d.error.message || 'query');
+      const fs = d.features || []; rows = rows.concat(fs.map((f) => f.attributes || f));
+      if (!d.exceededTransferLimit || !fs.length) break; off += fs.length;
+    }
+    return rows;
+  }
+  async function phAtt(A, url, ids, take) {   // хавсралтын жагсаалт (250-аар)
+    for (let i = 0; i < ids.length; i += 250) {
+      const d = await A.get(url + '/queryAttachments', { objectIds: ids.slice(i, i + 250).join(','), returnMetadata: false });
+      if (d.error) throw new Error(d.error.message || 'queryAttachments');
+      (d.attachmentGroups || []).forEach((g) => take(g.parentObjectId, (g.attachmentInfos || []).filter((x) => /^image\//i.test(x.contentType || 'image/')).sort((p, q) => p.id - q.id)));
+    }
+  }
+  const vOrd = (v) => (!v ? 0 : /^d$/i.test(v) ? 1 : 2);
+  async function loadPh() {
+    const A = phApi(); if (!A || PH_BUSY || ((PH_ST === 'ok' || PH_ST === 'err') && !PH_STALE)) return;
+    const prev = PH_ST; PH_STALE = false; PH_BUSY = true; if (prev !== 'ok') PH_ST = 'load';
+    const soft = (p) => p.then(() => true).catch((e) => { if (window.console) console.warn('sample photos:', (e && e.message) || e); return false; });
+    const M = new Map(), N = new Map(), put = (map, k, ps) => { if (!k || k === 'L:') return; map.set(k, (map.get(k) || []).concat(ps)); };
+    const oldSrc = soft((async () => {   // хуучин (Survey123-ын хавсралт): QR код эсвэл лабын №-оор
+      const rows = await phRows(A, CONFIG.sph, 'objectid,qr_code_1,lab_code_1', 'objectid'), by = new Map(rows.map((a) => [a.objectid, a]));
+      await phAtt(A, CONFIG.sph, rows.map((a) => a.objectid), (oid, infos) => {
+        const a = by.get(oid); if (!a || !infos.length) return;
+        const ps = infos.map((x) => ({ id: x.id, name: x.name, v: '', url: CONFIG.sph + '/' + oid + '/attachments/' + x.id }));
+        put(M, phKey(a.qr_code_1), ps); put(M, 'L:' + phKey(a.lab_code_1), ps);
+      });
+    })());
+    const newSrc = soft((async () => {   // шинэ (Sample_photos): лабын №-оор
+      const rows = await phRows(A, CONFIG.phot, 'OBJECTID,lab_code,variant,file_name', 'OBJECTID'), by = new Map(rows.map((a) => [a.OBJECTID, a]));
+      await phAtt(A, CONFIG.phot, rows.map((a) => a.OBJECTID), (oid, infos) => {
+        const a = by.get(oid); if (!a || !infos.length) return; const x = infos[infos.length - 1];
+        put(N, phKey(a.lab_code), [{ id: x.id, name: sStr(a.file_name) || x.name, v: sStr(a.variant), url: CONFIG.phot + '/' + oid + '/attachments/' + x.id }]);
+      });
+      N.forEach((ps) => ps.sort((p, q) => vOrd(p.v) - vOrd(q.v) || p.name.localeCompare(q.name)));
+    })());
+    const [okOld, okNew] = await Promise.all([oldSrc, newSrc]);
+    if (okOld || okNew) { PH = M; PHN = N; PH_ST = 'ok'; } else if (prev !== 'ok') PH_ST = 'err';
+    PH_BUSY = false;
+    if (TAB === 'insp') renderInsp();
+  }
+  function blobUrl(url) {
+    if (BLOBS.has(url)) return BLOBS.get(url);
+    const pr = phApi().blob(url).then((b) => { if (b && b.type && !/^image\//i.test(b.type)) throw new Error('not image'); return URL.createObjectURL(b); });
+    pr.catch(() => BLOBS.delete(url)); BLOBS.set(url, pr); return pr;
+  }
+  const sizedUrl = (p, w) => p.url + (p.url.includes('?') ? '&' : '?') + 'w=' + w;
+  let lazyObs = null;
+  function lazyImg(box, p, w) {
+    const ph = el('div', { class: 'ph-ph' }, box, '…');
+    const load = () => {
+      blobUrl(sizedUrl(p, w)).catch(() => blobUrl(p.url)).then((u) => {
+        const img = el('img', { alt: '', decoding: 'async' }); img.onload = () => ph.remove(); img.onerror = () => { img.remove(); ph.textContent = '×'; }; img.src = u; box.appendChild(img);
+      }).catch(() => { ph.textContent = '×'; });
+    };
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    if (!lazyObs) lazyObs = new IntersectionObserver((ents) => ents.forEach((e) => { if (e.isIntersecting) { lazyObs.unobserve(e.target); if (e.target.__load) e.target.__load(); } }), { rootMargin: '300px' });
+    box.__load = load; lazyObs.observe(box);
+  }
+  const phItems = (list) => { const it = []; list.forEach((x) => photosOf(x).forEach((p) => it.push({ p, x }))); return it; };
+  function phThumb(parent, x, p, list, size) {
+    const ps = photosOf(x);
+    const b = el('button', { class: 'thumb' + (size ? ' ' + size : ''), type: 'button', 'aria-label': t('si.phOf', x.sid) }, parent);
+    lazyImg(b, p, size === 'sm' ? 240 : 400);
+    if (size === 'sm' && ps.length > 1) el('span', { class: 'n' }, b, String(ps.length));
+    b.addEventListener('click', () => { const items = phItems(list); openPhotos(items, Math.max(0, items.findIndex((it) => it.p === p))); });
+  }
+  function phStrip(c, x) {
+    const ps = photosOf(x); if (!ps.length) return;
+    const s = el('div', { class: 'qph' }, c);
+    ps.slice(0, 8).forEach((p) => phThumb(s, x, p, IS.phv || [x], ''));
+  }
+  let PV = { items: [], i: 0 };
+  function openPhotos(items, i) { if (!items.length) return; PV = { items, i }; showPhoto(); const d = $('photoDlg'); if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute('open', ''); }
+  function showPhoto() {
+    const it = PV.items[PV.i]; if (!it) return; const x = it.x, ps = photosOf(x), k = ps.indexOf(it.p);
+    $('photoTtl').textContent = [x.sid, x.lab, x.hole].filter(Boolean).join(' · ') + (ps.length > 1 ? ' · ' + t('ph.n', k + 1, ps.length) : '');
+    $('photoCount').textContent = PV.items.length > 1 ? t('ph.n', PV.i + 1, PV.items.length) : '';
+    $('photoNote').textContent = [it.p.name, fmtDate(x.date), x.who, x.note].filter(Boolean).join(' · ');
+    $('photoPrev').disabled = PV.i <= 0; $('photoNext').disabled = PV.i >= PV.items.length - 1;
+    const box = $('photoBox'); box.innerHTML = ''; const ph = el('div', { class: 'ph-ph' }, box, t('ph.loading'));
+    blobUrl(sizedUrl(it.p, 1600)).catch(() => blobUrl(it.p.url)).then((u) => { if (PV.items[PV.i] !== it) return; ph.remove(); el('img', { alt: x.sid, src: u }, box); }).catch(() => { ph.textContent = t('ph.err'); });
+    const nx = PV.items[PV.i + 1]; if (nx) blobUrl(sizedUrl(nx.p, 1600)).catch(() => {});
+  }
+  async function photoFull(btn) {
+    const it = PV.items[PV.i]; if (!it) return; btn.disabled = true;
+    try { const b = await phApi().blob(it.p.url); saveBlob(b, it.p.name || (it.x.sid + '.jpg')); }
+    catch (e) { $('photoNote').textContent = t('ph.err'); } finally { btn.disabled = false; }
+  }
+  function wirePhotos() {
+    const d = $('photoDlg');
+    $('photoClose').addEventListener('click', () => d.close());
+    $('photoPrev').addEventListener('click', () => { if (PV.i > 0) { PV.i--; showPhoto(); } });
+    $('photoNext').addEventListener('click', () => { if (PV.i < PV.items.length - 1) { PV.i++; showPhoto(); } });
+    $('photoFull').addEventListener('click', (e) => photoFull(e.currentTarget));
+    d.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') $('photoPrev').click(); if (e.key === 'ArrowRight') $('photoNext').click(); });
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+    $('psGo').addEventListener('click', () => psRun(false));
+    $('psPick').addEventListener('click', () => psRun(true));
+    $('psStop').addEventListener('click', () => { PS.stop = true; $('psStop').disabled = true; setTimeout(() => { $('psStop').disabled = false; }, 1500); });
+  }
+
+  /* ---- Зураг шинэчлэх (зөвхөн админ): компьютер дээрх OneDrive хавтас → Sample_photos ----
+     Хөтөч (Chrome/Edge) компьютерийн хавтсыг шууд уншина (File System Access). OneDrive-ийн
+     «Files On-Demand» файлыг уншихад OneDrive өөрөө татаж өгнө. Нэвтрэлт нь сайтын одоогийн
+     нэвтрэлт — нууц үг, токен хадгалахгүй. Шинэ/өөрчлөгдсөн зургийг багасгаад хавсаргана. */
+  const PS = { run: false, stop: false, errs: [] };
+  const PS_RE = /^(\d{5}_\d{3})(?:_(.+))?\.(jpe?g|png)$/i;
+  const isInsp = (n) => /sample\s*insp/i.test(n || '');
+  function idb(op, val) {
+    return new Promise((ok, no) => {
+      if (!window.indexedDB) { no(new Error('idb')); return; }
+      const rq = indexedDB.open('lp_photo', 1);
+      rq.onupgradeneeded = () => rq.result.createObjectStore('h');
+      rq.onerror = () => no(rq.error);
+      rq.onsuccess = () => {
+        try { const st = rq.result.transaction('h', op === 'get' ? 'readonly' : 'readwrite').objectStore('h'), r = op === 'get' ? st.get('dir') : st.put(val, 'dir'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }
+        catch (e) { no(e); }
+      };
+    });
+  }
+  const fsPick = () => (window.LP_FIXTURE && window.LP_FIXTURE.pickDir) || (window.showDirectoryPicker ? () => window.showDirectoryPicker({ id: 'ett-sample-photos', mode: 'read' }) : null);
+  async function psDir(forcePick) {
+    let h = null;
+    if (!forcePick) { try { h = await idb('get'); } catch (e) { h = null; } }
+    if (h && h.queryPermission) {
+      let st = await h.queryPermission({ mode: 'read' });
+      if (st !== 'granted') st = await h.requestPermission({ mode: 'read' });
+      if (st !== 'granted') throw new Error(t('ps.e.perm'));
+    }
+    if (!h) { h = await fsPick()(); try { await idb('put', h); } catch (e) { /* хадгалж чадахгүй бол дараа дахин сонгоно */ } }
+    store.set('ps_dir', h.name || '');
+    return h;
+  }
+  async function psScan(root, tick) {
+    const out = [];
+    async function walk(dir, path, depth, ins) {
+      for await (const [name, h] of dir.entries()) {
+        if (PS.stop) return;
+        if (h.kind === 'directory') { if (depth < 5) await walk(h, path.concat(name), depth + 1, ins >= 0 ? ins : (isInsp(name) ? path.length : -1)); }
+        else if (ins >= 0 && /\.(jpe?g|png)$/i.test(name)) {
+          const hole = ins > 0 ? path[ins - 1] : (root.name || '');
+          out.push({ h, name, hole, key: (hole + '/' + name).toLowerCase() });
+          if (out.length % 100 === 0) tick(out.length);
+        }
+      }
+    }
+    await walk(root, [], 0, isInsp(root.name) ? 0 : -1);
+    return out;
+  }
+  async function psShrink(file) {
+    const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    const k = Math.min(1, CONFIG.phMax / Math.max(bmp.width, bmp.height)), w = Math.max(1, Math.round(bmp.width * k)), h = Math.max(1, Math.round(bmp.height * k));
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    c.getContext('2d').drawImage(bmp, 0, 0, w, h); if (bmp.close) bmp.close();
+    const blob = await new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error('jpeg'))), 'image/jpeg', 0.86));
+    return { blob, w, h };
+  }
+  const psChk = (d, what) => { if (!d || d.error) throw new Error((d && d.error && (d.error.message || (d.error.details || []).join(' '))) || what); return d; };
+  async function psOne(A, it, row) {
+    const file = it.file, img = await psShrink(file), m = PS_RE.exec(it.name);
+    const attrs = { photo_key: it.hole + '/' + it.name, hole_dir: it.hole, lab_code: m ? m[1] : it.name.replace(/\.[^.]+$/, ''), variant: m && m[2] ? m[2] : null, file_name: it.name,
+      file_size: file.size, file_mtime: file.lastModified, img_w: img.w, img_h: img.h, uploaded: Date.now() };
+    const att = () => { const fd = new FormData(); fd.append('attachment', img.blob, it.name.replace(/\.[^.]+$/, '') + '.jpg'); return fd; };
+    if (!row) {
+      const d = psChk(await A.post(CONFIG.phot + '/addFeatures', { features: JSON.stringify([{ attributes: attrs }]) }), 'addFeatures');
+      const r = (d.addResults || [])[0]; if (!r || !r.success) throw new Error((r && r.error && r.error.description) || 'addFeatures');
+      try { const a = psChk(await A.form(CONFIG.phot + '/' + r.objectId + '/addAttachment', att()), 'addAttachment'); if (!a.addAttachmentResult || !a.addAttachmentResult.success) throw new Error('addAttachment'); }
+      catch (e) { await A.post(CONFIG.phot + '/deleteFeatures', { objectIds: String(r.objectId) }).catch(() => {}); throw e; }
+      return 'add';
+    }
+    const ai = psChk(await A.get(CONFIG.phot + '/' + row.OBJECTID + '/attachments', {}), 'attachments').attachmentInfos || [];
+    const fd = att(); let a;
+    if (ai.length) { fd.append('attachmentId', String(ai[ai.length - 1].id)); a = psChk(await A.form(CONFIG.phot + '/' + row.OBJECTID + '/updateAttachment', fd), 'updateAttachment'); if (!a.updateAttachmentResult || !a.updateAttachmentResult.success) throw new Error('updateAttachment'); }
+    else { a = psChk(await A.form(CONFIG.phot + '/' + row.OBJECTID + '/addAttachment', fd), 'addAttachment'); if (!a.addAttachmentResult || !a.addAttachmentResult.success) throw new Error('addAttachment'); }
+    attrs.OBJECTID = row.OBJECTID;
+    psChk(await A.post(CONFIG.phot + '/updateFeatures', { features: JSON.stringify([{ attributes: attrs }]) }), 'updateFeatures');
+    return 'upd';
+  }
+  function psUi() {
+    const last = store.get('ps_last', null), dir = store.get('ps_dir', '');
+    $('psDir').textContent = (dir ? t('ps.dir', dir) : t('ps.noDir')) + (last && last.at ? ' · ' + t('ps.last', ubIso(last.at).replace('T', ' ')) : '');
+    $('psGo').disabled = PS.run || !API && !(window.LP_FIXTURE && window.LP_FIXTURE.phApi); $('psPick').disabled = PS.run; $('psStop').hidden = !PS.run;
+    if (!PS.run && !fsPick()) { $('psGo').disabled = true; $('psPick').disabled = true; psMsg(t('ps.e.browser'), 'err'); }
+  }
+  function psMsg(txt, cls) { const m = $('psMsg'); m.textContent = txt || ''; m.className = 'psmsg' + (cls ? ' ' + cls : ''); }
+  function psBar(f) { const b = $('psBar'); b.hidden = f == null; if (f != null) b.firstElementChild.style.width = Math.round(Math.max(0, Math.min(1, f)) * 100) + '%'; }
+  function psErrs() {
+    const ul = $('psErr'); ul.innerHTML = ''; ul.hidden = !PS.errs.length; if (!PS.errs.length) return;
+    el('li', { class: 'h' }, ul, t('ps.e.n', fmtI(PS.errs.length)));
+    PS.errs.slice(0, 12).forEach((e) => el('li', null, ul, e));
+  }
+  const psLeave = (e) => { e.preventDefault(); e.returnValue = t('ps.leave'); return e.returnValue; };
+  async function psRun(forcePick) {
+    if (PS.run) return;
+    const A = phApi(); if (!A || !fsPick()) { psUi(); return; }
+    PS.run = true; PS.stop = false; PS.errs = []; psErrs(); psUi(); psBar(null);
+    window.addEventListener('beforeunload', psLeave);
+    let nAdd = 0, nUpd = 0, done = 0, todo = [];
+    try {
+      const root = await psDir(forcePick); psUi();
+      psMsg(t('ps.scan', 0));
+      const files = await psScan(root, (n) => psMsg(t('ps.scan', fmtI(n))));
+      if (PS.stop) throw new Error('stop');
+      if (!files.length) throw new Error(t('ps.e.none'));
+      psMsg(t('ps.cmp'));
+      const rows = await phRows(A, CONFIG.phot, 'OBJECTID,photo_key,file_size,file_mtime', 'OBJECTID'), have = new Map();
+      rows.forEach((r) => have.set(sStr(r.photo_key).toLowerCase(), r));
+      const seen = new Set();
+      for (let i = 0; i < files.length; i++) {
+        const it = files[i]; if (seen.has(it.key)) continue; seen.add(it.key);
+        it.file = await it.h.getFile();
+        const r = have.get(it.key);
+        if (!r) todo.push({ it, row: null });
+        else if (+r.file_size !== it.file.size || Math.abs((+r.file_mtime || 0) - it.file.lastModified) > 2000) todo.push({ it, row: r });
+        if (i % 200 === 0) psMsg(t('ps.cmp') + ' ' + fmtI(i) + '/' + fmtI(files.length));
+      }
+      const nNew = todo.filter((x) => !x.row).length, missing = [...have.keys()].filter((k) => !seen.has(k)).length;
+      const plan = t('ps.plan', fmtI(seen.size), fmtI(nNew), fmtI(todo.length - nNew)) + (missing ? ' · ' + t('ps.missing', fmtI(missing)) : '');
+      if (!todo.length) { psMsg(t('ps.none', fmtI(seen.size)) + (missing ? ' ' + t('ps.missing', fmtI(missing)) : ''), 'ok'); store.set('ps_last', { at: Date.now(), n: 0 }); return; }
+      const t0 = Date.now(); let next = 0;
+      const show = (name) => {
+        const el2 = (Date.now() - t0) / 1000, left = done ? Math.ceil(el2 / done * (todo.length - done) / 60) : null;
+        psMsg(plan + '\n' + t('ps.up', fmtI(done), fmtI(todo.length), name || '') + (left != null && done >= 3 ? ' · ' + t('ps.eta', fmtI(left)) : '')); psBar(done / todo.length);
+      };
+      show('');
+      const worker = async () => {
+        while (!PS.stop && next < todo.length) {
+          const job = todo[next++], nm = job.it.hole + '/' + job.it.name;
+          try { const r = await psOne(A, job.it, job.row); if (r === 'add') nAdd++; else nUpd++; }
+          catch (e) { PS.errs.push(nm + ' — ' + ((e && e.message) || e)); psErrs(); }
+          job.it.file = null; done++; show(nm);
+        }
+      };
+      await Promise.all([worker(), worker(), worker()]);
+      store.set('ps_last', { at: Date.now(), n: nAdd + nUpd });
+      if (PS.stop) psMsg(t('ps.stopped', fmtI(done), fmtI(todo.length)), 'warn');
+      else psMsg(t('ps.done', fmtI(nAdd), fmtI(nUpd), fmtI(PS.errs.length), fmtI(rows.length + nAdd)), PS.errs.length ? 'warn' : 'ok');
+    } catch (e) {
+      const msg = (e && e.message) || String(e);
+      if (msg === 'stop') psMsg(t('ps.stopped', fmtI(done), fmtI(todo.length)), 'warn');
+      else if (e && e.name === 'AbortError') psMsg('');   // хавтас сонгохоо болисон
+      else psMsg(t('ps.e.fail', msg), 'err');
+    } finally {
+      PS.run = false; window.removeEventListener('beforeunload', psLeave); psUi();
+      if (nAdd + nUpd) { PH_STALE = true; loadPh(); }
+      if (!PS.errs.length && !PS.stop) setTimeout(() => { if (!PS.run) psBar(null); }, 4000);
+    }
   }
 
   /* ---------------- 5. Өгөгдлийн чанар ---------------- */
@@ -1604,6 +1889,7 @@
     document.documentElement.lang = LANG; document.title = t('docTitle');
     document.querySelectorAll('[data-i18n]').forEach((n) => { n.textContent = t(n.dataset.i18n); });
     document.querySelectorAll('[data-i18n-ph]').forEach((n) => { n.placeholder = t(n.dataset.i18nPh); });
+    document.querySelectorAll('[data-i18n-al]').forEach((n) => { n.setAttribute('aria-label', t(n.dataset.i18nAl)); });
     document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
     if (USER) $('userBtn').textContent = USER + ' · ' + t('signout');
     if (window.ETT) window.ETT.setLang(LANG);
@@ -1643,7 +1929,7 @@
 
   /* ---------------- Эхлэл ---------------- */
   function boot() {
-    applyI18n(); wire(); wireQA();
+    applyI18n(); wire(); wireQA(); wirePhotos();
     const h = location.hash.slice(1); if (TABS.includes(h)) setTab(h, true);
     { let qt = null; try { qt = new URLSearchParams(location.search).get('tab'); } catch (e) { /* хуучин хөтөч */ } if (TABS.includes(qt)) { setTab(qt, true); history.replaceState(null, '', location.pathname + '#' + qt); } }
     if (window.LP_FIXTURE) { // зөвхөн локал туршилтад
@@ -1660,7 +1946,11 @@
       API = {
         query: (url, q) => esriRequest(url + '/query', { query: Object.assign({ f: 'json' }, q), responseType: 'json' }).then((r) => r.data),
         info: (url) => esriRequest(url, { query: { f: 'json' }, responseType: 'json' }).then((r) => r.data),
-        add: (url, features) => esriRequest(url + '/addFeatures', { method: 'post', query: { f: 'json', features: JSON.stringify(features) }, responseType: 'json' }).then((r) => r.data)
+        add: (url, features) => esriRequest(url + '/addFeatures', { method: 'post', query: { f: 'json', features: JSON.stringify(features) }, responseType: 'json' }).then((r) => r.data),
+        get: (url, q) => esriRequest(url, { query: Object.assign({ f: 'json' }, q), responseType: 'json' }).then((r) => r.data),
+        post: (url, q) => esriRequest(url, { method: 'post', query: Object.assign({ f: 'json' }, q), responseType: 'json' }).then((r) => r.data),
+        form: (url, fd) => { fd.append('f', 'json'); return esriRequest(url, { method: 'post', body: fd, responseType: 'json' }).then((r) => r.data); },
+        blob: (url) => esriRequest(url, { responseType: 'blob' }).then((r) => r.data)
       };
       let started = false;
       const start = () => {
