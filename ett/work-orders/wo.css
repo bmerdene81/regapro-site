@@ -282,3 +282,20 @@ a.sp-link{cursor:pointer}
 .trw.fr{color:#c97a00}
 .sp-why.sp-warn{color:#a3271b;background:#fdf0ee;border-radius:4px;padding:4px 6px}
 .sp-why.sp-warn.fr{color:#8a4b00;background:#fff6e5}
+
+/* «Захиалга бэлдэх» — хоосон эхлэл (цооног сонгох → Үүсгэх) */
+.mkstart{display:flex;align-items:flex-start;justify-content:center;min-height:calc(100vh - 230px);padding:48px 24px}
+.mks{max-width:620px;width:100%;text-align:center}
+.mks-ic{width:56px;height:56px;margin:0 auto 10px;display:block}
+.mks h2{font:600 20px/1.3 var(--font);margin:6px 0 8px}
+.mks p{color:var(--ink-2);margin:0 auto 18px;max-width:560px;line-height:1.55}
+.mks-steps{list-style:none;display:flex;justify-content:center;gap:8px;padding:0;margin:0 0 18px;flex-wrap:wrap}
+.mks-steps li{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink-3);border:1px solid #dfe5ea;border-radius:999px;padding:4px 12px 4px 5px;background:#fff}
+.mks-steps li b{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;background:#eef1f4;color:var(--ink-2);font-size:11.5px}
+.mks-steps li.on{color:var(--ink);border-color:#9cc7a4;background:#f1f8f2;font-weight:600}.mks-steps li.on b{background:#2e8b3d;color:#fff}
+.mks-steps li.done{color:var(--ink-2)}.mks-steps li.done b{background:#d8ecdc;color:#1e6b2c}
+.mks-btn{min-height:40px;padding:8px 22px;font-size:14px}
+.mks-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 18px;text-align:left;border:1px solid #e3e8ec;border-radius:12px;padding:12px 16px;margin:0 0 18px;background:#fafbfc;font-size:13px}
+.mks-sum .kv{display:grid;grid-template-columns:130px 1fr;gap:8px}.mks-sum .k{color:var(--ink-3)}
+.mks-act{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.genb{margin-top:8px}
