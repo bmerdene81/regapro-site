@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Лабын хэрэгслүүд · RegaPro</title>
+<link rel="icon" href="../images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../ett/shared/ett.css?v=20261208a">
+<link rel="stylesheet" href="../ett/shared/hub.css?v=20261208a">
+<style>
+/* Зөвхөн лабын нүүр. /ett-ийн hub.css-ийг өөрчлөхгүй. */
+.lab .hero-grid{grid-template-columns:minmax(0,680px)}
+.lab.is-hub{background:#090d16}
+.lab.is-hub .ett-hero{display:none}
+.lab.is-hub main{min-height:calc(100vh - 62px);padding-top:36px}
+.lab main{padding-top:36px}
+.lab-sec+.lab-sec{margin-top:42px}
+.lab .tool{cursor:default}
+.lab .tool .ds{display:block;-webkit-line-clamp:unset}
+.lab .intro{margin:0 0 28px}
+.lab .intro h1{margin:0 0 8px;font:800 clamp(1.6rem,2.6vw,2.15rem)/1.2 var(--ett-font-head);color:#fff}
+.lab .intro p{margin:0;max-width:640px;color:rgba(224,246,255,.78)}
+.lab .hello{margin-bottom:16px}
+</style>
+</head>
+<body class="hub lab is-checking">
+<header class="top">
+  <a class="brand" href="../" aria-label="RegaPro"><img src="../images/logo-horizontal-white.png" alt="RegaPro" width="150" height="30"></a>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="ttl"><span data-t="hubTitle">Лабын хэрэгслүүд</span><small data-t="hubSub">regapro.com/labtool</small></div>
+  <div class="acts">
+    <div class="lang" role="group" aria-label="Хэл / Language">
+      <button type="button" data-lang="mn" aria-pressed="true">MN</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="tbtn" id="userBtn" type="button" hidden>Гарах</button>
+  </div>
+</header>
+
+<section class="ett-hero" aria-labelledby="gateTitle">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../">RegaPro</a><span aria-hidden="true">›</span><span data-t="crumb">Лаборатори</span></nav>
+        <p class="eyebrow" data-t="eyebrow">Лабын хэрэгслүүд</p>
+        <h1 class="hero-title" id="gateTitle" data-t="gateTitle">RegaPro Лабын хэрэгслүүд</h1>
+        <p class="hero-lead" data-t="gateLead">Шалгагч, тайлан, хүлээлцэх акт, QR. Нэвтрээд харна.</p>
+        <div class="hero-actions checking" id="checking" role="status" data-t="checking">Нэвтрэлт шалгаж байна…</div>
+        <div class="hero-actions" id="gate" hidden>
+          <div class="err" id="gateErr" role="alert" hidden></div>
+          <button class="btn btn-primary" id="signinBtn" type="button" data-t="signinBtn">ArcGIS эрхээр нэвтрэх</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main id="hubMain" hidden>
+  <div class="glow-g" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="intro">
+      <p class="hello" id="hello"><i aria-hidden="true"></i><b id="helloName">Сайн байна уу</b></p>
+      <h1 data-t="hubH">RegaPro Лабын хэрэгслүүд</h1>
+      <p data-t="hubLead">Зургаан хэрэгслийн харагдац. Одоогоор нээгдэхгүй — удахгүй.</p>
+    </div>
+    <div id="groups"></div>
+  </div>
+</main>
+
+<script src="app.js?v=20261208a"></script>
+<script src="https://js.arcgis.com/4.32/"></script>
+<script>LAB.boot();</script>
+</body>
+</html>
