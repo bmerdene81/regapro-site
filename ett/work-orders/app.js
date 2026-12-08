@@ -155,7 +155,7 @@
   }
 
   /* ---------- төлөв ---------- */
-  const S = { tab: 'past', past: '', src: '', hole: '', samples: [], L: null, curves: null, cur: null, filt: 'all', grp: '', q: '', checked: new Set(), prep: '', rev: '', srcNote: () => '', dirty: false };
+  const S = { tab: 'past', past: '', src: '', gen: false, hole: '', samples: [], L: null, curves: null, cur: null, filt: 'all', grp: '', q: '', checked: new Set(), prep: '', rev: '', srcNote: () => '', dirty: false };
 
   function mk(o) { return Object.assign({ hole: '', sid: '', f: null, t: null, thk: null, lith: '', cond: '', r: null, photo: null, wth: '', lab: '', com: '', prev: null, zone: '', zoneInf: false, tests: new Set(), auto: true, why: [], cp: '', ns: '', oid: null }, o); }
   // «Чулуулгийн дээжлэлт»-ийн мэдээллээр (төлөв, хатуулаг, өгөршил, бүс, зураг) дээжийг баяжуулна
@@ -206,8 +206,8 @@
     const h = ETT.holes.find((x) => !x.wo) || ETT.holes[0];
     return h ? 'ett:' + h.h : WO.length ? 'wo:' + WO[0].name : '';
   }
-  function loadSource(src) {
-    S.src = src || ''; S.cur = null; S.checked.clear(); S.L = null; S.seams = null; S.curves = null; S.srcNote = () => ''; S.samples = []; S.hole = ''; S.grp = '';
+  function loadSource(src, gen) {
+    S.src = src || ''; S.gen = false; S.cur = null; S.checked.clear(); S.L = null; S.seams = null; S.curves = null; S.srcNote = () => ''; S.samples = []; S.hole = ''; S.grp = '';
     if (S.src.startsWith('ett:')) {
       const h = ETT.holes.find((x) => x.h === S.src.slice(4)); if (!h) return;
       const sh = WO.find((x) => x.name === h.h), ord = new Map(sh ? sh.rows.map((r) => [normSid(r.sid), r]) : []);
@@ -222,7 +222,14 @@
       const nm = S.samples.filter((s) => s.oid != null).length, nz = S.samples.filter((s) => !s.zone).length, n = S.samples.length;
       S.srcNote = () => $f('{0} — өмнөх захиалгын {1} дээж; өмнө захиалсныг саарал хүрээгээр харуулна.', holeLbl(sh.name), n) + ' ' + $f('«Чулуулгийн дээжлэлт»-тэй тулгасан: {0} / {1}.', nm, n) + (nz ? ' ' + $f('Бүсгүй {0} дээжийн бүсийг нүүрсний (CO) дээжээс тооцоолсон.', nz) : '');
     }
-    if (S.samples.length) { suggest(); needPhotos(S.samples); }
+    S.gen = !!gen && S.samples.length > 0;
+    if (S.gen) { suggest(); needPhotos(S.samples); }
+  }
+  // «Үүсгэх» — сонгосон цооногийн бүх дээжид дүрмээр шинжилгээ санал болгоно
+  function generate() {
+    if (!S.src || !S.samples.length) { toast($t('Эхлээд цооног сонгоно уу')); return; }
+    S.gen = true; S.cur = null; suggest(); needPhotos(S.samples); renderMake(); window.scrollTo(0, 0);
+    toast($f('{0}: {1} дээжид шинжилгээг санал болголоо', S.hole, S.samples.length));
   }
 
   /* ---------- санал болгох (дүрэм) ---------- */
@@ -413,7 +420,7 @@
     { const k = sh.rows.findIndex((r) => r.f != null && r.o && r.o.size); openPast(k >= 0 ? k : 0); }
     attFor(sh.rows.map((r) => r.oid));   // цооногийн зургийн жагсаалтыг урьдчилан
     $('pZoom').onclick = (e) => { const b = e.target.closest('[data-z]'); if (!b) return; S.logZ = b.dataset.z; $('pZoom').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); drawPastLog(); };
-    $('pReplan').onclick = () => { loadSource(ETT.holes.some((h) => h.h === S.past) ? 'ett:' + S.past : 'wo:' + S.past); setTab('make'); toast(holeLbl(S.past) + $t(' — шинэ дүрмээр санал болголоо')); };
+    $('pReplan').onclick = () => { loadSource(ETT.holes.some((h) => h.h === S.past) ? 'ett:' + S.past : 'wo:' + S.past, true); setTab('make'); toast(holeLbl(S.past) + $t(' — шинэ дүрмээр санал болголоо')); };
     $('pTpl').onclick = () => { applyTemplate(sh, st); toast(holeLbl(sh.name) + $t('-ийн харьцааг дүрэмд хуулсан')); };
     $('pXls').onclick = () => exportLab(sh.name, sh.rows.map((r) => ({ hole: r.hole, sid: r.sid, f: r.f, t: r.t, thk: r.thk, lab: r.lab, lith: r.lith, tests: r.o, cp: r.cp, ns: r.ns, com: r.com })), null);
   }
@@ -527,14 +534,14 @@
 
   /* ---------- 2. Захиалга бэлдэх ---------- */
   function renderMake() {
-    if (!S.src) loadSource(defaultSrc());
-    if (S.cur == null && S.samples.length) S.cur = 0;
-    const c = crit(), A = $('aside');
+    const gen = S.gen && S.samples.length > 0;
+    if (gen && S.cur == null) S.cur = 0;
+    const c = gen ? crit() : null, A = $('aside');
     // эх: цооног сонгогч (pickLbl / openPicker)
     const inp = (k, w) => '<input type="' + (typeof DEF[k] === 'number' ? 'number' : 'text') + '" data-r="' + k + '" value="' + esc(R[k]) + '"' + (w ? ' style="width:' + w + 'px"' : '') + (typeof DEF[k] === 'number' ? ' step="any" min="0"' : '') + '>';
     const ic = (good, warn) => '<span class="ic ' + (good ? 'ok">✓' : warn ? 'wn">!' : 'in">i') + '</span>';
-    A.innerHTML = $t('<div class="ahd">Захиалга <button class="linkbtn" type="button" id="resetAll">Анхдагч дүрэм</button></div>') +
-      $t('<div class="sec"><h3>1. Цооног</h3><button type="button" class="hpick" id="hpBtn" aria-haspopup="dialog" aria-expanded="false">') + pickLbl() + '</button><p class="hint">' + $t('Дээжийн бүртгэлээс өрөмдсөн цооног сонгоно') + '</p></div>' +
+    const aTop = $t('<div class="ahd">Захиалга <button class="linkbtn" type="button" id="resetAll">Анхдагч дүрэм</button></div>') +
+      $t('<div class="sec"><h3>1. Цооног</h3><button type="button" class="hpick" id="hpBtn" aria-haspopup="dialog" aria-expanded="false">') + pickLbl() + '</button>' + (gen || !S.src ? '' : $t('<button class="btn primary w genb" type="button" id="genBtn">Үүсгэх →</button>')) + '<p class="hint">' + $t(gen || !S.src ? 'Дээжийн бүртгэлээс өрөмдсөн цооног сонгоно' : 'Дүрмийг доор тохируулж болно — «Үүсгэх» дарахад шинжилгээг санал болгоно') + '</p></div>' +
       $t('<div class="sec"><h3>2. Зарчим</h3><table class="rt">') +
       $t('<tr><td><span class="sw" style="background:#f2b134"></span>Үндсэн багц<span class="cn">Чийг, Нягт, UCS, BTS · нийт дээжийн</span></td><td>≥ ') + inp('baseTarget') + ' %</td></tr>' +
       $t('<tr><td colspan="2">Гүнээр, %<span class="cn">0–') + R.split + ' / ' + R.split + '–' + R.split2 + ' / ' + R.split2 + $t('+ м · дээд хэсэгт адил төстэйг алгасна</span><div class="r3">') + inp('rateS', 40) + inp('rateD', 40) + inp('rateV', 40) + '</div></td></tr>' +
@@ -544,7 +551,9 @@
       $t('<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;+ MS дээжийн<span class="cn">бүхэл, бутарсан</span></td><td>') + inp('msPct', 52) + ' %</td></tr></table>' +
       '<label class="cbx"><input type="checkbox" data-r="countTri"' + (R.countTri ? ' checked' : '') + $t('><span>Гурван тэнхлэгийг үндсэн багцад тооцох</span></label>') +
       $t('<details class="ahint"><summary>ⓘ Бүлэг, даралт</summary><p class="hint">Бүлэг = литологи × хатуулаг (R1–2 · R3–4 · R5–7) × гүн. Даралт, МПа: ') + R.split + $t(' м хүртэл ') + esc(R.pS) + ' · ' + R.split + '–' + R.split2 + $t(' м ') + esc(R.pD) + ' · ' + R.split2 + $t(' м-ээс доош ') + esc(R.pV) + $t('. Бусад тохиргоо — «Дүрэм ба зарчим».</p></details>') +
-      $t('<button class="btn primary w" type="button" id="runBtn">↻ Санал болгох</button>') + (S.dirty ? $t('<p class="hint" style="color:#8a4b00">Дүрэм өөрчлөгдсөн — «Санал болгох» дарвал шинэчлэгдэнэ (гараар засварласан мөрүүд дахин бодогдоно).</p>') : '') + '</div>' +
+      (gen ? $t('<button class="btn primary w" type="button" id="runBtn">↻ Санал болгох</button>') + (S.dirty ? $t('<p class="hint" style="color:#8a4b00">Дүрэм өөрчлөгдсөн — «Санал болгох» дарвал шинэчлэгдэнэ (гараар засварласан мөрүүд дахин бодогдоно).</p>') : '') : '') + '</div>';
+    if (!gen) { A.innerHTML = aTop; renderMakeStart(); return; }
+    A.innerHTML = aTop +
       $t('<div class="sec"><h3>3. Шалгуур</h3><ul class="wchk">') +
       '<li>' + ic(c.pB >= R.baseTarget, true) + $t('<span>Үндсэн багц <b>') + c.pB + '%</b> (' + c.b + ' / ' + c.N + $t(')<small>зорилт ≥ ') + R.baseTarget + '%' + (R.countTri ? $t(' · гурван тэнхлэг орно') : '') + '</small></span></li>' +
       '<li>' + ic(!c.miss.length, true) + $t('<span>Бүлгийн төлөөлөл <b>') + (c.groups.length - c.miss.length) + ' / ' + c.groups.length + '</b>' + (c.miss.length ? $t('<small>дутуу: ') + esc(c.miss.slice(0, 3).map(grpLbl).join('; ')) + (c.miss.length > 3 ? ' …' : '') + '</small>' : '') + '</span></li>' +
@@ -594,6 +603,35 @@
     $('logbox').addEventListener('click', (e) => { const svg = e.target.closest('svg'); if (!svg) return; const r = svg.getBoundingClientRect(), m = (e.clientY - r.top - LOGY.top) / LOGY.px; let bi = -1, bd = 1e9; S.samples.forEach((s, i) => { const dd = Math.abs((s.f || 0) - m); if (dd < bd) { bd = dd; bi = i; } }); if (bi >= 0) { S.cur = bi; drawTable(true); drawDet(); drawLogCursor(); openDet(); } });
     $('logbox').addEventListener('mousemove', (e) => { const svg = e.target.closest('svg'); if (!svg) { hideTip(); return; } const r = svg.getBoundingClientRect(), m = (e.clientY - r.top - LOGY.top) / LOGY.px; let bi = -1, bd = 1e9; S.samples.forEach((x, i) => { if (x.f == null) return; const d = Math.abs(x.f - m); if (d < bd) { bd = d; bi = i; } }); if (bi < 0 || bd > Math.max(1.5, 8 / LOGY.px)) { hideTip(); return; } const x = S.samples[bi]; showTip(tipFor({ sid: x.sid, f: x.f, t: x.t, thk: x.thk, lith: x.lith, zone: x.zone, zoneInf: x.zoneInf, cond: x.cond, prev: x.prev, tests: x.tests, cp: x.cp, ns: x.ns, com: x.com }), e.clientX, e.clientY, false); });
     $('logbox').addEventListener('mouseleave', () => hideTip());
+  }
+  // Эхлэл: цооног сонгоогүй, эсвэл сонгосон ч «Үүсгэх» дараагүй — хоосон дэлгэц, заавар
+  function renderMakeStart() {
+    const has = !!S.src && S.samples.length > 0;
+    const step = (n, txt, st) => '<li class="' + st + '"><b>' + (st === 'done' ? '✓' : n) + '</b><span>' + txt + '</span></li>';
+    let h = '<div class="card mkstart"><div class="mks">' +
+      '<svg class="mks-ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="19" y="4" width="10" height="40" rx="2" fill="#e8edf1" stroke="#9aa7b2"/><rect x="19" y="11" width="10" height="7" fill="#f2b134"/><rect x="19" y="22" width="10" height="4" fill="#2a2a2a"/><rect x="19" y="30" width="10" height="8" fill="#8fb3d9"/><path d="M14 16h4M14 24h4M14 34h4" stroke="#9aa7b2" stroke-width="1.5"/></svg>' +
+      '<ol class="mks-steps">' + step(1, $t('Цооног сонгох'), has ? 'done' : 'on') + step(2, $t('Үүсгэх'), has ? 'on' : '') + step(3, $t('Хянах, засварлах, Excel татах'), '') + '</ol>';
+    if (!has) {
+      h += '<h2>' + $t('Цооног сонгоно уу') + '</h2><p>' + $t('Зүүн талын «1. Цооног»-оос өрөмдсөн цооног сонгоод «Үүсгэх» товч дарна. Програм дээжийн бүртгэлээс цооногийн бүх дээжийг ачаалж, «Дүрэм ба зарчим»-ын дагуу шинжилгээг санал болгоно. ЭТТ-ийн мэргэжилтэн хянаж, засварлана.') + '</p>' +
+        '<button class="btn primary mks-btn" type="button" id="mksPick">' + $t('Цооног сонгох') + ' ▾</button>';
+    } else {
+      const ff = S.samples.filter((x) => x.f != null).map((x) => x.f), d0 = ff.length ? Math.min(...ff) : 0, d1 = Math.max(0, ...S.samples.map((x) => x.t || 0));
+      const hh = ETT.holes.find((x) => 'ett:' + x.h === S.src), prevN = S.samples.filter((x) => x.prev && x.prev.size).length, hasPrev = S.samples.some((x) => x.prev);
+      const zc = {}; S.samples.forEach((x) => { const z = x.zone || '–'; zc[z] = (zc[z] || 0) + 1; });
+      const kv = (k, v) => '<div class="kv"><span class="k">' + k + '</span><span>' + v + '</span></div>';
+      h += '<h2>' + esc(S.hole) + '</h2><p>' + $t('Цооног сонгогдлоо. Дүрмийг зүүн талд тохируулж болно. «Үүсгэх» дарахад програм дээж бүрт шинжилгээг санал болгоно.') + '</p>' +
+        '<div class="mks-sum">' + kv($t('Дээж'), '<b>' + S.samples.length + '</b>') + kv($t('Гүн, м'), fmt(d0, 1) + '–' + fmt(d1, 1)) + (hh && hh.last ? kv($t('Сүүлд дээжилсэн'), ubDate(hh.last)) : '') +
+        kv($t('Өмнөх захиалга'), hasPrev ? $f('{0} дээж өмнө захиалсан', prevN) : $t('байхгүй')) +
+        kv($t('Бүс'), Object.keys(zc).sort((a, b) => zc[b] - zc[a]).map((z) => (z === '–' ? '<span class="sm">' + $t('бүсгүй') + '</span>' : zoneTag(z)) + ' ' + zc[z]).join(' ')) + '</div>' +
+        '<div class="mks-act"><button class="btn primary mks-btn" type="button" id="mksGen">' + $t('Үүсгэх →') + '</button><button class="btn" type="button" id="mksPick">' + $t('Өөр цооног') + '</button></div>';
+    }
+    $('main').innerHTML = h + '</div></div>';
+    const pick = (e) => { e.stopPropagation(); openPicker(); };
+    $('hpBtn').onclick = pick; $('mksPick').onclick = pick;
+    if ($('genBtn')) $('genBtn').onclick = generate;
+    if ($('mksGen')) $('mksGen').onclick = generate;
+    $('resetAll').onclick = () => { R = Object.assign({}, DEF); S.dirty = false; renderMake(); toast($t('Анхдагч дүрэм')); };
+    document.querySelectorAll('#aside [data-r]').forEach((inp) => inp.addEventListener('change', () => { const k = inp.dataset.r; R[k] = inp.type === 'checkbox' ? inp.checked : inp.type === 'number' ? Number(inp.value) : inp.value; renderMake(); }));
   }
   const LOGY = { top: 70, px: 1.6 };
   function openDet() { const c = $('mkcard'); if (c) c.classList.add('sd'); }
@@ -815,7 +853,7 @@
     $('hpB').addEventListener('click', (e) => { const tr = e.target.closest('tr[data-src]'); if (tr) pickSrc(tr.dataset.src); });
     setTimeout(() => document.addEventListener('pointerdown', pickOut, true), 0);
   }
-  function pickSrc(src) { closePicker(); loadSource(src); renderMake(); window.scrollTo(0, 0); toast($f('{0}: {1} дээж ачааллаа', S.hole, S.samples.length)); }
+  function pickSrc(src) { closePicker(); loadSource(src); renderMake(); window.scrollTo(0, 0); toast($f('{0} сонгогдлоо — «Үүсгэх» дарна уу', S.hole)); }
   // ?hole=BTEBH_26006 — бусад хэрэгслийн «Захиалгын хуудас» холбоосоос
   function applyDeep() {
     const d = window.ETT && window.ETT.takeDeepLink ? window.ETT.takeDeepLink() : null;
