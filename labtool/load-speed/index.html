@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ачааллын хурд шалгагч · RegaPro</title>
+<link rel="icon" href="../../images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../ett/shared/ett.css?v=20261208a">
+<link rel="stylesheet" href="../../ett/shared/hub.css?v=20261208a">
+<style>
+.ls{background:#090d16;color:#fff;min-height:100vh}
+.ls main{position:relative;padding:28px 0 48px}
+.ls .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.ls .back{color:#a9e28f;font-weight:600;text-decoration:none}
+.ls .back:hover{text-decoration:underline}
+.ls h1{margin:10px 0 6px;font:800 clamp(1.5rem,2.4vw,2rem)/1.2 var(--ett-font-head)}
+.ls .lead{margin:0 0 16px;color:rgba(224,246,255,.78);max-width:760px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tabs button{border:1px solid rgba(125,211,252,.35);background:rgba(255,255,255,.04);color:#fff;border-radius:999px;padding:8px 14px;font:700 13px var(--ett-font);cursor:pointer}
+.tabs button[aria-selected=true]{background:#2e8b33;border-color:#2e8b33}
+.panel{display:none}
+.panel.on{display:block}
+.box{border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:8px 0}
+.row label.lbl{min-width:220px;color:#dce6ec;font-weight:600}
+.drop{flex:1 1 280px;min-height:44px;border:1px dashed rgba(125,211,252,.45);border-radius:10px;padding:8px 12px;color:#cfefff;background:rgba(255,255,255,.03)}
+.drop.over{border-color:#6cc04a;background:rgba(108,192,74,.12)}
+.filebtn{position:relative;overflow:hidden}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border-radius:10px;border:0;font:700 13px var(--ett-font);cursor:pointer}
+.btn.pri{background:#2e8b33;color:#fff}
+.btn.ghost{background:transparent;color:#fff;border:1px solid #3d5b70}
+.btn:disabled{opacity:.45;cursor:default}
+.num{width:110px;min-height:36px;border-radius:8px;border:1px solid #3d5b70;background:#0c2839;color:#fff;padding:4px 8px}
+.hint{color:#8fa5b4;font-size:13px}
+.summary{margin:8px 0 0;font-weight:600}
+.summary.bad{color:#ffa094}
+.summary.ok{color:#8fe07a}
+.methods{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.methods button{flex:1 1 280px;text-align:left;border:1px solid rgba(125,211,252,.35);background:rgba(255,255,255,.04);color:#fff;border-radius:12px;padding:10px 12px;font:700 13px/1.35 var(--ett-font);cursor:pointer}
+.methods button[aria-pressed=true]{background:#2e8b33;border-color:#2e8b33}
+.methodline{margin:0 0 8px;font-weight:700}
+.diffnote{margin:0 0 10px;color:#fde68a;font-size:13px;font-weight:600}
+.toolsbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
+.toolsbar input[type=search]{min-height:36px;border-radius:8px;border:1px solid #cfd8e0;padding:4px 10px;min-width:180px}
+.tablewrap{overflow:auto;max-height:62vh;background:#fff;color:#191919;border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid #e6edf2;text-align:left;white-space:nowrap}
+td.notes,th.notes{white-space:normal}
+th{position:sticky;top:0;background:#0c2839;color:#fff;font-size:12px}
+td.r{text-align:right;font-variant-numeric:tabular-nums}
+.ok{color:#1d6f42;font-weight:700}
+.warn{color:#8a5a00;font-weight:700}
+.err{color:#a1261c;font-weight:700}
+.notes{white-space:normal;min-width:220px;max-width:420px}
+details.help{margin-top:8px}
+details.help summary{cursor:pointer;font-weight:700;color:#a9e28f}
+details.help .body{margin-top:10px;color:rgba(224,246,255,.86);font-size:14px}
+details.help h3{margin:14px 0 6px;font-size:15px}
+details.help ol{margin:6px 0 0;padding-left:18px}
+.gate{padding:48px 0;color:#dce6ec}
+@media (max-width:760px){.ls .wrap{padding:0 16px}.row label.lbl{min-width:0;flex:1 1 100%}}
+</style>
+</head>
+<body class="hub ls">
+<header class="top">
+  <a class="brand" href="../../" aria-label="RegaPro"><img src="../../images/logo-horizontal-white.png" alt="RegaPro" width="150" height="30"></a>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="ttl"><span data-t="title">Ачааллын хурд шалгагч</span><small>regapro.com/labtool/load-speed</small></div>
+  <div class="acts">
+    <div class="lang" role="group" aria-label="Хэл / Language">
+      <button type="button" data-lang="mn" aria-pressed="true">MN</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="tbtn" id="userBtn" type="button" hidden></button>
+  </div>
+</header>
+<main id="app" hidden>
+  <div class="wrap">
+    <a class="back" href="../" data-t="back">← Лабын хэрэгслүүд</a>
+    <h1 data-t="h1">Ачааллын хурд шалгагч</h1>
+    <p class="lead" data-t="lead">UTS, UCS, TAT ачааллын хурд (±10%) болон UCS-ийн бат бэх, Poisson, хугацааг шалгана. Файл хөтөчнөөс гадагш гарахгүй.</p>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tabQ" aria-selected="true" data-t="tabQ">1. QA/QC</button>
+      <button type="button" role="tab" id="tabR" aria-selected="false" data-t="tabR">2. Regular Samples</button>
+      <button type="button" role="tab" id="tabU" aria-selected="false" data-t="tabU">3. UCS TAT</button>
+    </div>
+
+    <section class="panel on" id="panelQ">
+      <div class="box gb">
+        <div class="row"><label class="lbl" data-t="qFolder">Data 1 — хэмжилтийн хавтас</label><div class="drop" id="dropQ" data-t="drop">TXT, CSV, Excel-ээ чирж тавина</div><label class="btn ghost filebtn"><span data-t="pickFolder">Хавтас</span><input id="filesQ" type="file" webkitdirectory multiple></label><label class="btn ghost filebtn"><span data-t="pickFiles">Файлууд</span><input id="filesQFlat" type="file" accept=".txt,.csv,.xlsx,.xlsm" multiple></label></div>
+        <div class="row"><label class="lbl" data-t="qArea">Data 2 — S_AREA Excel</label><div class="drop" id="nameQArea">—</div><label class="btn ghost filebtn">Excel<input id="fileQArea" type="file" accept=".xlsx,.xlsm"></label></div>
+        <div class="row"><label class="lbl" for="qEx" data-t="ex">Эхний хасах хугацаа (s)</label><input class="num" id="qEx" type="number" value="10" min="0" max="3600" step="1"><label class="chk"><input id="qAuto" type="checkbox" checked> <span data-t="auto">UTS / UCS / TAT автомат профайл</span></label><label for="qTol" data-t="tol">Хүлцэл ±%</label><input class="num" id="qTol" type="number" value="10" min="0" max="50" step="1"></div>
+        <div class="row" id="qManual">
+          <label class="lbl" data-t="manual">Гараар (профайл унтраалттай)</label>
+          <label data-t="spd">Хурд</label><input class="num" id="qMinS" type="number" value="0.01" step="0.0001"><span>–</span><input class="num" id="qMaxS" type="number" value="0.02" step="0.0001">
+          <label data-t="dur">Хугацаа (s)</label><input class="num" id="qMinD" type="number" value="120" step="1"><span>–</span><input class="num" id="qMaxD" type="number" value="600" step="1">
+        </div>
+        <p class="hint" data-t="qHint">Хүлцэл зөвхөн хурдад. UTS 0.02 MPa/s · 60–600 s. UCS ба TAT 0.20 MPa/s · 120–900 s. Томьёо: Load Increment × 1000 / S_AREA.</p>
+        <div class="row"><button class="btn pri" id="runQ" type="button" data-t="run">Шалгах</button><button class="btn ghost" id="csvQ" type="button" disabled>CSV</button><button class="btn ghost" id="xlsxQ" type="button" disabled>Excel</button></div>
+        <p class="summary" id="sumQ"></p>
+      </div>
+    </section>
+
+    <section class="panel" id="panelR">
+      <div class="box gb">
+        <div class="row"><label class="lbl" data-t="rRaw">Raw Data хавтас</label><div class="drop" id="dropR" data-t="drop">Tensile / UCS / Triaxial хавтас</div><label class="btn ghost filebtn"><span data-t="pickFolder">Хавтас</span><input id="filesR" type="file" webkitdirectory multiple></label></div>
+        <div class="row"><label class="lbl" data-t="rEntry">Data entry (05, 06, 07)</label><div class="drop" id="nameREntry">—</div><label class="btn ghost filebtn"><span data-t="pickFiles">Файлууд</span><input id="filesEntry" type="file" accept=".xlsx,.xlsm" multiple></label></div>
+        <div class="row">
+          <label class="chk"><input id="rUts" type="checkbox" checked> UTS</label>
+          <label class="chk"><input id="rUcs" type="checkbox" checked> UCS</label>
+          <label class="chk"><input id="rTat" type="checkbox" checked> TAT</label>
+          <label for="rEx" data-t="ex">Эхний хасах (s)</label><input class="num" id="rEx" type="number" value="10" min="0" step="1">
+          <label for="rTol" data-t="tol">±%</label><input class="num" id="rTol" type="number" value="10" min="0" max="50" step="1">
+        </div>
+        <p class="hint" data-t="rHint">AREA-г 05_Tensile, 06_UCS, 07_Triaxial-аас авна. Хурд: ΔLoad × 1000 / AREA / ΔTime. 0 ба сөрөг өсөлт дундажид орно.</p>
+        <div class="row"><button class="btn pri" id="runR" type="button" data-t="run">Шалгах</button><button class="btn ghost" id="csvR" type="button" disabled>CSV</button><button class="btn ghost" id="xlsxR" type="button" disabled>Excel</button></div>
+        <p class="summary" id="sumR"></p>
+      </div>
+    </section>
+
+    <section class="panel" id="panelU">
+      <div class="box gb">
+        <div class="row"><label class="lbl">06_UCS.xlsx</label><div class="drop" id="nameU">—</div><label class="btn ghost filebtn">Excel<input id="fileU" type="file" accept=".xlsx,.xlsm"></label></div>
+        <div class="row"><label for="uPo" data-t="po">PO_RATIO дээд</label><input class="num" id="uPo" type="number" value="0.5" min="0" step="0.1"><label data-t="time">TIME_S</label><input class="num" id="uMin" type="number" value="120" step="1"><span>–</span><input class="num" id="uMax" type="number" value="900" step="1"></div>
+        <p class="hint" data-t="uHint">MAX_STR-ийг LITH-ийн MIN–MAX-тай тулгана. PO_RATIO дэлгэцэнд нэг оронтой, шалгалт бүтэн утгаар.</p>
+        <div class="row"><button class="btn pri" id="runU" type="button" data-t="run">Шалгах</button><button class="btn ghost" id="csvU" type="button" disabled>CSV</button><button class="btn ghost" id="xlsxU" type="button" disabled>Excel</button></div>
+        <p class="summary" id="sumU"></p>
+      </div>
+    </section>
+
+    <div class="box gb" id="resultBox">
+      <div id="methodBar">
+        <p class="methodline" id="methodLine"></p>
+        <div class="methods" role="group" id="methodSwitch">
+          <button type="button" id="methodV36" aria-pressed="true" data-t="methodV36">V3.6 / README арга (Load Increment × 1000 / S_AREA, бүх алхам)</button>
+          <button type="button" id="methodCsv" aria-pressed="false" data-t="methodCsv">Хуучин CSV арга (зөвхөн эерэг ΔStress/ΔTime алхмын дундаж)</button>
+        </div>
+        <p class="diffnote" id="methodDiff" hidden></p>
+      </div>
+      <div class="toolsbar">
+        <label class="chk"><input id="onlyBad" type="checkbox"> <span data-t="onlyBad">Зөвхөн анхааруулга / алдаа</span></label>
+        <input id="q" type="search" data-t-ph="search" placeholder="Дээж хайх">
+        <span class="hint" id="count"></span>
+      </div>
+      <div class="tablewrap"><table id="grid"><thead></thead><tbody></tbody></table></div>
+    </div>
+
+    <details class="help" id="help">
+      <summary data-t="help">Заавар</summary>
+      <div class="body">
+        <h3 data-t="hQ">1. QA/QC</h3>
+        <ol>
+          <li data-t="s1">Хэмжилтийн хавтас (TXT, CSV, Excel) болон ID, S_AREA баганатай Excel-ээ сонгоно.</li>
+          <li data-t="s2">Эхний 10 секундыг хасна. Автомат профайл асаалттай бол UTS 0.018–0.022, UCS/TAT 0.18–0.22 MPa/s.</li>
+          <li data-t="s3">Шалгах дарж, дараа нь CSV эсвэл Excel татна. Эх файл өөрчлөгдөхгүй.</li>
+        </ol>
+        <h3 data-t="hR">2. Regular Samples</h3>
+        <ol>
+          <li data-t="s4">Raw Data хавтас (Tensile, UCS, Triaxial) болон 05_Tensile.xlsx, 06_UCS.xlsx, 07_Triaxial.xlsx-ээ өгнө.</li>
+          <li data-t="s5">AREA, FROM, TO, THK, LITH-г Data entry-ээс SAM_ID-тай тааруулна. Triaxial-ийн A/B/C кодыг файлын нэртэй нийлүүлнэ.</li>
+        </ol>
+        <h3 data-t="hU">3. UCS TAT</h3>
+        <ol>
+          <li data-t="s6">06_UCS.xlsx-ийн MAX_STR-ийг чулуулгийн хязгаартай, PO_RATIO-г 0.5-аас, TIME_S-ийг 120–900 с-тэй тулгана.</li>
+        </ol>
+        <p data-t="formula">QA/QC: (Load − өмнөх Load) × 1000 / S_AREA. Regular: (ΔLoad / ΔTime) × 1000 / AREA. Хугацааны цонх хүлцлээр хөдлөхгүй.</p>
+      </div>
+    </details>
+  </div>
+</main>
+<p class="gate wrap" id="gate" hidden></p>
+<script src="../../ett/shared/lib/exceljs.min.js"></script>
+<script src="core.js?v=20261208a"></script>
+<script src="speed.js?v=20261208d"></script>
+<script src="app.js?v=20261208d"></script>
+<script src="https://js.arcgis.com/4.32/"></script>
+<script>LS.boot();</script>
+</body>
+</html>

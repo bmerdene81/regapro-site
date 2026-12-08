@@ -1,7 +1,7 @@
 /* =====================================================================
    RegaPro · Лабын хэрэгслүүд — эхний харагдац
    Нэвтрэлт /ett-тэй ижил ArcGIS OAuth (нэг апп). redirectUri = origin + pathname.
-   Карт одоогоор «Удахгүй». Өгөгдөл хадгалахгүй.
+   Ачааллын хурд шалгагч нээлттэй. Бусад карт «Удахгүй». Өгөгдөл хадгалахгүй.
    ===================================================================== */
 window.LAB = (function () {
   'use strict';
@@ -25,9 +25,9 @@ window.LAB = (function () {
       checking: 'Нэвтрэлт шалгаж байна…',
       signinBtn: 'ArcGIS эрхээр нэвтрэх',
       hubH: 'RegaPro Лабын хэрэгслүүд',
-      hubLead: 'Зургаан хэрэгслийн харагдац. Одоогоор нээгдэхгүй — удахгүй.',
+      hubLead: 'Ачааллын хурд шалгагч нээлттэй. Бусад хэрэгсэл удахгүй.',
       hello: 'Сайн байна уу, {0}', helloAnon: 'Сайн байна уу',
-      soon: 'Удахгүй', signout: 'Гарах',
+      soon: 'Удахгүй', ready: 'Бэлэн', open: 'Нээх →', signout: 'Гарах',
       errLib: 'Шаардлагатай сан ачаалагдсангүй. Интернэт холболтоо шалгаад дахин ачаална уу.',
       errSignin: 'Нэвтэрч чадсангүй: {0}',
       gCheckK: 'Шалгагч', gCheckT: 'Өгөгдөл шалгах',
@@ -42,9 +42,9 @@ window.LAB = (function () {
       checking: 'Checking sign-in…',
       signinBtn: 'Sign in with ArcGIS',
       hubH: 'RegaPro Lab Tools',
-      hubLead: 'A first look at six tools. None of them open yet.',
+      hubLead: 'The load speed checker is open. The other tools are not ready yet.',
       hello: 'Hello, {0}', helloAnon: 'Hello',
-      soon: 'Coming soon', signout: 'Sign out',
+      soon: 'Coming soon', ready: 'Ready', open: 'Open →', signout: 'Sign out',
       errLib: 'A required library did not load. Check the connection and reload.',
       errSignin: 'Sign-in failed: {0}',
       gCheckK: 'Checkers', gCheckT: 'Check the data',
@@ -54,7 +54,7 @@ window.LAB = (function () {
 
   const TOOLS = [
     {
-      group: 'check', icon: 'gauge',
+      group: 'check', icon: 'gauge', ready: true, path: 'load-speed/',
       mn: { name: 'Ачааллын хурд шалгагч', desc: 'UCS, TAT, UTS туршилтын ачааллын хурд ±10%-д багтаж байгаа эсэхийг шалгана.' },
       en: { name: 'Load Speed Checker', desc: 'Checks that the UCS, TAT and UTS load rate stays within ±10%.' }
     },
@@ -116,10 +116,16 @@ window.LAB = (function () {
 
   function card(tool) {
     const n = tx(tool);
-    return '<div class="tool gb" aria-disabled="true">' +
-      '<div class="ic">' + icon(tool.icon) + '</div><div class="tb">' +
-      '<div class="row"><span class="nm">' + esc(n.name) + '</span><span class="badge soon">' + esc(t('soon')) + '</span></div>' +
-      '<div class="ds">' + esc(n.desc) + '</div></div></div>';
+    const badge = tool.ready
+      ? '<span class="badge ready">● ' + esc(t('ready')) + '</span>'
+      : '<span class="badge soon">' + esc(t('soon')) + '</span>';
+    const foot = tool.ready ? '<div class="ft"><span class="go">' + esc(t('open')) + '</span></div>' : '';
+    const inner = '<div class="ic">' + icon(tool.icon) + '</div><div class="tb">' +
+      '<div class="row"><span class="nm">' + esc(n.name) + '</span>' + badge + '</div>' +
+      '<div class="ds">' + esc(n.desc) + '</div>' + foot + '</div>';
+    return tool.ready
+      ? '<a class="tool gb rdy" href="' + esc(tool.path) + '">' + inner + '</a>'
+      : '<div class="tool gb" aria-disabled="true">' + inner + '</div>';
   }
 
   function renderGroups() {
