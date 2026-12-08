@@ -18,6 +18,7 @@
     resp: SV + 'ETT_response/FeatureServer/0',        // ЭТТ-ийн хариу (сайтаас нэмэгдэнэ)
     sph: SV + 'service_810a15df63ab45f48b17368b74562228/FeatureServer/1',   // хуучин дээжийн зураг (8-р сар хүртэл, хавсралт)
     phot: SV + 'Sample_photos/FeatureServer/0',       // дээжийн зураг: OneDrive «00.Sample Inspection» → сайтын «Зураг шинэчлэх» (админ)
+    fph: SV + 'service_e2a62e28a59f48c0a380402e682d994d/FeatureServer/1',   // дээж авах үеийн (талбайн) зураг — Дээжийн бүртгэл
     phMax: 2048,       // хуулахдаа зургийн урт талыг ийм px болгож багасгана
     qa: SV + 'Lab_QA/FeatureServer/0',                 // QC/QA алдааны нэгдсэн жагсаалт (QA_web.xlsx, сард 1 удаа)
     tzOffsetH: 8,
@@ -83,7 +84,7 @@
       'si.e.dec': 'Шийдвэрээ сонгоно уу', 'si.e.tests': 'Солих туршилтаа сонгоно уу', 'si.e.save': 'Хадгалж чадсангүй: {0}',
       'si.reg': 'Бүртгэлийн жагсаалт', 'si.r.all': 'Бүгд', 'si.r.no': 'Туршилт хийхгүй', 'si.r.q': 'Асуулгатай', 'si.regSearch': 'Дээж, цооног, тэмдэглэлээр хайх',
       'si.c.note': 'Тэмдэглэл', 'si.c.test': 'Туршилт', 'si.c.q': 'Асуулга', 'si.c.dup': 'Duplicate CM', 'si.c.temp': 'Өрөө 1 / 2, °C', 'si.c.who': 'Бүртгэсэн', 'si.no': 'Хийхгүй',
-      'si.c.ph': 'Зураг', 'si.r.ph': 'Зурагтай', 'si.k.phSub': '{0} нь зурагтай', 'si.phOf': 'Дээжийн зураг: {0}', 'ph.n': '{0}/{1}', 'ph.loading': 'Зураг ачаалж байна…', 'ph.err': 'Зураг ачаалагдсангүй', 'ph.full': 'Бүтэн хэмжээгээр татах', 'ph.prev': 'Өмнөх', 'ph.next': 'Дараах', 'ph.close': 'Хаах',
+      'si.c.ph': 'Зураг', 'si.r.ph': 'Зурагтай', 'si.k.phSub': '{0} нь зурагтай', 'si.phOf': 'Дээжийн зураг: {0}', 'si.phField': 'Дээж авах үед', 'si.phLab': 'Лабд хүлээн авахад', 'ph.n': '{0}/{1}', 'ph.loading': 'Зураг ачаалж байна…', 'ph.err': 'Зураг ачаалагдсангүй', 'ph.full': 'Бүтэн хэмжээгээр татах', 'ph.prev': 'Өмнөх', 'ph.next': 'Дараах', 'ph.close': 'Хаах',
       'ps.h': 'Дээжийн зураг шинэчлэх', 'ps.only': 'зөвхөн админд харагдана', 'ps.sub': 'Компьютер дээрх OneDrive-ийн «2. Sample Photos» хавтаснаас цооног бүрийн «00.Sample Inspection» доторх шинэ болон өөрчлөгдсөн зургийг уншиж сайт руу хуулна. Өдөрт нэг удаа дарахад хангалттай.',
       'ps.go': 'Зураг шинэчлэх', 'ps.pick': 'Хавтас солих', 'ps.stop': 'Зогсоох', 'ps.dir': 'Хавтас: {0}', 'ps.noDir': 'Хавтас сонгоогүй — эхний удаа «2. Sample Photos» хавтсыг сонгоно', 'ps.last': 'сүүлд {0}',
       'ps.scan': 'Хавтас уншиж байна… {0} зураг', 'ps.cmp': 'Сайт дээрх зурагтай тулгаж байна…', 'ps.plan': '{0} зураг · {1} шинэ · {2} өөрчлөгдсөн', 'ps.up': 'Хуулж байна {0}/{1} · {2}', 'ps.eta': '≈{0} мин үлдсэн',
@@ -160,7 +161,7 @@
       'si.e.dec': 'Choose a decision', 'si.e.tests': 'Choose the replacement tests', 'si.e.save': 'Could not save: {0}',
       'si.reg': 'Register', 'si.r.all': 'All', 'si.r.no': 'Not tested', 'si.r.q': 'With question', 'si.regSearch': 'Search sample, hole, note',
       'si.c.note': 'Note', 'si.c.test': 'Testing', 'si.c.q': 'Question', 'si.c.dup': 'Duplicate CM', 'si.c.temp': 'Room 1 / 2, °C', 'si.c.who': 'Registered by', 'si.no': 'No',
-      'si.c.ph': 'Photo', 'si.r.ph': 'With photo', 'si.k.phSub': '{0} with photo', 'si.phOf': 'Sample photo: {0}', 'ph.n': '{0}/{1}', 'ph.loading': 'Loading photo…', 'ph.err': 'Photo could not be loaded', 'ph.full': 'Download full size', 'ph.prev': 'Previous', 'ph.next': 'Next', 'ph.close': 'Close',
+      'si.c.ph': 'Photo', 'si.r.ph': 'With photo', 'si.k.phSub': '{0} with photo', 'si.phOf': 'Sample photo: {0}', 'si.phField': 'At sampling', 'si.phLab': 'At lab receipt', 'ph.n': '{0}/{1}', 'ph.loading': 'Loading photo…', 'ph.err': 'Photo could not be loaded', 'ph.full': 'Download full size', 'ph.prev': 'Previous', 'ph.next': 'Next', 'ph.close': 'Close',
       'ps.h': 'Update sample photos', 'ps.only': 'visible to admins only', 'ps.sub': 'Reads new and changed photos from each hole\'s «00.Sample Inspection» folder inside the OneDrive «2. Sample Photos» folder on this computer and copies them to the site. Once a day is enough.',
       'ps.go': 'Update photos', 'ps.pick': 'Change folder', 'ps.stop': 'Stop', 'ps.dir': 'Folder: {0}', 'ps.noDir': 'No folder chosen — pick «2. Sample Photos» the first time', 'ps.last': 'last {0}',
       'ps.scan': 'Reading folder… {0} photos', 'ps.cmp': 'Comparing with photos on the site…', 'ps.plan': '{0} photos · {1} new · {2} changed', 'ps.up': 'Uploading {0}/{1} · {2}', 'ps.eta': '≈{0} min left',
@@ -1399,13 +1400,13 @@
     rows.slice(0, SI_MAX).forEach((x) => {
       const st = x.flag ? siState(x) : '', R = RESP.get(x.sid);
       const qcell = x.flag ? '<span class="qtag ' + (st === 'done' ? 'd' : 'l') + '" title="' + escH(st === 'done' && R ? decText(R.last) : '') + '">' + escH(t(st === 'done' ? 'si.b.done' : 'si.st.wait')) + '</span>' : '';
-      h += '<tr><td class="nw">' + escH(fmtDate(x.date)) + '</td><td class="nw">' + escH(x.hole) + '</td><td class="nw">' + escH(x.sid) + '</td><td class="phc" data-k="' + escH(x.sid) + '">' + (PH_ST === 'ok' ? (hasPh(x) ? '' : '–') : PH_ST === 'load' ? '…' : '') + '</td><td class="nw opt">' + escH(x.lab) + '</td>'
+      h += '<tr><td class="nw">' + escH(fmtDate(x.date)) + '</td><td class="nw">' + escH(x.hole) + '</td><td class="nw">' + escH(x.sid) + '</td><td class="phc" data-k="' + escH(x.sid) + '">' + (PH_ST === 'ok' ? (hasPh(x) || fieldOf(x).length ? '' : '–') : PH_ST === 'load' ? '…' : '') + '</td><td class="nw opt">' + escH(x.lab) + '</td>'
         + '<td class="note2" title="' + escH(x.note) + '">' + escH(x.note.length > 140 ? x.note.slice(0, 140) + '…' : x.note) + '</td>'
         + '<td>' + (x.no ? '<span class="qtag x">' + escH(t('si.no')) + '</span>' : '') + '</td><td>' + qcell + '</td><td class="opt">' + escH(x.dup) + '</td>'
         + '<td class="num opt nw">' + [x.t1, x.t2].map((v) => (v == null ? '–' : fmt(v, 1))).join(' / ') + '</td><td class="opt nw">' + escH(x.who) + '</td></tr>';
     });
     w.innerHTML = h + '</tbody></table>';
-    if (PH_ST === 'ok') { const shown = rows.slice(0, SI_MAX), by = new Map(shown.map((x) => [x.sid, x])); w.querySelectorAll('td.phc').forEach((td) => { const x = by.get(td.dataset.k); if (x && hasPh(x)) phThumb(td, x, photosOf(x)[0], shown, 'sm'); }); }
+    if (PH_ST === 'ok') { const shown = rows.slice(0, SI_MAX), by = new Map(shown.map((x) => [x.sid, x])); w.querySelectorAll('td.phc').forEach((td) => { const x = by.get(td.dataset.k); if (x && (hasPh(x) || fieldOf(x).length)) phThumb(td, x, photosOf(x)[0] || fieldOf(x)[0], shown, 'sm'); }); }
     more.hidden = rows.length <= SI_MAX; more.textContent = t('wo.more', fmtI(SI_MAX));
   }
   async function siExport(kind) {
@@ -1433,13 +1434,15 @@
 
   /* ---- Дээжийн зураг (00.Sample Inspection → хавсралт) ---- */
   // Зураг нь дээжийн QR код (эсвэл лабын дугаар)-аар холбогдоно. Табыг анх нээхэд л ачаална.
-  let PH = new Map(), PHN = new Map(), PH_ST = 'idle', PH_STALE = false, PH_BUSY = false;   // PH_ST: idle · load · ok · err
+  let PH = new Map(), PHN = new Map(), PHF = new Map(), PH_ST = 'idle', PH_STALE = false, PH_BUSY = false;   // PH_ST: idle · load · ok · err
   const BLOBS = new Map();
   const phKey = (s) => sStr(s).toUpperCase();
   const phApi = () => (window.LP_FIXTURE && window.LP_FIXTURE.phApi) || API;
   // Шинэ хүснэгтэд байвал түүнийг, үгүй бол хуучныг харуулна
   const photosOf = (x) => (x.lab && PHN.get(phKey(x.lab))) || PH.get(phKey(x.sid)) || (x.lab ? PH.get('L:' + phKey(x.lab)) : null) || [];
   const hasPh = (x) => photosOf(x).length > 0;
+  const fieldOf = (x) => PHF.get(phKey(x.sid)) || [];
+  const groupOf = (x, p) => (p.src === 'field' ? fieldOf(x) : photosOf(x));
   async function phRows(A, url, fields, oid) {
     let off = 0, rows = [];
     for (let g = 0; g < 40; g++) {
@@ -1479,8 +1482,19 @@
       });
       N.forEach((ps) => ps.sort((p, q) => vOrd(p.v) - vOrd(q.v) || p.name.localeCompare(q.name)));
     })());
-    const [okOld, okNew] = await Promise.all([oldSrc, newSrc]);
-    if (okOld || okNew) { PH = M; PHN = N; PH_ST = 'ok'; } else if (prev !== 'ok') PH_ST = 'err';
+    const FM = new Map();
+    const fieldSrc = soft((async () => {   // дээж авах үеийн зураг: зөвхөн бүртгэлд байгаа дээжийнх
+      const want = new Set(SI.map((x) => phKey(x.sid)));
+      const rows = (await phRows(A, CONFIG.fph, 'objectid,sample_id', 'objectid')).filter((a) => want.has(phKey(a.sample_id)));
+      const by = new Map(rows.map((a) => [a.objectid, a]));
+      await phAtt(A, CONFIG.fph, rows.map((a) => a.objectid), (oid, infos) => {
+        const a = by.get(oid); if (!a || !infos.length) return;
+        put(FM, phKey(a.sample_id), infos.map((x) => ({ id: x.id, name: x.name, v: '', src: 'field', url: CONFIG.fph + '/' + oid + '/attachments/' + x.id })));
+      });
+    })());
+    const [okOld, okNew, okField] = await Promise.all([oldSrc, newSrc, fieldSrc]);
+    if (okField) PHF = FM;
+    if (okOld || okNew || okField) { PH = M; PHN = N; PH_ST = 'ok'; } else if (prev !== 'ok') PH_ST = 'err';
     PH_BUSY = false;
     if (TAB === 'insp') renderInsp();
   }
@@ -1502,24 +1516,29 @@
     if (!lazyObs) lazyObs = new IntersectionObserver((ents) => ents.forEach((e) => { if (e.isIntersecting) { lazyObs.unobserve(e.target); if (e.target.__load) e.target.__load(); } }), { rootMargin: '300px' });
     box.__load = load; lazyObs.observe(box);
   }
-  const phItems = (list) => { const it = []; list.forEach((x) => photosOf(x).forEach((p) => it.push({ p, x }))); return it; };
+  // Дараалал: дээж бүрийн талбайн зураг → лабд хүлээн авахад авсан зураг
+  const phItems = (list) => { const it = []; list.forEach((x) => fieldOf(x).concat(photosOf(x)).forEach((p) => it.push({ p, x }))); return it; };
   function phThumb(parent, x, p, list, size) {
-    const ps = photosOf(x);
+    const ps = fieldOf(x).concat(photosOf(x));
     const b = el('button', { class: 'thumb' + (size ? ' ' + size : ''), type: 'button', 'aria-label': t('si.phOf', x.sid) }, parent);
     lazyImg(b, p, size === 'sm' ? 240 : 400);
     if (size === 'sm' && ps.length > 1) el('span', { class: 'n' }, b, String(ps.length));
     b.addEventListener('click', () => { const items = phItems(list); openPhotos(items, Math.max(0, items.findIndex((it) => it.p === p))); });
   }
   function phStrip(c, x) {
-    const ps = photosOf(x); if (!ps.length) return;
+    const fp = fieldOf(x), lp = photosOf(x); if (!fp.length && !lp.length) return;
     const s = el('div', { class: 'qph' }, c);
-    ps.slice(0, 8).forEach((p) => phThumb(s, x, p, IS.phv || [x], ''));
+    [[fp, 'si.phField', 'f'], [lp, 'si.phLab', 'l']].forEach(([ps, k, cls]) => {
+      if (!ps.length) return;
+      const g = el('div', { class: 'qpg ' + cls }, s); el('div', { class: 'qpl' }, g, t(k) + (ps.length > 1 ? ' · ' + ps.length : ''));
+      const r = el('div', { class: 'qpr' }, g); ps.slice(0, 6).forEach((p) => phThumb(r, x, p, IS.phv || [x], ''));
+    });
   }
   let PV = { items: [], i: 0 };
   function openPhotos(items, i) { if (!items.length) return; PV = { items, i }; showPhoto(); const d = $('photoDlg'); if (d.showModal) { if (!d.open) d.showModal(); } else d.setAttribute('open', ''); }
   function showPhoto() {
-    const it = PV.items[PV.i]; if (!it) return; const x = it.x, ps = photosOf(x), k = ps.indexOf(it.p);
-    $('photoTtl').textContent = [x.sid, x.lab, x.hole].filter(Boolean).join(' · ') + (ps.length > 1 ? ' · ' + t('ph.n', k + 1, ps.length) : '');
+    const it = PV.items[PV.i]; if (!it) return; const x = it.x, ps = groupOf(x, it.p), k = ps.indexOf(it.p);
+    $('photoTtl').textContent = [x.sid, x.lab, x.hole].filter(Boolean).join(' · ') + ' · ' + t(it.p.src === 'field' ? 'si.phField' : 'si.phLab') + (ps.length > 1 ? ' ' + t('ph.n', k + 1, ps.length) : '');
     $('photoCount').textContent = PV.items.length > 1 ? t('ph.n', PV.i + 1, PV.items.length) : '';
     $('photoNote').textContent = [it.p.name, fmtDate(x.date), x.who, x.note].filter(Boolean).join(' · ');
     $('photoPrev').disabled = PV.i <= 0; $('photoNext').disabled = PV.i >= PV.items.length - 1;
