@@ -262,7 +262,8 @@
 
   /**
    * samples: Map(UPPER(sampleId) → {area, testType}); opts: {manualMinSpeed, manualMaxSpeed, manualMinDuration,
-   * manualMaxDuration, excludedSeconds, useAutomaticProfiles, tolerance, useIncrementalRawRate, useQaqcReferenceRate}
+   * manualMaxDuration, excludedSeconds, useAutomaticProfiles, tolerance, useIncrementalRawRate,
+   * useQaqcReferenceRate, usePositiveStressRate}
    */
   function processFile(entry, bytes, samples, o) {
     var sampleId = stem(entry.relPath).trim();
@@ -306,7 +307,7 @@
           if (rate <= 0) includedNonPositive++;
         }
         method = 'QA/QC жишээ: Load Increment × 1000 / S_AREA; Time > хасах хугацаанаас хойших оргил ачаалал хүртэлх бүх мөрийн дундаж';
-      } else if (series.format === INSTRUMENT || o.useIncrementalRawRate) {
+      } else if (series.format === INSTRUMENT || o.useIncrementalRawRate || o.usePositiveStressRate) {
         peak = findEligiblePeak(rows, ex);
         if (peak < 0) return errorResult(sampleId, relativePath, testType, 'Time > ' + fmt(ex, 1) + ' s мөр олдсонгүй.', metadata.area, duration, ex, metadata);
         peakTime = rows[peak].time;
@@ -346,12 +347,12 @@
       for (i = 1; i < rows.length; i++) { if (rows[i].time <= rows[i - 1].time) { messages.push('Time баганад өсөхгүй дараалал илэрлээ.'); break; } }
       if (o.useQaqcReferenceRate && includedNonPositive > 0) messages.push('QA/QC жишээний арга: 0/сөрөг Load Increment-тэй ' + includedNonPositive + ' мөр дундажид орсон.');
       else if (o.useIncrementalRawRate && includedNonPositive > 0) messages.push('Raw Data Excel арга: 0/сөрөг өсөлттэй ' + includedNonPositive + ' интервал дундажид орсон.');
-      else if (series.format === INSTRUMENT && ignoredNonPositive > 0) messages.push('Оргил хүртэлх 0/сөрөг өсөлттэй ' + ignoredNonPositive + ' интервалыг идэвхтэй ачааллын хурднаас хассан.');
+      else if (!o.useIncrementalRawRate && (series.format === INSTRUMENT || o.usePositiveStressRate) && ignoredNonPositive > 0) messages.push('Оргил хүртэлх 0/сөрөг өсөлттэй ' + ignoredNonPositive + ' интервалыг идэвхтэй ачааллын хурднаас хассан.');
 
       return {
         sampleId: sampleId, sourceFile: relativePath, testType: testType,
         fromDepth: nz(metadata.fromDepth), toDepth: nz(metadata.toDepth), thickness: nz(metadata.thickness), lithology: metadata.lithology || '',
-        dataFormat: o.useQaqcReferenceRate ? 'QA/QC Load Increment' : series.format === INSTRUMENT ? 'Instrument min–kN' : o.useIncrementalRawRate ? 'Raw ΔLoad–ΔTime (s–kN)' : 'Legacy s–kN',
+        dataFormat: o.useQaqcReferenceRate ? 'QA/QC Load Increment' : series.format === INSTRUMENT ? 'Instrument min–kN' : o.useIncrementalRawRate ? 'Raw ΔLoad–ΔTime (s–kN)' : o.usePositiveStressRate ? 'Positive ΔStress/ΔTime' : 'Legacy s–kN',
         calculationMethod: method, area: metadata.area, duration: duration, peakTime: peakTime, excludedSeconds: ex,
         includedPoints: rates.length, ignoredNonPositive: ignoredNonPositive, averageSpeed: average,
         targetSpeed: profile ? profile.targetSpeed : null, minimumSpeed: minSpeed, maximumSpeed: maxSpeed, speedLimitText: speedLimitText,
@@ -529,17 +530,19 @@
   }
 
   // ------------------------------------------------------------ CSV
-  function speedCsv(results) {
+  function speedCsv(results, appliedMethod) {
     var q = function (v) { return '"' + String(v === null || v === undefined ? '' : v).replace(/"/g, '""') + '"'; };
-    var lines = ['Sample ID,Test type,FROM,TO,THK,LITH,Source file,Data format,Calculation method,S_AREA [mm2],Duration [s],Peak time [s],Excluded initial time [s],Active intervals,Ignored non-positive intervals,Average load rate [MPa/s],Target rate [MPa/s],Minimum rate [MPa/s],Maximum rate [MPa/s],Speed status,Duration status,Overall status,Notes'];
+    var lines = ['Sample ID,Test type,FROM,TO,THK,LITH,Source file,Data format,Calculation method,S_AREA [mm2],Duration [s],Peak time [s],Excluded initial time [s],Active intervals,Ignored non-positive intervals,Average load rate [MPa/s],Target rate [MPa/s],Minimum rate [MPa/s],Maximum rate [MPa/s],Speed status,Duration status,Overall status,Notes' + (appliedMethod ? ',Applied method' : '')];
     results.forEach(function (r) {
-      lines.push([
+      var cells = [
         r.sampleId, r.testType, fmt(r.fromDepth, 6), fmt(r.toDepth, 6), fmt(r.thickness, 6), r.lithology, r.sourceFile, r.dataFormat, r.calculationMethod,
         fmt(r.area, 2), fmt(r.duration, 1, 1), fmt(r.peakTime, 1, 1), fmt(r.excludedSeconds, 1, 1),
         String(r.includedPoints), String(r.ignoredNonPositive),
         fmt(r.averageSpeed, 6, 6), fmt(r.targetSpeed, 6, 6), fmt(r.minimumSpeed, 6, 6), fmt(r.maximumSpeed, 6, 6),
         r.speedStatus, r.durationStatus, r.overallStatus, r.notes
-      ].map(q).join(','));
+      ];
+      if (appliedMethod) cells.push(appliedMethod);
+      lines.push(cells.map(q).join(','));
     });
     return '﻿' + lines.join('\r\n') + '\r\n';
   }

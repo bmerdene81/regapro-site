@@ -41,7 +41,12 @@ window.LS = (function () {
       s4: 'Raw Data хавтас (Tensile, UCS, Triaxial) болон 05_Tensile.xlsx, 06_UCS.xlsx, 07_Triaxial.xlsx-ээ өгнө.',
       s5: 'AREA, FROM, TO, THK, LITH-г Data entry-ээс SAM_ID-тай тааруулна. Triaxial-ийн A/B/C кодыг файлын нэртэй нийлүүлнэ.',
       s6: '06_UCS.xlsx-ийн MAX_STR-ийг чулуулгийн хязгаартай, PO_RATIO-г 0.5-аас, TIME_S-ийг 120–900 с-тэй тулгана.',
-      formula: 'QA/QC: (Load − өмнөх Load) × 1000 / S_AREA. Regular: (ΔLoad / ΔTime) × 1000 / AREA. Хугацааны цонх хүлцлээр хөдлөхгүй.',
+      formula: 'QA/QC: (Load − өмнөх Load) × 1000 / S_AREA. Үр дүнгийн дээд талын унтраалгаар хуучин CSV аргыг (зөвхөн эерэг ΔStress/ΔTime) сольж болно. Regular: (ΔLoad / ΔTime) × 1000 / AREA. Хугацааны цонх хүлцлээр хөдлөхгүй.',
+      methodV36: 'V3.6 / README арга (Load Increment × 1000 / S_AREA, бүх алхам)',
+      methodCsv: 'Хуучин CSV арга (зөвхөн эерэг ΔStress/ΔTime алхмын дундаж)',
+      methodNow: 'Идэвхтэй арга: {0}',
+      methodDiff: 'Арга солиход {0} дээжийн дүгнэлт өөрчлөгдөнө',
+      methodGroup: 'Ачааллын хурдны арга',
       signout: 'Гарах', files: '{0} файл', none: '—',
       needHub: 'Нэвтрээгүй байна. Лабын хэрэгслүүдийн нүүрээр орно уу.',
       openHub: 'Лабын хэрэгслүүд рүү',
@@ -78,7 +83,12 @@ window.LS = (function () {
       s4: 'Give the Raw Data folder (Tensile, UCS, Triaxial) and 05_Tensile.xlsx, 06_UCS.xlsx, 07_Triaxial.xlsx.',
       s5: 'AREA, FROM, TO, THK and LITH are matched to SAM_ID. A triaxial A/B/C code is matched to the file name.',
       s6: 'MAX_STR in 06_UCS.xlsx is checked against the lithology cap, PO_RATIO against 0.5, and TIME_S against 120–900 s.',
-      formula: 'QA/QC: (Load − previous Load) × 1000 / S_AREA. Regular: (ΔLoad / ΔTime) × 1000 / AREA. The duration window does not move with the tolerance.',
+      formula: 'QA/QC: (Load − previous Load) × 1000 / S_AREA. The switch above the results selects the older CSV method (positive ΔStress/ΔTime steps only). Regular: (ΔLoad / ΔTime) × 1000 / AREA. The duration window does not move with the tolerance.',
+      methodV36: 'V3.6 / README method (Load Increment × 1000 / S_AREA, every step)',
+      methodCsv: 'Older CSV method (average of positive ΔStress/ΔTime steps only)',
+      methodNow: 'Active method: {0}',
+      methodDiff: 'Switching method changes the verdict for {0} samples',
+      methodGroup: 'Load-rate method',
       signout: 'Sign out', files: '{0} files', none: '—',
       needHub: 'You are not signed in. Open Lab tools first.',
       openHub: 'Go to Lab tools',
@@ -111,10 +121,14 @@ window.LS = (function () {
   const C = () => window.LabCore;
   const S = () => window.LabSpeed;
 
+  const METHOD_KEY = 'lab_speed_method';
+  const readMethod = () => { try { return localStorage.getItem(METHOD_KEY) === 'csv' ? 'csv' : 'v36'; } catch (e) { return 'v36'; } };
+  const saveMethod = (m) => { try { localStorage.setItem(METHOD_KEY, m); } catch (e) { /* хаалттай */ } };
+
   const state = {
-    user: '', signout: null, mode: 'q',
+    user: '', signout: null, mode: 'q', method: readMethod(),
     qFiles: [], qArea: null, rFiles: [], rEntry: [], uFile: null,
-    kind: '', rows: []
+    kind: '', rows: [], byMethod: null
   };
 
   function num(id, fallback) {
@@ -145,6 +159,9 @@ window.LS = (function () {
     document.querySelectorAll('[data-t]').forEach((n) => { n.textContent = t(n.dataset.t); });
     document.querySelectorAll('[data-t-ph]').forEach((n) => { n.placeholder = t(n.dataset.tPh); });
     document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
+    const group = $('methodSwitch');
+    if (group) group.setAttribute('aria-label', t('methodGroup'));
+    paintMethod();
     const ub = $('userBtn');
     if (ub && state.user) ub.textContent = state.user + ' · ' + t('signout');
     paintNames();
@@ -172,6 +189,40 @@ window.LS = (function () {
       $(tab).setAttribute('aria-selected', String(id === mode));
       $(panel).classList.toggle('on', id === mode);
     });
+    paintMethod();
+    render();
+  }
+
+  function methodKeyName() { return state.method === 'csv' ? 'methodCsv' : 'methodV36'; }
+
+  function differCount() {
+    const both = state.byMethod;
+    if (!both || !both.v36 || !both.csv) return 0;
+    const other = new Map(both.csv.map((r) => [r.sampleId + '\n' + r.sourceFile, r.overallStatus]));
+    return both.v36.filter((r) => other.get(r.sampleId + '\n' + r.sourceFile) !== r.overallStatus).length;
+  }
+
+  function paintMethod() {
+    const bar = $('methodBar');
+    if (!bar) return;
+    bar.hidden = state.mode !== 'q';
+    $('methodV36').setAttribute('aria-pressed', String(state.method !== 'csv'));
+    $('methodCsv').setAttribute('aria-pressed', String(state.method === 'csv'));
+    $('methodLine').textContent = t('methodNow', t(methodKeyName()));
+    const note = $('methodDiff');
+    const n = differCount();
+    note.hidden = !(state.mode === 'q' && state.byMethod && n > 0);
+    note.textContent = note.hidden ? '' : t('methodDiff', n);
+  }
+
+  function setMethod(method) {
+    state.method = method === 'csv' ? 'csv' : 'v36';
+    saveMethod(state.method);
+    if (state.byMethod && state.kind === 'q') {
+      state.rows = state.byMethod[state.method];
+      showSummary('sumQ', state.rows);
+    }
+    paintMethod();
     render();
   }
 
@@ -207,8 +258,7 @@ window.LS = (function () {
       manualMaxDuration: num('qMaxD', 600),
       excludedSeconds: num('qEx', 10),
       useAutomaticProfiles: $('qAuto').checked,
-      tolerance: num('qTol', 10),
-      useQaqcReferenceRate: true
+      tolerance: num('qTol', 10)
     };
   }
 
@@ -255,17 +305,23 @@ window.LS = (function () {
       if (!state.qFiles.length || !state.qArea) throw new Error(LANG === 'en' ? 'Choose the measurement folder and the S_AREA file.' : 'Хэмжилтийн хавтас болон S_AREA файлаа сонгоно уу.');
       const samples = await S().readAreaSamples(await bytesOf(state.qArea));
       const entries = S().qaqcFolderFiles(state.qFiles.map(toEntry));
-      const rows = await S().processFiles(entries, samples, qOpts());
+      const base = qOpts();
+      const v36 = await S().processFiles(entries, samples, Object.assign({}, base, { useQaqcReferenceRate: true }));
+      const csv = await S().processFiles(entries, samples, Object.assign({}, base, { usePositiveStressRate: true }));
       state.kind = 'q';
-      state.rows = rows;
-      showSummary('sumQ', rows);
+      state.byMethod = { v36: v36, csv: csv };
+      state.rows = state.byMethod[state.method];
+      showSummary('sumQ', state.rows);
+      paintMethod();
       $('csvQ').disabled = false;
       $('xlsxQ').disabled = false;
       render();
     } catch (e) {
       state.kind = 'q';
       state.rows = [];
+      state.byMethod = null;
       showSummary('sumQ', [], (e && e.message) || String(e));
+      paintMethod();
       render();
     } finally { setBusy(btn, false); }
   }
@@ -416,10 +472,15 @@ window.LS = (function () {
     return rows;
   }
 
+  function exportText() {
+    if (state.kind === 'u') return C().maxStrCsv(state.rows);
+    return S().speedCsv(state.rows, state.kind === 'q' ? t(methodKeyName()) : '');
+  }
+
   function exportCsv() {
     if (!state.rows.length) return;
-    const text = state.kind === 'u' ? C().maxStrCsv(state.rows) : S().speedCsv(state.rows);
-    const name = state.kind === 'u' ? 'UCS_TAT_check_' : state.kind === 'r' ? 'Tavan_Undes_load_speed_check_' : 'Load_speed_check_';
+    const text = exportText();
+    const name = state.kind === 'u' ? 'UCS_TAT_check_' : state.kind === 'r' ? 'Tavan_Undes_load_speed_check_' : 'Load_speed_check_' + state.method + '_';
     download(name + stamp() + '.csv', new Blob([text], { type: 'text/csv;charset=utf-8' }));
   }
 
@@ -427,14 +488,14 @@ window.LS = (function () {
     if (!state.rows.length || !window.ExcelJS) return;
     const book = new window.ExcelJS.Workbook();
     const sheet = book.addWorksheet(state.kind === 'u' ? 'UCS TAT' : 'Load speed');
-    const text = state.kind === 'u' ? C().maxStrCsv(state.rows) : S().speedCsv(state.rows);
+    const text = exportText();
     parseCsv(text).forEach((cells, i) => {
       const row = sheet.addRow(cells);
       if (i === 0) row.font = { bold: true };
     });
     sheet.views = [{ state: 'frozen', ySplit: 1 }];
     const buf = await book.xlsx.writeBuffer();
-    const name = state.kind === 'u' ? 'UCS_TAT_check_' : state.kind === 'r' ? 'Tavan_Undes_load_speed_check_' : 'Load_speed_check_';
+    const name = state.kind === 'u' ? 'UCS_TAT_check_' : state.kind === 'r' ? 'Tavan_Undes_load_speed_check_' : 'Load_speed_check_' + state.method + '_';
     download(name + stamp() + '.xlsx', new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
   }
 
@@ -466,6 +527,8 @@ window.LS = (function () {
     $('xlsxQ').addEventListener('click', exportXlsx);
     $('xlsxR').addEventListener('click', exportXlsx);
     $('xlsxU').addEventListener('click', exportXlsx);
+    $('methodV36').addEventListener('click', () => setMethod('v36'));
+    $('methodCsv').addEventListener('click', () => setMethod('csv'));
     $('onlyBad').addEventListener('change', render);
     $('q').addEventListener('input', render);
   }

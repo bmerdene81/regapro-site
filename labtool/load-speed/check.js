@@ -88,6 +88,13 @@ async function main() {
   const qaqc = await LabSpeed.processFile(file, await file.getBytes(), samples, opts({ useQaqcReferenceRate: true }));
   const raw = await LabSpeed.processFile(file, await file.getBytes(), samples, opts({ useIncrementalRawRate: true }));
   assert.strictEqual(LabCore.fmt(qaqc.averageSpeed, 6, 6), '0.666667');
+  const positive = await LabSpeed.processFile(file, await file.getBytes(), samples, opts({ usePositiveStressRate: true }));
+  assert.strictEqual(positive.calculationMethod, 'Оргил ачаалал хүртэлх эерэг ΔStress/ΔTime интервалын дундаж');
+  assert.strictEqual(LabCore.fmt(positive.averageSpeed, 6, 6), '1.000000');
+  assert.strictEqual(positive.ignoredNonPositive, 1);
+  const labeled = LabSpeed.speedCsv([qaqc], 'V3.6 / README арга (Load Increment × 1000 / S_AREA, бүх алхам)');
+  assert.ok(labeled.indexOf('Applied method') >= 0);
+  assert.ok(labeled.indexOf('V3.6 / README арга (Load Increment × 1000 / S_AREA, бүх алхам)') >= 0);
   assert.strictEqual(LabCore.fmt(raw.averageSpeed, 6, 6), '0.500000');
   assert.strictEqual(qaqc.speedStatus, 'АНХААРУУЛГА');
   assert.strictEqual(qaqc.durationStatus, 'АНХААРУУЛГА');
@@ -109,6 +116,21 @@ async function main() {
   assert.strictEqual(inst.ignoredNonPositive, 1);
   assert.strictEqual(LabCore.fmt(inst.duration, 1, 1), '36.0');
   assert.strictEqual(LabCore.fmt(inst.peakTime, 1, 1), '36.0');
+
+  const flipLines = ['Load [kN],Time [s]', '0,0'];
+  for (let sec = 1; sec <= 110; sec++) flipLines.push('0,' + sec);
+  for (let sec = 111; sec <= 130; sec++) flipLines.push((sec - 110) + ',' + sec);
+  const flipText = flipLines.join('\n');
+  const flipSamples = new Map([['SYN-FLIP', { area: 5000, testType: 'UCS' }]]);
+  const flipFile = entry('2.UCS/SYN-FLIP.txt', flipText);
+  const flipBytes = await flipFile.getBytes();
+  const flipV36 = await LabSpeed.processFile(flipFile, flipBytes, flipSamples, opts({ useQaqcReferenceRate: true }));
+  const flipCsv = await LabSpeed.processFile(flipFile, flipBytes, flipSamples, opts({ usePositiveStressRate: true }));
+  assert.strictEqual(LabCore.fmt(flipV36.averageSpeed, 6, 6), '0.033333');
+  assert.strictEqual(flipV36.overallStatus, 'АНХААРУУЛГА');
+  assert.strictEqual(LabCore.fmt(flipCsv.averageSpeed, 6, 6), '0.200000');
+  assert.strictEqual(flipCsv.overallStatus, 'OK');
+  assert.strictEqual(flipCsv.durationStatus, 'OK');
 
   const xlsx = await workbookBytes((book) => {
     const sheet = book.addWorksheet('data');

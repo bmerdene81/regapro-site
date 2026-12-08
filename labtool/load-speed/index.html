@@ -41,6 +41,11 @@
 .summary{margin:8px 0 0;font-weight:600}
 .summary.bad{color:#ffa094}
 .summary.ok{color:#8fe07a}
+.methods{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.methods button{flex:1 1 280px;text-align:left;border:1px solid rgba(125,211,252,.35);background:rgba(255,255,255,.04);color:#fff;border-radius:12px;padding:10px 12px;font:700 13px/1.35 var(--ett-font);cursor:pointer}
+.methods button[aria-pressed=true]{background:#2e8b33;border-color:#2e8b33}
+.methodline{margin:0 0 8px;font-weight:700}
+.diffnote{margin:0 0 10px;color:#fde68a;font-size:13px;font-weight:600}
 .toolsbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
 .toolsbar input[type=search]{min-height:36px;border-radius:8px;border:1px solid #cfd8e0;padding:4px 10px;min-width:180px}
 .tablewrap{overflow:auto;max-height:62vh;background:#fff;color:#191919;border-radius:12px}
@@ -130,6 +135,14 @@ details.help ol{margin:6px 0 0;padding-left:18px}
     </section>
 
     <div class="box gb" id="resultBox">
+      <div id="methodBar">
+        <p class="methodline" id="methodLine"></p>
+        <div class="methods" role="group" id="methodSwitch">
+          <button type="button" id="methodV36" aria-pressed="true" data-t="methodV36">V3.6 / README арга (Load Increment × 1000 / S_AREA, бүх алхам)</button>
+          <button type="button" id="methodCsv" aria-pressed="false" data-t="methodCsv">Хуучин CSV арга (зөвхөн эерэг ΔStress/ΔTime алхмын дундаж)</button>
+        </div>
+        <p class="diffnote" id="methodDiff" hidden></p>
+      </div>
       <div class="toolsbar">
         <label class="chk"><input id="onlyBad" type="checkbox"> <span data-t="onlyBad">Зөвхөн анхааруулга / алдаа</span></label>
         <input id="q" type="search" data-t-ph="search" placeholder="Дээж хайх">
@@ -164,8 +177,8 @@ details.help ol{margin:6px 0 0;padding-left:18px}
 <p class="gate wrap" id="gate" hidden></p>
 <script src="../../ett/shared/lib/exceljs.min.js"></script>
 <script src="core.js?v=20261208a"></script>
-<script src="speed.js?v=20261208a"></script>
-<script src="app.js?v=20261208c"></script>
+<script src="speed.js?v=20261208d"></script>
+<script src="app.js?v=20261208d"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>LS.boot();</script>
 </body>
