@@ -37,7 +37,7 @@ body:not(.is-admin) .adm{display:none !important}
 .wotools .wtg small{font-weight:500;color:var(--ink-3);margin-left:2px}.wotools .wtg[aria-pressed="true"] small{color:#1e5e2c}
 .sibulk{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 10px;font-size:12.5px;color:var(--ink-2)}
 .sibulk label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}.sibulk input,.qh input{width:16px;height:16px;accent-color:#1b4560;margin:0;color-scheme:light}.sibulk .btn[hidden]{display:none}
-.qc{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;margin-bottom:8px}
+.qc{border:2px solid #7d8b97;border-radius:12px;background:#fff;padding:10px 12px;margin-bottom:8px}
 .qc.qok{background:#fbfdfb}.qc.qbulk{border:2px solid #9fc4e4;background:#f5f9fd}
 .qh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .qn{flex:1;min-width:0;font-size:13.5px;line-height:1.35}.qn b,.qn a{font-weight:700}
@@ -52,7 +52,7 @@ body:not(.is-admin) .adm{display:none !important}
 .pscard .pstat{font-size:12.5px;color:#5b6670}.pscard .btn[hidden]{display:none}.psbar{height:10px;border-radius:5px;background:#eef1f4;overflow:hidden;margin:10px 0 4px}.psbar i{display:block;height:100%;width:0;background:#2e7d32;transition:width .3s}
 .psmsg{margin:6px 0 0;font-size:13px;white-space:pre-line;color:var(--ink)}.psmsg:empty{display:none}.psmsg.ok{color:#1b6e2a}.psmsg.warn{color:#8a5a00}.psmsg.err{color:#b3261e}
 .pserr{margin:6px 0 0;padding-left:18px;font-size:12px;color:#b3261e;max-height:180px;overflow:auto}.pserr li.h{list-style:none;margin-left:-18px;font-weight:600}
-.qt{margin:8px 0;padding:8px 10px;background:#f4f6f8;border-radius:8px;font-size:13px;line-height:1.5;color:var(--ink)}
+.qt{margin:8px 0;padding:8px 10px;background:#fdecea;border-radius:8px;font-size:13px;line-height:1.5;color:#b3261e;font-weight:600}
 .qo{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px}
 .qk{color:var(--ink-3);font-size:12px;margin-right:2px}
 .qtag{display:inline-block;font-size:11.5px;border-radius:6px;padding:1px 7px;white-space:nowrap}
@@ -380,7 +380,7 @@ body:not(.is-admin) .adm{display:none !important}
       </div>
       <div class="card mt">
         <div class="hd"><h2><span data-i18n="si.qs">Лабын асуулга</span> <small id="siSub"></small></h2></div>
-        <p class="hint2" data-i18n="si.qsSub">Хариу шууд хадгалагдаж, лабынхан энд харна. Сүүлд өгсөн хариу хүчинтэй.</p>
+        <p class="hint2" data-i18n="si.qsSub">Хариу шууд хадгалагдана. Сүүлд өгсөн хариу хүчинтэй.</p>
         <div class="wotools" id="siSt"></div>
         <div class="wotools" id="siTy"></div>
         <div class="wotools"><input type="search" id="siSearch" data-i18n-ph="si.search" placeholder="Дээж, лабын №, тэмдэглэлээр хайх" aria-label="Хайх"></div>
@@ -492,7 +492,7 @@ body:not(.is-admin) .adm{display:none !important}
 
 <script src="../shared/tools.js?v=20261207e"></script>
 <script src="../shared/ett.js?v=20261207f"></script>
-<script src="app.js?v=20261208c"></script>
+<script src="app.js?v=20261208d"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'lab-progress', base: '../' }); LP.boot();</script>
 </body>
