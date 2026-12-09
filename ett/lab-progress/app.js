@@ -787,6 +787,7 @@
     if (!TABS.includes(name)) name = 'days';
     if (name === 'dq' && !ADMIN) { WANT_DQ = true; name = 'days'; noHash = true; } else WANT_DQ = false;
     TAB = name;
+    document.body.classList.toggle('is-sum', name === 'sum');
     document.querySelectorAll('.tabs [role=tab]').forEach((b) => b.setAttribute('aria-selected', String(b.id === 't-' + name)));
     document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('on', p.id === 'p-' + name));
     if (!noHash) history.replaceState(null, '', '#' + name);
@@ -2175,13 +2176,13 @@
         let box = '';
         if (st) {
           const W = 96, lo = st.min, hi = st.max > lo ? st.max : lo + 1, X = (v) => Math.max(0, Math.min(W, (v - lo) / (hi - lo) * W));
-          box = '<svg width="' + W + '" height="16" viewBox="0 0 ' + W + ' 16" aria-hidden="true"><line x1="' + X(st.min) + '" x2="' + X(st.max) + '" y1="8" y2="8" stroke="#b4c0ca"/><line x1="' + X(st.min) + '" x2="' + X(st.min) + '" y1="4" y2="12" stroke="#b4c0ca"/><line x1="' + X(st.max) + '" x2="' + X(st.max) + '" y1="4" y2="12" stroke="#b4c0ca"/><rect x="' + X(st.q1) + '" y="3" width="' + Math.max(2, X(st.q3) - X(st.q1)) + '" height="10" rx="3" fill="' + SUM_FC[sumFam(T.k)] + '" fill-opacity=".25" stroke="' + SUM_FC[sumFam(T.k)] + '"/><line x1="' + X(st.med) + '" x2="' + X(st.med) + '" y1="1" y2="15" stroke="#0e3d7e" stroke-width="2"/></svg><div>' + escH(t('sm.qRange')) + ': ' + fmtV(st.q1) + '–' + fmtV(st.q3) + '</div>';
+          box = '<svg width="100%" height="18" viewBox="0 0 ' + W + ' 16" preserveAspectRatio="none" aria-hidden="true"><line x1="' + X(st.min) + '" x2="' + X(st.max) + '" y1="8" y2="8" stroke="#b4c0ca"/><line x1="' + X(st.min) + '" x2="' + X(st.min) + '" y1="4" y2="12" stroke="#b4c0ca"/><line x1="' + X(st.max) + '" x2="' + X(st.max) + '" y1="4" y2="12" stroke="#b4c0ca"/><rect x="' + X(st.q1) + '" y="3" width="' + Math.max(2, X(st.q3) - X(st.q1)) + '" height="10" rx="3" fill="' + SUM_FC[sumFam(T.k)] + '" fill-opacity=".25" stroke="' + SUM_FC[sumFam(T.k)] + '"/><line x1="' + X(st.med) + '" x2="' + X(st.med) + '" y1="1" y2="15" stroke="#0e3d7e" stroke-width="2"/></svg><div>' + escH(t('sm.qRange')) + ': ' + fmtV(st.q1) + '–' + fmtV(st.q3) + '</div>';
         }
         const qc = q >= 80 ? '#1e5e2c' : q >= 70 ? '#8a4b00' : '#b3261e';
         const qb = q >= 80 ? '#2e9e5b' : q >= 70 ? '#f2a600' : '#dc3c3d';
         const mid = st ? fmtV(st.med) : (T.cat ? '✓' : '–');
         const unit = st ? escH((T.sym ? T.sym + ' ' : '') + (T.unit || '') + ' · ' + t('sm.c.median')) : (T.cat ? escH(t('sm.check')) : '');
-        return '<div class="card tc" style="--c:' + SUM_FC[sumFam(T.k)] + '"><div class="n">' + escH(t('sm.ts.' + T.k)) + '<span>' + (i + 1) + '</span></div><div class="mid"><div class="m">' + mid + '<small>' + unit + '</small></div><div class="bx">' + box + '</div></div><div class="row2"><span>' + escH(t('sm.cov')) + '</span><b>' + fmtI(ss) + ' / ' + fmtI(samples.size) + '</b></div><div class="bar"><i style="width:' + cov + '%;background:' + SUM_FC[sumFam(T.k)] + '"></i></div><div class="row2"><span>' + escH(t('sm.qcLbl')) + '</span><b style="color:' + qc + '">' + (rs.length ? q + '%' : '–') + '</b></div><div class="bar"><i style="width:' + q + '%;background:' + qb + '"></i></div><div class="row2"><span>' + escH(t('sm.c.last')) + '</span><b>' + escH(ld || '–') + '</b></div></div>';
+        return '<div class="card smtc" style="--c:' + SUM_FC[sumFam(T.k)] + '"><div class="n"><i class="dot"></i><b>' + escH(t('sm.ts.' + T.k)) + '</b><span>' + (i + 1) + '</span></div><div class="m">' + mid + '<small>' + unit + '</small></div><div class="bx">' + box + '</div><div class="row2"><span>' + escH(t('sm.cov')) + '</span><b>' + fmtI(ss) + ' / ' + fmtI(samples.size) + '</b></div><div class="bar"><i style="width:' + cov + '%;background:' + SUM_FC[sumFam(T.k)] + '"></i></div><div class="row2"><span>' + escH(t('sm.qcLbl')) + '</span><b style="color:' + qc + '">' + (rs.length ? q + '%' : '–') + '</b></div><div class="bar"><i style="width:' + q + '%;background:' + qb + '"></i></div><div class="row2"><span>' + escH(t('sm.c.last')) + '</span><b>' + escH(ld || '–') + '</b></div></div>';
       }).join('') + '</div>';
     }
     sumWeek(dated, today);
