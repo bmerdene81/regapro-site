@@ -31,13 +31,17 @@
   }
 
   const css = `
-button.tt-i{position:absolute;top:8px;right:8px;width:20px!important;height:20px!important;min-height:20px!important;min-width:20px!important;max-height:20px!important;max-width:20px!important;border-radius:50%;border:1px solid #cfd8e0;background:#fff;color:#5b6670;font:700 12px/20px Georgia,'Times New Roman',serif;display:grid;place-items:center;cursor:help;padding:0!important;margin:0;box-sizing:border-box;z-index:3;box-shadow:none}
-button.tt-i:hover,button.tt-i:focus-visible,button.tt-i.on{background:#0C2839;border-color:#0C2839;color:#fff;outline:none}
+button.tt-i{position:absolute;top:8px;right:8px;width:20px!important;height:20px!important;min-height:20px!important;min-width:20px!important;max-height:20px!important;max-width:20px!important;border-radius:50%;border:1px solid #cfd8e0;background:#fff;color:#5b6670;font:700 12px/20px Georgia,'Times New Roman',serif;display:grid;place-items:center;cursor:pointer;padding:0!important;margin:0;box-sizing:border-box;z-index:3;box-shadow:none}
+button.tt-i:hover{background:#e8eef3;border-color:#a9bac6;color:#0C2839}
+button.tt-i:focus-visible{outline:2px solid #1b4560;outline-offset:2px}
+button.tt-i.on{background:#0C2839;border-color:#0C2839;color:#fff}
+button.tt-i.on:hover{background:#16384d;border-color:#16384d;color:#fff}
+button.tt-i.on:focus-visible{outline:2px solid #7eb0d4;outline-offset:2px}
 #p-sum .smtc .n button.tt-i{position:static;margin-left:auto;flex:none}
 #p-sum .smtc .n > span{margin-left:6px}
 .tt-host{position:relative}
 button.tt-i.inset{top:10px;right:12px}
-#ttPop{position:fixed;z-index:80;max-width:min(340px,calc(100vw - 24px));background:#0C2839;color:#fff;border-radius:12px;padding:12px 14px 13px;box-shadow:0 10px 28px rgba(8,28,41,.28),0 2px 6px rgba(8,28,41,.18);font:400 13px/1.5 Inter,'Segoe UI',Arial,sans-serif;pointer-events:none}
+#ttPop{position:fixed;z-index:80;max-width:min(340px,calc(100vw - 24px));background:#0C2839;color:#fff;border-radius:12px;padding:12px 14px 13px;box-shadow:0 10px 28px rgba(8,28,41,.28),0 2px 6px rgba(8,28,41,.18);font:400 13px/1.5 Inter,'Segoe UI',Arial,sans-serif;pointer-events:auto}
 #ttPop[hidden]{display:none}
 #ttPop b.tt-t{display:block;font:700 13.5px/1.3 Montserrat,Inter,Arial,sans-serif;margin:0 0 5px;color:#fff}
 #ttPop .tt-b{color:#dbe6ee}
@@ -55,8 +59,6 @@ button.tt-i.inset{top:10px;right:12px}
   pop.innerHTML = '<span class="tt-ar"></span><b class="tt-t"></b><div class="tt-b"></div>';
   document.body.appendChild(pop);
   let cur = null;
-  let hideT = null;
-  const touch = () => window.matchMedia('(hover: none)').matches;
 
   function place(icon) {
     const ir = icon.getBoundingClientRect();
@@ -90,12 +92,15 @@ button.tt-i.inset{top:10px;right:12px}
   }
 
   function show(icon) {
-    clearTimeout(hideT);
     const tip = icon._tip;
     if (!tip) return;
-    if (cur && cur !== icon) cur.classList.remove('on');
+    if (cur && cur !== icon) {
+      cur.classList.remove('on');
+      cur.setAttribute('aria-expanded', 'false');
+    }
     cur = icon;
     icon.classList.add('on');
+    icon.setAttribute('aria-expanded', 'true');
     pop.querySelector('.tt-t').textContent = tip[0];
     pop.querySelector('.tt-b').textContent = tip[1];
     place(icon);
@@ -104,15 +109,16 @@ button.tt-i.inset{top:10px;right:12px}
   function hide() {
     pop.hidden = true;
     pop.classList.remove('below', 'above');
-    if (cur) cur.classList.remove('on');
+    if (cur) {
+      cur.classList.remove('on');
+      cur.setAttribute('aria-expanded', 'false');
+    }
     cur = null;
   }
 
-  function bindHost(host, icon) {
-    if (host._ttHover) return;
-    host._ttHover = true;
-    host.addEventListener('mouseenter', () => { if (!touch()) show(icon); });
-    host.addEventListener('mouseleave', () => { if (!touch()) hideT = setTimeout(hide, 80); });
+  function toggle(icon) {
+    if (cur === icon && !pop.hidden) hide();
+    else show(icon);
   }
 
   function addIcon(host, tip, opt) {
@@ -123,16 +129,23 @@ button.tt-i.inset{top:10px;right:12px}
     b.className = 'tt-i' + (opt && opt.inset ? ' inset' : '');
     b.textContent = 'ⓘ';
     b.setAttribute('aria-label', 'Тайлбар: ' + tip[0]);
+    b.setAttribute('aria-expanded', 'false');
     b._tip = tip;
-    b.addEventListener('mouseenter', () => { if (!touch()) show(b); });
-    b.addEventListener('mouseleave', () => { if (!touch()) hideT = setTimeout(hide, 80); });
-    b.addEventListener('focus', () => show(b));
-    b.addEventListener('blur', () => hide());
+    const halt = (e) => e.stopPropagation();
+    b.addEventListener('pointerdown', halt);
+    b.addEventListener('mousedown', halt);
     b.addEventListener('click', (e) => {
       e.stopPropagation();
       e.preventDefault();
-      if (cur === b && !pop.hidden) hide();
-      else show(b);
+      if (e.detail === 0) return;
+      toggle(b);
+    });
+    b.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+      if (e.repeat) return;
+      e.preventDefault();
+      e.stopPropagation();
+      toggle(b);
     });
     if (opt && opt.tc) {
       const row = host.querySelector('.n');
@@ -140,10 +153,13 @@ button.tt-i.inset{top:10px;right:12px}
       if (row && idx) row.insertBefore(b, idx);
       else host.appendChild(b);
     } else host.appendChild(b);
-    bindHost(host, b);
   }
 
-  document.addEventListener('click', (e) => { if (cur && !e.target.closest('.tt-i')) hide(); });
+  document.addEventListener('click', (e) => {
+    if (!cur || pop.hidden) return;
+    if (e.target.closest('.tt-i, #ttPop')) return;
+    hide();
+  });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
   window.addEventListener('scroll', () => { if (cur) place(cur); }, true);
   window.addEventListener('resize', hide);
