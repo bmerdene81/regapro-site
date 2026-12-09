@@ -304,6 +304,51 @@
       "sm.lith.GV": "Хайрга",
       "sm.lith.TF": "Туф",
       "sm.lith.AND": "Андезит",
+      "sm.filters": "Шүүлтүүр",
+      "sm.period": "Хугацаа",
+      "sm.p30": "30 хоног",
+      "sm.p90": "90 хоног",
+      "sm.pyear": "Энэ он",
+      "sm.pall": "Бүгд",
+      "sm.clear": "Цэвэрлэх",
+      "sm.week": "Туршилтын явц · долоо хоногоор",
+      "sm.weekSub": "бичлэг",
+      "sm.notes": "Анхаарах зүйл",
+      "sm.notesSub": "автомат",
+      "sm.hmHint": "→ Хажуу тийш гүйлгэж бүх туршилтыг харна",
+      "sm.tblHint": "→ Хажуу тийш гүйлгэж бүх туршилтыг харна",
+      "sm.card": "▦ Карт",
+      "sm.table": "☰ Хүснэгт",
+      "sm.fAll": "Бүгд",
+      "sm.fQc": "QC хүлээгдэж буй",
+      "sm.fGap": "Дутуу туршилттай",
+      "sm.daysAgo": "{0} хоногийн өмнө",
+      "sm.today": "өнөөдөр",
+      "sm.vs7": "сүүлийн 7 хоногт (өмнөх 7: {0})",
+      "sm.holesN": "{0} цооног · 7 хоногоор",
+      "sm.pendingN": "{0} бичлэг хүлээгдэж буй",
+      "sm.cov": "Хамрах хүрээ",
+      "sm.qcLbl": "QC шалгасан",
+      "sm.qRange": "Q1–Q3",
+      "sm.passLine": "Overall PASS {0}",
+      "sm.noteHole": "QC хүлээгдэж буй хамгийн олон",
+      "sm.noteQc": "QC шалгалт хамгийн бага туршилт",
+      "sm.noteCov": "Хамрах хүрээ бага туршилт",
+      "sm.note30": "Сүүлийн 30 хоногийн явц",
+      "sm.noteDate": "Огноогүй бичлэг",
+      "sm.noteDateSub": "{0} бичлэг — долоо хоногийн графикт ороогүй",
+      "sm.noteNext": "дараагийнх: {0} ({1})",
+      "sm.prev30": "өмнөх 30 хоног: {0}",
+      "sm.rangeNote": "утга бүрийн доорх зураас = тухайн туршилтын хэмжээс доторх байрлал",
+      "sm.hmScale": "бага — олон · цооног бичлэгийн тоогоор эрэмбэлсэн",
+      "sm.fam.prep": "Бэлтгэл",
+      "sm.fam.phys": "Физик",
+      "sm.fam.str": "Бат бэх",
+      "sm.fam.dur": "Тэсвэр",
+      "sm.month": "{0}-р сар",
+      "sm.updated": "Summary Sheet_all.xlsx · өдөр бүр шөнө автоматаар шинэчлэгдэнэ · сүүлд шинэчлэгдсэн {0}",
+      "sm.recsWord": "бичлэг",
+      "sm.samplesWord": "дээж"
   });
   Object.assign(I18N.en, {
       "tab.sum": "Summary sheet",
@@ -395,6 +440,51 @@
       "sm.lith.GV": "Gravel",
       "sm.lith.TF": "Tuff",
       "sm.lith.AND": "Andesite",
+      "sm.filters": "Filters",
+      "sm.period": "Period",
+      "sm.p30": "30 days",
+      "sm.p90": "90 days",
+      "sm.pyear": "This year",
+      "sm.pall": "All",
+      "sm.clear": "Clear",
+      "sm.week": "Testing pace · by week",
+      "sm.weekSub": "records",
+      "sm.notes": "Watch items",
+      "sm.notesSub": "automatic",
+      "sm.hmHint": "→ Scroll sideways to see every test",
+      "sm.tblHint": "→ Scroll sideways to see every test",
+      "sm.card": "▦ Cards",
+      "sm.table": "☰ Table",
+      "sm.fAll": "All",
+      "sm.fQc": "QC pending",
+      "sm.fGap": "Missing tests",
+      "sm.daysAgo": "{0} days ago",
+      "sm.today": "today",
+      "sm.vs7": "in the last 7 days (previous 7: {0})",
+      "sm.holesN": "{0} holes · by week",
+      "sm.pendingN": "{0} records pending",
+      "sm.cov": "Coverage",
+      "sm.qcLbl": "QC checked",
+      "sm.qRange": "Q1–Q3",
+      "sm.passLine": "Overall PASS {0}",
+      "sm.noteHole": "Most QC-pending records",
+      "sm.noteQc": "Lowest QC %",
+      "sm.noteCov": "Lowest coverage",
+      "sm.note30": "Last 30 days vs the 30 before",
+      "sm.noteDate": "Records with no date",
+      "sm.noteDateSub": "{0} records — left out of the weekly chart",
+      "sm.noteNext": "next: {0} ({1})",
+      "sm.prev30": "previous 30 days: {0}",
+      "sm.rangeNote": "the bar under each value is its place in that test’s range",
+      "sm.hmScale": "few — many · holes sorted by record count",
+      "sm.fam.prep": "Prep",
+      "sm.fam.phys": "Physical",
+      "sm.fam.str": "Strength",
+      "sm.fam.dur": "Durability",
+      "sm.month": "{0}",
+      "sm.updated": "Summary Sheet_all.xlsx · updated automatically each night · last update {0}",
+      "sm.recsWord": "records",
+      "sm.samplesWord": "samples"
   });
   Object.assign(I18N.mn, {
     'tab.qa': 'Чанарын хяналт QC/QA', 'qa.err': 'QC/QA жагсаалт ачаалагдсангүй: {0}', 'qa.wait': 'QC/QA жагсаалтыг ачаалж байна…',
@@ -1923,7 +2013,10 @@
   const sumTestOfSheet = (name) => { const k = SUM_SHEET_ORDER.find((q) => SUMBY[q].sh.test(name)); return k ? SUMBY[k] : null; };
   const SUM_COLORS = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2'], SUM_OTHER = '#a3acb4';
   const SUM_STD = /^(sam_id|sample_id|sample id|lab_id|hole[_ ]?id|hole id|driilhole_id|drillhole_id|from|to|lith|s_date|t_date|test_date|date|tested|prepared|checked|qc)$/i;
-  const SM = { st: 'idle', err: '', rows: [], test: 'all', lith: '', hole: '', q: '', color: 'hole', param: {}, log: {}, lim: 300, data: {}, dataSt: {}, at: 0, colOf: {} };
+  const SM = { st: 'idle', err: '', rows: [], test: 'all', lith: '', hole: '', q: '', color: 'hole', param: {}, log: {}, lim: 300, data: {}, dataSt: {}, at: 0, colOf: {}, period: 'year', holes: null, liths: null, view: 'card', samp: 'all', fbOpen: false };
+  const SUM_FAM = { prep: 'prep', dens: 'phys', mc: 'phys', sg: 'phys', bts: 'str', ucs: 'str', tri: 'str', dsh: 'str', slk: 'dur', msn: 'dur' };
+  const SUM_FC = { prep: '#8a5cd1', phys: '#2a7fd4', str: '#e07b24', dur: '#1f9e74' };
+  const normSumHole = (h) => String(h || '').trim().replace(/-GT$/i, '');
 
   async function sumQuery(where, fields) {
     const A = phApi(); let off = 0, out = [];
@@ -1944,7 +2037,7 @@
       let at = 0;
       SM.rows = a.filter((x) => SUMBY[x.test] && x.sample_id).map((x) => {
         if (x.src_mtime > at) at = x.src_mtime;
-        return { oid: x.OBJECTID, k: x.test, sid: sStr(x.sample_id), lab: sStr(x.lab_id), hole: sStr(x.hole_id) || sStr(x.sample_id).split('-')[0], fr: x.from_m, to: x.to_m,
+        return { oid: x.OBJECTID, k: x.test, sid: sStr(x.sample_id), lab: sStr(x.lab_id), hole: normSumHole(sStr(x.hole_id) || sStr(x.sample_id).split('-')[0]), fr: x.from_m, to: x.to_m,
           lith: sStr(x.lith).toUpperCase(), td: msDay(x.t_date), sd: msDay(x.s_date), tested: sStr(x.tested), checked: sStr(x.checked), qc: sStr(x.qc), v: x.main_val };
       });
       SM.at = at; SM.data = {}; SM.dataSt = {};
@@ -1968,9 +2061,26 @@
   const sumTest = (k) => t('sm.t.' + k);
   const sumMainLbl = (T) => T.cat ? t('sm.check') : T.sym + (T.unit ? ', ' + T.unit : '');
   function sumScope(skipLith) {
-    const hs = new Set(FHOLES), known = new Set(HOLES), all = F.preset === 'all';
-    return SM.rows.filter((r) => (!known.has(r.hole) || hs.has(r.hole)) && (all || (r.td && r.td >= F.from && r.td <= F.to))
-      && (skipLith || !SM.lith || r.lith === SM.lith) && (!SM.hole || r.hole === SM.hole));
+    const today = ubDate(Date.now());
+    let from = '';
+    if (SM.period === '30') from = addDays(today, -29);
+    else if (SM.period === '90') from = addDays(today, -89);
+    else if (SM.period === 'year') from = today.slice(0, 4) + '-01-01';
+    return SM.rows.filter((r) => {
+      if (SM.holes && SM.holes.size && !SM.holes.has(r.hole)) return false;
+      if (!skipLith && SM.liths && SM.liths.size && !SM.liths.has(r.lith)) return false;
+      if (SM.hole && r.hole !== SM.hole) return false;
+      if (SM.lith && !skipLith && r.lith !== SM.lith) return false;
+      if (SM.period !== 'all') { if (!r.td || r.td < from || r.td > today) return false; }
+      return true;
+    });
+  }
+  function sumBase() {
+    return SM.rows.filter((r) => {
+      if (SM.holes && SM.holes.size && !SM.holes.has(r.hole)) return false;
+      if (SM.liths && SM.liths.size && !SM.liths.has(r.lith)) return false;
+      return true;
+    });
   }
   function fmtV(v) {
     if (v == null || v === '') return '';
@@ -1996,73 +2106,205 @@
   const sumSort = (a, b) => holeRank(a.hole) - holeRank(b.hole) || a.hole.localeCompare(b.hole) || (a.fr == null ? 1e9 : a.fr) - (b.fr == null ? 1e9 : b.fr) || a.sid.localeCompare(b.sid);
   const sumColor = (r) => (SM.colOf[SM.color] && SM.colOf[SM.color].get(SM.color === 'hole' ? r.hole : r.lith)) || SUM_OTHER;
 
+  const sumQcN = (rs) => rs.filter((r) => r.qc).length;
+  const sumPct = (a, b) => (b ? Math.round(a / b * 100) : 0);
+  const sumFam = (k) => SUM_FAM[k] || 'phys';
+  function sumBetween(rows, a, b) { return rows.filter((r) => r.td && r.td >= a && r.td <= b).length; }
+
   function renderSum() {
     const err = $('smErr'); err.hidden = SM.st !== 'err'; if (SM.st === 'err') err.textContent = t('sm.err', SM.err);
     if (SM.st === 'idle') { loadSum(); }
-    const box = $('smKpis'); box.innerHTML = '';
     if (SM.st !== 'ok') { $('smBody').hidden = true; $('smEmpty').hidden = SM.st !== 'load'; $('smEmpty').textContent = t('sm.wait'); return; }
     $('smEmpty').hidden = !!SM.rows.length; $('smEmpty').textContent = t('sm.none'); $('smBody').hidden = !SM.rows.length;
     if (!SM.rows.length) return;
-    const sc = sumScope(), samples = new Set(sc.map((r) => r.sid)), qcd = sc.filter((r) => r.qc).length;
-    const last = sc.reduce((m, r) => (r.td > m ? r.td : m), '');
-    kpi(box, t('sm.k.samples'), fmtI(samples.size), '', [t('sm.k.samplesSub', fmtI(new Set(sc.map((r) => r.hole)).size))]);
-    kpi(box, t('sm.k.recs'), fmtI(sc.length), '', [t('sm.k.recsSub', new Set(sc.map((r) => r.k)).size)]);
-    kpi(box, t('sm.k.qc'), sc.length ? pctF(qcd, sc.length) : '–', '', [t('sm.k.qcSub', fmtI(sc.length - qcd))]);
-    kpi(box, t('sm.k.last'), last ? fmtDate(last) : '–', '', [SM.at ? t('sm.k.file', fmtDate(ubDate(SM.at))) : '']);
-    // туршилтын товчлуур
-    const ch = $('smTests'); ch.innerHTML = ''; const scL = sumScope(true);
-    [['all', t('sm.all'), scL.length]].concat(SUMT.map((T) => [T.k, sumTest(T.k), scL.filter((r) => r.k === T.k).length])).forEach(([k, lbl, n]) => {
-      const b = el('button', { type: 'button', class: 'smchip', 'aria-pressed': String(SM.test === k) }, ch); el('span', null, b, lbl); el('b', null, b, fmtI(n));
-      b.addEventListener('click', () => { SM.test = k; SM.lim = 300; renderSum(); });
-    });
-    const fl = $('smFlt'); fl.innerHTML = '';
-    [['lith', SM.lith], ['hole', SM.hole]].forEach(([k, v]) => { if (!v) return; const b = el('button', { type: 'button', class: 'smx' }, fl, (k === 'lith' ? t('sm.c.lith') : t('col.hole')) + ': ' + v + ' ×'); b.addEventListener('click', () => { SM[k] = ''; renderSum(); }); });
-    $('smSrc').textContent = SM.test === 'all' ? t('sm.srcAll') : t('sm.src', (SUMT.findIndex((x) => x.k === SM.test) + 1) + '. ' + sumTest(SM.test));
-    if (SM.test === 'all') { renderSumAll(sc); return; }
-    const T = SUMBY[SM.test];
-    if (SM.dataSt[T.k] !== 'ok') sumLoadData(T.k);
-    renderSumTest(T, sc.filter((r) => r.k === T.k), sumScope(true).filter((r) => r.k === T.k));
+    const today = ubDate(Date.now());
+    const sc = sumScope();
+    const base = sumBase();
+    const dated = sc.filter((r) => r.td);
+    const last = dated.reduce((m, r) => (r.td > m ? r.td : m), '');
+    const samples = new Set(sc.map((r) => r.sid));
+    const holesAll = [...new Set(SM.rows.map((r) => r.hole))].filter(Boolean).sort();
+    const lithAll = [...new Set(SM.rows.map((r) => r.lith))].filter(Boolean).sort();
+    const nHoleOn = SM.holes && SM.holes.size ? SM.holes.size : holesAll.length;
+    $('smSrc').textContent = t('sm.updated', SM.at ? fmtDate(ubDate(SM.at)) : '–');
+    $('smFtn').textContent = t('sm.p' + (SM.period === '30' ? '30' : SM.period === '90' ? '90' : SM.period === 'year' ? 'year' : 'all')) + ' · ' + nHoleOn + '/' + holesAll.length;
+    $('smFb').classList.toggle('open', SM.fbOpen);
+    $('smFtog').setAttribute('aria-expanded', String(SM.fbOpen));
+    $('smPeriod').innerHTML = [['30', 'sm.p30'], ['90', 'sm.p90'], ['year', 'sm.pyear'], ['all', 'sm.pall']].map(([k, key]) => '<button type="button" data-p="' + k + '" aria-pressed="' + (SM.period === k) + '">' + escH(t(key)) + '</button>').join('');
+    const hSum = $('smHoles'); const wasOpen = hSum.open;
+    hSum.innerHTML = '<summary>' + escH(t('sm.all')) + ': <b>' + nHoleOn + ' / ' + holesAll.length + '</b> ▾</summary><div class="smpop"><label><input type="checkbox" data-hall ' + (!SM.holes || !SM.holes.size ? 'checked' : '') + '> ' + escH(t('sm.all')) + '</label>'
+      + holesAll.map((h) => '<label><input type="checkbox" data-h="' + escH(h) + '" ' + ((!SM.holes || SM.holes.has(h)) ? 'checked' : '') + '> ' + escH(h) + '</label>').join('') + '</div>';
+    hSum.open = wasOpen;
+    $('smLiths').innerHTML = '<button type="button" data-lith="" aria-pressed="' + (!SM.liths || !SM.liths.size) + '">' + escH(t('sm.all')) + '</button>'
+      + lithAll.map((l) => '<button type="button" data-lith="' + escH(l) + '" aria-pressed="' + (!!(SM.liths && SM.liths.has(l))) + '">' + escH(l) + '</button>').join('');
+    const end7a = addDays(today, -6), prevA = addDays(today, -13), prevB = addDays(today, -7);
+    const thisW = sumBetween(base, end7a, today), prevW = sumBetween(base, prevA, prevB), cmp = thisW - prevW;
+    const sparkDays = [];
+    for (let i = 6; i >= 0; i--) { const d = addDays(today, -i); sparkDays.push(new Set(base.filter((r) => r.td === d).map((r) => r.sid)).size); }
+    const spM = Math.max(1, ...sparkDays);
+    const spark = '<svg width="104" height="42" viewBox="0 0 104 42" aria-hidden="true">' + sparkDays.map((n, i) => { const bw = 104 / 7; const h = n / spM * 40; return '<rect x="' + (i * bw + 1).toFixed(1) + '" y="' + (42 - h).toFixed(1) + '" width="' + (bw * 0.72).toFixed(1) + '" height="' + h.toFixed(1) + '" rx="1" fill="#2e8b33" opacity="' + (0.35 + 0.65 * i / 6).toFixed(2) + '"/>'; }).join('') + '</svg>';
+    const famN = { prep: 0, phys: 0, str: 0, dur: 0 };
+    sc.forEach((r) => { famN[sumFam(r.k)]++; });
+    let sx = 0; const stack = '<svg width="110" height="14" viewBox="0 0 100 14" aria-hidden="true">' + ['prep', 'phys', 'str', 'dur'].map((f) => { const w = sc.length ? famN[f] / sc.length * 100 : 0; const bit = '<rect x="' + sx + '" width="' + w + '" height="14" fill="' + SUM_FC[f] + '"/>'; sx += w; return bit; }).join('') + '</svg>';
+    const qcd = sumQcN(sc), qcp = sumPct(qcd, sc.length), R = 30, C = 2 * Math.PI * R;
+    const ago = last ? dayDiff(last, today) : null;
+    const kpis = [
+      ['#2e8b33', '⬡', t('sm.k.samples'), fmtI(samples.size), '', t('sm.holesN', fmtI(new Set(sc.map((r) => r.hole)).size)), spark],
+      ['#2a7fd4', '≡', t('sm.k.recs'), fmtI(sc.length), '', '<span class="' + (cmp >= 0 ? 'up' : 'dn') + '">' + (cmp >= 0 ? '▲ +' : '▼ −') + fmtI(Math.abs(cmp)) + '</span> ' + t('sm.vs7', fmtI(prevW)), stack],
+      ['#1f9e74', '✓', t('sm.k.qc'), qcp + '<small>%</small>', '', t('sm.pendingN', fmtI(Math.max(0, sc.length - qcd))), '<svg class="donut" width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="' + R + '" fill="none" stroke="#fdebd0" stroke-width="9"/><circle cx="38" cy="38" r="' + R + '" fill="none" stroke="#1f9e74" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + (C * qcp / 100) + ' ' + C + '" transform="rotate(-90 38 38)"/></svg>'],
+      ['#e07b24', '◷', t('sm.k.last'), ago == null ? '–' : (ago <= 0 ? t('sm.today') : ago + '<small> ' + (LANG === 'en' ? 'days ago' : 'хоногийн өмнө') + '</small>'), '', (last ? last : '–') + (SM.at ? ' · ' + ubDate(SM.at) : ''), '']
+    ];
+    $('smKpis').innerHTML = kpis.map(([c, ic, l, v, , s, viz]) => '<div class="card smkpi" style="--c:' + c + '"><div class="l"><i>' + ic + '</i>' + escH(l) + '</div><div class="v">' + v + '</div><div class="s">' + s + '</div><div class="viz">' + viz + '</div></div>').join('');
+    $('smFam').innerHTML = ['prep', 'phys', 'str', 'dur'].map((f) => '<span><i style="background:' + SUM_FC[f] + '"></i>' + escH(t('sm.fam.' + f)) + '</span>').join('');
+    $('smView').innerHTML = '<button type="button" data-v="card" aria-pressed="' + (SM.view !== 'table') + '">' + escH(t('sm.card')) + '</button><button type="button" data-v="table" aria-pressed="' + (SM.view === 'table') + '">' + escH(t('sm.table')) + '</button>';
+    const byK = {};
+    SUMT.forEach((T) => { byK[T.k] = sc.filter((r) => r.k === T.k); });
+    if (SM.view === 'table') {
+      let h = '<table class="tbl smt"><thead><tr><th>' + escH(t('sm.c.test')) + '</th><th class="num">' + escH(t('sm.c.recs')) + '</th><th class="num">' + escH(t('sm.c.samples')) + '</th><th class="num">' + escH(t('sm.c.median')) + '</th><th>' + escH(t('sm.c.last')) + '</th><th class="num">QC</th></tr></thead><tbody>';
+      SUMT.forEach((T) => {
+        const rs = byK[T.k]; const st = stats(rs.map((r) => r.v)); const ld = rs.reduce((m, r) => (r.td > m ? r.td : m), '');
+        h += '<tr><td><i class="fam" style="background:' + SUM_FC[sumFam(T.k)] + '"></i><b>' + escH(t('sm.ts.' + T.k)) + '</b></td><td class="num">' + fmtI(rs.length) + '</td><td class="num">' + fmtI(new Set(rs.map((r) => r.sid)).size) + '</td><td class="num">' + (st ? '<b>' + fmtV(st.med) + '</b> <span class="u">' + escH((T.sym || '') + (T.unit ? ' ' + T.unit : '')) + '</span>' : (T.cat ? '✓' : '–')) + '</td><td>' + escH(ld || '–') + '</td><td class="num">' + (rs.length ? sumPct(sumQcN(rs), rs.length) + '%' : '–') + '</td></tr>';
+      });
+      $('smTests').innerHTML = '<div class="card" style="margin-bottom:18px"><div class="tblwrap">' + h + '</tbody></table></div></div>';
+    } else {
+      $('smTests').innerHTML = '<div class="tgrid">' + SUMT.map((T, i) => {
+        const rs = byK[T.k]; const ss = new Set(rs.map((r) => r.sid)).size; const q = rs.length ? sumPct(sumQcN(rs), rs.length) : 0;
+        const st = stats(rs.map((r) => r.v).filter((v) => typeof v === 'number'));
+        const cov = samples.size ? sumPct(ss, samples.size) : 0;
+        const ld = rs.reduce((m, r) => (r.td > m ? r.td : m), '');
+        let box = '';
+        if (st) {
+          const W = 96, lo = st.min, hi = st.max > lo ? st.max : lo + 1, X = (v) => Math.max(0, Math.min(W, (v - lo) / (hi - lo) * W));
+          box = '<svg width="' + W + '" height="16" viewBox="0 0 ' + W + ' 16" aria-hidden="true"><line x1="' + X(st.min) + '" x2="' + X(st.max) + '" y1="8" y2="8" stroke="#b4c0ca"/><line x1="' + X(st.min) + '" x2="' + X(st.min) + '" y1="4" y2="12" stroke="#b4c0ca"/><line x1="' + X(st.max) + '" x2="' + X(st.max) + '" y1="4" y2="12" stroke="#b4c0ca"/><rect x="' + X(st.q1) + '" y="3" width="' + Math.max(2, X(st.q3) - X(st.q1)) + '" height="10" rx="3" fill="' + SUM_FC[sumFam(T.k)] + '" fill-opacity=".25" stroke="' + SUM_FC[sumFam(T.k)] + '"/><line x1="' + X(st.med) + '" x2="' + X(st.med) + '" y1="1" y2="15" stroke="#0e3d7e" stroke-width="2"/></svg><div>' + escH(t('sm.qRange')) + ': ' + fmtV(st.q1) + '–' + fmtV(st.q3) + '</div>';
+        }
+        const qc = q >= 80 ? '#1e5e2c' : q >= 70 ? '#8a4b00' : '#b3261e';
+        const qb = q >= 80 ? '#2e9e5b' : q >= 70 ? '#f2a600' : '#dc3c3d';
+        const mid = st ? fmtV(st.med) : (T.cat ? '✓' : '–');
+        const unit = st ? escH((T.sym ? T.sym + ' ' : '') + (T.unit || '') + ' · ' + t('sm.c.median')) : (T.cat ? escH(t('sm.check')) : '');
+        return '<div class="card tc" style="--c:' + SUM_FC[sumFam(T.k)] + '"><div class="n">' + escH(t('sm.ts.' + T.k)) + '<span>' + (i + 1) + '</span></div><div class="mid"><div class="m">' + mid + '<small>' + unit + '</small></div><div class="bx">' + box + '</div></div><div class="row2"><span>' + escH(t('sm.cov')) + '</span><b>' + fmtI(ss) + ' / ' + fmtI(samples.size) + '</b></div><div class="bar"><i style="width:' + cov + '%;background:' + SUM_FC[sumFam(T.k)] + '"></i></div><div class="row2"><span>' + escH(t('sm.qcLbl')) + '</span><b style="color:' + qc + '">' + (rs.length ? q + '%' : '–') + '</b></div><div class="bar"><i style="width:' + q + '%;background:' + qb + '"></i></div><div class="row2"><span>' + escH(t('sm.c.last')) + '</span><b>' + escH(ld || '–') + '</b></div></div>';
+      }).join('') + '</div>';
+    }
+    sumWeek(dated, today);
+    sumNotes(sc, base, today, samples.size);
+    sumHeat(sc);
+    sumSamples(sc, samples.size);
   }
 
-  /* ---- Бүх туршилт: туршилт бүрийн тойм + цооног × туршилт + дээжийн нэгдсэн хүснэгт ---- */
-  function renderSumAll(sc) {
-    $('smLeftH').textContent = t('sm.byTest'); $('smLeftSub').textContent = t('sm.byTestSub');
-    $('smRightH').textContent = t('sm.matrix'); $('smRightSub').textContent = t('sm.matrixSub'); $('smCtl').innerHTML = ''; $('smLeg').innerHTML = '';
-    const L = $('smLeft'); let h = '<table class="tbl smt"><thead><tr><th>' + escH(t('sm.c.test')) + '</th><th class="num">' + escH(t('sm.c.recs')) + '</th><th class="num">' + escH(t('sm.c.samples')) + '</th><th class="num">' + escH(t('sm.c.median')) + '</th><th>' + escH(t('sm.c.last')) + '</th><th class="num">QC</th></tr></thead><tbody>';
-    SUMT.forEach((T) => {
-      const rs = sc.filter((r) => r.k === T.k); if (!rs.length) return;
-      const st = stats(rs.map((r) => r.v)), last = rs.reduce((m, r) => (r.td > m ? r.td : m), '');
-      h += '<tr class="clk" data-k="' + T.k + '" title="' + escH(sumTest(T.k)) + '"><td class="nw"><b>' + escH(t('sm.ts.' + T.k)) + '</b></td><td class="num">' + fmtI(rs.length) + '</td><td class="num">' + fmtI(new Set(rs.map((r) => r.sid)).size) + '</td><td class="num">'
-        + (st ? '<b>' + fmtV(st.med) + '</b> <span class="u">' + escH(T.sym + (T.unit ? ' ' + T.unit : '')) + '</span>' : (T.cat ? escH(sumCatTxt(rs)) : '–')) + '</td><td class="nw">' + escH(last ? fmtDate(last, 'short') : '–') + '</td><td class="num">' + pctF(rs.filter((r) => r.qc).length, rs.length) + '</td></tr>';
+  function sumWeek(dated, today) {
+    const lg = $('smLg');
+    if (!dated.length) { $('smWeek').innerHTML = '<p class="hint2">–</p>'; lg.innerHTML = ''; return; }
+    const first = dated.reduce((m, r) => (!m || r.td < m ? r.td : m), '');
+    const last = dated.reduce((m, r) => (r.td > m ? r.td : m), '');
+    const weeks = [];
+    for (let a = weekStart(first); a <= last; a = addDays(a, 7)) {
+      const b = addDays(a, 6); const o = { a, tot: 0, prep: 0, phys: 0, str: 0, dur: 0 };
+      dated.forEach((r) => { if (r.td >= a && r.td <= b) { const f = sumFam(r.k); o[f]++; o.tot++; } });
+      weeks.push(o);
+    }
+    const Wd = 760, Hh = 220, PL = 36, w = (Wd - PL) / Math.max(1, weeks.length);
+    const wm = Math.max(1, ...weeks.map((o) => o.tot));
+    const step = Math.max(1, Math.ceil(wm / 4 / 10) * 10); const top = Math.max(step * 4, wm);
+    let svg = '<svg viewBox="0 0 ' + Wd + ' ' + (Hh + 36) + '" width="100%" role="img" aria-label="' + escH(t('sm.week')) + '">';
+    for (let v = 0; v <= top; v += step) { const y = Hh - v / top * (Hh - 16); svg += '<line x1="' + PL + '" x2="' + Wd + '" y1="' + y + '" y2="' + y + '" stroke="#e7e7e7"/><text x="' + (PL - 6) + '" y="' + (y + 3) + '" font-size="11" text-anchor="end" fill="#8a949d">' + v + '</text>'; }
+    const months = [];
+    weeks.forEach((o, i) => {
+      let y = Hh; const x = PL + i * w;
+      ['prep', 'phys', 'str', 'dur'].forEach((f) => { const h = o[f] / top * (Hh - 16); y -= h; if (h) svg += '<rect x="' + (x + w * 0.18).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + (w * 0.64).toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + SUM_FC[f] + '"/>'; });
+      const mo = +o.a.slice(5, 7), yr = o.a.slice(0, 4), prev = months[months.length - 1];
+      if (!prev || prev.mo !== mo || prev.yr !== yr) months.push({ mo, yr, i0: i, i1: i }); else prev.i1 = i;
     });
-    L.innerHTML = '<div class="tblwrap smlw">' + h + '</tbody></table></div>';
-    L.querySelectorAll('tr.clk').forEach((tr) => tr.addEventListener('click', () => { SM.test = tr.dataset.k; SM.lim = 300; renderSum(); }));
-    // цооног × туршилт
-    const holes = [...new Set(sc.map((r) => r.hole))].sort((a, b) => holeRank(a) - holeRank(b) || a.localeCompare(b));
-    const cnt = new Map(); let mx = 0; sc.forEach((r) => { const k = r.hole + '|' + r.k, n = (cnt.get(k) || 0) + 1; cnt.set(k, n); if (n > mx) mx = n; });
-    const ks = SUMT.filter((T) => sc.some((r) => r.k === T.k));
-    const shade = (n) => { if (!n) return ''; const f = Math.sqrt(n / mx), c0 = [232, 241, 251], c1 = [27, 100, 190]; const c = c0.map((v, i) => Math.round(v + (c1[i] - v) * f)); return 'background:rgb(' + c.join(',') + ');color:' + (f > 0.55 ? '#fff' : '#12324a'); };
-    let m = '<table class="tbl smm"><thead><tr><th>' + escH(t('col.hole')) + '</th>' + ks.map((T) => '<th class="num" title="' + escH(sumTest(T.k)) + '">' + escH(t('sm.ts.' + T.k)) + '</th>').join('') + '</tr></thead><tbody>';
-    holes.forEach((ho) => { m += '<tr><td class="nw"><b>' + escH(ho) + '</b></td>' + ks.map((T) => { const n = cnt.get(ho + '|' + T.k) || 0; return '<td class="num c" data-h="' + escH(ho) + '" data-k="' + T.k + '" style="' + shade(n) + '">' + (n || '·') + '</td>'; }).join('') + '</tr>'; });
-    $('smRight').innerHTML = '<div class="tblwrap smmw">' + m + '</tbody></table></div>';
-    $('smRight').querySelectorAll('td.c').forEach((td) => { if (td.textContent === '·') return; td.addEventListener('click', () => { SM.test = td.dataset.k; SM.hole = td.dataset.h; SM.lim = 300; renderSum(); }); });
-    // дээжийн нэгдсэн хүснэгт
+    months.forEach((mm) => {
+      const x0 = PL + mm.i0 * w, x1 = PL + (mm.i1 + 1) * w, cx = (x0 + x1) / 2, wide = (x1 - x0) >= 52;
+      const label = wide ? (LANG === 'en' ? MONTHS_EN[mm.mo - 1] : t('sm.month', mm.mo)) : String(mm.mo);
+      svg += '<line x1="' + x0.toFixed(1) + '" x2="' + x0.toFixed(1) + '" y1="' + Hh + '" y2="' + (Hh + 6) + '" stroke="#b4c0ca"/>';
+      svg += '<text x="' + cx.toFixed(1) + '" y="' + (Hh + 22) + '" font-size="11" text-anchor="middle" fill="#5b6670">' + escH(label) + '</text>';
+    });
+    $('smWeek').innerHTML = svg + '</svg>';
+    lg.innerHTML = ['prep', 'phys', 'str', 'dur'].map((f) => '<span><i style="background:' + SUM_FC[f] + '"></i>' + escH(t('sm.fam.' + f)) + '</span>').join('') + '<span>' + weeks.length + ' · ' + first + ' – ' + last + '</span>';
+  }
+
+  function sumNotes(sc, base, today, nSamples) {
+    const holeN = new Map();
+    base.forEach((r) => { if (!r.qc) { const x = holeN.get(r.hole) || [r.hole, 0]; x[1]++; holeN.set(r.hole, x); } });
+    const holePend = [...holeN.values()].sort((a, b) => b[1] - a[1]);
+    const covT = SUMT.map((T) => [t('sm.ts.' + T.k), nSamples ? sumPct(new Set(sc.filter((r) => r.k === T.k).map((r) => r.sid)).size, nSamples) : 0]).sort((a, b) => a[1] - b[1]);
+    const qcT = SUMT.map((T) => { const rs = sc.filter((r) => r.k === T.k); return [t('sm.ts.' + T.k), rs.length ? sumPct(sumQcN(rs), rs.length) : 0]; }).sort((a, b) => a[1] - b[1]);
+    const nod = base.filter((r) => !r.td);
+    const m30 = sumBetween(base, addDays(today, -29), today), p30 = sumBetween(base, addDays(today, -59), addDays(today, -30));
+    const dlt = p30 ? Math.round((m30 - p30) / p30 * 100) : (m30 ? 100 : 0);
+    const notes = [
+      ['#dc3c3d', t('sm.noteHole'), holePend[0] ? holePend[0][0] + ' · ' + fmtI(holePend[0][1]) + ' ' + t('sm.recsWord') + (holePend[1] ? ' · ' + t('sm.noteNext', holePend[1][0], fmtI(holePend[1][1])) : '') : '–'],
+      ['#dc3c3d', t('sm.noteQc'), qcT.slice(0, 2).map((x) => x[0] + ' (' + x[1] + '%)').join(' · ')],
+      ['#f2a600', t('sm.noteCov'), covT.slice(0, 2).map((x) => x[0] + ' (' + x[1] + '%)').join(' · ')],
+      [m30 >= p30 ? '#2e9e5b' : '#2a7fd4', t('sm.note30'), fmtI(m30) + ' ' + t('sm.recsWord') + ' · ' + t('sm.prev30', fmtI(p30)) + ' (' + (dlt >= 0 ? '+' : '−') + Math.abs(dlt) + '%)'],
+      ['#8a949d', t('sm.noteDate'), t('sm.noteDateSub', fmtI(nod.length)) + (nod.length ? ' (' + [...new Set(nod.map((r) => t('sm.ts.' + r.k)))].slice(0, 3).join(', ') + ')' : '')]
+    ];
+    $('smNotes').innerHTML = notes.map(([c, a, b]) => '<div class="note"><i style="background:' + c + '"></i><div><b>' + escH(a) + '</b><span>' + escH(b) + '</span></div></div>').join('');
+  }
+
+  function sumHeat(sc) {
+    const holes = [...new Set(sc.map((r) => r.hole))].sort((a, b) => sc.filter((r) => r.hole === b).length - sc.filter((r) => r.hole === a).length || a.localeCompare(b));
+    const cnt = new Map(); let mx = 1;
+    sc.forEach((r) => { const k = r.hole + '|' + r.k, n = (cnt.get(k) || 0) + 1; cnt.set(k, n); if (n > mx) mx = n; });
+    const col = (n) => { const f = Math.sqrt(n / mx), a = [232, 241, 251], b = [18, 52, 74], c = a.map((v, i) => Math.round(v + (b[i] - v) * f)); return 'background:rgb(' + c.join(',') + ');color:' + (f > 0.55 ? '#fff' : '#12344a'); };
+    let h = '<table class="hm"><thead><tr><th></th>' + SUMT.map((T) => '<th title="' + escH(sumTest(T.k)) + '">' + escH(t('sm.ts.' + T.k)) + '</th>').join('') + '<th>Σ</th><th>QC</th></tr></thead><tbody>';
+    holes.forEach((ho) => {
+      const hr = sc.filter((r) => r.hole === ho);
+      h += '<tr><td class="h">' + escH(ho) + '</td>' + SUMT.map((T) => { const n = cnt.get(ho + '|' + T.k) || 0; return '<td class="c" data-h="' + escH(ho) + '" style="' + (n ? col(n) : 'color:#c3cbd3') + '">' + (n ? fmtI(n) : '·') + '</td>'; }).join('') + '<td class="t">' + fmtI(hr.length) + '</td><td class="t">' + (hr.length ? sumPct(sumQcN(hr), hr.length) + '%' : '–') + '</td></tr>';
+    });
+    h += '<tr class="s"><td class="h">Σ</td>' + SUMT.map((T) => '<td class="t">' + fmtI(sc.filter((r) => r.k === T.k).length) + '</td>').join('') + '<td class="t">' + fmtI(sc.length) + '</td><td class="t">' + (sc.length ? sumPct(sumQcN(sc), sc.length) + '%' : '–') + '</td></tr></tbody></table>';
+    $('smHm').innerHTML = h + '<div style="display:flex;gap:6px;align-items:center;font-size:11px;color:#8a949d;margin-top:6px">' + escH(t('sm.hmScale')) + '</div>';
+    $('smHm').querySelectorAll('td.c').forEach((td) => td.addEventListener('click', () => { if (!td.dataset.h || td.textContent === '·') return; SM.holes = new Set([td.dataset.h]); SM.lim = 300; renderSum(); }));
+  }
+
+  function sumSamples(sc, nSamples) {
     const by = new Map();
-    sc.forEach((r) => { let s = by.get(r.sid); if (!s) { s = { sid: r.sid, lab: r.lab, hole: r.hole, fr: r.fr, to: r.to, lith: r.lith, v: {} }; by.set(r.sid, s); }
-      if (s.fr == null && r.fr != null) { s.fr = r.fr; s.to = r.to; } if (!s.lith && r.lith) s.lith = r.lith; if (!s.lab && r.lab) s.lab = r.lab;
-      (s.v[r.k] = s.v[r.k] || []).push(SUMBY[r.k].cat ? r : r.v); });
+    sc.forEach((r) => {
+      let s = by.get(r.sid);
+      if (!s) { s = { sid: r.sid, lab: r.lab, hole: r.hole, fr: r.fr, to: r.to, lith: r.lith, v: {}, n: 0, nq: 0 }; by.set(r.sid, s); }
+      if (s.fr == null && r.fr != null) { s.fr = r.fr; s.to = r.to; }
+      if (!s.lith && r.lith) s.lith = r.lith;
+      if (!s.lab && r.lab) s.lab = r.lab;
+      (s.v[r.k] = s.v[r.k] || []).push(r.v);
+      s.n++; if (r.qc) s.nq++;
+    });
     let list = [...by.values()];
-    const q = SM.q.trim().toLowerCase(); if (q) list = list.filter((s) => (s.sid + ' ' + s.lab + ' ' + s.lith + ' ' + s.hole).toLowerCase().includes(q));
-    list.sort(sumSort);
-    $('smListH').textContent = t('sm.listAll'); $('smCount').textContent = t('sm.nSamples', fmtI(list.length));
-    const cell = (s, T) => { const a = s.v[T.k]; if (!a) return '<td class="num e">·</td>';
-      if (T.cat) { const v = a.map((r) => r.v); return '<td class="num">✓' + (a.length > 1 ? '<sup>' + a.length + '</sup>' : '') + '</td>'; }
-      const nums = a.filter((v) => typeof v === 'number'); if (!nums.length) return '<td class="num">✓</td>';
-      const mean = nums.reduce((x, y) => x + y, 0) / nums.length; return '<td class="num">' + fmtV(mean) + (nums.length > 1 ? '<sup title="' + escH(t('sm.meanOf', nums.length)) + '">' + nums.length + '</sup>' : '') + '</td>'; };
-    let tb = '<table class="tbl smt sml"><thead><tr><th>' + escH(t('wo.c.sample')) + '</th><th>' + escH(t('sm.c.lab')) + '</th><th class="num">' + escH(t('sm.c.depth')) + '</th><th>' + escH(t('sm.c.lith')) + '</th>'
-      + SUMT.map((T) => '<th class="num" title="' + escH(sumTest(T.k)) + '">' + escH(t('sm.ts.' + T.k)) + (T.cat ? '' : '<small>' + escH(T.sym + (T.unit ? ', ' + T.unit : '')) + '</small>') + '</th>').join('') + '</tr></thead><tbody>';
-    list.slice(0, SM.lim).forEach((s) => { tb += '<tr><td class="nw"><button type="button" class="smlink" data-sid="' + escH(s.sid) + '">' + escH(s.sid) + '</button></td><td class="nw">' + escH(s.lab) + '</td><td class="num nw">' + escH(depthTxt(s)) + '</td><td>' + escH(s.lith) + '</td>' + SUMT.map((T) => cell(s, T)).join('') + '</tr>'; });
-    sumTable(tb + '</tbody></table>', list.length);
+    const q = SM.q.trim().toLowerCase();
+    if (q) list = list.filter((s) => (s.sid + ' ' + s.lab + ' ' + s.lith + ' ' + s.hole).toLowerCase().includes(q));
+    if (SM.samp === 'qc') list = list.filter((s) => s.nq < s.n);
+    if (SM.samp === 'gap') list = list.filter((s) => Object.keys(s.v).length < SUMT.length);
+    const holeCount = new Map();
+    sc.forEach((r) => holeCount.set(r.hole, (holeCount.get(r.hole) || 0) + 1));
+    const order = [...new Set(list.map((s) => s.hole))].sort((a, b) => (holeCount.get(b) || 0) - (holeCount.get(a) || 0) || a.localeCompare(b));
+    const ordered = [];
+    order.forEach((h) => ordered.push(...list.filter((s) => s.hole === h).sort((a, b) => (a.fr == null ? 1e9 : a.fr) - (b.fr == null ? 1e9 : b.fr) || a.sid.localeCompare(b.sid))));
+    $('smCount').textContent = t('sm.nSamples', fmtI(ordered.length)) + ' · ' + t('sm.rangeNote');
+    $('smSamp').innerHTML = [['all', 'sm.fAll'], ['qc', 'sm.fQc'], ['gap', 'sm.fGap']].map(([k, key]) => '<button type="button" data-s="' + k + '" aria-pressed="' + (SM.samp === k) + '">' + escH(t(key)) + '</button>').join('');
+    const rg = {};
+    SUMT.forEach((T) => { if (!T.cat) rg[T.k] = stats(sc.filter((r) => r.k === T.k && typeof r.v === 'number').map((r) => r.v)); });
+    const show = SUMT.filter((T) => !T.cat);
+    let tb = '<table class="smtb"><thead><tr><th>' + escH(t('wo.c.sample')) + '</th><th class="r">' + escH(t('sm.c.depth')) + '</th><th>' + escH(t('sm.c.lith')) + '</th><th>' + escH(t('sm.ts.prep')) + '</th>'
+      + show.map((T) => '<th class="r"><span class="fam" style="background:' + SUM_FC[sumFam(T.k)] + '"></span>' + escH(t('sm.ts.' + T.k)) + '<small>' + escH((T.sym || '') + (T.unit ? ', ' + T.unit : '')) + '</small></th>').join('') + '<th>QC</th></tr></thead><tbody>';
+    let g = '';
+    ordered.slice(0, SM.lim).forEach((s) => {
+      if (s.hole !== g) {
+        g = s.hole; const hr = sc.filter((r) => r.hole === g); const ns = new Set(hr.map((r) => r.sid)).size;
+        tb += '<tr class="g"><td colspan="' + (5 + show.length) + '">' + escH(g) + '<span>' + fmtI(ns) + ' ' + escH(t('sm.samplesWord')) + '</span><span>' + fmtI(hr.length) + ' ' + escH(t('sm.recsWord')) + '</span><span>QC ' + (hr.length ? sumPct(sumQcN(hr), hr.length) : 0) + '%</span></td></tr>';
+      }
+      tb += '<tr><td><button type="button" class="smlink" data-sid="' + escH(s.sid) + '">' + escH(s.sid) + '</button></td><td class="r">' + escH(depthTxt(s) || '–') + '</td><td>' + (s.lith ? escH(s.lith) : '–') + '</td><td style="text-align:center;color:' + (s.v.prep ? '#2e9e5b' : '#c3cbd3') + '">' + (s.v.prep ? '✓' : '·') + '</td>';
+      tb += show.map((T) => {
+        const a = (s.v[T.k] || []).filter((v) => typeof v === 'number');
+        if (!s.v[T.k]) return '<td class="r" style="color:#d3d9de">·</td>';
+        if (!a.length) return '<td class="r">✓</td>';
+        const m = a.reduce((x, y) => x + y, 0) / a.length; const r = rg[T.k];
+        let p = 0.5; if (r) { const lo = r.min, hi = r.max > lo ? r.max : lo + 1; p = Math.max(0, Math.min(1, (m - lo) / (hi - lo))); }
+        return '<td class="r"><div class="cell" style="--c:' + SUM_FC[sumFam(T.k)] + '"><b>' + fmtV(m) + (a.length > 1 ? '<sup> ' + a.length + '</sup>' : '') + '</b><span style="width:' + (8 + p * 32).toFixed(0) + 'px"></span></div></td>';
+      }).join('');
+      const dots = s.n <= 8 ? '<span class="qd">' + Array.from({ length: s.n }, (_, j) => '<i style="background:' + (j < s.nq ? '#2e9e5b' : '#e3c27a') + '"></i>').join('') + '</span> ' : '';
+      tb += '<td>' + dots + '<span class="qcpill' + (s.nq === s.n ? ' ok' : '') + '">' + s.nq + '/' + s.n + '</span></td></tr>';
+    });
+    sumTable(tb + '</tbody></table>', ordered.length);
+    SM._export = ordered;
   }
   function sumCatTxt(rs) {
     const c = {}; rs.forEach((r) => { const d = SM.data[r.oid]; const v = d && d.Overall_check; if (v) c[v] = (c[v] || 0) + 1; });
@@ -2218,6 +2460,29 @@
     let qq = null; $('smSearch').addEventListener('input', (e) => { clearTimeout(qq); qq = setTimeout(() => { SM.q = e.target.value; SM.lim = 300; renderSum(); }, 180); });
     $('smMore').addEventListener('click', () => { SM.lim += 300; renderSum(); });
     $('smXlsx').addEventListener('click', () => sumExport('xlsx')); $('smCsv').addEventListener('click', () => sumExport('csv'));
+    $('p-sum').addEventListener('click', (e) => {
+      const p = e.target.closest('#smPeriod button'); if (p) { SM.period = p.dataset.p; SM.lim = 300; renderSum(); return; }
+      const lith = e.target.closest('#smLiths button');
+      if (lith) {
+        if (!lith.dataset.lith) SM.liths = null;
+        else { const set = new Set(SM.liths || []); if (set.has(lith.dataset.lith)) set.delete(lith.dataset.lith); else set.add(lith.dataset.lith); SM.liths = set.size ? set : null; }
+        SM.lim = 300; renderSum(); return;
+      }
+      const view = e.target.closest('#smView button'); if (view) { SM.view = view.dataset.v; renderSum(); return; }
+      const samp = e.target.closest('#smSamp button'); if (samp) { SM.samp = samp.dataset.s; SM.lim = 300; renderSum(); return; }
+      if (e.target.closest('#smFtog')) { SM.fbOpen = !SM.fbOpen; renderSum(); return; }
+      if (e.target.closest('#smClear')) { SM.period = 'year'; SM.holes = null; SM.liths = null; SM.samp = 'all'; SM.q = ''; if ($('smSearch')) $('smSearch').value = ''; SM.lim = 300; renderSum(); }
+    });
+    $('p-sum').addEventListener('change', (e) => {
+      const input = e.target;
+      if (!input || input.type !== 'checkbox' || !$('smHoles').contains(input)) return;
+      const all = [...new Set(SM.rows.map((r) => r.hole))].filter(Boolean);
+      if (input.hasAttribute('data-hall')) { SM.holes = null; renderSum(); return; }
+      const set = new Set(SM.holes || all);
+      if (input.checked) set.add(input.dataset.h); else set.delete(input.dataset.h);
+      SM.holes = set.size && set.size < all.length ? set : null;
+      renderSum();
+    });
     const d = $('smDlg'); $('smDlgClose').addEventListener('click', () => d.close()); d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
     let rt = null; window.addEventListener('resize', () => { if (TAB !== 'sum') return; clearTimeout(rt); rt = setTimeout(renderSum, 200); });
   }
@@ -2226,11 +2491,11 @@
     let head, data, name;
     const q = SM.q.trim().toLowerCase(), pass = (r) => !q || (r.sid + ' ' + r.lab + ' ' + r.lith + ' ' + r.hole + ' ' + r.tested + ' ' + r.checked).toLowerCase().includes(q);
     const sorter = sumSort;
-    if (SM.test === 'all') {
-      const by = new Map(); sc.filter(pass).forEach((r) => { let s = by.get(r.sid); if (!s) { s = { sid: r.sid, lab: r.lab, hole: r.hole, fr: r.fr, to: r.to, lith: r.lith, v: {} }; by.set(r.sid, s); } if (s.fr == null && r.fr != null) { s.fr = r.fr; s.to = r.to; } (s.v[r.k] = s.v[r.k] || []).push(r.v); });
+    if (!SM.test || SM.test === 'all') {
+      const rows = (SM._export || []).filter((s) => !q || (s.sid + ' ' + s.lab + ' ' + s.lith + ' ' + s.hole).toLowerCase().includes(q));
       const ks = SUMT.filter((T) => !T.cat);
-      head = [t('wo.c.sample'), t('sm.c.lab'), t('col.hole'), 'FROM', 'TO', t('sm.c.lith')].concat(ks.map((T) => sumTest(T.k) + ' ' + T.sym + (T.unit ? ' (' + T.unit + ')' : '')));
-      data = [...by.values()].sort(sorter).map((s) => [s.sid, s.lab, s.hole, s.fr, s.to, s.lith].concat(ks.map((T) => { const a = (s.v[T.k] || []).filter((v) => typeof v === 'number'); return a.length ? +(a.reduce((x, y) => x + y, 0) / a.length).toPrecision(6) : null; })));
+      head = [t('wo.c.sample'), t('sm.c.lab'), t('col.hole'), 'FROM', 'TO', t('sm.c.lith'), t('sm.ts.prep')].concat(ks.map((T) => sumTest(T.k) + (T.sym ? ' ' + T.sym : '') + (T.unit ? ' (' + T.unit + ')' : '')), ['QC']);
+      data = rows.map((s) => [s.sid, s.lab, s.hole, s.fr, s.to, s.lith, s.v.prep ? 1 : 0].concat(ks.map((T) => { const a = (s.v[T.k] || []).filter((v) => typeof v === 'number'); return a.length ? +(a.reduce((x, y) => x + y, 0) / a.length).toPrecision(6) : null; }), s.nq + '/' + s.n));
       name = 'lab_summary_all';
     } else {
       const T = SUMBY[SM.test]; await sumLoadData(T.k); const rs = sc.filter((r) => r.k === T.k && pass(r)).sort(sorter), cols = sumCols(rs);
@@ -2491,6 +2756,16 @@
   /* ---------------- Эхлэл ---------------- */
   function boot() {
     applyI18n(); wire(); wireQA(); wirePhotos(); wireSum();
+    if (window.LP_SUM_FIXTURE) {
+      const fx = window.LP_SUM_FIXTURE;
+      USER = fx.user || 'Preview';
+      $('userBtn').hidden = false; $('userBtn').textContent = USER + ' · ' + t('signout');
+      $('loading').style.display = 'none'; $('signin').style.display = 'none';
+      SM.rows = (fx.rows || []).map((r) => Object.assign({}, r, { hole: normSumHole(r.hole) }));
+      SM.at = fx.at || Date.now(); SM.st = 'ok';
+      setTab('sum', true); renderSum();
+      return;
+    }
     const h = location.hash.slice(1); if (TABS.includes(h)) setTab(h, true);
     { let qt = null; try { qt = new URLSearchParams(location.search).get('tab'); } catch (e) { /* хуучин хөтөч */ } if (TABS.includes(qt)) { setTab(qt, true); history.replaceState(null, '', location.pathname + '#' + qt); } }
     if (window.LP_FIXTURE) { // зөвхөн локал туршилтад
