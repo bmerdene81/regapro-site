@@ -76,8 +76,7 @@ window.ETT_NAV = [
   { id: 'orders', color: '#b49cff', icon: 'stamp', mn: { name: 'Захиалгын хуудас', short: 'Захиалгын хуудас' }, en: { name: 'Work orders', short: 'Work orders' },
     items: ['work-orders'] },
   { id: 'lab', color: '#b49cff', icon: 'crackcore', mn: { name: 'Лаборатори', short: 'Лаборатори' }, en: { name: 'Laboratory', short: 'Lab' },
-    items: ['lab-progress'], hide: ['orders'], /* «Захиалгын хуудас» таб тусдаа хуудас руу шилжсэн */
-    soonTabs: [{ before: 'dq', mn: 'Нэгдсэн хүснэгт', en: 'Summary sheet' }] },
+    items: ['lab-progress'], hide: ['orders'] /* «Захиалгын хуудас» таб тусдаа хуудас руу шилжсэн */ },
   { id: 'hse', color: '#ff8a80', icon: 'shield', mn: { name: 'ХАБ', short: 'ХАБ' }, en: { name: 'HSE', short: 'HSE' },
     items: ['safety'] },
   { id: 'map', color: '#5fb4ff', icon: 'maph', mn: { name: 'Өрөмдлөгийн зураг', short: 'Газрын зураг' }, en: { name: 'Drilling map', short: 'Map' },
@@ -108,6 +107,7 @@ window.ETT_LAB_ONLY_HOLES = ['WTSBH_26229', 'WTSBH_26238', 'WTSBH_26231'];
 
 window.ETT_NEWS = [
   { date: '2026-12-07', tool: 'sampling-plan', mn: 'Шинэ хэрэгсэл: дээжлэлтийн төлөвлөгөө — цооногийн логоос бүс, ТҮ дээж, PLT-ийн тоог ерөнхий зааврын дагуу тооцож, лог, Excel, PDF гаргана; өмнөх төлөвлөгөөнүүдийг харьцуулна.', en: 'New tool: sampling plan — zones, lab samples and PLT tests from a hole log by the General Guideline, as a log, Excel and PDF; compare the existing plans.' },
+  { date: '2026-12-09', tool: 'lab-progress', mn: 'Лаборатори: «Нэгдсэн хүснэгт» таб — Summary Sheet-ийн 10 туршилт нэг дор: литологиор статистик, гүнээр график, дээжийн нэгдсэн хүснэгт, дээжийн паспорт', en: 'Laboratory: new «Summary sheet» tab — all 10 tests from the Summary Sheet: stats by lithology, depth plots, a unified sample table and sample passports' },
   { date: '2026-12-07', tool: 'lab-progress', mn: 'Лаборатори: «Чанарын хяналт QC/QA» таб — QC Checker-ийн бүх шалгалтын алдаа нэг дор, нээлттэй/засагдсан, туршилт, цооногоор, «юу хийх» зөвлөмжтэй', en: 'Laboratory: new «Quality control QC/QA» tab — all QC Checker issues in one place, open/fixed, by test and hole, with what to do' },
   { date: '2026-12-03', tool: 'lab-progress', mn: 'Шинэ хэрэгсэл: лабын гүйцэтгэл — ажлын захиалгын шинжилгээ бүрийн гүйцэтгэл, хурд, дуусах огноо, цооног × шинжилгээ', en: 'New tool: lab progress — work-order progress per test, pace and finish date, hole × test' },
   { date: '2026-12-02', tool: 'drilling-map', mn: 'Шинэ хэрэгсэл: өрөмдлөгийн зураг — цооногийн байршил, төлөв, гүний гүйцэтгэл, өдрийн мэдээ, шүүлтүүр, CSV · Excel · PNG · A3 байршлын зураг', en: 'New tool: drilling map — hole locations, status, depth progress, daily reports, filters, CSV · Excel · PNG · A3 location plan' },
