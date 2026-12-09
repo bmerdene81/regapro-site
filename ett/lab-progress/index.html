@@ -49,6 +49,41 @@ body:not(.is-admin) .adm{display:none !important}
 .qpl{font-size:11.5px;font-weight:600;color:#5b6670;margin:0 0 4px;text-transform:uppercase;letter-spacing:.03em}.qpg.f .qpl{color:#7a5a00}.qpg.l .qpl{color:#1b4560}
 .sireg td.phc{padding-top:4px;padding-bottom:4px;color:#8a949d;text-align:center}.thumb.sm{width:52px;height:40px}
 .pdlg footer .linkbtn{font:inherit;font-weight:600;background:none;border:0;color:#9bd59d;white-space:nowrap;padding:0;cursor:pointer;text-decoration:underline}.pdlg footer .linkbtn:disabled{opacity:.5;cursor:wait}
+.smchips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.smchip{border:1px solid #cfd8e0;background:#fff;border-radius:999px;padding:6px 12px;font:600 12.5px/1.2 var(--font);color:#3b4650;cursor:pointer;display:inline-flex;gap:6px;align-items:baseline}
+.smchip b{font-weight:600;color:#8a949d;font-size:11.5px}.smchip:hover{border-color:#9fb4c4}
+.smchip[aria-pressed="true"]{background:#1b4560;border-color:#1b4560;color:#fff}.smchip[aria-pressed="true"] b{color:#cfe0ec}
+.smflt{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}.smflt:empty{display:none}
+.smx{border:1px solid #9fc4e4;background:#eaf3fb;color:#12324a;border-radius:999px;padding:4px 10px;font:600 12px var(--font);cursor:pointer}
+.smtwo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:start;margin-top:6px}
+@media (max-width:1150px){.smtwo{grid-template-columns:1fr}}
+.smhd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.smhd small{color:#5b6670}.smhd .fill{flex:1}
+.smt{font-variant-numeric:tabular-nums}.smt td.num,.smt th.num{text-align:right}.smt td,.smt th{padding:6px 8px}
+.smt tr.clk{cursor:pointer}.smt tr.clk:hover td{background:#f3f8fc}.smt tr.on td{background:#e3eefa}
+.smt .u{color:#6b7680;font-size:11.5px;font-weight:400}.smt td.bad{color:#b3261e;font-weight:700}
+.smt tr.tot td{font-weight:600;background:#f6f8fa;border-top:1px solid #dfe5ea}
+.smlw{max-height:none;border:0}@media (max-width:640px){.smlt .u{display:none}.smhd small{flex-basis:100%}}.smbox{display:inline-block;vertical-align:middle}.smr{display:block;font-size:10.5px;color:#6b7680;line-height:1.1;font-variant-numeric:tabular-nums}.smlt td{vertical-align:middle}.smnote{margin:8px 0 0;font-size:11.5px}
+.smctl{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}
+.smctl select{font:inherit;font-size:12.5px;padding:4px 6px;border:1px solid #cfd8e0;border-radius:8px;background:#fff;color:var(--ink);max-width:210px;color-scheme:light}
+.smseg{display:inline-flex;border:1px solid #cfd8e0;border-radius:8px;overflow:hidden}.smseg button{border:0;background:#fff;padding:4px 10px;font:600 12px var(--font);color:#3b4650;cursor:pointer}.smseg button+button{border-left:1px solid #cfd8e0}.smseg button[aria-pressed="true"]{background:#1b4560;color:#fff}
+.smlog{display:inline-flex;gap:4px;align-items:center;font-size:12px;color:#3b4650;cursor:pointer}
+.smsvg{display:block;margin-top:4px}
+.smleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#3b4650;margin-top:6px}.smleg>span{display:inline-flex;align-items:center;gap:5px}.smleg i{width:10px;height:10px;border-radius:50%;display:inline-block}.smleg .smn{margin-left:auto;color:#6b7680}
+.smmw{max-height:430px}.smm td,.smm th{padding:5px 4px}.smm th{font-size:10.5px}.smm td.c{cursor:pointer;text-align:center;min-width:34px;font-weight:600;font-size:12px}.smm th.num{text-align:center}.smm td.c:hover{outline:2px solid #1b4560;outline-offset:-2px}
+.sml td.e{color:#c3cad0}.sml sup{font-size:9.5px;color:#6b7680;margin-left:2px}.sml th small{display:block;font-weight:500;color:#6b7680;text-transform:none;letter-spacing:0;font-size:10.5px}
+.sml th.mk,.sml td.mk{background:#eef5fc}.sml td.mk{font-weight:700;color:#0e3d7e}.sml td.tx{white-space:nowrap}
+.sml td.pf.pass{color:#1e5e2c}.sml td.pf.fail{color:#b3261e;font-weight:700}
+.smtw{max-height:640px}.smmore{margin-top:8px}.smempty{margin:14px 2px}
+.smlink{border:0;background:none;padding:0;font:600 12.5px var(--font);color:#1b4560;cursor:pointer;text-decoration:underline;text-decoration-color:#b9c9d6;text-underline-offset:2px}
+.smqc{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:600;background:#e2efda;color:#1e5e2c}.smqc.w{background:#fff2cc;color:#7a5a00}
+.smpf{display:inline-block;width:90px;height:8px;background:#fde2e1;border-radius:4px;overflow:hidden;vertical-align:middle}.smpf i{display:block;height:100%;background:#2e9b4f}
+.smdlg{border:0;border-radius:14px;padding:0;width:min(1100px,96vw);max-height:90vh;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.smdlg::backdrop{background:rgba(12,40,57,.45)}
+.smdh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 18px;border-bottom:1px solid #e3e8ed;position:sticky;top:0;background:#fff;z-index:1}.smdh h2{margin:0;font-size:18px;color:#0c2839}.smdh p{margin:3px 0 0;color:#5b6670;font-size:13px}.smdh button{border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:#5b6670}
+#smDlgBody{padding:14px 18px 18px}
+.smpass{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.smpass>div{border:1px solid #e3e8ed;border-radius:10px;padding:8px 10px;background:#fbfcfd}.smpass>div.no{opacity:.5}.smpass small{display:block;color:#5b6670;font-size:11.5px}.smpass b{font-size:17px;color:#1b2b38;font-variant-numeric:tabular-nums}.smpass b.bad{color:#b3261e}.smpass i{display:block;font-style:normal;color:#6b7680;font-size:11.5px}
+.smph{margin-top:12px}.smsec{margin-top:16px}.smsec h3{font-size:13.5px;margin:0 0 6px;color:#12324a}
+.smkv{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:2px 14px;margin:0}.smkv>div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #e8edf1;padding:3px 0;font-size:12.5px}.smkv dt{color:#5b6670}.smkv dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.smkv .mk dd,.smkv .mk dt{color:#1b64be}
 .pscard .pstat{font-size:12.5px;color:#5b6670}.pscard .btn[hidden]{display:none}.psbar{height:10px;border-radius:5px;background:#eef1f4;overflow:hidden;margin:10px 0 4px}.psbar i{display:block;height:100%;width:0;background:#2e7d32;transition:width .3s}
 .psmsg{margin:6px 0 0;font-size:13px;white-space:pre-line;color:var(--ink)}.psmsg:empty{display:none}.psmsg.ok{color:#1b6e2a}.psmsg.warn{color:#8a5a00}.psmsg.err{color:#b3261e}
 .pserr{margin:6px 0 0;padding-left:18px;font-size:12px;color:#b3261e;max-height:180px;overflow:auto}.pserr li.h{list-style:none;margin-left:-18px;font-weight:600}
@@ -231,6 +266,7 @@ body:not(.is-admin) .adm{display:none !important}
   <button role="tab" id="t-orders" aria-controls="p-orders" aria-selected="false" data-i18n="tab.orders">Захиалгын хуудас</button>
   <button role="tab" id="t-insp" aria-controls="p-insp" aria-selected="false" data-i18n="tab.insp">Дээжийн бүртгэл (ЭТТ хариу)</button>
   <button role="tab" id="t-qa" aria-controls="p-qa" aria-selected="false" data-i18n="tab.qa">Чанарын хяналт QC/QA</button>
+  <button role="tab" id="t-sum" aria-controls="p-sum" aria-selected="false" data-i18n="tab.sum">Нэгдсэн хүснэгт</button>
   <button role="tab" id="t-dq" class="adm" aria-controls="p-dq" aria-selected="false" data-i18n="tab.dq">Өгөгдлийн чанар</button>
   <button class="btn fbtn" type="button" id="filterToggle" aria-expanded="false" data-i18n="filters">Шүүлтүүр</button>
 </nav>
@@ -362,6 +398,39 @@ body:not(.is-admin) .adm{display:none !important}
     </section>
 
     <!-- 5. Дээжийн бүртгэл (ЭТТ хариу) -->
+    <section class="panel" id="p-sum" role="tabpanel" aria-labelledby="t-sum">
+      <div class="sierr" id="smErr" role="alert" hidden></div>
+      <div class="grid kpis" id="smKpis"></div>
+      <div class="card mt adm pscard" id="smAdm">
+        <div class="hd"><h2><span data-i18n="sm.u.h">Нэгдсэн хүснэгт шинэчлэх</span> <small data-i18n="ps.only">зөвхөн админд харагдана</small></h2></div>
+        <p class="hint2" data-i18n="sm.u.sub">Компьютер дээрх «Summary Sheet_all.xlsx» файлыг уншиж, өөрчлөгдсөн мөрийг л сайт руу хуулна.</p>
+        <div class="wotools">
+          <button type="button" class="btn primary" id="smGo" data-i18n="sm.u.go">Шинэчлэх</button>
+          <button type="button" class="btn" id="smPick" data-i18n="sm.u.pick">Файл солих</button>
+          <button type="button" class="btn" id="smStop" data-i18n="ps.stop" hidden>Зогсоох</button>
+          <span class="pstat" id="smFile"></span>
+        </div>
+        <div class="psbar" id="smBar" hidden><i></i></div>
+        <p class="psmsg" id="smMsg" role="status" aria-live="polite"></p>
+      </div>
+      <p class="hint2 smempty" id="smEmpty" hidden></p>
+      <div id="smBody" hidden>
+        <div class="smchips" id="smTests" role="group" aria-label="Туршилт"></div>
+        <div class="smflt" id="smFlt"></div>
+        <div class="smtwo">
+          <div class="card"><div class="hd smhd"><h2 id="smLeftH"></h2><small id="smLeftSub"></small></div><div id="smLeft"></div></div>
+          <div class="card"><div class="hd smhd"><h2 id="smRightH"></h2><small id="smRightSub"></small><span class="fill"></span><span class="smctl" id="smCtl"></span></div><div id="smRight"></div><div class="smleg" id="smLeg"></div></div>
+        </div>
+        <div class="card mt">
+          <div class="hd smhd"><h2 id="smListH"></h2><small id="smCount"></small></div>
+          <p class="hint2" id="smSrc"></p>
+          <div class="wotools"><input type="search" id="smSearch" data-i18n-ph="sm.search" placeholder="Дээж, лаб №, литологи, ажилтнаар хайх"><span class="fill"></span>
+            <button type="button" class="btn" id="smXlsx">⤓ Excel</button><button type="button" class="btn" id="smCsv">⤓ CSV</button></div>
+          <div class="tblwrap smtw" id="smTbl"></div>
+          <button type="button" class="linkbtn smmore" id="smMore" hidden></button>
+        </div>
+      </div>
+    </section>
     <section class="panel" id="p-insp" role="tabpanel" aria-labelledby="t-insp">
       <div class="sierr" id="siErr" role="alert" hidden></div>
       <div class="grid kpis" id="siKpis"></div>
@@ -463,6 +532,11 @@ body:not(.is-admin) .adm{display:none !important}
   </div>
 </div>
 
+<dialog id="smDlg" class="smdlg" aria-labelledby="smDlgTtl">
+  <div class="smdh"><div><h2 id="smDlgTtl"></h2><p id="smDlgSub"></p></div><button type="button" id="smDlgClose" data-i18n-al="ph.close" aria-label="Хаах">×</button></div>
+  <div id="smDlgBody"></div>
+</dialog>
+
 <dialog id="photoDlg" aria-labelledby="photoTtl">
   <div class="pdlg">
     <header><h2 id="photoTtl"></h2><span id="photoCount"></span><button type="button" id="photoClose" data-i18n-al="ph.close" aria-label="Хаах">×</button></header>
@@ -490,9 +564,9 @@ body:not(.is-admin) .adm{display:none !important}
   </div>
 </dialog>
 
-<script src="../shared/tools.js?v=20261207e"></script>
+<script src="../shared/tools.js?v=20261209a"></script>
 <script src="../shared/ett.js?v=20261207f"></script>
-<script src="app.js?v=20261208d"></script>
+<script src="app.js?v=20261209a"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'lab-progress', base: '../' }); LP.boot();</script>
 </body>
