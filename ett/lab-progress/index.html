@@ -237,6 +237,127 @@ body:not(.is-admin) .adm{display:none !important}
 @media (max-width:1180px){.row-c{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:1100px){.splist{grid-template-columns:minmax(0,1fr)}.tdet{position:static;max-height:none}}
 @media (max-width:700px){.htbl .opt,.dtbl .opt,.wotbl .opt{display:none}.tbars{grid-template-columns:110px minmax(0,1fr) 78px}.fmts.f3{grid-template-columns:minmax(0,1fr)}}
+/* Нэгдсэн хүснэгт — variant C */
+#p-sum .smph{display:flex;align-items:flex-end;gap:12px;margin:0 0 12px}
+#p-sum .smph h2{margin:0;font:700 22px/1.2 var(--head,Montserrat,Inter,sans-serif);color:#0c2839}
+#p-sum .smph p{margin:3px 0 0;color:#5b6670;font-size:13px}
+#p-sum .smftog{display:none}
+#p-sum .smfb{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:#fff;border:1px solid #e3e8ed;border-radius:14px;padding:10px 14px;margin-bottom:16px}
+#p-sum .smfb .grp{display:inline-flex;align-items:center;gap:8px;min-width:0}
+#p-sum .smfb .gl{font:700 10.5px var(--font);letter-spacing:.06em;text-transform:uppercase;color:#8a949d}
+#p-sum .smseg{display:inline-flex;background:#f3f6f8;border-radius:9px;padding:3px}
+#p-sum .smseg button{border:0;background:none;padding:5px 11px;border-radius:7px;font:600 12.5px var(--font);color:#5b6670;cursor:pointer}
+#p-sum .smseg button[aria-pressed="true"]{background:#0c2839;color:#fff}
+#p-sum .smlb{display:inline-flex;gap:5px;flex-wrap:wrap}
+#p-sum .smlb button{border:1px solid #e3e8ed;border-radius:999px;padding:4px 9px;font:600 12px var(--font);color:#3b4650;background:#fff;cursor:pointer}
+#p-sum .smlb button[aria-pressed="true"]{background:#0c2839;border-color:#0c2839;color:#fff}
+#p-sum .smhsel{position:relative}
+#p-sum .smhsel summary{list-style:none;cursor:pointer;border:1px solid #e3e8ed;border-radius:9px;padding:6px 11px;font-size:12.5px;color:#5b6670;background:#fff}
+#p-sum .smhsel summary::-webkit-details-marker{display:none}
+#p-sum .smhsel summary b{color:#191919}
+#p-sum .smpop{position:absolute;z-index:5;top:calc(100% + 4px);left:0;min-width:220px;max-height:280px;overflow:auto;background:#fff;border:1px solid #e3e8ed;border-radius:12px;box-shadow:0 10px 30px rgba(12,40,57,.15);padding:8px}
+#p-sum .smpop label{display:flex;gap:8px;align-items:center;padding:4px 6px;font-size:12.5px;cursor:pointer}
+#p-sum .smkpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
+#p-sum .smkpi{padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;position:relative;overflow:hidden}
+#p-sum .smkpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,#2e8b33)}
+#p-sum .smkpi .l{font:700 11.5px var(--font);letter-spacing:.06em;text-transform:uppercase;color:#5b6670;grid-column:1/-1;display:flex;align-items:center;gap:8px}
+#p-sum .smkpi .l i{width:22px;height:22px;border-radius:7px;background:color-mix(in srgb,var(--c) 15%,#fff);color:var(--c);display:grid;place-items:center;font-style:normal;font-size:12px}
+#p-sum .smkpi .v{font:700 34px/1.05 var(--head,Montserrat,sans-serif);color:#0c2839;font-variant-numeric:tabular-nums}
+#p-sum .smkpi .v small{font:600 14px var(--font);color:#5b6670;margin-left:4px}
+#p-sum .smkpi .s{grid-column:1;font-size:12px;color:#5b6670;line-height:1.35}
+#p-sum .smkpi .viz{grid-row:2/4;grid-column:2}
+#p-sum .up{color:#1e5e2c;font-weight:700}.#p-sum .dn{color:#b3261e;font-weight:700}
+#p-sum .smsh{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;flex-wrap:wrap}
+#p-sum .smsh h2{font:700 16px var(--head,Montserrat,sans-serif);margin:0;color:#0c2839}
+#p-sum .smsh small{color:#8a949d;font-size:12.5px}
+#p-sum .smsh .sp{flex:1}
+#p-sum .smfam{display:flex;gap:6px;flex-wrap:wrap}
+#p-sum .smfam span{font:600 12px var(--font);padding:4px 11px;border-radius:999px;background:#fff;border:1px solid #e3e8ed;color:#5b6670;display:inline-flex;gap:6px;align-items:center}
+#p-sum .smfam i{width:8px;height:8px;border-radius:50%}
+#p-sum .smtog{display:inline-flex;border:1px solid #e3e8ed;border-radius:9px;overflow:hidden;background:#fff}
+#p-sum .smtog button{border:0;background:#fff;padding:5px 11px;font:600 12px var(--font);color:#5b6670;cursor:pointer}
+#p-sum .smtog button[aria-pressed="true"]{background:#0c2839;color:#fff}
+#p-sum .tgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px}
+#p-sum .smtc{display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;overflow:hidden;padding:12px 14px 10px;border:1px solid #e3e8ed;border-top:4px solid var(--c);border-radius:14px;background:#fff;text-align:left}
+#p-sum .smtc .n{display:flex;align-items:center;gap:6px;min-width:0;font:700 13.5px/1.3 var(--font);color:#0c2839}
+#p-sum .smtc .n b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#p-sum .smtc .dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+#p-sum .smtc .n span{margin-left:auto;font:600 11px var(--font);color:#8a949d;background:#f3f6f8;border-radius:6px;padding:1px 6px;flex:none}
+#p-sum .smtc .m{margin:8px 0 2px;font:700 28px/1 var(--head,Montserrat,sans-serif);color:#0c2839;font-variant-numeric:tabular-nums}
+#p-sum .smtc .m small{display:block;margin-top:4px;font:500 11.5px/1.3 var(--font);color:#5b6670;white-space:normal}
+#p-sum .smtc .bx{width:100%;min-width:0;margin:8px 0 10px;color:#8a949d;font-size:10.5px;line-height:1.3}
+#p-sum .smtc .bx svg{display:block;width:100%;height:18px}
+#p-sum .bar{height:6px;border-radius:99px;background:#eaeff3;overflow:hidden;margin:3px 0 8px}
+#p-sum .bar i{display:block;height:100%;border-radius:99px;max-width:100%}
+#p-sum .row2{display:flex;justify-content:space-between;gap:8px;min-width:0;font-size:11.5px;color:#5b6670}
+#p-sum .row2 span,#p-sum .row2 b{min-width:0}
+#p-sum .row2 b{color:#191919;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+body.is-sum #filters,body.is-sum #filterToggle{display:none !important}
+body.is-sum .layout{grid-template-columns:minmax(0,1fr)}
+#p-sum .smkpi{min-width:0}
+#p-sum .smkpi .v,#p-sum .smkpi .s{min-width:0;overflow-wrap:anywhere}
+#p-sum .hm{table-layout:fixed}
+#p-sum .hm th,#p-sum .hm td.h{overflow:hidden;text-overflow:ellipsis}
+#p-sum .smcols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+#p-sum .pad{padding:16px 18px}
+#p-sum .lg{display:flex;gap:12px;font-size:11.5px;color:#5b6670;flex-wrap:wrap}
+#p-sum .lg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px}
+#p-sum .hm{border-collapse:separate;border-spacing:3px;width:100%}
+#p-sum .hm th{font:600 11px var(--font);color:#5b6670;text-transform:uppercase;letter-spacing:.02em;padding-bottom:4px;text-align:center}
+#p-sum .hm td.c{text-align:center;height:28px;border-radius:6px;font:600 12.5px var(--font);font-variant-numeric:tabular-nums;cursor:pointer}
+#p-sum .hm td.h{font-weight:700;color:#0c2839;padding-right:8px;font-size:12.5px;white-space:nowrap}
+#p-sum .hm td.t{font:700 12.5px var(--font);color:#12344a;text-align:center;background:#f3f6f8;border-radius:6px;padding:0 6px;font-variant-numeric:tabular-nums}
+#p-sum .hm tr.s td{border-top:2px solid #e3e8ed}
+#p-sum .note{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid #eef2f5}
+#p-sum .note:last-child{border:0}
+#p-sum .note i{width:6px;border-radius:4px;flex:none}
+#p-sum .note b{display:block;font-size:13px;color:#0c2839}
+#p-sum .note span{font-size:12.5px;color:#5b6670}
+#p-sum .smtool{display:flex;gap:8px;align-items:center;margin:10px 0 4px;flex-wrap:wrap}
+#p-sum .smtool input[type=search]{flex:1;min-width:180px;max-width:320px}
+#p-sum table.smtb{width:100%;border-collapse:collapse;font-size:13px}
+#p-sum table.smtb th{text-align:left;font:700 11px var(--font);letter-spacing:.04em;text-transform:uppercase;color:#5b6670;padding:10px 8px;border-bottom:1px solid #e3e8ed;background:#fafbfc;white-space:nowrap;position:sticky;top:0}
+#p-sum table.smtb th small{display:block;font:500 10px var(--font);color:#8a949d;text-transform:none;letter-spacing:0}
+#p-sum table.smtb td{padding:7px 8px;border-bottom:1px solid #eef2f5;white-space:nowrap}
+#p-sum table.smtb .r{text-align:right}
+#p-sum table.smtb tr.g td{background:#eef3f6;font-weight:700;color:#12344a;font-size:12px;padding:6px 8px}
+#p-sum table.smtb tr.g td span{font-weight:500;color:#8a949d;margin-left:10px}
+#p-sum .cell{display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:48px}
+#p-sum .cell b{font-weight:600;font-variant-numeric:tabular-nums}
+#p-sum .cell span{height:3px;border-radius:2px;background:var(--c);opacity:.85}
+#p-sum .qd{display:inline-flex;gap:2px;vertical-align:middle}
+#p-sum .qd i{width:7px;height:7px;border-radius:50%}
+#p-sum .qcpill{display:inline-block;padding:2px 8px;border-radius:999px;font:700 11px var(--font);background:#fff2cc;color:#7a5a00}
+#p-sum .qcpill.ok{background:#e2efda;color:#1e5e2c}
+#p-sum .fam{display:inline-block;width:4px;height:12px;border-radius:2px;vertical-align:-2px;margin-right:5px}
+#p-sum .card,#p-sum .pad,#smBody{min-width:0;max-width:100%}
+#p-sum .tw,#p-sum .hscroll{overflow-x:auto;max-width:100%}
+#p-sum .smscroll{display:none}
+#p-sum .smtbl{font-size:13px}
+#p-sum .smtbl th,#p-sum .smtbl td{padding:6px 8px}
+@media (max-width:900px){
+  #p-sum .smftog{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #e3e8ed;border-radius:10px;padding:8px 12px;font:600 12.5px var(--font);color:#12344a;margin-bottom:10px;cursor:pointer}
+  #p-sum .smftog em{font-style:normal;background:#0c2839;color:#fff;border-radius:999px;font-size:11px;padding:1px 7px}
+  #p-sum .smfb{display:none}
+  #p-sum .smfb.open{display:flex}
+  #p-sum .smfb .grp{flex-wrap:wrap;width:100%}
+  #p-sum .smkpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  #p-sum .smkpi{padding:12px}
+  #p-sum .smkpi .v{font-size:26px}
+  #p-sum .smkpi .viz{grid-row:auto;grid-column:1;justify-self:start}
+  #p-sum .tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #p-sum .hm{table-layout:auto;min-width:760px}
+  #p-sum .smcols{grid-template-columns:minmax(0,1fr)}
+  #p-sum .smscroll{display:block;font-size:11.5px;color:#8a949d;margin:0 0 6px}
+  #p-sum .hscroll{overflow:auto}
+}
+@media (max-width:1100px){
+  #p-sum .tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #p-sum .smkpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  #p-sum .tgrid{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
@@ -400,21 +521,38 @@ body:not(.is-admin) .adm{display:none !important}
     <!-- 5. Дээжийн бүртгэл (ЭТТ хариу) -->
     <section class="panel" id="p-sum" role="tabpanel" aria-labelledby="t-sum">
       <div class="sierr" id="smErr" role="alert" hidden></div>
-      <div class="grid kpis" id="smKpis"></div>
       <p class="hint2 smempty" id="smEmpty" hidden></p>
       <div id="smBody" hidden>
-        <div class="smchips" id="smTests" role="group" aria-label="Туршилт"></div>
-        <div class="smflt" id="smFlt"></div>
-        <div class="smtwo">
-          <div class="card"><div class="hd smhd"><h2 id="smLeftH"></h2><small id="smLeftSub"></small></div><div id="smLeft"></div></div>
-          <div class="card"><div class="hd smhd"><h2 id="smRightH"></h2><small id="smRightSub"></small><span class="fill"></span><span class="smctl" id="smCtl"></span></div><div id="smRight"></div><div class="smleg" id="smLeg"></div></div>
+        <div class="smph"><div><h2 data-i18n="tab.sum">Нэгдсэн хүснэгт</h2><p id="smSrc"></p></div></div>
+        <button type="button" class="smftog" id="smFtog" aria-expanded="false">☰ <span data-i18n="sm.filters">Шүүлтүүр</span> <em id="smFtn"></em></button>
+        <div class="smfb" id="smFb">
+          <div class="grp"><span class="gl" data-i18n="sm.period">Хугацаа</span><div class="smseg" id="smPeriod" role="group"></div></div>
+          <div class="grp"><span class="gl" data-i18n="col.hole">Цооног</span><details class="smhsel" id="smHoles"></details></div>
+          <div class="grp"><span class="gl" data-i18n="sm.c.lith">Литологи</span><div class="smlb" id="smLiths"></div></div>
+          <span class="sp" style="flex:1"></span>
+          <button type="button" class="btn" id="smClear" data-i18n="sm.clear">Цэвэрлэх</button>
         </div>
-        <div class="card mt">
-          <div class="hd smhd"><h2 id="smListH"></h2><small id="smCount"></small></div>
-          <p class="hint2" id="smSrc"></p>
-          <div class="wotools"><input type="search" id="smSearch" data-i18n-ph="sm.search" placeholder="Дээж, лаб №, литологи, ажилтнаар хайх"><span class="fill"></span>
-            <button type="button" class="btn" id="smXlsx">⤓ Excel</button><button type="button" class="btn" id="smCsv">⤓ CSV</button></div>
-          <div class="tblwrap smtw" id="smTbl"></div>
+        <div class="smkpis" id="smKpis"></div>
+        <div class="smsh"><h2 data-i18n="sm.byTest">Туршилт бүрээр</h2><small data-i18n="sm.byTestSub">медиан, хамрах хүрээ, QC</small><span class="sp"></span><div class="smfam" id="smFam"></div><div class="smtog" id="smView" role="group"></div></div>
+        <div id="smTests"></div>
+        <div class="smcols">
+          <div class="card pad"><div class="smsh"><h2 data-i18n="sm.week">Туршилтын явц · долоо хоногоор</h2><small data-i18n="sm.weekSub">бичлэг</small><span class="sp"></span><div class="lg" id="smLg"></div></div><div id="smWeek"></div></div>
+          <div class="card pad"><div class="smsh"><h2 data-i18n="sm.notes">Анхаарах зүйл</h2><small data-i18n="sm.notesSub">автомат</small></div><div id="smNotes"></div></div>
+        </div>
+        <div class="card pad" style="margin-bottom:14px"><div class="smsh"><h2 data-i18n="sm.matrix">Цооног × туршилт</h2><small data-i18n="sm.matrixSub">бичлэгийн тоо · нүд дээр дарвал цооногоор шүүнэ · Σ = нийлбэр</small></div><p class="smscroll" data-i18n="sm.hmHint">→ Хажуу тийш гүйлгэж бүх туршилтыг харна</p><div id="smHm" class="hscroll"></div></div>
+        <div class="card">
+          <div class="pad" style="padding-bottom:4px">
+            <div class="smsh" style="margin:0"><h2 data-i18n="sm.listAll">Дээжийн нэгдсэн хүснэгт</h2><small id="smCount"></small></div>
+            <div class="smtool wotools">
+              <input type="search" id="smSearch" data-i18n-ph="sm.search" placeholder="Дээж, лаб №, литологи хайх">
+              <div class="smtog" id="smSamp" role="group"></div>
+              <span class="fill"></span>
+              <button type="button" class="btn" id="smXlsx">⤓ Excel</button>
+              <button type="button" class="btn" id="smCsv">⤓ CSV</button>
+            </div>
+          </div>
+          <p class="smscroll" style="padding:0 16px" data-i18n="sm.tblHint">→ Хажуу тийш гүйлгэж бүх туршилтыг харна</p>
+          <div class="tw hscroll" id="smTbl"></div>
           <button type="button" class="linkbtn smmore" id="smMore" hidden></button>
         </div>
       </div>
@@ -554,7 +692,7 @@ body:not(.is-admin) .adm{display:none !important}
 
 <script src="../shared/tools.js?v=20261209a"></script>
 <script src="../shared/ett.js?v=20261207f"></script>
-<script src="app.js?v=20261209b"></script>
+<script src="app.js?v=20261209d"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'lab-progress', base: '../' }); LP.boot();</script>
 </body>
