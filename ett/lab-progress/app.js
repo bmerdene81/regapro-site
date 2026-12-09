@@ -218,7 +218,7 @@
       "tab.sum": "Нэгдсэн хүснэгт",
       "sm.err": "Нэгдсэн хүснэгт ачаалагдсангүй: {0}",
       "sm.wait": "Нэгдсэн хүснэгтийг ачаалж байна…",
-      "sm.none": "Нэгдсэн хүснэгт хоосон байна. Админ «Шинэчлэх» товчоор Summary Sheet_all.xlsx-ийг оруулна.",
+      "sm.none": "Нэгдсэн хүснэгт хоосон байна — өдөр бүрийн автомат шинэчлэлт хараахан ажиллаагүй байна.",
       "sm.k.samples": "Шинжилсэн дээж",
       "sm.k.samplesSub": "{0} цооног",
       "sm.k.recs": "Туршилтын бичлэг",
@@ -226,10 +226,10 @@
       "sm.k.qc": "QC шалгасан",
       "sm.k.qcSub": "{0} бичлэг хүлээгдэж буй",
       "sm.k.last": "Сүүлийн туршилт",
-      "sm.k.file": "файл {0}",
+      "sm.k.file": "шинэчлэгдсэн {0}",
       "sm.all": "Бүгд",
       "sm.srcAll": "Дээж бүрийн туршилтын гол үзүүлэлт нэг мөрөнд · давхар туршилтын дундаж (дээд тоо нь давхардлын тоо) · дээж дээр дарвал паспорт нээгдэнэ",
-      "sm.src": "Summary Sheet_all.xlsx · «{0}» хуудас · бүх баганатай · дээж дээр дарвал паспорт нээгдэнэ",
+      "sm.src": "Summary Sheet_all.xlsx · «{0}» хуудас · өдөр бүр шөнө шинэчлэгдэнэ · дээж дээр дарвал паспорт нээгдэнэ",
       "sm.byTest": "Туршилт бүрээр",
       "sm.byTestSub": "мөр дээр дарвал тухайн туршилтыг нээнэ",
       "sm.matrix": "Цооног × туршилт",
@@ -304,26 +304,12 @@
       "sm.lith.GV": "Хайрга",
       "sm.lith.TF": "Туф",
       "sm.lith.AND": "Андезит",
-      "sm.e.xlsx": "Excel (.xlsx) файл биш байна",
-      "sm.e.none": "Файлаас туршилтын мөр олдсонгүй — Summary Sheet_all.xlsx мөн эсэхийг шалгана уу",
-      "sm.e.drop": "Файлд {0} мөр байна, сайт дээр {1} — хэт цөөн тул шинэчлээгүй. Зөв файл эсэхийг шалгана уу.",
-      "sm.u.h": "Нэгдсэн хүснэгт шинэчлэх",
-      "sm.u.sub": "Компьютер дээрх «Summary Sheet_all.xlsx» файлыг уншиж, өөрчлөгдсөн мөрийг л сайт руу хуулна. Файл энэ компьютерээс гарахгүй — зөвхөн утгууд нь хуулагдана.",
-      "sm.u.go": "Шинэчлэх",
-      "sm.u.pick": "Файл солих",
-      "sm.u.file": "Файл: {0}",
-      "sm.u.noFile": "Файл сонгоогүй — эхний удаа Summary Sheet_all.xlsx-ийг сонгоно",
-      "sm.u.read": "«{0}» ({1} MB) уншиж байна…",
-      "sm.u.plan": "{0} мөр · {1} шинэ · {2} өөрчлөгдсөн · {3} хасагдсан",
-      "sm.u.none": "Өөрчлөлт алга — {0} мөр бүгд сайт дээр байна.",
-      "sm.u.up": "Хуулж байна {0}/{1}",
-      "sm.u.done": "Дууслаа: {0} шинэ, {1} шинэчилсэн, {2} хассан, {3} алдаа."
   });
   Object.assign(I18N.en, {
       "tab.sum": "Summary sheet",
       "sm.err": "The summary sheet did not load: {0}",
       "sm.wait": "Loading the summary sheet…",
-      "sm.none": "The summary sheet is empty. An admin loads Summary Sheet_all.xlsx with «Update».",
+      "sm.none": "The summary sheet is empty — the daily update has not run yet.",
       "sm.k.samples": "Samples tested",
       "sm.k.samplesSub": "{0} holes",
       "sm.k.recs": "Test records",
@@ -331,10 +317,10 @@
       "sm.k.qc": "QC checked",
       "sm.k.qcSub": "{0} records pending",
       "sm.k.last": "Latest test",
-      "sm.k.file": "file {0}",
+      "sm.k.file": "updated {0}",
       "sm.all": "All",
       "sm.srcAll": "Key result of every test per sample in one row · duplicates are averaged (superscript = count) · click a sample for its passport",
-      "sm.src": "Summary Sheet_all.xlsx · «{0}» sheet · all columns · click a sample for its passport",
+      "sm.src": "Summary Sheet_all.xlsx · «{0}» sheet · updated nightly · click a sample for its passport",
       "sm.byTest": "By test",
       "sm.byTestSub": "click a row to open the test",
       "sm.matrix": "Hole × test",
@@ -409,20 +395,6 @@
       "sm.lith.GV": "Gravel",
       "sm.lith.TF": "Tuff",
       "sm.lith.AND": "Andesite",
-      "sm.e.xlsx": "Not an Excel (.xlsx) file",
-      "sm.e.none": "No test rows found in the file — check it is Summary Sheet_all.xlsx",
-      "sm.e.drop": "The file has {0} rows but the site has {1} — too few, nothing was changed. Check the file.",
-      "sm.u.h": "Update the summary sheet",
-      "sm.u.sub": "Reads «Summary Sheet_all.xlsx» on this computer and copies only the changed rows to the site. The file never leaves this computer — only its values are copied.",
-      "sm.u.go": "Update",
-      "sm.u.pick": "Change file",
-      "sm.u.file": "File: {0}",
-      "sm.u.noFile": "No file chosen — pick Summary Sheet_all.xlsx the first time",
-      "sm.u.read": "Reading «{0}» ({1} MB)…",
-      "sm.u.plan": "{0} rows · {1} new · {2} changed · {3} removed",
-      "sm.u.none": "No changes — all {0} rows are on the site.",
-      "sm.u.up": "Uploading {0}/{1}",
-      "sm.u.done": "Done: {0} added, {1} updated, {2} removed, {3} errors."
   });
   Object.assign(I18N.mn, {
     'tab.qa': 'Чанарын хяналт QC/QA', 'qa.err': 'QC/QA жагсаалт ачаалагдсангүй: {0}', 'qa.wait': 'QC/QA жагсаалтыг ачаалж байна…',
@@ -1933,7 +1905,7 @@
   /* ================= Нэгдсэн хүснэгт (Summary Sheet_all.xlsx → Lab_Summary) =================
      Мөр бүр: туршилт × дээж; үндсэн талбарууд тусдаа, Excel-ийн бүх багана `data` (JSON)-д.
      Сайт эхлээд үндсэн талбаруудыг (хөнгөн) ачаална; багануудыг туршилт сонгоход л татна.
-     Админ: компьютер дээрх Excel-ийг хөтөч өөрөө уншиж (zip+XML), зөрүүг нь л хуулна. */
+     Хүснэгтийг «Summary Sheet → Lab_Summary» notebook өдөр бүр OneDrive-ийн файлаас шинэчилнэ. */
   const SUMT = [
     { k: 'prep', sh: /prep/i, main: /^overall_check$/i, cat: true },
     { k: 'dens', sh: /dens/i, main: /^den_dr$/i, sym: 'ρd', unit: 'g/cm³' },
@@ -2026,7 +1998,6 @@
 
   function renderSum() {
     const err = $('smErr'); err.hidden = SM.st !== 'err'; if (SM.st === 'err') err.textContent = t('sm.err', SM.err);
-    if (ADMIN) smUi();
     if (SM.st === 'idle') { loadSum(); }
     const box = $('smKpis'); box.innerHTML = '';
     if (SM.st !== 'ok') { $('smBody').hidden = true; $('smEmpty').hidden = SM.st !== 'load'; $('smEmpty').textContent = t('sm.wait'); return; }
@@ -2243,148 +2214,10 @@
     }));
   }
 
-  /* ---- Админ: Excel → Lab_Summary ---- */
-  const SMU = { run: false, stop: false };
-  const fsFile = () => (window.LP_FIXTURE && window.LP_FIXTURE.pickFile) || (window.showOpenFilePicker ? async () => (await window.showOpenFilePicker({ id: 'ett-summary', types: [{ description: 'Excel', accept: { 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'] } }] }))[0] : null);
-  async function smFileHandle(forcePick) {
-    let h = null;
-    if (!forcePick) { try { h = await idb('get', null, 'sumfile'); } catch (e) { h = null; } }
-    if (h && h.queryPermission) {
-      let st = await h.queryPermission({ mode: 'read' }); if (st !== 'granted') st = await h.requestPermission({ mode: 'read' });
-      if (st !== 'granted') throw new Error(t('ps.e.perm'));
-    }
-    if (!h) { h = await fsFile()(); try { await idb('put', h, 'sumfile'); } catch (e) { /* дараа дахин сонгоно */ } }
-    store.set('sm_file', h.name || '');
-    return h;
-  }
-  async function xlsxRead(buf, want) {
-    const u8 = new Uint8Array(buf), dv = new DataView(buf), td = new TextDecoder();
-    let e = u8.length - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
-    if (e < 0) throw new Error(t('sm.e.xlsx'));
-    const n = dv.getUint16(e + 10, true), F2 = {}; let p = dv.getUint32(e + 16, true);
-    for (let i = 0; i < n; i++) {
-      const nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true);
-      F2[td.decode(u8.subarray(p + 46, p + 46 + nl))] = { m: dv.getUint16(p + 10, true), cs: dv.getUint32(p + 20, true), off: dv.getUint32(p + 42, true) }; p += 46 + nl + xl + cl;
-    }
-    const get = async (name) => { const f = F2[name]; if (!f) return null; const o = f.off, d0 = o + 30 + dv.getUint16(o + 26, true) + dv.getUint16(o + 28, true), data = u8.subarray(d0, d0 + f.cs);
-      if (f.m === 0) return td.decode(data);
-      return new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text(); };
-    const unx = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (m, c) => String.fromCharCode(+c)).replace(/&#x([0-9a-f]+);/gi, (m, c) => String.fromCharCode(parseInt(c, 16))).replace(/&amp;/g, '&');
-    const ssx = (await get('xl/sharedStrings.xml')) || '', SS = [];
-    for (const m of ssx.matchAll(/<si>([\s\S]*?)<\/si>/g)) { let s = ''; for (const q of m[1].replace(/<rPh[\s\S]*?<\/rPh>/g, '').matchAll(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g)) s += q[1]; SS.push(unx(s)); }
-    const wb = (await get('xl/workbook.xml')) || '', rels = (await get('xl/_rels/workbook.xml.rels')) || '';
-    const rmap = {}; for (const m of rels.matchAll(/<Relationship\b[^>]*>/g)) { const id = /Id="([^"]+)"/.exec(m[0]), tg = /Target="([^"]+)"/.exec(m[0]); if (id && tg) rmap[id[1]] = tg[1]; }
-    const colIdx = (s) => { let v = 0; for (let i = 0; i < s.length; i++) v = v * 26 + (s.charCodeAt(i) - 64); return v - 1; };
-    const out = {};
-    for (const m of wb.matchAll(/<sheet\b[^>]*>/g)) {
-      const nm = /name="([^"]+)"/.exec(m[0]), rid = /r:id="([^"]+)"/.exec(m[0]); if (!nm || !rid) continue;
-      const name = unx(nm[1]); if (!want(name)) continue;
-      let tg = rmap[rid[1]] || ''; tg = tg.replace(/^\/?xl\//, ''); const xml = await get('xl/' + tg.replace(/^\//, '')); if (!xml) continue;
-      const rows = [];
-      for (const rm of xml.matchAll(/<row\b([^>]*?)(?:\/>|>([\s\S]*?)<\/row>)/g)) {
-        const rn = /\br="(\d+)"/.exec(rm[1]); const ri = rn ? +rn[1] - 1 : rows.length; const r = []; let ci = 0;
-        for (const c of (rm[2] || '').matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
-          const ref = /\br="([A-Z]+)\d+"/.exec(c[1]); if (ref) ci = colIdx(ref[1]);
-          const ty = (/\bt="(\w+)"/.exec(c[1]) || [0, 'n'])[1], inner = c[2] || '', v = /<v>([\s\S]*?)<\/v>/.exec(inner);
-          let val = null;
-          if (ty === 's') val = v ? SS[+v[1]] : null;
-          else if (ty === 'inlineStr') { const is = /<t[^>]*>([\s\S]*?)<\/t>/.exec(inner); val = is ? unx(is[1]) : null; }
-          else if (ty === 'str') val = v ? unx(v[1]) : null;
-          else if (ty === 'b') val = v ? v[1] === '1' : null;
-          else if (ty === 'e') val = null;
-          else if (v) { const x = +v[1]; val = isFinite(x) ? +x.toPrecision(12) : null; }
-          if (val != null && val !== '') r[ci] = val; ci++;
-        }
-        rows[ri] = r;
-      }
-      out[name] = rows;
-    }
-    return out;
-  }
-  const xlDay = (v) => new Date(Math.round((v - 25569) * 864e5)).toISOString().slice(0, 10);
-  function fnv(s) { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(16).padStart(8, '0'); }
-  function sumRecords(sheets, mtime) {
-    const recs = [], per = {};
-    for (const [name, rows] of Object.entries(sheets)) {
-      const T = sumTestOfSheet(name); if (!T) continue;
-      let hi = -1; for (let i = 0; i < Math.min(rows.length, 15); i++) if ((rows[i] || []).some((v) => typeof v === 'string' && /^(sam_id|sample_id|sample id)$/i.test(v.trim()))) { hi = i; break; }
-      if (hi < 0) continue;
-      const H = [], seen = {};
-      (rows[hi] || []).forEach((h, j) => { if (h == null || String(h).trim() === '') return; let k = String(h).replace(/\s+/g, ' ').trim(); if (seen[k]) k += ' (' + (++seen[k]) + ')'; else seen[k] = 1; H[j] = k; });
-      const col = (re) => H.findIndex((h) => h && re.test(h));
-      const C = { sid: col(/^(sam_id|sample_id|sample id)$/i), lab: col(/^lab_id$/i), hole: col(/^(hole[_ ]?id|hole id|driilhole_id|drillhole_id)$/i), fr: col(/^from$/i), to: col(/^to$/i), lith: col(/^lith$/i),
-        sd: col(/^s_date$/i), td: col(/^(t_date|test_date|date)$/i), tested: col(/^(tested|prepared)$/i), checked: col(/^checked$/i), qc: col(/^qc$/i), main: col(T.main) };
-      const skip = new Set(); H.forEach((h, j) => { if (h && /^(limits\b|value$)/i.test(h)) skip.add(j); });
-      const nth = {}; per[T.k] = 0;
-      for (let i = hi + 1; i < rows.length; i++) {
-        const r = rows[i]; if (!r) continue;
-        const sid = r[C.sid] == null ? '' : String(r[C.sid]).trim(); if (!sid || !/\d/.test(sid) || /^(sam_id|sample_id)$/i.test(sid)) continue;
-        const d = {}; H.forEach((h, j) => { if (!h || skip.has(j)) return; let v = r[j]; if (v == null || v === '') return; if (/date/i.test(h) && typeof v === 'number' && v > 20000 && v < 80000) v = xlDay(v); if (typeof v === 'string') v = v.trim(); d[h] = v; });
-        nth[sid] = (nth[sid] || 0) + 1;
-        const num = (j) => (j >= 0 && typeof r[j] === 'number' ? r[j] : null), str = (j, n) => (j >= 0 && r[j] != null && String(r[j]).trim() !== '' ? String(r[j]).trim().slice(0, n || 64) : null);
-        const dt = (j) => { const v = j >= 0 ? r[j] : null; return typeof v === 'number' && v > 20000 && v < 80000 ? Math.round((v - 25569) * 864e5) : null; };
-        let js = JSON.stringify(d);
-        if (js.length > 7900) { for (const k in d) if (typeof d[k] === 'string' && d[k].length > 120) d[k] = d[k].slice(0, 117) + '…'; js = JSON.stringify(d).slice(0, 7990); }
-        const a = { rkey: (T.k + '|' + sid + '|' + nth[sid]).slice(0, 160), test: T.k, sample_id: sid.slice(0, 64), lab_id: str(C.lab, 32), hole_id: (str(C.hole, 40) || sid.split('-')[0]).slice(0, 40),
-          from_m: num(C.fr), to_m: num(C.to), lith: str(C.lith, 40), s_date: dt(C.sd), t_date: dt(C.td), tested: str(C.tested), checked: str(C.checked), qc: str(C.qc), main_val: num(C.main), data: js };
-        a.rhash = fnv(JSON.stringify([a.lab_id, a.hole_id, a.from_m, a.to_m, a.lith, a.s_date, a.t_date, a.tested, a.checked, a.qc, a.main_val, js]));
-        a.src_mtime = mtime; recs.push(a); per[T.k]++;
-      }
-    }
-    return { recs, per };
-  }
-  function smMsg(txt, cls) { const m = $('smMsg'); m.textContent = txt || ''; m.className = 'psmsg' + (cls ? ' ' + cls : ''); }
-  function smBar(f) { const b = $('smBar'); b.hidden = f == null; if (f != null) b.firstElementChild.style.width = Math.round(Math.max(0, Math.min(1, f)) * 100) + '%'; }
-  function smUi() {
-    const nm = store.get('sm_file', ''), last = store.get('sm_last', null);
-    $('smFile').textContent = (nm ? t('sm.u.file', nm) : t('sm.u.noFile')) + (last && last.at ? ' · ' + t('ps.last', ubIso(last.at).replace('T', ' ')) : '');
-    $('smGo').disabled = SMU.run; $('smPick').disabled = SMU.run; $('smStop').hidden = !SMU.run;
-    if (!SMU.run && !fsFile()) { $('smGo').disabled = true; $('smPick').disabled = true; smMsg(t('ps.e.browser'), 'err'); }
-  }
-  async function smRun(forcePick) {
-    if (SMU.run) return; const A = phApi(); if (!A || !fsFile()) { smUi(); return; }
-    SMU.run = true; SMU.stop = false; smUi(); smBar(null); window.addEventListener('beforeunload', psLeave);
-    let nA = 0, nU = 0, nD = 0, nE = 0; const errs = [];
-    try {
-      const h = await smFileHandle(forcePick); smUi();
-      const file = await h.getFile();
-      smMsg(t('sm.u.read', h.name || 'xlsx', (file.size / 1048576).toFixed(1)));
-      const sheets = await xlsxRead(await file.arrayBuffer(), (n) => !!sumTestOfSheet(n));
-      const { recs, per } = sumRecords(sheets, file.lastModified);
-      if (!recs.length) throw new Error(t('sm.e.none'));
-      smMsg(t('ps.cmp'));
-      const ex = await sumQuery('1=1', 'OBJECTID,rkey,rhash'), have = new Map(), del = [];
-      ex.forEach((x) => { if (have.has(x.rkey)) del.push(x.OBJECTID); else have.set(x.rkey, x); });
-      if (ex.length > 200 && recs.length < ex.length * 0.5) throw new Error(t('sm.e.drop', fmtI(recs.length), fmtI(ex.length)));
-      const keys = new Set(recs.map((a) => a.rkey)), adds = [], upds = [];
-      recs.forEach((a) => { const o = have.get(a.rkey); if (!o) adds.push(a); else if (o.rhash !== a.rhash) upds.push(Object.assign({ OBJECTID: o.OBJECTID }, a)); });
-      have.forEach((o, k) => { if (!keys.has(k)) del.push(o.OBJECTID); });
-      const plan = t('sm.u.plan', fmtI(recs.length), fmtI(adds.length), fmtI(upds.length), fmtI(del.length)) + ' · ' + SUMT.filter((T) => per[T.k]).map((T) => t('sm.ts.' + T.k) + ' ' + fmtI(per[T.k])).join(', ');
-      const total = adds.length + upds.length + del.length;
-      if (!total) { smMsg(t('sm.u.none', fmtI(recs.length)), 'ok'); store.set('sm_last', { at: Date.now() }); return; }
-      let done = 0; const show = () => { smMsg(plan + '\n' + t('sm.u.up', fmtI(done), fmtI(total))); smBar(done / total); };
-      const chk = (d, key) => { if (!d || d.error) throw new Error((d && d.error && d.error.message) || key); (d[key] || []).forEach((r) => { if (!r.success) { nE++; if (errs.length < 8) errs.push((r.error && r.error.description) || key); } }); return d; };
-      show();
-      for (let i = 0; i < adds.length && !SMU.stop; i += 200) { const b = adds.slice(i, i + 200); const d = chk(await A.post(CONFIG.sum + '/addFeatures', { features: JSON.stringify(b.map((a) => ({ attributes: a }))) }), 'addResults'); nA += (d.addResults || []).filter((r) => r.success).length; done += b.length; show(); }
-      for (let i = 0; i < upds.length && !SMU.stop; i += 200) { const b = upds.slice(i, i + 200); const d = chk(await A.post(CONFIG.sum + '/updateFeatures', { features: JSON.stringify(b.map((a) => ({ attributes: a }))) }), 'updateResults'); nU += (d.updateResults || []).filter((r) => r.success).length; done += b.length; show(); }
-      for (let i = 0; i < del.length && !SMU.stop; i += 500) { const b = del.slice(i, i + 500); const d = chk(await A.post(CONFIG.sum + '/deleteFeatures', { objectIds: b.join(',') }), 'deleteResults'); nD += (d.deleteResults || []).filter((r) => r.success).length; done += b.length; show(); }
-      store.set('sm_last', { at: Date.now() });
-      if (SMU.stop) smMsg(t('ps.stopped', fmtI(done), fmtI(total)), 'warn');
-      else smMsg(t('sm.u.done', fmtI(nA), fmtI(nU), fmtI(nD), fmtI(nE)) + (errs.length ? '\n' + errs.join('\n') : ''), nE ? 'warn' : 'ok');
-    } catch (e) {
-      if (e && e.name === 'AbortError') smMsg(''); else smMsg(t('ps.e.fail', (e && e.message) || e), 'err');
-    } finally {
-      SMU.run = false; window.removeEventListener('beforeunload', psLeave); smUi();
-      if (nA + nU + nD) { SM.st = 'idle'; loadSum(true); }
-      setTimeout(() => { if (!SMU.run) smBar(null); }, 4000);
-    }
-  }
   function wireSum() {
     let qq = null; $('smSearch').addEventListener('input', (e) => { clearTimeout(qq); qq = setTimeout(() => { SM.q = e.target.value; SM.lim = 300; renderSum(); }, 180); });
     $('smMore').addEventListener('click', () => { SM.lim += 300; renderSum(); });
     $('smXlsx').addEventListener('click', () => sumExport('xlsx')); $('smCsv').addEventListener('click', () => sumExport('csv'));
-    $('smGo').addEventListener('click', () => smRun(false)); $('smPick').addEventListener('click', () => smRun(true));
-    $('smStop').addEventListener('click', () => { SMU.stop = true; });
     const d = $('smDlg'); $('smDlgClose').addEventListener('click', () => d.close()); d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
     let rt = null; window.addEventListener('resize', () => { if (TAB !== 'sum') return; clearTimeout(rt); rt = setTimeout(renderSum, 200); });
   }

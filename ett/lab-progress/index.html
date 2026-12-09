@@ -401,18 +401,6 @@ body:not(.is-admin) .adm{display:none !important}
     <section class="panel" id="p-sum" role="tabpanel" aria-labelledby="t-sum">
       <div class="sierr" id="smErr" role="alert" hidden></div>
       <div class="grid kpis" id="smKpis"></div>
-      <div class="card mt adm pscard" id="smAdm">
-        <div class="hd"><h2><span data-i18n="sm.u.h">Нэгдсэн хүснэгт шинэчлэх</span> <small data-i18n="ps.only">зөвхөн админд харагдана</small></h2></div>
-        <p class="hint2" data-i18n="sm.u.sub">Компьютер дээрх «Summary Sheet_all.xlsx» файлыг уншиж, өөрчлөгдсөн мөрийг л сайт руу хуулна.</p>
-        <div class="wotools">
-          <button type="button" class="btn primary" id="smGo" data-i18n="sm.u.go">Шинэчлэх</button>
-          <button type="button" class="btn" id="smPick" data-i18n="sm.u.pick">Файл солих</button>
-          <button type="button" class="btn" id="smStop" data-i18n="ps.stop" hidden>Зогсоох</button>
-          <span class="pstat" id="smFile"></span>
-        </div>
-        <div class="psbar" id="smBar" hidden><i></i></div>
-        <p class="psmsg" id="smMsg" role="status" aria-live="polite"></p>
-      </div>
       <p class="hint2 smempty" id="smEmpty" hidden></p>
       <div id="smBody" hidden>
         <div class="smchips" id="smTests" role="group" aria-label="Туршилт"></div>
@@ -566,7 +554,7 @@ body:not(.is-admin) .adm{display:none !important}
 
 <script src="../shared/tools.js?v=20261209a"></script>
 <script src="../shared/ett.js?v=20261207f"></script>
-<script src="app.js?v=20261209a"></script>
+<script src="app.js?v=20261209b"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'lab-progress', base: '../' }); LP.boot();</script>
 </body>
