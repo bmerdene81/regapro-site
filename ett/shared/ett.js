@@ -363,6 +363,7 @@
       btn.querySelector('span').textContent = t('gBtn'); btn.title = (hit || gen || {}).title || t('gBtn');
     };
     btn.addEventListener('click', () => {
+      upd();   // таб кодоор солигдсон байж болно — дарах үеийн табыг авна
       let d = document.getElementById('ettGuideDlg');
       if (!d) {
         d = document.createElement('dialog'); d.id = 'ettGuideDlg'; d.className = 'ett-gdlg';
@@ -382,6 +383,7 @@
     upd();
     document.addEventListener('click', () => setTimeout(upd, 60), true);
     window.addEventListener('hashchange', upd);
+    setInterval(upd, 1500);
   }
 
 
