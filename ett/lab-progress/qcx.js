@@ -65,10 +65,22 @@
   const SE_TESTS = [['mc', '%', 2], ['ucs', 'MPa', 1], ['bts', 'MPa', 2]];
   const SE_LC = { SS: '#c9a227', ST: '#7a8f3a', MS: '#6b7a89', GV: '#d07a2c', CO: '#2f2f2f', CG: '#b0603a', ZM: '#8c6d4f' };
   const SE_MIN_N = 5;
+  const DEPTHS = [[0, 50, '0–50 m'], [50, 300, '50–300 m'], [300, 600, '300–600 m'], [600, 1e9, '>600 m']];
+  const depthKey = (z) => { if (z == null || !(z >= 0)) return ''; const b = DEPTHS.find(([lo, hi]) => z >= lo && z < hi); return b ? b[2] : ''; };
 
   const TX = {
     mn: {
-      vq: 'Давтан турших дээж', vs: 'Хадгалалтын нөлөө', vv: 'Хурдны шалгалт',
+      vr: 'Зөвлөмж', vq: 'Давтан турших дээж', vs: 'Хадгалалтын нөлөө', vv: 'Хурдны шалгалт',
+      rec: { h: 'Туршилтын төлөвлөгөөнд оруулах зөвлөмж · 26.07.24', sub: 'Дупликат дээжийн шинжилгээ, чанарын хяналт. Дараагийн цооногоос эхлэн мөрдөнө.', auto: 'Автоматаар шалгана', man: 'Лабораторид хянана',
+        t: ['Нэг тэнхлэг (UCS)', 'Суналтын бат бөх (TS)', 'Чийгийн агууламж', 'Нягт', 'Хувийн жин (SSD)', 'Гурван тэнхлэг', 'Шилжилтийн бат бөх', 'DUP хийх боломж, хугацаа'],
+        d: ['Литологийн бүлгийн UCS-ийн маш бага, маш өндөр утгыг давтан туршина. Хязгаарыг доорх хүснэгтээр (лабораторийн шалгагч програмын жагсаалт).',
+          'TS-ийг UCS хийсэн дээжид дагалдуулан хийнэ. UCS / TS > 30 бол TS-ийг дупликат дээж дээр дахин туршина (_001_DUP). Харьцаа 30-аас их хэвээр бол _002_DUP гэх мэтээр найдвартай болтол үргэлжлүүлнэ.',
+          'Литологийн бүлгийн хязгаараас хэтэрсэн бол дупликат дээж дээр дахин тодорхойлно («_DUP»).',
+          'Чийгтэй нягт (DEN_MO) 2.8 г/см³-ээс их бол дупликат дээж дээр давтана.',
+          'Хувийн жин 2.8-аас их, эсвэл литологийн хүрээнээс мэдэгдэхүйц зөрүүтэй бол дупликат дээж дээр давтана. Мөн хуурай нягт илэрхий хувийн жингээс (A_GS) 0.05-аас их бол физик зөрчил гэж тэмдэглэнэ.',
+          'Хөндлөн даралтыг захиалгын хуудасны дагуу. Ан цав, хагарал, бутрал илэрсэн дээжийг тэмдэглэж, захиалагчтай зөвшилцөнө; цаашид ан цавтай дээжийг оруулахгүй.',
+          'Боловсруулалтад зөвхөн эцсийн үр дүнг бус, бүх хэмжилтийг (ачаалал–шилжилт, хүчдэл) график хэлбэрээр тусгана.',
+          'Дээжийн бүртгэлийн тэмдэглэл, Duplicate CM-ээр: байгалийн хагаралтай, бутарсан, «DUP үлдээгүй», лаб «боломжгүй» бол DUP боломжгүй. Хэсэг болсон бол хамгийн урт ан цавгүй хэсэг UCS ≥ 13 см, TS, нягт ≥ 4 см; чийг, хувийн жинд жижиг хэсэг хангалттай. 14 хоногоос удаан DUP хүлээгдэж буй бол «Хугацаа хэтэрсэн».'] },
       per: { after: '26.07.24-нөөс хойш', all: 'Бүх хугацаа' }, perNote: 'Зөвлөмж гарснаас хойш туршсан дээжүүд', perAll: 'Зөвлөмжөөс өмнөх туршилтууд ч орсон',
       r: { ucs: 'Нэг тэнхлэг (UCS)', ratio: 'UCS / TS харьцаа', mc: 'Чийгийн агууламж', dens: 'Чийгтэй нягт', sg: 'Хувийн жин (SSD)' },
       rs: { ucs: 'литологийн хязгаараас гадуур', ratio: 'харьцаа 30-аас их', mc: 'литологийн хязгаараас гадуур', dens: '2.8 г/см³-ээс их', sg: '2.8-аас их · литологиосоо зөрсөн · физик зөрчил' },
@@ -99,16 +111,27 @@
       labOnly: 'зөвхөн лаб', excel: 'Excel', file: 'qc_dup',
       xs: 'QC_DUP', xr: { sid: 'Дээж', hole: 'Цооног', from: 'FROM', lith: 'Литологи', rule: 'Шалгуур', val: 'Анхны утга', lim: 'Хязгаар', dup: 'DUP үр дүн', n: 'DUP тоо', cm: 'Дээжийн байдал', fz: 'DUP боломж', note: 'Бүртгэлийн тэмдэглэл', dcm: 'Duplicate CM', wait: 'Хүлээсэн хоног', st: 'Төлөв' },
       se: {
-        sub: 'Дээж авснаас туршсан хүртэлх хоног (S_DATE → T_DATE) · литологи бүрийн медиан · ≥ ' + SE_MIN_N + ' дээжтэй цэгийг харуулна',
+        sub: 'Дээж авснаас туршсан хүртэлх хоног (S_DATE → T_DATE) · литологи бүрийн медиан · ≥ ' + SE_MIN_N + ' дээжтэй цэгийг харуулна (гүн сонгосон үед ≥ 3, цөөн дээжтэйг бүдэг) · шугам хоосон хугацааг алгасна',
         t: { mc: 'Чийгийн агууламж', ucs: 'Нэг тэнхлэг (UCS)', bts: 'Суналтын бат бөх (TS)' },
         x: 'Хадгалсан хоног', all: 'Бүгд', n: 'n', med: 'Медиан', ch: 'Өөрчлөлт', chTip: 'Эхний ба сүүлийн бүлгийн медианы зөрүү',
         kpi: (n, med, mx) => n + ' дээж · медиан ' + med + ' хоног · хамгийн урт ' + mx + ' хоног', noDate: (n) => n + ' дээжид дээж авсан огноо байхгүй тул ороогүй',
         rho: 'Хамаарал (Spearman ρ)', rhoTip: 'Хадгалсан хоног ба утгын эрэмбийн хамаарал: −1…+1, 0 орчим бол хамааралгүй',
-        none: 'Хадгалалтын хугацаа тооцох өгөгдөл алга.', grp: 'Литологиор'
+        none: 'Хадгалалтын хугацаа тооцох өгөгдөл алга.', grp: 'Литологиор',
+        zAll: 'Бүх гүн', depth: 'Гүн (FROM)', zU: (z) => z.replace(' m', ' м')
       }
     },
     en: {
-      vq: 'Samples to re-test', vs: 'Storage effect', vv: 'Speed checks',
+      vr: 'Recommendation', vq: 'Samples to re-test', vs: 'Storage effect', vv: 'Speed checks',
+      rec: { h: 'Recommendation for the test plan · 26.07.24', sub: 'Duplicate sample testing and quality control. Applies from the next hole onward.', auto: 'Checked automatically', man: 'Reviewed at the lab',
+        t: ['Uniaxial (UCS)', 'Tensile strength (TS)', 'Moisture content', 'Density', 'Specific gravity (SSD)', 'Triaxial', 'Shear strength', 'DUP feasibility and timing'],
+        d: ['Re-test very low and very high UCS values for each lithology group. Limits as below (lab checker program list).',
+          'Run TS on samples that had UCS. If UCS / TS > 30, re-test TS on a duplicate (_001_DUP). If still above 30, continue with _002_DUP and so on until reliable.',
+          'If moisture is outside the lithology range, re-test on a duplicate («_DUP»).',
+          'If bulk density (DEN_MO) is above 2.8 g/cm³, re-test on a duplicate.',
+          'If SG is above 2.8 or clearly outside the lithology range, re-test on a duplicate. Dry density more than 0.05 above apparent SG (A_GS) is also flagged as a physical conflict.',
+          'Use the confining pressures in the work order. Record cracks or crushing before testing and agree with the client; do not test cracked samples in future.',
+          'Report all measurements (load–displacement, stress) as charts, not only the final result.',
+          'From the inspection note and Duplicate CM: natural fracture, crushed, «no DUP left» or a lab «not possible» note means no DUP. If broken into pieces, the longest uncracked piece must be UCS ≥ 13 cm, TS and density ≥ 4 cm; moisture and SG can use small pieces. DUP pending over 14 days is «Overdue».'] },
       per: { after: 'Since 26.07.24', all: 'All time' }, perNote: 'Samples tested after the recommendation was issued', perAll: 'Includes tests from before the recommendation',
       r: { ucs: 'Uniaxial (UCS)', ratio: 'UCS / TS ratio', mc: 'Moisture content', dens: 'Bulk density', sg: 'Specific gravity (SSD)' },
       rs: { ucs: 'outside the lithology range', ratio: 'ratio above 30', mc: 'outside the lithology range', dens: 'above 2.8 g/cm³', sg: 'above 2.8 · off its lithology · physical conflict' },
@@ -139,12 +162,13 @@
       labOnly: 'lab only', excel: 'Excel', file: 'qc_dup',
       xs: 'QC_DUP', xr: { sid: 'Sample', hole: 'Hole', from: 'FROM', lith: 'Lithology', rule: 'Check', val: 'Original', lim: 'Range', dup: 'DUP results', n: 'DUP count', cm: 'Sample condition', fz: 'DUP possible', note: 'Inspection note', dcm: 'Duplicate CM', wait: 'Days waiting', st: 'Status' },
       se: {
-        sub: 'Days from sampling to testing (S_DATE → T_DATE) · median by lithology · points with ≥ ' + SE_MIN_N + ' samples',
+        sub: 'Days from sampling to testing (S_DATE → T_DATE) · median by lithology · points with ≥ ' + SE_MIN_N + ' samples (≥ 3 when a depth is selected; small ones faded) · lines skip empty periods',
         t: { mc: 'Moisture content', ucs: 'Uniaxial (UCS)', bts: 'Tensile strength (TS)' },
         x: 'Days in storage', all: 'All', n: 'n', med: 'Median', ch: 'Change', chTip: 'Median of the last group minus the first',
         kpi: (n, med, mx) => n + ' samples · median ' + med + ' days · longest ' + mx + ' days', noDate: (n) => n + ' samples have no sampling date and are left out',
         rho: 'Correlation (Spearman ρ)', rhoTip: 'Rank correlation of days in storage and the value: −1…+1, near 0 means no link',
-        none: 'No data to work out storage time.', grp: 'By lithology'
+        none: 'No data to work out storage time.', grp: 'By lithology',
+        zAll: 'All depths', depth: 'Depth (FROM)', zU: (z) => z
       }
     }
   };
@@ -259,6 +283,15 @@
     let c = 0, vx = 0, vy = 0; for (let i = 0; i < n; i++) { c += (rx[i] - mx) * (ry[i] - mx); vx += (rx[i] - mx) ** 2; vy += (ry[i] - mx) ** 2; }
     return vx && vy ? c / Math.sqrt(vx * vy) : null;
   }
+  // Хадгалалтын нөлөөний статистик: өгсөн цэгүүдээр (гүнээр шүүсний дараа) дахин тооцно
+  function seStats(pts) {
+    const liths = [...new Set(pts.map((p) => p.l).filter(Boolean))].map((l) => [l, pts.filter((p) => p.l === l).length]).sort((a, b) => b[1] - a[1]).map((x) => x[0]);
+    const series = (ps) => BINS.map(([lo, hi]) => { const v = ps.filter((p) => p.d >= lo && p.d <= hi).map((p) => p.v); return { n: v.length, m: median(v) }; });
+    const ds = pts.map((p) => p.d).sort((a, b) => a - b);
+    return { pts, liths, all: series(pts), by: new Map(liths.map((l) => [l, series(pts.filter((p) => p.l === l))])),
+      rho: spearman(pts.map((p) => p.d), pts.map((p) => p.v)), rhoBy: new Map(liths.map((l) => { const q = pts.filter((p) => p.l === l); return [l, spearman(q.map((p) => p.d), q.map((p) => p.v))]; })),
+      dMed: ds.length ? ds[ds.length >> 1] : null, dMax: ds.length ? ds[ds.length - 1] : null };
+  }
   function storage(ctx) {
     const out = {};
     SE_TESTS.forEach(([k]) => {
@@ -267,21 +300,17 @@
         const vs = g.orig.map((r) => num(r.v)).filter((x) => x != null); if (!vs.length) return;
         const r0 = g.orig.find((r) => r.sd && r.td) || g.orig[0], d = dDiff(r0.sd, r0.td);
         if (d == null || d < 0) { noDate.add(g.base); return; }
-        pts.push({ d, v: mean(vs), l: lithKey((g.orig.find((x) => x.lith) || {}).lith) });
+        pts.push({ d, v: mean(vs), l: lithKey((g.orig.find((x) => x.lith) || {}).lith), z: depthKey(num(r0.fr)) });
       });
-      const liths = [...new Set(pts.map((p) => p.l).filter(Boolean))].map((l) => [l, pts.filter((p) => p.l === l).length]).sort((a, b) => b[1] - a[1]).map((x) => x[0]);
-      const series = (ps) => BINS.map(([lo, hi]) => { const v = ps.filter((p) => p.d >= lo && p.d <= hi).map((p) => p.v); return { n: v.length, m: median(v) }; });
-      const ds = pts.map((p) => p.d).sort((a, b) => a - b);
-      out[k] = { pts, noDate: noDate.size, liths, all: series(pts), by: new Map(liths.map((l) => [l, series(pts.filter((p) => p.l === l))])),
-        rho: spearman(pts.map((p) => p.d), pts.map((p) => p.v)), rhoBy: new Map(liths.map((l) => { const s = pts.filter((p) => p.l === l); return [l, spearman(s.map((p) => p.d), s.map((p) => p.v))]; })),
-        dMed: ds.length ? ds[ds.length >> 1] : null, dMax: ds.length ? ds[ds.length - 1] : null };
+      out[k] = Object.assign(seStats(pts), { allPts: pts, noDate: noDate.size });
     });
     return out;
   }
-  function chartSvg(S, k, unit, dec, T, lithsOn) {
+  function chartSvg(S, k, unit, dec, T, grp, minN) {
+    minN = minN || SE_MIN_N;
     const W = 560, H = 250, m = { l: 46, r: 14, t: 14, b: 40 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
-    const lines = [['ALL', S.all, '#12344a', 2.6, '4 3']].concat(lithsOn.map((l) => [l, S.by.get(l), SE_LC[l] || '#9aa4ad', 1.8, '']));
-    const vals = []; lines.forEach(([, s]) => s.forEach((p) => { if (p.n >= SE_MIN_N && p.m != null) vals.push(p.m); }));
+    const lines = [['ALL', S.all, '#12344a', 2.6, '4 3']].concat(grp.map((g) => [g.name, g.s, g.col, 1.8, '']));
+    const vals = []; lines.forEach(([, s]) => s.forEach((p) => { if (p.n >= minN && p.m != null) vals.push(p.m); }));
     if (!vals.length) return '<p class="hint2">' + esc(T.se.none) + '</p>';
     let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.12 || Math.abs(hi) * 0.1 || 1; lo = Math.max(0, lo - pad); hi += pad;
     const x = (i) => m.l + (i + 0.5) * pw / BINS.length, y = (v) => m.t + ph - (v - lo) / (hi - lo) * ph;
@@ -291,44 +320,68 @@
     g += '<text x="' + (m.l + pw / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="11" fill="#8a949c">' + esc(T.se.x) + '</text>';
     g += '<text x="12" y="' + (m.t + ph / 2) + '" text-anchor="middle" font-size="11" fill="#8a949c" transform="rotate(-90 12 ' + (m.t + ph / 2) + ')">' + esc(unit) + '</text>';
     lines.forEach(([name, s, col, w, dash]) => {
-      const p = s.map((q, i) => (q.n >= SE_MIN_N && q.m != null ? [x(i), y(q.m), q] : null));
-      let d = '', on = false; p.forEach((q) => { if (!q) { on = false; return; } d += (on ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); on = true; });
+      // Хоосон хугацааг алгасаж нэг үргэлжилсэн шугам болгоно; цөөн дээжтэй цэгийг бүдэг харуулна
+      const p = s.map((q, i) => (q.n >= minN && q.m != null ? [x(i), y(q.m), q] : null));
+      let d = ''; p.filter(Boolean).forEach((q, i) => { d += (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); });
       if (d) g += '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + w + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + ' stroke-linejoin="round"/>';
-      p.forEach((q) => { if (q) g += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (name === 'ALL' ? 3.6 : 3) + '" fill="#fff" stroke="' + col + '" stroke-width="1.8"><title>' + esc((name === 'ALL' ? T.se.all : name) + ' · ' + T.se.med + ' ' + q[2].m.toFixed(dec) + ' ' + unit + ' · n ' + q[2].n) + '</title></circle>'; });
+      p.forEach((q) => { if (q) g += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (name === 'ALL' ? 3.6 : 3) + '" fill="#fff" stroke="' + col + '" stroke-width="1.8"' + (q[2].n < SE_MIN_N ? ' opacity="0.45"' : '') + '><title>' + esc((name === 'ALL' ? T.se.all : name) + ' · ' + T.se.med + ' ' + q[2].m.toFixed(dec) + ' ' + unit + ' · n ' + q[2].n) + '</title></circle>'; });
     });
     return '<svg class="qx-se-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(T.se.t[k]) + '">' + g + '</svg>';
   }
   function renderStorage(T, ctx) {
     if (!ST.se || ST.seKey !== ST.key) { ST.se = storage(ctx); ST.seKey = ST.key; }
-    const SE = ST.se;
+    const SE = ST.se, zSel = ST.seZ || '';
     const fmtCh = (s, dec) => { const f = s.find((p) => p.n >= SE_MIN_N), l = s.slice().reverse().find((p) => p.n >= SE_MIN_N); if (!f || !l || f === l) return '–'; const d = l.m - f.m; return (d > 0 ? '+' : '') + d.toFixed(dec); };
     const rhoTxt = (r) => (r == null ? '–' : r.toFixed(2));
-    return SE_TESTS.map(([k, unit, dec]) => {
-      const S = SE[k]; if (!S || !S.pts.length) return '';
-      const on = S.liths.filter((l) => S.pts.filter((p) => p.l === l).length >= 30).slice(0, 6);
-      const legend = '<div class="qx-se-lg"><span><i style="border-top:3px dashed #12344a"></i>' + esc(T.se.all) + '</span>' + on.map((l) => '<span><i style="background:' + (SE_LC[l] || '#9aa4ad') + '"></i>' + esc(l) + '</span>').join('') + '</div>';
-      const head = '<tr><th>' + esc(T.lith) + '</th>' + BINS.map((b) => '<th class="num">' + esc(b[2]) + '</th>').join('') + '<th class="num" title="' + esc(T.se.chTip) + '">' + esc(T.se.ch) + '</th><th class="num qx-rho" title="' + esc(T.se.rhoTip) + '" data-rho>ρ</th></tr>';
-      const row = (name, s, rho, bold) => '<tr' + (bold ? ' class="qx-se-all"' : '') + '><td>' + (bold ? '<b>' + esc(T.se.all) + '</b>' : '<b>' + esc(name) + '</b> <span class="qx-mute">' + esc(ctx.lithName(name) || '') + '</span>') + '</td>'
-        + s.map((p) => '<td class="num' + (p.n < SE_MIN_N ? ' qx-mute' : '') + '">' + (p.n ? (p.m != null ? p.m.toFixed(dec) : '–') + '<small> · ' + p.n + '</small>' : '<span class="qx-mute">–</span>') + '</td>').join('')
-        + '<td class="num"><b>' + fmtCh(s, dec) + '</b></td><td class="num">' + rhoTxt(rho) + '</td></tr>';
-      const tbl = '<div class="tblwrap"><table class="tbl qx-se-t"><thead>' + head + '</thead><tbody>' + row('', S.all, S.rho, true) + S.liths.filter((l) => S.pts.filter((p) => p.l === l).length >= SE_MIN_N).map((l) => row(l, S.by.get(l), S.rhoBy.get(l))).join('') + '</tbody></table></div>';
-      return '<div class="card mt qx-se"><div class="qx-se-h"><h3>' + esc(T.se.t[k]) + '</h3><span class="qx-mute">' + esc(T.se.kpi(S.pts.length, S.dMed, S.dMax)) + (S.noDate ? ' · ' + esc(T.se.noDate(S.noDate)) : '') + ' · ' + esc(T.se.rho) + ': <b>' + rhoTxt(S.rho) + '</b></span></div>'
-        + '<div class="qx-se-g"><div>' + legend + chartSvg(S, k, unit, dec, T, on) + '</div><div>' + tbl + '</div></div></div>';
+    const has = (z) => SE_TESTS.some(([k]) => SE[k] && SE[k].allPts.some((p) => p.z === z));
+    const seg = '<div class="qx-segs qx-sebys"><span class="qx-mute qx-sel">' + esc(T.se.depth) + '</span>' + [['', T.se.zAll]].concat(DEPTHS.map((x) => [x[2], T.se.zU(x[2])])).map(([v, l]) => '<button type="button" class="qx-seg' + (zSel === v ? ' on' : '') + '" data-qsz="' + esc(v) + '"' + (v && !has(v) ? ' disabled' : '') + '>' + esc(l) + '</button>').join('') + '</div>';
+    return '<div class="qx-top">' + seg + '</div>' + SE_TESTS.map(([k, unit, dec]) => {
+      const S0 = SE[k]; if (!S0 || !S0.allPts.length) return '';
+      const S = Object.assign(seStats(zSel ? S0.allPts.filter((p) => p.z === zSel) : S0.allPts), { noDate: zSel ? 0 : S0.noDate });
+      const zTag = zSel ? ' · <b>' + esc(T.se.zU(zSel)) + '</b>' : '';
+      if (!S.pts.length) return '<div class="card mt qx-se"><div class="qx-se-h"><h3>' + esc(T.se.t[k]) + '</h3><span class="qx-mute">' + zTag + '</span></div><p class="hint2">' + esc(T.se.none) + '</p></div>';
+      const groups = S.liths.map((l) => ({ name: l, s: S.by.get(l), rho: S.rhoBy.get(l), col: SE_LC[l] || '#9aa4ad', n: S.pts.filter((p) => p.l === l).length, sub: ctx.lithName(l) || '' }));
+      const on = groups.filter((g) => g.n >= (zSel ? 10 : 30)).slice(0, 6);
+      const legend = '<div class="qx-se-lg"><span><i style="border-top:3px dashed #12344a"></i>' + esc(T.se.all) + '</span>' + on.map((g) => '<span><i style="background:' + g.col + '"></i>' + esc(g.name) + '</span>').join('') + '</div>';
+      const head = '<tr><th>' + esc(T.lith) + '</th>' + BINS.map((b) => '<th class="num">' + esc(b[2]) + '</th>').join('') + '<th class="num" title="' + esc(T.se.chTip) + '">' + esc(T.se.ch) + '</th><th class="num qx-rho" title="' + esc(T.se.rhoTip) + '">ρ</th></tr>';
+      const row = (g, bold) => '<tr' + (bold ? ' class="qx-se-all"' : '') + '><td>' + (bold ? '<b>' + esc(T.se.all) + '</b>' : '<b>' + esc(g.name) + '</b>' + (g.sub ? ' <span class="qx-mute">' + esc(g.sub) + '</span>' : '')) + '</td>'
+        + g.s.map((p) => '<td class="num' + (p.n < SE_MIN_N ? ' qx-mute' : '') + '">' + (p.n ? (p.m != null ? p.m.toFixed(dec) : '–') + '<small> · ' + p.n + '</small>' : '<span class="qx-mute">–</span>') + '</td>').join('')
+        + '<td class="num"><b>' + fmtCh(g.s, dec) + '</b></td><td class="num">' + rhoTxt(g.rho) + '</td></tr>';
+      const tbl = '<div class="tblwrap"><table class="tbl qx-se-t"><thead>' + head + '</thead><tbody>' + row({ s: S.all, rho: S.rho }, true) + groups.filter((g) => g.n >= SE_MIN_N).map((g) => row(g)).join('') + '</tbody></table></div>';
+      return '<div class="card mt qx-se"><div class="qx-se-h"><h3>' + esc(T.se.t[k]) + '</h3><span class="qx-mute">' + esc(T.se.kpi(S.pts.length, S.dMed, S.dMax)) + zTag + (S.noDate ? ' · ' + esc(T.se.noDate(S.noDate)) : '') + ' · ' + esc(T.se.rho) + ': <b>' + rhoTxt(S.rho) + '</b></span></div>'
+        + '<div class="qx-se-g"><div>' + legend + chartSvg(S, k, unit, dec, T, on, zSel ? 3 : SE_MIN_N) + '</div><div>' + tbl + '</div></div></div>';
     }).join('');
   }
 
-  const ST = { view: 'q', rule: '', st: '', fz: '', hole: '', q: '', per: 'after', lim: 200, res: null, key: '', se: null, seKey: '' };
+  function renderRec(T, ctx, R) {
+    const limRow = (k, L) => '<tr><td><b>' + esc(k) + '</b> <span class="qx-mute">' + esc(ctx.lithName(k) || '') + '</span></td><td class="num">' + (L[0] == null ? esc(T.noLim) : '< ' + L[0]) + '</td><td class="num">> ' + L[1] + '</td></tr>';
+    const limTbl = (M, u) => '<table class="tbl qx-lt"><thead><tr><th>' + esc(T.lith) + '</th><th class="num">' + esc(T.lo) + (u ? ', ' + u : '') + '</th><th class="num">' + esc(T.hi) + (u ? ', ' + u : '') + '</th></tr></thead><tbody>' + Object.keys(M).map((k) => limRow(k, M[k])).join('') + '</tbody></table>';
+    const sgTbl = R && R.sgBand && R.sgBand.size ? '<table class="tbl qx-lt"><thead><tr><th>' + esc(T.lith) + '</th><th class="num">' + esc(T.lo) + '</th><th class="num">' + esc(T.hi) + '</th></tr></thead><tbody>'
+      + [...R.sgBand.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([l, B]) => '<tr><td><b>' + esc(l) + '</b> <span class="qx-mute">' + esc(ctx.lithName(l) || '') + '</span></td><td class="num">' + B[0].toFixed(2) + '</td><td class="num">' + B[1].toFixed(2) + '</td></tr>').join('') + '</tbody></table>' : '';
+    const extra = [limTbl(UCS_LIM, 'MPa'), '', limTbl(MC_LIM, '%') + '<p class="qx-mute">' + esc(T.mcNote) + '</p>', '', sgTbl, '', '', ''];
+    const auto = [1, 1, 1, 1, 1, 0, 0, 1];
+    const card = (i) => '<div class="card qx-rc' + (auto[i] ? '' : ' man') + '"><div class="qx-rch"><span class="qx-rn">' + (i + 1 <= 7 ? i + 1 : '+') + '</span><h3>' + esc(T.rec.t[i]) + '</h3><span class="qx-rtag ' + (auto[i] ? 'a' : 'm') + '">' + esc(auto[i] ? T.rec.auto : T.rec.man) + '</span></div><p>' + esc(T.rec.d[i]) + '</p>' + extra[i] + '</div>';
+    return '<div class="qx-rech"><h2>' + esc(T.rec.h) + '</h2><p class="qx-mute">' + esc(T.rec.sub) + '</p></div>'
+      + '<div class="qx-recg"><div class="qx-recc">' + card(0) + card(1) + card(3) + '</div><div class="qx-recc">' + card(2) + card(4) + '</div><div class="qx-recc">' + card(7) + card(5) + card(6) + '</div></div>';
+  }
+
+  const ST = { view: 'r', seZ: '', rule: '', st: '', fz: '', hole: '', q: '', per: 'after', lim: 200, res: null, key: '', se: null, seKey: '' };
 
   function render(root, ctx) {
     const T = TX[ctx.lang === 'en' ? 'en' : 'mn'];
     const key = ctx.rows.length + '|' + ctx.stamp + '|' + ctx.inspN;
     if (!ST.res || ST.key !== key) { ST.res = compute(ctx); ST.key = key; }
-    const views = '<div class="qx-views" role="tablist">' + [['q', T.vq], ['s', T.vs], ['v', T.vv]].map(([v, l]) => '<button type="button" role="tab" data-qv="' + v + '" aria-selected="' + (ST.view === v) + '">' + esc(l) + '</button>').join('') + '</div>';
+    const views = '<div class="qx-views" role="tablist">' + [['r', T.vr], ['q', T.vq], ['s', T.vs], ['v', T.vv]].map(([v, l]) => '<button type="button" role="tab" data-qv="' + v + '" aria-selected="' + (ST.view === v) + '">' + esc(l) + '</button>').join('') + '</div>';
     if (ST.view === 'v' && window.SPEEDX) {
       root.innerHTML = views + '<div class="sx"></div>';
       if (!root.__qx) { root.__qx = true; wire(root); }
       root.__ctx = ctx; root.__list = []; root.__T = T;
       window.SPEEDX.render(root.querySelector('.sx'), ctx); return;
+    }
+    if (ST.view === 'r') {
+      root.innerHTML = views + renderRec(T, ctx, ST.res);
+      if (!root.__qx) { root.__qx = true; wire(root); }
+      root.__ctx = ctx; root.__list = []; root.__T = T; return;
     }
     if (ST.view === 's') {
       root.innerHTML = views + '<p class="qx-mute qx-se-sub">' + esc(T.se.sub) + '</p>' + renderStorage(T, ctx);
@@ -414,19 +467,9 @@
     if (R.skipped.mc) notes.push(T.skip(R.skipped.mc, T.r.mc.toLowerCase()));
     if (R.densMissing) notes.push(T.noDens);
 
-    const limRow = (k, L) => '<tr><td><b>' + esc(k) + '</b> <span class="qx-mute">' + esc(ctx.lithName(k) || '') + '</span></td><td class="num">' + (L[0] == null ? esc(T.noLim) : '< ' + L[0]) + '</td><td class="num">> ' + L[1] + '</td></tr>';
-    const limTbl = (M, u) => '<table class="tbl qx-lt"><thead><tr><th>' + esc(T.lith) + '</th><th class="num">' + esc(T.lo) + (u ? ', ' + u : '') + '</th><th class="num">' + esc(T.hi) + (u ? ', ' + u : '') + '</th></tr></thead><tbody>' + Object.keys(M).map((k) => limRow(k, M[k])).join('') + '</tbody></table>';
-    const sgRows = [...R.sgBand.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([l, B]) => '<tr><td><b>' + esc(l) + '</b></td><td class="num">' + B[0].toFixed(2) + '</td><td class="num">' + B[1].toFixed(2) + '</td></tr>').join('');
-    const lims = '<details class="card mt qx-lims"><summary><b>' + esc(T.lims) + '</b> <small>' + esc(T.limsSub) + '</small></summary><div class="qx-lg">'
-      + '<div><h3>' + esc(T.r.ucs) + '</h3>' + limTbl(UCS_LIM, 'MPa') + '</div>'
-      + '<div><h3>' + esc(T.r.mc) + '</h3>' + limTbl(MC_LIM, '%') + '<p>' + esc(T.mcNote) + '</p></div>'
-      + '<div><h3>' + esc(T.r.ratio) + '</h3><p>' + esc(T.ratioTxt) + '</p><h3>' + esc(T.r.dens) + '</h3><p>' + esc(T.densTxt) + '</p><h3>' + esc(T.r.sg) + '</h3><p>' + esc(T.sgTxt) + '</p>'
-      + (sgRows ? '<table class="tbl qx-lt"><thead><tr><th>' + esc(T.lith) + '</th><th class="num">' + esc(T.lo) + '</th><th class="num">' + esc(T.hi) + '</th></tr></thead><tbody>' + sgRows + '</tbody></table>' : '')
-      + '<p>' + esc(T.cmTxt) + '</p></div></div></details>';
-
     const act = document.activeElement, refocus = act && act.hasAttribute && act.hasAttribute('data-qq') && root.contains(act), pos = refocus ? act.selectionStart : 0;
     root.innerHTML = views + '<div class="qx-top">' + per + '<span class="qx-mute">' + esc(ST.per === 'after' ? T.perNote : T.perAll) + '</span></div><div class="qx-cards">' + cards + '</div>' + (notes.length ? '<p class="sinote qx-note">' + notes.map(esc).join(' · ') + '</p>' : '')
-      + fzCard + '<div class="card mt">' + tools + '<p class="qx-cnt">' + esc(T.rows(list.length, all.length)) + '</p>' + tbl + '</div>' + lims;
+      + fzCard + '<div class="card mt">' + tools + '<p class="qx-cnt">' + esc(T.rows(list.length, all.length)) + '</p>' + tbl + '</div>';
     if (refocus) { const i = root.querySelector('[data-qq]'); i.focus(); try { i.setSelectionRange(pos, pos); } catch (e) { /* */ } }
     if (!root.__qx) { root.__qx = true; wire(root); }
     root.__ctx = ctx; root.__list = list; root.__T = T;
@@ -437,6 +480,7 @@
     root.addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b || !root.contains(b)) return;
       if (b.hasAttribute('data-qv')) { ST.view = b.dataset.qv; re(); }
+      else if (b.hasAttribute('data-qsz')) { ST.seZ = b.dataset.qsz; re(); }
       else if (b.hasAttribute('data-qr')) { ST.rule = ST.rule === b.dataset.qr ? '' : b.dataset.qr; ST.lim = 200; re(); }
       else if (b.hasAttribute('data-qfz')) { ST.fz = ST.fz === b.dataset.qfz ? '' : b.dataset.qfz; ST.lim = 200; re(); }
       else if (b.hasAttribute('data-qp')) { ST.per = b.dataset.qp; ST.lim = 200; re(); }
