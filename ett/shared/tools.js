@@ -8,6 +8,9 @@ window.ETT_TOOLS = [
   { id: 'work-orders', section: 'pulse', path: 'work-orders/', status: 'ready', icon: 'order', legacy: 'Work orders',
     mn: { name: 'Захиалгын хуудас', short: 'Захиалгын хуудас', desc: 'Лабын шинжилгээний захиалга: өмнөх захиалгыг шалгуураар харьцуулах, дээжийн зурагтай лог, дүрмээр шинэ захиалга бэлдэх, Excel (лабын загвар).', tabs: ['Өмнөх захиалга', 'Захиалга бэлдэх', 'Дүрэм ба зарчим'] },
     en: { name: 'Work orders', short: 'Work orders', desc: 'Lab test orders: past orders against the criteria, sample log with photos, rule-based new order, Excel in the lab template.', tabs: ['Past orders', 'Prepare order', 'Rules & principles'] } },
+  { id: 'guides', section: 'pulse', path: 'guides/', status: 'ready', icon: 'guide', legacy: 'User guides',
+    mn: { name: 'Ашиглах заавар', short: 'Заавар', desc: 'Хэрэгсэл бүрийг хэрхэн ашиглах видео заавар: ангиллаар каталог, агуулгын цагаар үсрэх, хайлт.', tabs: ['Каталог', 'Видео заавар'] },
+    en: { name: 'User guides', short: 'Guides', desc: 'Video guides for every tool: a catalogue by category, jump by chapter, search.', tabs: ['Catalogue', 'Video guides'] } },
   { id: 'project', section: 'pulse', path: 'project/', status: 'ready', icon: 'proj', legacy: 'Project overview',
     mn: { name: 'Төслийн тойм', short: 'Төсөл', desc: 'Ажлын цар хүрээний товч, төлөвлөгөө ба гүйцэтгэл, төслийн хуваарь (Гант), гол үе шат, баг, баримт бичиг.', tabs: ['Ажлын цар хүрээ', 'Хуваарь', 'Баг, холбоо барих', 'Баримт бичиг'] },
     en: { name: 'Project overview', short: 'Project', desc: 'Scope of work summary, planned vs actual, project schedule (Gantt), milestones, team and documents.', tabs: ['Scope of work', 'Schedule', 'Team & contacts', 'Documents'] } },
@@ -62,6 +65,7 @@ window.ETT_TOOLS = [
    { tool, mn, en, q } — нэрийг өөрчлөх / хаягт ?q нэмэх, { soon: true, mn, en } — удахгүй (идэвхгүй).
    Нэг л идэвхтэй хэрэгсэлтэй бүлэг шууд холбоос болно. */
 window.ETT_NAV = [
+  { id: 'guides', color: '#9ad0ff', icon: 'guide', mn: { name: 'Ашиглах заавар', short: 'Заавар' }, en: { name: 'User guides', short: 'Guides' }, items: ['guides'] },
   { id: 'project', color: '#8fd16a', icon: 'sched', mn: { name: 'Төслийн тойм', short: 'Төсөл' }, en: { name: 'Project overview', short: 'Project' }, items: ['project'] },
   /* Дээжлэлтийн төлөвлөгөө — тусдаа хэрэгсэл (ett/sampling-plan/) */
   { id: 'plan', color: '#f2c230', icon: 'corecol', mn: { name: 'Дээжлэлтийн төлөвлөгөө', short: 'Дээжийн төлөвлөгөө' }, en: { name: 'Sampling plan', short: 'Sampling plan' },
@@ -106,6 +110,7 @@ window.ETT_SECTIONS = [
 window.ETT_LAB_ONLY_HOLES = ['WTSBH_26229', 'WTSBH_26238', 'WTSBH_26231'];
 
 window.ETT_NEWS = [
+  { date: '2026-12-10', tool: 'guides', mn: 'Шинэ хэсэг: «Ашиглах заавар» — хэрэгсэл бүрийн видео заавар ангиллаар, агуулгын цагаар үсэрч үзнэ', en: 'New: «User guides» — video guides for each tool by category, jump by chapter' },
   { date: '2026-12-07', tool: 'sampling-plan', mn: 'Шинэ хэрэгсэл: дээжлэлтийн төлөвлөгөө — цооногийн логоос бүс, ТҮ дээж, PLT-ийн тоог ерөнхий зааврын дагуу тооцож, лог, Excel, PDF гаргана; өмнөх төлөвлөгөөнүүдийг харьцуулна.', en: 'New tool: sampling plan — zones, lab samples and PLT tests from a hole log by the General Guideline, as a log, Excel and PDF; compare the existing plans.' },
   { date: '2026-12-09', tool: 'lab-progress', mn: 'Лаборатори: «Нэгдсэн хүснэгт» таб — Summary Sheet-ийн 10 туршилт нэг дор: литологиор статистик, гүнээр график, дээжийн нэгдсэн хүснэгт, дээжийн паспорт', en: 'Laboratory: new «Summary sheet» tab — all 10 tests from the Summary Sheet: stats by lithology, depth plots, a unified sample table and sample passports' },
   { date: '2026-12-07', tool: 'lab-progress', mn: 'Лаборатори: «Чанарын хяналт QC/QA» таб — QC Checker-ийн бүх шалгалтын алдаа нэг дор, нээлттэй/засагдсан, туршилт, цооногоор, «юу хийх» зөвлөмжтэй', en: 'Laboratory: new «Quality control QC/QA» tab — all QC Checker issues in one place, open/fixed, by test and hole, with what to do' },
