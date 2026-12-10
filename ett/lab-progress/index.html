@@ -241,6 +241,74 @@ body:not(.is-admin) .adm{display:none !important}
 #p-sum .smph,#p-rel .smph{display:flex;align-items:flex-end;gap:12px;margin:0 0 12px}
 #p-sum .smph h2,#p-rel .smph h2{margin:0;font:700 22px/1.2 var(--head,Montserrat,Inter,sans-serif);color:#0c2839}
 #p-sum .smph p,#p-rel .smph p{margin:3px 0 0;color:#5b6670;font-size:13px}
+#p-qcx .smph{display:flex;align-items:flex-end;gap:12px;margin:0 0 12px}#p-qcx .smph h2{margin:0;font:700 22px/1.2 var(--head,Montserrat,Inter,sans-serif);color:#0c2839}#p-qcx .smph p{margin:3px 0 0;color:#5b6670;font-size:13px}
+/* Табууд дэлгэцийн өргөнийг бүтэн дүүргэнэ (≥1000px): ≥1400px нэг мөр, 1000–1399px тэнцүү өргөнтэй хоёр мөр; нарийн дэлгэцэнд гүйлгэнэ */
+@media (min-width:1000px){body:not(.ett-grp) > nav.tabs{padding:0 10px;gap:0}
+body:not(.ett-grp) > nav.tabs > [role=tab]{flex:1 1 auto;text-align:center;padding:12px 5px 10px;font-size:13px}}
+@media (min-width:1700px){body:not(.ett-grp) > nav.tabs > [role=tab]{padding:12px 10px 10px;font-size:14px}}
+@media (min-width:1000px) and (max-width:1399px){body:not(.ett-grp) > nav.tabs > [role=tab]{flex:1 1 0;min-width:min-content;white-space:normal;line-height:1.2;padding:9px 4px 7px;font-size:12.5px;display:flex;align-items:center;justify-content:center}}
+.qx-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 12px}
+.qx-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.qx-card{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;font:inherit;color:inherit;cursor:pointer;border-top:3px solid var(--c);padding:12px 14px}
+.qx-card:hover{box-shadow:0 2px 10px rgba(12,40,57,.10)}.qx-card.on{outline:2px solid var(--c);outline-offset:-1px;background:#fbfcfd}
+.qx-t{font-weight:700;font-size:13.5px;color:#12324a}.qx-d{font-size:12px;color:#5b6670}
+.qx-v{font:600 30px/1.1 var(--font);margin-top:4px;color:#191919}.qx-v small{font-size:13px;font-weight:600;color:#5b6670;margin-left:2px}
+.qx-subs{display:flex;flex-direction:column;gap:1px;font-size:12px;margin-top:2px}.qx-s:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:1px;background:currentColor}
+.qx-s.o{color:#b54708}.qx-s.w{color:#a32d2d}.qx-s.g{color:#1e7a3c}.qx-n{font-size:11.5px;color:#8a949c;margin-top:4px;border-top:1px solid #eef1f4;padding-top:5px;width:100%}
+.qx-note{margin:8px 0 0}
+.qx-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.qx-fill{flex:1}
+.qx-tools select,.qx-tools input{height:32px;border:1px solid #d5dce2;border-radius:8px;padding:0 9px;font:inherit;font-size:13px;background:#fff}.qx-tools input{width:180px}
+.qx-segs{display:inline-flex;flex-wrap:wrap;border:1px solid #d5dce2;border-radius:8px;overflow:hidden}
+.qx-seg{border:0;background:#fff;padding:6px 11px;font:600 12.5px var(--font);color:#40505c;cursor:pointer;border-right:1px solid #e3e8ec}.qx-seg:last-child{border-right:0}
+.qx-seg b{font-weight:700;color:#8a949c;margin-left:3px}.qx-seg.on{background:#12344a;color:#fff}.qx-seg.on b{color:#cfe0ec}
+.qx-cnt{font-size:12px;color:#8a949c;margin:10px 0 4px}
+.qx-tbl{max-height:640px;overflow:auto}.qx-tbl th{position:sticky;top:0;background:#fff;z-index:1}
+.qx-sid{font-weight:600;white-space:nowrap}.qx-mute{color:#8a949c;font-size:12px}
+.qx-rd{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--c);margin-right:6px}
+.qx-bad{color:#a32d2d;font-weight:600}.qx-dups{white-space:nowrap}.qx-dups i{font-style:normal;color:#a3acb4;margin:0 4px}
+.qx-dv.g{color:#1e7a3c;font-weight:700}.qx-dv.w{color:#a32d2d;font-weight:700}
+.qx-chip{display:inline-block;font-size:11.5px;font-weight:600;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.qx-chip.open{background:#fff4e5;color:#8a4b00}.qx-chip.still{background:#fdecec;color:#a32d2d}.qx-chip.ok{background:#e8f2e8;color:#1e5e2c}
+.qx-more{margin-top:8px}.qx-empty{padding:18px 4px}
+.qx-lims summary{cursor:pointer;font-size:13.5px;color:#12324a}.qx-lims summary small{color:#8a949c;font-weight:400;margin-left:6px}
+.qx-lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:12px}.qx-lg h3{font-size:12.5px;margin:0 0 6px;color:#12324a}.qx-lg p{font-size:12.5px;color:#40505c;margin:0 0 10px}
+.qx-lt td,.qx-lt th{padding:4px 6px}
+.qx-views{display:flex;gap:4px;border-bottom:1px solid #dfe5ea;margin:0 0 14px}.qx-views button{border:0;border-bottom:2px solid transparent;background:none;padding:8px 12px 7px;margin-bottom:-1px;font:700 13.5px var(--font);color:#5b6670;cursor:pointer}.qx-views button[aria-selected="true"]{color:#12344a;border-bottom-color:#12344a}
+.qx-s.p{color:#6b4fa0}
+.qx-chip.short{background:#efe9f8;color:#5a3f8c}.qx-cmx{color:#6b4fa0;font-weight:700}.qx-late{color:#a32d2d;font-weight:700}
+.qx-se-sub{margin:0 0 4px}.qx-se-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}.qx-se-h h3{margin:0;font-size:15px;color:#12324a}
+.qx-se-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;margin-top:10px;align-items:start}.qx-se-svg{width:100%;height:auto;display:block}
+.qx-se-lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#40505c;margin:0 0 4px}.qx-se-lg i{display:inline-block;width:14px;height:3px;margin-right:5px;vertical-align:3px}
+.qx-se-t td,.qx-se-t th{padding:4px 6px}.qx-se-t th.qx-rho{text-transform:none;font-size:13px}.qx-se-t small{color:#8a949c;font-size:11px}.qx-se-t .qx-se-all td{background:#f3f6f9}
+@media (max-width:1100px){.qx-se-g{grid-template-columns:1fr}}
+.sx-cards .qx-card{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto 1fr;column-gap:22px;row-gap:2px;align-items:start;padding:12px 16px}
+.sx-cards .qx-t{grid-column:1;font-size:15px}.sx-cards .qx-d{grid-column:1;font-size:13px}
+.sx-cards .qx-v{grid-column:1;font-size:38px;margin-top:6px}.sx-cards .qx-v small{font-size:14px}
+.sx-cards .qx-subs{grid-column:2;grid-row:1 / span 3;align-self:center;font-size:14.5px;gap:5px;border-left:1px solid #eef1f4;padding-left:18px}
+.sx-cards .qx-s{display:grid;grid-template-columns:12px 34px auto;align-items:baseline;white-space:nowrap}.sx-cards .qx-s:before{width:9px;height:9px;margin:0}.sx-cards .qx-s b{text-align:right;padding-right:8px;font-weight:700}.sx-cards .qx-s.z{opacity:.45}
+@media (max-width:700px){.qx-cards.sx-cards{grid-template-columns:1fr}.sx-cards .qx-card{grid-template-columns:1fr;row-gap:4px}.sx-cards .qx-subs{grid-column:1;grid-row:auto;border-left:0;padding-left:0}.sx-cards .qx-d{display:block}}
+#p-qcx .qx-cards:not(.sx-cards){grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+#p-qcx .qx-cards:not(.sx-cards) .qx-card{display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:2px;align-items:center;padding:11px 12px}
+#p-qcx .qx-cards:not(.sx-cards) .qx-t,#p-qcx .qx-cards:not(.sx-cards) .qx-d,#p-qcx .qx-cards:not(.sx-cards) .qx-n{grid-column:1 / -1}
+#p-qcx .qx-cards:not(.sx-cards) .qx-t{font-size:14.5px}#p-qcx .qx-cards:not(.sx-cards) .qx-d{font-size:12.5px;min-height:2.5em}
+#p-qcx .qx-cards:not(.sx-cards) .qx-v{grid-column:1;display:flex;flex-direction:column;align-items:flex-start;font-size:36px;line-height:1;margin:4px 0 0}
+#p-qcx .qx-cards:not(.sx-cards) .qx-v small{font-size:12px;margin:4px 0 0;max-width:66px;line-height:1.2}
+#p-qcx .qx-cards:not(.sx-cards) .qx-subs{grid-column:2;font-size:13px;min-width:0;gap:3px;border-left:1px solid #eef1f4;padding-left:10px;margin-top:4px}
+#p-qcx .qx-s{display:grid;grid-template-columns:10px 28px auto;align-items:baseline;white-space:nowrap}#p-qcx .qx-s:before{margin:0}#p-qcx .qx-s b{text-align:right;padding-right:7px;font-weight:700}
+#p-qcx .qx-s.z{opacity:.45}#p-qcx .qx-s.l{color:#a32d2d}#p-qcx .qx-s.l:before{visibility:hidden}#p-qcx .qx-s.qx-none{display:block}
+#p-qcx .qx-cards:not(.sx-cards) .qx-n{margin-top:6px}
+@media (max-width:700px){#p-qcx .qx-cards:not(.sx-cards){grid-template-columns:1fr}}
+.qx-condc{min-width:190px}.qx-cond{display:block;font-size:12.5px;color:#40505c}.qx-fz{display:block;font-size:12px;font-weight:600;margin-top:2px}.qx-fz.y{color:#1e7a3c}.qx-fz.w{color:#b54708}.qx-phys{display:block;font-size:11.5px;font-weight:600;color:#a32d2d;white-space:nowrap}.qx-fz.n{color:#5a3f8c}.qx-fz.u{color:#8a949c}
+.qx-fzc{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px}.qx-fzc h3{margin:0 0 8px;font-size:14.5px;color:#12324a}.qx-fzc h3 small{font-weight:400;color:#8a949c;font-size:12px;margin-left:6px}
+.qx-fzgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.qx-fzg{border-left:3px solid #c9d2da;padding-left:10px}.qx-fzg.y{border-color:#1e7a3c}.qx-fzg.n{border-color:#6b4fa0}.qx-fzg.u{border-color:#a3acb4}
+.qx-fzh{font-size:13px;font-weight:700;color:#12324a;margin-bottom:4px}.qx-fzh b{font-size:24px;margin-right:6px}
+.qx-fzb{display:flex;gap:6px;align-items:baseline;width:100%;text-align:left;border:0;background:none;padding:2px 4px;margin-left:-4px;border-radius:6px;font:inherit;font-size:13px;color:#40505c;cursor:pointer}.qx-fzb b{min-width:26px;text-align:right;color:#12324a}.qx-fzb:hover{background:#f3f6f9}.qx-fzb.on{background:#12344a;color:#fff}.qx-fzb.on b{color:#fff}
+.qx-nt{border-left:1px solid #eef1f4;padding-left:18px}.qx-ntr{display:grid;grid-template-columns:minmax(120px,auto) 1fr 40px;gap:8px;align-items:center;font-size:13px;color:#40505c;margin:3px 0}.qx-ntr i{height:8px;border-radius:4px;background:linear-gradient(90deg,#5b7fa8 var(--w),#eef1f4 var(--w))}.qx-ntr b{text-align:right;color:#12324a}.qx-nt p{margin:6px 0 0}
+@media (max-width:1100px){.qx-fzc{grid-template-columns:1fr}.qx-nt{border-left:0;padding-left:0}}@media (max-width:700px){.qx-fzgs{grid-template-columns:1fr}}
+.sx-head p{margin:0 0 10px;color:#40505c;font-size:13px}.sx-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}.sx-row label{font-size:12.5px;color:#40505c;display:inline-flex;align-items:center;gap:6px}
+.sx-row input[type=number]{width:70px;height:32px;border:1px solid #d5dce2;border-radius:8px;padding:0 8px;font:inherit;font-size:13px}.sx-need{margin:8px 0 0}
+.sx-prog{margin:10px 0 0;font-weight:600;color:#12344a}.sx-err{margin:10px 0 0}.sx-done{margin:12px 0 8px}.sx-note{font-size:12px;color:#40505c;min-width:220px;white-space:normal}
+@media (max-width:700px){.qx-cards{grid-template-columns:1fr 1fr;gap:8px}.qx-card{padding:10px}.qx-d,.qx-n{display:none}.qx-subs{flex-direction:column;gap:1px}.qx-v{font-size:24px}.qx-tools input{width:100%}.qx-fill{display:none}}
 #p-rel .rlsub{display:flex;gap:4px;border-bottom:1px solid #dfe5ea;margin:0 0 14px}#p-rel .rlsub button{border:0;border-bottom:2px solid transparent;background:none;padding:8px 12px 7px;margin-bottom:-1px;font:700 13.5px var(--font);color:#5b6670;cursor:default}#p-rel .rlsub button[aria-selected="true"]{color:#12344a;border-bottom-color:#12344a}
 #p-sum .smftog{display:none}
 #p-sum .smfb{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:#fff;border:1px solid #e3e8ed;border-radius:14px;padding:10px 14px;margin-bottom:16px}
@@ -387,9 +455,10 @@ body.is-sum .layout{grid-template-columns:minmax(0,1fr)}
   <button role="tab" id="t-holes" aria-controls="p-holes" aria-selected="false" data-i18n="tab.holes">Цооногоор</button>
   <button role="tab" id="t-orders" aria-controls="p-orders" aria-selected="false" data-i18n="tab.orders">Захиалгын хуудас</button>
   <button role="tab" id="t-insp" aria-controls="p-insp" aria-selected="false" data-i18n="tab.insp">Дээжийн бүртгэл (ЭТТ хариу)</button>
-  <button role="tab" id="t-qa" aria-controls="p-qa" aria-selected="false" data-i18n="tab.qa">Чанарын хяналт QC/QA</button>
+  <button role="tab" id="t-qa" aria-controls="p-qa" aria-selected="false" data-i18n="tab.qa">Боловсруулалтын хяналт</button>
+  <button role="tab" id="t-qcx" aria-controls="p-qcx" aria-selected="false" data-i18n="tab.qcx">Чанарын хяналт QC/QA</button>
   <button role="tab" id="t-sum" aria-controls="p-sum" aria-selected="false" data-i18n="tab.sum">Нэгдсэн хүснэгт</button>
-  <button role="tab" id="t-rel" aria-controls="p-rel" aria-selected="false" data-i18n="tab.rel">Зөвлөмжийн хэрэгжилт</button>
+  <button role="tab" id="t-rel" aria-controls="p-rel" aria-selected="false" data-i18n="tab.rel">Статистик</button>
   <button role="tab" id="t-dq" class="adm" aria-controls="p-dq" aria-selected="false" data-i18n="tab.dq">Өгөгдлийн чанар</button>
   <button class="btn fbtn" type="button" id="filterToggle" aria-expanded="false" data-i18n="filters">Шүүлтүүр</button>
 </nav>
@@ -529,8 +598,13 @@ body.is-sum .layout{grid-template-columns:minmax(0,1fr)}
         <div id="smSheets"></div>
       </div>
     </section>
+    <section class="panel" id="p-qcx" role="tabpanel" aria-labelledby="t-qcx">
+      <div class="smph"><div><h2 data-i18n="tab.qcx">Чанарын хяналт QC/QA</h2><p data-i18n="qx.sub">Давтан турших (DUP) дээжүүд · 26.07.24-ний зөвлөмжийн дагуу</p></div></div>
+      <p class="hint2 smempty" id="qxMsg" hidden></p>
+      <div id="qxBody" hidden></div>
+    </section>
     <section class="panel" id="p-rel" role="tabpanel" aria-labelledby="t-rel">
-      <div class="smph"><div><h2 data-i18n="tab.rel">Зөвлөмжийн хэрэгжилт</h2><p data-i18n="rl.sub">Лабораторийн шинжилгээний үр дүн · бүс, давхарга, литологи, гүнээр</p></div></div>
+      <div class="smph"><div><h2 data-i18n="tab.rel">Статистик</h2><p data-i18n="rl.sub">Лабораторийн шинжилгээний үр дүн · бүс, давхарга, литологи, гүнээр</p></div></div>
       <div class="rlsub" role="tablist"><button type="button" role="tab" aria-selected="true" data-i18n="rl.sheet">Хураангуй хүснэгт</button></div>
       <p class="hint2 smempty" id="rlMsg" hidden></p>
       <div id="rlBody" hidden><div class="sx"><aside class="sx-side" id="rlSide"></aside><div id="rlTop"></div></div></div>
@@ -672,7 +746,9 @@ body.is-sum .layout{grid-template-columns:minmax(0,1fr)}
 <script src="../shared/ett.js?v=20261207f"></script>
 <script src="sumtab.js?v=20261209a"></script>
 <script src="sumx.js?v=20261209a"></script>
-<script src="app.js?v=20261209e"></script>
+<script src="qcx.js?v=20261210a"></script>
+<script src="speedx.js?v=20261210a"></script>
+<script src="app.js?v=20261210a"></script>
 <script src="tooltip.js?v=20261209g"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'lab-progress', base: '../' }); LP.boot();</script>
