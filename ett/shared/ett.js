@@ -36,6 +36,7 @@
       tools: 'Хэрэгслүүд', 'st.ready': 'Бэлэн', 'st.soon': 'Удахгүй', 'st.planned': 'Төлөвлөгөө',
       legacyNow: 'Одоогоор: хуучин dashboard ↗', legacyShort: 'Хуучин dashboard ↗', noTools: 'Хайлтад тохирох хэрэгсэл алга.',
       news: 'Сүүлийн шинэчлэлт', links: 'Шуурхай холбоос', lS123: 'Маягтууд ↗', lAgol: 'Өгөгдлийн портал ↗', lLegacy: 'Хуучин dashboard ↗', lSite: 'RegaPro сайт',
+      gBtn: 'Ашиглах заавар', gAll: 'Бүх заавар ↗', gClose: 'Хаах',
       signout: 'Гарах', navHome: 'ЭТТ', navHub: 'Төв', navAll: 'Бүгд', navLabel: 'ЭТТ хэрэгслүүд', navSoon: 'удахгүй', crumb: 'ЭТТ хэрэгслийн төв',
       errLib: 'Шаардлагатай сан ачаалагдсангүй. Интернэт холболтоо шалгаад дахин ачаална уу.', errSignin: 'Нэвтэрч чадсангүй: {0}',
       uM: 'м', uPcs: 'ш',
@@ -62,6 +63,7 @@
       tools: 'Tools', 'st.ready': 'Ready', 'st.soon': 'Soon', 'st.planned': 'Planned',
       legacyNow: 'For now: old dashboard ↗', legacyShort: 'Old dashboard ↗', noTools: 'No tools match your search.',
       news: 'Recent updates', links: 'Quick links', lS123: 'Forms ↗', lAgol: 'Data portal ↗', lLegacy: 'Old dashboard ↗', lSite: 'RegaPro website',
+      gBtn: 'User guide', gAll: 'All guides ↗', gClose: 'Close',
       signout: 'Sign out', navHome: 'ETT', navHub: 'Hub', navAll: 'All', navLabel: 'ETT tools', navSoon: 'soon', crumb: 'ETT tools hub',
       errLib: 'A required library did not load. Check the connection and reload.', errSignin: 'Sign-in failed: {0}',
       uM: 'm', uPcs: '',
@@ -307,6 +309,7 @@
     el.addEventListener('mouseout', (e) => { const b = e.target.closest('.ett-g'); if (b && FLY && FLY.btn === b && !(e.relatedTarget && (b.contains(e.relatedTarget) || FLY.el.contains(e.relatedTarget)))) { clearTimeout(FLY_T); FLY_T = setTimeout(closeFly, 220); } });
     el.addEventListener('scroll', () => closeFly(), { passive: true });
     renderNav();
+    guideInit();
     /* ?tab=түлхүүр — самбарын табтай хэрэгсэлд (бусад хэрэгсэл #түлхүүр-ээ өөрөө уншдаг) */
     const qt = (() => { try { return new URLSearchParams(location.search).get('tab'); } catch (e) { return null; } })();
     if (qt) window.addEventListener('load', () => setTimeout(() => {
@@ -314,7 +317,72 @@
       if (b && b.getAttribute('aria-selected') !== 'true') b.click();
     }, 0));
   }
-  function setLang(l) { LANG = l === 'en' ? 'en' : 'mn'; renderNav(); closePop(); fxUpd(); }
+  function setLang(l) { LANG = l === 'en' ? 'en' : 'mn'; renderNav(); closePop(); fxUpd(); if (GB) GB.upd(); }
+
+  /* ---------- «Ашиглах заавар» товч (2026-12-10) ----------
+     Хуудас нэвтэрсний дараа ETT_guides-ээс энэ хэрэгслийн заавруудыг уншина. Одоогийн табд (эсвэл бүх хэрэгсэлд)
+     заавар байвал толгойд «Ашиглах заавар» товч гарна; дарахад видео + зураган заавар цонхонд нээгдэнэ. */
+  const GUIDE_TBL = 'https://services6.arcgis.com/kXYSrbCkSfymtsXt/arcgis/rest/services/ETT_guides/FeatureServer/0';
+  let GB = null;
+  function guideInit() {
+    if (!NAV || !NAV.active || NAV.active === 'guides' || GB) return;
+    let n = 0;
+    const tick = () => {
+      if (GB || ++n > 90) return;
+      if (typeof window.require !== 'function') { setTimeout(tick, 2000); return; }
+      window.require(['esri/identity/IdentityManager', 'esri/request'], (idm, rq) => {
+        if (!idm.credentials || !idm.credentials.length) { setTimeout(tick, 2000); return; }
+        rq(GUIDE_TBL + '/query', { query: { f: 'json', where: "tool='" + NAV.active.replace(/'/g, "''") + "' AND (status IS NULL OR status <> 'hidden')", outFields: 'OBJECTID,link,title', returnGeometry: false } })
+          .then((r) => { const fs = ((r.data && r.data.features) || []).map((f) => f.attributes); if (fs.length && !GB) guideMount(fs); })
+          .catch(() => {});
+      }, () => {});
+    };
+    setTimeout(tick, 1200);
+  }
+  function guideMount(fs) {
+    const acts = document.querySelector('header.top .acts'); if (!acts) return;
+    if (!document.getElementById('ett-gb-css')) {
+      const st = document.createElement('style'); st.id = 'ett-gb-css';
+      st.textContent = '.ett-gbtn{border-color:#f2c230!important;color:#ffe08a!important}.ett-gbtn svg{width:16px;height:16px}.ett-gbtn[hidden]{display:none!important}' +
+        '@media (max-width:700px){.ett-gbtn span{display:none}}' +
+        '.ett-gdlg{width:min(1320px,96vw);height:92vh;max-height:92vh;border:0;border-radius:14px;padding:0;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.35)}' +
+        '.ett-gdlg::backdrop{background:rgba(12,40,57,.55)}.ett-gdlg[open]{display:flex;flex-direction:column}' +
+        '.ett-gdh{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#0c2839;color:#fff}.ett-gdh b{flex:1;font-size:15px}' +
+        '.ett-gdh a{color:#9ad0ff;font-size:13px;font-weight:600}.ett-gdh button{border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:8px;padding:4px 12px;font-size:14px}' +
+        '.ett-gdlg iframe{flex:1;width:100%;border:0;background:#f3f6f8}';
+      document.head.appendChild(st);
+    }
+    const tabOf = (x) => (/#([\w-]+)/.exec(x.link || '') || [0, ''])[1];
+    const curTab = () => { const b = document.querySelector('[role=tab][aria-selected="true"][id^="t-"]'); return b ? b.id.slice(2) : (location.hash || '').slice(1).split(/[&?]/)[0]; };
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'tbtn ett-gbtn';
+    btn.innerHTML = icon('guide') + '<span></span>';
+    acts.insertBefore(btn, acts.firstChild);
+    const upd = () => {
+      const tb = curTab(), hit = fs.find((x) => tabOf(x) && tabOf(x) === tb), gen = fs.find((x) => !tabOf(x));
+      btn.hidden = !(hit || gen); btn.dataset.tab = hit ? tb : '';
+      btn.querySelector('span').textContent = t('gBtn'); btn.title = (hit || gen || {}).title || t('gBtn');
+    };
+    btn.addEventListener('click', () => {
+      let d = document.getElementById('ettGuideDlg');
+      if (!d) {
+        d = document.createElement('dialog'); d.id = 'ettGuideDlg'; d.className = 'ett-gdlg';
+        d.innerHTML = '<div class="ett-gdh"><b></b><a target="_blank" rel="noopener"></a><button type="button"></button></div><iframe></iframe>';
+        document.body.appendChild(d);
+        d.querySelector('button').addEventListener('click', () => d.close());
+        d.addEventListener('close', () => { d.querySelector('iframe').src = 'about:blank'; });
+      }
+      d.querySelector('b').textContent = t('gBtn') + ' · ' + tx(tools().find((y) => y.id === NAV.active) || { mn: { name: '' } }).name;
+      const a = d.querySelector('a'); a.href = NAV.base + 'guides/'; a.textContent = t('gAll');
+      d.querySelector('button').textContent = '✕ ' + t('gClose');
+      const f = d.querySelector('iframe'); f.title = t('gBtn');
+      f.src = NAV.base + 'guides/?embed=1&tool=' + encodeURIComponent(NAV.active) + '&tab=' + encodeURIComponent(btn.dataset.tab || '');
+      d.showModal();
+    });
+    GB = { upd };
+    upd();
+    document.addEventListener('click', () => setTimeout(upd, 60), true);
+    window.addEventListener('hashchange', upd);
+  }
 
 
   /* ---------- Хэрэгсэл хооронд холбох ----------

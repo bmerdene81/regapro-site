@@ -9,7 +9,7 @@ window.ETT_TOOLS = [
     mn: { name: 'Захиалгын хуудас', short: 'Захиалгын хуудас', desc: 'Лабын шинжилгээний захиалга: өмнөх захиалгыг шалгуураар харьцуулах, дээжийн зурагтай лог, дүрмээр шинэ захиалга бэлдэх, Excel (лабын загвар).', tabs: ['Өмнөх захиалга', 'Захиалга бэлдэх', 'Дүрэм ба зарчим'] },
     en: { name: 'Work orders', short: 'Work orders', desc: 'Lab test orders: past orders against the criteria, sample log with photos, rule-based new order, Excel in the lab template.', tabs: ['Past orders', 'Prepare order', 'Rules & principles'] } },
   { id: 'guides', section: 'pulse', path: 'guides/', status: 'ready', icon: 'guide', legacy: 'User guides',
-    mn: { name: 'Ашиглах заавар', short: 'Заавар', desc: 'Хэрэгсэл бүрийг хэрхэн ашиглах видео заавар: ангиллаар каталог, агуулгын цагаар үсрэх, хайлт.', tabs: ['Каталог', 'Видео заавар'] },
+    mn: { name: 'Ашиглах заавар', short: 'Ашиглах заавар', desc: 'Хэрэгсэл бүрийг хэрхэн ашиглах видео заавар: ангиллаар каталог, агуулгын цагаар үсрэх, хайлт.', tabs: ['Каталог', 'Видео заавар'] },
     en: { name: 'User guides', short: 'Guides', desc: 'Video guides for every tool: a catalogue by category, jump by chapter, search.', tabs: ['Catalogue', 'Video guides'] } },
   { id: 'project', section: 'pulse', path: 'project/', status: 'ready', icon: 'proj', legacy: 'Project overview',
     mn: { name: 'Төслийн тойм', short: 'Төсөл', desc: 'Ажлын цар хүрээний товч, төлөвлөгөө ба гүйцэтгэл, төслийн хуваарь (Гант), гол үе шат, баг, баримт бичиг.', tabs: ['Ажлын цар хүрээ', 'Хуваарь', 'Баг, холбоо барих', 'Баримт бичиг'] },
@@ -65,7 +65,7 @@ window.ETT_TOOLS = [
    { tool, mn, en, q } — нэрийг өөрчлөх / хаягт ?q нэмэх, { soon: true, mn, en } — удахгүй (идэвхгүй).
    Нэг л идэвхтэй хэрэгсэлтэй бүлэг шууд холбоос болно. */
 window.ETT_NAV = [
-  { id: 'guides', color: '#9ad0ff', icon: 'guide', mn: { name: 'Ашиглах заавар', short: 'Заавар' }, en: { name: 'User guides', short: 'Guides' }, items: ['guides'] },
+  { id: 'guides', color: '#9ad0ff', icon: 'guide', mn: { name: 'Ашиглах заавар', short: 'Ашиглах заавар' }, en: { name: 'User guides', short: 'User guides' }, items: ['guides'] },
   { id: 'project', color: '#8fd16a', icon: 'sched', mn: { name: 'Төслийн тойм', short: 'Төсөл' }, en: { name: 'Project overview', short: 'Project' }, items: ['project'] },
   /* Дээжлэлтийн төлөвлөгөө — тусдаа хэрэгсэл (ett/sampling-plan/) */
   { id: 'plan', color: '#f2c230', icon: 'corecol', mn: { name: 'Дээжлэлтийн төлөвлөгөө', short: 'Дээжийн төлөвлөгөө' }, en: { name: 'Sampling plan', short: 'Sampling plan' },
