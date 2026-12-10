@@ -217,8 +217,9 @@
 
   Object.assign(I18N.mn, {
       "tab.sum": "Нэгдсэн хүснэгт",
-      "tab.rel": "Зөвлөмжийн хэрэгжилт",
+      "tab.rel": "Статистик",
       "rl.sub": "Лабораторийн шинжилгээний үр дүн · бүс, давхарга, литологи, гүнээр",
+      "qx.sub": "Давтан турших (DUP) дээжүүд · 26.07.24-ний зөвлөмжийн дагуу",
       "rl.sheet": "Хураангуй хүснэгт",
       "rl.wait": "Хураангуй хүснэгтийг ачаалж байна…",
       "sm.err": "Нэгдсэн хүснэгт ачаалагдсангүй: {0}",
@@ -357,8 +358,9 @@
   });
   Object.assign(I18N.en, {
       "tab.sum": "Summary sheet",
-      "tab.rel": "Recommendations",
+      "tab.rel": "Statistics",
       "rl.sub": "Laboratory test results · by zone, seam, lithology and depth",
+      "qx.sub": "Samples to re-test on a duplicate (DUP) · per the 26.07.24 recommendation",
       "rl.sheet": "Summary table",
       "rl.wait": "Loading the summary table…",
       "sm.err": "The summary sheet did not load: {0}",
@@ -496,7 +498,7 @@
       "sm.samplesWord": "samples"
   });
   Object.assign(I18N.mn, {
-    'tab.qa': 'Чанарын хяналт QC/QA', 'qa.err': 'QC/QA жагсаалт ачаалагдсангүй: {0}', 'qa.wait': 'QC/QA жагсаалтыг ачаалж байна…',
+    'tab.qa': 'Боловсруулалтын хяналт', 'tab.qcx': 'Чанарын хяналт QC/QA', 'qx.wait': 'Шинжилгээний үр дүнг ачаалж байна…', 'qa.err': 'QC/QA жагсаалт ачаалагдсангүй: {0}', 'qa.wait': 'QC/QA жагсаалтыг ачаалж байна…',
     'qa.src': 'Зөвхөн мэдээлэл: QC Checker-ийн тайлангуудаас (сарын QA-1, QC ажиллалт, бие даасан шалгалт) уншсан алдаа. Сонгосон хугацаанд туршсан огноогоор (огноогүй бол илэрсэн огноогоор) харуулна, сард нэг удаа шинэчлэгдэнэ', 'qa.built': 'файл {0}',
     'qa.k.total': 'Гаргасан алдаа', 'qa.k.totalSub': '{0}', 'qa.k.samples': 'Дээж', 'qa.k.samplesSub': '{0} цооногт', 'qa.per.all': 'бүх хугацаанд', 'qa.byMonth': 'Сараар', 'qa.monthSub': 'дарвал тэр сарыг сонгоно', 'qa.c.total': 'Нийт', 'qa.c.samples': 'Дээж', 'qa.c.dates': 'Огноо', 'qa.c.date': 'Огноо', 'qa.found': '(илэрсэн)',
     'qa.k.sevSub.N': 'үр дүнд нөлөөлөх', 'qa.k.sevSub.E': 'засах ёстой', 'qa.k.sevSub.W': 'шалгах',
@@ -514,7 +516,7 @@
     'qa.t.daily': 'Өдрийн тайлан', 'qa.t.other': 'Бусад'
   });
   Object.assign(I18N.en, {
-    'tab.qa': 'Quality control QC/QA', 'qa.err': 'QC/QA list did not load: {0}', 'qa.wait': 'Loading the QC/QA list…',
+    'tab.qa': 'Processing control', 'tab.qcx': 'Quality control QC/QA', 'qx.wait': 'Loading the test results…', 'qa.err': 'QC/QA list did not load: {0}', 'qa.wait': 'Loading the QC/QA list…',
     'qa.src': 'Information only: errors read from the QC Checker reports (monthly QA-1, QC runs, independent checks), shown by test date in the selected period (detection date when no test date), updated monthly', 'qa.built': 'file {0}',
     'qa.k.total': 'Errors made', 'qa.k.totalSub': '{0}', 'qa.k.samples': 'Samples', 'qa.k.samplesSub': 'in {0} holes', 'qa.per.all': 'all time', 'qa.byMonth': 'By month', 'qa.monthSub': 'click to select the month', 'qa.c.total': 'Total', 'qa.c.samples': 'Samples', 'qa.c.dates': 'Dates', 'qa.c.date': 'Date', 'qa.found': '(detected)',
     'qa.k.sevSub.N': 'affects results', 'qa.k.sevSub.E': 'must be fixed', 'qa.k.sevSub.W': 'to check',
@@ -784,7 +786,7 @@
   }
 
   /* ---------------- Табууд ---------------- */
-  const TABS = ['days', 'overview', 'holes', 'orders', 'insp', 'qa', 'sum', 'rel', 'dq'];
+  const TABS = ['days', 'overview', 'holes', 'orders', 'insp', 'qa', 'qcx', 'sum', 'rel', 'dq'];
   let ADMIN = false, WANT_DQ = false;
   function setAdmin(v) {
     ADMIN = !!v; document.body.classList.toggle('is-admin', ADMIN);
@@ -796,14 +798,14 @@
     if (!TABS.includes(name)) name = 'days';
     if (name === 'dq' && !ADMIN) { WANT_DQ = true; name = 'days'; noHash = true; } else WANT_DQ = false;
     TAB = name;
-    document.body.classList.toggle('is-sum', name === 'sum' || name === 'rel');
+    document.body.classList.toggle('is-sum', name === 'sum' || name === 'rel' || name === 'qcx');
     document.querySelectorAll('.tabs [role=tab]').forEach((b) => b.setAttribute('aria-selected', String(b.id === 't-' + name)));
     document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('on', p.id === 'p-' + name));
     if (!noHash) history.replaceState(null, '', '#' + name);
     tipHide(); renderTab();
   }
   function renderTab() {
-    if (!ROWS.length && !PLAN.size && TAB !== 'sum' && TAB !== 'rel') return;
+    if (!ROWS.length && !PLAN.size && TAB !== 'sum' && TAB !== 'rel' && TAB !== 'qcx') return;
     if (TAB === 'overview') renderOverview();
     else if (TAB === 'holes') renderHoles();
     else if (TAB === 'days') renderDays();
@@ -812,6 +814,7 @@
     else if (TAB === 'qa') renderQA();
     else if (TAB === 'sum') renderSum();
     else if (TAB === 'rel') renderRel();
+    else if (TAB === 'qcx') renderQcx();
     else if (TAB === 'dq') renderDQ();
   }
   function openHole(id) { SELH = id; if (F.exHole.has(id)) { F.exHole.delete(id); renderFilters(); compute(); } setTab('holes'); }
@@ -2058,8 +2061,8 @@
       SM.st = 'ok';
     } catch (e) { SM.st = 'err'; SM.err = (e && e.message) || String(e); }
     if (window.SUMTAB) { window.SUMTAB.state.cache = {}; window.SUMTAB.state.stat = {}; }
-    RL.st = 'idle';
-    if (TAB === 'sum') renderSum(); else if (TAB === 'rel') renderRel();
+    RL.st = 'idle'; QX.st = 'idle';
+    if (TAB === 'sum') renderSum(); else if (TAB === 'rel') renderRel(); else if (TAB === 'qcx') renderQcx();
   }
   async function sumLoadData(k) {   // тухайн туршилтын бүх багана
     if (SM.dataSt[k] === 'ok' || SM.dataSt[k] === 'load') return;
@@ -2671,6 +2674,33 @@
     window.SUMX.render($('rlSide'), $('rlTop'), RL.ctx);
   }
 
+  /* ---------------- «Чанарын хяналт QC/QA» (qcx.js) — 26.07.24-ний зөвлөмжийн дагуу DUP шаардлагатай дээжүүд ----------------
+     Нэгдсэн хүснэгтийн мөрүүд (SM.rows) + нягтын эх багана (DEN_MO, SM.data) — нэмэлт эх сурвалжгүй. */
+  const QX = { st: 'idle', err: '', stamp: 0, siN: -1, ins: new Map() };
+  async function qcxLoad() {
+    QX.st = 'load';
+    try { if (SM.rows.some((r) => r.k === 'dens')) await sumSheetRows('dens'); if (SM.rows.some((r) => r.k === 'sg')) await sumSheetRows('sg'); QX.stamp = Date.now(); QX.st = 'ok'; } catch (e) { QX.st = 'err'; QX.err = (e && e.message) || String(e); }
+    if (TAB === 'qcx') renderQcx();
+  }
+  function renderQcx() {
+    if (SM.st === 'idle') loadSum();
+    const msg = $('qxMsg'), body = $('qxBody');
+    if (SM.st === 'ok' && QX.st === 'idle' && window.QCX) qcxLoad();
+    if (SM.st !== 'ok' || QX.st !== 'ok') {
+      msg.hidden = false; msg.textContent = SM.st === 'err' ? t('sm.err', SM.err) : QX.st === 'err' ? t('sm.err', QX.err) : t('qx.wait'); body.hidden = true; return;
+    }
+    msg.hidden = true; body.hidden = false;
+    if (QX.siN !== SI.length) {   // Дээжийн бүртгэл: Duplicate CM (DUP хийх дээжийн урт, см эсвэл «Yes»)
+      QX.siN = SI.length; QX.ins = new Map();
+      SI.forEach((x) => {   // нэг дээжид олон бүртгэл байж болно — тэмдэглэл, Duplicate CM-ийг нийлүүлнэ
+        const k = x.sid.toUpperCase(), o = QX.ins.get(k) || { note: '', dup: '' }, j = (p, v) => (v && p.indexOf(v) < 0 ? (p ? p + ' | ' : '') + v : p);
+        QX.ins.set(k, { note: j(o.note, String(x.note || '').trim()), dup: j(o.dup, String(x.dup || '').trim()), no: o.no || x.no });
+      });
+    }
+    window.QCX.render(body, { rows: SM.rows, dataOf: (oid) => SM.data[oid], stamp: QX.stamp, inspN: QX.siN, inspOf: (sid) => QX.ins.get(String(sid || '').toUpperCase()), inspAll: () => QX.ins, today: ubDate(Date.now()),
+      get lang() { return LANG; }, lithName, labOnly: (h) => LAB_ONLY.has(String(h || '').toUpperCase()), holeRank, onSample: (sid) => sumOpen(sid), loadLib, saveBlob });
+  }
+
   /* ---------------- 5. Өгөгдлийн чанар ---------------- */
   let DQ_CACHE = null;
   function runChecks() {
@@ -2915,6 +2945,7 @@
       $('loading').style.display = 'none'; $('signin').style.display = 'none';
       SM.rows = (fx.rows || []).map((r) => Object.assign({}, r, { hole: normSumHole(r.hole) }));
       SM.at = fx.at || Date.now(); SM.st = 'ok';
+      if (fx.si) ingestSI(fx.si);
       setTab('sum', true); renderSum();
       return;
     }
