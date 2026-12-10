@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ашиглах заавар · RegaPro</title>
+<link rel="icon" href="../../images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/ett.css?v=20261207d">
+<link rel="stylesheet" href="../shared/tool.css?v=20261128b">
+<style>
+.gl{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;padding:16px 20px 28px;max-width:1720px;margin:0 auto}
+@media (max-width:900px){.gl{grid-template-columns:1fr}}
+/* каталог */
+.cat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:10px;position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto}
+@media (max-width:900px){.cat{position:static;max-height:none;display:flex;gap:6px;overflow-x:auto;padding:8px;scrollbar-width:thin}.cat h2,.cat .sub,.cat button.empty{display:none}.cat button{width:auto;flex:none;white-space:nowrap;border:1px solid var(--line)}}
+.cat h2{font:600 12px/1.2 var(--font);text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2);margin:6px 8px 8px}
+.cat button{display:flex;align-items:center;gap:9px;width:100%;border:0;background:none;padding:7px 8px;border-radius:8px;text-align:left;color:var(--ink);font-weight:600;font-size:13.5px}
+.cat button:hover{background:#f3f6f8}
+.cat button[aria-current="true"]{background:#e8f0f6;color:var(--navy-800)}
+.cat button .ic{width:26px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;flex:none;color:#0c2839}
+.cat button .ic svg{width:16px;height:16px}
+.cat button .nm{flex:1;min-width:0}
+.cat button .n{font-size:11.5px;font-weight:600;color:var(--ink-3);background:#f1f4f7;border-radius:999px;padding:1px 7px}
+.cat button.empty{color:var(--ink-3);font-weight:500}.cat button.empty .ic{opacity:.45}
+.cat .sub{margin:0 0 4px 35px;border-left:2px solid #e3e8ed;padding-left:6px}
+.cat .sub button{font-weight:500;font-size:13px;padding:5px 8px}
+/* толгой мөр */
+.ghd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.ghd h2{margin:0;font:700 18px/1.3 var(--font-head);color:var(--navy-800)}
+.ghd .meta{color:var(--ink-2);font-size:13px}
+.ghd .fill{flex:1}
+.ghd input[type=search]{min-width:240px;padding:8px 10px;border:1px solid #cfd8e0;border-radius:8px;background:#fff}
+/* тоглуулагч */
+.player{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px;margin-bottom:18px}
+@media (max-width:1200px){.player{grid-template-columns:1fr}}
+.pv{background:#0b1d2a;border-radius:14px;overflow:hidden;aspect-ratio:16/9;position:relative;display:flex;align-items:center;justify-content:center;color:#cfe0ec}
+.pv video{width:100%;height:100%;display:block;background:#000}
+.pv .ld{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:14px}
+.pv .ld .bar{width:220px;height:6px;border-radius:3px;background:#24435a;overflow:hidden}.pv .ld .bar i{display:block;height:100%;width:0;background:#57A93A;transition:width .2s}
+.pinfo{margin-top:12px}
+.pinfo h3{margin:0 0 6px;font:700 19px/1.3 var(--font-head);color:var(--navy-800)}
+.pinfo .chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;background:#eef3f7;color:#1b4560}
+.chip.dot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,#1b4560)}
+.pinfo .desc{white-space:pre-line;color:#2c3a45;line-height:1.55;margin:4px 0 0}
+.pinfo a.go{font-weight:600}
+.side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.side .card{padding:12px}
+.chap{list-style:none;margin:0;padding:0}
+.chap button{display:flex;gap:10px;width:100%;border:0;background:none;padding:6px 6px;border-radius:7px;text-align:left;font-size:13px;color:var(--ink)}
+.chap button:hover{background:#f3f6f8}.chap button.on{background:#e8f0f6;font-weight:600}
+.chap time{font-variant-numeric:tabular-nums;color:#1b64be;font-weight:600;min-width:38px}
+.pl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.pl button{display:flex;gap:8px;width:100%;border:0;background:none;padding:5px;border-radius:8px;text-align:left;align-items:center}
+.pl button:hover{background:#f3f6f8}.pl button[aria-current="true"]{background:#e8f0f6}
+.pl .th{width:96px;aspect-ratio:16/9;border-radius:6px;flex:none;overflow:hidden;position:relative}
+.pl .t{font-size:12.5px;font-weight:600;line-height:1.3;color:var(--ink)}
+.pl .d{font-size:11.5px;color:var(--ink-3)}
+/* картууд */
+.sec{margin:6px 0 18px}
+.sec h3{display:flex;align-items:center;gap:8px;font:600 14px/1.3 var(--font);color:var(--navy-800);margin:0 0 10px}
+.sec h3 .dot{width:10px;height:10px;border-radius:50%}
+.grid-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.gc{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;position:relative;transition:box-shadow .15s,transform .15s}
+.gc:hover{box-shadow:0 6px 18px rgba(12,40,57,.12);transform:translateY(-1px)}
+.gc>button.open{border:0;background:none;padding:0;text-align:left;display:flex;flex-direction:column;flex:1}
+.gc .th{aspect-ratio:16/9;position:relative;overflow:hidden}
+.th .pst{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.95)}
+.th .pst svg{width:44px;height:44px;opacity:.85}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.th .play{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(12,40,57,.72);display:flex;align-items:center;justify-content:center;opacity:.92}
+.th .play::after{content:"";border-left:15px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.pl .th .play{width:26px;height:26px;margin:-13px 0 0 -13px}.pl .th .play::after{border-left-width:9px;border-top-width:6px;border-bottom-width:6px;margin-left:2px}
+.th .dur{position:absolute;right:7px;bottom:7px;background:rgba(0,0,0,.72);color:#fff;font-size:11.5px;font-weight:600;border-radius:5px;padding:1px 6px;font-variant-numeric:tabular-nums}
+.th .no{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.92);color:#0c2839;font-size:11.5px;font-weight:700;border-radius:5px;padding:1px 6px}
+.gc .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:5px}
+.gc .bd b{font-size:14px;line-height:1.35;color:var(--navy-800)}
+.gc .bd .s{font-size:12px;color:var(--ink-2)}
+.gc .bd p{margin:0;font-size:12.5px;color:#3b4650;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gc .adm-acts{position:absolute;right:6px;top:6px;display:none;gap:4px}
+body.is-admin .gc .adm-acts{display:flex}
+.gc .adm-acts button{border:0;border-radius:6px;background:rgba(255,255,255,.95);padding:3px 7px;font-size:12px;font-weight:600;color:#0c2839}
+.gc.hid{opacity:.55}
+.empty-c{background:#fff;border:1px dashed #cfd8e0;border-radius:12px;padding:22px;text-align:center;color:var(--ink-2)}
+.adm{display:none!important}body.is-admin .adm{display:inline-flex!important}
+/* маягт */
+#gDlg{border:0;border-radius:14px;padding:0;width:min(720px,96vw);max-height:92vh;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#gDlg::backdrop{background:rgba(12,40,57,.45)}
+#gDlg form{display:flex;flex-direction:column;max-height:92vh}
+#gDlg .fh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+#gDlg .fh h2{margin:0;font-size:17px}
+#gDlg .fh button{border:0;background:none;font-size:24px;line-height:1;color:var(--ink-2)}
+#gDlg .fb{padding:14px 18px;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+#gDlg .fb .w{grid-column:1/-1}
+#gDlg label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+#gDlg input,#gDlg select,#gDlg textarea{font:inherit;font-size:13.5px;font-weight:400;color:var(--ink);padding:7px 9px;border:1px solid #cfd8e0;border-radius:8px;background:#fff;color-scheme:light}
+#gDlg textarea{min-height:70px;resize:vertical}
+#gDlg .hint{font-weight:400;color:var(--ink-3);font-size:11.5px}
+#gDlg .ff{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;border-top:1px solid var(--line)}
+#gDlg .ff .msg{font-size:12.5px;color:var(--ink-2)}#gDlg .ff .msg.err{color:#b3261e}
+#gDlg .ff .r{display:flex;gap:8px}
+#gDlg .btn.danger{color:#b3261e;border-color:#f3c2bd}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../" aria-label="ЭТТ хэрэгслийн төв · RegaPro"><img class="logo-w" src="../../images/logo-horizontal-white.png" alt="RegaPro" width="150" height="30"><img class="logo-d" src="../../images/logo-horizontal.png" alt="RegaPro" width="150" height="30"></a>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="ttl">
+    <h1><a class="ett-crumb" href="../" data-i18n="crumb">ЭТТ Геотехникийн судалгаа</a><span class="ett-crumb-sep" aria-hidden="true">›</span><span data-i18n="title">Ашиглах заавар</span></h1>
+    <div class="sub" id="asof" data-i18n="sub">Хэрэгсэл бүрийг хэрхэн ашиглах видео заавар</div>
+  </div>
+  <div class="acts">
+    <button class="tbtn adm" id="addBtn" type="button"><span aria-hidden="true">＋</span> <span data-i18n="add">Заавар нэмэх</span></button>
+    <div class="lang" role="group" aria-label="Хэл / Language">
+      <button type="button" data-lang="mn" aria-pressed="true">MN</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="tbtn" id="userBtn" type="button" hidden></button>
+  </div>
+</header>
+<div id="errbox" role="alert"></div>
+<div id="loading"><span class="spin" aria-hidden="true"></span> <span data-i18n="loading">Заавруудыг ачаалж байна…</span></div>
+<div class="gl" id="gl" hidden>
+  <aside class="cat" id="cat" aria-label="Каталог"></aside>
+  <main id="main">
+    <section class="player" id="player" hidden aria-label="Тоглуулагч">
+      <div>
+        <div class="pv" id="pv"></div>
+        <div class="pinfo" id="pinfo"></div>
+      </div>
+      <div class="side">
+        <div class="card" id="chapCard" hidden><div class="hd"><h2 data-i18n="chapters">Агуулга</h2></div><ol class="chap" id="chap"></ol></div>
+        <div class="card" id="plCard" hidden><div class="hd"><h2 id="plH"></h2></div><ul class="pl" id="pl"></ul></div>
+      </div>
+    </section>
+    <div class="ghd">
+      <h2 id="lstH"></h2><span class="meta" id="lstMeta"></span><span class="fill"></span>
+      <input type="search" id="q" data-i18n-ph="search" placeholder="Заавар хайх" aria-label="Заавар хайх">
+    </div>
+    <div id="list"></div>
+  </main>
+</div>
+
+<dialog id="gDlg" aria-labelledby="gDlgH">
+  <form method="dialog" id="gForm">
+    <div class="fh"><h2 id="gDlgH"></h2><button type="button" id="gClose" aria-label="Хаах">×</button></div>
+    <div class="fb">
+      <label><span data-i18n="f.cat">Ангилал</span><select id="fCat" required></select></label>
+      <label><span data-i18n="f.tool">Хэрэгсэл</span><select id="fTool"></select></label>
+      <label><span data-i18n="f.sub">Хэсэг / таб</span><input id="fSub" maxlength="100" placeholder="Өдөр тутмын бүртгэл"></label>
+      <label><span data-i18n="f.link">Холбоос (хэрэгслийн хаяг)</span><input id="fLink" maxlength="200" placeholder="lab-progress/#days"></label>
+      <label class="w"><span data-i18n="f.title">Гарчиг</span><input id="fTitle" maxlength="200" required></label>
+      <label class="w"><span data-i18n="f.titleEn">Гарчиг (англи, заавал биш)</span><input id="fTitleEn" maxlength="200"></label>
+      <label class="w"><span data-i18n="f.desc">Тайлбар</span><textarea id="fDesc" maxlength="2000"></textarea></label>
+      <label class="w"><span data-i18n="f.chap">Агуулга (мөр бүр: 0:22 Гарчиг)</span><textarea id="fChap" maxlength="4000" placeholder="0:03 Оршил&#10;0:22 Шүүлтүүр"></textarea></label>
+      <label><span data-i18n="f.ord">Дараалал</span><input id="fOrd" type="number" min="0" step="1" value="10"></label>
+      <label><span data-i18n="f.status">Төлөв</span><select id="fStatus"><option value="ready" data-i18n="st.ready">Харагдана</option><option value="hidden" data-i18n="st.hidden">Нуусан (зөвхөн админ)</option></select></label>
+      <label class="w"><span data-i18n="f.video">Видео файл (MP4)</span><input id="fVideo" type="file" accept="video/mp4,video/webm,video/*"><span class="hint" id="fVideoHint"></span></label>
+    </div>
+    <div class="ff"><span class="msg" id="fMsg" role="status" aria-live="polite"></span>
+      <div class="r"><button type="button" class="btn danger" id="fDel" hidden data-i18n="del">Устгах</button><button type="button" class="btn" id="fCancel" data-i18n="cancel">Болих</button><button type="submit" class="btn primary" id="fSave" data-i18n="save">Хадгалах</button></div></div>
+  </form>
+</dialog>
+
+<div id="signin" role="dialog" aria-modal="true" aria-labelledby="signinH">
+  <div class="box">
+    <img src="../../images/logo-horizontal.png" alt="RegaPro">
+    <h2 id="signinH" data-i18n="signin">Нэвтрэх шаардлагатай</h2>
+    <button class="btn primary" id="signinBtn" type="button" data-i18n="signinBtn">Нэвтрэх</button>
+  </div>
+</div>
+
+<script src="../shared/tools.js?v=20261210a"></script>
+<script src="../shared/ett.js?v=20261210a"></script>
+<script src="app.js?v=20261210a"></script>
+<script src="https://js.arcgis.com/4.32/"></script>
+<script>if (window.ETT) ETT.mountNav({ active: 'guides', base: '../' }); GUIDES.boot();</script>
+</body>
+</html>
