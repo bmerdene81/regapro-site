@@ -27,10 +27,14 @@
       k: { n: 'файл', ok: 'хэвийн', sp: 'хурд зөрсөн', du: 'хугацаа зөрсөн', er: 'өгөгдлийн алдаа' },
       st: { OK: 'Хэвийн', WARN: 'Анхааруулга', ERR: 'Өгөгдлийн алдаа' }, all: 'Бүгд', issues: 'Зөвхөн асуудалтай',
       allTypes: 'Бүх туршилт', allHoles: 'Бүх цооног', search: 'Дээжээр хайх', rows: (n, m) => (n === m ? m + ' мөр' : n + ' / ' + m + ' мөр'), more: (n) => 'Цааш ' + n + ' мөр',
-      h: { sid: 'Дээж', hole: 'Цооног', ty: 'Туршилт', lith: 'Литологи', file: 'Файл', sp: 'Дундаж хурд, MPa/s', lim: 'Зөвшөөрөх хурд', du: 'Хугацаа, s', pk: 'Оргил, s', n: 'Интервал', st: 'Төлөв', note: 'Тайлбар' },
+      auto: 'Лабораторийн машины raw файлаас (Time–Load) өдөр бүр автоматаар тооцоолно — шинэ файл нэмэгдэхэд дараагийн шинэчлэлтэд орно. «Хураангуй» баганууд: Data entry-ийн TIME_S, MAX_STR-аар бодсон нийт хугацаа, дундаж хурд.',
+      manual: 'Хавтаснаас гараар шалгах', backAuto: '← Өдөр бүрийн үр дүн рүү буцах',
+      h: { sumT: 'Хураангуй хугацаа, s', sumR: 'Хураангуй хурд, MPa/s', sid: 'Дээж', hole: 'Цооног', ty: 'Туршилт', lith: 'Литологи', file: 'Файл', sp: 'Дундаж хурд, MPa/s', lim: 'Зөвшөөрөх хурд', du: 'Хугацаа, s', pk: 'Оргил, s', n: 'Интервал', st: 'Төлөв', note: 'Тайлбар' },
       n: { area: 'AREA олдсонгүй (Data entry-д энэ дээж алга эсвэл 0).', rows: 'Хоёроос цөөн хүчинтэй мөр.', peak: (ex) => ex + ' s-ээс хойш мөр алга.', none: 'Хүчинтэй ачааллын интервал алга.',
         sp: (v, a, b) => 'Хурд ' + v + ' MPa/s нь ' + a + '–' + b + ' хязгаараас гадуур.', du: (v, a, b) => 'Хугацаа ' + v + ' s нь ' + a + '–' + b + ' s хязгаараас гадуур.', mono: 'Time багана өсөхгүй дараалалтай.', neg: (n) => n + ' сөрөг/0 интервал дундажид орсон.', ok: 'Хязгаарт багтсан.', read: 'Файл уншиж чадсангүй: ' },
-      empty: 'Хавтас сонгоод шалгана уу. Үр дүн энэ хуудсыг хаах хүртэл хадгалагдана.', none: 'Энэ шүүлтүүрээр мөр алга.', excel: 'Excel', file: 'speed_check'
+      saved: 'сүүлд шалгасан үр дүн (энэ хөтөчид хадгалсан)',
+      hs: 'Цооногоор', hsSub: 'файлын тоо · хэвийн · хурд зөрсөн · хугацаа зөрсөн · алдаа · медиан хурд (MPa/s); цооног дээр дарвал шүүнэ', hc: { n: 'Файл', ok: 'Хэвийн', sp: 'Хурд', du: 'Хугацаа', er: 'Алдаа', md: 'Медиан' },
+      empty: 'Хавтас сонгоод шалгана уу. Сүүлийн үр дүн энэ хөтөчид хадгалагдаж, дараа нээхэд шууд харагдана.', none: 'Энэ шүүлтүүрээр мөр алга.', excel: 'Excel', file: 'speed_check'
     },
     en: {
       intro: 'Checks the loading rate and test duration of UTS, UCS and TAT tests from the lab machine Time–Load files. Pick the OneDrive «TY Data» folder — files are not sent over the internet; everything is calculated in this browser.',
@@ -44,10 +48,14 @@
       k: { n: 'files', ok: 'OK', sp: 'rate off', du: 'duration off', er: 'data errors' },
       st: { OK: 'OK', WARN: 'Warning', ERR: 'Data error' }, all: 'All', issues: 'Issues only',
       allTypes: 'All tests', allHoles: 'All holes', search: 'Search sample', rows: (n, m) => (n === m ? m + ' rows' : n + ' / ' + m + ' rows'), more: (n) => 'Show ' + n + ' more rows',
-      h: { sid: 'Sample', hole: 'Hole', ty: 'Test', lith: 'Lithology', file: 'File', sp: 'Mean rate, MPa/s', lim: 'Allowed rate', du: 'Duration, s', pk: 'Peak, s', n: 'Intervals', st: 'Status', note: 'Note' },
+      auto: 'Calculated automatically every day from the lab machine raw files (Time–Load) — new files are included at the next update. «Summary» columns: total time and average rate from TIME_S and MAX_STR in Data entry.',
+      manual: 'Check from a folder manually', backAuto: '← Back to the daily results',
+      h: { sumT: 'Summary time, s', sumR: 'Summary rate, MPa/s', sid: 'Sample', hole: 'Hole', ty: 'Test', lith: 'Lithology', file: 'File', sp: 'Mean rate, MPa/s', lim: 'Allowed rate', du: 'Duration, s', pk: 'Peak, s', n: 'Intervals', st: 'Status', note: 'Note' },
       n: { area: 'No AREA (sample missing from Data entry, or 0).', rows: 'Fewer than two valid rows.', peak: (ex) => 'No rows after ' + ex + ' s.', none: 'No valid loading interval.',
         sp: (v, a, b) => 'Rate ' + v + ' MPa/s outside ' + a + '–' + b + '.', du: (v, a, b) => 'Duration ' + v + ' s outside ' + a + '–' + b + ' s.', mono: 'Time column is not increasing.', neg: (n) => n + ' zero/negative intervals included in the mean.', ok: 'Within limits.', read: 'Could not read the file: ' },
-      empty: 'Pick the folder to run the check. Results stay until this page is closed.', none: 'No rows with these filters.', excel: 'Excel', file: 'speed_check'
+      saved: 'last results (kept in this browser)',
+      hs: 'By hole', hsSub: 'files · OK · rate off · duration off · errors · median rate (MPa/s); click a hole to filter', hc: { n: 'Files', ok: 'OK', sp: 'Rate', du: 'Dur.', er: 'Err.', md: 'Median' },
+      empty: 'Pick the folder to run the check. The last results are kept in this browser and show next time.', none: 'No rows with these filters.', excel: 'Excel', file: 'speed_check'
     }
   };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -229,8 +237,44 @@
     return out;
   }
 
+  // ---------- Өдөр бүрийн автомат тооцоо (Lab_Speed хүснэгт) → үр дүн; тайлбарыг одоогийн хэлээр үүсгэнэ ----------
+  function noteOf(x, T) {
+    if (x.err === 'area') return T.n.area; if (x.err === 'rows') return T.n.rows; if (x.err === 'peak') return T.n.peak(10);
+    if (x.err === 'none') return T.n.none; if (x.err === 'read') return T.n.read.replace(/[:\s]+$/, '');
+    const m = [];
+    if (!x.spOk) m.push(T.n.sp(f(x.sp, 4), f(x.min, 3), f(x.max, 3)));
+    if (!x.duOk) m.push(T.n.du(f(x.du, 1), PROFILES[x.type].dmin, PROFILES[x.type].dmax));
+    if (x.mono) m.push(T.n.mono); if (x.neg) m.push(T.n.neg(x.neg));
+    return m.length ? m.join(' ') : T.n.ok;
+  }
+  function fromTable(rows, T) {
+    let at = 0;
+    const res = rows.map((a) => {
+      if (a.checked_at > at) at = a.checked_at;
+      const x = { sid: a.sample_id || a.lab_key || '', key: a.lab_key || '', hole: a.hole_id || '', type: a.test, file: a.file || '', lith: a.lith || '', fr: a.from_m, area: a.area,
+        sp: a.rate, min: a.rate_min, max: a.rate_max, du: a.dur_s, pk: a.peak_s, n: a.n_int || 0, st: a.status || 'ERR', spOk: !!a.sp_ok, duOk: !!a.du_ok,
+        err: a.err || '', mono: !!a.mono, neg: a.neg || 0, sumT: a.sum_time_s, sumR: a.sum_time_s > 0 && a.sum_max_str != null ? a.sum_max_str / a.sum_time_s : null };
+      x.note = noteOf(x, T); return x;
+    }).filter((x) => PROFILES[x.type]);
+    const d = at ? new Date(at) : null, p2 = (n) => String(n).padStart(2, '0');
+    return { res, at: d ? d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()) : '' };
+  }
+
+  // ---------- Сүүлийн үр дүнг энэ хөтөчид хадгална (IndexedDB) — хуудсаа дахин нээхэд жагсаалт шууд харагдана ----------
+  const DB = 'ett-speed', OS = 'runs';
+  function idb(mode, val) {
+    return new Promise((res, rej) => {
+      try {
+        const rq = indexedDB.open(DB, 1);
+        rq.onupgradeneeded = () => rq.result.createObjectStore(OS);
+        rq.onerror = () => rej(rq.error);
+        rq.onsuccess = () => { const tx = rq.result.transaction(OS, mode === 'get' ? 'readonly' : 'readwrite'), st = tx.objectStore(OS), r = mode === 'get' ? st.get('last') : st.put(val, 'last'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); };
+      } catch (e) { rej(e); }
+    });
+  }
+
   // ---------- Төлөв, дэлгэц ----------
-  const ST = { res: null, msg: '', err: '', busy: false, stop: false, at: '', ex: 10, tol: 10, ty: '', st: '', hole: '', q: '', lim: 200, root: null, ctx: null };
+  const ST = { res: null, loaded: false, msg: '', err: '', busy: false, stop: false, at: '', ex: 10, tol: 10, ty: '', st: '', hole: '', q: '', lim: 200, root: null, ctx: null };
 
   async function pickAndRun() {
     const T = TX[ST.ctx.lang === 'en' ? 'en' : 'mn'];
@@ -253,16 +297,30 @@
       const o = { ex: ST.ex, tol: ST.tol };
       ST.res = await run(entries, o, T, ST.ctx, setMsg);
       const d = new Date(), p2 = (n) => String(n).padStart(2, '0'); ST.at = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
+      try { await idb('put', { at: ST.at, ex: ST.ex, tol: ST.tol, res: ST.res }); } catch (e) { /* хадгалж чадахгүй бол зөвхөн энэ удаа харагдана */ }
     } catch (e) { ST.err = (e && e.message) || String(e); }
-    ST.busy = false; ST.msg = ''; draw();
+    ST.busy = false; ST.msg = ''; ST.saved = false; draw();
   }
   function setMsg(m) { ST.msg = m; const el = ST.root && ST.root.querySelector('.sx-prog'); if (el) el.textContent = m; }
   function draw() { if (ST.root && ST.root.isConnected) render(ST.root, ST.ctx); }
 
   function render(root, ctx) {
     ST.root = root; ST.ctx = ctx;
+    const useTable = Array.isArray(ctx.speedRows) && ctx.speedRows.length && !ST.manual;
+    if (useTable) {
+      const k = ctx.speedRows.length + '|' + ctx.lang + '|' + (ctx.speedStamp || 0);
+      if (ST.tKey !== k) { const r = fromTable(ctx.speedRows, TX[ctx.lang === 'en' ? 'en' : 'mn']); ST.res = r.res; ST.at = r.at; ST.tKey = k; ST.saved = false; }
+      ST.loaded = true;
+    }
+    if (!ST.loaded) {
+      ST.loaded = true;
+      idb('get').then((v) => { if (v && v.res && !ST.res && !ST.busy) { ST.res = v.res; ST.at = v.at; ST.ex = v.ex; ST.tol = v.tol; ST.saved = true; draw(); } }).catch(() => {});
+    }
     const T = TX[ctx.lang === 'en' ? 'en' : 'mn'];
-    const head = '<div class="card sx-head"><p>' + esc(T.intro) + '</p><div class="sx-row">'
+    const head = useTable
+      ? '<div class="card sx-head"><p>' + esc(T.auto) + '</p><div class="sx-row"><span class="qx-mute">' + esc(T.prof) + '</span>'
+        + (ctx.admin ? '<span class="qx-fill"></span><button type="button" class="wtg" data-sxman>' + esc(T.manual) + '</button>' : '') + '</div></div>'
+      : '<div class="card sx-head"><p>' + esc(T.intro) + '</p><div class="sx-row">'
       + '<button type="button" class="btn primary" data-sxpick' + (ST.busy ? ' disabled' : '') + '>' + esc(ST.res ? T.again : T.pick) + '</button>'
       + (ST.busy ? '<button type="button" class="btn" data-sxstop>' + esc(T.stop) + '</button>' : '')
       + '<label>' + esc(T.ex) + ' <input type="number" min="0" max="600" step="1" data-sxex value="' + ST.ex + '"' + (ST.busy ? ' disabled' : '') + '></label>'
@@ -270,7 +328,8 @@
       + '<span class="qx-mute">' + esc(T.prof) + '</span>'
       + '<input type="file" data-sxin webkitdirectory multiple hidden></div>'
       + '<p class="qx-mute sx-need">' + esc(T.need) + '</p>'
-      + (ST.busy ? '<p class="sx-prog">' + esc(ST.msg) + '</p>' : '') + (ST.err ? '<p class="sierr sx-err">' + esc(ST.err) + '</p>' : '') + '</div>';
+      + (ST.busy ? '<p class="sx-prog">' + esc(ST.msg) + '</p>' : '') + (ST.err ? '<p class="sierr sx-err">' + esc(ST.err) + '</p>' : '')
+      + (Array.isArray(ctx.speedRows) && ctx.speedRows.length ? '<p><button type="button" class="wtg" data-sxauto>' + esc(T.backAuto) + '</button></p>' : '') + '</div>';
     if (!ST.res) { root.innerHTML = head + (ST.busy ? '' : '<p class="hint2 qx-empty">' + esc(T.empty) + '</p>'); wire(root); return; }
 
     const all = ST.res, holes = [...new Set(all.map((x) => x.hole).filter(Boolean))].sort((a, b) => ctx.holeRank(a) - ctx.holeRank(b) || a.localeCompare(b));
@@ -294,17 +353,27 @@
       + '<input type="search" data-sxq placeholder="' + esc(T.search) + '" value="' + esc(ST.q) + '"><button type="button" class="btn" data-sxxl><span aria-hidden="true">⤓</span> ' + esc(T.excel) + '</button></div>';
     const chip = (x) => '<span class="qx-chip ' + (x.st === 'OK' ? 'ok' : x.st === 'WARN' ? 'still' : 'short') + '">' + esc(T.st[x.st]) + '</span>';
     const lith = (l) => (l ? '<b>' + esc(l) + '</b>' + (ctx.lithName(l) ? ' <span class="qx-mute">' + esc(ctx.lithName(l)) + '</span>' : '') : '<span class="qx-mute">–</span>');
-    const show = list.slice(0, ST.lim);
+    const show = list.slice(0, ST.lim), hasSum = all.some((x) => x.sumT != null);
     const body = show.map((x) => '<tr><td>' + (x.st === 'ERR' && !x.area ? esc(x.sid) : '<button type="button" class="linkbtn qx-sid" data-sxsid="' + esc(x.sid) + '">' + esc(x.sid) + '</button>') + '</td>'
       + '<td class="hole">' + esc(x.hole) + '</td><td><span class="qx-rd" style="--c:' + TC[x.type] + '"></span>' + esc(x.type) + '</td><td>' + lith(x.lith) + '</td>'
       + '<td class="num' + (x.st !== 'ERR' && !x.spOk ? ' qx-bad' : '') + '">' + f(x.sp, 4) + '</td><td class="num">' + f(x.min, 3) + '–' + f(x.max, 3) + '</td>'
       + '<td class="num' + (x.st !== 'ERR' && !x.duOk ? ' qx-bad' : '') + '">' + f(x.du, 1) + '</td><td class="num">' + f(x.pk, 1) + '</td><td class="num">' + (x.n || '–') + '</td>'
+      + (hasSum ? '<td class="num sx-sum">' + f(x.sumT, 0) + '</td><td class="num sx-sum' + (x.sumR != null && (x.sumR < x.min || x.sumR > x.max) ? ' qx-bad' : '') + '">' + f(x.sumR, 4) + '</td>' : '')
       + '<td>' + chip(x) + '</td><td class="sx-note" title="' + esc(x.file) + '">' + esc(x.note) + '</td></tr>').join('');
     const H = T.h, th = (s, n) => '<th' + (n ? ' class="num"' : '') + '>' + esc(s) + '</th>';
-    const tbl = list.length ? '<div class="tblwrap qx-tbl"><table class="tbl"><thead><tr>' + th(H.sid) + th(H.hole) + th(H.ty) + th(H.lith) + th(H.sp, 1) + th(H.lim, 1) + th(H.du, 1) + th(H.pk, 1) + th(H.n, 1) + th(H.st) + th(H.note) + '</tr></thead><tbody>' + body + '</tbody></table></div>'
+    const tbl = list.length ? '<div class="tblwrap qx-tbl"><table class="tbl"><thead><tr>' + th(H.sid) + th(H.hole) + th(H.ty) + th(H.lith) + th(H.sp, 1) + th(H.lim, 1) + th(H.du, 1) + th(H.pk, 1) + th(H.n, 1) + (hasSum ? th(H.sumT, 1) + th(H.sumR, 1) : '') + th(H.st) + th(H.note) + '</tr></thead><tbody>' + body + '</tbody></table></div>'
       + (list.length > show.length ? '<button type="button" class="wtg qx-more" data-sxmore>' + esc(T.more(Math.min(200, list.length - show.length))) + '</button>' : '') : '<p class="hint2 qx-empty">' + esc(T.none) + '</p>';
     const warn = all.filter((x) => x.st !== 'OK').length;
-    root.innerHTML = head + '<p class="qx-mute sx-done">' + esc(T.done(all.length, ST.at, warn)) + '</p><div class="qx-cards sx-cards">' + cards + '</div><div class="card mt">' + tools + '<p class="qx-cnt">' + esc(T.rows(list.length, all.length)) + '</p>' + tbl + '</div>';
+    // Цооног × туршилт хураангуй: файл · хэвийн · хурд · хугацаа · алдаа · дундаж хурд
+    const hc = (xs) => { const ok = xs.filter((x) => x.st === 'OK').length, sp = xs.filter((x) => x.st !== 'ERR' && !x.spOk).length, du = xs.filter((x) => x.st !== 'ERR' && !x.duOk).length, er = xs.filter((x) => x.st === 'ERR').length, v = xs.map((x) => x.sp).filter((x) => x != null).sort((a, b) => a - b);
+      return xs.length ? '<td class="num">' + xs.length + '</td><td class="num sx-g">' + ok + '</td><td class="num' + (sp ? ' sx-o' : '') + '">' + sp + '</td><td class="num' + (du ? ' sx-w' : '') + '">' + du + '</td><td class="num' + (er ? ' sx-p' : '') + '">' + er + '</td><td class="num">' + (v.length ? f(v[v.length >> 1], 3) : '–') + '</td>' : '<td class="num qx-mute" colspan="6">–</td>'; };
+    const hb = base.filter((x) => !ST.ty || x.type === ST.ty), tys = ST.ty ? [ST.ty] : TYPES;
+    const hsum = '<div class="card mt sx-hs"><h3>' + esc(T.hs) + ' <small>' + esc(T.hsSub) + '</small></h3><div class="tblwrap"><table class="tbl"><thead><tr><th rowspan="2">' + esc(T.h.hole) + '</th>'
+      + tys.map((ty) => '<th colspan="6" class="sx-ty" style="--c:' + TC[ty] + '">' + esc(T.ty[ty]) + '</th>').join('') + '</tr><tr>'
+      + tys.map(() => '<th class="num">' + esc(T.hc.n) + '</th><th class="num">' + esc(T.hc.ok) + '</th><th class="num">' + esc(T.hc.sp) + '</th><th class="num">' + esc(T.hc.du) + '</th><th class="num">' + esc(T.hc.er) + '</th><th class="num">' + esc(T.hc.md) + '</th>').join('') + '</tr></thead><tbody>'
+      + holes.filter((h) => hb.some((x) => x.hole === h)).map((h) => '<tr><td class="hole"><button type="button" class="linkbtn" data-sxhole="' + esc(h) + '">' + esc(h) + '</button></td>' + tys.map((ty) => hc(hb.filter((x) => x.hole === h && x.type === ty))).join('') + '</tr>').join('')
+      + '</tbody></table></div></div>';
+    root.innerHTML = head + '<p class="qx-mute sx-done">' + esc(T.done(all.length, ST.at, warn)) + (ST.saved ? ' · ' + esc(T.saved) : '') + '</p><div class="qx-cards sx-cards">' + cards + '</div>' + hsum + '<div class="card mt">' + tools + '<p class="qx-cnt">' + esc(T.rows(list.length, all.length)) + '</p>' + tbl + '</div>';
     wire(root);
   }
 
@@ -318,6 +387,9 @@
       else if (b.hasAttribute('data-sxst')) { ST.st = b.dataset.sxst; ST.lim = 200; draw(); }
       else if (b.hasAttribute('data-sxmore')) { ST.lim += 200; draw(); }
       else if (b.hasAttribute('data-sxsid')) ST.ctx.onSample(b.dataset.sxsid);
+      else if (b.hasAttribute('data-sxman')) { ST.manual = true; ST.res = null; ST.tKey = ''; draw(); }
+      else if (b.hasAttribute('data-sxauto')) { ST.manual = false; ST.tKey = ''; draw(); }
+      else if (b.hasAttribute('data-sxhole')) { ST.hole = ST.hole === b.dataset.sxhole ? '' : b.dataset.sxhole; ST.lim = 200; draw(); }
       else if (b.hasAttribute('data-sxxl')) exportXl(b);
     });
     root.addEventListener('change', (e) => {
