@@ -22,6 +22,7 @@
     phMax: 2048,       // хуулахдаа зургийн урт талыг ийм px болгож багасгана
     sum: SV + 'Lab_Summary/FeatureServer/0',          // Summary Sheet_all.xlsx (админ товчоор)
     qa: SV + 'Lab_QA/FeatureServer/0',                 // QC/QA алдааны нэгдсэн жагсаалт (QA_web.xlsx, сард 1 удаа)
+    logTitle: 'ETT_log_data',                         // лог өгөгдлийн Excel (давхарга) — Зөвлөмжийн хэрэгжилт
     tzOffsetH: 8,
     refreshMin: 15,
     paceDays: 28,      // дуусах огноог тооцох хурд: сүүлийн 4 долоо хоног
@@ -216,6 +217,10 @@
 
   Object.assign(I18N.mn, {
       "tab.sum": "Нэгдсэн хүснэгт",
+      "tab.rel": "Зөвлөмжийн хэрэгжилт",
+      "rl.sub": "Лабораторийн шинжилгээний үр дүн · бүс, давхарга, литологи, гүнээр",
+      "rl.sheet": "Хураангуй хүснэгт",
+      "rl.wait": "Хураангуй хүснэгтийг ачаалж байна…",
       "sm.err": "Нэгдсэн хүснэгт ачаалагдсангүй: {0}",
       "sm.wait": "Нэгдсэн хүснэгтийг ачаалж байна…",
       "sm.none": "Нэгдсэн хүснэгт хоосон байна — өдөр бүрийн автомат шинэчлэлт хараахан ажиллаагүй байна.",
@@ -275,7 +280,7 @@
       "sm.t.dens": "Нягт",
       "sm.t.mc": "Чийг",
       "sm.t.sg": "Хувийн жин",
-      "sm.t.bts": "Суналтын бат бэх",
+      "sm.t.bts": "Суналтын бат бөх",
       "sm.t.ucs": "Нэг тэнхлэгийн шахалт",
       "sm.t.tri": "Гурван тэнхлэг",
       "sm.t.dsh": "Шууд зүсэлт",
@@ -352,6 +357,10 @@
   });
   Object.assign(I18N.en, {
       "tab.sum": "Summary sheet",
+      "tab.rel": "Recommendations",
+      "rl.sub": "Laboratory test results · by zone, seam, lithology and depth",
+      "rl.sheet": "Summary table",
+      "rl.wait": "Loading the summary table…",
       "sm.err": "The summary sheet did not load: {0}",
       "sm.wait": "Loading the summary sheet…",
       "sm.none": "The summary sheet is empty — the daily update has not run yet.",
@@ -775,7 +784,7 @@
   }
 
   /* ---------------- Табууд ---------------- */
-  const TABS = ['days', 'overview', 'holes', 'orders', 'insp', 'qa', 'sum', 'dq'];
+  const TABS = ['days', 'overview', 'holes', 'orders', 'insp', 'qa', 'sum', 'rel', 'dq'];
   let ADMIN = false, WANT_DQ = false;
   function setAdmin(v) {
     ADMIN = !!v; document.body.classList.toggle('is-admin', ADMIN);
@@ -787,14 +796,14 @@
     if (!TABS.includes(name)) name = 'days';
     if (name === 'dq' && !ADMIN) { WANT_DQ = true; name = 'days'; noHash = true; } else WANT_DQ = false;
     TAB = name;
-    document.body.classList.toggle('is-sum', name === 'sum');
+    document.body.classList.toggle('is-sum', name === 'sum' || name === 'rel');
     document.querySelectorAll('.tabs [role=tab]').forEach((b) => b.setAttribute('aria-selected', String(b.id === 't-' + name)));
     document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('on', p.id === 'p-' + name));
     if (!noHash) history.replaceState(null, '', '#' + name);
     tipHide(); renderTab();
   }
   function renderTab() {
-    if (!ROWS.length && !PLAN.size) return;
+    if (!ROWS.length && !PLAN.size && TAB !== 'sum' && TAB !== 'rel') return;
     if (TAB === 'overview') renderOverview();
     else if (TAB === 'holes') renderHoles();
     else if (TAB === 'days') renderDays();
@@ -802,6 +811,7 @@
     else if (TAB === 'insp') renderInsp();
     else if (TAB === 'qa') renderQA();
     else if (TAB === 'sum') renderSum();
+    else if (TAB === 'rel') renderRel();
     else if (TAB === 'dq') renderDQ();
   }
   function openHole(id) { SELH = id; if (F.exHole.has(id)) { F.exHole.delete(id); renderFilters(); compute(); } setTab('holes'); }
@@ -2047,7 +2057,9 @@
       SM.colOf = { hole: top('hole'), lith: top('lith') };
       SM.st = 'ok';
     } catch (e) { SM.st = 'err'; SM.err = (e && e.message) || String(e); }
-    if (TAB === 'sum') renderSum();
+    if (window.SUMTAB) { window.SUMTAB.state.cache = {}; window.SUMTAB.state.stat = {}; }
+    RL.st = 'idle';
+    if (TAB === 'sum') renderSum(); else if (TAB === 'rel') renderRel();
   }
   async function sumLoadData(k) {   // тухайн туршилтын бүх багана
     if (SM.dataSt[k] === 'ok' || SM.dataSt[k] === 'load') return;
@@ -2112,7 +2124,7 @@
   const sumFam = (k) => SUM_FAM[k] || 'phys';
   function sumBetween(rows, a, b) { return rows.filter((r) => r.td && r.td >= a && r.td <= b).length; }
 
-  function renderSum() {
+  function renderSumV1() {   // хуучин загвар — ашиглахгүй
     const err = $('smErr'); err.hidden = SM.st !== 'err'; if (SM.st === 'err') err.textContent = t('sm.err', SM.err);
     if (SM.st === 'idle') { loadSum(); }
     if (SM.st !== 'ok') { $('smBody').hidden = true; $('smEmpty').hidden = SM.st !== 'load'; $('smEmpty').textContent = t('sm.wait'); return; }
@@ -2457,7 +2469,7 @@
     }));
   }
 
-  function wireSum() {
+  function wireSumV1() {   // хуучин загвар — ашиглахгүй
     let qq = null; $('smSearch').addEventListener('input', (e) => { clearTimeout(qq); qq = setTimeout(() => { SM.q = e.target.value; SM.lim = 300; renderSum(); }, 180); });
     $('smMore').addEventListener('click', () => { SM.lim += 300; renderSum(); });
     $('smXlsx').addEventListener('click', () => sumExport('xlsx')); $('smCsv').addEventListener('click', () => sumExport('csv'));
@@ -2518,6 +2530,145 @@
       ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: head.length } };
       saveBlob(new Blob([await wb.xlsx.writeBuffer()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), name + '.xlsx');
     } catch (e) { alert(t('exp.err', e && e.message ? e.message : e)); } finally { btn.disabled = false; }
+  }
+
+  /* ================= Нэгдсэн хүснэгт v2 (sumtab.js) ба Зөвлөмжийн хэрэгжилт (sumx.js) =================
+     «Нэгдсэн хүснэгт» — эх Excel-ийн хуудас бүр нэг таб, зүүн самбарт хайлт · цооног · литологи · хатуулаг.
+     «Зөвлөмжийн хэрэгжилт» → «Хураангуй хүснэгт» — бүс, давхарга, литологи, гүнээр шүүх статистик, хамаарал.
+     Нэмэлт эх сурвалж (зөвхөн эдгээр таб нээгдэхэд ачаална): дээжлэлтийн бүртгэл (бүс, гүн, хатуулаг) — CONFIG.fph,
+     лог өгөгдлийн Excel (давхарга) — CONFIG.logTitle. Аль нэг нь ачаалагдахгүй бол тухайн шүүлтүүр л нуугдана. */
+  const sumKey = (s) => { s = String(s || '').trim().toUpperCase().replace(/\s+/g, ''); const m = s.match(/^(.*?)-(?:GT-?)?0*(\d+)([A-Z]?)$/); return m ? m[1] + '#' + m[2] + m[3] : s; };
+  const SR = { p: null, recs: [], hard: new Map(), byHole: new Map() };
+  function sumRock() {   // дээжлэлтийн бүртгэл: бүс, гүн, хатуулаг (R1–R7)
+    if (SR.p) return SR.p;
+    SR.p = (async () => {
+      const A = phApi(); if (!A) throw new Error('api');
+      let off = 0, out = [];
+      for (let g = 0; g < 40; g++) {
+        const d = await A.get(CONFIG.fph + '/query', { where: '1=1', outFields: 'OBJECTID,sample_id,hole_id,_from,_to,sampling_unit,strenght', orderByFields: 'OBJECTID', resultOffset: off, resultRecordCount: 2000, returnGeometry: false });
+        if (d.error) throw new Error(d.error.message || 'query');
+        const fs = d.features || []; out = out.concat(fs.map((f) => f.attributes || f));
+        if (!d.exceededTransferLimit || !fs.length) break; off += fs.length;
+      }
+      SR.recs = out; SR.hard = new Map(); SR.byHole = new Map();
+      out.forEach((a) => {
+        const r = String(a.strenght || '').trim().toUpperCase(), v = /^R[1-7]$/.test(r) ? r : '';
+        if (a.sample_id) SR.hard.set(sumKey(a.sample_id), v);
+        const h = normSumHole(sStr(a.hole_id)).toUpperCase(); if (h && a._from != null) (SR.byHole.get(h) || SR.byHole.set(h, []).get(h)).push([+a._from, a._to != null ? +a._to : +a._from, v]);
+      });
+      return SR;
+    })();
+    SR.p.catch(() => { SR.p = null; });
+    return SR.p;
+  }
+  const sumHard = (sid, hole, fr) => {
+    const v = SR.hard.get(sumKey(sid)); if (v !== undefined) return v;
+    const L = SR.byHole.get(String(hole || '').toUpperCase());
+    if (L && fr != null && fr !== '') { const d = +fr + 0.01, hit = L.find(([a, b]) => d >= a - 0.02 && d <= b + 0.02); if (hit) return hit[2]; }
+    return '';
+  };
+  let SEAM_P = null;
+  function sumSeams() {   // лог өгөгдлийн Excel-ийн LITH хуудас: Hole ID, From, To, Lith, Seam
+    if (SEAM_P) return SEAM_P;
+    SEAM_P = (async () => {
+      const A = phApi(); if (!A) throw new Error('api');
+      const sharing = CONFIG.portalUrl + '/sharing';
+      const d = await A.get(sharing + '/rest/search', { q: 'title:"' + CONFIG.logTitle + '" AND type:"Microsoft Excel"', num: 20, sortField: 'modified', sortOrder: 'desc' });
+      const it = (d.results || []).find((x) => String(x.title || '').replace(/\.xlsx$/i, '').toLowerCase() === CONFIG.logTitle.toLowerCase());
+      if (!it) throw new Error('log');
+      const blob = await A.blob(sharing + '/rest/content/items/' + it.id + '/data');
+      await loadLib('exceljs');
+      const wb = new window.ExcelJS.Workbook(); await wb.xlsx.load(await blob.arrayBuffer());
+      const ws = wb.getWorksheet('LITH'); if (!ws) throw new Error('LITH');
+      const xv = (v) => { if (v == null) return null; if (typeof v === 'object' && !(v instanceof Date)) { if (v.result != null) return v.result; if (v.richText) return v.richText.map((r) => r.text).join(''); if (v.text != null) return v.text; } return v; };
+      const out = []; ws.eachRow((r, i) => { if (i < 2) return; const v = r.values; out.push({ hole: normSumHole(sStr(xv(v[1]))), from: xv(v[2]), to: xv(v[3]), seam: xv(v[5]) }); });
+      return out;
+    })();
+    SEAM_P.catch(() => { SEAM_P = null; });
+    return SEAM_P;
+  }
+
+  // «Нэгдсэн хүснэгт»: туршилтын бүх багана (эх Excel-ийн дараалал) + цооног, литологи, хатуулаг
+  async function sumSheetRows(k) {
+    if (SM.dataSt[k] !== 'ok') {
+      const a = await sumQuery("test = '" + k + "'", 'OBJECTID,data');
+      a.forEach((x) => { try { SM.data[x.OBJECTID] = JSON.parse(x.data || '{}'); } catch (e) { SM.data[x.OBJECTID] = {}; } });
+      SM.dataSt[k] = 'ok';
+    }
+    try { await sumRock(); } catch (e) { /* хатуулаггүйгээр үргэлжилнэ */ }
+    const lm = new Map(); SM.rows.forEach((r) => { if (r.lith && !lm.has(sumKey(r.sid))) lm.set(sumKey(r.sid), r.lith); });
+    return SM.rows.filter((r) => r.k === k).map((r) => ({ d: SM.data[r.oid] || {}, h: r.hole, l: r.lith || lm.get(sumKey(r.sid)) || '', r: sumHard(r.sid, r.hole, r.fr), sid: r.sid }));
+  }
+  let SUMTAB_CTX = null;
+  function sumTabCtx() {
+    if (!SUMTAB_CTX) {
+      const cnt = new Map();
+      SUMTAB_CTX = {
+        get lang() { return LANG; },
+        load: sumSheetRows, lithName,
+        countOf: (k, holes) => {
+          if (!cnt.size) SM.rows.forEach((r) => { cnt.set(r.k, (cnt.get(r.k) || 0) + 1); cnt.set(r.k + '|' + r.hole, (cnt.get(r.k + '|' + r.hole) || 0) + 1); });
+          if (!holes) return cnt.get(k) || 0;
+          let n = 0; holes.forEach((h) => { n += cnt.get(k + '|' + h) || 0; }); return n;
+        },
+        onSample: (sid) => sumOpen(sid)
+      };
+    }
+    SUMTAB_CTX.tools = '<button type="button" class="btn" data-stx><span aria-hidden="true">⤓</span> Excel</button>';
+    return SUMTAB_CTX;
+  }
+  function renderSum() {
+    const err = $('smErr'); err.hidden = SM.st !== 'err'; if (SM.st === 'err') err.textContent = t('sm.err', SM.err);
+    if (SM.st === 'idle') { loadSum(); }
+    if (SM.st !== 'ok') { $('smBody').hidden = true; $('smEmpty').hidden = SM.st !== 'load'; $('smEmpty').textContent = t('sm.wait'); return; }
+    $('smEmpty').hidden = !!SM.rows.length; $('smEmpty').textContent = t('sm.none'); $('smBody').hidden = !SM.rows.length;
+    if (!SM.rows.length || !window.SUMTAB) return;
+    $('smSrc').textContent = t('sm.updated', SM.at ? fmtDate(ubDate(SM.at)) : '–');
+    window.SUMTAB.open($('smSheets'), sumTabCtx());
+  }
+  function wireSum() {
+    $('p-sum').addEventListener('click', (e) => { if (e.target.closest('[data-stx]')) sumSheetExport(e.target.closest('[data-stx]')); });
+    const d = $('smDlg'); $('smDlgClose').addEventListener('click', () => d.close()); d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  }
+  async function sumSheetExport(btn) {
+    const ST = window.SUMTAB && window.SUMTAB.state, v = ST && ST.view; if (!v || !v.list.length) return;
+    btn.disabled = true;
+    try {
+      await loadLib('exceljs');
+      const wb = new window.ExcelJS.Workbook(); wb.creator = 'RegaPro'; wb.created = new Date();
+      const ws = wb.addWorksheet(sumTest(ST.k).slice(0, 31), { views: [{ state: 'frozen', ySplit: 1 }] });
+      const head = v.cols.concat(['R']);
+      ws.addRow(head).font = { bold: true };
+      v.list.forEach((r) => ws.addRow(v.cols.map((c) => { const x = r.d[c]; return typeof x === 'number' && /date/i.test(c) && x > 1e11 ? new Date(x) : x == null ? null : x; }).concat([r.r || null])));
+      ws.columns.forEach((c, i) => { c.width = /date/i.test(head[i] || '') ? 12 : i === 0 ? 20 : 12; if (/date/i.test(head[i] || '')) c.numFmt = 'yyyy-mm-dd'; });
+      ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: head.length } };
+      saveBlob(new Blob([await wb.xlsx.writeBuffer()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), 'lab_summary_' + ST.k + '.xlsx');
+    } catch (e) { alert(t('exp.err', e && e.message ? e.message : e)); } finally { btn.disabled = false; }
+  }
+
+  // «Зөвлөмжийн хэрэгжилт» → «Хураангуй хүснэгт»
+  const RL = { st: 'idle', err: '', ctx: null };
+  async function relLoad() {
+    RL.st = 'load';
+    try {
+      const rows = SM.rows.map((r) => ({ k: r.k, sid: r.sid, hole: r.hole, fr: r.fr, to: r.to, lith: r.lith, td: r.td, qc: r.qc, v: r.v }));
+      try { await sumRock(); window.SUMX.attachZones(rows, SR.recs); } catch (e) { /* бүсгүйгээр */ }
+      try { window.SUMX.attachSeams(rows, await sumSeams()); } catch (e) { /* давхаргагүйгээр */ }
+      RL.ctx = { rows, st: { holes: null, liths: null, zones: null, seams: null, depth: '' }, today: ubDate(Date.now()), lithName, get lang() { return LANG; },
+        onChange: () => renderRel(), onTest: (k) => { if (window.SUMTAB) window.SUMTAB.state.k = k; setTab('sum'); }, onSample: (sid) => sumOpen(sid) };
+      RL.st = 'ok';
+    } catch (e) { RL.st = 'err'; RL.err = (e && e.message) || String(e); }
+    if (TAB === 'rel') renderRel();
+  }
+  function renderRel() {
+    if (SM.st === 'idle') loadSum();
+    const msg = $('rlMsg'), body = $('rlBody');
+    if (SM.st === 'ok' && RL.st === 'idle' && window.SUMX) relLoad();
+    if (SM.st !== 'ok' || RL.st !== 'ok') {
+      msg.hidden = false; msg.textContent = SM.st === 'err' ? t('sm.err', SM.err) : RL.st === 'err' ? t('sm.err', RL.err) : t('rl.wait'); body.hidden = true; return;
+    }
+    msg.hidden = true; body.hidden = false;
+    window.SUMX.render($('rlSide'), $('rlTop'), RL.ctx);
   }
 
   /* ---------------- 5. Өгөгдлийн чанар ---------------- */
@@ -2746,7 +2897,7 @@
     let dq = null; $('daySearch').addEventListener('input', (e) => { clearTimeout(dq); dq = setTimeout(() => { SS.dq = e.target.value; if (TAB === 'days') renderDays(); }, 160); });
     $('refreshBtn').addEventListener('click', () => { if (API) loadData(true); });
     $('filterToggle').addEventListener('click', () => { const f = $('filters'); const o = !f.classList.contains('open'); f.classList.toggle('open', o); $('filterToggle').setAttribute('aria-expanded', String(o)); });
-    document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => { LANG = b.dataset.lang; store.set('lang', LANG); applyI18n(); DQ_CACHE = null; if (ROWS.length) { renderFilters(); update(); } }));
+    document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => { LANG = b.dataset.lang; store.set('lang', LANG); applyI18n(); DQ_CACHE = null; if (ROWS.length) { renderFilters(); update(); } else renderTab(); }));
     $('expBtn').addEventListener('click', openExport); $('expBtnTop').addEventListener('click', openExport);
     $('expClose').addEventListener('click', () => $('expDlg').close()); $('expCancel').addEventListener('click', () => $('expDlg').close()); $('expGo').addEventListener('click', runExport);
     window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (TABS.includes(h) && h !== TAB) setTab(h, true); });
