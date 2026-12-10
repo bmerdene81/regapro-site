@@ -238,9 +238,10 @@ body:not(.is-admin) .adm{display:none !important}
 @media (max-width:1100px){.splist{grid-template-columns:minmax(0,1fr)}.tdet{position:static;max-height:none}}
 @media (max-width:700px){.htbl .opt,.dtbl .opt,.wotbl .opt{display:none}.tbars{grid-template-columns:110px minmax(0,1fr) 78px}.fmts.f3{grid-template-columns:minmax(0,1fr)}}
 /* Нэгдсэн хүснэгт — variant C */
-#p-sum .smph{display:flex;align-items:flex-end;gap:12px;margin:0 0 12px}
-#p-sum .smph h2{margin:0;font:700 22px/1.2 var(--head,Montserrat,Inter,sans-serif);color:#0c2839}
-#p-sum .smph p{margin:3px 0 0;color:#5b6670;font-size:13px}
+#p-sum .smph,#p-rel .smph{display:flex;align-items:flex-end;gap:12px;margin:0 0 12px}
+#p-sum .smph h2,#p-rel .smph h2{margin:0;font:700 22px/1.2 var(--head,Montserrat,Inter,sans-serif);color:#0c2839}
+#p-sum .smph p,#p-rel .smph p{margin:3px 0 0;color:#5b6670;font-size:13px}
+#p-rel .rlsub{display:flex;gap:4px;border-bottom:1px solid #dfe5ea;margin:0 0 14px}#p-rel .rlsub button{border:0;border-bottom:2px solid transparent;background:none;padding:8px 12px 7px;margin-bottom:-1px;font:700 13.5px var(--font);color:#5b6670;cursor:default}#p-rel .rlsub button[aria-selected="true"]{color:#12344a;border-bottom-color:#12344a}
 #p-sum .smftog{display:none}
 #p-sum .smfb{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:#fff;border:1px solid #e3e8ed;border-radius:14px;padding:10px 14px;margin-bottom:16px}
 #p-sum .smfb .grp{display:inline-flex;align-items:center;gap:8px;min-width:0}
@@ -388,6 +389,7 @@ body.is-sum .layout{grid-template-columns:minmax(0,1fr)}
   <button role="tab" id="t-insp" aria-controls="p-insp" aria-selected="false" data-i18n="tab.insp">Дээжийн бүртгэл (ЭТТ хариу)</button>
   <button role="tab" id="t-qa" aria-controls="p-qa" aria-selected="false" data-i18n="tab.qa">Чанарын хяналт QC/QA</button>
   <button role="tab" id="t-sum" aria-controls="p-sum" aria-selected="false" data-i18n="tab.sum">Нэгдсэн хүснэгт</button>
+  <button role="tab" id="t-rel" aria-controls="p-rel" aria-selected="false" data-i18n="tab.rel">Зөвлөмжийн хэрэгжилт</button>
   <button role="tab" id="t-dq" class="adm" aria-controls="p-dq" aria-selected="false" data-i18n="tab.dq">Өгөгдлийн чанар</button>
   <button class="btn fbtn" type="button" id="filterToggle" aria-expanded="false" data-i18n="filters">Шүүлтүүр</button>
 </nav>
@@ -524,38 +526,14 @@ body.is-sum .layout{grid-template-columns:minmax(0,1fr)}
       <p class="hint2 smempty" id="smEmpty" hidden></p>
       <div id="smBody" hidden>
         <div class="smph"><div><h2 data-i18n="tab.sum">Нэгдсэн хүснэгт</h2><p id="smSrc"></p></div></div>
-        <button type="button" class="smftog" id="smFtog" aria-expanded="false">☰ <span data-i18n="sm.filters">Шүүлтүүр</span> <em id="smFtn"></em></button>
-        <div class="smfb" id="smFb">
-          <div class="grp"><span class="gl" data-i18n="sm.period">Хугацаа</span><div class="smseg" id="smPeriod" role="group"></div></div>
-          <div class="grp"><span class="gl" data-i18n="col.hole">Цооног</span><details class="smhsel" id="smHoles"></details></div>
-          <div class="grp"><span class="gl" data-i18n="sm.c.lith">Литологи</span><div class="smlb" id="smLiths"></div></div>
-          <span class="sp" style="flex:1"></span>
-          <button type="button" class="btn" id="smClear" data-i18n="sm.clear">Цэвэрлэх</button>
-        </div>
-        <div class="smkpis" id="smKpis"></div>
-        <div class="smsh"><h2 data-i18n="sm.byTest">Туршилт бүрээр</h2><small data-i18n="sm.byTestSub">медиан, хамрах хүрээ, QC</small><span class="sp"></span><div class="smfam" id="smFam"></div><div class="smtog" id="smView" role="group"></div></div>
-        <div id="smTests"></div>
-        <div class="smcols">
-          <div class="card pad"><div class="smsh"><h2 data-i18n="sm.week">Туршилтын явц · долоо хоногоор</h2><small data-i18n="sm.weekSub">бичлэг</small><span class="sp"></span><div class="lg" id="smLg"></div></div><div id="smWeek"></div></div>
-          <div class="card pad"><div class="smsh"><h2 data-i18n="sm.notes">Анхаарах зүйл</h2><small data-i18n="sm.notesSub">автомат</small></div><div id="smNotes"></div></div>
-        </div>
-        <div class="card pad" style="margin-bottom:14px"><div class="smsh"><h2 data-i18n="sm.matrix">Цооног × туршилт</h2><small data-i18n="sm.matrixSub">бичлэгийн тоо · нүд дээр дарвал цооногоор шүүнэ · Σ = нийлбэр</small></div><p class="smscroll" data-i18n="sm.hmHint">→ Хажуу тийш гүйлгэж бүх туршилтыг харна</p><div id="smHm" class="hscroll"></div></div>
-        <div class="card">
-          <div class="pad" style="padding-bottom:4px">
-            <div class="smsh" style="margin:0"><h2 data-i18n="sm.listAll">Дээжийн нэгдсэн хүснэгт</h2><small id="smCount"></small></div>
-            <div class="smtool wotools">
-              <input type="search" id="smSearch" data-i18n-ph="sm.search" placeholder="Дээж, лаб №, литологи хайх">
-              <div class="smtog" id="smSamp" role="group"></div>
-              <span class="fill"></span>
-              <button type="button" class="btn" id="smXlsx">⤓ Excel</button>
-              <button type="button" class="btn" id="smCsv">⤓ CSV</button>
-            </div>
-          </div>
-          <p class="smscroll" style="padding:0 16px" data-i18n="sm.tblHint">→ Хажуу тийш гүйлгэж бүх туршилтыг харна</p>
-          <div class="tw hscroll" id="smTbl"></div>
-          <button type="button" class="linkbtn smmore" id="smMore" hidden></button>
-        </div>
+        <div id="smSheets"></div>
       </div>
+    </section>
+    <section class="panel" id="p-rel" role="tabpanel" aria-labelledby="t-rel">
+      <div class="smph"><div><h2 data-i18n="tab.rel">Зөвлөмжийн хэрэгжилт</h2><p data-i18n="rl.sub">Лабораторийн шинжилгээний үр дүн · бүс, давхарга, литологи, гүнээр</p></div></div>
+      <div class="rlsub" role="tablist"><button type="button" role="tab" aria-selected="true" data-i18n="rl.sheet">Хураангуй хүснэгт</button></div>
+      <p class="hint2 smempty" id="rlMsg" hidden></p>
+      <div id="rlBody" hidden><div class="sx"><aside class="sx-side" id="rlSide"></aside><div id="rlTop"></div></div></div>
     </section>
     <section class="panel" id="p-insp" role="tabpanel" aria-labelledby="t-insp">
       <div class="sierr" id="siErr" role="alert" hidden></div>
@@ -692,7 +670,9 @@ body.is-sum .layout{grid-template-columns:minmax(0,1fr)}
 
 <script src="../shared/tools.js?v=20261209a"></script>
 <script src="../shared/ett.js?v=20261207f"></script>
-<script src="app.js?v=20261209d"></script>
+<script src="sumtab.js?v=20261209a"></script>
+<script src="sumx.js?v=20261209a"></script>
+<script src="app.js?v=20261209e"></script>
 <script src="tooltip.js?v=20261209g"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'lab-progress', base: '../' }); LP.boot();</script>
