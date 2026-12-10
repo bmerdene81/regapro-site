@@ -20,9 +20,10 @@
       'c.tests': 'Лабораторийн туршилт', 'c.testsSub': 'захиалсан ба хийгдсэн', 'c.excl': 'Хамрахгүй зүйл, таамаглал',
       'c.gantt': 'Төслийн хуваарь', 'c.ms': 'Гол үе шат', 'c.kd': 'Гол огноо', 'c.docs': 'Баримт бичиг ба тайлан',
       asof: (d) => 'Төлөв: ' + d + ' · тоо хэрэгслүүдээс автоматаар',
+      pname: 'Төслийн нэр', dev: 'Боловсруулалт', advisor: 'Төслийн олон улсын зөвлөх',
       client: 'Захиалагч', contractor: 'Гүйцэтгэгч', location: 'Байршил', period: 'Хугацаа', status: 'Төлөв', pm: 'Төслийн менежер', contract: 'Гэрээ',
       th: { n: '#', ws: 'Ажлын хэсэг', del: 'Үр дүн', qty: 'Төлөвлөгөө', prog: 'Гүйцэтгэл', tools: 'Хэрэгсэл', ms: 'Үе шат', plan: 'Төлөвлөсөн', fc: 'Таамаг / бодит', st: 'Төлөв', doc: 'Баримт', ver: 'Хувилбар', date: 'Огноо', owner: 'Хариуцагч' },
-      st: { ok: 'Дууссан', go: 'Хэвийн', risk: 'Эрсдэлтэй', late: 'Хоцорсон', na: 'Эхлээгүй' },
+      st: { ok: 'Дууссан', go: 'Хэвийн', risk: 'Эрсдэлтэй', late: 'Хоцорсон', na: 'Эхлээгүй', ongoing: 'Үргэлжилж байна' },
       leg: { pl: 'Төлөвлөгөө', ac: 'Гүйцэтгэл', fc: 'Таамаг', ms: 'Үе шат', td: 'Өнөөдөр' },
       today: 'Өнөөдөр', ganttSub: (a, b) => a + ' – ' + b, done: 'хийгдсэн', of: '/', days: (n) => n + ' хоног', left: (n) => n + ' хоног үлдсэн', ago: (n) => n + ' хоногийн өмнө',
       months: ['1-р', '2-р', '3-р', '4-р', '5-р', '6-р', '7-р', '8-р', '9-р', '10-р', '11-р', '12-р'],
@@ -67,9 +68,10 @@
       'c.tests': 'Laboratory testing', 'c.testsSub': 'ordered vs completed', 'c.excl': 'Exclusions and assumptions',
       'c.gantt': 'Project schedule', 'c.ms': 'Key milestones', 'c.kd': 'Key dates', 'c.docs': 'Documents and deliverables',
       asof: (d) => 'Status: ' + d + ' · figures pulled automatically from the tools',
+      pname: 'Project name', dev: 'Developed by', advisor: 'International project advisor',
       client: 'Client', contractor: 'Contractor', location: 'Location', period: 'Period', status: 'Status', pm: 'Project manager', contract: 'Contract',
       th: { n: '#', ws: 'Workstream', del: 'Deliverable', qty: 'Planned', prog: 'Progress', tools: 'Tools', ms: 'Milestone', plan: 'Planned', fc: 'Forecast / actual', st: 'Status', doc: 'Document', ver: 'Version', date: 'Date', owner: 'Owner' },
-      st: { ok: 'Done', go: 'On track', risk: 'At risk', late: 'Late', na: 'Not started' },
+      st: { ok: 'Done', go: 'On track', risk: 'At risk', late: 'Late', na: 'Not started', ongoing: 'In progress' },
       leg: { pl: 'Planned', ac: 'Actual', fc: 'Forecast', ms: 'Milestone', td: 'Today' },
       today: 'Today', ganttSub: (a, b) => a + ' – ' + b, done: 'done', of: 'of', days: (n) => n + ' days', left: (n) => n + ' days left', ago: (n) => n + ' days ago',
       months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
@@ -117,14 +119,17 @@
       mn: 'Уурхайн хэсгийн чулуулаг, хөрсний геотехникийн нөхцөлийг тодорхойлох: геотехникийн өрөмдлөг, керний баримтжуулалт, дээжлэлт, геофизикийн каротаж, лабораторийн туршилт, 3D загвар болон тайлан.',
       en: 'Characterise rock and soil conditions across the mine area: geotechnical drilling, core logging, sampling, downhole geophysics, laboratory testing, a 3D model and reporting.'
     },
-    facts: [
-      ['client', { mn: '[Захиалагчийн нэр]', en: '[Client name]' }],
-      ['contractor', 'RegaPro'],
-      ['location', { mn: '[Талбай, аймаг]', en: '[Site, province]' }],
-      ['contract', { mn: '[Гэрээний дугаар]', en: '[Contract no.]' }],
-      ['period', '2026-01-05 – 2027-03-31'],
-      ['pm', { mn: '[Нэр]', en: '[Name]' }]
+    facts: [   // 2026-12-11: бодит мэдээлэл
+      ['pname', { mn: 'Далд уурхайн чулуулаг, хөрс, геотехник, физик механикийн шинж чанарыг тодорхойлох шинжилгээ', en: 'Testing to determine the rock, soil, geotechnical and physical-mechanical properties for the underground mine' }],
+      ['client', { mn: 'Эрдэнэс Тавантолгой ХК', en: 'Erdenes Tavantolgoi JSC' }],
+      ['contractor', { mn: 'Таван Үндэс ХХК', en: 'Tavan Undes LLC' }],
+      ['dev', 'RegaPro'],
+      ['location', { mn: 'Цогтцэций, Өмнөговь, Монгол Улс', en: 'Tsogttsetsii, Umnugovi, Mongolia' }],
+      ['contract', 'ЭТТ-2025-321'],
+      ['period', { mn: '30 сар', en: '30 months' }],
+      ['advisor', { mn: 'М.Эрхэмбаяр', en: 'M. Erkhembayar' }]
     ],
+    status: 'ongoing',
     start: '2026-01-05', end: '2027-03-31',
     kpis: [
       { k: 'holes', v: 142, of: 160, u: '' },
@@ -208,7 +213,7 @@
     const s = D(P.start), e = D(P.end), tp = Math.max(0, Math.min(1, (now - s) / (e - s)));
     $('pjCard').innerHTML = '<h2 class="big">' + esc(L(P.name)) + '</h2><p class="lead">' + esc(L(P.lead)) + '</p>'
       + '<dl class="kv">' + P.facts.map(([k, v]) => '<dt>' + esc(t(k)) + '</dt><dd>' + esc(L(v)) + '</dd>').join('')
-      + '<dt>' + esc(t('status')) + '</dt><dd>' + stChip('risk') + '</dd></dl>';
+      + '<dt>' + esc(t('status')) + '</dt><dd>' + stChip(P.status || 'risk') + '</dd></dl>';
     $('kpis').innerHTML = P.kpis.map((k) => {
       if (k.pct) {
         const left = Math.round((e - now) / DAY);
