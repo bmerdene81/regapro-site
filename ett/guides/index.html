@@ -106,6 +106,32 @@ body.is-admin .gc .adm-acts{display:flex}
 #gDlg .ff .msg{font-size:12.5px;color:var(--ink-2)}#gDlg .ff .msg.err{color:#b3261e}
 #gDlg .ff .r{display:flex;gap:8px}
 #gDlg .btn.danger{color:#b3261e;border-color:#f3c2bd}
+#gDlg .chk{flex-direction:row;align-items:center;gap:8px;font-weight:500}
+/* зураган заавар */
+#steps{margin-top:16px}
+#steps h3{margin:0 0 10px;font:700 16px/1.3 var(--font-head);color:var(--navy-800)}#steps h3 small{font:500 13px var(--font);color:var(--ink-2)}
+.stl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.st{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+@media (max-width:760px){.st{grid-template-columns:1fr}}
+.simg{display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:8px;overflow:hidden;background:#0b1d2a;cursor:zoom-in}
+.simg img{width:100%;height:100%;object-fit:cover;display:block}
+.sth{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 6px}
+.sth .sn{width:24px;height:24px;border-radius:50%;background:#0c2839;color:#fff;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.sth b{font-size:14.5px;color:var(--navy-800)}
+.sth .sp{margin-left:auto;border:1px solid #cfd8e0;background:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;color:#1b64be}
+.sth .sp:hover{background:#eef4fb}
+.stx p{margin:0;color:#2c3a45;line-height:1.55;font-size:13.5px;white-space:pre-line}
+#zDlg{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+#zDlg::backdrop{background:rgba(6,18,27,.82)}
+#zDlg img{display:block;max-width:96vw;max-height:86vh;border-radius:8px;background:#0b1d2a}
+#zDlg .zc{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:8px 2px;font-weight:600}
+#zDlg .zc button{border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:8px;padding:4px 12px;font-size:14px}
+/* хэрэгслийн хуудасны цонхонд (embed) */
+body.embed header.top,body.embed .cat,body.embed .ghd,body.embed #list,body.embed .ett-rail{display:none!important}
+body.embed .gl{grid-template-columns:1fr;padding:12px;max-width:none}
+body.embed{background:#f3f6f8}
+body.embed .pinfo a.go{display:none}
+@media (min-width:820px){body.embed .player{grid-template-columns:minmax(0,1fr) 290px}}
 </style>
 </head>
 <body>
@@ -134,6 +160,7 @@ body.is-admin .gc .adm-acts{display:flex}
       <div>
         <div class="pv" id="pv"></div>
         <div class="pinfo" id="pinfo"></div>
+        <section id="steps" hidden aria-label="Зураган заавар"></section>
       </div>
       <div class="side">
         <div class="card" id="chapCard" hidden><div class="hd"><h2 data-i18n="chapters">Агуулга</h2></div><ol class="chap" id="chap"></ol></div>
@@ -160,6 +187,8 @@ body.is-admin .gc .adm-acts{display:flex}
       <label class="w"><span data-i18n="f.titleEn">Гарчиг (англи, заавал биш)</span><input id="fTitleEn" maxlength="200"></label>
       <label class="w"><span data-i18n="f.desc">Тайлбар</span><textarea id="fDesc" maxlength="2000"></textarea></label>
       <label class="w"><span data-i18n="f.chap">Агуулга (мөр бүр: 0:22 Гарчиг)</span><textarea id="fChap" maxlength="4000" placeholder="0:03 Оршил&#10;0:22 Шүүлтүүр"></textarea></label>
+      <label class="w"><span data-i18n="f.steps">Зураган зааврын тайлбар</span><textarea id="fSteps" maxlength="9000" style="min-height:120px"></textarea></label>
+      <label class="w chk"><input type="checkbox" id="fShots"><span data-i18n="f.shots">Алхмын зургийг видеоноос шинээр гаргах</span></label>
       <label><span data-i18n="f.ord">Дараалал</span><input id="fOrd" type="number" min="0" step="1" value="10"></label>
       <label><span data-i18n="f.status">Төлөв</span><select id="fStatus"><option value="ready" data-i18n="st.ready">Харагдана</option><option value="hidden" data-i18n="st.hidden">Нуусан (зөвхөн админ)</option></select></label>
       <label class="w"><span data-i18n="f.video">Видео файл (MP4)</span><input id="fVideo" type="file" accept="video/mp4,video/webm,video/*"><span class="hint" id="fVideoHint"></span></label>
@@ -169,6 +198,8 @@ body.is-admin .gc .adm-acts{display:flex}
   </form>
 </dialog>
 
+<dialog id="zDlg" aria-label="Зураг"><div class="zc"><span id="zCap"></span><button type="button" id="zClose" aria-label="Хаах">✕</button></div><img id="zImg" alt=""></dialog>
+
 <div id="signin" role="dialog" aria-modal="true" aria-labelledby="signinH">
   <div class="box">
     <img src="../../images/logo-horizontal.png" alt="RegaPro">
@@ -177,10 +208,10 @@ body.is-admin .gc .adm-acts{display:flex}
   </div>
 </div>
 
-<script src="../shared/tools.js?v=20261210a"></script>
-<script src="../shared/ett.js?v=20261210a"></script>
-<script src="app.js?v=20261210c"></script>
+<script src="../shared/tools.js?v=20261210b"></script>
+<script src="../shared/ett.js?v=20261210b"></script>
+<script src="app.js?v=20261210d"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
-<script>if (window.ETT) ETT.mountNav({ active: 'guides', base: '../' }); GUIDES.boot();</script>
+<script>if (window.ETT && !/[?&]embed=1/.test(location.search)) ETT.mountNav({ active: 'guides', base: '../' }); GUIDES.boot();</script>
 </body>
 </html>

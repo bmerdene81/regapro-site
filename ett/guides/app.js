@@ -28,6 +28,8 @@
       'f.title': 'Гарчиг', 'f.titleEn': 'Гарчиг (англи, заавал биш)', 'f.desc': 'Тайлбар', 'f.chap': 'Агуулга (мөр бүр: 0:22 Гарчиг)', 'f.ord': 'Дараалал', 'f.status': 'Төлөв',
       'f.video': 'Видео файл (MP4)', 'f.vKeep': 'Одоогийн видео: {0} — шинийг сонговол солигдоно', 'f.vNone': 'Видео сонгоогүй', 'st.ready': 'Харагдана', 'st.hidden': 'Нуусан (зөвхөн админ)',
       del: 'Устгах', cancel: 'Болих', save: 'Хадгалах', delAsk: 'Дахин дарж устгана уу — буцаах боломжгүй', saving: 'Хадгалж байна…', upVideo: 'Видео хуулж байна ({0} MB)…', upPoster: 'Нүүр зураг хуулж байна…',
+      steps: 'Зураган заавар', stepsSub: 'алхам алхмаар', playFrom: '▶ {0}-оос үзэх', allGuides: 'Бүх заавар →', toolGuides: 'Энэ хэрэгслийн заавар',
+      'f.steps': 'Зураган зааврын тайлбар (алхам бүрийг хоосон мөрөөр тусгаарлана, «Агуулга»-ын дарааллаар)', 'f.shots': 'Алхмын зургийг видеоноос шинээр гаргах', upShots: 'Алхмын зураг гаргаж байна ({0}/{1})…',
       saved: 'Хадгаллаа', fail: 'Алдаа: {0}', needTitle: 'Гарчиг бөглөнө үү', noTool: '— хэрэгсэлгүй —', loadErr: 'Заавруудыг ачаалж чадсангүй: {0}', libErr: 'Шаардлагатай сан ачаалагдсангүй. Холболтоо шалгаад дахин ачаална уу.'
     },
     en: {
@@ -40,6 +42,8 @@
       'f.title': 'Title', 'f.titleEn': 'Title (English, optional)', 'f.desc': 'Description', 'f.chap': 'Contents (one per line: 0:22 Title)', 'f.ord': 'Order', 'f.status': 'Status',
       'f.video': 'Video file (MP4)', 'f.vKeep': 'Current video: {0} — choosing a new one replaces it', 'f.vNone': 'No video chosen', 'st.ready': 'Visible', 'st.hidden': 'Hidden (admins only)',
       del: 'Delete', cancel: 'Cancel', save: 'Save', delAsk: 'Press again to delete — this cannot be undone', saving: 'Saving…', upVideo: 'Uploading the video ({0} MB)…', upPoster: 'Uploading the cover…',
+      steps: 'Step-by-step guide', stepsSub: 'with pictures', playFrom: '▶ play from {0}', allGuides: 'All guides →', toolGuides: 'Guides for this tool',
+      'f.steps': 'Picture guide text (separate steps with a blank line, in the order of the contents)', 'f.shots': 'Make the step pictures from the video again', upShots: 'Making step pictures ({0}/{1})…',
       saved: 'Saved', fail: 'Error: {0}', needTitle: 'Enter a title', noTool: '— no tool —', loadErr: 'Could not load the guides: {0}', libErr: 'A required library did not load. Check the connection and reload.'
     }
   };
@@ -68,7 +72,9 @@
   let G = [];   // заавар
   const S = { cat: 'all', sub: '', q: '', sel: null };
   const BLOB = new Map();
-  const PART_RE = /__p\d{2}\.\w+$/i, PART_MB = 7;   // хавсралтын хэмжээний хязгаараас доош
+  const PART_RE = /__p\d{2}\.\w+$/i, PART_MB = 7, STEP_RE = /^step_\d+\.(jpe?g|png|webp)$/i;
+  const QS = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new Map(); } })();
+  const EMBED = QS.get('embed') === '1', E_TOOL = QS.get('tool') || '', E_TAB = QS.get('tab') || '';   // хавсралтын хэмжээний хязгаараас доош
 
   const fmtDur = (s) => { if (!(s > 0)) return ''; s = Math.round(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   const fmtDay = (ms) => (ms ? new Date(ms + 8 * 3600e3).toISOString().slice(0, 10) : '');
@@ -93,7 +99,10 @@
     G = rows.map((r) => {
       const ai = att.get(r.OBJECTID) || [];
       const isV = (x) => /^video\//i.test(x.contentType || '') || /\.(mp4|webm|mov|m4v)$/i.test(x.name || '');
-      const vs = ai.filter(isV), p = ai.filter((x) => !isV(x) && /^image\//i.test(x.contentType || 'image/')).sort((p2, q) => q.id - p2.id)[0];
+      const imgs = ai.filter((x) => !isV(x) && /^image\//i.test(x.contentType || 'image/'));
+      const vs = ai.filter(isV), p = imgs.filter((x) => !STEP_RE.test(x.name || '')).sort((p2, q) => q.id - p2.id)[0];
+      const stepAtt = new Map(imgs.filter((x) => STEP_RE.test(x.name || '')).map((x) => [x.name, x]));
+      let steps = []; try { steps = JSON.parse(r.steps || '[]') || []; } catch (e) { steps = []; }
       const u = (x) => CONFIG.tbl + '/' + r.OBJECTID + '/attachments/' + x.id;
       // том видео хэд хэдэн хэсэг (…__p01.mp4, …__p02.mp4) болж хадгалагдана; эс бөгөөс хамгийн сүүлийнх нь
       const parts = vs.filter((x) => PART_RE.test(x.name || '')).sort((a2, b2) => a2.name.localeCompare(b2.name));
@@ -101,7 +110,9 @@
       const vids = parts.length ? parts : (v ? [v] : []);
       return { oid: r.OBJECTID, title: r.title || '', title_en: r.title_en || '', cat: r.cat || 'general', tool: r.tool || '', sub: r.sub || '', link: r.link || '',
         descr: r.descr || '', descr_en: r.descr_en || '', chapters: r.chapters || '', ord: r.ord == null ? 999 : r.ord, dur: r.dur_s, status: r.status || 'ready',
-        upd: r.EditDate || r.CreationDate, video: vids.length ? { urls: vids.map(u), ids: vids.map((x) => x.id), size: vids.reduce((a2, x) => a2 + (x.size || 0), 0), name: r.video_name || vids[0].name.replace(PART_RE, '.mp4') } : null, poster: p ? { url: u(p) } : null };
+        upd: r.EditDate || r.CreationDate, stepsRaw: r.steps || '',
+        steps: steps.map((st) => ({ t: +st.t || 0, title: st.title || '', text: st.text || '', text_en: st.text_en || '', img: st.img && stepAtt.has(st.img) ? u(stepAtt.get(st.img)) : null, imgId: st.img && stepAtt.has(st.img) ? stepAtt.get(st.img).id : null })),
+        stepIds: [...stepAtt.values()].map((x) => x.id), video: vids.length ? { urls: vids.map(u), ids: vids.map((x) => x.id), size: vids.reduce((a2, x) => a2 + (x.size || 0), 0), name: r.video_name || vids[0].name.replace(PART_RE, '.mp4') } : null, poster: p ? { url: u(p) } : null };
     });
   }
   const visible = () => G.filter((g) => ADMIN || g.status !== 'hidden');
@@ -197,7 +208,7 @@
   /* ---------- тоглуулагч ---------- */
   let VID = null;
   function open(oid, scroll) {
-    S.sel = oid; history.replaceState(null, '', '#g=' + oid); renderPlayer();
+    S.sel = oid; history.replaceState(null, '', location.search + '#g=' + oid); renderPlayer();
     if (scroll) $('player').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function renderPlayer() {
@@ -230,16 +241,43 @@
     const href = g.link ? '../' + g.link.replace(/^\/?(ett\/)?/, '') : (g.tool ? '../' + ((window.ETT_TOOLS || []).find((x) => x.id === g.tool) || { path: '' }).path : '');
     if (href && href !== '../') { const a = el('a', { class: 'go', href }, ch, t('go')); a.style.marginLeft = 'auto'; }
     if (gDesc(g)) el('p', { class: 'desc' }, I, gDesc(g));
+    renderSteps(g);
     // агуулга
     const chs = parseChap(g.chapters), cc = $('chapCard'), ol = $('chap'); ol.innerHTML = ''; cc.hidden = !chs.length;
     chs.forEach((c, i) => { const li = el('li', null, ol); const b = el('button', { type: 'button', 'data-i': i }, li); el('time', null, b, fmtDur(c.s) || '0:00'); el('span', null, b, c.lbl);
       b.addEventListener('click', () => { if (!VID) return; VID.currentTime = c.s; VID.play().catch(() => {}); }); });
     // ижил ангиллын бусад
-    const others = visible().filter((x) => x.cat === g.cat).sort(sorter), pc = $('plCard'), pl = $('pl'); pl.innerHTML = '';
-    pc.hidden = others.length < 2; $('plH').textContent = t('same');
+    const others = visible().filter((x) => (EMBED && E_TOOL ? x.tool === E_TOOL : x.cat === g.cat)).sort(sorter), pc = $('plCard'), pl = $('pl'); pl.innerHTML = '';
+    pc.hidden = others.length < 2; $('plH').textContent = EMBED ? t('toolGuides') : t('same');
     others.forEach((x) => { const li = el('li', null, pl); const b = el('button', { type: 'button', 'aria-current': String(x.oid === g.oid) }, li); const th = el('span', { class: 'th' }, b); thumb(th, x, true);
       const tx = el('span', null, b); el('span', { class: 't', style: 'display:block' }, tx, gTitle(x)); el('span', { class: 'd' }, tx, [x.sub, fmtDur(x.dur)].filter(Boolean).join(' · '));
       b.addEventListener('click', () => open(x.oid, false)); });
+  }
+  function renderSteps(g) {
+    const box = $('steps'); box.innerHTML = '';
+    const st = (g.steps || []).filter((x) => x.text || x.img);
+    box.hidden = !st.length; if (!st.length) return;
+    const h = el('h3', null, box); el('span', null, h, t('steps')); el('small', null, h, ' · ' + t('stepsSub'));
+    const ol = el('ol', { class: 'stl' }, box);
+    st.forEach((x, i) => {
+      const li = el('li', { class: 'st' }, ol);
+      const fig = el('div', { class: 'sfig' }, li);
+      if (x.img) {
+        const b = el('button', { type: 'button', class: 'simg', 'aria-label': x.title }, fig);
+        const go = () => blobUrl(x.img).then((u) => { const im = el('img', { src: u, alt: x.title, decoding: 'async' }); b.appendChild(im); }).catch(() => {});
+        if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.disconnect(); go(); } }), { rootMargin: '300px' }); io.observe(b); } else go();
+        b.addEventListener('click', () => zoom(x));
+      }
+      const tx = el('div', { class: 'stx' }, li);
+      const hd = el('div', { class: 'sth' }, tx); el('span', { class: 'sn' }, hd, String(i + 1)); el('b', null, hd, x.title);
+      if (g.video) { const pb = el('button', { type: 'button', class: 'sp' }, hd, t('playFrom', fmtDur(x.t) || '0:00')); pb.addEventListener('click', () => { if (!VID) return; VID.currentTime = x.t; VID.play().catch(() => {}); $('pv').scrollIntoView({ behavior: 'smooth', block: 'start' }); }); }
+      el('p', null, tx, LANG === 'en' && x.text_en ? x.text_en : x.text);
+    });
+  }
+  function zoom(x) {
+    const d = $('zDlg'); $('zImg').src = ''; $('zCap').textContent = x.title;
+    blobUrl(x.img).then((u) => { $('zImg').src = u; }).catch(() => {});
+    d.showModal();
   }
   function hiChap(ts) {
     const g = G.find((x) => x.oid === S.sel); if (!g) return; const chs = parseChap(g.chapters); let k = -1;
@@ -247,7 +285,7 @@
     $('chap').querySelectorAll('button').forEach((b) => b.classList.toggle('on', +b.dataset.i === k));
   }
 
-  function render() { renderCat(); renderList(); renderPlayer(); }
+  function render() { if (!EMBED) { renderCat(); renderList(); } renderPlayer(); }
 
   /* ---------- админ: нэмэх / засах / устгах ---------- */
   let EDIT = null, DEL_ARM = false;
@@ -264,6 +302,7 @@
     $('fSub').value = g ? g.sub : ''; $('fLink').value = g ? g.link : ''; $('fTitle').value = g ? g.title : ''; $('fTitleEn').value = g ? g.title_en : '';
     $('fDesc').value = g ? g.descr : ''; $('fChap').value = g ? g.chapters : ''; $('fOrd').value = g ? g.ord : (visible().length + 1) * 10;
     $('fStatus').value = g ? g.status : 'ready'; $('fVideo').value = '';
+    $('fSteps').value = g ? (g.steps || []).map((x) => x.text).join('\n\n') : ''; $('fShots').checked = false;
     $('fVideoHint').textContent = g && g.video ? t('f.vKeep', g.video.name || '') : t('f.vNone');
     $('fDel').hidden = !g; $('fDel').textContent = t('del'); msg('');
     $('gDlg').showModal();
@@ -278,6 +317,17 @@
         try { const c = document.createElement('canvas'), w = 640, h = Math.round(w * (v.videoHeight || 9) / (v.videoWidth || 16)); c.width = w; c.height = h; c.getContext('2d').drawImage(v, 0, 0, w, h);
           c.toBlob((b) => done({ dur: d, poster: b }), 'image/jpeg', 0.82); } catch (e) { done({ dur: d, poster: null }); } }; };
       setTimeout(() => done({ dur: null, poster: null }), 20000);
+    });
+  }
+  function grabShots(src, times, prog) {   // видеоны тухайн агшнуудаас 1280px JPG
+    return new Promise((ok) => {
+      const v = document.createElement('video'); v.muted = true; v.preload = 'auto'; v.src = src; const out = []; let i = 0;
+      const next = () => { if (i >= times.length) { ok(out); return; } prog(i + 1, times.length); v.currentTime = Math.max(0, Math.min(times[i], (v.duration || 1e9) - 0.3)); };
+      v.onseeked = () => {
+        const c = document.createElement('canvas'), w = Math.min(1280, v.videoWidth || 1280); c.width = w; c.height = Math.round(w * (v.videoHeight || 720) / (v.videoWidth || 1280));
+        try { c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); c.toBlob((b) => { out.push(b); i++; next(); }, 'image/jpeg', 0.82); } catch (e) { out.push(null); i++; next(); }
+      };
+      v.onloadedmetadata = next; v.onerror = () => ok(out);
     });
   }
   async function attach(oid, file, name, replaceId) {
@@ -301,6 +351,13 @@
       let oid = EDIT && EDIT.oid;
       if (oid) { a.OBJECTID = oid; const d = await API.post(CONFIG.tbl + '/updateFeatures', { features: JSON.stringify([{ attributes: a }]) }); if (d.error || !(d.updateResults || [])[0] || !d.updateResults[0].success) throw new Error((d.error && d.error.message) || 'update'); }
       else { const d = await API.post(CONFIG.tbl + '/addFeatures', { features: JSON.stringify([{ attributes: a }]) }); const r = (d.addResults || [])[0]; if (d.error || !r || !r.success) throw new Error((d.error && d.error.message) || 'add'); oid = r.objectId; }
+      // зураган заавар: агуулгын алхам бүрт тайлбар + видеоноос зураг
+      const chs = parseChap(a.chapters), texts = $('fSteps').value.split(/\n\s*\n/).map((x) => x.trim());
+      const old = EDIT ? EDIT.steps || [] : [];
+      let oldRaw = []; try { oldRaw = EDIT && EDIT.stepsRaw ? JSON.parse(EDIT.stepsRaw) : []; } catch (e) { oldRaw = []; }
+      const wantShots = chs.length && (file || $('fShots').checked);
+      let stepsArr = chs.map((c, i) => ({ t: c.s, title: c.lbl, text: texts[i] || '', text_en: (old[i] && old[i].title === c.lbl && old[i].text_en) || '', img: wantShots ? 'step_' + String(i + 1).padStart(2, '0') + '.jpg' : ((oldRaw[i] || {}).img || null) }));
+      if (stepsArr.length || (EDIT && EDIT.stepsRaw)) await API.post(CONFIG.tbl + '/updateFeatures', { features: JSON.stringify([{ attributes: { OBJECTID: oid, steps: stepsArr.length ? JSON.stringify(stepsArr) : null } }]) });
       if (file) {
         const CH = PART_MB * 1048576, n = Math.ceil(file.size / CH), base = file.name.replace(/\.\w+$/, '').replace(/[^\w.-]+/g, '_').slice(0, 80) || 'video';
         const ext = (/\.(\w+)$/.exec(file.name) || [0, 'mp4'])[1].toLowerCase();
@@ -311,6 +368,15 @@
         }
         if (EDIT && EDIT.video) await API.post(CONFIG.tbl + '/' + oid + '/deleteAttachments', { attachmentIds: EDIT.video.ids.join(',') });
         if (meta && meta.poster) { msg(t('upPoster')); await attach(oid, meta.poster, 'poster.jpg', EDIT && EDIT.poster ? attId(EDIT.poster.url) : null); }
+      }
+      if (wantShots) {
+        const src = file ? URL.createObjectURL(file) : (EDIT && EDIT.video ? await videoUrl(EDIT, () => {}) : null);
+        if (src) {
+          const dur = (meta && meta.dur) || (EDIT && EDIT.dur) || 0;
+          const shots = await grabShots(src, chs.map((c, i) => { const nx = i + 1 < chs.length ? chs[i + 1].s : Math.max(c.s + 2, dur - 4); return c.s + 0.6 * (nx - c.s); }), (k, n) => msg(t('upShots', k, n)));
+          if (EDIT && EDIT.stepIds && EDIT.stepIds.length) await API.post(CONFIG.tbl + '/' + oid + '/deleteAttachments', { attachmentIds: EDIT.stepIds.join(',') });
+          for (let i = 0; i < shots.length; i++) { if (shots[i]) { msg(t('upShots', i + 1, shots.length)); await attach(oid, shots[i], stepsArr[i].img); } }
+        }
       }
       msg(t('saved')); BLOB.clear(); await load(); S.sel = oid; $('gDlg').close(); render();
     } catch (err) { msg(t('fail', (err && err.message) || err), true); }
@@ -340,17 +406,26 @@
     $('gForm').addEventListener('submit', save); $('fDel').addEventListener('click', del);
     $('gClose').addEventListener('click', () => $('gDlg').close()); $('fCancel').addEventListener('click', () => $('gDlg').close());
     $('fCat').addEventListener('change', () => fillSelects($('fCat').value, ''));
+    $('zClose').addEventListener('click', () => $('zDlg').close());
+    $('zDlg').addEventListener('click', (e) => { if (e.target === $('zDlg')) $('zDlg').close(); });
   }
   function showError(s) { const b = $('errbox'); b.textContent = s; b.style.display = 'block'; $('loading').style.display = 'none'; }
   async function start() {
     try { await load(); } catch (e) { showError(t('loadErr', (e && e.message) || e)); return; }
     $('loading').style.display = 'none'; $('gl').hidden = false;
-    const m = /g=(\d+)/.exec(location.hash); if (m && G.some((g) => g.oid === +m[1])) { S.sel = +m[1]; const g = G.find((x) => x.oid === S.sel); S.cat = g.cat; }
+    const m = /g=(\d+)/.exec(location.hash);
+    if (EMBED) {   // хэрэгслийн хуудаснаас нээсэн: тухайн таб-ын заавар
+      const mine = visible().filter((x) => !E_TOOL || x.tool === E_TOOL).sort(sorter);
+      const tabOf = (x) => (/#([\w-]+)/.exec(x.link || '') || [0, ''])[1];
+      const pick = (m && mine.find((x) => x.oid === +m[1])) || mine.find((x) => E_TAB && tabOf(x) === E_TAB) || mine[0];
+      if (pick) { S.sel = pick.oid; S.cat = pick.cat; }
+    } else if (m && G.some((g) => g.oid === +m[1])) { S.sel = +m[1]; const g = G.find((x) => x.oid === S.sel); S.cat = g.cat; }
     else { const c = /c=([\w-]+)/.exec(location.hash); if (c) S.cat = c[1]; }
     render();
   }
   function setAdmin(on) { ADMIN = !!on; document.body.classList.toggle('is-admin', ADMIN); }
   function boot() {
+    if (EMBED) document.body.classList.add('embed');
     applyI18n(); wire();
     if (window.GUIDES_FIXTURE) {   // зөвхөн локал туршилтад
       const fx = window.GUIDES_FIXTURE; API = fx.api; USER = fx.user || ''; setAdmin(fx.admin !== false); TOKEN = () => null; start(); return;
