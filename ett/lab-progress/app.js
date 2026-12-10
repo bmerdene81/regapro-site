@@ -20,6 +20,7 @@
     phot: SV + 'Sample_photos/FeatureServer/0',       // дээжийн зураг: OneDrive «00.Sample Inspection» → сайтын «Зураг шинэчлэх» (админ)
     fph: SV + 'service_e2a62e28a59f48c0a380402e682d994d/FeatureServer/1',   // дээж авах үеийн (талбайн) зураг — Дээжийн бүртгэл
     phMax: 2048,       // хуулахдаа зургийн урт талыг ийм px болгож багасгана
+    speed: SV + 'Lab_Speed/FeatureServer/0',          // Хурдны шалгалт — raw файлаас өдөр бүр тооцоолсон (хуваарьт ажил)
     sum: SV + 'Lab_Summary/FeatureServer/0',          // Summary Sheet_all.xlsx (админ товчоор)
     qa: SV + 'Lab_QA/FeatureServer/0',                 // QC/QA алдааны нэгдсэн жагсаалт (QA_web.xlsx, сард 1 удаа)
     logTitle: 'ETT_log_data',                         // лог өгөгдлийн Excel (давхарга) — Зөвлөмжийн хэрэгжилт
@@ -2680,6 +2681,7 @@
   async function qcxLoad() {
     QX.st = 'load';
     try { if (SM.rows.some((r) => r.k === 'dens')) await sumSheetRows('dens'); if (SM.rows.some((r) => r.k === 'sg')) await sumSheetRows('sg'); QX.stamp = Date.now(); QX.st = 'ok'; } catch (e) { QX.st = 'err'; QX.err = (e && e.message) || String(e); }
+    try { QX.speed = (await queryAll(CONFIG.speed, 'OBJECTID')).map((f) => f.attributes); } catch (e) { QX.speed = null; }   // хүснэгт байхгүй/эрхгүй бол хавтас сонгох хэлбэрээр
     if (TAB === 'qcx') renderQcx();
   }
   function renderQcx() {
@@ -2698,6 +2700,7 @@
       });
     }
     window.QCX.render(body, { rows: SM.rows, dataOf: (oid) => SM.data[oid], stamp: QX.stamp, inspN: QX.siN, inspOf: (sid) => QX.ins.get(String(sid || '').toUpperCase()), inspAll: () => QX.ins, today: ubDate(Date.now()),
+      speedRows: QX.speed, speedStamp: QX.stamp, admin: ADMIN,
       get lang() { return LANG; }, lithName, labOnly: (h) => LAB_ONLY.has(String(h || '').toUpperCase()), holeRank, onSample: (sid) => sumOpen(sid), loadLib, saveBlob });
   }
 
