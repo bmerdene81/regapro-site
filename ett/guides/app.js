@@ -68,6 +68,7 @@
   let G = [];   // заавар
   const S = { cat: 'all', sub: '', q: '', sel: null };
   const BLOB = new Map();
+  const PART_RE = /__p\d{2}\.\w+$/i, PART_MB = 7;   // хавсралтын хэмжээний хязгаараас доош
 
   const fmtDur = (s) => { if (!(s > 0)) return ''; s = Math.round(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   const fmtDay = (ms) => (ms ? new Date(ms + 8 * 3600e3).toISOString().slice(0, 10) : '');
@@ -92,11 +93,15 @@
     G = rows.map((r) => {
       const ai = att.get(r.OBJECTID) || [];
       const isV = (x) => /^video\//i.test(x.contentType || '') || /\.(mp4|webm|mov|m4v)$/i.test(x.name || '');
-      const v = ai.filter(isV).sort((p, q) => q.id - p.id)[0], p = ai.filter((x) => !isV(x) && /^image\//i.test(x.contentType || 'image/')).sort((p2, q) => q.id - p2.id)[0];
+      const vs = ai.filter(isV), p = ai.filter((x) => !isV(x) && /^image\//i.test(x.contentType || 'image/')).sort((p2, q) => q.id - p2.id)[0];
       const u = (x) => CONFIG.tbl + '/' + r.OBJECTID + '/attachments/' + x.id;
+      // том видео хэд хэдэн хэсэг (…__p01.mp4, …__p02.mp4) болж хадгалагдана; эс бөгөөс хамгийн сүүлийнх нь
+      const parts = vs.filter((x) => PART_RE.test(x.name || '')).sort((a2, b2) => a2.name.localeCompare(b2.name));
+      const v = parts.length ? null : vs.sort((p2, q) => q.id - p2.id)[0];
+      const vids = parts.length ? parts : (v ? [v] : []);
       return { oid: r.OBJECTID, title: r.title || '', title_en: r.title_en || '', cat: r.cat || 'general', tool: r.tool || '', sub: r.sub || '', link: r.link || '',
         descr: r.descr || '', descr_en: r.descr_en || '', chapters: r.chapters || '', ord: r.ord == null ? 999 : r.ord, dur: r.dur_s, status: r.status || 'ready',
-        upd: r.EditDate || r.CreationDate, video: v ? { url: u(v), size: v.size, name: v.name } : null, poster: p ? { url: u(p) } : null };
+        upd: r.EditDate || r.CreationDate, video: vids.length ? { urls: vids.map(u), ids: vids.map((x) => x.id), size: vids.reduce((a2, x) => a2 + (x.size || 0), 0), name: r.video_name || vids[0].name.replace(PART_RE, '.mp4') } : null, poster: p ? { url: u(p) } : null };
     });
   }
   const visible = () => G.filter((g) => ADMIN || g.status !== 'hidden');
@@ -112,6 +117,14 @@
   function blobUrl(url) {
     if (BLOB.has(url)) return BLOB.get(url);
     const p = API.blob(url).then((b) => URL.createObjectURL(b)); p.catch(() => BLOB.delete(url)); BLOB.set(url, p); return p;
+  }
+  const VURL = new Map();
+  function videoUrl(g, prog) {   // хэсгүүдийг татаж нэгтгэнэ (нэг удаа)
+    const key = g.video.urls.join('|'); if (VURL.has(key)) return VURL.get(key);
+    let k = 0; const n = g.video.urls.length; prog(0, n);
+    const pr = Promise.all(g.video.urls.map((u) => API.blob(u).then((b) => { prog(++k, n); return b; })))
+      .then((bs) => URL.createObjectURL(new Blob(bs, { type: 'video/mp4' })));
+    pr.catch(() => VURL.delete(key)); VURL.set(key, pr); return pr;
   }
   let IO = null;
   function thumb(box, g, small) {
@@ -198,10 +211,12 @@
       const v = el('video', { controls: '', playsinline: '', preload: 'metadata' }, pv); VID = v;
       if (g.poster) blobUrl(g.poster.url).then((u) => { if (VID === v) v.poster = u; }).catch(() => {});
       const tok = TOKEN();
-      if (tok) v.src = g.video.url + '?token=' + encodeURIComponent(tok);   // хөтөч өөрөө хэсэгчлэн татна — шууд тоглоно
+      if (tok && g.video.urls.length === 1) v.src = g.video.urls[0] + '?token=' + encodeURIComponent(tok);   // хөтөч өөрөө хэсэгчлэн татна — шууд тоглоно
       else {
         const ld = el('div', { class: 'ld', style: 'position:absolute;inset:0;justify-content:center' }, pv); el('span', null, ld, t('vLoad'));
-        blobUrl(g.video.url).then((u) => { if (VID !== v) return; ld.remove(); v.src = u; }).catch((e) => { ld.textContent = t('vErr', (e && e.message) || e); });
+        const bar = el('span', { class: 'bar' }, ld), bi = el('i', null, bar);
+        videoUrl(g, (k, n) => { bi.style.width = Math.round(100 * k / n) + '%'; })
+          .then((u) => { if (VID !== v) return; ld.remove(); v.src = u; }).catch((e) => { ld.textContent = t('vErr', (e && e.message) || e); });
       }
       v.addEventListener('timeupdate', () => hiChap(v.currentTime));
     }
@@ -287,8 +302,14 @@
       if (oid) { a.OBJECTID = oid; const d = await API.post(CONFIG.tbl + '/updateFeatures', { features: JSON.stringify([{ attributes: a }]) }); if (d.error || !(d.updateResults || [])[0] || !d.updateResults[0].success) throw new Error((d.error && d.error.message) || 'update'); }
       else { const d = await API.post(CONFIG.tbl + '/addFeatures', { features: JSON.stringify([{ attributes: a }]) }); const r = (d.addResults || [])[0]; if (d.error || !r || !r.success) throw new Error((d.error && d.error.message) || 'add'); oid = r.objectId; }
       if (file) {
-        msg(t('upVideo', (file.size / 1048576).toFixed(1)));
-        await attach(oid, file, file.name, EDIT && EDIT.video ? attId(EDIT.video.url) : null);
+        const CH = PART_MB * 1048576, n = Math.ceil(file.size / CH), base = file.name.replace(/\.\w+$/, '').replace(/[^\w.-]+/g, '_').slice(0, 80) || 'video';
+        const ext = (/\.(\w+)$/.exec(file.name) || [0, 'mp4'])[1].toLowerCase();
+        for (let i = 0; i < n; i++) {
+          msg(t('upVideo', (file.size / 1048576).toFixed(1)) + (n > 1 ? ' ' + (i + 1) + '/' + n : ''));
+          const part = n > 1 ? file.slice(i * CH, Math.min(file.size, (i + 1) * CH), file.type || 'video/mp4') : file;
+          await attach(oid, part, n > 1 ? base + '__p' + String(i + 1).padStart(2, '0') + '.' + ext : base + '.' + ext);
+        }
+        if (EDIT && EDIT.video) await API.post(CONFIG.tbl + '/' + oid + '/deleteAttachments', { attachmentIds: EDIT.video.ids.join(',') });
         if (meta && meta.poster) { msg(t('upPoster')); await attach(oid, meta.poster, 'poster.jpg', EDIT && EDIT.poster ? attId(EDIT.poster.url) : null); }
       }
       msg(t('saved')); BLOB.clear(); await load(); S.sel = oid; $('gDlg').close(); render();
@@ -341,8 +362,8 @@
       API = {
         get: (url, q) => esriRequest(url, { query: Object.assign({ f: 'json' }, q), responseType: 'json' }).then((r) => r.data),
         post: (url, q) => esriRequest(url, { method: 'post', query: Object.assign({ f: 'json' }, q), responseType: 'json' }).then((r) => r.data),
-        form: (url, fd) => esriRequest(url, { method: 'post', body: fd, responseType: 'json' }).then((r) => r.data),
-        blob: (url) => esriRequest(url, { responseType: 'blob' }).then((r) => r.data)
+        form: (url, fd) => esriRequest(url, { method: 'post', body: fd, responseType: 'json', timeout: 0 }).then((r) => r.data),
+        blob: (url) => esriRequest(url, { responseType: 'blob', timeout: 0 }).then((r) => r.data)
       };
       TOKEN = () => { const c = esriId.findCredential('https://services6.arcgis.com/kXYSrbCkSfymtsXt/arcgis/rest/services') || esriId.findCredential(sharing); return c && c.token; };
       let started = false;
