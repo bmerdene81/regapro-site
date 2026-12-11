@@ -54,6 +54,16 @@
     }
     return P.cond === 'crushed' ? { ok: true, why: 'crushedIdx', warn: true } : { ok: true, why: 'index' };   // чийг, хувийн жин — жижиг хэсэг ч хангалттай; бутарсан бол анхааруулна
   }
+  // Зүүн талын шүүлтүүр самбар (Статистик табынхтай ижил хэв) — speedx.js-д мөн ашиглана
+  const SIDE = {
+    group: (title, body, extra) => '<div class="qf-g"><div class="qf-gl"><span>' + esc(title) + '</span>' + (extra || '') + '</div>' + body + '</div>',
+    radio: (items, attr, cur) => items.map(([v, l, n, c]) => '<button type="button" class="qf-it' + (cur === v ? ' on' : '') + '" ' + attr + '="' + esc(v) + '">' + (c ? '<i class="qf-sw" style="background:' + c + '"></i>' : '') + '<span>' + esc(l) + '</span>' + (n != null ? '<small>' + n + '</small>' : '') + '</button>').join(''),
+    checks: (items, attr, sel) => items.map(([v, l, n, c]) => { const on = !sel || sel.has(v); return '<button type="button" class="qf-ck' + (on ? ' on' : '') + (n === 0 ? ' nil' : '') + '" ' + attr + '="' + esc(v) + '" aria-pressed="' + on + '"><i class="qf-bx"></i>' + (c ? '<i class="qf-sw" style="background:' + c + '"></i>' : '') + '<span>' + esc(l) + '</span>' + (n != null ? '<small>' + n + '</small>' : '') + '</button>'; }).join(''),
+    allNone: (attr, T) => '<button type="button" class="qf-a" ' + attr + '="all">' + esc(T.selAll) + '</button><button type="button" class="qf-a" ' + attr + '="none">' + esc(T.selNone) + '</button>',
+    toggle: (sel, v, all) => { const s = sel ? new Set(sel) : new Set(all); if (s.has(v)) s.delete(v); else s.add(v); return all.every((x) => s.has(x)) ? null : s; },
+    pick: (v, all) => (v === 'all' ? null : v === 'none' ? new Set() : null),
+    has: (sel, v) => !sel || sel.has(v)
+  };
   const LATE_DAYS = 14;
   const RULES = ['ucs', 'ratio', 'mc', 'dens', 'sg'];
   const RC = { ucs: '#e07b24', ratio: '#c0563a', mc: '#2a7fd4', dens: '#1f6fb8', sg: '#5b7fa8' };
@@ -70,6 +80,8 @@
 
   const TX = {
     mn: {
+      side: { per: 'Хугацаа', rule: 'Шалгуур', st: 'Төлөв', holes: 'Цооног', depth: 'Гүн', test: 'Туршилт', all: 'Бүгд', noDepth: 'Гүн тодорхойгүй', lith: 'Литологи', hard: 'Хатуулаг', noVal: 'Тодорхойгүй' }, selAll: 'Бүгд', selNone: 'Арилгах',
+      hNeed: 'Хэрэгтэй урт', hHave: 'Байгаа урт', small: 'жижиг', crk: 'ан цавтай', noLeft: 'үлдээгүй',
       vr: 'Зөвлөмж', vq: 'Давтан турших дээж', vs: 'Хадгалалтын нөлөө', vv: 'Хурдны шалгалт',
       rec: { h: 'Туршилтын төлөвлөгөөнд оруулах зөвлөмж · 26.07.24', sub: 'Дупликат дээжийн шинжилгээ, чанарын хяналт. Дараагийн цооногоос эхлэн мөрдөнө.', auto: 'Автоматаар шалгана', man: 'Лабораторид хянана',
         t: ['Нэг тэнхлэг (UCS)', 'Суналтын бат бөх (TS)', 'Чийгийн агууламж', 'Нягт', 'Хувийн жин (SSD)', 'Гурван тэнхлэг', 'Шилжилтийн бат бөх', 'DUP хийх боломж, хугацаа'],
@@ -109,7 +121,7 @@
       skip: (n, r) => r + ': ' + n + ' дээж литологи эсвэл хязгааргүй тул шалгагдаагүй',
       noDens: 'Чийгтэй нягтын (DEN_MO) өгөгдөл олдсонгүй — нягтын шалгалт хийгдсэнгүй.',
       labOnly: 'зөвхөн лаб', excel: 'Excel', file: 'qc_dup',
-      xs: 'QC_DUP', xr: { sid: 'Дээж', hole: 'Цооног', from: 'FROM', lith: 'Литологи', rule: 'Шалгуур', val: 'Анхны утга', lim: 'Хязгаар', dup: 'DUP үр дүн', n: 'DUP тоо', cm: 'Дээжийн байдал', fz: 'DUP боломж', note: 'Бүртгэлийн тэмдэглэл', dcm: 'Duplicate CM', wait: 'Хүлээсэн хоног', st: 'Төлөв' },
+      xs: 'QC_DUP', xr: { need: 'Шаардлагатай урт, см', have: 'Байгаа урт, см', sid: 'Дээж', hole: 'Цооног', from: 'FROM', lith: 'Литологи', rule: 'Шалгуур', val: 'Анхны утга', lim: 'Хязгаар', dup: 'DUP үр дүн', n: 'DUP тоо', cm: 'Дээжийн байдал', fz: 'DUP боломж', note: 'Бүртгэлийн тэмдэглэл', dcm: 'Duplicate CM', wait: 'Хүлээсэн хоног', st: 'Төлөв' },
       se: {
         sub: 'Дээж авснаас туршсан хүртэлх хоног (S_DATE → T_DATE) · литологи бүрийн медиан · ≥ ' + SE_MIN_N + ' дээжтэй цэгийг харуулна (гүн сонгосон үед ≥ 3, цөөн дээжтэйг бүдэг) · шугам хоосон хугацааг алгасна',
         t: { mc: 'Чийгийн агууламж', ucs: 'Нэг тэнхлэг (UCS)', bts: 'Суналтын бат бөх (TS)' },
@@ -121,6 +133,8 @@
       }
     },
     en: {
+      side: { per: 'Period', rule: 'Check', st: 'Status', holes: 'Holes', depth: 'Depth', test: 'Test', all: 'All', noDepth: 'No depth', lith: 'Lithology', hard: 'Hardness', noVal: 'Unknown' }, selAll: 'All', selNone: 'None',
+      hNeed: 'Length needed', hHave: 'Length avail.', small: 'small', crk: 'cracked', noLeft: 'none left',
       vr: 'Recommendation', vq: 'Samples to re-test', vs: 'Storage effect', vv: 'Speed checks',
       rec: { h: 'Recommendation for the test plan · 26.07.24', sub: 'Duplicate sample testing and quality control. Applies from the next hole onward.', auto: 'Checked automatically', man: 'Reviewed at the lab',
         t: ['Uniaxial (UCS)', 'Tensile strength (TS)', 'Moisture content', 'Density', 'Specific gravity (SSD)', 'Triaxial', 'Shear strength', 'DUP feasibility and timing'],
@@ -160,7 +174,7 @@
       skip: (n, r) => n + ' samples not checked for ' + r + ' (no lithology or no limit)',
       noDens: 'No bulk density (DEN_MO) data found — density check skipped.',
       labOnly: 'lab only', excel: 'Excel', file: 'qc_dup',
-      xs: 'QC_DUP', xr: { sid: 'Sample', hole: 'Hole', from: 'FROM', lith: 'Lithology', rule: 'Check', val: 'Original', lim: 'Range', dup: 'DUP results', n: 'DUP count', cm: 'Sample condition', fz: 'DUP possible', note: 'Inspection note', dcm: 'Duplicate CM', wait: 'Days waiting', st: 'Status' },
+      xs: 'QC_DUP', xr: { need: 'Length needed, cm', have: 'Length available, cm', sid: 'Sample', hole: 'Hole', from: 'FROM', lith: 'Lithology', rule: 'Check', val: 'Original', lim: 'Range', dup: 'DUP results', n: 'DUP count', cm: 'Sample condition', fz: 'DUP possible', note: 'Inspection note', dcm: 'Duplicate CM', wait: 'Days waiting', st: 'Status' },
       se: {
         sub: 'Days from sampling to testing (S_DATE → T_DATE) · median by lithology · points with ≥ ' + SE_MIN_N + ' samples (≥ 3 when a depth is selected; small ones faded) · lines skip empty periods',
         t: { mc: 'Moisture content', ucs: 'Uniaxial (UCS)', bts: 'Tensile strength (TS)' },
@@ -300,7 +314,7 @@
         const vs = g.orig.map((r) => num(r.v)).filter((x) => x != null); if (!vs.length) return;
         const r0 = g.orig.find((r) => r.sd && r.td) || g.orig[0], d = dDiff(r0.sd, r0.td);
         if (d == null || d < 0) { noDate.add(g.base); return; }
-        pts.push({ d, v: mean(vs), l: lithKey((g.orig.find((x) => x.lith) || {}).lith), z: depthKey(num(r0.fr)) });
+        pts.push({ d, v: mean(vs), l: lithKey((g.orig.find((x) => x.lith) || {}).lith), z: depthKey(num(r0.fr)), h: r0.hole || '', r: ctx.hardOf ? ctx.hardOf(r0.sid, r0.hole, r0.fr) : null });
       });
       out[k] = Object.assign(seStats(pts), { allPts: pts, noDate: noDate.size });
     });
@@ -330,18 +344,35 @@
   }
   function renderStorage(T, ctx) {
     if (!ST.se || ST.seKey !== ST.key) { ST.se = storage(ctx); ST.seKey = ST.key; }
-    const SE = ST.se, zSel = ST.seZ || '';
+    const SE = ST.se, zAll = DEPTHS.map((x) => x[2]).concat('');
     const fmtCh = (s, dec) => { const f = s.find((p) => p.n >= SE_MIN_N), l = s.slice().reverse().find((p) => p.n >= SE_MIN_N); if (!f || !l || f === l) return '–'; const d = l.m - f.m; return (d > 0 ? '+' : '') + d.toFixed(dec); };
     const rhoTxt = (r) => (r == null ? '–' : r.toFixed(2));
-    const has = (z) => SE_TESTS.some(([k]) => SE[k] && SE[k].allPts.some((p) => p.z === z));
-    const seg = '<div class="qx-segs qx-sebys"><span class="qx-mute qx-sel">' + esc(T.se.depth) + '</span>' + [['', T.se.zAll]].concat(DEPTHS.map((x) => [x[2], T.se.zU(x[2])])).map(([v, l]) => '<button type="button" class="qx-seg' + (zSel === v ? ' on' : '') + '" data-qsz="' + esc(v) + '"' + (v && !has(v) ? ' disabled' : '') + '>' + esc(l) + '</button>').join('') + '</div>';
-    return '<div class="qx-top">' + seg + '</div>' + SE_TESTS.map(([k, unit, dec]) => {
+    const allPts = [].concat(...SE_TESTS.map(([k]) => (SE[k] ? SE[k].allPts : [])));
+    const cntL = (l) => allPts.filter((p) => (p.l || '') === l).length;
+    const holes = [...new Set(allPts.map((p) => p.h).filter(Boolean))].sort((a, b) => ctx.holeRank(a) - ctx.holeRank(b) || a.localeCompare(b));
+    ST.seHolesAll = holes;
+    const zOk0 = (p) => SIDE.has(ST.seZs, p.z), hOk0 = (p) => SIDE.has(ST.seHs, p.h), lOk0 = (p) => SIDE.has(ST.seLs, p.l || ''), rOk0 = (p) => SIDE.has(ST.seRs, p.r || '');
+    const zOk = (p) => zOk0(p) && lOk0(p) && rOk0(p), hOk = (p) => hOk0(p);
+    const liths = [...new Set(allPts.map((p) => p.l || ''))].sort((a, b) => (a ? 0 : 1) - (b ? 0 : 1) || cntL(b) - cntL(a));
+    const hards = allPts.some((p) => p.r != null) ? [...new Set(allPts.map((p) => p.r || ''))].sort((a, b) => (a ? 0 : 1) - (b ? 0 : 1) || a.localeCompare(b)) : [];
+    ST.seLithAll = liths; ST.seHardAll = hards;
+    const cnt = (fn) => Math.max(0, ...SE_TESTS.map(([k]) => (SE[k] ? SE[k].allPts.filter(fn).length : 0)));   // туршилт бүрийн дээжийн тооны их нь
+    const only = (skip) => (p) => (skip === 'z' || zOk0(p)) && (skip === 'h' || hOk0(p)) && (skip === 'l' || lOk0(p)) && (skip === 'r' || rOk0(p));
+    const zItems = DEPTHS.map((x) => [x[2], T.se.zU(x[2]), cnt((p) => p.z === x[2] && only('z')(p))]); if (allPts.some((p) => !p.z)) zItems.push(['', T.side.noDepth, cnt((p) => !p.z && only('z')(p))]);
+    const side = '<aside class="qf-side">'
+      + SIDE.group(T.side.depth, SIDE.checks(zItems, 'data-qzc', ST.seZs), SIDE.allNone('data-qza', T))
+      + SIDE.group(T.side.lith, SIDE.checks(liths.map((l) => [l, l ? l + (ctx.lithName(l) ? ' ' + ctx.lithName(l).split(/[ ,]/)[0] : '') : T.side.noVal, cnt((p) => (p.l || '') === l && only('l')(p)), l ? SE_LC[l] || '#9aa4ad' : '']), 'data-qslc', ST.seLs), SIDE.allNone('data-qsla', T))
+      + (hards.length ? SIDE.group(T.side.hard, SIDE.checks(hards.map((r) => [r, r || T.side.noVal, cnt((p) => (p.r || '') === r && only('r')(p))]), 'data-qsrc', ST.seRs), SIDE.allNone('data-qsra', T)) : '')
+      + SIDE.group(T.side.holes, SIDE.checks(holes.map((h) => [h, h, cnt((p) => p.h === h && only('h')(p))]), 'data-qshc', ST.seHs), SIDE.allNone('data-qsha', T))
+      + '</aside>';
+    const filt = !!(ST.seZs || ST.seHs || ST.seLs || ST.seRs);
+    const zTag = filt ? ' · <b>' + esc([ST.seZs ? zItems.filter((x) => ST.seZs.has(x[0])).map((x) => x[1]).join(', ') || '–' : '', ST.seLs ? [...ST.seLs].map((l) => l || T.side.noVal).join(', ') : '', ST.seRs ? [...ST.seRs].map((r) => r || T.side.noVal).join(', ') : '', ST.seHs ? (ST.seHs.size + ' ' + T.side.holes.toLowerCase()) : ''].filter(Boolean).join(' · ')) + '</b>' : '';
+    return '<div class="qf">' + side + '<div class="qf-main"><p class="qx-mute qx-se-sub">' + esc(T.se.sub) + '</p>' + SE_TESTS.map(([k, unit, dec]) => {
       const S0 = SE[k]; if (!S0 || !S0.allPts.length) return '';
-      const S = Object.assign(seStats(zSel ? S0.allPts.filter((p) => p.z === zSel) : S0.allPts), { noDate: zSel ? 0 : S0.noDate });
-      const zTag = zSel ? ' · <b>' + esc(T.se.zU(zSel)) + '</b>' : '';
+      const S = Object.assign(seStats(S0.allPts.filter((p) => zOk(p) && hOk(p))), { noDate: filt ? 0 : S0.noDate });
       if (!S.pts.length) return '<div class="card mt qx-se"><div class="qx-se-h"><h3>' + esc(T.se.t[k]) + '</h3><span class="qx-mute">' + zTag + '</span></div><p class="hint2">' + esc(T.se.none) + '</p></div>';
       const groups = S.liths.map((l) => ({ name: l, s: S.by.get(l), rho: S.rhoBy.get(l), col: SE_LC[l] || '#9aa4ad', n: S.pts.filter((p) => p.l === l).length, sub: ctx.lithName(l) || '' }));
-      const on = groups.filter((g) => g.n >= (zSel ? 10 : 30)).slice(0, 6);
+      const on = groups.filter((g) => g.n >= (filt ? 10 : 30)).slice(0, 6);
       const legend = '<div class="qx-se-lg"><span><i style="border-top:3px dashed #12344a"></i>' + esc(T.se.all) + '</span>' + on.map((g) => '<span><i style="background:' + g.col + '"></i>' + esc(g.name) + '</span>').join('') + '</div>';
       const head = '<tr><th>' + esc(T.lith) + '</th>' + BINS.map((b) => '<th class="num">' + esc(b[2]) + '</th>').join('') + '<th class="num" title="' + esc(T.se.chTip) + '">' + esc(T.se.ch) + '</th><th class="num qx-rho" title="' + esc(T.se.rhoTip) + '">ρ</th></tr>';
       const row = (g, bold) => '<tr' + (bold ? ' class="qx-se-all"' : '') + '><td>' + (bold ? '<b>' + esc(T.se.all) + '</b>' : '<b>' + esc(g.name) + '</b>' + (g.sub ? ' <span class="qx-mute">' + esc(g.sub) + '</span>' : '')) + '</td>'
@@ -349,8 +380,8 @@
         + '<td class="num"><b>' + fmtCh(g.s, dec) + '</b></td><td class="num">' + rhoTxt(g.rho) + '</td></tr>';
       const tbl = '<div class="tblwrap"><table class="tbl qx-se-t"><thead>' + head + '</thead><tbody>' + row({ s: S.all, rho: S.rho }, true) + groups.filter((g) => g.n >= SE_MIN_N).map((g) => row(g)).join('') + '</tbody></table></div>';
       return '<div class="card mt qx-se"><div class="qx-se-h"><h3>' + esc(T.se.t[k]) + '</h3><span class="qx-mute">' + esc(T.se.kpi(S.pts.length, S.dMed, S.dMax)) + zTag + (S.noDate ? ' · ' + esc(T.se.noDate(S.noDate)) : '') + ' · ' + esc(T.se.rho) + ': <b>' + rhoTxt(S.rho) + '</b></span></div>'
-        + '<div class="qx-se-g"><div>' + legend + chartSvg(S, k, unit, dec, T, on, zSel ? 3 : SE_MIN_N) + '</div><div>' + tbl + '</div></div></div>';
-    }).join('');
+        + '<div class="qx-se-g"><div>' + legend + chartSvg(S, k, unit, dec, T, on, filt ? 3 : SE_MIN_N) + '</div><div>' + tbl + '</div></div></div>';
+    }).join('') + '</div></div>';
   }
 
   function renderRec(T, ctx, R) {
@@ -365,7 +396,7 @@
       + '<div class="qx-recg"><div class="qx-recc">' + card(0) + card(1) + card(3) + '</div><div class="qx-recc">' + card(2) + card(4) + '</div><div class="qx-recc">' + card(7) + card(5) + card(6) + '</div></div>';
   }
 
-  const ST = { view: 'r', seZ: '', rule: '', st: '', fz: '', hole: '', q: '', per: 'after', lim: 200, res: null, key: '', se: null, seKey: '' };
+  const ST = { view: 'r', seZs: null, seHs: null, seLs: null, seRs: null, holes: null, rule: '', st: '', fz: '', hole: '', q: '', per: 'after', lim: 200, res: null, key: '', se: null, seKey: '' };
 
   function render(root, ctx) {
     const T = TX[ctx.lang === 'en' ? 'en' : 'mn'];
@@ -373,10 +404,10 @@
     if (!ST.res || ST.key !== key) { ST.res = compute(ctx); ST.key = key; }
     const views = '<div class="qx-views" role="tablist">' + [['r', T.vr], ['q', T.vq], ['s', T.vs], ['v', T.vv]].map(([v, l]) => '<button type="button" role="tab" data-qv="' + v + '" aria-selected="' + (ST.view === v) + '">' + esc(l) + '</button>').join('') + '</div>';
     if (ST.view === 'v' && window.SPEEDX) {
-      root.innerHTML = views + '<div class="sx"></div>';
+      root.innerHTML = views + '<div class="vx"></div>';
       if (!root.__qx) { root.__qx = true; wire(root); }
       root.__ctx = ctx; root.__list = []; root.__T = T;
-      window.SPEEDX.render(root.querySelector('.sx'), ctx); return;
+      window.SPEEDX.render(root.querySelector('.vx'), ctx); return;
     }
     if (ST.view === 'r') {
       root.innerHTML = views + renderRec(T, ctx, ST.res);
@@ -384,15 +415,16 @@
       root.__ctx = ctx; root.__list = []; root.__T = T; return;
     }
     if (ST.view === 's') {
-      root.innerHTML = views + '<p class="qx-mute qx-se-sub">' + esc(T.se.sub) + '</p>' + renderStorage(T, ctx);
+      root.innerHTML = views + renderStorage(T, ctx);
       if (!root.__qx) { root.__qx = true; wire(root); }
       root.__ctx = ctx; root.__list = []; root.__T = T; return;
     }
     const R = ST.res, inPer = (td) => ST.per === 'all' || (!!td && td >= LETTER), all = R.list.filter((x) => inPer(x.td));
     const holes = [...new Set(all.map((x) => x.hole).filter(Boolean))].sort((a, b) => ctx.holeRank(a) - ctx.holeRank(b) || a.localeCompare(b));
-    if (ST.hole && !holes.includes(ST.hole)) ST.hole = '';
+    if (ST.holes) ST.holes = new Set([...ST.holes].filter((h) => holes.includes(h)));
     const q = ST.q.trim().toUpperCase();
-    const base = all.filter((x) => (!ST.hole || x.hole === ST.hole) && (!q || String(x.sid).toUpperCase().includes(q)));
+    const pre = all.filter((x) => !q || String(x.sid).toUpperCase().includes(q));
+    const base = pre.filter((x) => SIDE.has(ST.holes, x.hole));
     const stOk = (x, s) => !s || (s === 'late' ? x.late : x.st === s);
     const fzOf = (x) => (x.st === 'ok' ? '' : x.F.why);
     const list = base.filter((x) => (!ST.rule || x.rule === ST.rule) && stOk(x, ST.st) && (!ST.fz || fzOf(x) === ST.fz))
@@ -415,10 +447,16 @@
       return '<button type="button" class="qx-seg' + (ST.st === s ? ' on' : '') + (s ? ' ' + s : '') + '" data-qs="' + s + '">' + esc(s === 'late' ? T.late : s ? T.st[s] : T.all) + ' <b>' + n + '</b></button>';
     }).join('');
     const per = '<div class="qx-segs qx-per" role="group">' + ['after', 'all'].map((v) => '<button type="button" class="qx-seg' + (ST.per === v ? ' on' : '') + '" data-qp="' + v + '">' + esc(T.per[v]) + '</button>').join('') + '</div>';
-    const tools = '<div class="qx-tools"><div class="qx-segs" role="group">' + seg + '</div><span class="qx-fill"></span>'
-      + '<select data-qh aria-label="' + esc(T.h.hole) + '"><option value="">' + esc(T.allHoles) + '</option>' + holes.map((h) => '<option' + (h === ST.hole ? ' selected' : '') + '>' + esc(h) + '</option>').join('') + '</select>'
+    const inR = (x) => !ST.rule || x.rule === ST.rule;
+    const side = '<aside class="qf-side">'
+      + SIDE.group(T.side.per, SIDE.radio(['after', 'all'].map((v) => [v, T.per[v]]), 'data-qp', ST.per))
+      + SIDE.group(T.side.rule, SIDE.radio([['', T.side.all, base.length]].concat(RULES.map((r) => [r, T.r[r], base.filter((x) => x.rule === r).length, RC[r]])), 'data-qr', ST.rule))
+      + SIDE.group(T.side.st, SIDE.radio(['', 'open', 'late', 'still', 'short', 'ok'].map((st) => [st, st === 'late' ? T.late : st ? T.st[st] : T.side.all, base.filter((x) => inR(x) && stOk(x, st)).length]), 'data-qs', ST.st))
+      + SIDE.group(T.side.holes, SIDE.checks(holes.map((h) => [h, h, pre.filter((x) => x.hole === h && inR(x) && stOk(x, ST.st)).length]), 'data-qhc', ST.holes), SIDE.allNone('data-qha', T))
+      + '</aside>';
+    const tools = '<div class="qx-tools"><span class="qx-fill"></span>'
       + '<input type="search" data-qq placeholder="' + esc(T.search) + '" aria-label="' + esc(T.search) + '" value="' + esc(ST.q) + '">'
-      + ((ST.rule || ST.st || ST.fz || ST.hole || ST.q) ? '<button type="button" class="wtg" data-qreset>' + esc(T.reset) + '</button>' : '')
+      + ((ST.rule || ST.st || ST.fz || ST.holes || ST.q) ? '<button type="button" class="wtg" data-qreset>' + esc(T.reset) + '</button>' : '')
       + '<button type="button" class="btn" data-qx-xl><span aria-hidden="true">⤓</span> ' + esc(T.excel) + '</button></div>';
 
     const chip = (s) => '<span class="qx-chip ' + s + '" title="' + esc(T.stLong[s]) + '">' + esc(T.st[s]) + '</span>';
@@ -431,6 +469,13 @@
       const fz = x.st === 'ok' ? '' : '<span class="qx-fz ' + (x.F.warn ? 'w' : x.F.ok === true ? 'y' : x.F.ok === false ? 'n' : 'u') + '">' + (x.F.warn ? '⚠ ' : x.F.ok === true ? '✓ ' : x.F.ok === false ? '✕ ' : '? ') + esc(whyTxt(x)) + '</span>';
       return '<span class="qx-cond" title="' + esc(tip) + '">' + l1 + '</span>' + fz;
     };
+    const needCell = (x) => (x.need ? '≥ ' + x.need + ' ' + esc(T.cm) : '<span class="qx-mute">' + esc(T.small) + '</span>');
+    const haveCell = (x) => {
+      const P = x.P; if (!P) return '<span class="qx-mute">–</span>';
+      if (P.none) return '<span class="qx-len n">' + esc(T.noLeft) + '</span>';
+      if (P.lens.length) { const m = Math.max(...P.lens), ok = !x.need || (!P.cracked && m >= x.need); return '<span class="qx-len ' + (ok ? 'y' : 'n') + '" title="' + esc(P.lens.join(', ') + ' ' + T.cm + (P.cracked ? ' · ' + T.crk : '')) + '">' + m + ' ' + esc(T.cm) + (P.cracked ? ' ✕' : '') + '</span>'; }
+      return P.yes ? '<span class="qx-len y">Yes</span>' : '<span class="qx-mute">–</span>';
+    };
     const waitCell = (x) => (x.wait == null ? '<span class="qx-mute">–</span>' : '<span class="' + (x.late ? 'qx-late' : '') + '">' + esc(T.days(x.wait)) + '</span>');
     const lith = (l) => { const k = lithKey(l), nm = ctx.lithName(k); return l ? '<b>' + esc(k) + '</b>' + (nm ? ' <span class="qx-mute">' + esc(nm) + '</span>' : '') : '<span class="qx-mute">–</span>'; };
     const show = list.slice(0, ST.lim);
@@ -438,10 +483,10 @@
       + '<td class="hole">' + esc(x.hole) + '</td><td>' + lith(x.lith) + '</td>'
       + '<td><span class="qx-rd" style="--c:' + RC[x.rule] + '"></span>' + esc(T.r[x.rule]) + '</td>'
       + '<td class="num qx-bad"' + (x.extra && x.extra.ucs != null ? ' title="UCS ' + fmtN(x.extra.ucs, 1) + ' / TS ' + fmtN(x.extra.ts, 2) + ' MPa"' : '') + '>' + fmtN(x.val, DEC[x.rule]) + (x.extra && x.extra.dd != null ? '<span class="qx-phys" title="ρd ' + fmtN(x.extra.dd, 3) + ' · A_GS ' + fmtN(x.extra.ag, 3) + '">' + esc(T.phys(fmtN(x.extra.dd, 2), fmtN(x.extra.ag, 2))) + '</span>' : '') + '</td>'
-      + '<td class="num">' + esc(x.lim) + '</td><td class="num qx-dups">' + dupCell(x) + '</td><td class="qx-condc">' + cmCell(x) + '</td><td class="num">' + waitCell(x) + '</td><td>' + chip(x.st) + '</td></tr>').join('');
+      + '<td class="num">' + esc(x.lim) + '</td><td class="num qx-dups">' + dupCell(x) + '</td><td class="num qx-nw">' + needCell(x) + '</td><td class="num qx-nw">' + haveCell(x) + '</td><td class="qx-condc">' + cmCell(x) + '</td><td class="num">' + waitCell(x) + '</td><td>' + chip(x.st) + '</td></tr>').join('');
     const th = (s, n) => '<th' + (n ? ' class="num"' : '') + '>' + esc(s) + '</th>';
     const tbl = list.length
-      ? '<div class="tblwrap qx-tbl"><table class="tbl"><thead><tr>' + th(T.h.sid) + th(T.h.hole) + th(T.h.lith) + th(T.h.rule) + th(T.h.val, 1) + th(T.h.lim, 1) + th(T.h.dup, 1) + th(T.h.cm) + th(T.h.wait, 1) + th(T.h.st) + '</tr></thead><tbody>' + body + '</tbody></table></div>'
+      ? '<div class="tblwrap qx-tbl"><table class="tbl"><thead><tr>' + th(T.h.sid) + th(T.h.hole) + th(T.h.lith) + th(T.h.rule) + th(T.h.val, 1) + th(T.h.lim, 1) + th(T.h.dup, 1) + th(T.hNeed, 1) + th(T.hHave, 1) + th(T.h.cm) + th(T.h.wait, 1) + th(T.h.st) + '</tr></thead><tbody>' + body + '</tbody></table></div>'
         + (list.length > show.length ? '<button type="button" class="wtg qx-more" data-qmore>' + esc(T.more(Math.min(200, list.length - show.length))) + '</button>' : '')
       : '<p class="hint2 qx-empty">' + esc(T.noRows) + '</p>';
 
@@ -468,11 +513,11 @@
     if (R.densMissing) notes.push(T.noDens);
 
     const act = document.activeElement, refocus = act && act.hasAttribute && act.hasAttribute('data-qq') && root.contains(act), pos = refocus ? act.selectionStart : 0;
-    root.innerHTML = views + '<div class="qx-top">' + per + '<span class="qx-mute">' + esc(ST.per === 'after' ? T.perNote : T.perAll) + '</span></div><div class="qx-cards">' + cards + '</div>' + (notes.length ? '<p class="sinote qx-note">' + notes.map(esc).join(' · ') + '</p>' : '')
-      + fzCard + '<div class="card mt">' + tools + '<p class="qx-cnt">' + esc(T.rows(list.length, all.length)) + '</p>' + tbl + '</div>';
+    root.innerHTML = views + '<div class="qf">' + side + '<div class="qf-main"><p class="qx-mute qx-pnote">' + esc(ST.per === 'after' ? T.perNote : T.perAll) + '</p><div class="qx-cards">' + cards + '</div>' + (notes.length ? '<p class="sinote qx-note">' + notes.map(esc).join(' · ') + '</p>' : '')
+      + fzCard + '<div class="card mt">' + tools + '<p class="qx-cnt">' + esc(T.rows(list.length, all.length)) + '</p>' + tbl + '</div></div></div>';
     if (refocus) { const i = root.querySelector('[data-qq]'); i.focus(); try { i.setSelectionRange(pos, pos); } catch (e) { /* */ } }
     if (!root.__qx) { root.__qx = true; wire(root); }
-    root.__ctx = ctx; root.__list = list; root.__T = T;
+    root.__ctx = ctx; root.__list = list; root.__T = T; root.__holes = holes;
   }
 
   function wire(root) {
@@ -480,17 +525,25 @@
     root.addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b || !root.contains(b)) return;
       if (b.hasAttribute('data-qv')) { ST.view = b.dataset.qv; re(); }
-      else if (b.hasAttribute('data-qsz')) { ST.seZ = b.dataset.qsz; re(); }
-      else if (b.hasAttribute('data-qr')) { ST.rule = ST.rule === b.dataset.qr ? '' : b.dataset.qr; ST.lim = 200; re(); }
+      else if (b.hasAttribute('data-qhc')) { ST.holes = SIDE.toggle(ST.holes, b.dataset.qhc, root.__holes || []); ST.lim = 200; re(); }
+      else if (b.hasAttribute('data-qha')) { ST.holes = SIDE.pick(b.dataset.qha); ST.lim = 200; re(); }
+      else if (b.hasAttribute('data-qzc')) { ST.seZs = SIDE.toggle(ST.seZs, b.dataset.qzc, DEPTHS.map((x) => x[2]).concat('')); re(); }
+      else if (b.hasAttribute('data-qza')) { ST.seZs = SIDE.pick(b.dataset.qza); re(); }
+      else if (b.hasAttribute('data-qshc')) { ST.seHs = SIDE.toggle(ST.seHs, b.dataset.qshc, ST.seHolesAll || []); re(); }
+      else if (b.hasAttribute('data-qsha')) { ST.seHs = SIDE.pick(b.dataset.qsha); re(); }
+      else if (b.hasAttribute('data-qslc')) { ST.seLs = SIDE.toggle(ST.seLs, b.dataset.qslc, ST.seLithAll || []); re(); }
+      else if (b.hasAttribute('data-qsla')) { ST.seLs = SIDE.pick(b.dataset.qsla); re(); }
+      else if (b.hasAttribute('data-qsrc')) { ST.seRs = SIDE.toggle(ST.seRs, b.dataset.qsrc, ST.seHardAll || []); re(); }
+      else if (b.hasAttribute('data-qsra')) { ST.seRs = SIDE.pick(b.dataset.qsra); re(); }
+      else if (b.hasAttribute('data-qr')) { ST.rule = !b.dataset.qr || ST.rule === b.dataset.qr ? '' : b.dataset.qr; ST.lim = 200; re(); }
       else if (b.hasAttribute('data-qfz')) { ST.fz = ST.fz === b.dataset.qfz ? '' : b.dataset.qfz; ST.lim = 200; re(); }
       else if (b.hasAttribute('data-qp')) { ST.per = b.dataset.qp; ST.lim = 200; re(); }
       else if (b.hasAttribute('data-qs')) { ST.st = b.dataset.qs; ST.lim = 200; re(); }
-      else if (b.hasAttribute('data-qreset')) { ST.rule = ''; ST.st = ''; ST.fz = ''; ST.hole = ''; ST.q = ''; ST.lim = 200; re(); }
+      else if (b.hasAttribute('data-qreset')) { ST.rule = ''; ST.st = ''; ST.fz = ''; ST.holes = null; ST.q = ''; ST.lim = 200; re(); }
       else if (b.hasAttribute('data-qmore')) { ST.lim += 200; re(); }
       else if (b.hasAttribute('data-qsid')) root.__ctx.onSample(b.dataset.qsid);
       else if (b.hasAttribute('data-qx-xl')) exportXl(b, root);
     });
-    root.addEventListener('change', (e) => { if (e.target.hasAttribute('data-qh')) { ST.hole = e.target.value; ST.lim = 200; re(); } });
     root.addEventListener('input', (e) => { if (e.target.hasAttribute('data-qq')) { ST.q = e.target.value; ST.lim = 200; re(); } });
   }
 
@@ -502,15 +555,15 @@
       await ctx.loadLib('exceljs');
       const wb = new window.ExcelJS.Workbook(); wb.creator = 'RegaPro'; wb.created = new Date();
       const ws = wb.addWorksheet(T.xs, { views: [{ state: 'frozen', ySplit: 1 }] });
-      const X = T.xr, head = [X.sid, X.hole, X.from, 'T_DATE', X.lith, X.rule, X.val, X.lim, X.n, X.dup, X.cm, X.fz, X.wait, X.st, X.note, X.dcm];
+      const X = T.xr, head = [X.sid, X.hole, X.from, 'T_DATE', X.lith, X.rule, X.val, X.lim, X.n, X.dup, X.need, X.have, X.cm, X.fz, X.wait, X.st, X.note, X.dcm];
       ws.addRow(head).font = { bold: true };
       list.forEach((x) => ws.addRow([x.sid, x.hole, x.fr == null ? null : +x.fr, x.td || null, lithKey(x.lith) || null, T.r[x.rule], +(+x.val).toFixed(DEC[x.rule]), x.lim, x.dups.length,
-        x.dups.map((v) => (+v).toFixed(DEC[x.rule])).join(' → ') || null, x.P ? (x.P.cond === 'pieces' ? T.cond.pieces(x.P.pcs) : T.cond[x.P.cond]) : null, x.st === 'ok' ? null : (x.F.ok === true ? T.fzOk : x.F.ok === false ? T.fzNo : T.fzUnk) + ' · ' + (x.F.why === 'short' ? T.why.short(x.need) : T.why[x.F.why]), x.wait, (x.late ? T.late + ' · ' : '') + T.st[x.st], x.P ? x.P.note : null, x.P ? x.P.dup : null]));
+        x.dups.map((v) => (+v).toFixed(DEC[x.rule])).join(' → ') || null, x.need || null, x.P && x.P.lens.length ? Math.max(...x.P.lens) : null, x.P ? (x.P.cond === 'pieces' ? T.cond.pieces(x.P.pcs) : T.cond[x.P.cond]) : null, x.st === 'ok' ? null : (x.F.ok === true ? T.fzOk : x.F.ok === false ? T.fzNo : T.fzUnk) + ' · ' + (x.F.why === 'short' ? T.why.short(x.need) : T.why[x.F.why]), x.wait, (x.late ? T.late + ' · ' : '') + T.st[x.st], x.P ? x.P.note : null, x.P ? x.P.dup : null]));
       ws.columns.forEach((c, i) => { c.width = [24, 14, 9, 12, 10, 22, 11, 18, 9, 22, 22, 34, 12, 30, 50, 18][i] || 12; });
       ws.autoFilter = { from: { row: 1, column: 1 }, to: { row: 1, column: head.length } };
       ctx.saveBlob(new Blob([await wb.xlsx.writeBuffer()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), T.file + '_' + new Date().toISOString().slice(0, 10) + '.xlsx');
     } catch (e) { alert(String(e && e.message ? e.message : e)); } finally { btn.disabled = false; }
   }
 
-  window.QCX = { render, compute, storage, state: ST, _lim: { UCS_LIM, MC_LIM, NEED_CM } };
+  window.QCX = { side: SIDE, render, compute, storage, state: ST, _lim: { UCS_LIM, MC_LIM, NEED_CM } };
 })();
