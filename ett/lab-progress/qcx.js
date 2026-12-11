@@ -73,13 +73,17 @@
   // Хадгалалтын нөлөө
   const BINS = [[0, 60, '≤60'], [61, 90, '61–90'], [91, 120, '91–120'], [121, 180, '121–180'], [181, 240, '181–240'], [241, 1e9, '>240']];
   const SE_TESTS = [['mc', '%', 2], ['ucs', 'MPa', 1], ['bts', 'MPa', 2]];
-  const SE_LC = { SS: '#c9a227', ST: '#7a8f3a', MS: '#6b7a89', GV: '#d07a2c', CO: '#2f2f2f', CG: '#b0603a', ZM: '#8c6d4f' };
+  const SE_LC = { SS: '#c9a227', ST: '#7a8f3a', MUD: '#6b7a89', HARD: '#d07a2c', COAL: '#2f2f2f', BASE: '#8a5cd1', OTH: '#9aa4ad' };
+  // Хадгалалтын нөлөөнд литологийг бүлэглэнэ (хэрэглэгчийн шийдвэр 2026-12-10)
+  const LG_ORDER = ['SS', 'ST', 'MUD', 'HARD', 'COAL', 'BASE', 'OTH'];
+  const lithGroup = (c) => { c = String(c || '').toUpperCase(); if (!c) return ''; if (c === 'SS' || c === 'ST') return c; if (c === 'MS' || c === 'ZM' || c === 'BMS') return 'MUD'; if (c === 'GV' || c === 'CG') return 'HARD'; if (c === 'CO' || c === 'EW' || c === 'WE') return 'COAL'; if (c === 'TF' || c === 'AND') return 'BASE'; return 'OTH'; };
   const SE_MIN_N = 5;
   const DEPTHS = [[0, 50, '0–50 m'], [50, 300, '50–300 m'], [300, 600, '300–600 m'], [600, 1e9, '>600 m']];
   const depthKey = (z) => { if (z == null || !(z >= 0)) return ''; const b = DEPTHS.find(([lo, hi]) => z >= lo && z < hi); return b ? b[2] : ''; };
 
   const TX = {
     mn: {
+      lg: { SS: 'Элсэн чулуу', ST: 'Алевролит', MUD: 'Аргиллит', HARD: 'Хатуу чулуулаг', COAL: 'Нүүрс', BASE: 'Суурь чулуулаг', OTH: 'Бусад' },
       side: { per: 'Хугацаа', rule: 'Шалгуур', st: 'Төлөв', holes: 'Цооног', depth: 'Гүн', test: 'Туршилт', all: 'Бүгд', noDepth: 'Гүн тодорхойгүй', lith: 'Литологи', hard: 'Хатуулаг', noVal: 'Тодорхойгүй' }, selAll: 'Бүгд', selNone: 'Арилгах',
       hNeed: 'Хэрэгтэй урт', hHave: 'Байгаа урт', small: 'жижиг', crk: 'ан цавтай', noLeft: 'үлдээгүй',
       vr: 'Зөвлөмж', vq: 'Давтан турших дээж', vs: 'Хадгалалтын нөлөө', vv: 'Хурдны шалгалт',
@@ -133,6 +137,7 @@
       }
     },
     en: {
+      lg: { SS: 'Sandstone', ST: 'Siltstone', MUD: 'Mudstone', HARD: 'Hard rock', COAL: 'Coal', BASE: 'Base', OTH: 'Other' },
       side: { per: 'Period', rule: 'Check', st: 'Status', holes: 'Holes', depth: 'Depth', test: 'Test', all: 'All', noDepth: 'No depth', lith: 'Lithology', hard: 'Hardness', noVal: 'Unknown' }, selAll: 'All', selNone: 'None',
       hNeed: 'Length needed', hHave: 'Length avail.', small: 'small', crk: 'cracked', noLeft: 'none left',
       vr: 'Recommendation', vq: 'Samples to re-test', vs: 'Storage effect', vv: 'Speed checks',
@@ -314,7 +319,8 @@
         const vs = g.orig.map((r) => num(r.v)).filter((x) => x != null); if (!vs.length) return;
         const r0 = g.orig.find((r) => r.sd && r.td) || g.orig[0], d = dDiff(r0.sd, r0.td);
         if (d == null || d < 0) { noDate.add(g.base); return; }
-        pts.push({ d, v: mean(vs), l: lithKey((g.orig.find((x) => x.lith) || {}).lith), z: depthKey(num(r0.fr)), h: r0.hole || '', r: ctx.hardOf ? ctx.hardOf(r0.sid, r0.hole, r0.fr) : null });
+        const lc = lithKey((g.orig.find((x) => x.lith) || {}).lith);
+        pts.push({ d, v: mean(vs), c: lc, l: lithGroup(lc), z: depthKey(num(r0.fr)), fr: num(r0.fr), h: r0.hole || '', r: ctx.hardOf ? ctx.hardOf(r0.sid, r0.hole, r0.fr) : null });
       });
       out[k] = Object.assign(seStats(pts), { allPts: pts, noDate: noDate.size });
     });
@@ -342,6 +348,14 @@
     });
     return '<svg class="qx-se-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(T.se.t[k]) + '">' + g + '</svg>';
   }
+  // Хоёр бариултай гулсуур: k = 'd' (гүн) | 'r' (хатуулаг); cur = [a, b] эсвэл null (бүгд)
+  function rangeSl(k, min, max, step, cur, fmt, unit, T) {
+    const D = cur || [min, max], pc = (v) => ((v - min) / (max - min) * 100).toFixed(1);
+    return '<div class="qf-rng" data-k="' + k + '" data-min="' + min + '" data-max="' + max + '" data-u="' + esc(unit) + '"><div class="qf-rv"><b data-qdl>' + esc(fmt(D[0]) + '–' + fmt(D[1]) + (unit ? ' ' + unit : '')) + '</b>' + (cur ? '<button type="button" class="qf-a" data-qrr="' + k + '">' + esc(T.selAll) + '</button>' : '') + '</div>'
+      + '<div class="qf-rt"><i style="left:' + pc(D[0]) + '%;right:' + (100 - pc(D[1])) + '%"></i>'
+      + '<input type="range" min="' + min + '" max="' + max + '" step="' + step + '" value="' + D[0] + '" data-qd="0" aria-label="min">'
+      + '<input type="range" min="' + min + '" max="' + max + '" step="' + step + '" value="' + D[1] + '" data-qd="1" aria-label="max"></div></div>';
+  }
   function renderStorage(T, ctx) {
     if (!ST.se || ST.seKey !== ST.key) { ST.se = storage(ctx); ST.seKey = ST.key; }
     const SE = ST.se, zAll = DEPTHS.map((x) => x[2]).concat('');
@@ -349,30 +363,38 @@
     const rhoTxt = (r) => (r == null ? '–' : r.toFixed(2));
     const allPts = [].concat(...SE_TESTS.map(([k]) => (SE[k] ? SE[k].allPts : [])));
     const cntL = (l) => allPts.filter((p) => (p.l || '') === l).length;
-    const holes = [...new Set(allPts.map((p) => p.h).filter(Boolean))].sort((a, b) => ctx.holeRank(a) - ctx.holeRank(b) || a.localeCompare(b));
+    const holes = [...new Set(allPts.map((p) => p.h).concat(ctx.rows.map((r) => r.hole)).filter(Boolean))].sort((a, b) => ctx.holeRank(a) - ctx.holeRank(b) || a.localeCompare(b));
     ST.seHolesAll = holes;
-    const zOk0 = (p) => SIDE.has(ST.seZs, p.z), hOk0 = (p) => SIDE.has(ST.seHs, p.h), lOk0 = (p) => SIDE.has(ST.seLs, p.l || ''), rOk0 = (p) => SIDE.has(ST.seRs, p.r || '');
+    const dOk = (p) => !ST.seD || (p.fr != null && p.fr >= ST.seD[0] && p.fr <= ST.seD[1]);
+    const rrOk = (p) => !ST.seRr || (!!p.r && +p.r.slice(1) >= ST.seRr[0] && +p.r.slice(1) <= ST.seRr[1]);
+    const zOk0 = (p) => SIDE.has(ST.seZs, p.z) && dOk(p), hOk0 = (p) => SIDE.has(ST.seHs, p.h), lOk0 = (p) => SIDE.has(ST.seLs, p.l || ''), rOk0 = (p) => SIDE.has(ST.seRs, p.r || '') && rrOk(p);
     const zOk = (p) => zOk0(p) && lOk0(p) && rOk0(p), hOk = (p) => hOk0(p);
-    const liths = [...new Set(allPts.map((p) => p.l || ''))].sort((a, b) => (a ? 0 : 1) - (b ? 0 : 1) || cntL(b) - cntL(a));
+    const liths = [...new Set(allPts.map((p) => p.l || ''))].sort((a, b) => (a ? LG_ORDER.indexOf(a) : 99) - (b ? LG_ORDER.indexOf(b) : 99));
+    const codesOf = (l) => [...new Set(allPts.filter((p) => p.l === l).map((p) => p.c).filter(Boolean))].sort().join(', ');
     const hards = allPts.some((p) => p.r != null) ? [...new Set(allPts.map((p) => p.r || ''))].sort((a, b) => (a ? 0 : 1) - (b ? 0 : 1) || a.localeCompare(b)) : [];
     ST.seLithAll = liths; ST.seHardAll = hards;
     const cnt = (fn) => Math.max(0, ...SE_TESTS.map(([k]) => (SE[k] ? SE[k].allPts.filter(fn).length : 0)));   // туршилт бүрийн дээжийн тооны их нь
     const only = (skip) => (p) => (skip === 'z' || zOk0(p)) && (skip === 'h' || hOk0(p)) && (skip === 'l' || lOk0(p)) && (skip === 'r' || rOk0(p));
-    const zItems = DEPTHS.map((x) => [x[2], T.se.zU(x[2]), cnt((p) => p.z === x[2] && only('z')(p))]); if (allPts.some((p) => !p.z)) zItems.push(['', T.side.noDepth, cnt((p) => !p.z && only('z')(p))]);
+    const zItems = DEPTHS.map((x) => [x[2], T.se.zU(x[2]), cnt((p) => p.z === x[2] && dOk(p) && only('z')(p))]); if (allPts.some((p) => !p.z)) zItems.push(['', T.side.noDepth, cnt((p) => !p.z && dOk(p) && only('z')(p))]);
+    const dMax = Math.max(50, Math.ceil(Math.max(0, ...allPts.map((p) => p.fr || 0)) / 50) * 50), D = ST.seD || [0, dMax];
+    const um = T.cm === 'cm' ? 'm' : 'м';
+    const slider = rangeSl('d', 0, dMax, 10, ST.seD, (v) => v, um, T);
+    const rVals = hards.filter(Boolean).map((r) => +r.slice(1)), rMin = rVals.length ? Math.min(...rVals) : 1, rMax = rVals.length ? Math.max(...rVals) : 7;
+    const rSlider = rMax > rMin ? rangeSl('r', rMin, rMax, 1, ST.seRr, (v) => 'R' + v, '', T) : '';
     const side = '<aside class="qf-side">'
-      + SIDE.group(T.side.depth, SIDE.checks(zItems, 'data-qzc', ST.seZs), SIDE.allNone('data-qza', T))
-      + SIDE.group(T.side.lith, SIDE.checks(liths.map((l) => [l, l ? l + (ctx.lithName(l) ? ' ' + ctx.lithName(l).split(/[ ,]/)[0] : '') : T.side.noVal, cnt((p) => (p.l || '') === l && only('l')(p)), l ? SE_LC[l] || '#9aa4ad' : '']), 'data-qslc', ST.seLs), SIDE.allNone('data-qsla', T))
-      + (hards.length ? SIDE.group(T.side.hard, SIDE.checks(hards.map((r) => [r, r || T.side.noVal, cnt((p) => (p.r || '') === r && only('r')(p))]), 'data-qsrc', ST.seRs), SIDE.allNone('data-qsra', T)) : '')
       + SIDE.group(T.side.holes, SIDE.checks(holes.map((h) => [h, h, cnt((p) => p.h === h && only('h')(p))]), 'data-qshc', ST.seHs), SIDE.allNone('data-qsha', T))
+      + SIDE.group(T.side.depth, slider + SIDE.checks(zItems, 'data-qzc', ST.seZs), SIDE.allNone('data-qza', T))
+      + (hards.length ? SIDE.group(T.side.hard, rSlider + SIDE.checks(hards.map((r) => [r, r || T.side.noVal, cnt((p) => (p.r || '') === r && rrOk(p) && only('r')(p))]), 'data-qsrc', ST.seRs), SIDE.allNone('data-qsra', T)) : '')
+      + SIDE.group(T.side.lith, SIDE.checks(liths.map((l) => [l, l ? T.lg[l] : T.side.noVal, cnt((p) => (p.l || '') === l && only('l')(p)), l ? SE_LC[l] || '#9aa4ad' : '']), 'data-qslc', ST.seLs), SIDE.allNone('data-qsla', T))
       + '</aside>';
-    const filt = !!(ST.seZs || ST.seHs || ST.seLs || ST.seRs);
-    const zTag = filt ? ' · <b>' + esc([ST.seZs ? zItems.filter((x) => ST.seZs.has(x[0])).map((x) => x[1]).join(', ') || '–' : '', ST.seLs ? [...ST.seLs].map((l) => l || T.side.noVal).join(', ') : '', ST.seRs ? [...ST.seRs].map((r) => r || T.side.noVal).join(', ') : '', ST.seHs ? (ST.seHs.size + ' ' + T.side.holes.toLowerCase()) : ''].filter(Boolean).join(' · ')) + '</b>' : '';
+    const filt = !!(ST.seZs || ST.seHs || ST.seLs || ST.seRs || ST.seD || ST.seRr);
+    const zTag = filt ? ' · <b>' + esc([ST.seZs ? zItems.filter((x) => ST.seZs.has(x[0])).map((x) => x[1]).join(', ') || '–' : '', ST.seD ? ST.seD[0] + '–' + ST.seD[1] + ' ' + (T.cm === 'cm' ? 'm' : 'м') : '', ST.seRr ? 'R' + ST.seRr[0] + '–R' + ST.seRr[1] : '', ST.seLs ? [...ST.seLs].map((l) => (l ? T.lg[l] : T.side.noVal)).join(', ') : '', ST.seRs ? [...ST.seRs].map((r) => r || T.side.noVal).join(', ') : '', ST.seHs ? (ST.seHs.size + ' ' + T.side.holes.toLowerCase()) : ''].filter(Boolean).join(' · ')) + '</b>' : '';
     return '<div class="qf">' + side + '<div class="qf-main"><p class="qx-mute qx-se-sub">' + esc(T.se.sub) + '</p>' + SE_TESTS.map(([k, unit, dec]) => {
       const S0 = SE[k]; if (!S0 || !S0.allPts.length) return '';
       const S = Object.assign(seStats(S0.allPts.filter((p) => zOk(p) && hOk(p))), { noDate: filt ? 0 : S0.noDate });
       if (!S.pts.length) return '<div class="card mt qx-se"><div class="qx-se-h"><h3>' + esc(T.se.t[k]) + '</h3><span class="qx-mute">' + zTag + '</span></div><p class="hint2">' + esc(T.se.none) + '</p></div>';
-      const groups = S.liths.map((l) => ({ name: l, s: S.by.get(l), rho: S.rhoBy.get(l), col: SE_LC[l] || '#9aa4ad', n: S.pts.filter((p) => p.l === l).length, sub: ctx.lithName(l) || '' }));
-      const on = groups.filter((g) => g.n >= (filt ? 10 : 30)).slice(0, 6);
+      const groups = S.liths.map((l) => ({ name: T.lg[l] || l, s: S.by.get(l), rho: S.rhoBy.get(l), col: SE_LC[l] || '#9aa4ad', n: S.pts.filter((p) => p.l === l).length, sub: codesOf(l) }));
+      const on = groups.filter((g) => g.n >= (filt ? 10 : 30)).slice(0, 7);
       const legend = '<div class="qx-se-lg"><span><i style="border-top:3px dashed #12344a"></i>' + esc(T.se.all) + '</span>' + on.map((g) => '<span><i style="background:' + g.col + '"></i>' + esc(g.name) + '</span>').join('') + '</div>';
       const head = '<tr><th>' + esc(T.lith) + '</th>' + BINS.map((b) => '<th class="num">' + esc(b[2]) + '</th>').join('') + '<th class="num" title="' + esc(T.se.chTip) + '">' + esc(T.se.ch) + '</th><th class="num qx-rho" title="' + esc(T.se.rhoTip) + '">ρ</th></tr>';
       const row = (g, bold) => '<tr' + (bold ? ' class="qx-se-all"' : '') + '><td>' + (bold ? '<b>' + esc(T.se.all) + '</b>' : '<b>' + esc(g.name) + '</b>' + (g.sub ? ' <span class="qx-mute">' + esc(g.sub) + '</span>' : '')) + '</td>'
@@ -396,7 +418,7 @@
       + '<div class="qx-recg"><div class="qx-recc">' + card(0) + card(1) + card(3) + '</div><div class="qx-recc">' + card(2) + card(4) + '</div><div class="qx-recc">' + card(7) + card(5) + card(6) + '</div></div>';
   }
 
-  const ST = { view: 'r', seZs: null, seHs: null, seLs: null, seRs: null, holes: null, rule: '', st: '', fz: '', hole: '', q: '', per: 'after', lim: 200, res: null, key: '', se: null, seKey: '' };
+  const ST = { view: 'r', seD: null, seRr: null, seZs: null, seHs: null, seLs: null, seRs: null, holes: null, rule: '', st: '', fz: '', hole: '', q: '', per: 'after', lim: 200, res: null, key: '', se: null, seKey: '' };
 
   function render(root, ctx) {
     const T = TX[ctx.lang === 'en' ? 'en' : 'mn'];
@@ -420,7 +442,7 @@
       root.__ctx = ctx; root.__list = []; root.__T = T; return;
     }
     const R = ST.res, inPer = (td) => ST.per === 'all' || (!!td && td >= LETTER), all = R.list.filter((x) => inPer(x.td));
-    const holes = [...new Set(all.map((x) => x.hole).filter(Boolean))].sort((a, b) => ctx.holeRank(a) - ctx.holeRank(b) || a.localeCompare(b));
+    const holes = [...new Set(all.map((x) => x.hole).concat(ctx.rows.map((r) => r.hole)).filter(Boolean))].sort((a, b) => ctx.holeRank(a) - ctx.holeRank(b) || a.localeCompare(b));
     if (ST.holes) ST.holes = new Set([...ST.holes].filter((h) => holes.includes(h)));
     const q = ST.q.trim().toUpperCase();
     const pre = all.filter((x) => !q || String(x.sid).toUpperCase().includes(q));
@@ -528,13 +550,14 @@
       else if (b.hasAttribute('data-qhc')) { ST.holes = SIDE.toggle(ST.holes, b.dataset.qhc, root.__holes || []); ST.lim = 200; re(); }
       else if (b.hasAttribute('data-qha')) { ST.holes = SIDE.pick(b.dataset.qha); ST.lim = 200; re(); }
       else if (b.hasAttribute('data-qzc')) { ST.seZs = SIDE.toggle(ST.seZs, b.dataset.qzc, DEPTHS.map((x) => x[2]).concat('')); re(); }
-      else if (b.hasAttribute('data-qza')) { ST.seZs = SIDE.pick(b.dataset.qza); re(); }
+      else if (b.hasAttribute('data-qza')) { ST.seZs = SIDE.pick(b.dataset.qza); if (b.dataset.qza === 'all') ST.seD = null; re(); }
+      else if (b.hasAttribute('data-qrr')) { if (b.dataset.qrr === 'r') ST.seRr = null; else ST.seD = null; re(); }
       else if (b.hasAttribute('data-qshc')) { ST.seHs = SIDE.toggle(ST.seHs, b.dataset.qshc, ST.seHolesAll || []); re(); }
       else if (b.hasAttribute('data-qsha')) { ST.seHs = SIDE.pick(b.dataset.qsha); re(); }
       else if (b.hasAttribute('data-qslc')) { ST.seLs = SIDE.toggle(ST.seLs, b.dataset.qslc, ST.seLithAll || []); re(); }
       else if (b.hasAttribute('data-qsla')) { ST.seLs = SIDE.pick(b.dataset.qsla); re(); }
       else if (b.hasAttribute('data-qsrc')) { ST.seRs = SIDE.toggle(ST.seRs, b.dataset.qsrc, ST.seHardAll || []); re(); }
-      else if (b.hasAttribute('data-qsra')) { ST.seRs = SIDE.pick(b.dataset.qsra); re(); }
+      else if (b.hasAttribute('data-qsra')) { ST.seRs = SIDE.pick(b.dataset.qsra); if (b.dataset.qsra === 'all') ST.seRr = null; re(); }
       else if (b.hasAttribute('data-qr')) { ST.rule = !b.dataset.qr || ST.rule === b.dataset.qr ? '' : b.dataset.qr; ST.lim = 200; re(); }
       else if (b.hasAttribute('data-qfz')) { ST.fz = ST.fz === b.dataset.qfz ? '' : b.dataset.qfz; ST.lim = 200; re(); }
       else if (b.hasAttribute('data-qp')) { ST.per = b.dataset.qp; ST.lim = 200; re(); }
@@ -544,7 +567,21 @@
       else if (b.hasAttribute('data-qsid')) root.__ctx.onSample(b.dataset.qsid);
       else if (b.hasAttribute('data-qx-xl')) exportXl(b, root);
     });
-    root.addEventListener('input', (e) => { if (e.target.hasAttribute('data-qq')) { ST.q = e.target.value; ST.lim = 200; re(); } });
+    root.addEventListener('input', (e) => {
+      const t = e.target;
+      if (t.hasAttribute('data-qq')) { ST.q = t.value; ST.lim = 200; re(); return; }
+      if (t.hasAttribute('data-qd')) {   // гулсуур чирэх үед зөвхөн шошго, зурвасыг шинэчилнэ
+        const box = t.closest('.qf-rng'), ins = box.querySelectorAll('[data-qd]'), mn = +box.dataset.min, mx = +box.dataset.max, pc = (v) => (v - mn) / (mx - mn) * 100;
+        let a = +ins[0].value, b = +ins[1].value; if (a > b) { if (t.dataset.qd === '0') { a = b; ins[0].value = a; } else { b = a; ins[1].value = b; } }
+        const f = (v) => (box.dataset.k === 'r' ? 'R' + v : v);
+        box.querySelector('[data-qdl]').textContent = f(a) + '–' + f(b) + (box.dataset.u ? ' ' + box.dataset.u : ''); const bar = box.querySelector('.qf-rt i'); bar.style.left = pc(a) + '%'; bar.style.right = (100 - pc(b)) + '%';
+      }
+    });
+    root.addEventListener('change', (e) => {
+      const t = e.target; if (!t.hasAttribute('data-qd')) return;
+      const box = t.closest('.qf-rng'), ins = box.querySelectorAll('[data-qd]'), mn = +box.dataset.min, mx = +box.dataset.max, a = Math.min(+ins[0].value, +ins[1].value), b = Math.max(+ins[0].value, +ins[1].value);
+      const v = a <= mn && b >= mx ? null : [a, b]; if (box.dataset.k === 'r') ST.seRr = v; else ST.seD = v; re();
+    });
   }
 
   async function exportXl(btn, root) {
