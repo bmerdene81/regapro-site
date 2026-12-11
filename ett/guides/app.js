@@ -160,16 +160,16 @@
       if (ic != null) { const i = el('span', { class: 'ic', style: 'background:' + color }, b); i.innerHTML = icon(ic); }
       el('span', { class: 'nm' }, b, lbl); el('span', { class: 'n' }, b, String(n)); return b;
     };
-    btn(t('all'), vis.length, S.cat === 'all', 'grid', '#dfe7ee').addEventListener('click', () => { S.cat = 'all'; S.sub = ''; render(); });
+    btn(t('all'), vis.length, S.cat === 'all', 'grid', '#dfe7ee').addEventListener('click', () => { S.cat = 'all'; S.sub = ''; syncSel(); render(); });
     cats().forEach((C) => {
       const gs = vis.filter((g) => g.cat === C.id);
       const b = btn(catName(C), gs.length, S.cat === C.id && !S.sub, C.icon, C.color);
-      b.addEventListener('click', () => { S.cat = C.id; S.sub = ''; render(); });
+      b.addEventListener('click', () => { S.cat = C.id; S.sub = ''; syncSel(); render(); });
       if (S.cat === C.id && gs.length) {
         const subs = [...new Set(gs.map((g) => g.sub || toolName(g.tool)).filter(Boolean))];
         if (subs.length > 1 || (subs.length === 1 && gs.length > 1)) {
           const w = el('div', { class: 'sub' }, c);
-          subs.forEach((s) => { const n = gs.filter((g) => (g.sub || toolName(g.tool)) === s).length; const sb = el('button', { type: 'button', 'aria-current': String(S.sub === s) }, w); el('span', { class: 'nm' }, sb, s); el('span', { class: 'n' }, sb, String(n)); sb.addEventListener('click', () => { S.sub = S.sub === s ? '' : s; render(); }); });
+          subs.forEach((s) => { const n = gs.filter((g) => (g.sub || toolName(g.tool)) === s).length; const sb = el('button', { type: 'button', 'aria-current': String(S.sub === s) }, w); el('span', { class: 'nm' }, sb, s); el('span', { class: 'n' }, sb, String(n)); sb.addEventListener('click', () => { S.sub = S.sub === s ? '' : s; syncSel(); render(); }); });
         }
       }
     });
@@ -207,19 +207,26 @@
 
   /* ---------- тоглуулагч ---------- */
   let VID = null;
+  function syncSel() {   // цэс солигдоход: сонгосон заавар шинэ шүүлтүүрт байхгүй бол эхнийхийг нь нээнэ
+    const list = visible().filter(matches).sort(sorter);
+    if (!list.some((g) => g.oid === S.sel)) S.sel = list.length ? list[0].oid : null;
+    history.replaceState(null, '', location.pathname + location.search + (S.sel ? '#g=' + S.sel : (S.cat !== 'all' ? '#c=' + S.cat : '')));
+  }
   function open(oid, scroll) {
-    S.sel = oid; history.replaceState(null, '', location.search + '#g=' + oid); renderPlayer();
+    S.sel = oid; history.replaceState(null, '', location.pathname + location.search + '#g=' + oid); renderPlayer();
     if (scroll) $('player').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function renderPlayer() {
     const P = $('player'), g = G.find((x) => x.oid === S.sel);
-    if (!g) { P.hidden = true; return; }
+    PK = [S.sel, LANG, G];
+    if (VID && (!g || VID.__oid !== g.oid)) { try { VID.pause(); } catch (e) { /* */ } }
+    if (!g) { P.hidden = true; VID = null; $('pv').innerHTML = ''; return; }
     P.hidden = false;
     const C = cats().find((c) => c.id === g.cat) || cats()[0];
     const pv = $('pv'); pv.innerHTML = ''; VID = null;
     if (!g.video) { el('div', { class: 'ld' }, pv, t('noVideo')); }
     else {
-      const v = el('video', { controls: '', playsinline: '', preload: 'metadata' }, pv); VID = v;
+      const v = el('video', { controls: '', playsinline: '', preload: 'metadata' }, pv); VID = v; v.__oid = g.oid;
       if (g.poster) blobUrl(g.poster.url).then((u) => { if (VID === v) v.poster = u; }).catch(() => {});
       const tok = TOKEN();
       if (tok && g.video.urls.length === 1) v.src = g.video.urls[0] + '?token=' + encodeURIComponent(tok);   // хөтөч өөрөө хэсэгчлэн татна — шууд тоглоно
@@ -285,7 +292,8 @@
     $('chap').querySelectorAll('button').forEach((b) => b.classList.toggle('on', +b.dataset.i === k));
   }
 
-  function render() { if (!EMBED) { renderCat(); renderList(); } renderPlayer(); }
+  let PK = [];   // тоглуулагч сүүлд ямар заавар/хэл/өгөгдлөөр зурагдсан — ижил бол дахин зурахгүй (видео тасрахгүй)
+  function render() { if (!EMBED) { renderCat(); renderList(); } if (PK[0] !== S.sel || PK[1] !== LANG || PK[2] !== G) renderPlayer(); }
 
   /* ---------- админ: нэмэх / засах / устгах ---------- */
   let EDIT = null, DEL_ARM = false;
