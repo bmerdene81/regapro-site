@@ -323,7 +323,13 @@ body:not(.ett-grp) > nav.tabs > [role=tab]{flex:1 1 auto;text-align:center;paddi
 #p-qcx .qf-main .qx-cards:not(.vx-cards) .qx-subs{font-size:11.5px;padding-left:7px;gap:1px}#p-qcx .qf-main .qx-cards:not(.vx-cards) .qx-s{white-space:nowrap}
 #p-qcx .qf-main .qx-cards:not(.vx-cards) .qx-n{font-size:11px}}
 @media (min-width:1100px) and (max-width:1399px){#p-qcx .qf-main .qx-cards:not(.vx-cards) .qx-card{grid-template-columns:1fr}#p-qcx .qf-main .qx-cards:not(.vx-cards) .qx-v{flex-direction:row;align-items:baseline;gap:6px}#p-qcx .qf-main .qx-cards:not(.vx-cards) .qx-v small{max-width:none}#p-qcx .qf-main .qx-cards:not(.vx-cards) .qx-subs{grid-column:1;border-left:0;padding-left:0}}
-.qx-pnote{margin:0 0 8px}.qf-main .qx-se-g{grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:12px}.qf-main .qx-se-t th,.qf-main .qx-se-t td{padding:5px 5px;font-size:12px}.qf-main .qx-se-t td small{font-size:10px}.qf-main .qx-se-t td:first-child .qx-mute{display:block;font-size:10.5px}.qf-main .qx-tbl th,.qf-main .qx-tbl td{padding:7px 5px;font-size:12.5px}.qf-main .qx-tbl th{font-size:11px}.qf-main .qx-condc{min-width:170px;max-width:230px}.qf-main .qx-tbl td:nth-child(3) .qx-mute{display:block;font-size:11px}.qf{grid-template-columns:196px minmax(0,1fr);gap:12px}.qf-main .qx-tbl th{white-space:normal;line-height:1.25;vertical-align:bottom}.qf-main .qx-phys{display:block;white-space:normal;max-width:150px;margin-left:auto}.qf-main .qx-chip{white-space:normal;display:inline-block;max-width:118px;line-height:1.25}.qf-main .qx-condc{min-width:150px;max-width:210px}.qf-main .qx-tbl td:nth-child(6){white-space:normal;min-width:70px}.qf-main .qx-tbl td.hole{white-space:normal}.qx-nw{white-space:nowrap}.qx-len.y{color:#1e7a3c;font-weight:700}.qx-len.n{color:#a32d2d;font-weight:700}
+.qx-pnote{margin:0 0 8px}.qf-rng{margin:0 4px 8px}.qf-rv{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:#12344a;margin:0 0 4px}
+.qf-rt{position:relative;height:22px}.qf-rt:before{content:"";position:absolute;left:0;right:0;top:9px;height:4px;border-radius:2px;background:#e3e8ec}.qf-rt i{position:absolute;top:9px;height:4px;border-radius:2px;background:#12344a}
+.qf-rt input{position:absolute;left:0;top:0;width:100%;height:22px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.qf-rt input::-webkit-slider-thumb{pointer-events:auto;-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #12344a;cursor:pointer}
+.qf-rt input::-moz-range-thumb{pointer-events:auto;width:13px;height:13px;border-radius:50%;background:#fff;border:2px solid #12344a;cursor:pointer}
+.qf-rt input::-webkit-slider-runnable-track{background:none}.qf-rt input::-moz-range-track{background:none}
+.qf-main .qx-se-g{grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:12px}.qf-main .qx-se-t th,.qf-main .qx-se-t td{padding:5px 5px;font-size:12px}.qf-main .qx-se-t td small{font-size:10px}.qf-main .qx-se-t td:first-child .qx-mute{display:block;font-size:10.5px}.qf-main .qx-tbl th,.qf-main .qx-tbl td{padding:7px 5px;font-size:12.5px}.qf-main .qx-tbl th{font-size:11px}.qf-main .qx-condc{min-width:170px;max-width:230px}.qf-main .qx-tbl td:nth-child(3) .qx-mute{display:block;font-size:11px}.qf{grid-template-columns:196px minmax(0,1fr);gap:12px}.qf-main .qx-tbl th{white-space:normal;line-height:1.25;vertical-align:bottom}.qf-main .qx-phys{display:block;white-space:normal;max-width:150px;margin-left:auto}.qf-main .qx-chip{white-space:normal;display:inline-block;max-width:118px;line-height:1.25}.qf-main .qx-condc{min-width:150px;max-width:210px}.qf-main .qx-tbl td:nth-child(6){white-space:normal;min-width:70px}.qf-main .qx-tbl td.hole{white-space:normal}.qx-nw{white-space:nowrap}.qx-len.y{color:#1e7a3c;font-weight:700}.qx-len.n{color:#a32d2d;font-weight:700}
 @media (max-width:900px){.qf{grid-template-columns:minmax(0,1fr)}.qf-side{position:static;max-height:none}}
 .qx-rech{margin:0 0 12px}.qx-rech h2{margin:0;font-size:17px;color:#12324a}.qx-rech p{margin:3px 0 0}
 .qx-recg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}.qx-recc{display:grid;gap:14px}
@@ -775,7 +781,7 @@ body.is-sum .layout{grid-template-columns:minmax(0,1fr)}
 <script src="../shared/ett.js?v=20261207f"></script>
 <script src="sumtab.js?v=20261209a"></script>
 <script src="sumx.js?v=20261209a"></script>
-<script src="qcx.js?v=20261210e"></script>
+<script src="qcx.js?v=20261210h"></script>
 <script src="speedx.js?v=20261210d"></script>
 <script src="app.js?v=20261210e"></script>
 <script src="tooltip.js?v=20261209g"></script>
