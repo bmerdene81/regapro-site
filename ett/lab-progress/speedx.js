@@ -27,7 +27,7 @@
       ty: { UTS: 'Суналт (UTS)', UCS: 'Нэг тэнхлэг (UCS)', TAT: 'Гурван тэнхлэг (TAT)' },
       k: { n: 'файл', ok: 'хэвийн', sp: 'хурд зөрсөн', du: 'хугацаа зөрсөн', er: 'өгөгдлийн алдаа' },
       st: { OK: 'Хэвийн', WARN: 'Анхааруулга', ERR: 'Өгөгдлийн алдаа' }, all: 'Бүгд', issues: 'Зөвхөн асуудалтай',
-      sd: { test: 'Туршилт', st: 'Төлөв', holes: 'Цооног' }, selAll: 'Бүгд', selNone: 'Арилгах',
+      sd: { test: 'Туршилт', st: 'Төлөв', holes: 'Цооног', allHoles: (n) => 'Бүх цооног (' + n + ')', nSel: (k, n) => k + ' / ' + n + ' цооног сонгосон' }, selAll: 'Бүгд', selNone: 'Арилгах',
       allTypes: 'Бүх туршилт', allHoles: 'Бүх цооног', search: 'Дээжээр хайх', rows: (n, m) => (n === m ? m + ' мөр' : n + ' / ' + m + ' мөр'), more: (n) => 'Цааш ' + n + ' мөр',
       auto: 'Лабораторийн машины raw файлаас (Time–Load) өдөр бүр автоматаар тооцоолно — шинэ файл нэмэгдэхэд дараагийн шинэчлэлтэд орно. «Хураангуй» баганууд: Data entry-ийн TIME_S, MAX_STR-аар бодсон нийт хугацаа, дундаж хурд.',
       manual: 'Хавтаснаас гараар шалгах', backAuto: '← Өдөр бүрийн үр дүн рүү буцах',
@@ -50,7 +50,7 @@
       ty: { UTS: 'Tensile (UTS)', UCS: 'Uniaxial (UCS)', TAT: 'Triaxial (TAT)' },
       k: { n: 'files', ok: 'OK', sp: 'rate off', du: 'duration off', er: 'data errors' },
       st: { OK: 'OK', WARN: 'Warning', ERR: 'Data error' }, all: 'All', issues: 'Issues only',
-      sd: { test: 'Test', st: 'Status', holes: 'Holes' }, selAll: 'All', selNone: 'None',
+      sd: { test: 'Test', st: 'Status', holes: 'Holes', allHoles: (n) => 'All holes (' + n + ')', nSel: (k, n) => k + ' of ' + n + ' holes selected' }, selAll: 'All', selNone: 'None',
       allTypes: 'All tests', allHoles: 'All holes', search: 'Search sample', rows: (n, m) => (n === m ? m + ' rows' : n + ' / ' + m + ' rows'), more: (n) => 'Show ' + n + ' more rows',
       auto: 'Calculated automatically every day from the lab machine raw files (Time–Load) — new files are included at the next update. «Summary» columns: total time and average rate from TIME_S and MAX_STR in Data entry.',
       manual: 'Check from a folder manually', backAuto: '← Back to the daily results',
@@ -357,7 +357,7 @@
     const side = '<aside class="qf-side">'
       + SD.group(T.sd.test, SD.checks(TYPES.map((ty) => [ty, T.tyS[ty], base.filter((x) => x.type === ty && stOk(x, ST.st)).length, TC[ty]]), 'data-sxtc', ST.tys), SD.allNone('data-sxta', T))
       + SD.group(T.sd.st, SD.radio([['', T.all], ['issues', T.issues], ['sp', T.h.sp.split(',')[0]], ['du', T.h.du.split(',')[0]], ['ERR', T.st.ERR]].map(([v, l]) => [v, l, base.filter((x) => tyOk(x) && stOk(x, v)).length]), 'data-sxst', ST.st))
-      + SD.group(T.sd.holes, SD.checks(holes.map((h) => [h, h, pre.filter((x) => x.hole === h && tyOk(x) && stOk(x, ST.st)).length]), 'data-sxhc', ST.holes), SD.allNone('data-sxha', T))
+      + SD.group(T.sd.holes, SD.dropdown('v', esc(!ST.holes ? T.sd.allHoles(holes.length) : ST.holes.size === 1 ? [...ST.holes][0] : T.sd.nSel(ST.holes.size, holes.length)), SD.checks(holes.map((h) => [h, h, pre.filter((x) => x.hole === h && tyOk(x) && stOk(x, ST.st)).length]).sort((a, b) => (b[2] ? 1 : 0) - (a[2] ? 1 : 0)), 'data-sxhc', ST.holes), (window.QCX.state.dd || {}).v), SD.allNone('data-sxha', T))
       + '</aside>';
     ST.holesAll = holes;
     const tools = '<div class="qx-tools"><span class="qx-fill"></span>'
