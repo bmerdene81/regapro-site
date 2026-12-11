@@ -62,7 +62,9 @@
     allNone: (attr, T) => '<button type="button" class="qf-a" ' + attr + '="all">' + esc(T.selAll) + '</button><button type="button" class="qf-a" ' + attr + '="none">' + esc(T.selNone) + '</button>',
     toggle: (sel, v, all) => { const s = sel ? new Set(sel) : new Set(all); if (s.has(v)) s.delete(v); else s.add(v); return all.every((x) => s.has(x)) ? null : s; },
     pick: (v, all) => (v === 'all' ? null : v === 'none' ? new Set() : null),
-    has: (sel, v) => !sel || sel.has(v)
+    has: (sel, v) => !sel || sel.has(v),
+    // Унждаг жагсаалт: хаалттай үед сонголтын хураангуй харагдана; нээлттэй эсэхийг ST.dd-д хадгална
+    dropdown: (key, summary, body, open) => '<details class="qf-dd" data-qdd="' + key + '"' + (open ? ' open' : '') + '><summary><span>' + summary + '</span><i aria-hidden="true">▾</i></summary><div class="qf-ddb">' + body + '</div></details>'
   };
   const LATE_DAYS = 14;
   const RULES = ['ucs', 'ratio', 'mc', 'dens', 'sg'];
@@ -84,7 +86,7 @@
   const TX = {
     mn: {
       lg: { SS: 'Элсэн чулуу', ST: 'Алевролит', MUD: 'Аргиллит', HARD: 'Хатуу чулуулаг', COAL: 'Нүүрс', BASE: 'Суурь чулуулаг', OTH: 'Бусад' },
-      side: { per: 'Хугацаа', rule: 'Шалгуур', st: 'Төлөв', holes: 'Цооног', depth: 'Гүн', test: 'Туршилт', all: 'Бүгд', noDepth: 'Гүн тодорхойгүй', lith: 'Литологи', hard: 'Хатуулаг', noVal: 'Тодорхойгүй' }, selAll: 'Бүгд', selNone: 'Арилгах',
+      side: { per: 'Хугацаа', rule: 'Шалгуур', st: 'Төлөв', holes: 'Цооног', depth: 'Гүн', test: 'Туршилт', all: 'Бүгд', noDepth: 'Гүн тодорхойгүй', lith: 'Литологи', hard: 'Хатуулаг', noVal: 'Тодорхойгүй', allHoles: (n) => 'Бүх цооног (' + n + ')', nSel: (k, n) => k + ' / ' + n + ' цооног сонгосон' }, selAll: 'Бүгд', selNone: 'Арилгах',
       hNeed: 'Хэрэгтэй урт', hHave: 'Байгаа урт', small: 'жижиг', crk: 'ан цавтай', noLeft: 'үлдээгүй',
       vr: 'Зөвлөмж', vq: 'Давтан турших дээж', vs: 'Хадгалалтын нөлөө', vv: 'Хурдны шалгалт',
       rec: { h: 'Туршилтын төлөвлөгөөнд оруулах зөвлөмж · 26.07.24', sub: 'Дупликат дээжийн шинжилгээ, чанарын хяналт. Дараагийн цооногоос эхлэн мөрдөнө.', auto: 'Автоматаар шалгана', man: 'Лабораторид хянана',
@@ -138,7 +140,7 @@
     },
     en: {
       lg: { SS: 'Sandstone', ST: 'Siltstone', MUD: 'Mudstone', HARD: 'Hard rock', COAL: 'Coal', BASE: 'Base', OTH: 'Other' },
-      side: { per: 'Period', rule: 'Check', st: 'Status', holes: 'Holes', depth: 'Depth', test: 'Test', all: 'All', noDepth: 'No depth', lith: 'Lithology', hard: 'Hardness', noVal: 'Unknown' }, selAll: 'All', selNone: 'None',
+      side: { per: 'Period', rule: 'Check', st: 'Status', holes: 'Holes', depth: 'Depth', test: 'Test', all: 'All', noDepth: 'No depth', lith: 'Lithology', hard: 'Hardness', noVal: 'Unknown', allHoles: (n) => 'All holes (' + n + ')', nSel: (k, n) => k + ' of ' + n + ' holes selected' }, selAll: 'All', selNone: 'None',
       hNeed: 'Length needed', hHave: 'Length avail.', small: 'small', crk: 'cracked', noLeft: 'none left',
       vr: 'Recommendation', vq: 'Samples to re-test', vs: 'Storage effect', vv: 'Speed checks',
       rec: { h: 'Recommendation for the test plan · 26.07.24', sub: 'Duplicate sample testing and quality control. Applies from the next hole onward.', auto: 'Checked automatically', man: 'Reviewed at the lab',
@@ -382,7 +384,8 @@
     const rVals = hards.filter(Boolean).map((r) => +r.slice(1)), rMin = rVals.length ? Math.min(...rVals) : 1, rMax = rVals.length ? Math.max(...rVals) : 7;
     const rSlider = rMax > rMin ? rangeSl('r', rMin, rMax, 1, ST.seRr, (v) => 'R' + v, '', T) : '';
     const side = '<aside class="qf-side">'
-      + SIDE.group(T.side.holes, SIDE.checks(holes.map((h) => [h, h, cnt((p) => p.h === h && only('h')(p))]), 'data-qshc', ST.seHs), SIDE.allNone('data-qsha', T))
+      + SIDE.group(T.side.holes, SIDE.dropdown('seH', esc(!ST.seHs ? T.side.allHoles(holes.length) : ST.seHs.size === 1 ? [...ST.seHs][0] : T.side.nSel(ST.seHs.size, holes.length)),
+        SIDE.checks(holes.map((h) => [h, h, cnt((p) => p.h === h && only('h')(p))]).sort((a, b) => (b[2] ? 1 : 0) - (a[2] ? 1 : 0)), 'data-qshc', ST.seHs), ST.dd.seH), SIDE.allNone('data-qsha', T))
       + SIDE.group(T.side.depth, slider + SIDE.checks(zItems, 'data-qzc', ST.seZs), SIDE.allNone('data-qza', T))
       + (hards.length ? SIDE.group(T.side.hard, rSlider + SIDE.checks(hards.map((r) => [r, r || T.side.noVal, cnt((p) => (p.r || '') === r && rrOk(p) && only('r')(p))]), 'data-qsrc', ST.seRs), SIDE.allNone('data-qsra', T)) : '')
       + SIDE.group(T.side.lith, SIDE.checks(liths.map((l) => [l, l ? T.lg[l] : T.side.noVal, cnt((p) => (p.l || '') === l && only('l')(p)), l ? SE_LC[l] || '#9aa4ad' : '']), 'data-qslc', ST.seLs), SIDE.allNone('data-qsla', T))
@@ -418,7 +421,7 @@
       + '<div class="qx-recg"><div class="qx-recc">' + card(0) + card(1) + card(3) + '</div><div class="qx-recc">' + card(2) + card(4) + '</div><div class="qx-recc">' + card(7) + card(5) + card(6) + '</div></div>';
   }
 
-  const ST = { view: 'r', seD: null, seRr: null, seZs: null, seHs: null, seLs: null, seRs: null, holes: null, rule: '', st: '', fz: '', hole: '', q: '', per: 'after', lim: 200, res: null, key: '', se: null, seKey: '' };
+  const ST = { view: 'r', dd: {}, seD: null, seRr: null, seZs: null, seHs: null, seLs: null, seRs: null, holes: null, rule: '', st: '', fz: '', hole: '', q: '', per: 'after', lim: 200, res: null, key: '', se: null, seKey: '' };
 
   function render(root, ctx) {
     const T = TX[ctx.lang === 'en' ? 'en' : 'mn'];
@@ -474,7 +477,7 @@
       + SIDE.group(T.side.per, SIDE.radio(['after', 'all'].map((v) => [v, T.per[v]]), 'data-qp', ST.per))
       + SIDE.group(T.side.rule, SIDE.radio([['', T.side.all, base.length]].concat(RULES.map((r) => [r, T.r[r], base.filter((x) => x.rule === r).length, RC[r]])), 'data-qr', ST.rule))
       + SIDE.group(T.side.st, SIDE.radio(['', 'open', 'late', 'still', 'short', 'ok'].map((st) => [st, st === 'late' ? T.late : st ? T.st[st] : T.side.all, base.filter((x) => inR(x) && stOk(x, st)).length]), 'data-qs', ST.st))
-      + SIDE.group(T.side.holes, SIDE.checks(holes.map((h) => [h, h, pre.filter((x) => x.hole === h && inR(x) && stOk(x, ST.st)).length]), 'data-qhc', ST.holes), SIDE.allNone('data-qha', T))
+      + SIDE.group(T.side.holes, SIDE.dropdown('q', esc(!ST.holes ? T.side.allHoles(holes.length) : ST.holes.size === 1 ? [...ST.holes][0] : T.side.nSel(ST.holes.size, holes.length)), SIDE.checks(holes.map((h) => [h, h, pre.filter((x) => x.hole === h && inR(x) && stOk(x, ST.st)).length]).sort((a, b) => (b[2] ? 1 : 0) - (a[2] ? 1 : 0)), 'data-qhc', ST.holes), ST.dd.q), SIDE.allNone('data-qha', T))
       + '</aside>';
     const tools = '<div class="qx-tools"><span class="qx-fill"></span>'
       + '<input type="search" data-qq placeholder="' + esc(T.search) + '" aria-label="' + esc(T.search) + '" value="' + esc(ST.q) + '">'
@@ -544,6 +547,7 @@
 
   function wire(root) {
     const re = () => render(root, root.__ctx);
+    root.addEventListener('toggle', (e) => { const d = e.target; if (d.hasAttribute && d.hasAttribute('data-qdd')) ST.dd[d.dataset.qdd] = d.open; }, true);
     root.addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b || !root.contains(b)) return;
       if (b.hasAttribute('data-qv')) { ST.view = b.dataset.qv; re(); }
