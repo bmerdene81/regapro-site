@@ -2681,7 +2681,8 @@
   async function qcxLoad() {
     QX.st = 'load';
     try { if (SM.rows.some((r) => r.k === 'dens')) await sumSheetRows('dens'); if (SM.rows.some((r) => r.k === 'sg')) await sumSheetRows('sg'); QX.stamp = Date.now(); QX.st = 'ok'; } catch (e) { QX.st = 'err'; QX.err = (e && e.message) || String(e); }
-    try { QX.speed = (await queryAll(CONFIG.speed, 'OBJECTID')).map((f) => f.attributes); } catch (e) { QX.speed = null; }   // хүснэгт байхгүй/эрхгүй бол хавтас сонгох хэлбэрээр
+    try { QX.speed = (await queryAll(CONFIG.speed, 'OBJECTID')).map((f) => f.attributes); } catch (e) { QX.speed = null; }
+    try { await sumRock(); QX.stamp = Date.now(); } catch (e) { /* хатуулаг ачаалагдахгүй бол шүүлтүүр нь нуугдана */ }   // хүснэгт байхгүй/эрхгүй бол хавтас сонгох хэлбэрээр
     if (TAB === 'qcx') renderQcx();
   }
   function renderQcx() {
@@ -2700,7 +2701,7 @@
       });
     }
     window.QCX.render(body, { rows: SM.rows, dataOf: (oid) => SM.data[oid], stamp: QX.stamp, inspN: QX.siN, inspOf: (sid) => QX.ins.get(String(sid || '').toUpperCase()), inspAll: () => QX.ins, today: ubDate(Date.now()),
-      speedRows: QX.speed, speedStamp: QX.stamp, admin: ADMIN,
+      speedRows: QX.speed, speedStamp: QX.stamp, admin: ADMIN, hardOf: (sid, hole, fr) => (SR.recs.length ? sumHard(sid, hole, fr) : null),
       get lang() { return LANG; }, lithName, labOnly: (h) => LAB_ONLY.has(String(h || '').toUpperCase()), holeRank, onSample: (sid) => sumOpen(sid), loadLib, saveBlob });
   }
 
