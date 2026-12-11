@@ -23,9 +23,11 @@
       readWb: 'AREA уншиж байна…', scan: (n) => 'Файл хайж байна… ' + n, calc: (i, n) => 'Шалгаж байна… ' + i + ' / ' + n,
       done: (n, d, w) => n + ' файл шалгасан · ' + d + ' · анхааруулга/алдаа ' + w, prof: 'UTS 0.02 MPa/s · 60–600 s | UCS, TAT 0.20 MPa/s · 120–900 s',
       eWb: (f) => '«0. Data entry» хавтаснаас ' + f + ' олдсонгүй.', eRaw: '«3. Raw Data» хавтаснаас Tensile / UCS / Triaxial файл олдсонгүй.', eDir: 'Хавтас уншиж чадсангүй: ',
+      tyS: { UTS: 'UTS · суналт', UCS: 'UCS · нэг тэнхл.', TAT: 'TAT · гурван тэнхл.' },
       ty: { UTS: 'Суналт (UTS)', UCS: 'Нэг тэнхлэг (UCS)', TAT: 'Гурван тэнхлэг (TAT)' },
       k: { n: 'файл', ok: 'хэвийн', sp: 'хурд зөрсөн', du: 'хугацаа зөрсөн', er: 'өгөгдлийн алдаа' },
       st: { OK: 'Хэвийн', WARN: 'Анхааруулга', ERR: 'Өгөгдлийн алдаа' }, all: 'Бүгд', issues: 'Зөвхөн асуудалтай',
+      sd: { test: 'Туршилт', st: 'Төлөв', holes: 'Цооног' }, selAll: 'Бүгд', selNone: 'Арилгах',
       allTypes: 'Бүх туршилт', allHoles: 'Бүх цооног', search: 'Дээжээр хайх', rows: (n, m) => (n === m ? m + ' мөр' : n + ' / ' + m + ' мөр'), more: (n) => 'Цааш ' + n + ' мөр',
       auto: 'Лабораторийн машины raw файлаас (Time–Load) өдөр бүр автоматаар тооцоолно — шинэ файл нэмэгдэхэд дараагийн шинэчлэлтэд орно. «Хураангуй» баганууд: Data entry-ийн TIME_S, MAX_STR-аар бодсон нийт хугацаа, дундаж хурд.',
       manual: 'Хавтаснаас гараар шалгах', backAuto: '← Өдөр бүрийн үр дүн рүү буцах',
@@ -44,9 +46,11 @@
       readWb: 'Reading AREA…', scan: (n) => 'Finding files… ' + n, calc: (i, n) => 'Checking… ' + i + ' / ' + n,
       done: (n, d, w) => n + ' files checked · ' + d + ' · warnings/errors ' + w, prof: 'UTS 0.02 MPa/s · 60–600 s | UCS, TAT 0.20 MPa/s · 120–900 s',
       eWb: (f) => f + ' not found in «0. Data entry».', eRaw: 'No Tensile / UCS / Triaxial files found in «3. Raw Data».', eDir: 'Could not read the folder: ',
+      tyS: { UTS: 'UTS · tensile', UCS: 'UCS · uniaxial', TAT: 'TAT · triaxial' },
       ty: { UTS: 'Tensile (UTS)', UCS: 'Uniaxial (UCS)', TAT: 'Triaxial (TAT)' },
       k: { n: 'files', ok: 'OK', sp: 'rate off', du: 'duration off', er: 'data errors' },
       st: { OK: 'OK', WARN: 'Warning', ERR: 'Data error' }, all: 'All', issues: 'Issues only',
+      sd: { test: 'Test', st: 'Status', holes: 'Holes' }, selAll: 'All', selNone: 'None',
       allTypes: 'All tests', allHoles: 'All holes', search: 'Search sample', rows: (n, m) => (n === m ? m + ' rows' : n + ' / ' + m + ' rows'), more: (n) => 'Show ' + n + ' more rows',
       auto: 'Calculated automatically every day from the lab machine raw files (Time–Load) — new files are included at the next update. «Summary» columns: total time and average rate from TIME_S and MAX_STR in Data entry.',
       manual: 'Check from a folder manually', backAuto: '← Back to the daily results',
@@ -301,7 +305,7 @@
     } catch (e) { ST.err = (e && e.message) || String(e); }
     ST.busy = false; ST.msg = ''; ST.saved = false; draw();
   }
-  function setMsg(m) { ST.msg = m; const el = ST.root && ST.root.querySelector('.sx-prog'); if (el) el.textContent = m; }
+  function setMsg(m) { ST.msg = m; const el = ST.root && ST.root.querySelector('.vx-prog'); if (el) el.textContent = m; }
   function draw() { if (ST.root && ST.root.isConnected) render(ST.root, ST.ctx); }
 
   function render(root, ctx) {
@@ -318,38 +322,45 @@
     }
     const T = TX[ctx.lang === 'en' ? 'en' : 'mn'];
     const head = useTable
-      ? '<div class="card sx-head"><p>' + esc(T.auto) + '</p><div class="sx-row"><span class="qx-mute">' + esc(T.prof) + '</span>'
+      ? '<div class="card vx-head"><p>' + esc(T.auto) + '</p><div class="vx-row"><span class="qx-mute">' + esc(T.prof) + '</span>'
         + (ctx.admin ? '<span class="qx-fill"></span><button type="button" class="wtg" data-sxman>' + esc(T.manual) + '</button>' : '') + '</div></div>'
-      : '<div class="card sx-head"><p>' + esc(T.intro) + '</p><div class="sx-row">'
+      : '<div class="card vx-head"><p>' + esc(T.intro) + '</p><div class="vx-row">'
       + '<button type="button" class="btn primary" data-sxpick' + (ST.busy ? ' disabled' : '') + '>' + esc(ST.res ? T.again : T.pick) + '</button>'
       + (ST.busy ? '<button type="button" class="btn" data-sxstop>' + esc(T.stop) + '</button>' : '')
       + '<label>' + esc(T.ex) + ' <input type="number" min="0" max="600" step="1" data-sxex value="' + ST.ex + '"' + (ST.busy ? ' disabled' : '') + '></label>'
       + '<label>' + esc(T.tol) + ' <input type="number" min="0" max="50" step="1" data-sxtol value="' + ST.tol + '"' + (ST.busy ? ' disabled' : '') + '></label>'
       + '<span class="qx-mute">' + esc(T.prof) + '</span>'
       + '<input type="file" data-sxin webkitdirectory multiple hidden></div>'
-      + '<p class="qx-mute sx-need">' + esc(T.need) + '</p>'
-      + (ST.busy ? '<p class="sx-prog">' + esc(ST.msg) + '</p>' : '') + (ST.err ? '<p class="sierr sx-err">' + esc(ST.err) + '</p>' : '')
+      + '<p class="qx-mute vx-need">' + esc(T.need) + '</p>'
+      + (ST.busy ? '<p class="vx-prog">' + esc(ST.msg) + '</p>' : '') + (ST.err ? '<p class="sierr vx-err">' + esc(ST.err) + '</p>' : '')
       + (Array.isArray(ctx.speedRows) && ctx.speedRows.length ? '<p><button type="button" class="wtg" data-sxauto>' + esc(T.backAuto) + '</button></p>' : '') + '</div>';
     if (!ST.res) { root.innerHTML = head + (ST.busy ? '' : '<p class="hint2 qx-empty">' + esc(T.empty) + '</p>'); wire(root); return; }
 
     const all = ST.res, holes = [...new Set(all.map((x) => x.hole).filter(Boolean))].sort((a, b) => ctx.holeRank(a) - ctx.holeRank(b) || a.localeCompare(b));
-    if (ST.hole && !holes.includes(ST.hole)) ST.hole = '';
+    const SD = window.QCX.side;
+    if (ST.holes) ST.holes = new Set([...ST.holes].filter((h) => holes.includes(h)));
     const q = ST.q.trim().toUpperCase();
-    const base = all.filter((x) => (!ST.hole || x.hole === ST.hole) && (!q || up(x.sid).includes(q) || up(x.file).includes(q)));
+    const pre = all.filter((x) => !q || up(x.sid).includes(q) || up(x.file).includes(q));
+    const base = pre.filter((x) => SD.has(ST.holes, x.hole));
+    const tyOk = (x) => SD.has(ST.tys, x.type);
     const stOk = (x, s) => !s || (s === 'issues' ? x.st !== 'OK' : s === 'sp' ? x.st !== 'ERR' && !x.spOk : s === 'du' ? x.st !== 'ERR' && !x.duOk : x.st === s);
-    const list = base.filter((x) => (!ST.ty || x.type === ST.ty) && stOk(x, ST.st))
+    const list = base.filter((x) => tyOk(x) && stOk(x, ST.st))
       .sort((a, b) => ({ ERR: 0, WARN: 1, OK: 2 }[a.st] - { ERR: 0, WARN: 1, OK: 2 }[b.st]) || ctx.holeRank(a.hole) - ctx.holeRank(b.hole) || a.hole.localeCompare(b.hole) || TYPES.indexOf(a.type) - TYPES.indexOf(b.type) || a.file.localeCompare(b.file));
     const cards = TYPES.map((ty) => {
-      const xs = base.filter((x) => x.type === ty), c = (fn) => xs.filter(fn).length, on = ST.ty === ty ? ' on' : '';
+      const xs = base.filter((x) => x.type === ty), c = (fn) => xs.filter(fn).length, on = ST.tys && ST.tys.size === 1 && ST.tys.has(ty) ? ' on' : '';
       return '<button type="button" class="card qx-card' + on + '" data-sxty="' + ty + '" style="--c:' + TC[ty] + '"><span class="qx-t">' + esc(T.ty[ty]) + '</span>'
         + '<span class="qx-d">' + PROFILES[ty].t.toFixed(2) + ' MPa/s ±' + ST.tol + '% · ' + PROFILES[ty].dmin + '–' + PROFILES[ty].dmax + ' s</span>'
-        + '<span class="qx-v">' + xs.length + ' <small>' + esc(T.k.n) + '</small></span><span class="qx-subs sx-subs">'
+        + '<span class="qx-v">' + xs.length + ' <small>' + esc(T.k.n) + '</small></span><span class="qx-subs vx-subs">'
         + [['g', T.k.ok, c((x) => x.st === 'OK')], ['o', T.k.sp, c((x) => x.st !== 'ERR' && !x.spOk)], ['w', T.k.du, c((x) => x.st !== 'ERR' && !x.duOk)], ['p', T.k.er, c((x) => x.st === 'ERR')]]
           .map(([k, l, n]) => '<span class="qx-s ' + k + (n ? '' : ' z') + '"><b>' + n + '</b>' + esc(l) + '</span>').join('') + '</span></button>';
     }).join('');
-    const segs = [['', T.all], ['issues', T.issues], ['sp', T.h.sp.split(',')[0]], ['du', T.h.du.split(',')[0]], ['ERR', T.st.ERR]].map(([s, l]) => '<button type="button" class="qx-seg' + (ST.st === s ? ' on' : '') + '" data-sxst="' + s + '">' + esc(l) + ' <b>' + base.filter((x) => (!ST.ty || x.type === ST.ty) && stOk(x, s)).length + '</b></button>').join('');
-    const tools = '<div class="qx-tools"><div class="qx-segs">' + segs + '</div><span class="qx-fill"></span>'
-      + '<select data-sxh><option value="">' + esc(T.allHoles) + '</option>' + holes.map((h) => '<option' + (h === ST.hole ? ' selected' : '') + '>' + esc(h) + '</option>').join('') + '</select>'
+    const side = '<aside class="qf-side">'
+      + SD.group(T.sd.test, SD.checks(TYPES.map((ty) => [ty, T.tyS[ty], base.filter((x) => x.type === ty && stOk(x, ST.st)).length, TC[ty]]), 'data-sxtc', ST.tys), SD.allNone('data-sxta', T))
+      + SD.group(T.sd.st, SD.radio([['', T.all], ['issues', T.issues], ['sp', T.h.sp.split(',')[0]], ['du', T.h.du.split(',')[0]], ['ERR', T.st.ERR]].map(([v, l]) => [v, l, base.filter((x) => tyOk(x) && stOk(x, v)).length]), 'data-sxst', ST.st))
+      + SD.group(T.sd.holes, SD.checks(holes.map((h) => [h, h, pre.filter((x) => x.hole === h && tyOk(x) && stOk(x, ST.st)).length]), 'data-sxhc', ST.holes), SD.allNone('data-sxha', T))
+      + '</aside>';
+    ST.holesAll = holes;
+    const tools = '<div class="qx-tools"><span class="qx-fill"></span>'
       + '<input type="search" data-sxq placeholder="' + esc(T.search) + '" value="' + esc(ST.q) + '"><button type="button" class="btn" data-sxxl><span aria-hidden="true">⤓</span> ' + esc(T.excel) + '</button></div>';
     const chip = (x) => '<span class="qx-chip ' + (x.st === 'OK' ? 'ok' : x.st === 'WARN' ? 'still' : 'short') + '">' + esc(T.st[x.st]) + '</span>';
     const lith = (l) => (l ? '<b>' + esc(l) + '</b>' + (ctx.lithName(l) ? ' <span class="qx-mute">' + esc(ctx.lithName(l)) + '</span>' : '') : '<span class="qx-mute">–</span>');
@@ -358,22 +369,22 @@
       + '<td class="hole">' + esc(x.hole) + '</td><td><span class="qx-rd" style="--c:' + TC[x.type] + '"></span>' + esc(x.type) + '</td><td>' + lith(x.lith) + '</td>'
       + '<td class="num' + (x.st !== 'ERR' && !x.spOk ? ' qx-bad' : '') + '">' + f(x.sp, 4) + '</td><td class="num">' + f(x.min, 3) + '–' + f(x.max, 3) + '</td>'
       + '<td class="num' + (x.st !== 'ERR' && !x.duOk ? ' qx-bad' : '') + '">' + f(x.du, 1) + '</td><td class="num">' + f(x.pk, 1) + '</td><td class="num">' + (x.n || '–') + '</td>'
-      + (hasSum ? '<td class="num sx-sum">' + f(x.sumT, 0) + '</td><td class="num sx-sum' + (x.sumR != null && (x.sumR < x.min || x.sumR > x.max) ? ' qx-bad' : '') + '">' + f(x.sumR, 4) + '</td>' : '')
-      + '<td>' + chip(x) + '</td><td class="sx-note" title="' + esc(x.file) + '">' + esc(x.note) + '</td></tr>').join('');
+      + (hasSum ? '<td class="num vx-sum">' + f(x.sumT, 0) + '</td><td class="num vx-sum' + (x.sumR != null && (x.sumR < x.min || x.sumR > x.max) ? ' qx-bad' : '') + '">' + f(x.sumR, 4) + '</td>' : '')
+      + '<td>' + chip(x) + '</td><td class="vx-note" title="' + esc(x.file) + '">' + esc(x.note) + '</td></tr>').join('');
     const H = T.h, th = (s, n) => '<th' + (n ? ' class="num"' : '') + '>' + esc(s) + '</th>';
     const tbl = list.length ? '<div class="tblwrap qx-tbl"><table class="tbl"><thead><tr>' + th(H.sid) + th(H.hole) + th(H.ty) + th(H.lith) + th(H.sp, 1) + th(H.lim, 1) + th(H.du, 1) + th(H.pk, 1) + th(H.n, 1) + (hasSum ? th(H.sumT, 1) + th(H.sumR, 1) : '') + th(H.st) + th(H.note) + '</tr></thead><tbody>' + body + '</tbody></table></div>'
       + (list.length > show.length ? '<button type="button" class="wtg qx-more" data-sxmore>' + esc(T.more(Math.min(200, list.length - show.length))) + '</button>' : '') : '<p class="hint2 qx-empty">' + esc(T.none) + '</p>';
     const warn = all.filter((x) => x.st !== 'OK').length;
     // Цооног × туршилт хураангуй: файл · хэвийн · хурд · хугацаа · алдаа · дундаж хурд
     const hc = (xs) => { const ok = xs.filter((x) => x.st === 'OK').length, sp = xs.filter((x) => x.st !== 'ERR' && !x.spOk).length, du = xs.filter((x) => x.st !== 'ERR' && !x.duOk).length, er = xs.filter((x) => x.st === 'ERR').length, v = xs.map((x) => x.sp).filter((x) => x != null).sort((a, b) => a - b);
-      return xs.length ? '<td class="num">' + xs.length + '</td><td class="num sx-g">' + ok + '</td><td class="num' + (sp ? ' sx-o' : '') + '">' + sp + '</td><td class="num' + (du ? ' sx-w' : '') + '">' + du + '</td><td class="num' + (er ? ' sx-p' : '') + '">' + er + '</td><td class="num">' + (v.length ? f(v[v.length >> 1], 3) : '–') + '</td>' : '<td class="num qx-mute" colspan="6">–</td>'; };
-    const hb = base.filter((x) => !ST.ty || x.type === ST.ty), tys = ST.ty ? [ST.ty] : TYPES;
-    const hsum = '<div class="card mt sx-hs"><h3>' + esc(T.hs) + ' <small>' + esc(T.hsSub) + '</small></h3><div class="tblwrap"><table class="tbl"><thead><tr><th rowspan="2">' + esc(T.h.hole) + '</th>'
-      + tys.map((ty) => '<th colspan="6" class="sx-ty" style="--c:' + TC[ty] + '">' + esc(T.ty[ty]) + '</th>').join('') + '</tr><tr>'
+      return xs.length ? '<td class="num">' + xs.length + '</td><td class="num vx-g">' + ok + '</td><td class="num' + (sp ? ' vx-o' : '') + '">' + sp + '</td><td class="num' + (du ? ' vx-w' : '') + '">' + du + '</td><td class="num' + (er ? ' vx-p' : '') + '">' + er + '</td><td class="num">' + (v.length ? f(v[v.length >> 1], 3) : '–') + '</td>' : '<td class="num qx-mute" colspan="6">–</td>'; };
+    const hb = base.filter(tyOk), tys = TYPES.filter((ty) => SD.has(ST.tys, ty));
+    const hsum = '<div class="card mt vx-hs"><h3>' + esc(T.hs) + ' <small>' + esc(T.hsSub) + '</small></h3><div class="tblwrap"><table class="tbl"><thead><tr><th rowspan="2">' + esc(T.h.hole) + '</th>'
+      + tys.map((ty) => '<th colspan="6" class="vx-ty" style="--c:' + TC[ty] + '">' + esc(T.ty[ty]) + '</th>').join('') + '</tr><tr>'
       + tys.map(() => '<th class="num">' + esc(T.hc.n) + '</th><th class="num">' + esc(T.hc.ok) + '</th><th class="num">' + esc(T.hc.sp) + '</th><th class="num">' + esc(T.hc.du) + '</th><th class="num">' + esc(T.hc.er) + '</th><th class="num">' + esc(T.hc.md) + '</th>').join('') + '</tr></thead><tbody>'
       + holes.filter((h) => hb.some((x) => x.hole === h)).map((h) => '<tr><td class="hole"><button type="button" class="linkbtn" data-sxhole="' + esc(h) + '">' + esc(h) + '</button></td>' + tys.map((ty) => hc(hb.filter((x) => x.hole === h && x.type === ty))).join('') + '</tr>').join('')
       + '</tbody></table></div></div>';
-    root.innerHTML = head + '<p class="qx-mute sx-done">' + esc(T.done(all.length, ST.at, warn)) + (ST.saved ? ' · ' + esc(T.saved) : '') + '</p><div class="qx-cards sx-cards">' + cards + '</div>' + hsum + '<div class="card mt">' + tools + '<p class="qx-cnt">' + esc(T.rows(list.length, all.length)) + '</p>' + tbl + '</div>';
+    root.innerHTML = '<div class="qf">' + side + '<div class="qf-main">' + head + '<p class="qx-mute vx-done">' + esc(T.done(all.length, ST.at, warn)) + (ST.saved ? ' · ' + esc(T.saved) : '') + '</p><div class="qx-cards vx-cards">' + cards + '</div>' + hsum + '<div class="card mt">' + tools + '<p class="qx-cnt">' + esc(T.rows(list.length, all.length)) + '</p>' + tbl + '</div></div></div>';
     wire(root);
   }
 
@@ -383,19 +394,22 @@
       const b = e.target.closest('button'); if (!b || !root.contains(b)) return;
       if (b.hasAttribute('data-sxpick')) pickAndRun();
       else if (b.hasAttribute('data-sxstop')) ST.stop = true;
-      else if (b.hasAttribute('data-sxty')) { ST.ty = ST.ty === b.dataset.sxty ? '' : b.dataset.sxty; ST.lim = 200; draw(); }
+      else if (b.hasAttribute('data-sxty')) { const t = b.dataset.sxty; ST.tys = ST.tys && ST.tys.size === 1 && ST.tys.has(t) ? null : new Set([t]); ST.lim = 200; draw(); }
+      else if (b.hasAttribute('data-sxtc')) { ST.tys = window.QCX.side.toggle(ST.tys, b.dataset.sxtc, TYPES); ST.lim = 200; draw(); }
+      else if (b.hasAttribute('data-sxta')) { ST.tys = window.QCX.side.pick(b.dataset.sxta); ST.lim = 200; draw(); }
+      else if (b.hasAttribute('data-sxhc')) { ST.holes = window.QCX.side.toggle(ST.holes, b.dataset.sxhc, ST.holesAll || []); ST.lim = 200; draw(); }
+      else if (b.hasAttribute('data-sxha')) { ST.holes = window.QCX.side.pick(b.dataset.sxha); ST.lim = 200; draw(); }
       else if (b.hasAttribute('data-sxst')) { ST.st = b.dataset.sxst; ST.lim = 200; draw(); }
       else if (b.hasAttribute('data-sxmore')) { ST.lim += 200; draw(); }
       else if (b.hasAttribute('data-sxsid')) ST.ctx.onSample(b.dataset.sxsid);
       else if (b.hasAttribute('data-sxman')) { ST.manual = true; ST.res = null; ST.tKey = ''; draw(); }
       else if (b.hasAttribute('data-sxauto')) { ST.manual = false; ST.tKey = ''; draw(); }
-      else if (b.hasAttribute('data-sxhole')) { ST.hole = ST.hole === b.dataset.sxhole ? '' : b.dataset.sxhole; ST.lim = 200; draw(); }
+      else if (b.hasAttribute('data-sxhole')) { const h = b.dataset.sxhole; ST.holes = ST.holes && ST.holes.size === 1 && ST.holes.has(h) ? null : new Set([h]); ST.lim = 200; draw(); }
       else if (b.hasAttribute('data-sxxl')) exportXl(b);
     });
     root.addEventListener('change', (e) => {
       const t = e.target;
-      if (t.hasAttribute('data-sxh')) { ST.hole = t.value; ST.lim = 200; draw(); }
-      else if (t.hasAttribute('data-sxex')) { const v = +t.value; if (v >= 0) ST.ex = v; }
+      if (t.hasAttribute('data-sxex')) { const v = +t.value; if (v >= 0) ST.ex = v; }
       else if (t.hasAttribute('data-sxtol')) { const v = +t.value; if (v >= 0) ST.tol = v; }
       else if (t.hasAttribute('data-sxin')) {
         const fs = Array.from(t.files || []); t.value = '';
