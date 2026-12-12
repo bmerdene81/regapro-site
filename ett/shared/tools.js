@@ -139,7 +139,7 @@ window.ETT_TABS = {
   'run-info': [['overview', 'Тойм', 'Overview'], ['holes', 'Цооногоор', 'By hole'], ['runs', 'Run-ий жагсаалт', 'Run list'], ['daily', 'Өдрөөр', 'By day'], ['dq', 'Өгөгдлийн чанар', 'Data quality', 1]],
   'rock-sampling': [['overview', 'Тойм', 'Overview'], ['holes', 'Цооногоор', 'By hole'], ['samples', 'Дээжийн жагсаалт', 'Sample list'], ['coolers', 'Сав', 'Coolers'], ['dq', 'Өгөгдлийн чанар', 'Data quality', 1]],
   'sample-list': [['overview', 'Тойм', 'Overview'], ['samples', 'Дээж', 'Samples'], ['holes', 'Цооног', 'Holes'], ['tests', 'Туршилт', 'Tests'], ['dq', 'Өгөгдлийн чанар', 'Data quality', 1]],
-  'sample-log': [['overview', 'Тойм', 'Overview'], ['holes', 'Цооногийн бүртгэл', 'Hole register'], ['plan', 'Дээжлэлтийн төлөвлөгөө', 'Sampling plan'], ['dq', 'Өгөгдлийн чанар', 'Data quality', 1]],
+  'sample-log': [['overview', 'Тойм', 'Overview'], ['holes', 'Цооногийн бүртгэл', 'Hole register'], ['plan', 'Дээжийн лог ба интервал', 'Sample log & intervals'], ['dq', 'Өгөгдлийн чанар', 'Data quality', 1]],
   'monitoring': [['overview', 'Тойм', 'Overview'], ['loc', 'Байршлаар', 'By location'], ['recs', 'Хэмжилтүүд', 'Records'], ['alerts', 'Анхааруулга', 'Alerts'], ['dq', 'Өгөгдлийн чанар', 'Data quality', 1]],
   'transportation': [['overview', 'Тойм', 'Overview'], ['trips', 'Тээвэрлэлт', 'Shipments'], ['holes', 'Цооног ба дээж', 'Holes & samples'], ['dq', 'Өгөгдлийн чанар', 'Data quality', 1]],
   'water-depth': [['overview', 'Тойм', 'Overview'], ['holes', 'Цооног', 'Holes'], ['sessions', 'Хэмжилтүүд', 'Measurements'], ['dq', 'Өгөгдлийн чанар', 'Data quality', 1]],
