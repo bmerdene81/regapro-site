@@ -82,7 +82,7 @@ window.V3 = (function () {
       'r.xMain': 'Зүсэлт', 'r.xVtx': 'Шугам', 'r.xHoles': 'Цооног', 'r.xSeams': 'Давхарга', 'r.xPicks': 'Цооног-давхарга', 'r.xIv': 'Лог интервал', 'r.xProf': 'Профиль', 'r.xFault': 'Хагарал',
       'r.dxfNote': 'X = зай (м), Y = өндөр (м, д.т.д), масштаб 1:1 · RegaPro',
 
-      's.secs': 'Зүсэлтүүд', 'sl.draw': '+ Зурах', 'sl.par': 'Зэрэгцээ', 'sl.perp': 'Хөндлөн', 'sl.hz': 'Хэвтээ', 'hz.tip': 'Хэвтээ зүсэлт: тогтмол өндөр эсвэл гүнд бүх цооногийг огтолсон план зураг', 'hz.title': 'Хэвтээ зүсэлт · {0}', 'hz.e': 'Өндөр (д.т.д)', 'hz.d': 'Гүн (гадаргаас)', 'hz.lvE': '{0} м (д.т.д)', 'hz.lvD': '{0} м гүн', 'hz.th': 'Зузаан', 'hz.meta': '{0} цооног огтолсон · {1} хүрээгүй', 'hz.nr': 'Тэр түвшинд хүрээгүй', 'hz.up': 'Дээш 10 м', 'hz.dn': 'Доош 10 м', 'hz.dep': 'гүн {0} м', 'hz.none': 'Энэ түвшинд цооног алга', 'hz.n': 'Х', 'sl.pdf': 'PDF',
+      's.secs': 'Зүсэлтүүд', 'sl.draw': '+ Зурах', 'sl.par': 'Зэрэгцээ', 'sl.perp': 'Хөндлөн', 'sl.hz': 'Хэвтээ', 'hz.tip': 'Хэвтээ зүсэлт: тогтмол өндөр эсвэл гүнд бүх цооногийг огтолсон план зураг', 'hz.title': 'Хэвтээ зүсэлт · {0}', 'hz.e': 'Өндөр (д.т.д)', 'hz.d': 'Гүн (гадаргаас)', 'hz.lvE': '{0} м (д.т.д)', 'hz.lvD': '{0} м гүн', 'hz.th': 'Зузаан', 'hz.meta': '{0} цооног огтолсон · {1} хүрээгүй', 'hz.nr': 'Тэр түвшинд хүрээгүй', 'hz.up': 'Дээш 10 м', 'hz.dn': 'Доош 10 м', 'hz.dep': 'гүн {0} м', 'hz.none': 'Энэ түвшинд цооног алга', 'hz.n': 'Х', 'hz.flt': 'Хагарал (гадаргын ул мөр)', 'sm.v': 'Босоо зүсэлт', 'sm.vt': 'Газар дээр шугам зурж огтолно', 'sm.h': 'Хэвтээ зүсэлт', 'sm.ht': 'Тогтмол өндөр эсвэл гүнд огтолсон план', 'sl.pdf': 'PDF',
       'tab.map': 'Газар', 'tab.holes': 'Цооног', 'tab.geo': 'Геологи', 'tab.sec': 'Зүсэлт', 's.bounds': 'Хил хязгаар', 's.struct': 'Бүтэц', 's.show': 'Харуулах', 'lg.more': '+{0} бусад', 'lg.less': 'Хураах', 'sm.about': 'Загварын тухай', 'side.close': 'Самбарыг хураах', 's.clip': 'Ажлын талбайн гадна талыг нуух', 'side.open': 'Самбарыг дэлгэх', 'fs.on': 'Бүтэн дэлгэцээр харах', 'fs.off': 'Бүтэн дэлгэцээс гарах (Esc)',
       'sl.empty': 'Зүсэлт алга. «+ Зурах» дарж газрын зураг дээр шугам татна.', 'sl.pick': 'Зэрэгцээ, хөндлөн зүсэлт гаргахын тулд эхлээд жагсаалтаас нэгийг сонгоно.',
       'sl.open': 'Нээх · давхар дарж нэр өөрчилнө', 'sl.hide': 'Нуух', 'sl.show': 'Харуулах', 'sl.del': 'Устгах', 'sl.hidden': 'нуусан', 'sl.holes': '{0} цооног',
@@ -153,7 +153,7 @@ window.V3 = (function () {
       'r.xMain': 'Section', 'r.xVtx': 'Line', 'r.xHoles': 'Holes', 'r.xSeams': 'Seams', 'r.xPicks': 'Hole seams', 'r.xIv': 'Log intervals', 'r.xProf': 'Profile', 'r.xFault': 'Faults',
       'r.dxfNote': 'X = distance (m), Y = elevation (m a.s.l.), scale 1:1 · RegaPro',
 
-      's.secs': 'Sections', 'sl.draw': '+ Draw', 'sl.par': 'Parallel', 'sl.perp': 'Cross', 'sl.hz': 'Horizontal', 'hz.tip': 'Horizontal section: plan view of all holes cut at a fixed elevation or depth', 'hz.title': 'Horizontal section · {0}', 'hz.e': 'Elevation (a.s.l.)', 'hz.d': 'Depth (below surface)', 'hz.lvE': '{0} m a.s.l.', 'hz.lvD': '{0} m deep', 'hz.th': 'Thickness', 'hz.meta': '{0} holes cut · {1} not reached', 'hz.nr': 'Not reached at this level', 'hz.up': 'Up 10 m', 'hz.dn': 'Down 10 m', 'hz.dep': 'depth {0} m', 'hz.none': 'No holes at this level', 'hz.n': 'N', 'sl.pdf': 'PDF',
+      's.secs': 'Sections', 'sl.draw': '+ Draw', 'sl.par': 'Parallel', 'sl.perp': 'Cross', 'sl.hz': 'Horizontal', 'hz.tip': 'Horizontal section: plan view of all holes cut at a fixed elevation or depth', 'hz.title': 'Horizontal section · {0}', 'hz.e': 'Elevation (a.s.l.)', 'hz.d': 'Depth (below surface)', 'hz.lvE': '{0} m a.s.l.', 'hz.lvD': '{0} m deep', 'hz.th': 'Thickness', 'hz.meta': '{0} holes cut · {1} not reached', 'hz.nr': 'Not reached at this level', 'hz.up': 'Up 10 m', 'hz.dn': 'Down 10 m', 'hz.dep': 'depth {0} m', 'hz.none': 'No holes at this level', 'hz.n': 'N', 'hz.flt': 'Faults (surface trace)', 'sm.v': 'Vertical section', 'sm.vt': 'Draw a line on the ground', 'sm.h': 'Horizontal section', 'sm.ht': 'Plan cut at a fixed elevation or depth', 'sl.pdf': 'PDF',
       'tab.map': 'Map', 'tab.holes': 'Holes', 'tab.geo': 'Geology', 'tab.sec': 'Sections', 's.bounds': 'Boundaries', 's.struct': 'Structure', 's.show': 'Show', 'lg.more': '+{0} more', 'lg.less': 'Show less', 'sm.about': 'About the model', 'side.close': 'Collapse panel', 's.clip': 'Hide outside the work area', 'side.open': 'Expand panel', 'fs.on': 'Full screen', 'fs.off': 'Exit full screen (Esc)',
       'sl.empty': 'No sections yet. Press “+ Draw” and draw a line on the map.', 'sl.pick': 'Pick a section from the list first to make parallel or cross sections.',
       'sl.open': 'Open · double-click to rename', 'sl.hide': 'Hide', 'sl.show': 'Show', 'sl.del': 'Delete', 'sl.hidden': 'hidden', 'sl.holes': '{0} holes',
@@ -2110,13 +2110,13 @@ window.V3 = (function () {
   const hzColor = (o) => (o.col && o.col !== 'status' ? (o.g ? grpColor(o.col, o.g) : '#e3e7eb') : ST_COLOR[o.h.status] || ST_COLOR.other);
   const hzGrpName = (col, g) => (col === 'zone' ? grpName(col, g) : g + (lname(g) ? ' ' + lname(g) : ''));
   // Нүүрсний давхаргын загварыг огтлох: гурвалжин бүрийг top ≥ zt−th ба bot ≤ zt+th нөхцлөөр тайрна (шугаман тул яг)
-  function hzSeamPolys(F) {
+  function hzSeamPolys(proj) {
     if (SEAM.state !== 'ok' || !SEAM.on || !SEAM.models) return [];
     const out = [];
     const clip = (poly, k) => { const r = []; for (let i = 0; i < poly.length; i++) { const p = poly[i], q = poly[(i + 1) % poly.length], fp = p[k], fq = q[k]; if (fp >= 0) r.push(p); if ((fp >= 0) !== (fq >= 0)) { const u = fp / (fp - fq); r.push(p.map((v, j) => v + u * (q[j] - v))); } } return r; };
     SEAM.models.forEach((M) => {
       if (SEAM.ex.has(M.s)) return;
-      const V = M.pts.map((p) => { const g = (BYH.get(p.hole) || {}).gz, zt = HZ.mode === 'E' ? HZ.lev : (g != null ? g : p.top) - HZ.lev, xy = F.toXY(p.lon, p.lat); return [xy[0], xy[1], p.top - (zt - HZ.th), (zt + HZ.th) - p.bot]; });
+      const V = M.pts.map((p) => { const g = (BYH.get(p.hole) || {}).gz, zt = HZ.mode === 'E' ? HZ.lev : (g != null ? g : p.top) - HZ.lev, xy = proj(p.lon, p.lat); return [xy[0], xy[1], p.top - (zt - HZ.th), (zt + HZ.th) - p.bot]; });
       M.tris.forEach((tr) => { let poly = tr.map((i) => V[i]); poly = clip(poly, 2); if (poly.length < 3) return; poly = clip(poly, 3); if (poly.length >= 3) out.push({ s: M.s, poly }); });
     });
     return out;
@@ -2155,61 +2155,66 @@ window.V3 = (function () {
   }
   function renderHz() {
     if (!HZ.on) return;
-    const body = $('secBody'), lg = $('secLeg'), W = Math.max(320, body.clientWidth - 4), Hh = Math.max(240, body.clientHeight - 4);
+    const body = $('secBody'), lg = $('secLeg');
     const R = hzCompute(), cut = R.filter((o) => o.st === 'cut'), nr = R.filter((o) => o.st === 'nr');
     HZ.last = R;
     $('secTtl').textContent = t('hz.title', t(HZ.mode === 'E' ? 'hz.lvE' : 'hz.lvD', nf0.format(HZ.lev)));
     $('secMeta').textContent = t('hz.meta', cut.length, nr.length) + ' · ±' + HZ.th + ' ' + t('u.m');
-    body.innerHTML = '';
-    const all = R.filter((o) => o.ll || o.h).map((o) => o.ll || [o.h.lon, o.h.lat]);
-    if (!all.length) { el('div', { class: 'lgmsg sp-wait' }, body, t('hz.none')); lg.innerHTML = ''; return; }
-    const F = secFrame([[all[0][0], all[0][1]], [all[0][0] + 1e-4, all[0][1]]]);
-    const XY = all.map((p) => F.toXY(p[0], p[1])), pad = 250;
-    let x0 = Math.min(...XY.map((q) => q[0])) - pad, x1 = Math.max(...XY.map((q) => q[0])) + pad, y0 = Math.min(...XY.map((q) => q[1])) - pad, y1 = Math.max(...XY.map((q) => q[1])) + pad;
-    const m = 14, k = Math.min((W - 2 * m) / (x1 - x0), (Hh - 2 * m) / (y1 - y0)), ox = (W - (x1 - x0) * k) / 2, oy = (Hh - (y1 - y0) * k) / 2;
-    const X = (x) => ox + (x - x0) * k, Y = (y) => Hh - oy - (y - y0) * k;
-    const svg = S('svg', { xmlns: SVGNS, width: W, height: Hh, viewBox: `0 0 ${W} ${Hh}`, 'font-family': "Inter, 'Segoe UI', Arial, sans-serif", class: 'hzsvg' }, body);
-    S('rect', { width: W, height: Hh, fill: '#fbfaf6' }, svg);
-    const defs = S('defs', null, svg), clipId = 'hzClip'; const cp = S('clipPath', { id: clipId }, defs); S('rect', { x: 0, y: 0, width: W, height: Hh }, cp);
-    const g0 = S('g', { 'clip-path': 'url(#' + clipId + ')' }, svg);
-    // Тор (100/250/500/1000 м)
-    const gs = [100, 250, 500, 1000, 2000, 5000].find((v) => v * k >= 70) || 5000, gg = S('g', { stroke: '#8d99a4', 'stroke-opacity': 0.22, 'stroke-width': 0.8 }, g0);
-    for (let x = Math.ceil(x0 / gs) * gs; x <= x1; x += gs) S('line', { x1: X(x), x2: X(x), y1: 0, y2: Hh }, gg);
-    for (let y = Math.ceil(y0 / gs) * gs; y <= y1; y += gs) S('line', { x1: 0, x2: W, y1: Y(y), y2: Y(y) }, gg);
-    const path = (P, close) => P.map((p, i) => { const q = F.toXY(p[0], p[1]); return (i ? 'L' : 'M') + X(q[0]).toFixed(1) + ',' + Y(q[1]).toFixed(1); }).join('') + (close ? 'Z' : '');
-    (SEC.areaR || []).forEach((r) => S('path', { d: path(r, true), fill: 'none', stroke: '#d4b45a', 'stroke-width': 1.6 }, g0));
-    // Нүүрсний давхарга
-    const seamsShown = new Set();
-    hzSeamPolys(F).forEach(({ s, poly }) => { seamsShown.add(s); S('path', { d: poly.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join('') + 'Z', fill: SEAM_COLOR[s] || '#9aa4ad', 'fill-opacity': 0.55, stroke: SEAM_COLOR[s] || '#9aa4ad', 'stroke-width': 0.4, 'stroke-opacity': 0.6 }, g0); });
-    (SEC.faults || []).forEach((p) => S('path', { d: path(p, false), fill: 'none', stroke: '#e53935', 'stroke-width': 1.6, 'stroke-dasharray': '7 5' }, g0));
-    // Цооногууд
-    const gh = S('g', null, svg);
-    nr.forEach((o) => { const q = F.toXY(o.ll[0], o.ll[1]), c = S('circle', { cx: X(q[0]), cy: Y(q[1]), r: 4.5, fill: '#fff', stroke: '#9aa4ad', 'stroke-width': 1.2, 'stroke-dasharray': '2 2', class: 'shole', 'data-hole': o.h.hole }, gh); S('title', null, c, o.h.hole + ' · ' + t('hz.nr') + (o.R ? ' (' + nf0.format(o.R) + ' ' + t('u.m') + ')' : '')); });
-    cut.forEach((o) => {
-      const q = F.toXY(o.ll[0], o.ll[1]), x = X(q[0]), y = Y(q[1]);
-      if (o.g2) S('circle', { cx: x, cy: y, r: 8.5, fill: grpColor(o.col, o.g2), stroke: '#33404a', 'stroke-width': 0.8 }, gh);
-      const c = S('circle', { cx: x, cy: y, r: 6.5, fill: hzColor(o), stroke: '#33404a', 'stroke-width': 1, class: 'shole', 'data-hole': o.h.hole }, gh);
-      S('title', null, c, o.h.hole + ' · ' + t('hz.dep', nf0.format(o.d)) + (o.g ? ' · ' + hzGrpName(o.col, o.g) + (o.g2 ? ', ' + hzGrpName(o.col, o.g2) : '') : ''));
-      S('text', { x: x + 10, y: y - 3, 'font-size': 10.5, 'font-weight': 600, fill: '#0c2839', stroke: '#fbfaf6', 'stroke-width': 2.4, 'paint-order': 'stroke', 'pointer-events': 'none' }, gh, o.h.hole);
-      S('text', { x: x + 10, y: y + 9, 'font-size': 9.5, fill: '#5b6670', stroke: '#fbfaf6', 'stroke-width': 2.4, 'paint-order': 'stroke', 'pointer-events': 'none' }, gh, nf0.format(o.d) + ' ' + t('u.m'));
-    });
-    gh.addEventListener('click', (e) => { const n = e.target.closest('[data-hole]'); if (n) select(n.getAttribute('data-hole'), true); });
-    // Масштаб, хойд зүг
-    const sb = [50, 100, 250, 500, 1000, 2000, 5000].find((v) => v * k >= 60) || 5000, sx = 14, sy = Hh - 16;
-    S('rect', { x: sx - 6, y: sy - 16, width: sb * k + 40, height: 24, fill: '#fff', 'fill-opacity': 0.8, rx: 4 }, svg);
-    S('line', { x1: sx, x2: sx + sb * k, y1: sy, y2: sy, stroke: '#33404a', 'stroke-width': 2 }, svg);
-    S('text', { x: sx + sb * k + 5, y: sy + 4, 'font-size': 10.5, fill: '#33404a' }, svg, nf0.format(sb) + ' ' + t('u.m'));
-    const na = S('g', { transform: `translate(${W - 24},26)` }, svg); S('path', { d: 'M0,-14L6,6L0,2L-6,6Z', fill: '#33404a' }, na); S('text', { x: 0, y: 18, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700, fill: '#33404a' }, na, t('hz.n'));
-    // Тайлбар
+    // Тайлбарыг эхэлж бөглөнө — дараа нь зургийн талбайг хэмжинэ (самбараас томрохгүй)
     lg.innerHTML = '';
     const it = (c, l, cls) => { const s = el('span', null, lg); el('i', cls ? { class: cls } : { style: 'background:' + c }, s); s.appendChild(document.createTextNode(l)); };
     const col = secColumn();
     if (col === 'status') [...new Set(cut.map((o) => o.h.status))].forEach((k2) => it(ST_COLOR[k2], t('st.' + k2)));
     else { const mm = new Map(); cut.forEach((o) => { if (o.g) mm.set(o.g, (mm.get(o.g) || 0) + 1); }); [...mm.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10).forEach(([g]) => it(grpColor(col, g), hzGrpName(col, g))); }
-    if (seamsShown.size) { el('span', { class: 'sep' }, lg); [...seamsShown].sort((a, b) => SEAM_ORDER.indexOf(a) - SEAM_ORDER.indexOf(b)).forEach((s) => it(SEAM_COLOR[s], s)); }
+    const proj = (lon, lat) => { const u = toUtm(lat, lon); return [u.e, u.n]; };
+    const polys = hzSeamPolys(proj), seamsShown = [...new Set(polys.map((p) => p.s))].sort((a, b) => SEAM_ORDER.indexOf(a) - SEAM_ORDER.indexOf(b));
+    if (seamsShown.length) { el('span', { class: 'sep' }, lg); seamsShown.forEach((s) => it(SEAM_COLOR[s], s)); }
     el('span', { class: 'sep' }, lg);
     if (nr.length) { const s = el('span', null, lg); el('i', { style: 'background:#fff;border:1px dashed #9aa4ad;border-radius:50%' }, s); s.appendChild(document.createTextNode(t('hz.nr'))); }
-    if ((SEC.faults || []).length) it(null, t('sec.fault'), 'flt');
+    if ((SEC.faults || []).length) it(null, t('hz.flt'), 'flt');
+    body.innerHTML = '';
+    const W = Math.max(320, body.clientWidth), Hh = Math.max(220, body.clientHeight);
+    const all = R.map((o) => o.ll || [o.h.lon, o.h.lat]);
+    if (!all.length) { el('div', { class: 'lgmsg sp-wait' }, body, t('hz.none')); return; }
+    // План UTM координатаар (торын шугам дээр зүүн/хойд координат бичнэ)
+    const XY = all.map((p) => proj(p[0], p[1])), pad = 200;
+    const x0 = Math.min(...XY.map((q) => q[0])) - pad, x1 = Math.max(...XY.map((q) => q[0])) + pad, y0 = Math.min(...XY.map((q) => q[1])) - pad, y1 = Math.max(...XY.map((q) => q[1])) + pad;
+    const mL = 16, mB = 18, k = Math.min((W - mL - 16) / (x1 - x0), (Hh - mB - 12) / (y1 - y0)), ox = mL + (W - mL - 16 - (x1 - x0) * k) / 2, oy = mB + (Hh - mB - 12 - (y1 - y0) * k) / 2;
+    const X = (x) => ox + (x - x0) * k, Y = (y) => Hh - oy - (y - y0) * k;
+    const svg = S('svg', { xmlns: SVGNS, width: W, height: Hh, viewBox: `0 0 ${W} ${Hh}`, 'font-family': "Inter, 'Segoe UI', Arial, sans-serif", class: 'hzsvg' }, body);
+    S('rect', { width: W, height: Hh, fill: '#fbfaf6' }, svg);
+    const g0 = S('g', null, svg);
+    const gs = [100, 250, 500, 1000, 2000, 5000].find((v) => v * k >= 80) || 5000, gg = S('g', { stroke: '#8d99a4', 'stroke-opacity': 0.25, 'stroke-width': 0.8 }, g0), gt = S('g', { 'font-size': 9.5, fill: '#8a96a1' }, svg);
+    for (let x = Math.ceil((x0 - 2 * pad) / gs) * gs; X(x) < W; x += gs) { if (X(x) < 0) continue; S('line', { x1: X(x), x2: X(x), y1: 0, y2: Hh }, gg); S('text', { x: X(x) + 3, y: Hh - 5 }, gt, nf0.format(x)); }
+    for (let y = Math.ceil((y0 - 2 * pad) / gs) * gs; Y(y) > 0; y += gs) { if (Y(y) > Hh) continue; S('line', { x1: 0, x2: W, y1: Y(y), y2: Y(y) }, gg); S('text', { x: 3, y: Y(y) - 3 }, gt, nf0.format(y)); }
+    const path = (P, close) => P.map((p, i) => { const q = proj(p[0], p[1]); return (i ? 'L' : 'M') + X(q[0]).toFixed(1) + ',' + Y(q[1]).toFixed(1); }).join('') + (close ? 'Z' : '');
+    (SEC.areaR || []).forEach((r) => S('path', { d: path(r, true), fill: 'none', stroke: '#d4b45a', 'stroke-width': 1.6 }, g0));
+    polys.forEach(({ s, poly }) => S('path', { d: poly.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join('') + 'Z', fill: SEAM_COLOR[s] || '#9aa4ad', 'fill-opacity': 0.55, stroke: SEAM_COLOR[s] || '#9aa4ad', 'stroke-width': 0.4, 'stroke-opacity': 0.6 }, g0));
+    (SEC.faults || []).forEach((p) => S('path', { d: path(p, false), fill: 'none', stroke: '#e53935', 'stroke-width': 1.4, 'stroke-dasharray': '7 5', 'stroke-opacity': 0.8 }, g0));
+    const gh = S('g', null, svg), gl = S('g', { 'pointer-events': 'none' }, svg);
+    nr.forEach((o) => { const q = proj(o.ll[0], o.ll[1]), c = S('circle', { cx: X(q[0]), cy: Y(q[1]), r: 3.5, fill: '#fff', stroke: '#aab4bd', 'stroke-width': 1, 'stroke-dasharray': '2 1.5', class: 'shole', 'data-hole': o.h.hole }, gh); S('title', null, c, o.h.hole + ' · ' + t('hz.nr') + (o.R ? ' (' + nf0.format(o.R) + ' ' + t('u.m') + ')' : '')); });
+    // Нэр давхцахгүй байрлуулах: баруун, зүүн, дээр, доор — аль чөлөөтэйг нь сонгоно
+    const boxes = [], pts = cut.map((o) => { const q = proj(o.ll[0], o.ll[1]); return [X(q[0]), Y(q[1])]; });
+    const hit = (b) => boxes.some((a) => b.x < a.x + a.w && b.x + b.w > a.x && b.y < a.y + a.h && b.y + b.h > a.y) || pts.some(([px, py]) => px > b.x - 7 && px < b.x + b.w + 7 && py > b.y - 7 && py < b.y + b.h + 7) || b.x < 0 || b.x + b.w > W || b.y < 0 || b.y + b.h > Hh;
+    cut.forEach((o, i) => {
+      const [x, y] = pts[i];
+      if (o.g2) S('circle', { cx: x, cy: y, r: 8.5, fill: grpColor(o.col, o.g2), stroke: '#33404a', 'stroke-width': 0.8 }, gh);
+      const c = S('circle', { cx: x, cy: y, r: 6.5, fill: hzColor(o), stroke: '#33404a', 'stroke-width': 1, class: 'shole', 'data-hole': o.h.hole }, gh);
+      S('title', null, c, o.h.hole + ' · ' + t('hz.dep', nf0.format(o.d)) + (o.g ? ' · ' + hzGrpName(o.col, o.g) + (o.g2 ? ', ' + hzGrpName(o.col, o.g2) : '') : ''));
+      const w = Math.max(o.h.hole.length * 6.3, 40), h = 24;
+      const cand = [[x + 11, y - 13], [x - 11 - w, y - 13], [x - w / 2, y - 12 - h], [x - w / 2, y + 12], [x + 11, y - 26], [x + 11, y], [x - 11 - w, y - 26], [x - 11 - w, y]].map(([bx, by]) => ({ x: bx, y: by, w, h }));
+      const b = cand.find((q) => !hit(q)); if (!b) return;   // багтах газаргүй бол нэрийг нуух (цэг, tooltip үлдэнэ)
+      boxes.push(b);
+      S('text', { x: b.x, y: b.y + 10, 'font-size': 10.5, 'font-weight': 600, fill: '#0c2839', stroke: '#fbfaf6', 'stroke-width': 2.4, 'paint-order': 'stroke' }, gl, o.h.hole);
+      S('text', { x: b.x, y: b.y + 22, 'font-size': 9.5, fill: '#5b6670', stroke: '#fbfaf6', 'stroke-width': 2.4, 'paint-order': 'stroke' }, gl, nf0.format(o.d) + ' ' + t('u.m'));
+    });
+    gh.addEventListener('click', (e) => { const n = e.target.closest('[data-hole]'); if (n) select(n.getAttribute('data-hole'), true); });
+    const sb = [50, 100, 250, 500, 1000, 2000, 5000].find((v) => v * k >= 60) || 5000, sx = W - sb * k - 60, sy = Hh - 28;
+    S('rect', { x: sx - 8, y: sy - 12, width: sb * k + 58, height: 20, fill: '#fff', 'fill-opacity': 0.85, rx: 4 }, svg);
+    S('line', { x1: sx, x2: sx + sb * k, y1: sy, y2: sy, stroke: '#33404a', 'stroke-width': 2 }, svg);
+    S('text', { x: sx + sb * k + 5, y: sy + 4, 'font-size': 10.5, fill: '#33404a' }, svg, nf0.format(sb) + ' ' + t('u.m'));
+    const na = S('g', { transform: `translate(${W - 24},26)` }, svg); S('path', { d: 'M0,-14L6,6L0,2L-6,6Z', fill: '#33404a' }, na); S('text', { x: 0, y: 18, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700, fill: '#33404a' }, na, t('hz.n'));
+    S('text', { x: W - 24, y: 58, 'text-anchor': 'middle', 'font-size': 9, fill: '#8a96a1' }, svg, 'UTM ' + toUtm(all[0][1], all[0][0]).zone + 'N');
   }
   function hzDraw3D() {
     if (!MAP || !HZ.on) return;
@@ -2242,6 +2247,17 @@ window.V3 = (function () {
       c.toBlob((b) => { if (!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'hevtee_' + HZ.mode + '_' + HZ.lev + 'm.png'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }, 'image/png');
     };
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+  }
+  function secMenu(close) {
+    let m = $('secMenu');
+    if (m || close) { if (m) m.remove(); $('btnSec').setAttribute('aria-expanded', 'false'); return; }
+    m = el('div', { class: 'secmenu', id: 'secMenu', role: 'menu' }, $('btnSec').parentNode);
+    const b = $('btnSec'); m.style.left = b.offsetLeft + 'px'; m.style.top = (b.offsetTop + b.offsetHeight + 6) + 'px';
+    const item = (ic, k, tip, fn, on) => { const x = el('button', { type: 'button', role: 'menuitem', 'aria-pressed': String(!!on) }, m); el('span', { class: 'ic' }, x, ic); const tx = el('span', null, x); el('b', null, tx, t(k)); el('small', null, tx, t(tip)); x.addEventListener('click', (e) => { e.stopPropagation(); secMenu(true); fn(); }); };
+    item('│', 'sm.v', 'sm.vt', () => { if (HZ.on) closeSectionPanel(); toggleSection(true); }, false);
+    item('▭', 'sm.h', 'sm.ht', () => hzOpen(), HZ.on);
+    b.setAttribute('aria-expanded', 'true');
+    setTimeout(() => { const off = (e) => { if (!m.contains(e.target)) { secMenu(true); document.removeEventListener('click', off, true); document.removeEventListener('keydown', esc, true); } }, esc = (e) => { if (e.key === 'Escape') { secMenu(true); document.removeEventListener('click', off, true); document.removeEventListener('keydown', esc, true); } }; document.addEventListener('click', off, true); document.addEventListener('keydown', esc, true); }, 0);
   }
   function wireHz() {
     $('hzE').addEventListener('click', () => { if (HZ.mode === 'E') return; HZ.mode = 'E'; const [lo, hi] = hzRange(); HZ.lev = Math.round((lo + hi) / 20) * 10; hzSet(HZ.lev, true); });
@@ -2716,7 +2732,8 @@ window.V3 = (function () {
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
   }
   function wireSection() {
-    $('btnSec').addEventListener('click', () => toggleSection());
+    // «Зүсэлт» товч: зурж байгаа бол болино; үгүй бол Босоо / Хэвтээ сонголт
+    $('btnSec').addEventListener('click', (e) => { e.stopPropagation(); if (SEC.drawing) { toggleSection(false); return; } secMenu(); });
     $('secClose').addEventListener('click', () => closeSectionPanel());
     $('secBuf').addEventListener('change', (e) => { SEC.buf = +e.target.value; store.set('secBuf', SEC.buf); renderSection(); renderSecList(); drawSectionWall(); drawCorridor(); secMvUpd(); });
     const mvStep = (sg) => { const it = SEC.cur; if (!it) return; const k = secMvStep(), o = it.off || 0, lim = it.mvLim || { l: SEC_MV_MAX, r: SEC_MV_MAX }; let n = Math.round(o / k) * k + sg * k; if (sg > 0 && n > lim.l) n = lim.l; if (sg < 0 && n < -lim.r) n = -lim.r; if (Math.abs(Math.round(o / k) * k - o) > 1 && Math.sign(Math.round(o / k) * k - o) === sg) n = Math.round(o / k) * k; secMove(n); };
