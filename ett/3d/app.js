@@ -1335,8 +1335,8 @@ window.V3 = (function () {
   async function secAreaRings() {
     if (SEC.areaR) return SEC.areaR;
     try {
-      const r = await OVL.area.queryFeatures({ where: '1=1', returnGeometry: true, outSpatialReference: { wkid: 4326 }, outFields: [] });
-      SEC.areaR = r.features.flatMap((f) => (f.geometry && (f.geometry.rings || f.geometry.paths)) || []).filter((R) => R.length >= 3);
+      const r = await OVL.area.queryFeatures({ where: OVL.area.definitionExpression || '1=1', returnGeometry: true, outSpatialReference: { wkid: 4326 }, outFields: [] });
+      SEC.areaR = r.features.flatMap((f) => (f.geometry && f.geometry.rings) || []).filter((R) => R.length >= 3);
     } catch (e) { SEC.areaR = []; }
     return SEC.areaR;
   }
@@ -1355,7 +1355,7 @@ window.V3 = (function () {
     }
     const shifted = (d) => offsetPts(dens.map((q) => { const ll = F.toLL(q[0], q[1]); return [ll[0], ll[1], null]; }), d);
     const far = (sg) => { let d = 0; while (d < SEC_MV_MAX && inside(shifted(sg * (d + 200)))) d += 200; while (inside(shifted(sg * (d + SEC_MV_STEP)))) d += SEC_MV_STEP; return d; };   // эхлээд 200 м-ээр, дараа нь 25 м-ээр нарийвчилна
-    const PAD = 500;   // талбайн захаас бага зэрэг (500 м) цааш гарч болно
+    const PAD = 2000;   // талбайн захаас 2 км цааш гарч болно
     it.mvLim = { key, l: far(1) + PAD, r: far(-1) + PAD };
     return it.mvLim;
   }
