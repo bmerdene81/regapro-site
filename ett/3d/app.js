@@ -93,7 +93,7 @@ window.V3 = (function () {
       'rf.pdfall': 'Бүх зүсэлт нэг PDF-д (байршлын зурагтай)', 'rf.allLbl': 'Бүгд',
       'b.sec': 'Зүсэлт', 'sec.title': 'Зүсэлт {0}', 'sec.draw': 'Зүсэлтийн шугам',
       'sec.hint': 'Газар эсвэл цооног дээр дарж шугамын цэгүүдийг нэмнэ (цооног дээр дарвал яг тэр цооногоор дайруулна). 2 ба түүнээс дээш цэг нэмээд «Зүсэлт гаргах» дарна (эсвэл Enter, давхар товшилт). Esc — болих.',
-      'sec.make': 'Зүсэлт гаргах', 'sec.cancel': 'Болих', 'sec.meta': '{0} · {1} цооног · зурвас ±{2} м', 'sec.buf': 'Зурвас', 'sec.ve': 'Босоо өсгөлт', 'sec.auto': 'Авто',
+      'sec.make': 'Зүсэлт гаргах', 'sec.cancel': 'Болих', 'sec.meta': '{0} · {1} цооног · зурвас ±{2} м', 'sec.buf': 'Зурвас', 'sec.mv': 'Зөөх', 'sec.mvTip': 'Зүсэлтийг хажуу тийш зэрэгцээ зөөх (25 м алхам)', 'sec.mvRst': 'Анхны байрлал руу буцаах', 'sec.ve': 'Босоо өсгөлт', 'sec.auto': 'Авто',
       'sec.col': 'Багана: {0}', 'sec.busy': 'Зүсэлт тооцоолж байна…', 'sec.err': 'Зүсэлт гаргаж чадсангүй: {0}', 'sec.dist': 'Зай', 'sec.elev': 'Өндөр', 'sec.depth': 'Гүн',
       's.glog': 'Каротаж', 'gl.gamma': 'Гамма', 'gl.den': 'Нягт', 'gl.res': 'Эсэргүүцэл', 'gl.cal': 'Кавернометр', 'gl.son': 'Акустик',
       'gl.ugamma': 'API', 'gl.uden': 'г/см³', 'gl.ures': 'Ом·м', 'gl.ucal': 'мм', 'gl.uson': 'µs/м', 'gl.one': 'Нэг замд', 'gl.sep': 'Тусдаа',
@@ -164,7 +164,7 @@ window.V3 = (function () {
       'rf.pdfall': 'All sections in one PDF (with location map)', 'rf.allLbl': 'All',
       'b.sec': 'Section', 'sec.title': 'Section {0}', 'sec.draw': 'Section line',
       'sec.hint': 'Click the ground or a hole to add line points (clicking a hole runs the line exactly through it). Add 2 or more points, then press “Make section” (or Enter, or double-click). Esc — cancel.',
-      'sec.make': 'Make section', 'sec.cancel': 'Cancel', 'sec.meta': '{0} · {1} holes · corridor ±{2} m', 'sec.buf': 'Corridor', 'sec.ve': 'Vertical exaggeration', 'sec.auto': 'Auto',
+      'sec.make': 'Make section', 'sec.cancel': 'Cancel', 'sec.meta': '{0} · {1} holes · corridor ±{2} m', 'sec.buf': 'Corridor', 'sec.mv': 'Shift', 'sec.mvTip': 'Shift the section sideways in parallel (25 m steps)', 'sec.mvRst': 'Back to original position', 'sec.ve': 'Vertical exaggeration', 'sec.auto': 'Auto',
       'sec.col': 'Column: {0}', 'sec.busy': 'Calculating the section…', 'sec.err': 'The section could not be made: {0}', 'sec.dist': 'Distance', 'sec.elev': 'Elevation', 'sec.depth': 'Depth',
       's.glog': 'Geophysical logs', 'gl.gamma': 'Gamma', 'gl.den': 'Density', 'gl.res': 'Resistivity', 'gl.cal': 'Caliper', 'gl.son': 'Sonic',
       'gl.ugamma': 'API', 'gl.uden': 'g/cc', 'gl.ures': 'Ohm·m', 'gl.ucal': 'mm', 'gl.uson': 'µs/m', 'gl.one': 'One track', 'gl.sep': 'Separate',
@@ -1305,7 +1305,7 @@ window.V3 = (function () {
     let i = 1; while (used.has('S' + i)) i++; return 'S' + i;
   }
   function nextSecColor() { const used = new Set(SEC.list.map((x) => x.c)); return SEC_COLORS.find((c) => !used.has(c)) || SEC_COLORS[SEC.list.length % SEC_COLORS.length]; }
-  function saveSecs() { store.set('secs', SEC.list.map((x) => ({ n: x.n, c: x.c, pts: x.pts, hidden: !!x.hidden, an: x.an && x.an.length ? x.an : undefined }))); }
+  function saveSecs() { store.set('secs', SEC.list.map((x) => ({ n: x.n, c: x.c, pts: x.off ? x.base : x.pts, off: x.off || undefined, hidden: !!x.hidden, an: x.an && x.an.length ? x.an : undefined }))); }
   function loadSecs() {
     const a = store.get('secs', []); SEC.list = [];
     (Array.isArray(a) ? a : []).forEach((x) => {
@@ -1313,7 +1313,40 @@ window.V3 = (function () {
       const n = String(x.n || '').trim().slice(0, 6);
       SEC.list.push({ n: n && !SEC.list.some((y) => y.n === n) ? n : nextSecName(), c: /^#[0-9a-f]{6}$/i.test(x.c || '') ? x.c : null, pts: x.pts.map((p) => [+p[0], +p[1], p[2] ? String(p[2]) : null]), hidden: !!x.hidden, data: null, an: anClean(x.an) });
     });
-    SEC.list.forEach((x) => { if (!x.c) x.c = nextSecColor(); });
+    SEC.list.forEach((x, i) => { if (!x.c) x.c = nextSecColor(); const o = +((Array.isArray(a) ? a.find((y) => y && String(y.n || '').trim().slice(0, 6) === x.n) : null) || {}).off || 0; if (o && Math.abs(o) <= SEC_MV_MAX) { x.base = x.pts; x.off = o; x.pts = offsetPts(x.base, o); } });
+  }
+  // Зэрэгцээ зөөх: хэлбэр, уртыг хадгалан шугамыг хажуу тийш (зүүн +, баруун −) d метрээр шилжүүлнэ
+  const SEC_MV_STEP = 25, SEC_MV_MAX = 2000;
+  function offsetPts(P, d) {
+    if (!d) return P.map((p) => p.slice());
+    const F = secFrame(P), V = F.V, n = V.length;
+    const nrm = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [-dy / l, dx / l]; };
+    return V.map((v, i) => {
+      const n1 = nrm(V[Math.max(0, i - 1)], V[Math.max(1, i)]), n2 = nrm(V[Math.min(n - 2, i)], V[Math.min(n - 1, i + 1)]);
+      let mx = n1[0] + n2[0], my = n1[1] + n2[1]; const ml = Math.hypot(mx, my) || 1; mx /= ml; my /= ml;
+      const k = Math.min(3, 1 / Math.max(0.2, mx * n2[0] + my * n2[1])) * d;
+      const [lon, lat] = F.toLL(v[0] + mx * k, v[1] + my * k); return [lon, lat, null];
+    });
+  }
+  let secMvT = 0;
+  function secMove(off) {
+    const it = SEC.cur; if (!it || SEC.cmp) return;
+    off = Math.max(-SEC_MV_MAX, Math.min(SEC_MV_MAX, Math.round(off / SEC_MV_STEP) * SEC_MV_STEP));
+    if (!it.base) it.base = it.pts.map((p) => p.slice());
+    it.off = off; it.pts = offsetPts(it.base, off);
+    if (!off) { it.pts = it.base; delete it.base; delete it.off; }
+    secMvUpd(); drawSectionLine();
+    clearTimeout(secMvT);
+    secMvT = setTimeout(() => { if (SEC.cur !== it) return; it.data = null; saveSecs(); renderSecList(); activateSec(it); }, 350);
+  }
+  function secMvUpd() {
+    const box = $('secMvBox'); if (!box) return;
+    const it = SEC.cur; box.hidden = !it || SEC.cmp;
+    const o = (it && it.off) || 0;
+    $('secMv').value = String(Math.max(-500, Math.min(500, o)));
+    $('secMvV').textContent = (o > 0 ? '+' : o < 0 ? '−' : '') + Math.abs(o) + ' ' + t('u.m');
+    $('secMvRst').hidden = !o;
+    $('secMvRst').title = t('sec.mvRst'); $('secMv').title = t('sec.mvTip');
   }
   async function secData(it) { if (!it.data) it.data = await computeSection(it.pts); return it.data; }
   const hitLayersAll = () => [L_COLLAR, L_TRACE].concat(L_FRAC && L_FRAC.visible ? [L_FRAC] : []).concat(LOG_COLS.filter((c) => L_LOG[c] && L_LOG[c].visible).map((c) => L_LOG[c]));
@@ -1387,6 +1420,7 @@ window.V3 = (function () {
     if (!P) return;
     const col = SEC.drawing ? nextSecColor() : SEC.cur.c, rgb = hexArr(col), sr = { wkid: 4326 }, buf = SEC.buf;
     const F = secFrame(P), cr = corridorRing(P, F, buf);
+    if (!SEC.drawing && SEC.cur.off && SEC.cur.base) SEC.corr.add(new Graphic({ geometry: new ESRI.Polyline({ paths: [SEC.cur.base.map((p) => [p[0], p[1]])], spatialReference: sr }), symbol: { type: 'simple-line', color: [255, 255, 255, 0.8], width: 1.6, style: 'dash' } }));
     SEC.corr.add(new Graphic({ geometry: new Polygon({ rings: [cr.ring], spatialReference: sr }), symbol: { type: 'simple-fill', color: rgb.slice(0, 3).concat(0.12), outline: { color: [255, 255, 255, 0.85], width: 1.3, style: 'dash' } } }));
     SEC.corr.add(new Graphic({ geometry: new Point({ x: cr.end[0], y: cr.end[1], spatialReference: sr }),
       symbol: { type: 'point-3d', symbolLayers: [{ type: 'text', text: '±' + buf + ' ' + t('u.m'), size: 10.5, material: { color: [255, 255, 255] }, background: { color: [29, 38, 45, 0.8] }, font: { weight: 'bold' } }] } }));
@@ -1471,7 +1505,7 @@ window.V3 = (function () {
     if (!it || SEC.list.indexOf(it) < 0) return;
     const tok = ++SEC.tok;
     secCursorOff(); SEC.an.dr = null; SEC.an.msg = ''; SEC.cmp = false; SEC.cur = it; SEC.last = it; it.hidden = false; saveSecs();
-    openSectionPanel(); drawSectionLine(); renderSecList(); renderSecTabs();
+    openSectionPanel(); drawSectionLine(); renderSecList(); renderSecTabs(); secMvUpd();
     if (!it.data) {
       SEC.data = null; drawSectionWall();
       $('secTtl').textContent = t('sec.title', secNm(it)); $('secMeta').textContent = ''; $('secLeg').innerHTML = '';
@@ -2446,6 +2480,10 @@ window.V3 = (function () {
     $('btnSec').addEventListener('click', () => toggleSection());
     $('secClose').addEventListener('click', () => closeSectionPanel());
     $('secBuf').addEventListener('change', (e) => { SEC.buf = +e.target.value; store.set('secBuf', SEC.buf); renderSection(); renderSecList(); drawSectionWall(); drawCorridor(); });
+    $('secMv').addEventListener('input', (e) => secMove(+e.target.value));
+    $('secMvL').addEventListener('click', () => secMove(((SEC.cur && SEC.cur.off) || 0) + SEC_MV_STEP));
+    $('secMvR').addEventListener('click', () => secMove(((SEC.cur && SEC.cur.off) || 0) - SEC_MV_STEP));
+    $('secMvRst').addEventListener('click', () => secMove(0));
     $('secVe').addEventListener('change', (e) => { SEC.ve = e.target.value; store.set('secVe', SEC.ve); renderSection(); });
     loadSecs(); renderSecList(); renderSecTabs();
     renderRepMenu();
