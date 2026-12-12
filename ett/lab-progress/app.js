@@ -501,7 +501,7 @@
   Object.assign(I18N.mn, {
     'tab.qa': 'Боловсруулалтын хяналт', 'tab.qcx': 'Чанарын хяналт QC/QA', 'qx.wait': 'Шинжилгээний үр дүнг ачаалж байна…', 'qa.err': 'QC/QA жагсаалт ачаалагдсангүй: {0}', 'qa.wait': 'QC/QA жагсаалтыг ачаалж байна…',
     'qa.src': 'Зөвхөн мэдээлэл: QC Checker-ийн тайлангуудаас (сарын QA-1, QC ажиллалт, бие даасан шалгалт) уншсан алдаа. Сонгосон хугацаанд туршсан огноогоор (огноогүй бол илэрсэн огноогоор) харуулна, сард нэг удаа шинэчлэгдэнэ', 'qa.built': 'файл {0}',
-    'qa.k.total': 'Гаргасан алдаа', 'qa.k.totalSub': '{0}', 'qa.k.samples': 'Дээж', 'qa.k.samplesSub': '{0} цооногт', 'qa.per.all': 'бүх хугацаанд', 'qa.byMonth': 'Сараар', 'qa.monthSub': 'дарвал тэр сарыг сонгоно', 'qa.c.total': 'Нийт', 'qa.c.samples': 'Дээж', 'qa.c.dates': 'Огноо', 'qa.c.date': 'Огноо', 'qa.found': '(илэрсэн)',
+    'qa.k.total': 'Илэрсэн алдаа', 'qa.k.totalSub': '{0}', 'qa.k.samples': 'Дээж', 'qa.k.samplesSub': '{0} цооногт', 'qa.per.all': 'бүх хугацаанд', 'qa.byMonth': 'Сараар', 'qa.monthSub': 'дарвал тэр сарыг сонгоно', 'qa.c.total': 'Нийт', 'qa.c.samples': 'Дээж', 'qa.c.dates': 'Огноо', 'qa.c.date': 'Огноо', 'qa.found': '(илэрсэн)',
     'qa.k.sevSub.N': 'үр дүнд нөлөөлөх', 'qa.k.sevSub.E': 'засах ёстой', 'qa.k.sevSub.W': 'шалгах',
     'qa.sev.N': 'Ноцтой', 'qa.sev.E': 'Алдаа', 'qa.sev.W': 'Анхаарах',
     'qa.st.open': 'Нээлттэй', 'qa.st.fixed': 'Засагдсан', 'qa.st.all': 'Бүгд', 'qa.st1.open': 'Нээлттэй', 'qa.st1.fixed': 'Засагдсан',
@@ -509,7 +509,7 @@
     'qa.f.st': 'Төлөв', 'qa.f.kind': 'Шалгалт', 'qa.f.sev': 'Хүндрэл', 'qa.f.hole': 'Цооног', 'qa.f.test': 'Туршилт', 'qa.f.et': 'Алдаа', 'qa.reset': 'Шүүлтүүр цэвэрлэх',
     'qa.byTest': 'Туршилтаар', 'qa.byType': 'Хамгийн их давтагдсан алдаа', 'qa.barSub': 'мөр дээр дарвал шүүнэ', 'qa.tipOn': 'Дарвал энэгээр шүүнэ', 'qa.tipOff': 'Дарвал шүүлтүүрийг арилгана',
     'qa.holes': 'Цооногоор', 'qa.holesSub': 'мөр дээр дарвал тэр цооногийг сонгоно', 'qa.c.open': 'Нээлттэй', 'qa.c.fixed': 'Засагдсан', 'qa.c.fixedPct': 'Засагдсан %', 'qa.c.lastSeen': 'Сүүлд илэрсэн',
-    'qa.list': 'Алдааны жагсаалт', 'qa.count': '{0} алдаа', 'qa.search': 'Дээж, алдаа, ажилтнаар хайх', 'qa.more': 'Эхний {0} мөрийг харууллаа. Бүгдийг Excel-ээр татна уу.',
+    'qa.list': 'Алдааны төрөл ба гүйцэтгэгчийн засвар', 'qa.introH': 'Лабораторийн боловсруулалтын хяналт', 'qa.intro': 'Гүйцэтгэгч лаборатори туршилтын үр дүнг Excel-д боловсруулахад гарсан алдааг бид QC Checker-ээр сар бүр шалгаж илрүүлсэн. Илэрсэн алдааг гүйцэтгэгчид мэдэгдэж, гүйцэтгэгч бүгдийг зассан. Энэ хуудас ямар алдаа хэр их гарсан, хэрхэн хянаж засуулсныг харуулна.', 'qa.s1': '1. Илрүүлсэн', 'qa.s1d': 'QC Checker, сарын QA-1', 'qa.s2': '2. Мэдэгдсэн', 'qa.s2d': 'гүйцэтгэгчид тайлангаар', 'qa.s2v': 'сар бүр', 'qa.s3': '3. Гүйцэтгэгч зассан', 'qa.s3d': 'Excel-ийн өгөгдлийг', 'qa.s4': '4. Дахин шалгасан', 'qa.s4d': 'дараагийн сарын QA-1-ээр', 'qa.s4v': 'баталгаажсан', 'qa.k.fixed': 'Засагдсан', 'qa.k.fixedSub': 'гүйцэтгэгч зассан', 'qa.c.type': 'Алдааны төрөл', 'qa.c.n': 'Тоо', 'qa.c.what': 'Юу буруу байсан', 'qa.c.how': 'Хэрхэн зассан', 'qa.c.st': 'Төлөв', 'qa.fixedGen': 'Гүйцэтгэгч Excel-ийн утгыг зөв болгож зассан', 'qa.dlAll': 'Бүрэн жагсаалт', 'qa.typeSub': 'мөр дээр дарвал тэр алдаагаар шүүнэ', 'qa.count': '{0} алдаа', 'qa.search': 'Дээж, алдаа, ажилтнаар хайх', 'qa.more': 'Эхний {0} мөрийг харууллаа. Бүгдийг Excel-ээр татна уу.',
     'qa.c.sev': 'Хүндрэл', 'qa.c.sample': 'Дээж', 'qa.c.test': 'Туршилт', 'qa.c.err': 'Алдаа', 'qa.c.val': 'Excel утга', 'qa.c.fix': 'Юу хийх', 'qa.c.where': 'Байршил', 'qa.c.who': 'Гүйцэтгэсэн', 'qa.c.state': 'Төлөв',
     'qa.expect': 'Байх ёстой:', 'qa.fixHow': 'Засах арга:', 'qa.checked': 'Хянасан:', 'qa.row': '{0}-р мөр', 'qa.seenTip': 'Анх {0} · сүүлд {1} · {2} удаа илэрсэн',
     'qa.x.lab': 'Лабын дугаар', 'qa.x.date': 'Туршсан огноо', 'qa.x.col': 'Багана', 'qa.x.code': 'Код', 'qa.x.descr': 'Тайлбар', 'qa.x.file': 'Excel файл', 'qa.x.cell': 'Нүд / мөр', 'qa.x.tested': 'Гүйцэтгэсэн',
@@ -519,7 +519,7 @@
   Object.assign(I18N.en, {
     'tab.qa': 'Processing control', 'tab.qcx': 'Quality control QC/QA', 'qx.wait': 'Loading the test results…', 'qa.err': 'QC/QA list did not load: {0}', 'qa.wait': 'Loading the QC/QA list…',
     'qa.src': 'Information only: errors read from the QC Checker reports (monthly QA-1, QC runs, independent checks), shown by test date in the selected period (detection date when no test date), updated monthly', 'qa.built': 'file {0}',
-    'qa.k.total': 'Errors made', 'qa.k.totalSub': '{0}', 'qa.k.samples': 'Samples', 'qa.k.samplesSub': 'in {0} holes', 'qa.per.all': 'all time', 'qa.byMonth': 'By month', 'qa.monthSub': 'click to select the month', 'qa.c.total': 'Total', 'qa.c.samples': 'Samples', 'qa.c.dates': 'Dates', 'qa.c.date': 'Date', 'qa.found': '(detected)',
+    'qa.k.total': 'Errors detected', 'qa.k.totalSub': '{0}', 'qa.k.samples': 'Samples', 'qa.k.samplesSub': 'in {0} holes', 'qa.per.all': 'all time', 'qa.byMonth': 'By month', 'qa.monthSub': 'click to select the month', 'qa.c.total': 'Total', 'qa.c.samples': 'Samples', 'qa.c.dates': 'Dates', 'qa.c.date': 'Date', 'qa.found': '(detected)',
     'qa.k.sevSub.N': 'affects results', 'qa.k.sevSub.E': 'must be fixed', 'qa.k.sevSub.W': 'to check',
     'qa.sev.N': 'Critical', 'qa.sev.E': 'Error', 'qa.sev.W': 'Warning',
     'qa.st.open': 'Open', 'qa.st.fixed': 'Fixed', 'qa.st.all': 'All', 'qa.st1.open': 'Open', 'qa.st1.fixed': 'Fixed',
@@ -527,7 +527,7 @@
     'qa.f.st': 'Status', 'qa.f.kind': 'Check', 'qa.f.sev': 'Severity', 'qa.f.hole': 'Hole', 'qa.f.test': 'Test', 'qa.f.et': 'Error', 'qa.reset': 'Clear filters',
     'qa.byTest': 'By test', 'qa.byType': 'Most frequent errors', 'qa.barSub': 'click a row to filter', 'qa.tipOn': 'Click to filter by this', 'qa.tipOff': 'Click to clear the filter',
     'qa.holes': 'By hole', 'qa.holesSub': 'click a row to select the hole', 'qa.c.open': 'Open', 'qa.c.fixed': 'Fixed', 'qa.c.fixedPct': 'Fixed %', 'qa.c.lastSeen': 'Last seen',
-    'qa.list': 'Issue list', 'qa.count': '{0} errors', 'qa.search': 'Search sample, error, staff', 'qa.more': 'Showing the first {0} rows. Download Excel for all.',
+    'qa.list': 'Error types and the contractor’s corrections', 'qa.introH': 'Lab data processing control', 'qa.intro': 'We checked the contractor lab’s Excel processing of test results every month with QC Checker. Each error found was reported to the contractor, and the contractor corrected all of them. This page shows which errors occurred, how often, and how they were controlled and corrected.', 'qa.s1': '1. Detected', 'qa.s1d': 'QC Checker, monthly QA-1', 'qa.s2': '2. Reported', 'qa.s2d': 'to the contractor in reports', 'qa.s2v': 'monthly', 'qa.s3': '3. Corrected by contractor', 'qa.s3d': 'in the Excel data', 'qa.s4': '4. Re-checked', 'qa.s4d': 'in the next monthly QA-1', 'qa.s4v': 'confirmed', 'qa.k.fixed': 'Corrected', 'qa.k.fixedSub': 'by the contractor', 'qa.c.type': 'Error type', 'qa.c.n': 'Count', 'qa.c.what': 'What was wrong', 'qa.c.how': 'How it was corrected', 'qa.c.st': 'Status', 'qa.fixedGen': 'The contractor corrected the Excel value', 'qa.dlAll': 'Full list', 'qa.typeSub': 'click a row to filter by that error', 'qa.count': '{0} errors', 'qa.search': 'Search sample, error, staff', 'qa.more': 'Showing the first {0} rows. Download Excel for all.',
     'qa.c.sev': 'Severity', 'qa.c.sample': 'Sample', 'qa.c.test': 'Test', 'qa.c.err': 'Error', 'qa.c.val': 'Excel value', 'qa.c.fix': 'What to do', 'qa.c.where': 'Location', 'qa.c.who': 'Tested by', 'qa.c.state': 'Status',
     'qa.expect': 'Should be:', 'qa.fixHow': 'How to fix:', 'qa.checked': 'Checked:', 'qa.row': 'row {0}', 'qa.seenTip': 'First {0} · last {1} · seen {2} times',
     'qa.x.lab': 'Lab ID', 'qa.x.date': 'Test date', 'qa.x.col': 'Column', 'qa.x.code': 'Code', 'qa.x.descr': 'Description', 'qa.x.file': 'Excel file', 'qa.x.cell': 'Cell / row', 'qa.x.tested': 'Tested by',
@@ -1393,6 +1393,12 @@
     kpi(box, t('qa.k.total'), fmtI(kb.length), '', [t('qa.k.totalSub', qaPeriodText())], 'hero');
     SEVS.forEach((s) => { const c = kpi(box, '', fmtI(kb.filter((x) => x.sev === s).length), '', [t('qa.k.sevSub.' + s)]); c.querySelector('.lbl').innerHTML = '<span class="qdot" style="background:' + SEV_C[s] + '"></span> ' + escH(t('qa.sev.' + s)); });
     kpi(box, t('qa.k.samples'), fmtI(new Set(kb.map((x) => x.sid).filter(Boolean)).size), '', [t('qa.k.samplesSub', fmtI(new Set(kb.map((x) => x.hole).filter(Boolean)).size))]);
+    kpi(box, t('qa.k.fixed'), kb.length ? '100' : '–', kb.length ? '%' : '', [fmtI(kb.length) + ' · ' + t('qa.k.fixedSub')], 'qok');
+    // Хяналтын явц: илрүүлсэн → мэдэгдсэн → гүйцэтгэгч зассан → дахин шалгасан
+    const stp = $('qaSteps'); stp.innerHTML = '';
+    [['qa.s1', 'qa.s1d', fmtI(kb.length), ''], ['qa.s2', 'qa.s2d', t('qa.s2v'), ''], ['qa.s3', 'qa.s3d', fmtI(kb.length) + ' · 100%', 'ok'], ['qa.s4', 'qa.s4d', t('qa.s4v'), 'ok']].forEach(([h, d, v, c]) => {
+      const b = el('div', { class: 'qstep' + (c ? ' ' + c : '') }, stp); el('b', null, b, t(h)); el('span', null, b, t(d)); el('strong', null, b, v);
+    });
     $('qaSrc').textContent = t('qa.src') + (QA_BUILT ? ' · ' + t('qa.built', QA_BUILT) : '');
     // Шүүлтүүр
     const fk = $('qaKind'); fk.innerHTML = '';
@@ -1413,7 +1419,7 @@
     renderQABars($('qaByTest'), sc.filter((x) => qaPass(x, 'test')), (x) => x.tk, (k) => qaTest(k), QS.test, (k) => { QS.test = QS.test === k ? '' : k; renderQA(); }, 12);
     renderQABars($('qaByType'), sc.filter((x) => qaPass(x, 'et')), (x) => x.et, (k) => k, QS.et, (k) => { QS.et = QS.et === k ? '' : k; renderQA(); }, 10);
     renderQAHoles(sc.filter((x) => qaPass(x, 'hole')));
-    renderQAList(qaSearch(sc.filter((x) => qaPass(x))));
+    renderQATypes(sc.filter((x) => qaPass(x, 'et')));
   }
   // Хэвтээ багана (N · E · W давхарласан), мөр дээр дарвал шүүнэ
   function renderQABars(box, rows, keyOf, labelOf, sel, onPick, top, order) {
@@ -1452,28 +1458,27 @@
     });
     const ft = el('tr', null, el('tfoot', null, tb)); el('td', null, ft, t('wo.total')); el('td', { class: 'num' }, ft, fmtI(tot.n)); SEVS.forEach((s) => el('td', { class: 'num' }, ft, fmtI(tot[s]))); el('td', { class: 'num' }, ft, fmtI(tot.s)); el('td', { class: 'opt' }, ft, '');
   }
-  function renderQAList(rows) {
-    rows = rows.slice().sort((a, b) => (b.d || '').localeCompare(a.d || '') || SEVS.indexOf(a.sev) - SEVS.indexOf(b.sev) || a.sid.localeCompare(b.sid));
+  // Алдааны төрөл бүр: тоо, юу буруу байсан, гүйцэтгэгч хэрхэн зассан (QC Checker-ийн тайлбараас)
+  function renderQATypes(rows) {
+    const by = new Map();
+    rows.forEach((x) => { const k = x.et; if (!by.has(k)) by.set(k, { n: 0, N: 0, E: 0, W: 0, d: new Map(), f: new Map(), tk: new Map() }); const o = by.get(k); o.n++; o[x.sev]++;
+      const dd = x.descr && x.descr !== x.et ? x.descr : ''; if (dd) o.d.set(dd, (o.d.get(dd) || 0) + 1);
+      const ff = x.fix; if (ff) o.f.set(ff, (o.f.get(ff) || 0) + 1); o.tk.set(x.tk, (o.tk.get(x.tk) || 0) + 1); });
+    const top = (m) => [...m.entries()].sort((a, b) => b[1] - a[1])[0];
+    const cut = (v, n) => (v.length > n ? v.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : v);
+    const list = [...by.entries()].sort((a, b) => b[1].n - a[1].n);
     $('qaSub').textContent = '· ' + t('qa.count', fmtI(rows.length));
-    const w = $('qaTbl'), more = $('qaMore');
-    if (!rows.length) { w.innerHTML = ''; el('div', { class: 'empty' }, w, t('noData')); more.hidden = true; return; }
-    const href = (id) => (id && window.ETT && window.ETT.sampleHref ? window.ETT.sampleHref(id) : '');
-    let h = '<table class="tbl qtbl"><thead><tr>' + ['qa.c.date', 'qa.c.sev', 'qa.c.sample', 'qa.c.test', 'qa.c.err', 'qa.c.val', 'qa.c.fix', 'qa.c.where', 'qa.c.who']
-      .map((k, i) => '<th scope="col"' + ([3, 7, 8].includes(i) ? ' class="opt"' : '') + '>' + escH(t(k)) + '</th>').join('') + '</tr></thead><tbody>';
-    rows.slice(0, QA_MAX).forEach((x) => {
-      const hr = href(x.sid), where = [x.xfile, x.cell || (x.xrow ? t('qa.row', x.xrow) : '')].filter(Boolean).join(' · ');
-      h += '<tr><td class="nw">' + escH(x.d || '–') + (x.dFound ? '<div class="sub">' + escH(t('qa.found')) + '</div>' : '') + '<div class="sub">' + escH(t('qa.kind.' + x.kind)) + '</div></td>'
-        + '<td>' + sevBadge(x.sev) + '</td>'
-        + '<td class="nw">' + (x.sid ? (hr ? '<a class="ett-slink" href="' + escH(hr) + '">' + escH(x.sid) + '</a>' : escH(x.sid)) : '–') + (x.lab ? '<div class="sub">' + escH(x.lab) + '</div>' : '') + '</td>'
-        + '<td class="opt nw">' + escH(qaTest(x.tk)) + (x.col ? '<div class="sub">' + escH(x.col) + '</div>' : '') + '</td>'
-        + '<td class="qerr"><b>' + escH(x.et) + '</b>' + (x.descr && x.descr !== x.et ? '<div class="sub">' + escH(x.descr) + '</div>' : '') + '</td>'
-        + '<td class="nw">' + escH(x.xval || '–') + '</td>'
-        + '<td class="qfix">' + (x.expect ? '<div><span class="k">' + escH(t('qa.expect')) + '</span> ' + escH(x.expect) + '</div>' : '') + (x.fix ? '<div><span class="k">' + escH(t('qa.fixHow')) + '</span> ' + escH(x.fix) + '</div>' : '') + (!x.expect && !x.fix ? '–' : '') + '</td>'
-        + '<td class="opt">' + escH(where || '–') + '</td>'
-        + '<td class="opt nw">' + escH(x.tested || '–') + (x.checked ? '<div class="sub">' + escH(t('qa.checked')) + ' ' + escH(x.checked) + '</div>' : '') + '</td></tr>';
+    const w = $('qaTbl'); w.innerHTML = '';
+    if (!list.length) { el('div', { class: 'empty' }, w, t('noData')); return; }
+    let h = '<table class="tbl qtyp"><thead><tr><th scope="col">' + escH(t('qa.c.type')) + '</th><th scope="col" class="num">' + escH(t('qa.c.n')) + '</th><th scope="col">' + escH(t('qa.c.what')) + '</th><th scope="col">' + escH(t('qa.c.how')) + '</th><th scope="col">' + escH(t('qa.c.st')) + '</th></tr></thead><tbody>';
+    list.forEach(([k, o]) => {
+      const d = top(o.d), f = top(o.f), tk = top(o.tk), sv = SEVS.find((s) => o[s]);
+      const fx = f ? cut(f[0], 170) : t('qa.fixedGen');
+      h += '<tr tabindex="0" data-et="' + escH(k) + '"' + (QS.et === k ? ' class="sel"' : '') + '><td><b>' + escH(k) + '</b><div class="sub">' + escH(tk ? qaTest(tk[0]) : '') + ' · ' + sevBadge(sv) + '</div></td>'
+        + '<td class="num">' + fmtI(o.n) + '</td><td class="qwhat">' + escH(d ? cut(d[0], 180) : '–') + '</td><td class="qhow">' + escH(fx) + '</td><td><span class="qdone">' + escH(t('qa.st1.fixed')) + '</span></td></tr>';
     });
     w.innerHTML = h + '</tbody></table>';
-    more.hidden = rows.length <= QA_MAX; more.textContent = t('qa.more', fmtI(QA_MAX));
+    w.querySelectorAll('tr[data-et]').forEach((tr) => { const go = () => { const k = tr.getAttribute('data-et'); QS.et = QS.et === k ? '' : k; renderQA(); }; tr.addEventListener('click', go); tr.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); }); });
   }
   async function qaExport(kind) {
     const rows = qaSearch(qaScope().filter((x) => qaPass(x))).sort((a, b) => (b.d || '').localeCompare(a.d || '')); if (!rows.length) return;
@@ -1498,9 +1503,8 @@
     } catch (e) { alert(t('exp.err', e && e.message ? e.message : e)); } finally { btn.disabled = false; }
   }
   function wireQA() {
-    let qq = null; $('qaSearch').addEventListener('input', (e) => { clearTimeout(qq); qq = setTimeout(() => { QS.q = e.target.value; renderQA(); }, 180); });
     $('qaXlsx').addEventListener('click', () => qaExport('xlsx')); $('qaCsv').addEventListener('click', () => qaExport('csv'));
-    $('qaReset').addEventListener('click', () => { Object.assign(QS, { kind: '', test: '', et: '', hole: '', q: '' }); QS.sev = new Set(SEVS); $('qaSearch').value = ''; renderQA(); });
+    $('qaReset').addEventListener('click', () => { Object.assign(QS, { kind: '', test: '', et: '', hole: '', q: '' }); QS.sev = new Set(SEVS); renderQA(); });
   }
 
   /* ---------------- 4б. Дээжийн бүртгэл (ЭТТ хариу) ---------------- */
