@@ -164,6 +164,19 @@ body{display:flex;flex-direction:column;overflow:hidden}
 .v3 .repmenu small{font-size:11.5px;color:var(--ink-3);font-weight:500}
 .v3 .sp-ctl .x{font-size:18px;line-height:1;padding:1px 8px}
 .v3 .secpanel[data-hz] .sp-ctl>:not(#hzCtl):not(#secClose){display:none}
+.v3 .secpanel[data-hz] .sp-head{flex-wrap:wrap;row-gap:6px}
+.v3 .secpanel[data-hz] .sp-ttl{flex:1 1 calc(100% - 60px);order:0}
+.v3 .secpanel[data-hz] .sp-ctl{flex:1 1 100%;order:2;justify-content:flex-start;position:relative;padding-right:40px}
+.v3 .secpanel[data-hz] #secClose{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+.v3 .secpanel[data-hz] .sp-body{overflow:hidden;scrollbar-gutter:auto}
+.v3 .sp-ctl .hzctl b{display:inline-block;min-width:118px;font-variant-numeric:tabular-nums}
+.v3 .secmenu{position:absolute;z-index:8;background:#fff;border:1px solid #cfd8e0;border-radius:10px;box-shadow:0 8px 24px rgba(12,40,57,.18);padding:5px;display:flex;flex-direction:column;gap:2px;min-width:250px}
+.v3 .secmenu button{display:flex;align-items:center;gap:10px;border:0;background:transparent;border-radius:7px;padding:7px 10px;text-align:left;cursor:pointer;font:inherit;color:#0c2839}
+.v3 .secmenu button:hover{background:#f1f5f8}
+.v3 .secmenu button[aria-pressed=true]{background:#fff3e0}
+.v3 .secmenu .ic{width:22px;height:22px;border-radius:6px;background:#eef1f4;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.v3 .secmenu b{display:block;font:600 13px var(--font)}
+.v3 .secmenu small{display:block;font-size:11.5px;color:#6b7480}
 .v3 .sp-ctl .hzctl{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .v3 .sp-ctl .hzctl[hidden]{display:none}
 .v3 .sp-ctl .hzctl .hzseg{display:inline-flex}
@@ -380,6 +393,8 @@ body{display:flex;flex-direction:column;overflow:hidden}
 .v3 .sbtns button.pri{background:#2e7d32;border-color:#2e7d32;color:#fff}
 .v3 .sbtns button.pri:hover:not(:disabled){background:#276b2b;border-color:#276b2b}
 .v3 .sbtns button.pri[aria-pressed=true]{background:#1b5e20;border-color:#1b5e20}
+.v3 .sbtns{flex-wrap:wrap}
+.v3 .sbtns button{flex:1 1 calc(33% - 4px);min-width:0}
 .chk[hidden]{display:none!important}
 </style>
 </head>
@@ -525,7 +540,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
 
 <script src="../shared/tools.js?v=20261207e"></script>
 <script src="../shared/ett.js?v=20261212f"></script>
-<script src="app.js?v=20261212o"></script>
+<script src="app.js?v=20261212p"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: '3d', base: '../' }); V3.boot();</script>
 </body>
