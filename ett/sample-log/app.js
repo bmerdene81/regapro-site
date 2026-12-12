@@ -42,7 +42,7 @@
     mn: {
       docTitle: 'Дээжийн бүртгэл · RegaPro', crumb: 'ЭТТ Геотехникийн судалгаа', title: 'Дээжийн бүртгэл',
       asof: '{0} цооног · {1} төлөвлөгөө · сүүлд шинэчилсэн төлөвлөгөө {2}', updated: 'Шинэчилсэн {0}', refresh: 'Шинэчлэх', signout: 'Гарах',
-      'tab.overview': 'Тойм', 'tab.holes': 'Цооногийн бүртгэл', 'tab.plan': 'Дээжлэлтийн төлөвлөгөө', 'tab.dq': 'Өгөгдлийн чанар',
+      'tab.overview': 'Тойм', 'tab.holes': 'Цооногийн бүртгэл', 'tab.plan': 'Дээжийн лог ба интервал', 'tab.dq': 'Өгөгдлийн чанар',
       filters: 'Шүүлтүүр', clear: 'Цэвэрлэх', 'f.status': 'Төлөв', 'f.program': 'Хөтөлбөр', 'f.group': 'Бүлэг', 'f.plan': 'Төлөвлөгөө (PDF)',
       'f.hasPdf': 'Төлөвлөгөөтэй', 'f.noPdf': 'Төлөвлөгөөгүй', 'f.noGroup': 'Бүлэггүй',
       loading: 'Өгөгдөл ачаалж байна…', noData: 'Сонгосон шүүлтүүрт цооног алга.', unknown: 'Тодорхойгүй',
@@ -127,7 +127,7 @@
     en: {
       docTitle: 'Sample log · RegaPro', crumb: 'ETT Geotechnical Investigation', title: 'Sample log',
       asof: '{0} holes · {1} plans · latest plan update {2}', updated: 'Updated {0}', refresh: 'Refresh', signout: 'Sign out',
-      'tab.overview': 'Overview', 'tab.holes': 'Hole register', 'tab.plan': 'Sampling plan', 'tab.dq': 'Data quality',
+      'tab.overview': 'Overview', 'tab.holes': 'Hole register', 'tab.plan': 'Sample log & intervals', 'tab.dq': 'Data quality',
       filters: 'Filters', clear: 'Clear', 'f.status': 'Status', 'f.program': 'Programme', 'f.group': 'Group', 'f.plan': 'Plan (PDF)',
       'f.hasPdf': 'With plan', 'f.noPdf': 'Without plan', 'f.noGroup': 'No group',
       loading: 'Loading data…', noData: 'No holes for the selected filters.', unknown: 'Unknown',
