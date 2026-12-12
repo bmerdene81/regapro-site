@@ -166,6 +166,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
 .v3 .sp-ctl .mvbox{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .v3 .sp-ctl .mvbox[hidden],.v3 .sp-ctl .mvbox .mvrst[hidden]{display:none}
 .v3 .sp-ctl .mvbox button{padding:2px 7px}
+.v3 .sp-ctl .mvbox select{margin-right:2px}
 .v3 .sp-ctl .mvbox input{width:96px;accent-color:#e07a00}
 .v3 .sp-ctl .mvbox b{min-width:46px;text-align:right;font-weight:600;color:var(--ink-1,#0c2839)}
 .v3 .sp-leg{display:flex;flex-wrap:wrap;gap:3px 10px;padding:0 12px 6px;font-size:11.5px;color:var(--ink-2)}
@@ -479,7 +480,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
         <div class="sp-ttl"><b id="secTtl">Зүсэлт A–A′</b><small id="secMeta"></small></div>
         <div class="sp-ctl">
           <label><span data-i18n="sec.buf">Зурвас</span> <select id="secBuf"><option value="100">±100 м</option><option value="250">±250 м</option><option value="500">±500 м</option><option value="1000">±1000 м</option></select></label>
-          <span class="mvbox" id="secMvBox" hidden><span data-i18n="sec.mv">Зөөх</span><button type="button" id="secMvL" aria-label="◀" title="← 25 м">◀</button><input type="range" id="secMv" min="-500" max="500" step="25" value="0" aria-label="Зөөх"><button type="button" id="secMvR" aria-label="▶" title="25 м →">▶</button><b id="secMvV">0 м</b><button type="button" id="secMvRst" class="mvrst" hidden data-i18n-title="sec.mvRst" title="Анхны байрлал руу буцаах">↺</button></span>
+          <span class="mvbox" id="secMvBox" hidden><span data-i18n="sec.mv">Зөөх</span><select id="secMvRng" aria-label="±"><option value="100">±100 м</option><option value="250">±250 м</option><option value="500" selected>±500 м</option><option value="1000">±1000 м</option></select><button type="button" id="secMvL" aria-label="◀" title="← 25 м">◀</button><input type="range" id="secMv" min="-500" max="500" step="25" value="0" aria-label="Зөөх"><button type="button" id="secMvR" aria-label="▶" title="25 м →">▶</button><b id="secMvV">0 м</b><button type="button" id="secMvRst" class="mvrst" hidden data-i18n-title="sec.mvRst" title="Анхны байрлал руу буцаах">↺</button></span>
           <label><span data-i18n="sec.ve">Босоо өсгөлт</span> <select id="secVe"><option value="auto" data-i18n="sec.auto">Авто</option><option value="0.1">×0.1</option><option value="0.2">×0.2</option><option value="0.5">×0.5</option><option value="1">×1</option><option value="2">×2</option><option value="5">×5</option><option value="10">×10</option></select></label>
           <button type="button" id="secCut" class="cutbtn" aria-pressed="false" data-i18n="cut.btn">✂ Тайрах</button>
           <button type="button" id="secCutFlip" class="cutflip" hidden data-i18n="cut.flip">⇄ Тал солих</button>
@@ -510,7 +511,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
 
 <script src="../shared/tools.js?v=20261207e"></script>
 <script src="../shared/ett.js?v=20261212f"></script>
-<script src="app.js?v=20261212j"></script>
+<script src="app.js?v=20261212k"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: '3d', base: '../' }); V3.boot();</script>
 </body>
