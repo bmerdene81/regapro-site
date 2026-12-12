@@ -42,7 +42,7 @@
       // графикууд
       'c.timeline': 'Цооног бүрийн хэмжилтийн хугацаа', 'c.timelineSub': 'зураас бүр нэг ээлжийн бүртгэл',
       'c.range': 'Усны түвшин цооног бүрээр', 'c.rangeSub': 'газрын гадаргаас, м',
-      'c.who': 'Хэмжигч бүрийн бүртгэл', 'c.latest': 'Сүүлийн хэмжилт', 'c.profile': 'Усны түвшин ба цооногийн гүн',
+      'c.who': 'Хэмжигч бүрийн бүртгэл', 'c.latest': 'Усны түвшний профайл · бүх цооног', 'c.allSub': 'Цооног бүрийн хэмжилтийг гүнээр нь давхарласан', 'c.lastRow': 'Сүүлийн:', 'c.allHint': 'Чип дээр дарж цооногийг асаах/унтраах, давхар дарж зөвхөн түүнийг харуулах', 'c.allMore': '+{0} бусад', 'c.allLess': 'Цөөн харуулах', 'c.allAll': 'Бүгд', 'c.profile': 'Усны түвшин ба цооногийн гүн',
       'lg.range': 'хамгийн бага – их', 'lg.iqr': 'дунд хэсэг (50%)', 'lg.med': 'медиан', 'lg.cased': 'обсад доторх', 'lg.open': 'ил цооног', 'lg.medLine': 'медиан түвшин',
       'ax.depth': 'Цооногийн гүн (м)', 'ax.lvl': 'Усны түвшин (м)', 'ax.date': 'Огноо',
       'more': 'Цооногийг харах →',
@@ -107,7 +107,7 @@
       'k.deep': 'Deepest reading', 'k.deepSub': '{0}', 'k.who': 'Loggers', 'k.whoSub': 'Most: {0}',
       'c.timeline': 'Measurement period per hole', 'c.timelineSub': 'each tick is one record',
       'c.range': 'Water level per hole', 'c.rangeSub': 'below ground, m',
-      'c.who': 'Records per logger', 'c.latest': 'Latest measurement', 'c.profile': 'Water level vs hole depth',
+      'c.who': 'Records per logger', 'c.latest': 'Water level profile · all holes', 'c.allSub': 'Every hole’s readings overlaid by depth', 'c.lastRow': 'Latest:', 'c.allHint': 'Click a chip to show/hide a hole, double-click to show only that hole', 'c.allMore': '+{0} more', 'c.allLess': 'Show fewer', 'c.allAll': 'All', 'c.profile': 'Water level vs hole depth',
       'lg.range': 'min – max', 'lg.iqr': 'middle 50%', 'lg.med': 'median', 'lg.cased': 'cased', 'lg.open': 'open hole', 'lg.medLine': 'median level',
       'ax.depth': 'Hole depth (m)', 'ax.lvl': 'Water level (m)', 'ax.date': 'Date',
       'more': 'Open hole →',
@@ -587,15 +587,69 @@
       tip: (T, r) => { tipHead(T, r.label); tipRow(T, BAR_C, fmtI(r.n), t('col.sessions').toLowerCase()); tipRow(T, null, fmtI(r.m), t('u.n')); tipRow(T, null, [...r.holes].join(', '), ''); } }));
     renderLatest(s.ls);
   }
+  // Бүх цооногийн профайлыг давхарласан график (тойм): Y — цооногийн гүн, X — усны түвшин
+  const AP_C = ['#257de0', '#e07a00', '#2e9e5b', '#8e24aa', '#c2185b', '#00897b', '#6d4c41', '#3949ab', '#7cb342', '#d81b60', '#00acc1', '#f4511e', '#5e35b1', '#43a047', '#fb8c00', '#546e7a'];
+  const AP = { off: new Set(), sel: null, more: false };
+  function allProfileChart(hs, o) {
+    const W = o.W, H = o.H, m = { l: 50, r: 14, t: 40, b: 12 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
+    const vis = hs.filter((x) => !AP.off.has(x.h.id)), all = vis.flatMap((x) => x.pts);
+    const ny = nice(0, Math.max(10, ...all.map((p) => p.depth)), Math.max(5, Math.min(10, Math.round(ph / 60)))), nx = nice(0, Math.max(5, ...all.map((p) => p.lvl)), Math.max(3, Math.min(6, Math.round(pw / 70))));
+    const x = (v) => m.l + v / nx.hi * pw, y = (v) => m.t + v / ny.hi * ph;
+    const svg = S('svg', { xmlns: NS, viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': t('c.latest') });
+    ny.ticks.forEach((v) => { S('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v === 0 ? '#8a96a0' : '#f0f0f0', 'shape-rendering': 'crispEdges' }, svg); tx(svg, m.l - 6, y(v) + 4, fmtI(v), { 'text-anchor': 'end' }); });
+    const yl = tx(svg, 12, m.t + ph / 2, t('ax.depth'), { 'text-anchor': 'middle', fill: '#191919' }); yl.setAttribute('transform', `rotate(-90 12 ${m.t + ph / 2})`);
+    nx.ticks.forEach((v) => { S('line', { x1: x(v), x2: x(v), y1: m.t, y2: m.t + ph, stroke: v === 0 ? '#c2c2c2' : '#ececec', 'shape-rendering': 'crispEdges' }, svg); tx(svg, x(v), m.t - 7, v % 1 ? fmt(v, 1) : fmtI(v), { 'text-anchor': 'middle' }); });
+    tx(svg, m.l + pw / 2, m.t - 24, t('ax.lvl'), { 'text-anchor': 'middle', fill: '#191919' });
+    const med = median(all.map((p) => p.lvl).sort((a, b) => a - b));
+    if (med != null) {
+      S('line', { x1: x(med), x2: x(med), y1: m.t, y2: m.t + ph, stroke: MED_C, 'stroke-width': 1.2, 'stroke-dasharray': '5 4' }, svg);
+      const lb = t('lg.med') + ' ' + fmt(med, 1) + ' ' + t('u.m'), right = x(med) + 6 + lb.length * 5.6 < W - m.r;
+      S('rect', { x: right ? x(med) + 3 : x(med) - 6 - lb.length * 5.6, y: m.t + ph - 19, width: lb.length * 5.6 + 4, height: 15, fill: '#fff', opacity: 0.85 }, svg);
+      tx(svg, right ? x(med) + 5 : x(med) - 4, m.t + ph - 8, lb, { 'text-anchor': right ? 'start' : 'end', fill: MED_C, 'font-size': 10.5 });
+    }
+    // Сонгосон цооногийг хамгийн сүүлд (дээр нь) зурна
+    vis.slice().sort((a, b) => (a.h.id === AP.sel) - (b.h.id === AP.sel)).forEach((X) => {
+      const act = X.h.id === AP.sel, c = X.c, g = S('g', { opacity: act || !AP.sel ? 1 : 0.42 }, svg);
+      const lp = X.pts.filter((p) => !p.seq); if (lp.length > 1) S('path', { d: 'M' + lp.map((p) => x(p.lvl).toFixed(1) + ',' + y(p.depth).toFixed(1)).join('L'), fill: 'none', stroke: c, 'stroke-width': act ? 2 : 1.1, 'stroke-linejoin': 'round' }, g);
+      X.pts.forEach((p) => {
+        const d = S('circle', { cx: x(p.lvl), cy: y(p.depth), r: act ? 3.6 : 2.6, fill: c, stroke: p.seq || p.jump ? FLAG_C : '#fff', 'stroke-width': p.seq || p.jump ? 1.6 : (act ? 1 : 0.6), tabindex: 0 }, g);
+        bindTip(d, (T) => { tipHead(T, X.h.id + ' · ' + fmtDate(p.s.date) + (p.time ? ' ' + p.time : '')); tipRow(T, c, fmt(p.lvl, 2) + ' ' + t('u.m'), t('col.lvl').replace(/ \(.*/, '').toLowerCase()); tipRow(T, null, fmt(p.depth, 1) + ' ' + t('u.m'), t('col.depth').replace(/ \(.*/, '').toLowerCase()); if (p.s.logger) tipRow(T, null, p.s.logger, ''); });
+        d.addEventListener('click', () => { AP.sel = X.h.id; renderLatest(LAST_SS); });
+      });
+    });
+    return svg;
+  }
+  let LAST_SS = null;
   function renderLatest(ss) {
+    LAST_SS = ss;
     const box = $('latest'); box.innerHTML = '';
     if (!ss) return;
-    const h1 = el('div', { class: 'lt1' }, box); el('b', null, h1, ss.hole); el('span', { class: 'tchip' }, h1, t('type.' + typeOf(ss.hole)).split(' — ')[0]);
-    el('div', { class: 'ltsub' }, box, fmtDate(ss.date) + (ss.time ? ' · ' + ss.time : '') + ' · ' + (ss.logger || '–') + ' · ' + t('h.casing').toLowerCase() + ' ' + fmt(ss.casing, 2) + ' ' + t('u.m'));
-    measTable(el('div', { class: 'tblwrap mt8' }, box), ss.rows, { compact: true });
-    const h = FHOLES.find((x) => x.id === ss.hole);
-    if (h && h.ok.some((m) => m.depth != null && m.lvl != null)) { el('div', { class: 'ltsub mt8' }, box, t('c.profile') + ' · ' + h.id); const ch = el('div', { class: 'chart' }, box); requestAnimationFrame(() => { ch.innerHTML = ''; ch.appendChild(profileChart(h, { W: Math.max(300, ch.clientWidth || 400), H: 460 })); }); }
-    const b = el('button', { type: 'button', class: 'linkbtn more' }, box, t('more')); b.addEventListener('click', () => openHole(ss.hole));
+    const hs = FHOLES.map((h) => ({ h, pts: h.ok.filter((m) => m.depth != null && m.lvl != null).sort((a, b) => a.depth - b.depth || a.oid - b.oid) })).filter((x) => x.pts.length)
+      .sort((a, b) => ((+new Date(b.h.last) || 0) - (+new Date(a.h.last) || 0)) || a.h.id.localeCompare(b.h.id));
+    hs.forEach((x, i) => { x.c = AP_C[i % AP_C.length]; });
+    if (!AP.sel || !hs.some((x) => x.h.id === AP.sel)) AP.sel = ss.hole;
+    el('div', { class: 'ltsub' }, box, t('c.allSub'));
+    const lm = ss.rows.filter((m) => counted(m) && m.lvl != null).slice(-1)[0];
+    const lr = el('div', { class: 'aplast' }, box);
+    const l1 = el('span', null, lr); el('b', null, l1, t('c.lastRow') + ' '); const hb = el('button', { type: 'button', class: 'linkbtn' }, l1, ss.hole); hb.addEventListener('click', () => openHole(ss.hole)); l1.appendChild(document.createTextNode(' · ' + fmtDate(ss.date) + (ss.time ? ' ' + ss.time : '') + (ss.logger ? ' · ' + ss.logger : '')));
+    if (lm) el('span', { class: 'aplv' }, lr, fmt(lm.lvl, 2) + ' ' + t('u.m') + (lm.depth != null ? ' @ ' + fmt(lm.depth, 1) + ' ' + t('u.m') : ''));
+    const chips = el('div', { class: 'apchips' }, box), CAP = 8, shown = AP.more ? hs : hs.slice(0, CAP);
+    shown.forEach((X) => {
+      const b = el('button', { type: 'button', class: 'apchip' + (AP.off.has(X.h.id) ? ' off' : '') + (X.h.id === AP.sel ? ' on' : ''), title: t('c.allHint') }, chips);
+      el('i', { style: 'background:' + X.c }, b); b.appendChild(document.createTextNode(X.h.id));
+      let tm = 0;
+      b.addEventListener('click', () => { clearTimeout(tm); tm = setTimeout(() => { if (AP.off.has(X.h.id)) { AP.off.delete(X.h.id); AP.sel = X.h.id; } else if (AP.sel === X.h.id) { AP.off.add(X.h.id); AP.sel = null; } else AP.sel = X.h.id; renderLatest(ss); }, 220); });
+      b.addEventListener('dblclick', () => { clearTimeout(tm); AP.off = new Set(hs.map((y) => y.h.id).filter((id) => id !== X.h.id)); AP.sel = X.h.id; renderLatest(ss); });
+    });
+    if (hs.length > CAP) { const mb = el('button', { type: 'button', class: 'apchip more' }, chips, AP.more ? t('c.allLess') : t('c.allMore', hs.length - CAP)); mb.addEventListener('click', () => { AP.more = !AP.more; renderLatest(ss); }); }
+    if (AP.off.size) { const ab = el('button', { type: 'button', class: 'apchip more' }, chips, t('c.allAll')); ab.addEventListener('click', () => { AP.off.clear(); renderLatest(ss); }); }
+    const ch = el('div', { class: 'chart apchart' }, box);
+    requestAnimationFrame(() => {
+      // Зүүн баганын өндөртэй тэнцүүлж доошоо сунгана
+      const left = document.querySelector('#p-overview .ovl'), card = box.closest('.card');
+      const avail = left && card && left.offsetHeight ? left.getBoundingClientRect().bottom - ch.getBoundingClientRect().top - 18 : 600;
+      ch.innerHTML = ''; ch.appendChild(allProfileChart(hs, { W: Math.max(300, ch.clientWidth || 420), H: Math.max(520, Math.min(1100, avail - 4)) }));
+    });
   }
   // Хэмжилтийн хүснэгт (цооногийн дэлгэрэнгүй, бүртгэл, сүүлийн хэмжилт)
   function measTable(wrap, rows, o) {
