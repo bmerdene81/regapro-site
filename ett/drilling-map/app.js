@@ -19,7 +19,7 @@ window.DM = (function () {
       { id: 'area', url: SVC + 'Project_area/FeatureServer/0', color: [242, 209, 107], width: 2, style: 'solid', where: "Type IS NULL OR Type <> 'SEC LINES'" },   // «SEC LINES» шугамуудыг харуулахгүй
       { id: 'fault', url: SVC + 'Faults/FeatureServer/0', color: [255, 90, 90], width: 1.4, style: 'short-dash' },
       { id: 'lic', url: SVC + 'License/FeatureServer/0', color: [27, 108, 168], width: 2.2, style: 'solid', fill: 0.1, label: true },
-      { id: 'outcrop', url: SVC + 'Outcrop/FeatureServer/0', color: [40, 42, 48], width: 1.2, opacity: 0.68, style: 'solid', fill: 0, point: true, icon: 'band', popup: true }   // бүдэг контур, дүүргэлтгүй
+      { id: 'outcrop', url: SVC + 'Outcrop/FeatureServer/0', color: [45, 47, 52], width: 1, opacity: 0.48, style: 'solid', fill: 0, point: true, icon: 'band', popup: true }   // бүдэг контур, дүүргэлтгүй
     ],
     dailyUrl: SVC + 'survey123_de52e203fb8f4910a02c81194d7b2607/FeatureServer/0',
     tzOffsetH: 8
