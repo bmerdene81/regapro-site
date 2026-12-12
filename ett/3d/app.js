@@ -40,7 +40,7 @@ window.V3 = (function () {
     mn: {
       docTitle: 'Цооногийн 3D орчин · RegaPro', crumb: 'ЭТТ Геотехникийн судалгаа', title: 'Цооногийн 3D орчин',
       asof: '{0} цооног · {1} нь өрөмдөгдсөн · нийт {2} м', signout: 'Гарах', loading: 'Ачаалж байна…', 'scene.loading': '3D орчин бэлдэж байна…',
-      's.view': 'Харагдац', 's.ground': 'Газрын гадарга', 's.labels': 'Цооногийн нэр', 's.plan': 'Төлөвлөсөн үлдсэн гүн', 's.area': 'Төслийн талбай', 's.lic': 'Лиценз', 's.fault': 'Хагарал', 's.outcrop': 'Гарш', 's.frac': 'Ан цав (геофизик AC)', 'fr.lo': '< 30°', 'fr.mid': '30–60°', 'fr.hi': '≥ 60°', 'fr.tip': 'Ан цав · {0} м', 'fr.dip': 'налуу {0}° → {1}°', 'c.geo': 'Геофизик', 'c.dev': 'Тэнхлэг (хазайлтаар)', 'c.devV': 'хэмжсэн · хамгийн их {0}°', 'c.frac': 'Ан цав (AC)', 'c.fracV': '{0} ш · налуу {1}–{2}°', 'c.wl': 'Усны түвшин', 's.lyErr': 'ачаалагдсангүй',
+      's.view': 'Харагдац', 's.ground': 'Газрын гадарга', 's.labels': 'Цооногийн нэр', 's.plan': 'Төлөвлөсөн үлдсэн гүн', 's.area': 'Төслийн талбай', 's.lic': 'Тусгай зөвшөөрөл', 's.fault': 'Хагарал', 's.outcrop': 'Гарш', 's.frac': 'Ан цав (геофизик AC)', 'fr.lo': '< 30°', 'fr.mid': '30–60°', 'fr.hi': '≥ 60°', 'fr.tip': 'Ан цав · {0} м', 'fr.dip': 'налуу {0}° → {1}°', 'c.geo': 'Геофизик', 'c.dev': 'Тэнхлэг (хазайлтаар)', 'c.devV': 'хэмжсэн · хамгийн их {0}°', 'c.frac': 'Ан цав (AC)', 'c.fracV': '{0} ш · налуу {1}–{2}°', 'c.wl': 'Усны түвшин', 's.lyErr': 'ачаалагдсангүй',
       's.status': 'Төлөв', 's.holes': 'Цооног', 's.search': 'Цооног хайх', 's.noloc': 'Байршилгүй: {0}', 's.none': 'Олдсонгүй',
       'b.all': 'Бүх цооног', 'b.top': 'Дээрээс', 'b.side': 'Хажуугаас',
       hint: 'Зүүн товч: зөөх · Баруун товч: эргүүлэх · Дугуй: ойртуулах · Газар доорх цооногийг харахын тулд гадаргыг тунгалаг болгоно',
@@ -111,7 +111,7 @@ window.V3 = (function () {
     en: {
       docTitle: 'Drillhole 3D · RegaPro', crumb: 'ETT Geotechnical Investigation', title: 'Drillhole 3D',
       asof: '{0} holes · {1} drilled · {2} m in total', signout: 'Sign out', loading: 'Loading…', 'scene.loading': 'Preparing the 3D scene…',
-      's.view': 'View', 's.ground': 'Ground surface', 's.labels': 'Hole names', 's.plan': 'Remaining planned depth', 's.area': 'Project area', 's.lic': 'Licence', 's.fault': 'Faults', 's.outcrop': 'Outcrop', 's.frac': 'Fractures (geophysics AC)', 'fr.lo': '< 30°', 'fr.mid': '30–60°', 'fr.hi': '≥ 60°', 'fr.tip': 'Fracture · {0} m', 'fr.dip': 'dip {0}° → {1}°', 'c.geo': 'Geophysics', 'c.dev': 'Hole path (deviation)', 'c.devV': 'surveyed · max {0}°', 'c.frac': 'Fractures (AC)', 'c.fracV': '{0} · dip {1}–{2}°', 'c.wl': 'Water level', 's.lyErr': 'did not load',
+      's.view': 'View', 's.ground': 'Ground surface', 's.labels': 'Hole names', 's.plan': 'Remaining planned depth', 's.area': 'Project area', 's.lic': 'License', 's.fault': 'Faults', 's.outcrop': 'Outcrop', 's.frac': 'Fractures (geophysics AC)', 'fr.lo': '< 30°', 'fr.mid': '30–60°', 'fr.hi': '≥ 60°', 'fr.tip': 'Fracture · {0} m', 'fr.dip': 'dip {0}° → {1}°', 'c.geo': 'Geophysics', 'c.dev': 'Hole path (deviation)', 'c.devV': 'surveyed · max {0}°', 'c.frac': 'Fractures (AC)', 'c.fracV': '{0} · dip {1}–{2}°', 'c.wl': 'Water level', 's.lyErr': 'did not load',
       's.status': 'Status', 's.holes': 'Holes', 's.search': 'Search holes', 's.noloc': 'No location: {0}', 's.none': 'Nothing found',
       'b.all': 'All holes', 'b.top': 'From above', 'b.side': 'From the side',
       hint: 'Left button: pan · Right button: rotate · Wheel: zoom · Make the ground see-through to view holes underground',
@@ -621,26 +621,26 @@ window.V3 = (function () {
     fields.forEach((f) => { if (f && f.name) alias[f.name] = f.alias || f.name; });
     return Object.keys(attrs || {}).filter((k) => showField(attrs[k]) && fieldRank(k) < 80).sort((a, b) => fieldRank(a) - fieldRank(b) || a.localeCompare(b)).slice(0, 8).map((k) => [alias[k] || k, showField(attrs[k])]);
   }
-  // Давхаргын өнгө: сансрын/бараан суурь дээр тод + бараан хүрээ, цайвар (топограф) суурь дээр бараан өнгө
+  // Давхаргын өнгө: Газрын зурагтай (drilling-map) адилхан; сансрын/бараан суурь дээр нимгэн хүрээ нэмнэ
   function ovlStyle(id) {
     const lt = lightBm();
     return ({
-      area: lt ? { c: [201, 151, 0], w: 3 } : { c: [255, 210, 63], w: 3 },
-      lic: lt ? { c: [43, 55, 66], w: 2, dash: true } : { c: [255, 255, 255], w: 2.2, dash: true, halo: [27, 38, 48, 0.75] },
-      fault: lt ? { c: [208, 2, 27], w: 2.8 } : { c: [255, 31, 61], w: 2.8, halo: [42, 0, 6, 0.7] },
+      area: { c: [242, 209, 107], w: 2 },
+      lic: lt ? { c: [27, 108, 168], w: 2.2 } : { c: [27, 108, 168], w: 2.2, halo: [255, 255, 255, 0.55] },
+      fault: lt ? { c: [255, 90, 90], w: 1.4, dash: true } : { c: [255, 90, 90], w: 1.4, dash: true, halo: [0, 0, 0, 0.45] },
       outcrop: lt ? { c: [60, 62, 68, 0.4], fill: 0.01, w: 0.8 } : { c: [240, 236, 226, 0.45], fill: 0.01, w: 0.8 }   // бүдэг контур; 0.01 = харагдахгүй ч дарж болно
     })[id];
   }
   const dashPat = { type: 'style', style: 'dash' };
   function ovlLineSym(st) {
     const L = [];
-    const under = st.halo || st.edge; if (under) L.push({ type: 'line', size: st.w + 2.4, material: { color: under }, cap: 'round' });
+    const under = st.halo || st.edge; if (under) L.push({ type: 'line', size: st.w + 1.6, material: { color: under }, cap: 'round' });
     const top = { type: 'line', size: st.w, material: { color: st.c }, cap: 'round' }; if (st.dash) top.pattern = dashPat; L.push(top);
     return { type: 'line-3d', symbolLayers: L };
   }
   function ovlFillSym(st) {
     const L = [];
-    if (st.halo) L.push({ type: 'fill', material: { color: [0, 0, 0, 0] }, outline: { color: st.halo, size: st.w + 2.4 } });
+    if (st.halo) L.push({ type: 'fill', material: { color: [0, 0, 0, 0] }, outline: { color: st.halo, size: st.w + 1.6 } });
     const top = { type: 'fill', material: { color: st.fill ? st.c.slice(0, 3).concat([st.fill]) : [0, 0, 0, 0] }, outline: { color: st.edge || st.c, size: st.w } };
     if (st.dash) top.outline.pattern = dashPat;
     L.push(top);
