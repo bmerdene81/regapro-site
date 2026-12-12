@@ -317,7 +317,7 @@
       if (b && b.getAttribute('aria-selected') !== 'true') b.click();
     }, 0));
   }
-  function setLang(l) { LANG = l === 'en' ? 'en' : 'mn'; renderNav(); closePop(); fxUpd(); if (GB) GB.upd(); }
+  function setLang(l) { LANG = l === 'en' ? 'en' : 'mn'; renderNav(); closePop(); fxUpd(); if (GB) GB.upd(); if (SX) { sxUpd(); SX.side.querySelectorAll('.hlist').forEach(sxListApply); } }
 
   /* ---------- «Ашиглах заавар» товч (2026-12-10) ----------
      Хуудас нэвтэрсний дараа ETT_guides-ээс энэ хэрэгслийн заавруудыг уншина. Одоогийн табд (эсвэл бүх хэрэгсэлд)
@@ -783,6 +783,127 @@
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fxInit); else fxInit();
+
+  /* ---------- Хажуу самбар (aside.side — 3D орчин, Өрөмдлөгийн зураг): хэсгүүд ба цооногийн бүлгүүд эвхэгдэнэ ----------
+     .tpane > .sec-ийн h2 дээр дарахад эвхэгдэнэ; .hlist доторх .grp (төлөвийн бүлэг) мөн эвхэгдэж, бүлэг бүрт эхний
+     6 цооног + «+N бусдыг харуулах». Хайлт бичихэд бүх бүлэг нээгдэнэ. Төлвийг хэрэгсэл бүрээр санана. */
+  const SX_STR = { mn: { on: '{0} асаалттай', more: '+{0} бусдыг харуулах' }, en: { on: '{0} on', more: 'Show {0} more' } };
+  const sxT = (k, a) => String((SX_STR[LANG] || SX_STR.mn)[k]).replace('{0}', a);
+  const SX_CAP = 6;
+  let SX = null;
+  function sxCss() {
+    if (document.getElementById('ett-sx-css')) return;
+    const s = document.createElement('style'); s.id = 'ett-sx-css';
+    s.textContent = '.side .sec.sx{position:relative}'
+      + '.side .sec.sx>h2,.side .sec.sx>.fhead>h2{cursor:pointer;user-select:none;display:flex;align-items:center;justify-content:flex-start;gap:7px;padding-right:96px}'
+      + '.side .sec.sx>h2>small{margin-left:auto}.side .sec.sx.hhead>h2,.side .sec.sx>h2:has(small){padding-right:0}'
+      + '.side .sec.sx>.fhead>h2{flex:1}'
+      + '.side .sec.sx>h2:hover,.side .sec.sx>.fhead>h2:hover{color:var(--navy-600,#1b4f72)}'
+      + '.side .sec.sx>h2::before,.side .sec.sx>.fhead>h2::before,.side .hlist .grp.sxg::before{content:"";flex:none;width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);margin:-4px 1px 0 2px;transition:transform .15s}'
+      + '.side .sec.sx.sx-c>h2::before,.side .sec.sx.sx-c>.fhead>h2::before,.side .hlist .grp.sxg.sx-c::before{transform:rotate(-45deg);margin-top:0}'
+      + '.side .sec.sx.sx-c>:not(h2):not(.fhead):not(.sx-sum){display:none!important}'
+      + '.side .sec.sx.sx-c>h2,.side .sec.sx.sx-c>.fhead{margin-bottom:0!important}.side .sec.sx.sx-c>.fhead>:not(h2){display:none!important}'
+      + '.sx-sum{position:absolute;right:14px;top:12px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none;font-size:11.5px;line-height:14px;color:var(--ink-3,#7a8590);font-variant-numeric:tabular-nums}'
+      + '.sx-sum.on{color:var(--navy-600,#1b4f72);font-weight:700}'
+      + '.side .sec.sx:not(.sx-c)>.sx-sum{display:none}'
+      + '.side .hlist .grp.sxg{cursor:pointer;user-select:none;display:flex;align-items:center;gap:7px;border-radius:6px}'
+      + '.side .hlist .grp.sxg:hover{color:var(--ink-1,#1f2a33);background:#f3f6f8}'
+      + '.side .hlist .sx-hide{display:none!important}'
+      + '.side .hlist .sxmore{display:block;width:100%;border:0;background:none;text-align:left;padding:4px 8px 8px 26px;font:600 12px/1.3 inherit;color:var(--navy-600,#1b4f72);cursor:pointer;min-height:0}'
+      + '.side .hlist .sxmore:hover{text-decoration:underline;background:none}';
+    document.head.appendChild(s);
+  }
+  function sxSummary(sec) {
+    const tg = [...sec.querySelectorAll('input.tg[type=checkbox]')].filter((b) => !b.closest('[hidden]'));
+    if (tg.length) return [sxT('on', tg.filter((b) => b.checked).length + ' / ' + tg.length), false];
+    const rc = sec.querySelector('[role=radio][aria-checked="true"]');
+    if (rc) { const sp = rc.querySelector('span'); return [((sp || rc).textContent || '').trim(), false]; }
+    return fxSummary(sec);
+  }
+  function sxListApply(L) {
+    if (!SX) return;
+    SX.busy = true;
+    L.querySelectorAll(':scope > .sxmore').forEach((m) => m.remove());
+    const groups = []; let g = null;
+    [...L.children].forEach((e) => { if (e.classList.contains('grp')) { g = { h: e, rows: [] }; groups.push(g); } else if (g && e.tagName === 'BUTTON') g.rows.push(e); });
+    const pane = L.closest('.tpane') || L.parentElement, srch = pane && pane.querySelector('input[type=search]');
+    const q = !!(srch && srch.value.trim());
+    if (groups.length >= 2) {
+      groups.forEach((gr, i) => {
+        const key = gr.h.textContent.split(' · ')[0].trim(); gr.h.dataset.sxk = key;
+        gr.h.classList.add('sxg'); gr.h.setAttribute('role', 'button'); gr.h.tabIndex = 0;
+        const selAt = gr.rows.findIndex((r) => r.getAttribute('aria-current') === 'true');
+        let c = q ? false : (Object.prototype.hasOwnProperty.call(SX.grp, key) ? !!SX.grp[key] : i >= 3);
+        if (selAt >= 0 && SX.jump) c = false;
+        gr.h.classList.toggle('sx-c', c); gr.h.setAttribute('aria-expanded', String(!c));
+        const cap = q || SX.all.has(key) || selAt >= SX_CAP ? Infinity : SX_CAP;
+        gr.rows.forEach((r, j) => { const hide = c || j >= cap; if (r.classList.contains('sx-hide') !== hide) r.classList.toggle('sx-hide', hide); });
+        if (!c && gr.rows.length > cap) {
+          const m = document.createElement('button'); m.type = 'button'; m.className = 'sxmore'; m.dataset.sxk = key; m.textContent = sxT('more', gr.rows.length - cap);
+          gr.rows[cap - 1].after(m);
+        }
+      });
+    }
+    SX.jump = false;
+    SX.obs.forEach((o) => o.takeRecords());
+    SX.busy = false;
+  }
+  function sxUpd() {
+    if (!SX) return;
+    SX.list.forEach((o) => {
+      if (!o.sum) return;
+      const [txt, on] = sxSummary(o.sec);
+      if (o.sum.textContent !== txt) o.sum.textContent = txt;
+      const cls = 'sx-sum' + (on ? ' on' : ''); if (o.sum.className !== cls) o.sum.className = cls;
+    });
+  }
+  function sxInit() {
+    const side = document.querySelector('aside.side');
+    if (!side || side.dataset.sx) return;
+    side.dataset.sx = '1'; sxCss();
+    const key = 'ett_sx:' + location.pathname.replace(/index\.html$/, '');
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { saved = {}; }
+    saved.sec = saved.sec || {}; saved.grp = saved.grp || {};
+    const save = () => { try { localStorage.setItem(key, JSON.stringify(saved)); } catch (e) { /* хаалттай */ } };
+    SX = { side, list: [], grp: saved.grp, all: new Set(), obs: [], busy: false, jump: false };
+    side.querySelectorAll('.tpane').forEach((pane) => {
+      const hasList = !!pane.querySelector('.hlist');
+      [...pane.children].filter((s) => s.classList.contains('sec') && !s.classList.contains('sticky')).forEach((sec, i) => {
+        const h = sec.querySelector(':scope > h2, :scope > .fhead > h2');
+        if (!h || (h.parentElement === sec ? sec.firstElementChild !== h : sec.firstElementChild !== h.parentElement)) return;
+        const di = h.querySelector('[data-i18n]'), id = pane.id + ':' + (h.getAttribute('data-i18n') || (di && di.getAttribute('data-i18n')) || 's' + i);
+        const tgt = sec.classList.contains('hhead') ? sec.nextElementSibling : null;   // «Цооног 61» гарчиг → доорх жагсаалт
+        sec.classList.add('sx');
+        const hasSmall = !!h.querySelector('small');
+        let sum = null;
+        if (!tgt && !hasSmall) { sum = document.createElement('span'); sum.className = 'sx-sum'; sum.setAttribute('aria-hidden', 'true'); sec.appendChild(sum); }
+        const def = hasList && !tgt;   // жагсаалттай табд дээд хэсгүүд анх хураасан
+        const o = { sec, h, sum, tgt };
+        o.set = (v) => { sec.classList.toggle('sx-c', v); h.setAttribute('aria-expanded', String(!v)); if (tgt) tgt.classList.toggle('sx-hide', v); saved.sec[id] = v; };
+        o.set(Object.prototype.hasOwnProperty.call(saved.sec, id) ? !!saved.sec[id] : def);
+        h.tabIndex = 0; h.setAttribute('role', 'button');
+        h.addEventListener('click', () => { o.set(!sec.classList.contains('sx-c')); save(); sxUpd(); });
+        h.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); h.click(); } });
+        SX.list.push(o);
+      });
+      pane.querySelectorAll('.hlist').forEach((L) => {
+        L.addEventListener('click', (e) => {
+          const m = e.target.closest('.sxmore'); if (m) { SX.all.add(m.dataset.sxk); sxListApply(L); return; }
+          const gh = e.target.closest('.grp.sxg'); if (gh) { const k = gh.dataset.sxk; SX.grp[k] = !gh.classList.contains('sx-c'); saved.grp = SX.grp; save(); sxListApply(L); }
+        });
+        L.addEventListener('keydown', (e) => { const gh = e.target.closest('.grp.sxg'); if (gh && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); gh.click(); } });
+        const ob = new MutationObserver(() => { if (!SX.busy) sxListApply(L); });
+        ob.observe(L, { childList: true }); SX.obs.push(ob);
+        sxListApply(L);
+      });
+    });
+    ['change', 'input', 'click'].forEach((ev) => side.addEventListener(ev, () => setTimeout(sxUpd, 0)));
+    new MutationObserver((recs) => { if (recs.some((r) => !(r.target.closest && r.target.closest('.sx-sum, .hlist')))) setTimeout(sxUpd, 0); })
+      .observe(side, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-checked', 'aria-pressed', 'checked', 'hidden'] });
+    sxUpd();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sxInit); else sxInit();
 
   window.ETT = { CFG, icon, mountNav, setLang, hub, t, lang: () => LANG, toolHref, sampleHref, holeLinks, holeMenu, holeButton, sampleLink, deepLink, takeDeepLink, flashRow, normHoleId };
 })();
