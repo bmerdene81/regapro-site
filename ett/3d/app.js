@@ -93,7 +93,7 @@ window.V3 = (function () {
       'rf.pdfall': 'Бүх зүсэлт нэг PDF-д (байршлын зурагтай)', 'rf.allLbl': 'Бүгд',
       'b.sec': 'Зүсэлт', 'sec.title': 'Зүсэлт {0}', 'sec.draw': 'Зүсэлтийн шугам',
       'sec.hint': 'Газар эсвэл цооног дээр дарж шугамын цэгүүдийг нэмнэ (цооног дээр дарвал яг тэр цооногоор дайруулна). 2 ба түүнээс дээш цэг нэмээд «Зүсэлт гаргах» дарна (эсвэл Enter, давхар товшилт). Esc — болих.',
-      'sec.make': 'Зүсэлт гаргах', 'sec.cancel': 'Болих', 'sec.meta': '{0} · {1} цооног · зурвас ±{2} м', 'sec.buf': 'Зурвас', 'sec.mv': 'Зөөх', 'sec.mvTip': 'Зүсэлтийг хажуу тийш зэрэгцээ зөөх (25 м алхам)', 'sec.mvRst': 'Анхны байрлал руу буцаах', 'sec.ve': 'Босоо өсгөлт', 'sec.auto': 'Авто',
+      'sec.make': 'Зүсэлт гаргах', 'sec.cancel': 'Болих', 'sec.meta': '{0} · {1} цооног · зурвас ±{2} м', 'sec.buf': 'Зурвас', 'sec.mv': 'Зөөх', 'sec.mvTip': 'Зүсэлтийг хажуу тийш зэрэгцээ зөөх (25 м алхам)', 'sec.mvRst': 'Анхны байрлал руу буцаах', 'sec.mvAuto': 'Зурвасаар ({0} м)', 'sec.mvL': '◀ {0} м зүүн тийш (A→A′ чиглэлээр)', 'sec.mvR': '{0} м баруун тийш ▶ (A→A′ чиглэлээр)', 'sec.mvLim': 'Хязгаар −{0} … +{1} м', 'sec.ve': 'Босоо өсгөлт', 'sec.auto': 'Авто',
       'sec.col': 'Багана: {0}', 'sec.busy': 'Зүсэлт тооцоолж байна…', 'sec.err': 'Зүсэлт гаргаж чадсангүй: {0}', 'sec.dist': 'Зай', 'sec.elev': 'Өндөр', 'sec.depth': 'Гүн',
       's.glog': 'Каротаж', 'gl.gamma': 'Гамма', 'gl.den': 'Нягт', 'gl.res': 'Эсэргүүцэл', 'gl.cal': 'Кавернометр', 'gl.son': 'Акустик',
       'gl.ugamma': 'API', 'gl.uden': 'г/см³', 'gl.ures': 'Ом·м', 'gl.ucal': 'мм', 'gl.uson': 'µs/м', 'gl.one': 'Нэг замд', 'gl.sep': 'Тусдаа',
@@ -164,7 +164,7 @@ window.V3 = (function () {
       'rf.pdfall': 'All sections in one PDF (with location map)', 'rf.allLbl': 'All',
       'b.sec': 'Section', 'sec.title': 'Section {0}', 'sec.draw': 'Section line',
       'sec.hint': 'Click the ground or a hole to add line points (clicking a hole runs the line exactly through it). Add 2 or more points, then press “Make section” (or Enter, or double-click). Esc — cancel.',
-      'sec.make': 'Make section', 'sec.cancel': 'Cancel', 'sec.meta': '{0} · {1} holes · corridor ±{2} m', 'sec.buf': 'Corridor', 'sec.mv': 'Shift', 'sec.mvTip': 'Shift the section sideways in parallel (25 m steps)', 'sec.mvRst': 'Back to original position', 'sec.ve': 'Vertical exaggeration', 'sec.auto': 'Auto',
+      'sec.make': 'Make section', 'sec.cancel': 'Cancel', 'sec.meta': '{0} · {1} holes · corridor ±{2} m', 'sec.buf': 'Corridor', 'sec.mv': 'Shift', 'sec.mvTip': 'Shift the section sideways in parallel (25 m steps)', 'sec.mvRst': 'Back to original position', 'sec.mvAuto': 'By corridor ({0} m)', 'sec.mvL': '◀ {0} m to the left (looking A→A′)', 'sec.mvR': '{0} m to the right ▶ (looking A→A′)', 'sec.mvLim': 'Limit −{0} … +{1} m', 'sec.ve': 'Vertical exaggeration', 'sec.auto': 'Auto',
       'sec.col': 'Column: {0}', 'sec.busy': 'Calculating the section…', 'sec.err': 'The section could not be made: {0}', 'sec.dist': 'Distance', 'sec.elev': 'Elevation', 'sec.depth': 'Depth',
       's.glog': 'Geophysical logs', 'gl.gamma': 'Gamma', 'gl.den': 'Density', 'gl.res': 'Resistivity', 'gl.cal': 'Caliper', 'gl.son': 'Sonic',
       'gl.ugamma': 'API', 'gl.uden': 'g/cc', 'gl.ures': 'Ohm·m', 'gl.ucal': 'mm', 'gl.uson': 'µs/m', 'gl.one': 'One track', 'gl.sep': 'Separate',
@@ -1316,8 +1316,9 @@ window.V3 = (function () {
     SEC.list.forEach((x, i) => { if (!x.c) x.c = nextSecColor(); const o = +((Array.isArray(a) ? a.find((y) => y && String(y.n || '').trim().slice(0, 6) === x.n) : null) || {}).off || 0; if (o && Math.abs(o) <= SEC_MV_MAX) { x.base = x.pts; x.off = o; x.pts = offsetPts(x.base, o); } });
   }
   // Зэрэгцээ зөөх: хэлбэр, уртыг хадгалан шугамыг хажуу тийш (зүүн +, баруун −) d метрээр шилжүүлнэ
-  const SEC_MV_STEP = 25, SEC_MV_MAX = 2000, SEC_MV_R = [100, 250, 500, 1000];
-  let secMvR = SEC_MV_R.includes(+store.get('secMvR', 500)) ? +store.get('secMvR', 500) : 500;   // зөөх далайц (±м), «Зурвас»-тай адил сонголт
+  const SEC_MV_STEP = 25, SEC_MV_MAX = 50000, SEC_MV_S = ['auto', '100', '250', '500', '1000', '2000'];
+  let secMvS = SEC_MV_S.includes(String(store.get('secMvS', 'auto'))) ? String(store.get('secMvS', 'auto')) : 'auto';   // ◀ ▶ нэг дарахад үсрэх зай; auto = зурвасын бүтэн өргөн (2×buf)
+  const secMvStep = () => (secMvS === 'auto' ? 2 * SEC.buf : +secMvS);
   function offsetPts(P, d) {
     if (!d) return P.map((p) => p.slice());
     const F = secFrame(P), V = F.V, n = V.length;
@@ -1330,9 +1331,37 @@ window.V3 = (function () {
     });
   }
   let secMvT = 0;
+  // Төслийн талбайн хүрээ (lon/lat цагиргууд) — зөөх хязгаарыг тооцоход
+  async function secAreaRings() {
+    if (SEC.areaR) return SEC.areaR;
+    try {
+      const r = await OVL.area.queryFeatures({ where: '1=1', returnGeometry: true, outSpatialReference: { wkid: 4326 }, outFields: [] });
+      SEC.areaR = r.features.flatMap((f) => (f.geometry && (f.geometry.rings || f.geometry.paths)) || []).filter((R) => R.length >= 3);
+    } catch (e) { SEC.areaR = []; }
+    return SEC.areaR;
+  }
+  // Хоёр тал руу хэр хол зөөж болох вэ: зүсэлтийн аль нэг хэсэг төслийн талбайд байх хүртэл (талбай олдохгүй бол цооногуудын хүрээ + 1 км)
+  async function secMvLimits(it) {
+    const base = it.base || it.pts, key = JSON.stringify(base.map((p) => [p[0].toFixed(6), p[1].toFixed(6)]));
+    if (it.mvLim && it.mvLim.key === key) return it.mvLim;
+    const R = await secAreaRings(), F = secFrame(base);
+    const dens = []; F.segs.forEach((g) => { const n = Math.max(1, Math.ceil(g.len / 50)); for (let k = 0; k < n; k++) dens.push([g.a[0] + (g.b[0] - g.a[0]) * k / n, g.a[1] + (g.b[1] - g.a[1]) * k / n]); }); dens.push(F.V[F.V.length - 1]);
+    let inside;
+    if (R.length) inside = (P) => P.some((p) => R.some((r) => inRingLL(r, p[0], p[1])));
+    else {
+      const hx = HOLES.filter((h) => h.lon != null).map((h) => F.toXY(h.lon, h.lat)); if (!hx.length) return { key, l: 2000, r: 2000 };
+      const x0 = Math.min(...hx.map((q) => q[0])) - 1000, x1 = Math.max(...hx.map((q) => q[0])) + 1000, y0 = Math.min(...hx.map((q) => q[1])) - 1000, y1 = Math.max(...hx.map((q) => q[1])) + 1000;
+      inside = (P) => P.some((p) => { const [x, y] = F.toXY(p[0], p[1]); return x >= x0 && x <= x1 && y >= y0 && y <= y1; });
+    }
+    const shifted = (d) => offsetPts(dens.map((q) => { const ll = F.toLL(q[0], q[1]); return [ll[0], ll[1], null]; }), d);
+    const far = (sg) => { let d = 0; while (d < SEC_MV_MAX && inside(shifted(sg * (d + 200)))) d += 200; while (inside(shifted(sg * (d + SEC_MV_STEP)))) d += SEC_MV_STEP; return d; };   // эхлээд 200 м-ээр, дараа нь 25 м-ээр нарийвчилна
+    it.mvLim = { key, l: far(1), r: far(-1) };
+    return it.mvLim;
+  }
   function secMove(off) {
     const it = SEC.cur; if (!it || SEC.cmp) return;
-    off = Math.max(-secMvR, Math.min(secMvR, Math.round(off / SEC_MV_STEP) * SEC_MV_STEP));
+    const lim = it.mvLim || { l: SEC_MV_MAX, r: SEC_MV_MAX };
+    off = Math.max(-lim.r, Math.min(lim.l, Math.round(off / SEC_MV_STEP) * SEC_MV_STEP));
     if (!it.base) it.base = it.pts.map((p) => p.slice());
     it.off = off; it.pts = offsetPts(it.base, off);
     if (!off) { it.pts = it.base; delete it.base; delete it.off; }
@@ -1342,14 +1371,17 @@ window.V3 = (function () {
   }
   function secMvUpd() {
     const box = $('secMvBox'); if (!box) return;
-    const it = SEC.cur; box.hidden = !it || SEC.cmp;
-    const o = (it && it.off) || 0;
-    $('secMvRng').value = String(secMvR); $('secMv').min = String(-secMvR); $('secMv').max = String(secMvR);
-    $('secMv').value = String(Math.max(-secMvR, Math.min(secMvR, o)));
-    $('secMvV').textContent = (o > 0 ? '+' : o < 0 ? '−' : '') + Math.abs(o) + ' ' + t('u.m');
-    $('secMvRst').hidden = !o;
-    $('secMvRst').title = t('sec.mvRst'); $('secMv').title = t('sec.mvTip');
+    const it = SEC.cur; box.hidden = !it || SEC.cmp; if (!it || SEC.cmp) return;
+    const o = it.off || 0, k = secMvStep(), lim = it.mvLim;
+    $('secMvS').value = secMvS; $('secMvS').options[0].textContent = t('sec.mvAuto', nf0.format(2 * SEC.buf));
+    $('secMvV').textContent = (o > 0 ? '+' : o < 0 ? '−' : '') + nf0.format(Math.abs(o)) + ' ' + t('u.m');
+    $('secMvRst').hidden = !o; $('secMvRst').title = t('sec.mvRst');
+    $('secMvL').title = t('sec.mvL', nf0.format(k)); $('secMvR').title = t('sec.mvR', nf0.format(k));
+    $('secMvL').disabled = !!lim && o >= lim.l; $('secMvR').disabled = !!lim && o <= -lim.r;
+    $('secMvLim').textContent = lim ? t('sec.mvLim', nf0.format(lim.r), nf0.format(lim.l)) : '';
+    if (!lim || lim.key == null) secMvLimits(it).then(() => { if (SEC.cur === it && it.mvLim && !lim) { secMvUpd(); drawCorridor(); } });
   }
+
   async function secData(it) { if (!it.data) it.data = await computeSection(it.pts); return it.data; }
   const hitLayersAll = () => [L_COLLAR, L_TRACE].concat(L_FRAC && L_FRAC.visible ? [L_FRAC] : []).concat(LOG_COLS.filter((c) => L_LOG[c] && L_LOG[c].visible).map((c) => L_LOG[c]));
   const holeHit = (r) => { const x = r.results.find((y) => y.graphic && y.graphic.attributes && y.graphic.attributes.hole); return x ? x.graphic : null; };
@@ -1422,6 +1454,11 @@ window.V3 = (function () {
     if (!P) return;
     const col = SEC.drawing ? nextSecColor() : SEC.cur.c, rgb = hexArr(col), sr = { wkid: 4326 }, buf = SEC.buf;
     const F = secFrame(P), cr = corridorRing(P, F, buf);
+    if (!SEC.drawing && SEC.cur.mvLim) {   // дараагийн алхмуудын байрлал — бүдэг тасархай (одоогийнхоос хоёр тал руу ≤ 12 ш)
+      const it = SEC.cur, k = secMvStep(), o = it.off || 0, base = it.base || it.pts, lim = it.mvLim;
+      for (let i = -12; i <= 12; i++) { const d = Math.round(o / k) * k + i * k; if (!i && d === o || d === o || d > lim.l || d < -lim.r) continue;
+        SEC.corr.add(new Graphic({ geometry: new ESRI.Polyline({ paths: [offsetPts(base, d).map((p) => [p[0], p[1]])], spatialReference: sr }), symbol: { type: 'simple-line', color: [255, 255, 255, 0.35], width: 1, style: 'short-dash' } })); }
+    }
     if (!SEC.drawing && SEC.cur.off && SEC.cur.base) SEC.corr.add(new Graphic({ geometry: new ESRI.Polyline({ paths: [SEC.cur.base.map((p) => [p[0], p[1]])], spatialReference: sr }), symbol: { type: 'simple-line', color: [255, 255, 255, 0.8], width: 1.6, style: 'dash' } }));
     SEC.corr.add(new Graphic({ geometry: new Polygon({ rings: [cr.ring], spatialReference: sr }), symbol: { type: 'simple-fill', color: rgb.slice(0, 3).concat(0.12), outline: { color: [255, 255, 255, 0.85], width: 1.3, style: 'dash' } } }));
     SEC.corr.add(new Graphic({ geometry: new Point({ x: cr.end[0], y: cr.end[1], spatialReference: sr }),
@@ -2481,12 +2518,12 @@ window.V3 = (function () {
   function wireSection() {
     $('btnSec').addEventListener('click', () => toggleSection());
     $('secClose').addEventListener('click', () => closeSectionPanel());
-    $('secBuf').addEventListener('change', (e) => { SEC.buf = +e.target.value; store.set('secBuf', SEC.buf); renderSection(); renderSecList(); drawSectionWall(); drawCorridor(); });
-    $('secMv').addEventListener('input', (e) => secMove(+e.target.value));
-    $('secMvL').addEventListener('click', () => secMove(((SEC.cur && SEC.cur.off) || 0) + SEC_MV_STEP));
-    $('secMvR').addEventListener('click', () => secMove(((SEC.cur && SEC.cur.off) || 0) - SEC_MV_STEP));
+    $('secBuf').addEventListener('change', (e) => { SEC.buf = +e.target.value; store.set('secBuf', SEC.buf); renderSection(); renderSecList(); drawSectionWall(); drawCorridor(); secMvUpd(); });
+    const mvStep = (sg) => { const it = SEC.cur; if (!it) return; const k = secMvStep(), o = it.off || 0, lim = it.mvLim || { l: SEC_MV_MAX, r: SEC_MV_MAX }; let n = Math.round(o / k) * k + sg * k; if (sg > 0 && n > lim.l) n = lim.l; if (sg < 0 && n < -lim.r) n = -lim.r; if (Math.abs(Math.round(o / k) * k - o) > 1 && Math.sign(Math.round(o / k) * k - o) === sg) n = Math.round(o / k) * k; secMove(n); };
+    $('secMvL').addEventListener('click', () => mvStep(1));
+    $('secMvR').addEventListener('click', () => mvStep(-1));
     $('secMvRst').addEventListener('click', () => secMove(0));
-    $('secMvRng').addEventListener('change', (e) => { secMvR = +e.target.value; store.set('secMvR', secMvR); const o = (SEC.cur && SEC.cur.off) || 0; if (Math.abs(o) > secMvR) secMove(Math.sign(o) * secMvR); else secMvUpd(); });
+    $('secMvS').addEventListener('change', (e) => { secMvS = e.target.value; store.set('secMvS', secMvS); secMvUpd(); drawCorridor(); });
     $('secVe').addEventListener('change', (e) => { SEC.ve = e.target.value; store.set('secVe', SEC.ve); renderSection(); });
     loadSecs(); renderSecList(); renderSecTabs();
     renderRepMenu();
