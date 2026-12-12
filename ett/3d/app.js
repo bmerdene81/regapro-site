@@ -628,7 +628,7 @@ window.V3 = (function () {
       area: lt ? { c: [201, 151, 0], w: 3 } : { c: [255, 210, 63], w: 3 },
       lic: lt ? { c: [43, 55, 66], w: 2, dash: true } : { c: [255, 255, 255], w: 2.2, dash: true, halo: [27, 38, 48, 0.75] },
       fault: lt ? { c: [208, 2, 27], w: 2.8 } : { c: [255, 31, 61], w: 2.8, halo: [42, 0, 6, 0.7] },
-      outcrop: lt ? { c: [20, 20, 22], fill: 0.55, edge: [255, 255, 255], w: 1.6 } : { c: [20, 20, 22], fill: 0.62, edge: [245, 241, 232], w: 1.6 }
+      outcrop: lt ? { c: [60, 62, 68, 0.4], fill: 0.01, w: 0.8 } : { c: [240, 236, 226, 0.45], fill: 0.01, w: 0.8 }   // бүдэг контур; 0.01 = харагдахгүй ч дарж болно
     })[id];
   }
   const dashPat = { type: 'style', style: 'dash' };
@@ -641,7 +641,7 @@ window.V3 = (function () {
   function ovlFillSym(st) {
     const L = [];
     if (st.halo) L.push({ type: 'fill', material: { color: [0, 0, 0, 0] }, outline: { color: st.halo, size: st.w + 2.4 } });
-    const top = { type: 'fill', material: { color: st.fill ? st.c.concat([st.fill]) : [0, 0, 0, 0] }, outline: { color: st.edge || st.c, size: st.w } };
+    const top = { type: 'fill', material: { color: st.fill ? st.c.slice(0, 3).concat([st.fill]) : [0, 0, 0, 0] }, outline: { color: st.edge || st.c, size: st.w } };
     if (st.dash) top.outline.pattern = dashPat;
     L.push(top);
     return { type: 'polygon-3d', symbolLayers: L };
@@ -2558,8 +2558,8 @@ window.V3 = (function () {
   function drawBand(cx, x, y, sz) {
     const k = sz / 24, path = () => { cx.beginPath(); cx.moveTo(x + 5 * k, y + 21 * k); cx.bezierCurveTo(x + 4 * k, y + 14 * k, x + 9 * k, y + 12 * k, x + 11 * k, y + 8 * k); cx.bezierCurveTo(x + 12.5 * k, y + 5 * k, x + 13 * k, y + 4 * k, x + 13 * k, y + 2 * k); };
     cx.save(); cx.lineCap = 'round';
-    path(); cx.strokeStyle = '#1d1d1f'; cx.lineWidth = 7 * k; cx.stroke();
-    path(); cx.strokeStyle = '#58585e'; cx.lineWidth = 4.2 * k; cx.stroke();
+    path(); cx.strokeStyle = '#8e9096'; cx.lineWidth = 7 * k; cx.stroke();
+    path(); cx.strokeStyle = '#ffffff'; cx.lineWidth = 5.2 * k; cx.stroke();
     cx.restore();
   }
   function view3dLegend() {
