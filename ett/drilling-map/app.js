@@ -453,7 +453,12 @@ window.DM = (function () {
       b.title = pgLbl(h.prog) + (h.group ? ' · ' + h.group : '') + ' · ' + stLbl(h.status);
       b.addEventListener('click', () => selectHole(h.hole, true));
     };
-    geo.forEach(add);
+    // Төлөв (эсвэл хөтөлбөр)-өөр бүлэглэнэ — бүлэг бүр хажуу самбарт эвхэгдэнэ (ett.js)
+    const byProg = UI.colorBy === 'prog', kOf = (h) => (byProg ? h.prog : h.status), order = byProg ? PG_ORDER : ST_ORDER;
+    order.concat([...new Set(geo.map(kOf))].filter((k) => !order.includes(k))).forEach((k) => {
+      const g = geo.filter((h) => kOf(h) === k); if (!g.length) return;
+      el('div', { class: 'grp' }, host, (byProg ? pgLbl(k) : stLbl(k)) + ' · ' + fmtI(g.length)); g.forEach(add);
+    });
     if (bare.length) { el('div', { class: 'grp' }, host, t('s.nogeo') + ' · ' + fmtI(bare.length)); bare.forEach(add); }
     if (scrollSel) {
       const cur = host.querySelector('[aria-current="true"]');
