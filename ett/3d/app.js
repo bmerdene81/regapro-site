@@ -1316,7 +1316,8 @@ window.V3 = (function () {
     SEC.list.forEach((x, i) => { if (!x.c) x.c = nextSecColor(); const o = +((Array.isArray(a) ? a.find((y) => y && String(y.n || '').trim().slice(0, 6) === x.n) : null) || {}).off || 0; if (o && Math.abs(o) <= SEC_MV_MAX) { x.base = x.pts; x.off = o; x.pts = offsetPts(x.base, o); } });
   }
   // Зэрэгцээ зөөх: хэлбэр, уртыг хадгалан шугамыг хажуу тийш (зүүн +, баруун −) d метрээр шилжүүлнэ
-  const SEC_MV_STEP = 25, SEC_MV_MAX = 2000;
+  const SEC_MV_STEP = 25, SEC_MV_MAX = 2000, SEC_MV_R = [100, 250, 500, 1000];
+  let secMvR = SEC_MV_R.includes(+store.get('secMvR', 500)) ? +store.get('secMvR', 500) : 500;   // зөөх далайц (±м), «Зурвас»-тай адил сонголт
   function offsetPts(P, d) {
     if (!d) return P.map((p) => p.slice());
     const F = secFrame(P), V = F.V, n = V.length;
@@ -1331,7 +1332,7 @@ window.V3 = (function () {
   let secMvT = 0;
   function secMove(off) {
     const it = SEC.cur; if (!it || SEC.cmp) return;
-    off = Math.max(-SEC_MV_MAX, Math.min(SEC_MV_MAX, Math.round(off / SEC_MV_STEP) * SEC_MV_STEP));
+    off = Math.max(-secMvR, Math.min(secMvR, Math.round(off / SEC_MV_STEP) * SEC_MV_STEP));
     if (!it.base) it.base = it.pts.map((p) => p.slice());
     it.off = off; it.pts = offsetPts(it.base, off);
     if (!off) { it.pts = it.base; delete it.base; delete it.off; }
@@ -1343,7 +1344,8 @@ window.V3 = (function () {
     const box = $('secMvBox'); if (!box) return;
     const it = SEC.cur; box.hidden = !it || SEC.cmp;
     const o = (it && it.off) || 0;
-    $('secMv').value = String(Math.max(-500, Math.min(500, o)));
+    $('secMvRng').value = String(secMvR); $('secMv').min = String(-secMvR); $('secMv').max = String(secMvR);
+    $('secMv').value = String(Math.max(-secMvR, Math.min(secMvR, o)));
     $('secMvV').textContent = (o > 0 ? '+' : o < 0 ? '−' : '') + Math.abs(o) + ' ' + t('u.m');
     $('secMvRst').hidden = !o;
     $('secMvRst').title = t('sec.mvRst'); $('secMv').title = t('sec.mvTip');
@@ -2484,6 +2486,7 @@ window.V3 = (function () {
     $('secMvL').addEventListener('click', () => secMove(((SEC.cur && SEC.cur.off) || 0) + SEC_MV_STEP));
     $('secMvR').addEventListener('click', () => secMove(((SEC.cur && SEC.cur.off) || 0) - SEC_MV_STEP));
     $('secMvRst').addEventListener('click', () => secMove(0));
+    $('secMvRng').addEventListener('change', (e) => { secMvR = +e.target.value; store.set('secMvR', secMvR); const o = (SEC.cur && SEC.cur.off) || 0; if (Math.abs(o) > secMvR) secMove(Math.sign(o) * secMvR); else secMvUpd(); });
     $('secVe').addEventListener('change', (e) => { SEC.ve = e.target.value; store.set('secVe', SEC.ve); renderSection(); });
     loadSecs(); renderSecList(); renderSecTabs();
     renderRepMenu();
