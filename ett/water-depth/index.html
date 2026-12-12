@@ -99,6 +99,18 @@ body:not(.is-admin) .adm{display:none !important}
 
 /* Усны түвшин */
 .row-o{grid-template-columns:minmax(0,1.5fr) minmax(330px,1fr)}
+.row-o{align-items:start}
+.ovl{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ovl>.card{margin:0}
+.aplast{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#f3f6f8;border-radius:8px;padding:7px 10px;margin:8px 0 6px;font-size:13px}
+.aplast b{font-weight:600}.aplv{font-weight:700;color:#0c2839;font-variant-numeric:tabular-nums}
+.apchips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 6px}
+.apchip{display:inline-flex;align-items:center;gap:5px;border:1px solid #d5dde4;background:#fff;border-radius:999px;padding:3px 9px;font:600 11.5px/1.2 var(--font);color:#21455c;cursor:pointer}
+.apchip i{width:9px;height:9px;border-radius:50%}
+.apchip.on{border-color:#0c2839;box-shadow:inset 0 0 0 1px #0c2839}
+.apchip.off{opacity:.4}.apchip.off i{background:#c2c9cf!important}
+.apchip.more{color:#0f4f8a;background:#eef4f8;border-color:#eef4f8}
+.apchart{margin-top:2px}
 .tchip{display:inline-flex;align-items:center;font:600 11.5px/1 var(--font);background:#eef4f8;color:#21455c;border-radius:999px;padding:4px 9px;white-space:nowrap;border:0}
 .tchip.link{cursor:pointer;background:#e3effb;color:#0f4f8a}.tchip.link:hover{background:#d3e6fa}
 .mt8{margin-top:8px}
@@ -188,19 +200,19 @@ body:not(.is-admin) .adm{display:none !important}
     <section class="panel on" id="p-overview" role="tabpanel" aria-labelledby="t-overview">
       <div class="grid kpis" id="kpis"></div>
       <div class="row-o">
-        <div class="card">
-          <div class="hd"><h2><span data-i18n="c.timeline">Цооног бүрийн хэмжилтийн хугацаа</span> <small data-i18n="c.timelineSub"></small></h2></div>
-          <div class="chart" id="timelineChart"></div>
+        <div class="ovl">
+          <div class="card">
+            <div class="hd"><h2><span data-i18n="c.timeline">Цооног бүрийн хэмжилтийн хугацаа</span> <small data-i18n="c.timelineSub"></small></h2></div>
+            <div class="chart" id="timelineChart"></div>
+          </div>
+          <div class="card">
+            <div class="hd"><h2><span data-i18n="c.range">Усны түвшин цооног бүрээр</span> <small data-i18n="c.rangeSub"></small></h2>
+              <div class="lgw"><span class="lgs"><i class="dash" style="border-top:2px solid #9aa4ad"></i><span data-i18n="lg.range">хамгийн бага – их</span></span><span class="lgs"><i style="background:#257de0"></i><span data-i18n="lg.iqr">дунд хэсэг</span></span><span class="lgs"><i style="background:#0c2839;width:3px"></i><span data-i18n="lg.med">медиан</span></span></div></div>
+            <div class="chart" id="rangeChart"></div>
+          </div>
+          <div class="card"><div class="hd"><h2 data-i18n="c.who">Хэмжигч бүрийн бүртгэл</h2></div><div class="chart" id="whoChart"></div></div>
         </div>
-        <div class="card"><div class="hd"><h2 data-i18n="c.latest">Сүүлийн хэмжилт</h2></div><div id="latest"></div></div>
-      </div>
-      <div class="row-2b">
-        <div class="card">
-          <div class="hd"><h2><span data-i18n="c.range">Усны түвшин цооног бүрээр</span> <small data-i18n="c.rangeSub"></small></h2>
-            <div class="lgw"><span class="lgs"><i class="dash" style="border-top:2px solid #9aa4ad"></i><span data-i18n="lg.range">хамгийн бага – их</span></span><span class="lgs"><i style="background:#257de0"></i><span data-i18n="lg.iqr">дунд хэсэг</span></span><span class="lgs"><i style="background:#0c2839;width:3px"></i><span data-i18n="lg.med">медиан</span></span></div></div>
-          <div class="chart" id="rangeChart"></div>
-        </div>
-        <div class="card"><div class="hd"><h2 data-i18n="c.who">Хэмжигч бүрийн бүртгэл</h2></div><div class="chart" id="whoChart"></div></div>
+        <div class="card apcard"><div class="hd"><h2 data-i18n="c.latest">Усны түвшний профайл · бүх цооног</h2></div><div id="latest"></div></div>
       </div>
     </section>
 
@@ -274,7 +286,7 @@ body:not(.is-admin) .adm{display:none !important}
 
 <script src="../shared/tools.js?v=20261207e"></script>
 <script src="../shared/ett.js?v=20261207f"></script>
-<script src="app.js?v=20261206n"></script>
+<script src="app.js?v=20261212a"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'water-depth', base: '../' }); WD.boot();</script>
 </body>
