@@ -163,6 +163,18 @@ body{display:flex;flex-direction:column;overflow:hidden}
 .v3 .repmenu b{min-width:44px;font-size:13px;color:#0c2839}
 .v3 .repmenu small{font-size:11.5px;color:var(--ink-3);font-weight:500}
 .v3 .sp-ctl .x{font-size:18px;line-height:1;padding:1px 8px}
+.v3 .secpanel[data-hz] .sp-ctl>:not(#hzCtl):not(#secClose){display:none}
+.v3 .sp-ctl .hzctl{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.v3 .sp-ctl .hzctl[hidden]{display:none}
+.v3 .sp-ctl .hzctl .hzseg{display:inline-flex}
+.v3 .sp-ctl .hzctl .hzseg button{border-radius:0;padding:3px 8px}
+.v3 .sp-ctl .hzctl .hzseg button:first-child{border-radius:6px 0 0 6px}
+.v3 .sp-ctl .hzctl .hzseg button:last-child{border-radius:0 6px 6px 0;border-left:0}
+.v3 .sp-ctl .hzctl .hzseg button[aria-pressed=true]{background:#e07a00;border-color:#e07a00;color:#fff}
+.v3 .sp-ctl .hzctl #hzUp,.v3 .sp-ctl .hzctl #hzDn{padding:2px 7px}
+.v3 .sp-ctl .hzctl input{width:130px;accent-color:#e07a00}
+.v3 .sp-ctl .hzctl b{min-width:96px;font-weight:600;color:#0c2839}
+.v3 .sp-body svg.hzsvg .shole{cursor:pointer}
 .v3 .sp-ctl .mvbox{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .v3 .sp-ctl .mvbox[hidden],.v3 .sp-ctl .mvbox .mvrst[hidden]{display:none}
 .v3 .sp-ctl .mvbox button{padding:2px 7px}
@@ -487,6 +499,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
           <button type="button" id="secCutFlip" class="cutflip" hidden data-i18n="cut.flip">⇄ Тал солих</button>
           <button type="button" id="secAnn" class="annbtn" aria-pressed="false" data-i18n="an.btn">✎ Тэмдэглэгээ</button>
           <div class="rep"><button type="button" id="secRep" class="repbtn" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg><span data-i18n="r.btn">Тайлан</span><i aria-hidden="true">▾</i></button><div class="repmenu" id="secRepMenu" role="menu" hidden></div></div>
+          <span class="hzctl" id="hzCtl" hidden><span class="hzseg"><button type="button" id="hzE" aria-pressed="true" data-i18n="hz.e">Өндөр (д.т.д)</button><button type="button" id="hzD" aria-pressed="false" data-i18n="hz.d">Гүн (гадаргаас)</button></span><button type="button" id="hzUp" aria-label="▲">▲</button><input type="range" id="hzZ" min="0" max="100" step="5" value="0" aria-label="Түвшин"><button type="button" id="hzDn" aria-label="▼">▼</button><b id="hzV"></b><label><span data-i18n="hz.th">Зузаан</span> <select id="hzTh"><option value="5">±5 м</option><option value="10">±10 м</option><option value="25">±25 м</option></select></label><button type="button" id="hzPng">PNG</button></span>
           <button type="button" id="secClose" class="x" aria-label="×">×</button>
         </div>
       </div>
@@ -512,7 +525,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
 
 <script src="../shared/tools.js?v=20261207e"></script>
 <script src="../shared/ett.js?v=20261212f"></script>
-<script src="app.js?v=20261212n"></script>
+<script src="app.js?v=20261212o"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: '3d', base: '../' }); V3.boot();</script>
 </body>
