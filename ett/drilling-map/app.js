@@ -19,7 +19,7 @@ window.DM = (function () {
       { id: 'area', url: SVC + 'Project_area/FeatureServer/0', color: [242, 209, 107], width: 2, style: 'solid', where: "Type IS NULL OR Type <> 'SEC LINES'" },   // «SEC LINES» шугамуудыг харуулахгүй
       { id: 'fault', url: SVC + 'Faults/FeatureServer/0', color: [255, 90, 90], width: 1.4, style: 'short-dash' },
       { id: 'lic', url: SVC + 'License/FeatureServer/0', color: [27, 108, 168], width: 2.2, style: 'solid', fill: 0.1, label: true },
-      { id: 'outcrop', url: SVC + 'Outcrop/FeatureServer/0', color: [29, 29, 31], width: 1.6, style: 'solid', fill: 0.55, point: true, icon: 'band', popup: true }
+      { id: 'outcrop', url: SVC + 'Outcrop/FeatureServer/0', color: [60, 62, 68], width: 0.8, opacity: 0.4, style: 'solid', fill: 0, point: true, icon: 'band', popup: true }   // бүдэг контур, дүүргэлтгүй
     ],
     dailyUrl: SVC + 'survey123_de52e203fb8f4910a02c81194d7b2607/FeatureServer/0',
     tzOffsetH: 8
@@ -548,8 +548,8 @@ window.DM = (function () {
     MAP.map.fitBounds(boundsOf(pts), { padding: [36, 36], maxZoom: 15, animate: !!animate });
   }
   const ovStyle = (o) => ({
-    color: 'rgb(' + o.color.join(',') + ')', weight: o.width, opacity: 0.95,
-    fill: !!o.fill, fillColor: 'rgb(' + o.color.join(',') + ')', fillOpacity: o.fill || 0,
+    color: 'rgb(' + o.color.join(',') + ')', weight: o.width, opacity: o.opacity || 0.95,
+    fill: o.fill != null, fillColor: 'rgb(' + o.color.join(',') + ')', fillOpacity: o.fill || 0,
     dashArray: o.style === 'solid' ? null : (o.style === 'dash' ? '8 6' : '4 4')
   });
   const SKIP_FIELD = /^(objectid|fid|globalid|shape|shape_length|shape_area|shape__length|shape__area|gdb_geomattr_data|created_user|created_date|last_edited_user|last_edited_date|st_area\(shape\)|st_length\(shape\))$/i;
@@ -889,7 +889,7 @@ window.DM = (function () {
           ring.forEach((c, i) => { const p = toPx(c[1], c[0]); if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); });
           if (close) ctx.closePath();
           if (o.fill) { ctx.globalAlpha = o.fill; ctx.fillStyle = col; ctx.fill(); }
-          ctx.globalAlpha = 0.95; ctx.strokeStyle = col; ctx.lineWidth = o.width;
+          ctx.globalAlpha = o.opacity || 0.95; ctx.strokeStyle = col; ctx.lineWidth = o.width;
           ctx.setLineDash(o.style === 'solid' ? [] : (o.style === 'dash' ? [8, 6] : [4, 4]));
           ctx.stroke(); ctx.setLineDash([]);
           if (o.label) {
@@ -1049,7 +1049,7 @@ window.DM = (function () {
       if (o.icon === 'band') {
         // Гарш: нумарсан зурвас (дэлгэц дээрх тэмдэгтэй ижил)
         doc.setLineCap('round');
-        [[c, 2.4], [[88, 88, 94], 1.4]].forEach(([cc, w]) => { doc.setDrawColor(cc[0], cc[1], cc[2]); doc.setLineWidth(w); doc.lines([[1.5, -0.4, 3.5, 0.2, 4.5, -1.4], [0.8, -1.2, 1.7, -1.4, 2.6, -1.6]], x + 0.6, y + 0.6, [1, 1], 'S'); });
+        [[[142, 144, 150], 2.4], [[255, 255, 255], 1.6]].forEach(([cc, w]) => { doc.setDrawColor(cc[0], cc[1], cc[2]); doc.setLineWidth(w); doc.lines([[1.5, -0.4, 3.5, 0.2, 4.5, -1.4], [0.8, -1.2, 1.7, -1.4, 2.6, -1.6]], x + 0.6, y + 0.6, [1, 1], 'S'); });
         doc.setLineCap('butt');
         font('normal', 8, INK); doc.text(t('s.' + o.id), x + 10, y); y += 5;
         return;
