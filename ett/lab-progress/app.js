@@ -94,7 +94,7 @@
       'ps.done': 'Дууслаа: {0} шинэ, {1} шинэчилсэн, {2} алдаа. Нийт {3} зураг сайт дээр.', 'ps.none': 'Шинэ зураг алга — хавтсын {0} зураг бүгд сайт дээр байна.', 'ps.stopped': 'Зогсоолоо: {0}/{1} хуулагдсан. Дахин дарахад үлдсэнээс нь үргэлжилнэ.',
       'ps.missing': '{0} зураг сайт дээр байгаа ч хавтаст олдсонгүй (устгаагүй).', 'ps.e.browser': 'Энэ үйлдэл компьютерийн Chrome эсвэл Edge хөтөч дээр ажиллана.', 'ps.e.perm': 'Хавтас унших зөвшөөрөл өгөгдсөнгүй.',
       'ps.e.none': 'Сонгосон хавтаст «Sample Inspection» хавтас олдсонгүй. «2. Sample Photos» хавтсыг сонгоно уу.', 'ps.e.fail': 'Алдаа: {0}', 'ps.e.n': '{0} зураг хуулагдсангүй (дахин дарахад дахин оролдоно):', 'ps.leave': 'Зураг хуулж байна — хуудсыг хаавал зогсоно.',
-      'si.f.dec': 'ЭТТ шийдвэр', 'si.f.tests': 'Солих туршилт', 'si.f.cm': 'ЭТТ тайлбар', 'si.f.by': 'Хариулсан', 'si.f.at': 'Хариулсан огноо',
+      'si.rep': 'Хариулсан файлыг татах (Excel)', 'si.repTxt': 'Хариу өгсний дараа энэ файлыг татаж, гүйцэтгэгч (Таван Үндэс) рүү мэйлээр илгээнэ. Файлд лабын асуулга бүрийн ЭТТ-ийн шийдвэр, солих туршилт, тайлбар орсон.', 'si.rm.done': 'Хариулсан асуулгууд', 'si.rm.doneD': 'Flag = Yes, ЭТТ хариулсан · {0}', 'si.rm.q': 'Бүх асуулга', 'si.rm.qD': 'хариу хүлээж буйг хоосон баганатай · {0}', 'si.rm.all': 'Бүх бүртгэл', 'si.rm.allD': 'Sample Records-ийн бүх мөр + хариу · {0}', 'si.xTitle': 'Туршилтанд оруулахаас өмнөх дээж бүртгэл — ЭТТ-ийн хариу', 'si.xSub': 'Захиалагч: ЭТТ · Гүйцэтгэгч: Таван Үндэс · Гаргасан {0} · {1} мөр', 'si.xSum': 'Хураангуй', 'si.xWait': 'Хариу хүлээж буй', 'si.xTotal': 'Нийт', 'si.xN': 'Тоо', 'si.f.dec': 'ЭТТ шийдвэр', 'si.f.tests': 'Солих туршилт', 'si.f.cm': 'ЭТТ тайлбар', 'si.f.by': 'Хариулсан', 'si.f.at': 'Хариулсан огноо',
       'dq.siWait': 'ЭТТ-ийн хариу хүлээж буй асуулга', 'dq.siWait.w': 'Лабын асуулга (Flag = Yes) 3-аас олон хоног хариугүй байна.',
       'dq.woDiff': 'Хуудас ба бүртгэлийн зөрүү', 'dq.woDiff.w': 'Захиалгын хуудасны «хийгдсэн» тэмдгийн тоо өдөр тутмын бүртгэлийн нийлбэрээс зөрж байна.', 'dq.woDiffV': '{0}: хуудсаар {1}, бүртгэлээр {2}',
       'f.period': 'Хугацаа', 'f.month': 'Сараар', 'f.older': 'Өмнөх сарууд…', 'f.mTip': '{0}: {1} шинжилгээ', 'f.from': 'Эхлэх', 'f.to': 'Дуусах', 'f.hole': 'Цооног', 'f.periodNote': 'Хугацаа нь өдөр тутмын хийсэн тоонд нөлөөлнө. Ажлын захиалгын гүйцэтгэл үргэлж нийт дүнгээр.',
@@ -171,7 +171,7 @@
       'ps.done': 'Done: {0} new, {1} updated, {2} failed. {3} photos on the site.', 'ps.none': 'No new photos — all {0} photos in the folder are on the site.', 'ps.stopped': 'Stopped: {0}/{1} uploaded. Press again to continue with the rest.',
       'ps.missing': '{0} photos are on the site but not in the folder (not deleted).', 'ps.e.browser': 'This works in desktop Chrome or Edge.', 'ps.e.perm': 'Permission to read the folder was not granted.',
       'ps.e.none': 'No «Sample Inspection» folder found in the chosen folder. Pick «2. Sample Photos».', 'ps.e.fail': 'Error: {0}', 'ps.e.n': '{0} photos failed (they will be retried next time):', 'ps.leave': 'Uploading photos — closing the page stops it.',
-      'si.f.dec': 'ETT decision', 'si.f.tests': 'Replacement tests', 'si.f.cm': 'ETT comment', 'si.f.by': 'Answered by', 'si.f.at': 'Answered at',
+      'si.rep': 'Download the reply file (Excel)', 'si.repTxt': 'After replying, download this file and email it to the contractor (Tavan Undes). It holds the ETT decision, replacement tests and comment for each lab question.', 'si.rm.done': 'Answered questions', 'si.rm.doneD': 'Flag = Yes, answered by ETT · {0}', 'si.rm.q': 'All questions', 'si.rm.qD': 'awaiting ones with blank reply columns · {0}', 'si.rm.all': 'Whole register', 'si.rm.allD': 'every Sample Records row + replies · {0}', 'si.xTitle': 'Sample register before testing — ETT replies', 'si.xSub': 'Client: ETT · Contractor: Tavan Undes · Issued {0} · {1} rows', 'si.xSum': 'Summary', 'si.xWait': 'Awaiting reply', 'si.xTotal': 'Total', 'si.xN': 'Count', 'si.f.dec': 'ETT decision', 'si.f.tests': 'Replacement tests', 'si.f.cm': 'ETT comment', 'si.f.by': 'Answered by', 'si.f.at': 'Answered at',
       'dq.siWait': 'Lab questions awaiting ETT reply', 'dq.siWait.w': 'A lab question (Flag = Yes) has had no reply for more than 3 days.',
       'dq.woDiff': 'Sheet vs daily entries', 'dq.woDiff.w': 'The number of done marks on the work order differs from the daily entry total.', 'dq.woDiffV': '{0}: sheet {1}, entries {2}',
       'f.period': 'Period', 'f.month': 'By month', 'f.older': 'Earlier months…', 'f.mTip': '{0}: {1} tests', 'f.from': 'From', 'f.to': 'To', 'f.hole': 'Hole', 'f.periodNote': 'The period affects daily counts. Work order progress is always the overall total.',
@@ -1726,6 +1726,55 @@
     } catch (e) { alert(t('exp.err', e && e.message ? e.message : e)); } finally { btn.disabled = false; }
   }
 
+  // Гүйцэтгэгч рүү илгээх хариуны файл — Sample_Inspection.xlsx-ийн бүтцээр (A–K) + ЭТТ-ийн хариуны 5 багана
+  const siRepRows = (mode) => { const sc = siScope(); return mode === 'all' ? sc : mode === 'q' ? sc.filter((x) => x.flag) : sc.filter((x) => x.flag && !siWaiting(x)); };
+  function siRepMenu(open) {
+    const m = $('siRepMenu'); if (!m) return;
+    if (open === false || !m.hidden) { m.hidden = true; return; }
+    m.innerHTML = '';
+    [['done', 'si.rm.done', 'si.rm.doneD'], ['q', 'si.rm.q', 'si.rm.qD'], ['all', 'si.rm.all', 'si.rm.allD']].forEach(([k, a, d]) => {
+      const n = siRepRows(k).length, b = el('button', { type: 'button', disabled: n ? null : true }, m); el('b', null, b, t(a)); el('small', null, b, t(d, fmtI(n)));
+      b.addEventListener('click', () => { m.hidden = true; siReplyExport(k); });
+    });
+    m.hidden = false;
+    setTimeout(() => { const off = (e) => { if (!m.contains(e.target) && e.target !== $('siRep')) { m.hidden = true; document.removeEventListener('click', off, true); } }; document.addEventListener('click', off, true); }, 0);
+  }
+  async function siReplyExport(mode) {
+    const rows = siRepRows(mode); if (!rows.length) return;
+    const btn = $('siRep'); btn.disabled = true;
+    try {
+      await loadLib('exceljs');
+      const wb = new window.ExcelJS.Workbook(); wb.creator = 'RegaPro'; wb.created = new Date();
+      const ws = wb.addWorksheet('Sample Records', { views: [{ state: 'frozen', ySplit: 3, xSplit: 3 }] });
+      const head = ['DRILLHOLE ID', 'Date', 'Sample code', 'LAB code', 'Note', 'Testing', 'Flag', 'Duplicate CM', 'Room 1 Temperature, C', 'Room 2 Temperature, C', 'Name /бүртгэсэн нэр/', t('si.f.dec'), t('si.f.tests'), t('si.f.cm'), t('si.f.by'), t('si.f.at')];
+      const W = [15.5, 13.7, 21.9, 13.7, 57.7, 10.7, 13, 19.5, 20.1, 13, 22, 22, 24, 44, 18, 17], NEW = 11;
+      ws.columns = W.map((w) => ({ width: w }));
+      const today = ubDate(Date.now());
+      ws.getCell('A1').value = t('si.xTitle'); ws.getCell('A1').font = { bold: true, size: 14 };
+      ws.getCell('A2').value = t('si.xSub', today, fmtI(rows.length)); ws.getCell('A2').font = { size: 10, color: { argb: 'FF6B7280' } };
+      const hr = ws.getRow(3); hr.values = head; hr.height = 32;
+      hr.eachCell((c, i) => { c.font = { bold: true, color: { argb: 'FF1F2937' } }; c.alignment = { wrapText: true, vertical: 'middle' }; c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: i > NEW ? 'FFC8E6C9' : 'FFDCE6F1' } }; c.border = { bottom: { style: 'thin', color: { argb: 'FF9CA3AF' } } }; });
+      const cnt = new Map();
+      rows.forEach((x) => {
+        const R = RESP.get(x.sid), L = R && R.last && R.last.dec !== 'reopen' && !siWaiting(x) ? R.last : null;
+        const k = x.flag ? (L ? L.dec : 'wait') : ''; if (k) cnt.set(k, (cnt.get(k) || 0) + 1);
+        const r = ws.addRow([x.raw || x.hole, x.date ? new Date(x.date + 'T00:00:00Z') : null, x.sid, x.lab, x.note, x.no ? 'No' : '', x.flag ? 'Yes' : '', x.dup, x.t1, x.t2, x.who,
+          L ? t('si.d.' + L.dec) : '', L ? L.tests.map((q) => t('t.' + q)).join(', ') : '', L ? L.cm : '', L ? L.by : '', L && L.at ? siWhen(L.at) : '']);
+        r.getCell(2).numFmt = 'yyyy-mm-dd'; r.getCell(5).alignment = { wrapText: true, vertical: 'top' }; r.getCell(14).alignment = { wrapText: true, vertical: 'top' };
+        for (let i = NEW + 1; i <= head.length; i++) r.getCell(i).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF1F8F1' } };
+        r.eachCell({ includeEmpty: true }, (c) => { if (!c.alignment) c.alignment = { vertical: 'top' }; });
+      });
+      ws.autoFilter = { from: { row: 3, column: 1 }, to: { row: 3, column: head.length } };
+      const su = wb.addWorksheet(t('si.xSum').slice(0, 31));
+      su.columns = [{ width: 30 }, { width: 12 }];
+      su.addRow([t('si.xTitle')]).font = { bold: true, size: 13 }; su.addRow([t('si.xSub', today, fmtI(rows.length))]).font = { size: 10, color: { argb: 'FF6B7280' } }; su.addRow([]);
+      const sh = su.addRow([t('si.f.dec'), t('si.xN')]); sh.font = { bold: true }; sh.eachCell((c) => { c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFC8E6C9' } }; });
+      let tot = 0; DEC.concat(['closed', 'wait']).forEach((k) => { const n = cnt.get(k) || 0; if (!n) return; tot += n; su.addRow([k === 'wait' ? t('si.xWait') : t('si.d.' + k), n]); });
+      su.addRow([t('si.xTotal'), tot]).font = { bold: true };
+      saveBlob(new Blob([await wb.xlsx.writeBuffer()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), 'Sample_Inspection_ETT_hariu_' + today + '.xlsx');
+    } catch (e) { alert(t('exp.err', e && e.message ? e.message : e)); } finally { btn.disabled = false; }
+  }
+
   /* ---- Дээжийн зураг (00.Sample Inspection → хавсралт) ---- */
   // Зураг нь дээжийн QR код (эсвэл лабын дугаар)-аар холбогдоно. Табыг анх нээхэд л ачаална.
   let PH = new Map(), PHN = new Map(), PHF = new Map(), PH_ST = 'idle', PH_STALE = false, PH_BUSY = false;   // PH_ST: idle · load · ok · err
@@ -2931,6 +2980,7 @@
     $('siAll').addEventListener('change', (e) => { IS.sel.clear(); if (e.target.checked) IS.vis.forEach((s) => IS.sel.add(s)); IS.arm = false; renderInsp(); });
     $('siBulkAns').addEventListener('click', () => { IS.bulk = !IS.bulk; renderInsp(); });
     $('siBulkClose').addEventListener('click', (e) => siBulkClose(e.currentTarget));
+    $('siRep').addEventListener('click', (e) => { e.stopPropagation(); siRepMenu(); });
     $('siXlsx').addEventListener('click', () => siExport('xlsx')); $('siCsv').addEventListener('click', () => siExport('csv'));
     let dq = null; $('daySearch').addEventListener('input', (e) => { clearTimeout(dq); dq = setTimeout(() => { SS.dq = e.target.value; if (TAB === 'days') renderDays(); }, 160); });
     $('refreshBtn').addEventListener('click', () => { if (API) loadData(true); });
