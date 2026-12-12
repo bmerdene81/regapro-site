@@ -1362,6 +1362,41 @@ window.V3 = (function () {
     SEC.list.forEach((it) => { if (!it.hidden && it !== SEC.cur) one(it.pts, it.c, it.n, false); });
     if (SEC.cur && !SEC.cur.hidden) one(SEC.cur.pts, SEC.cur.c, SEC.cur.n, true);
     if (SEC.drawing && SEC.pts.length) one(SEC.pts, nextSecColor(), nextSecName(), true);
+    drawCorridor();
+  }
+  // Зүсэлтийн зурвас (±SEC.buf м): газарт наалттай бүдэг зурвас + тасархай хүрээ + «±N м» шошго; зурвас доторх цооногийг цагираг хүрээгээр тодруулна
+  function corridorRing(P, F, buf) {
+    const V = F.V, n = V.length, L = [], R = [];
+    const nrm = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [-dy / l, dx / l]; };
+    for (let i = 0; i < n; i++) {
+      const n1 = nrm(V[Math.max(0, i - 1)], V[Math.max(1, i)]), n2 = nrm(V[Math.min(n - 2, i)], V[Math.min(n - 1, i + 1)]);
+      let mx = n1[0] + n2[0], my = n1[1] + n2[1]; const ml = Math.hypot(mx, my) || 1; mx /= ml; my /= ml;
+      const k = Math.min(3, 1 / Math.max(0.2, mx * n2[0] + my * n2[1])) * buf;   // огцом эргэлтэд хэт сунахаас сэргийлнэ
+      L.push(F.toLL(V[i][0] + mx * k, V[i][1] + my * k)); R.push(F.toLL(V[i][0] - mx * k, V[i][1] - my * k));
+    }
+    const ring = L.concat(R.reverse()); ring.push(ring[0]);
+    let a2 = 0; for (let i = 0; i < ring.length - 1; i++) a2 += ring[i][0] * ring[i + 1][1] - ring[i + 1][0] * ring[i][1];
+    return { ring: a2 > 0 ? ring.reverse() : ring, end: L[L.length - 1] };   // ESRI: гадна хүрээ цагийн зүүний дагуу
+  }
+  function drawCorridor() {
+    if (!MAP) return;
+    const { GraphicsLayer, Graphic, Polygon, Point } = ESRI;
+    if (!SEC.corr) { SEC.corr = new GraphicsLayer({ elevationInfo: { mode: 'on-the-ground' }, listMode: 'hide' }); SEC.corrH = new GraphicsLayer({ elevationInfo: { mode: 'relative-to-ground', offset: 0 }, listMode: 'hide' }); MAP.addMany([SEC.corr, SEC.corrH]); }
+    SEC.corr.removeAll(); SEC.corrH.removeAll();
+    const P = SEC.drawing ? (SEC.pts.length >= 2 ? SEC.pts : null) : (SEC.cur && !SEC.cur.hidden && SEC.cur.pts.length >= 2 ? SEC.cur.pts : null);
+    if (!P) return;
+    const col = SEC.drawing ? nextSecColor() : SEC.cur.c, rgb = hexArr(col), sr = { wkid: 4326 }, buf = SEC.buf;
+    const F = secFrame(P), cr = corridorRing(P, F, buf);
+    SEC.corr.add(new Graphic({ geometry: new Polygon({ rings: [cr.ring], spatialReference: sr }), symbol: { type: 'simple-fill', color: rgb.slice(0, 3).concat(0.12), outline: { color: [255, 255, 255, 0.85], width: 1.3, style: 'dash' } } }));
+    SEC.corr.add(new Graphic({ geometry: new Point({ x: cr.end[0], y: cr.end[1], spatialReference: sr }),
+      symbol: { type: 'point-3d', symbolLayers: [{ type: 'text', text: '±' + buf + ' ' + t('u.m'), size: 10.5, material: { color: [255, 255, 255] }, background: { color: [29, 38, 45, 0.8] }, font: { weight: 'bold' } }] } }));
+    const out = new Set(cutHoles().concat(clipOut()));
+    visibleHoles().forEach((h) => {
+      if (h.lon == null || out.has(h.hole) || F.project(...F.toXY(h.lon, h.lat)).d > buf) return;
+      SEC.corrH.add(new Graphic({ geometry: new Point({ x: h.lon, y: h.lat, spatialReference: sr }),
+        symbol: { type: 'point-3d', symbolLayers: [{ type: 'icon', resource: { primitive: 'circle' }, size: 19, material: { color: [0, 0, 0, 0] }, outline: { color: [255, 255, 255, 0.95], size: 1.6 } }],
+          verticalOffset: { screenLength: 9, maxWorldLength: 80, minWorldLength: 1 } } }));
+    });
   }
   function renderSecDraw() {
     const box = $('secDraw'); if (!box) return;
@@ -2410,7 +2445,7 @@ window.V3 = (function () {
   function wireSection() {
     $('btnSec').addEventListener('click', () => toggleSection());
     $('secClose').addEventListener('click', () => closeSectionPanel());
-    $('secBuf').addEventListener('change', (e) => { SEC.buf = +e.target.value; store.set('secBuf', SEC.buf); renderSection(); renderSecList(); drawSectionWall(); });
+    $('secBuf').addEventListener('change', (e) => { SEC.buf = +e.target.value; store.set('secBuf', SEC.buf); renderSection(); renderSecList(); drawSectionWall(); drawCorridor(); });
     $('secVe').addEventListener('change', (e) => { SEC.ve = e.target.value; store.set('secVe', SEC.ve); renderSection(); });
     loadSecs(); renderSecList(); renderSecTabs();
     renderRepMenu();
