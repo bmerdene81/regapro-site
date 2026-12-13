@@ -93,7 +93,7 @@
 
   function renderTables() {
     $('tbField').innerHTML = FIELD.map(([f, who, tl]) => '<tr><td><b>' + esc(f) + '</b></td><td>' + esc(who) + '</td><td>' + tl.map(([p, n]) => link(p, n)).join(', ') + '</td></tr>').join('');
-    $('tbNb').innerHTML = NB.map(([n, src, dst, when, tl]) => '<tr><td><b>' + esc(n) + '</b></td><td>' + esc(src) + '</td><td><code>' + esc(dst) + '</code></td><td>' + (/^</.test(when) ? when : esc(when)) + '</td><td>' + (tl.length ? tl.map(([p, nm]) => link(p, nm)).join(', ') : '<span class="muted">— (хяналтад)</span>') + '</td></tr>').join('');
+    if ($('tbNb')) $('tbNb').innerHTML = NB.map(([n, src, dst, when, tl]) => '<tr><td><b>' + esc(n) + '</b></td><td>' + esc(src) + '</td><td><code>' + esc(dst) + '</code></td><td>' + (/^</.test(when) ? when : esc(when)) + '</td><td>' + (tl.length ? tl.map(([p, nm]) => link(p, nm)).join(', ') : '<span class="muted">— (хяналтад)</span>') + '</td></tr>').join('');
     $('tbTools').innerHTML = TOOLS.map(([p, n, src, k]) => '<tr><td>' + link(p, n) + '</td><td>' + esc(src) + '</td><td>' + pill(k) + (TOOL_EXTRA[p] || '') + '</td></tr>').join('');
   }
 
@@ -130,7 +130,7 @@
   }
 
   /* ---------- шинэлэг байдал ---------- */
-  let API = null;
+  let API = null, TXT = null;
   const ago = (ms) => {
     const m = Math.round((Date.now() - ms) / 60000);
     if (m < 60) return m + ' минутын өмнө'; const h = Math.round(m / 60); if (h < 48) return h + ' цагийн өмнө'; return Math.round(h / 24) + ' хоногийн өмнө';
@@ -155,29 +155,127 @@
     }).join('');
   }
 
+  /* ---------- notebook-ууд: хуваарьт даалгавар, сүүлийн ажиллагаа (шууд) ---------- */
+  const P = CONFIG.portalUrl + '/sharing/rest';
+  const TBL_TOOL = { Lab_Summary: ['lab-progress/#sum', 'Лаборатори → Нэгдсэн хүснэгт'], Work_order: ['work-orders/', 'Захиалгын хуудас'], Sample_inspection: ['lab-progress/#insp', 'Лаборатори → Дээжийн бүртгэл'],
+    daily_report: ['lab-progress/#days', 'Лаборатори → Өдөр тутмын бүртгэл'], Lab_Speed: ['lab-progress/', 'Лаборатори → Чанарын хяналт'], Lab_QA: ['lab-progress/', 'Лаборатори → Чанарын хяналт'],
+    survey123_de52e203fb8f4910a02c81194d7b2607: ['dailyreport/', 'Өдөр тутмын тайлан'], service_ae1a21da9dcf4bbeab35bafbed2dcc55: ['monitoring/', 'Мониторинг'] };
+  const ERRS = [[/90003|fewer credits/i, 'ArcGIS-ийн кредит хүрэлцэхгүй — notebook эхлээгүй'], [/timeout|timed out/i, 'Хугацаа хэтэрсэн'], [/401|403|token|Invalid credentials|not authorized/i, 'Эрх / нэвтрэлтийн алдаа'], [/404|not found/i, 'Файл эсвэл давхарга олдсонгүй (холбоос өөрчлөгдсөн байж магадгүй)']];
+  const errText = (r) => { const m = String(r || ''); for (const [re, t] of ERRS) if (re.test(m)) return t; const mm = /"message"\s*:\s*"([^"]{0,160})/.exec(m); return mm ? mm[1].replace(/https?:\/\/\S+/g, '…') : 'Алдаа'; };
+  const pad = (n) => String(n).padStart(2, '0');
+  function cronText(c) {   // UTC → Улаанбаатар (+8)
+    if (!c) return '—';
+    const DOW = { 1: 'Ня', 2: 'Да', 3: 'Мя', 4: 'Лх', 5: 'Пү', 6: 'Ба', 7: 'Бя' };
+    const min = /^\d+$/.test(c.minute) ? +c.minute : 0;
+    if (/^\*\/?1?$|^\*$/.test(String(c.hour)) || /^\*\/1$/.test(String(c.hour)) || String(c.hour) === '*/1') return 'Цаг тутам (:' + pad(min) + ')';
+    if (!/^\d+$/.test(String(c.hour))) return 'Хуваарь: ' + c.hour;
+    let h = +c.hour + 8, shift = 0; if (h >= 24) { h -= 24; shift = 1; }
+    const tm = pad(h) + ':' + pad(min);
+    const dw = String(c.dayOfWeek || '?');
+    if (dw === '?' || dw === '*' || dw.split(',').length === 7) return 'Өдөр бүр ' + tm;
+    const days = dw.split(',').map((d) => DOW[((+d - 1 + shift) % 7) + 1] || d).join(', ');
+    return 'Долоо хоногт (' + days + ') ' + tm;
+  }
+  const stPill = (t) => t.taskState === 'paused' ? '<span class="pill st-pause">түр зогссон</span>' : t.taskState === 'failed' ? '<span class="pill st-fail">алдаагаар зогссон</span>' : '<span class="pill st-act">идэвхтэй</span>';
+  const fmtT = (ms) => ms ? new Date(ms + 8 * 3600e3).toISOString().slice(5, 16).replace('T', ' ') : '—';
+  function parseNb(txt) {   // кодноос: тайлбар, xlsx нэр, давхарга (холбоос, нууц үг огт харуулахгүй)
+    let nb = null; try { nb = JSON.parse(txt); } catch (e) { return null; }
+    const cells = (nb && nb.cells) || [], src = (c) => (Array.isArray(c.source) ? c.source.join('') : String(c.source || ''));
+    const md = cells.filter((c) => c.cell_type === 'markdown').map(src).join('\n');
+    const code = cells.filter((c) => c.cell_type === 'code').map(src).join('\n');
+    const all = md + '\n' + code;
+    const desc = (md.split('\n').map((l) => l.replace(/^#+\s*/, '').trim()).filter((l) => l && !/https?:/i.test(l)).slice(0, 4).join(' · ') || (code.split('\n').filter((l) => /^#\s*\S/.test(l)).map((l) => l.replace(/^#\s*/, '')).filter((l) => !/https?:|token|password|pwd|secret/i.test(l)).slice(0, 2).join(' · '))).slice(0, 320);
+    const xlsx = [...new Set((all.match(/[\w ().,\-–]+\.xlsx/gi) || []).map((x) => x.trim().replace(/^[«"'\s]+/, '')).filter((x) => x.length < 60))].slice(0, 6);
+    const svcs = [...new Set((all.match(/services\/([A-Za-z0-9_]+)\/FeatureServer/g) || []).map((x) => x.split('/')[1]))].slice(0, 6);
+    return { desc, xlsx, svcs };
+  }
+  const shortName = (s) => s.replace(/^service_|^survey123_/, '').slice(0, 26);
+  function miniFlow(info, title, tools) {   // OneDrive → Notebook → ArcGIS → Сайт
+    const W = 1000, col = [10, 260, 510, 760], w = 230, lines = (arr, max) => (arr.length ? arr : ['—']).slice(0, max);
+    const box = (x, head, items, fill, stroke) => { const h = 34 + 18 * Math.max(1, items.length); return '<rect x="' + x + '" y="10" width="' + w + '" height="' + h + '" rx="9" fill="' + fill + '" stroke="' + stroke + '"/>' + '<text x="' + (x + 12) + '" y="30" font-size="13" font-weight="700" fill="#0c2839">' + esc(head) + '</text>' + items.map((t, i) => '<text x="' + (x + 12) + '" y="' + (50 + 18 * i) + '" font-size="12" fill="#33414c">' + esc(t.length > 32 ? t.slice(0, 31) + '…' : t) + '</text>').join(''); };
+    const a = lines(info ? info.xlsx : [], 4), b = [title.length > 30 ? title.slice(0, 29) + '…' : title], c = lines(info ? info.svcs.map(shortName) : [], 4), d = lines(tools, 4);
+    const H = 34 + 18 * Math.max(a.length, b.length, c.length, d.length) + 20;
+    const ar = (x) => '<path d="M' + (x + w) + ' 40H' + (x + 250 - 2) + '" stroke="#5b3fb5" stroke-width="1.6" fill="none" marker-end="url(#ar3)"/>';
+    return '<svg class="mflow" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(title) + ' урсгал"><defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b3fb5"/></marker></defs>'
+      + box(col[0], 'OneDrive (уншдаг)', a, '#f6f3ff', '#b49cff') + ar(col[0]) + box(col[1], 'Notebook', b, '#fff', '#5b3fb5') + ar(col[1]) + box(col[2], 'ArcGIS (бичдэг)', c, '#eaf2fc', '#1b64be') + ar(col[2]) + box(col[3], 'Сайтад', d, '#eef8ef', '#2E8B33') + '</svg>';
+  }
+  async function loadNb() {
+    const list = $('nbList'), sum = $('nbSum');
+    list.innerHTML = '<p class="muted">Хуваарьт даалгаврууд, сүүлийн ажиллагааг шалгаж байна…</p>';
+    let me, portal, tasks;
+    try {
+      [me, portal] = await Promise.all([API(P + '/community/self'), API(P + '/portals/self')]);
+      tasks = ((await API(P + '/community/users/' + encodeURIComponent(me.username) + '/tasks', { num: 100 })).tasks || []).filter((t) => t.type === 'ExecuteNotebook');
+    } catch (e) { list.innerHTML = '<p class="muted">Хуваарийн мэдээллийг уншиж чадсангүй.</p>'; return; }
+    const rows = await Promise.all(tasks.map(async (t) => {
+      const [runs, item, txt] = await Promise.all([
+        API(P + '/community/users/' + encodeURIComponent(me.username) + '/tasks/' + t.id + '/runs', { num: 14 }).then((r) => r.runs || []).catch(() => []),
+        API(P + '/content/items/' + t.itemId).catch(() => ({})),
+        TXT(P + '/content/items/' + t.itemId + '/data').catch(() => '')]);
+      const info = parseNb(typeof txt === 'string' ? txt : JSON.stringify(txt));
+      runs.sort((a, b) => b.created - a.created);
+      return { t, runs, item, info, last: runs[0], ok: runs.find((r) => r.status === 'succeeded') };
+    }));
+    const order = { failed: 0, active: 1, paused: 2 };
+    rows.sort((a, b) => (order[a.t.taskState] ?? 1) - (order[b.t.taskState] ?? 1) || (a.t.title).localeCompare(b.t.title));
+    const cred = portal.availableCredits, act = rows.filter((r) => r.t.taskState !== 'paused'), lastFail = act.filter((r) => r.last && r.last.status !== 'succeeded');
+    const credFail = rows.some((r) => r.last && /90003|fewer credits/i.test(r.last.result || ''));
+    sum.innerHTML = '<div class="kp' + (cred < 50 ? ' bad' : cred < 200 ? ' warn' : '') + '"><small>ArcGIS кредит</small><b>' + (cred == null ? '—' : Math.floor(cred * 10) / 10) + '</b><span>байгууллагад үлдсэн</span></div>'
+      + '<div class="kp"><small>Хуваарьт notebook</small><b>' + rows.length + '</b><span>' + act.length + ' идэвхтэй, ' + (rows.length - act.length) + ' түр зогссон</span></div>'
+      + '<div class="kp' + (lastFail.length ? ' bad' : '') + '"><small>Сүүлд алдаатай</small><b>' + lastFail.length + '</b><span>идэвхтэйгээс</span></div>'
+      + '<div class="kp"><small>Сүүлд амжилттай</small><b style="font-size:18px">' + fmtT(Math.max(0, ...rows.map((r) => (r.ok && r.ok.created) || 0)) || null) + '</b><span>аль нэг notebook</span></div>';
+    const alert = credFail ? '<div class="alert"><b>Кредит дууссан тул notebook-ууд ажиллахгүй байна.</b> ArcGIS байгууллагад ' + (Math.floor(cred * 10) / 10) + ' кредит үлдсэн; notebook эхлэхэд шаардагдах доод хэмжээнээс бага. Кредит нэмж авах (ArcGIS Online → Organization → Licenses / Credits) эсвэл цаг тутмын даалгавруудыг цөөлөх хүртэл лабын шинэ өгөгдөл сайтад орохгүй.</div>' : '';
+    list.innerHTML = alert + rows.map((r, i) => {
+      const t = r.t, last = r.last, okL = last && last.status === 'succeeded';
+      const tblTools = r.info ? r.info.svcs.map((s) => TBL_TOOL[s]).filter(Boolean) : [];
+      const toolLinks = [...new Map(tblTools.map((x) => [x[1], x])).values()];
+      const hist = r.runs.slice(0, 14).reverse().map((x) => '<i class="' + (x.status === 'succeeded' ? 'ok' : 'fail') + '" title="' + esc(fmtT(x.created) + ' · ' + (x.status === 'succeeded' ? 'амжилттай' : errText(x.result))) + '"></i>').join('');
+      return '<details class="nbc"' + (i < 3 && t.taskState !== 'paused' ? ' open' : '') + '><summary>'
+        + '<div class="nm"><b>' + esc(t.title) + '</b><span>' + esc(r.item.title || '') + '</span></div>'
+        + '<div class="cell"><small>Хуваарь</small>' + esc(cronText(t.cronSchedule)) + '</div>'
+        + '<div class="cell"><small>Төлөв</small>' + stPill(t) + '<div class="hist">' + hist + '</div></div>'
+        + '<div class="cell"><small>Сүүлд ажилласан</small>' + (last ? '<span class="pill ' + (okL ? 'st-ok' : 'st-fail') + '">' + (okL ? 'амжилттай' : 'алдаа') + '</span> ' + esc(fmtT(last.created)) : '—') + (r.ok && !okL ? '<div class="muted" style="font-size:12px">сүүлд амжилттай: ' + esc(fmtT(r.ok.created)) + '</div>' : '') + '</div>'
+        + '</summary><div class="nbbody">'
+        + miniFlow(r.info, r.item.title || t.title, toolLinks.map((x) => x[1]))
+        + (r.info && r.info.desc ? '<p><b>Тайлбар (notebook-оос):</b> ' + esc(r.info.desc) + '</p>' : '')
+        + (toolLinks.length ? '<p><b>Сайтад:</b> ' + toolLinks.map((x) => link(x[0], x[1])).join(', ') + '</p>' : '')
+        + (last && !okL ? '<div class="err">Сүүлийн алдаа: ' + esc(errText(last.result)) + '</div>' : '')
+        + '<p class="muted" style="margin-top:6px">Дөрвөлжин бүр = нэг ажиллагаа (ногоон — амжилттай, улаан — алдаа), сүүлийн 14 нь. Даалгаврыг ArcGIS Online → Content → тухайн notebook → Tasks-аас удирдана.</p>'
+        + '</div></details>';
+    }).join('');
+  }
+
   /* ---------- суурь ---------- */
   function showError(s) { const b = $('errbox'); b.textContent = s; b.style.display = 'block'; $('loading').style.display = 'none'; }
+  function denied() {   // зөвхөн ArcGIS-ийн Administrator эрхтэй хүнд
+    $('loading').style.display = 'none'; $('signin').style.display = 'none';
+    const b = $('errbox'); b.textContent = 'Энэ хуудас зөвхөн админд зориулагдсан.'; b.style.display = 'block';
+  }
   function start() {
     $('loading').style.display = 'none'; $('signin').style.display = 'none'; $('df').hidden = false;
-    renderTables(); wireDiagram(); checkFresh();
+    renderTables(); wireDiagram(); checkFresh(); loadNb();
     $('freshBtn').addEventListener('click', checkFresh);
+    $('nbBtn').addEventListener('click', loadNb);
     if (location.hash && $(location.hash.slice(1))) $(location.hash.slice(1)).scrollIntoView();
   }
   function boot() {
-    if (window.DATAFLOW_FIXTURE) { API = window.DATAFLOW_FIXTURE; start(); return; }   // зөвхөн локал туршилтад
+    if (window.DATAFLOW_FIXTURE) { API = window.DATAFLOW_FIXTURE; TXT = window.DATAFLOW_TXT || (async () => ''); start(); return; }   // зөвхөн локал туршилтад
     if (typeof window.require !== 'function') { showError('Шаардлагатай сан ачаалагдсангүй. Холболтоо шалгаад дахин ачаална уу.'); return; }
     window.require(['esri/identity/OAuthInfo', 'esri/identity/IdentityManager', 'esri/request', 'esri/portal/Portal'], (OAuthInfo, esriId, esriRequest, Portal) => {
       const sharing = CONFIG.portalUrl + '/sharing';
       esriId.registerOAuthInfos([new OAuthInfo({ appId: CONFIG.appId, portalUrl: CONFIG.portalUrl, popup: false, flowType: 'auto', redirectUri: location.origin + location.pathname })]);
-      API = (url) => esriRequest(url, { query: { f: 'json' }, responseType: 'json' }).then((r) => r.data);
+      API = (url, q) => esriRequest(url, { query: Object.assign({ f: 'json' }, q || {}), responseType: 'json' }).then((r) => r.data);
+      TXT = (url) => esriRequest(url, { query: { f: 'json' }, responseType: 'text' }).then((r) => r.data);
       let started = false;
       const go = () => {
         if (started) return; started = true;
         new Portal({ url: CONFIG.portalUrl, authMode: 'immediate' }).load().then((p) => {
           const u = (p.user && (p.user.fullName || p.user.username)) || '', ub = $('userBtn');
           if (u) { ub.hidden = false; ub.textContent = u + ' · Гарах'; ub.onclick = () => { esriId.destroyCredentials(); location.reload(); }; }
-          start();
-        }).catch(() => start());
+          const admin = !!(p.user && p.user.role === 'org_admin');
+          try { sessionStorage.setItem('ett_admin', admin ? '1' : '0'); } catch (e) { /* хаалттай */ }
+          if (admin) start(); else denied();
+        }).catch(() => denied());
       };
       esriId.checkSignInStatus(sharing).then(go).catch(() => {
         if (started) return; $('loading').style.display = 'none'; $('signin').style.display = 'flex';

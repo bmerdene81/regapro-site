@@ -83,6 +83,34 @@ code{background:#f1f4f7;border-radius:4px;padding:1px 5px;font-size:12px}
 .day li span{font-size:13px;line-height:1.5;color:#2c3a45}
 @media (max-width:560px){.day li{grid-template-columns:1fr}}
 .note{border-left:4px solid #1b64be;background:#eef4fb;border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.55;color:#1f3a52;margin-top:10px}
+
+/* notebook */
+.nbsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+@media (max-width:800px){.nbsum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kp{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.kp small{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-2)}
+.kp b{display:block;font:700 26px/1.2 var(--font-head);color:var(--navy-800);margin-top:4px}
+.kp span{font-size:12px;color:var(--ink-2)}
+.kp.bad{border-color:#f3c2bd;background:#fdf3f2}.kp.bad b{color:#b3261e}
+.kp.warn{border-color:#f2d58a;background:#fffaf0}
+.alert{border:1px solid #f3c2bd;background:#fdecea;color:#7a1712;border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.55;margin:10px 0}
+.alert b{color:#8c1d18}
+.nblist{display:flex;flex-direction:column;gap:10px}
+.nbc{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.nbc>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.6fr) 150px 190px 210px;gap:10px;align-items:center;padding:12px 14px}
+.nbc>summary::-webkit-details-marker{display:none}
+.nbc>summary:hover{background:#f7f9fb}
+@media (max-width:900px){.nbc>summary{grid-template-columns:1fr 1fr}}
+.nbc .nm b{display:block;font-size:14px;color:var(--navy-800)}
+.nbc .nm span{font-size:12px;color:var(--ink-2)}
+.nbc .cell small{display:block;font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.03em}
+.nbc .cell{font-size:13px}
+.st-ok{background:#e7f4ea;color:#1e5e2c}.st-fail{background:#fdecea;color:#8c1d18}.st-pause{background:#eef1f4;color:#5b6670}.st-act{background:#e6f0fb;color:#1b4f8a}
+.hist{display:flex;gap:3px;margin-top:4px}.hist i{width:10px;height:14px;border-radius:2px;background:#d6dde3}.hist i.ok{background:#2E8B33}.hist i.fail{background:#c62828}
+.nbbody{border-top:1px solid #eef1f4;padding:12px 14px 16px;background:#fbfcfd}
+.nbbody p{font-size:13px}
+.mflow{width:100%;height:auto;display:block;margin:6px 0 4px}
+.err{font-size:12.5px;color:#8c1d18;background:#fdecea;border-radius:8px;padding:8px 10px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -245,9 +273,30 @@ code{background:#f1f4f7;border-radius:4px;padding:1px 5px;font-size:12px}
   </section>
 
   <section class="card" id="s-nb">
-    <h2>3. Notebook-ууд</h2>
-    <p>Сайтад өгөгдөл өгдөг гол notebook-ууд. Хуваарийг ArcGIS Online → Notebook → Tasks хэсгээс харж, асааж унтраана. Хуваарьт notebook ArcGIS-ийн кредит зарцуулдаг.</p>
-    <div class="tblwrap"><table class="dt"><thead><tr><th>Notebook</th><th>Юуг уншдаг (OneDrive)</th><th>Хаашаа бичдэг (ArcGIS)</th><th>Хэзээ</th><th>Сайтын хэрэгсэл</th></tr></thead><tbody id="tbNb"></tbody></table></div>
+    <div class="fresh-hd"><h2>3. Notebook-ууд — хуваарьт автоматжуулалт</h2><span class="fill"></span><button class="btn" id="nbBtn" type="button">↻ Дахин шалгах</button></div>
+    <p>Notebook бол ArcGIS Online дотор хадгалагдсан Python скрипт. «Хуваарьт даалгавар» (task) түүнийг заасан цагт өөрөө ажиллуулна — таны компьютер асаалттай байх шаардлагагүй. Нэг удаа ажиллах бүрт ArcGIS-ийн <b>кредит</b> зарцуулдаг; кредит дуусвал бүх notebook зогсоно.</p>
+    <div class="svgwrap" style="overflow-x:auto;margin:6px 0 4px">
+      <svg viewBox="0 0 1100 250" role="img" aria-label="Хуваарьт notebook хэрхэн ажилладаг" style="width:100%;min-width:760px;height:auto;display:block">
+        <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b3fb5"/></marker></defs>
+        <g fill="none" stroke="#5b3fb5" stroke-width="1.8">
+          <path d="M170 70H208" marker-end="url(#ar2)"/><path d="M380 70H418" marker-end="url(#ar2)"/><path d="M590 70H628" marker-end="url(#ar2)"/><path d="M800 70H838" marker-end="url(#ar2)"/>
+          <path d="M920 105V150H700V178" marker-end="url(#ar2)"/><path d="M590 200H552" marker-end="url(#ar2)"/><path d="M380 200H342" marker-end="url(#ar2)"/>
+        </g>
+        <g font-family="Inter,Segoe UI,Arial" fill="#0c2839">
+          <rect x="20" y="35" width="150" height="70" rx="10" fill="#fff" stroke="#9aa7b2"/><text x="36" y="62" font-size="14" font-weight="700">1. Хуваарь</text><text x="36" y="82" font-size="12" fill="#33414c">цаг тутам / өдөр бүр /</text><text x="36" y="97" font-size="12" fill="#33414c">долоо хоногт</text>
+          <rect x="210" y="35" width="170" height="70" rx="10" fill="#fff8e8" stroke="#e0a100"/><text x="226" y="62" font-size="14" font-weight="700">2. Кредит шалгах</text><text x="226" y="82" font-size="12" fill="#33414c">хүрэлцэхгүй бол</text><text x="226" y="97" font-size="12" fill="#8c1d18">ажиллахгүй (90003)</text>
+          <rect x="420" y="35" width="170" height="70" rx="10" fill="#f6f3ff" stroke="#b49cff"/><text x="436" y="62" font-size="14" font-weight="700">3. Татах</text><text x="436" y="82" font-size="12" fill="#33414c">OneDrive-ийн Excel</text><text x="436" y="97" font-size="12" fill="#33414c">хуваалцах холбоосоор</text>
+          <rect x="630" y="35" width="170" height="70" rx="10" fill="#fff" stroke="#5b3fb5"/><text x="646" y="62" font-size="14" font-weight="700">4. Шалгах</text><text x="646" y="82" font-size="12" fill="#33414c">багана, давхардал, гүн</text><text x="646" y="97" font-size="12" fill="#8c1d18">алдаатай бол зогсоно</text>
+          <rect x="840" y="35" width="240" height="70" rx="10" fill="#fff" stroke="#5b3fb5"/><text x="856" y="62" font-size="14" font-weight="700">5. Харьцуулах</text><text x="856" y="82" font-size="12" fill="#33414c">мөр бүрийн «хурууны хээ» (hash)</text><text x="856" y="97" font-size="12" fill="#33414c">→ зөвхөн шинэ, өөрчлөгдсөн мөр</text>
+          <rect x="590" y="165" width="220" height="70" rx="10" fill="#eaf2fc" stroke="#1b64be"/><text x="606" y="192" font-size="14" font-weight="700">6. ArcGIS-д бичих</text><text x="606" y="212" font-size="12" fill="#33414c">нэмэх / шинэчлэх, нөөц үлдээх</text>
+          <rect x="380" y="165" width="170" height="70" rx="10" fill="#eef8ef" stroke="#2E8B33"/><text x="396" y="192" font-size="14" font-weight="700">7. Сайт</text><text x="396" y="212" font-size="12" fill="#33414c">дараагийн нээлтэд</text>
+          <rect x="170" y="165" width="170" height="70" rx="10" fill="#fff" stroke="#9aa7b2"/><text x="186" y="192" font-size="14" font-weight="700">8. Үр дүн</text><text x="186" y="212" font-size="12" fill="#33414c">амжилттай / алдаа —</text><text x="186" y="227" font-size="12" fill="#33414c">доорх түүхэнд</text>
+        </g>
+      </svg>
+    </div>
+    <div id="nbSum" class="nbsum"></div>
+    <div id="nbList" class="nblist"><p class="muted">Хуваарьт даалгаврууд, сүүлийн ажиллагааг шалгаж байна…</p></div>
+    <p class="muted" style="margin-top:8px">Эх сурвалж, бичдэг хүснэгтийг notebook бүрийн кодноос автоматаар уншиж харуулж байна (холбоос, нууц мэдээлэл харуулахгүй). Хуваарийн цагийг Улаанбаатарын цагаар (UTC+8) бичсэн.</p>
   </section>
 
   <section class="card" id="s-tools">
@@ -320,9 +369,9 @@ code{background:#f1f4f7;border-radius:4px;padding:1px 5px;font-size:12px}
   </div>
 </div>
 
-<script src="../shared/tools.js?v=20261213a"></script>
-<script src="../shared/ett.js?v=20261213a"></script>
-<script src="app.js?v=20261213a"></script>
+<script src="../shared/tools.js?v=20261213b"></script>
+<script src="../shared/ett.js?v=20261213b"></script>
+<script src="app.js?v=20261213c"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'data-flow', base: '../' }); DATAFLOW.boot();</script>
 </body>
