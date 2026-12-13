@@ -78,7 +78,9 @@
   };
   const t = (k, ...a) => String(STR[LANG] && k in STR[LANG] ? STR[LANG][k] : (k in STR.mn ? STR.mn[k] : k)).replace(/\{(\d)\}/g, (m, i) => (a[i] != null ? a[i] : ''));
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const tools = () => window.ETT_TOOLS || [];
+  /* adminOnly хэрэгсэл (жишээ нь Мэдээллийн урсгал) зөвхөн ArcGIS админд цэс, хаб дээр харагдана (2026-12-13) */
+  const isAdmin = () => { try { return sessionStorage.getItem('ett_admin') === '1'; } catch (e) { return false; } };
+  const tools = () => (window.ETT_TOOLS || []).filter((x) => !x.adminOnly || isAdmin());
   const tx = (tool) => tool[LANG] || tool.mn;
 
   /* ---------- Дүрс тэмдэг (stroke SVG) ---------- */
@@ -311,6 +313,7 @@
     el.addEventListener('scroll', () => closeFly(), { passive: true });
     renderNav();
     guideInit();
+    adminInit();
     /* ?tab=түлхүүр — самбарын табтай хэрэгсэлд (бусад хэрэгсэл #түлхүүр-ээ өөрөө уншдаг) */
     const qt = (() => { try { return new URLSearchParams(location.search).get('tab'); } catch (e) { return null; } })();
     if (qt) window.addEventListener('load', () => setTimeout(() => {
@@ -324,6 +327,24 @@
      Хуудас нэвтэрсний дараа ETT_guides-ээс энэ хэрэгслийн заавруудыг уншина. Одоогийн табд (эсвэл бүх хэрэгсэлд)
      заавар байвал толгойд «Ашиглах заавар» товч гарна; дарахад видео + зураган заавар цонхонд нээгдэнэ. */
   const GUIDE_TBL = 'https://services6.arcgis.com/kXYSrbCkSfymtsXt/arcgis/rest/services/ETT_guides/FeatureServer/0';
+  let ADM_DONE = false;
+  function adminInit() {   // нэвтэрсний дараа эрхийг шалгаж, adminOnly хэрэгслийг цэсэнд нэмнэ/хасна
+    if (ADM_DONE || !(window.ETT_TOOLS || []).some((x) => x.adminOnly)) return;
+    let n = 0;
+    const tick = () => {
+      if (ADM_DONE || ++n > 90) return;
+      if (typeof window.require !== 'function') { setTimeout(tick, 2000); return; }
+      window.require(['esri/identity/IdentityManager', 'esri/request'], (idm, rq) => {
+        if (!idm.credentials || !idm.credentials.length) { setTimeout(tick, 2000); return; }
+        rq('https://indi2435f4406830.maps.arcgis.com/sharing/rest/community/self', { query: { f: 'json' } }).then((r) => {
+          ADM_DONE = true; const was = isAdmin(), now = !!(r.data && r.data.role === 'org_admin');
+          try { sessionStorage.setItem('ett_admin', now ? '1' : '0'); } catch (e) { /* хаалттай */ }
+          if (was !== now) renderNav();
+        }).catch(() => {});
+      }, () => {});
+    };
+    setTimeout(tick, 1000);
+  }
   let GB = null;
   function guideInit() {
     if (!NAV || !NAV.active || NAV.active === 'guides' || GB) return;

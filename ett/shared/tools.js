@@ -11,7 +11,7 @@ window.ETT_TOOLS = [
   { id: 'guides', section: 'pulse', path: 'guides/', status: 'ready', icon: 'guide', legacy: 'User guides',
     mn: { name: 'Ашиглах заавар', short: 'Ашиглах заавар', desc: 'Хэрэгсэл бүрийг хэрхэн ашиглах видео заавар: ангиллаар каталог, агуулгын цагаар үсрэх, хайлт.', tabs: ['Каталог', 'Видео заавар'] },
     en: { name: 'User guides', short: 'Guides', desc: 'Video guides for every tool: a catalogue by category, jump by chapter, search.', tabs: ['Catalogue', 'Video guides'] } },
-  { id: 'data-flow', section: 'pulse', path: 'data-flow/', status: 'ready', icon: 'flow', legacy: 'Data flow',
+  { id: 'data-flow', section: 'pulse', path: 'data-flow/', status: 'ready', icon: 'flow', adminOnly: true, legacy: 'Data flow',
     mn: { name: 'Мэдээллийн урсгал', short: 'Урсгал', desc: 'Өгөгдөл хаанаас ирж, хаана хадгалагдаж, хэрэгсэл бүрт хэрхэн харагддаг вэ: урсгалын зураг, notebook-ууд, шинэлэг байдал.', tabs: ['Урсгалын зураг', 'Notebook', 'Шинэлэг байдал'] },
     en: { name: 'Data flow', short: 'Data flow', desc: 'Where the data comes from, where it is stored and how each tool shows it.', tabs: ['Flow map', 'Notebooks', 'Freshness'] } },
   { id: 'project', section: 'pulse', path: 'project/', status: 'ready', icon: 'proj', legacy: 'Project overview',
@@ -113,7 +113,6 @@ window.ETT_SECTIONS = [
 window.ETT_LAB_ONLY_HOLES = ['WTSBH_26229', 'WTSBH_26238', 'WTSBH_26231'];
 
 window.ETT_NEWS = [
-  { date: '2026-12-13', tool: 'data-flow', mn: 'Шинэ хуудас: «Мэдээллийн урсгал» — өгөгдөл хаанаас ирж, хаана хадгалагдаж, сайтад хэрхэн харагддаг вэ', en: 'New: «Data flow» — where the data comes from and how each tool shows it' },
   { date: '2026-12-10', tool: 'guides', mn: 'Шинэ хэсэг: «Ашиглах заавар» — хэрэгсэл бүрийн видео заавар ангиллаар, агуулгын цагаар үсэрч үзнэ', en: 'New: «User guides» — video guides for each tool by category, jump by chapter' },
   { date: '2026-12-07', tool: 'sampling-plan', mn: 'Шинэ хэрэгсэл: дээжлэлтийн төлөвлөгөө — цооногийн логоос бүс, ТҮ дээж, PLT-ийн тоог ерөнхий зааврын дагуу тооцож, лог, Excel, PDF гаргана; өмнөх төлөвлөгөөнүүдийг харьцуулна.', en: 'New tool: sampling plan — zones, lab samples and PLT tests from a hole log by the General Guideline, as a log, Excel and PDF; compare the existing plans.' },
   { date: '2026-12-09', tool: 'lab-progress', mn: 'Лаборатори: «Нэгдсэн хүснэгт» таб — Summary Sheet-ийн 10 туршилт нэг дор: литологиор статистик, гүнээр график, дээжийн нэгдсэн хүснэгт, дээжийн паспорт', en: 'Laboratory: new «Summary sheet» tab — all 10 tests from the Summary Sheet: stats by lithology, depth plots, a unified sample table and sample passports' },
