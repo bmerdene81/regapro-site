@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Мэдээллийн урсгал · RegaPro</title>
+<link rel="icon" href="../../images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/ett.css?v=20261207d">
+<link rel="stylesheet" href="../shared/tool.css?v=20261128b">
+<style>
+.df{max-width:1240px;margin:0 auto;padding:16px 20px 40px;display:flex;flex-direction:column;gap:16px}
+.df[hidden]{display:none!important}
+.df .card{padding:18px 20px}
+.df h2{font:700 18px/1.3 var(--font-head);color:var(--navy-800);margin:0 0 6px}
+.df h3{font:600 14.5px/1.3 var(--font);color:var(--navy-800);margin:14px 0 6px}
+.df p{margin:0 0 8px;line-height:1.6;color:#2c3a45;font-size:14px}
+.df .lead{font-size:15px;color:#22303b}
+.df .muted{color:var(--ink-2);font-size:13px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.toc a{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600;color:#1b4560;background:#fff;text-decoration:none}
+.toc a:hover{background:#eef4fb}
+/* 4 давхарга */
+.layers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+@media (max-width:900px){.layers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.layers{grid-template-columns:1fr}}
+.layer{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;position:relative}
+.layer .n{position:absolute;top:12px;right:12px;width:26px;height:26px;border-radius:50%;background:#0c2839;color:#fff;font:700 13px var(--font);display:flex;align-items:center;justify-content:center}
+.layer b{display:block;font-size:14.5px;color:var(--navy-800);margin:0 30px 4px 0}
+.layer small{display:block;font-size:12px;color:var(--ink-2);margin-bottom:8px}
+.layer p{font-size:13px;margin:0}
+.layer.l1{border-top:4px solid #f59e4c}.layer.l2{border-top:4px solid #b49cff}.layer.l3{border-top:4px solid #1b64be}.layer.l4{border-top:4px solid #2E8B33}
+/* диаграм */
+.dia{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+.dia .svgwrap{overflow-x:auto}.dia .svgwrap svg{min-width:760px}
+.dia svg{width:100%;height:auto;display:block}
+.dia .node{cursor:pointer}
+.dia .node rect{transition:fill .15s,stroke .15s}
+.dia .node:hover rect,.dia .node.on rect{stroke:#1b64be;stroke-width:2.5}
+.dia .edge{fill:none;stroke:#9aa7b2;stroke-width:1.6;transition:stroke .15s,opacity .15s}
+.dia .edge.hot{stroke:#1b64be;stroke-width:2.6}
+.dia.focus .edge:not(.hot){opacity:.25}
+.dia .elbl{font:500 12px var(--font);fill:#5b6670}
+.dia .elbl.hot{fill:#1b64be;font-weight:700}
+.dia .pkt{fill:#1b64be}
+.side{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fbfcfd;min-height:150px}
+.side ul{columns:2;column-gap:28px}@media (max-width:700px){.side ul{columns:1}}
+.side h3{margin:0 0 4px;font-size:16px}
+.side .tag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;margin-bottom:8px}
+.side ul{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.55;color:#2c3a45}
+.side .hint{font-size:12.5px;color:var(--ink-2)}
+/* хүснэгт */
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin-top:8px}
+.dt{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+.dt th{background:#f3f6f8;text-align:left;font-weight:600;color:#33414c;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.dt td{padding:8px 10px;border-bottom:1px solid #eef1f4;vertical-align:top;line-height:1.45}
+.dt tr:last-child td{border-bottom:0}
+.dt td a{font-weight:600}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.p-direct{background:#fff1e6;color:#9a4b0d}.p-nb{background:#efeaff;color:#5b3fb5}.p-admin{background:#e7f4ea;color:#1e5e2c}.p-static{background:#eef1f4;color:#5b6670}.p-paused{background:#fdecea;color:#8c1d18}
+code{background:#f1f4f7;border-radius:4px;padding:1px 5px;font-size:12px}
+/* алхам */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:10px;counter-reset:s}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.step{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-11px;left:14px;width:24px;height:24px;border-radius:50%;background:#5b3fb5;color:#fff;font:700 12.5px var(--font);display:flex;align-items:center;justify-content:center}
+.step b{display:block;margin:6px 0 4px;color:var(--navy-800)}
+.step p{font-size:13px;margin:0}
+/* шинэлэг байдал */
+.fresh-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fresh-hd .fill{flex:1}
+.age{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px;background:#c7d0d8}
+.dot.g{background:#2E8B33}.dot.y{background:#e0a100}.dot.o{background:#9aa7b2}
+/* өдөр тутам */
+.day{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.day li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.day li b{color:var(--navy-800);font-size:13px}
+.day li span{font-size:13px;line-height:1.5;color:#2c3a45}
+@media (max-width:560px){.day li{grid-template-columns:1fr}}
+.note{border-left:4px solid #1b64be;background:#eef4fb;border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.55;color:#1f3a52;margin-top:10px}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../" aria-label="ЭТТ хэрэгслийн төв · RegaPro"><img class="logo-w" src="../../images/logo-horizontal-white.png" alt="RegaPro" width="150" height="30"><img class="logo-d" src="../../images/logo-horizontal.png" alt="RegaPro" width="150" height="30"></a>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="ttl">
+    <h1><a class="ett-crumb" href="../">ЭТТ Геотехникийн судалгаа</a><span class="ett-crumb-sep" aria-hidden="true">›</span><span>Мэдээллийн урсгал</span></h1>
+    <div class="sub">Өгөгдөл хаанаас ирж, хаана хадгалагдаж, сайтад хэрхэн харагддаг вэ</div>
+  </div>
+  <div class="acts">
+    <button class="tbtn" id="userBtn" type="button" hidden></button>
+  </div>
+</header>
+<div id="errbox" role="alert"></div>
+<div id="loading"><span class="spin" aria-hidden="true"></span> <span>Ачаалж байна…</span></div>
+
+<main class="df" id="df" hidden>
+
+  <section class="card" id="s-intro">
+    <h2>Товч ойлголт</h2>
+    <p class="lead">regapro.com/ett өөрөө өгөгдөл хадгалдаггүй. Бүх өгөгдөл <b>ArcGIS Online</b> дээр нэг дор хадгалагдаж, сайт нь түүнийг уншиж тайлан, график, хүснэгт, зураг болгон харуулдаг «цонх» юм.</p>
+    <p>Өгөгдөл 4 давхаргаар урсдаг. Талбайн маягт хэдэн секундэд, лабын эксэл notebook ажилласны дараа (цаг тутам эсвэл өдөр бүр) сайтад харагдана.</p>
+    <div class="layers">
+      <div class="layer l1"><span class="n">1</span><b>Талбай</b><small>Survey123 маягт</small><p>Геологич, дээж авагч, ХАБ-ын ажилтан утас, таблетаар маягт бөглөнө. Бөглөсөн даруйд ArcGIS-д орно.</p></div>
+      <div class="layer l2"><span class="n">2</span><b>Лаборатори</b><small>OneDrive · TY Data</small><p>Лабынхан Excel, дээжийн зургаа OneDrive-ийн TY Data хавтсанд хадгална.</p></div>
+      <div class="layer l3"><span class="n">3</span><b>Төв агуулах</b><small>ArcGIS Online</small><p>Бүх өгөгдлийн төв. OneDrive-ийн эксэлийг notebook (Python скрипт) хуваарийн дагуу энд хуулна.</p></div>
+      <div class="layer l4"><span class="n">4</span><b>Сайт</b><small>regapro.com/ett</small><p>Нэвтэрсэн хэрэглэгчид ArcGIS-ээс өгөгдлийг шууд уншиж харуулна.</p></div>
+    </div>
+    <nav class="toc" aria-label="Агуулга">
+      <a href="#s-map">Урсгалын зураг</a><a href="#s-field">Талбайн маягт</a><a href="#s-onedrive">OneDrive → notebook</a><a href="#s-nb">Notebook-ууд</a><a href="#s-tools">Хэрэгсэл бүрийн эх сурвалж</a><a href="#s-fresh">Өгөгдөл хэзээ шинэчлэгдсэн</a><a href="#s-write">Сайтаас бичигддэг өгөгдөл</a><a href="#s-site">Сайт ба эрх</a><a href="#s-day">Өдөр тутам ба асуудал гарвал</a>
+    </nav>
+  </section>
+
+  <section class="card" id="s-map">
+    <h2>Урсгалын зураг</h2>
+    <p class="muted">Хайрцаг дээр дарахад тэр хэсэгтэй холбогдсон урсгал тодорч, доор нь тайлбар гарна.</p>
+    <div class="dia" id="dia">
+      <div class="svgwrap"><svg viewBox="0 0 1100 560" role="img" aria-label="Мэдээллийн урсгалын зураг" id="diaSvg">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa7b2"/></marker>
+          <marker id="arh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1b64be"/></marker>
+        </defs>
+        <!-- холбоосууд -->
+        <path class="edge" id="e-field-agol" data-a="field" data-b="agol" d="M270 95H588"/>
+        <path class="edge" id="e-lab-nb" data-a="lab" data-b="nb" d="M270 265H338"/>
+        <path class="edge" id="e-nb-agol" data-a="nb" data-b="agol" d="M538 265H588"/>
+        <path class="edge" id="e-photo-admin" data-a="photo" data-b="admin" d="M270 425H338"/>
+        <path class="edge" id="e-admin-agol" data-a="admin" data-b="agol" d="M538 425H588"/>
+        <path class="edge" id="e-agol-site" data-a="agol" data-b="site" d="M810 130H858"/>
+        <path class="edge" id="e-site-agol" data-a="site" data-b="agol" d="M860 250H812"/>
+        <path class="edge" id="e-site-users" data-a="site" data-b="users" d="M970 310V378"/>
+        <path class="edge" id="e-gh-site" data-a="gh" data-b="site" d="M810 510H840V190H858"/>
+        <text class="elbl" data-e="e-field-agol" x="430" y="84" text-anchor="middle">шууд, хэдэн секундэд</text>
+        <text class="elbl" data-e="e-agol-site" x="834" y="120" text-anchor="middle">унших</text>
+        <text class="elbl" data-e="e-site-agol" x="834" y="270" text-anchor="middle">бичих</text>
+        <text class="elbl" data-e="e-gh-site" x="826" y="530" text-anchor="middle">код</text>
+        <!-- зангилаанууд -->
+        <g class="node" data-node="field" tabindex="0" role="button" aria-label="Талбай · Survey123">
+          <rect x="20" y="40" width="250" height="110" rx="10" fill="#fff7f0" stroke="#f59e4c" stroke-width="1.5"/>
+          <text x="36" y="68" font-size="15" font-weight="700" fill="#0c2839">Талбай · Survey123</text>
+          <text x="36" y="92" font-size="12.5" fill="#33414c">Өдөр тутмын мэдээ, дээжлэлт</text>
+          <text x="36" y="110" font-size="12.5" fill="#33414c">Run зураг, тээвэр, температур</text>
+          <text x="36" y="128" font-size="12.5" fill="#33414c">Усны түвшин, ХАБ</text>
+        </g>
+        <g class="node" data-node="lab" tabindex="0" role="button" aria-label="Лаборатори · OneDrive Excel">
+          <rect x="20" y="210" width="250" height="110" rx="10" fill="#f6f3ff" stroke="#b49cff" stroke-width="1.5"/>
+          <text x="36" y="238" font-size="15" font-weight="700" fill="#0c2839">Лаборатори · OneDrive</text>
+          <text x="36" y="262" font-size="12.5" fill="#33414c">TY Data → 0. Data entry (01–10)</text>
+          <text x="36" y="280" font-size="12.5" fill="#33414c">Summary Sheet_all, All work order</text>
+          <text x="36" y="298" font-size="12.5" fill="#33414c">Daily_report, Sample_Inspection</text>
+        </g>
+        <g class="node" data-node="photo" tabindex="0" role="button" aria-label="Дээжийн зураг">
+          <rect x="20" y="380" width="250" height="90" rx="10" fill="#f6f3ff" stroke="#b49cff" stroke-width="1.5"/>
+          <text x="36" y="408" font-size="15" font-weight="700" fill="#0c2839">Дээжийн зураг</text>
+          <text x="36" y="432" font-size="12.5" fill="#33414c">TY Data → 2. Sample Photos</text>
+          <text x="36" y="450" font-size="12.5" fill="#33414c">цооног бүрийн хавтас</text>
+        </g>
+        <g class="node" data-node="nb" tabindex="0" role="button" aria-label="Notebook">
+          <rect x="340" y="210" width="198" height="110" rx="10" fill="#fff" stroke="#5b3fb5" stroke-width="1.5"/>
+          <text x="356" y="238" font-size="15" font-weight="700" fill="#0c2839">Notebook</text>
+          <text x="356" y="262" font-size="12.5" fill="#33414c">Python скрипт</text>
+          <text x="356" y="280" font-size="12.5" fill="#33414c">татах → шалгах → бичих</text>
+          <text x="356" y="298" font-size="12.5" fill="#33414c">цаг тутам / өдөр бүр</text>
+        </g>
+        <g class="node" data-node="admin" tabindex="0" role="button" aria-label="Админы товч">
+          <rect x="340" y="380" width="198" height="90" rx="10" fill="#fff" stroke="#2E8B33" stroke-width="1.5"/>
+          <text x="356" y="408" font-size="15" font-weight="700" fill="#0c2839">Админы товч</text>
+          <text x="356" y="432" font-size="12.5" fill="#33414c">зургийг компьютерээс</text>
+          <text x="356" y="450" font-size="12.5" fill="#33414c">өдөрт 1 удаа</text>
+        </g>
+        <g class="node" data-node="agol" tabindex="0" role="button" aria-label="ArcGIS Online">
+          <rect x="590" y="40" width="220" height="430" rx="12" fill="#eaf2fc" stroke="#1b64be" stroke-width="2"/>
+          <text x="608" y="70" font-size="16" font-weight="700" fill="#0c2839">ArcGIS Online</text>
+          <text x="608" y="96" font-size="12.5" fill="#22303b">Төв агуулах</text>
+          <text x="608" y="126" font-size="12" font-weight="600" fill="#1b4f8a">Талбайн давхаргууд</text>
+          <text x="608" y="144" font-size="12" fill="#33414c">Өдөр тутмын мэдээ</text>
+          <text x="608" y="160" font-size="12" fill="#33414c">Rock Sample Logging</text>
+          <text x="608" y="176" font-size="12" fill="#33414c">Run Photos, SAMPLE COC …</text>
+          <text x="608" y="206" font-size="12" font-weight="600" fill="#1b4f8a">Лабын хүснэгтүүд</text>
+          <text x="608" y="224" font-size="12" fill="#33414c">daily_report</text>
+          <text x="608" y="240" font-size="12" fill="#33414c">Sample_inspection</text>
+          <text x="608" y="256" font-size="12" fill="#33414c">Lab_Summary, Work_order</text>
+          <text x="608" y="272" font-size="12" fill="#33414c">Lab_Speed, Lab_QA</text>
+          <text x="608" y="302" font-size="12" font-weight="600" fill="#1b4f8a">Сайтын хүснэгтүүд</text>
+          <text x="608" y="320" font-size="12" fill="#33414c">Sample_photos</text>
+          <text x="608" y="336" font-size="12" fill="#33414c">ETT_response</text>
+          <text x="608" y="352" font-size="12" fill="#33414c">ETT_guides</text>
+          <text x="608" y="388" font-size="12" fill="#5b6670">ЭТТ группт хуваалцсан</text>
+          <text x="608" y="404" font-size="12" fill="#5b6670">Notebook-ууд энд ажиллана</text>
+        </g>
+        <g class="node" data-node="site" tabindex="0" role="button" aria-label="regapro.com/ett">
+          <rect x="860" y="40" width="220" height="270" rx="12" fill="#eef8ef" stroke="#2E8B33" stroke-width="2"/>
+          <text x="878" y="70" font-size="16" font-weight="700" fill="#0c2839">regapro.com/ett</text>
+          <text x="878" y="96" font-size="12.5" fill="#22303b">16 хэрэгсэл</text>
+          <text x="878" y="124" font-size="12" fill="#33414c">Төсөл · Өрөмдлөг</text>
+          <text x="878" y="140" font-size="12" fill="#33414c">Дээжийн бүртгэл · Тээвэр</text>
+          <text x="878" y="156" font-size="12" fill="#33414c">Захиалга · Лаборатори</text>
+          <text x="878" y="172" font-size="12" fill="#33414c">ХАБ · Зураг · 3D</text>
+          <text x="878" y="204" font-size="12" fill="#5b6670">Нэвтэрсний дараа</text>
+          <text x="878" y="220" font-size="12" fill="#5b6670">ArcGIS-ээс шууд уншина</text>
+        </g>
+        <g class="node" data-node="users" tabindex="0" role="button" aria-label="Хэрэглэгчид">
+          <rect x="860" y="380" width="220" height="90" rx="10" fill="#fff" stroke="#9aa7b2" stroke-width="1.5"/>
+          <text x="878" y="408" font-size="15" font-weight="700" fill="#0c2839">Хэрэглэгчид</text>
+          <text x="878" y="432" font-size="12.5" fill="#33414c">ЭТТ, ТҮ, RegaPro</text>
+          <text x="878" y="450" font-size="12.5" fill="#33414c">ЭТТ группийн гишүүд</text>
+        </g>
+        <g class="node" data-node="gh" tabindex="0" role="button" aria-label="GitHub">
+          <rect x="590" y="490" width="220" height="56" rx="10" fill="#fff" stroke="#9aa7b2" stroke-width="1.5"/>
+          <text x="608" y="514" font-size="14" font-weight="700" fill="#0c2839">GitHub</text>
+          <text x="608" y="534" font-size="12" fill="#33414c">сайтын код (өгөгдөлгүй)</text>
+        </g>
+      </svg></div>
+      <aside class="side" id="side" aria-live="polite">
+        <h3>Хайрцаг сонгоно уу</h3>
+        <p class="hint">Зураг дээрх аль нэг хайрцаг дээр дарахад тухайн хэсэг юу хийдэг, өгөгдөл хаанаас ирж хаашаа явдгийг энд харуулна.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="card" id="s-field">
+    <h2>1. Талбайн маягт (Survey123) → шууд</h2>
+    <p>Маягт бөглөгдмөгц ArcGIS-ийн давхаргад шууд бичигдэнэ. Сайт дараагийн «Шинэчлэх» дээр харуулна; дунд нь ямар нэг notebook, гар ажиллагаа байхгүй. Маягтын зураг (хавсралт) ArcGIS-д хадгалагдаж, сайт тэдгээрийг нэвтэрсэн хэрэглэгчдэд л үзүүлнэ.</p>
+    <div class="tblwrap"><table class="dt"><thead><tr><th>Survey123 маягт</th><th>Хэн бөглөдөг</th><th>Сайтын хэрэгсэл</th></tr></thead><tbody id="tbField"></tbody></table></div>
+  </section>
+
+  <section class="card" id="s-onedrive">
+    <h2>2. Лабын Excel (OneDrive) → notebook → ArcGIS</h2>
+    <p>ArcGIS лабын Excel-ийг шууд уншиж чаддаггүй. Тиймээс <b>notebook</b> гэдэг Python скрипт хоорондох «гүүр» болдог. Notebook ArcGIS Online дотор хуваарийн дагуу өөрөө ажиллана — таны компьютер асаалттай байх шаардлагагүй.</p>
+    <div class="steps">
+      <div class="step"><b>Татах</b><p>OneDrive-ийн хуваалцах холбоосоор (share link) Excel-ийг татна. Холбоос зөвхөн notebook дотор хадгалагддаг.</p></div>
+      <div class="step"><b>Шалгах</b><p>Багана, мөрийн тоо, давхардал, гүний алдааг шалгана. Алдаа гарвал юу ч бичихгүй зогсоно.</p></div>
+      <div class="step"><b>Харьцуулах</b><p>Мөр бүрийн «хурууны хээ»-г (hash) өмнөхтэй нь тулгаж, зөвхөн шинэ ба өөрчлөгдсөн мөрийг олно.</p></div>
+      <div class="step"><b>Бичих</b><p>Шинэ мөрийг нэмж, өөрчлөгдсөнийг шинэчилнэ. Хуучнаас нөөц хуулбар үлдээнэ.</p></div>
+    </div>
+    <div class="note">Жишээ: «Summary Sheet → Lab_Summary» notebook анх ажиллахдаа 11,791 мөр уншиж, 1 шинэ, 4,920 өөрчлөгдсөн, 6,870 өөрчлөгдөөгүй мөр олсон; алдаа 0.</div>
+    <h3>Дээжийн зураг яагаад notebook-оор биш вэ</h3>
+    <p>OneDrive-ийн мянга мянган зургийг notebook-оор татах нь удаан, найдваргүй. Тиймээс админ өдөрт нэг удаа Лаборатори → «Дээжийн зураг шинэчлэх» товчийг дарж, компьютер дээрх «2. Sample Photos» хавтаснаас зөвхөн шинэ зургийг 2048 px болгон жижигрүүлж хуулдаг. Зургийг файлын нэрээр нь таньдаг тул дахин хуулахгүй.</p>
+  </section>
+
+  <section class="card" id="s-nb">
+    <h2>3. Notebook-ууд</h2>
+    <p>Сайтад өгөгдөл өгдөг гол notebook-ууд. Хуваарийг ArcGIS Online → Notebook → Tasks хэсгээс харж, асааж унтраана. Хуваарьт notebook ArcGIS-ийн кредит зарцуулдаг.</p>
+    <div class="tblwrap"><table class="dt"><thead><tr><th>Notebook</th><th>Юуг уншдаг (OneDrive)</th><th>Хаашаа бичдэг (ArcGIS)</th><th>Хэзээ</th><th>Сайтын хэрэгсэл</th></tr></thead><tbody id="tbNb"></tbody></table></div>
+  </section>
+
+  <section class="card" id="s-tools">
+    <h2>4. Хэрэгсэл бүр хаанаас өгөгдөл авдаг</h2>
+    <p><span class="pill p-direct">шууд</span> = талбайн маягтаас, хэдэн секундэд · <span class="pill p-nb">notebook</span> = OneDrive-ийн эксэлээс хуваарийн дагуу · <span class="pill p-admin">админ</span> = сайтын товчоор · <span class="pill p-static">хөтөч</span> = хаана ч хадгалахгүй</p>
+    <div class="tblwrap"><table class="dt"><thead><tr><th>Хэрэгсэл</th><th>Өгөгдлийн эх сурвалж</th><th>Шинэчлэгдэх</th></tr></thead><tbody id="tbTools"></tbody></table></div>
+    <p class="muted" style="margin-top:8px">WTSBH_26229, WTSBH_26238, WTSBH_26231 гурвыг цооногийн жагсаалтаас хасдаг (лабд нэмэлт шинжилгээнд явсан дээж). Жагсаалт нь <code>ett/shared/tools.js</code> файлд.</p>
+  </section>
+
+  <section class="card" id="s-fresh">
+    <div class="fresh-hd"><h2>5. Өгөгдөл хэзээ шинэчлэгдсэн</h2><span class="fill"></span><button class="btn" id="freshBtn" type="button">↻ Дахин шалгах</button></div>
+    <p>Давхарга, хүснэгт бүрт хамгийн сүүлд өөрчлөлт орсон цаг. Notebook ажилласан ч эксэлд шинэ мөр байхгүй бол энэ цаг өөрчлөгдөхгүй — тиймээс «хуучин» гэдэг нь заавал алдаа биш.</p>
+    <div class="tblwrap"><table class="dt"><thead><tr><th>Давхарга / хүснэгт</th><th>Хаанаас</th><th>Сүүлд өөрчлөгдсөн</th><th>Сайтын хэрэгсэл</th></tr></thead><tbody id="tbFresh"><tr><td colspan="4" class="muted">Шалгаж байна…</td></tr></tbody></table></div>
+    <p class="muted" style="margin-top:8px"><span class="dot g"></span>сүүлийн 24 цагт · <span class="dot y"></span>1–7 хоногийн өмнө · <span class="dot o"></span>7 хоногоос дээш</p>
+  </section>
+
+  <section class="card" id="s-write">
+    <h2>6. Сайтаас буцаж бичигддэг өгөгдөл</h2>
+    <p>Ихэнх хуудас зөвхөн уншдаг. Цөөн хэдэн газраас ArcGIS руу буцааж бичдэг; эдгээр нь OneDrive-ийн эксэлийг өөрчлөхгүй.</p>
+    <div class="tblwrap"><table class="dt"><thead><tr><th>Хаанаас</th><th>Хэн</th><th>Юу бичдэг</th><th>Хаашаа</th></tr></thead><tbody>
+      <tr><td><a href="../lab-progress/#insp">Лаборатори → Дээжийн зураг шинэчлэх</a></td><td>Админ, өдөрт 1 удаа</td><td>Компьютер дээрх «2. Sample Photos» хавтасны шинэ зураг</td><td>Sample_photos</td></tr>
+      <tr><td><a href="../lab-progress/#insp">Лаборатори → Лабын асуулга</a></td><td>ЭТТ-ийн ажилтан</td><td>Асуулгад өгсөн хариу (сүүлийнх нь хүчинтэй)</td><td>ETT_response</td></tr>
+      <tr><td><a href="../dailyreport/#holes">Өдөр тутмын тайлан → Төлөвлөсөн гүн</a></td><td>Админ</td><td>Цооног бүрийн төлөвлөсөн гүн</td><td>Төлөвлөгөөний давхарга</td></tr>
+      <tr><td>Хэрэгслүүдийн «Засах» товч</td><td>Админ</td><td>Бичлэгийн алдаа засвар</td><td>Тухайн маягтын давхарга</td></tr>
+      <tr><td><a href="../guides/">Ашиглах заавар → Заавар нэмэх, Засах</a></td><td>Админ</td><td>Видео, нүүр зураг, алхмын зураг, тайлбар</td><td>ETT_guides</td></tr>
+    </tbody></table></div>
+    <div class="note">ЭТТ-ийн хариуг мэйлээр автоматаар илгээх ажил хойшлогдсон (Cloudflare + Microsoft 365-аар хийх төлөвлөгөөтэй).</div>
+  </section>
+
+  <section class="card" id="s-site">
+    <h2>7. Сайт хэрхэн ажилладаг: код, нэвтрэлт, эрх</h2>
+    <p>Сайтын <b>код</b> GitHub-д, <b>өгөгдөл</b> ArcGIS-д тус тусдаа байдаг. Тиймээс код нээлттэй байсан ч өгөгдөл хамгаалагдсан.</p>
+    <div class="tblwrap"><table class="dt"><tbody>
+      <tr><td style="width:180px"><b>Код</b></td><td>HTML/JS файлууд GitHub-ийн <code>bmerdene81/regapro-site</code> репод. GitHub Pages тэдгээрийг regapro.com дээр байршуулна. Компьютер дээрх хуулбар нь <code>D:\Regapro\regapro-site\regapro.com</code>.</td></tr>
+      <tr><td><b>Шинэчлэл</b></td><td>Файл GitHub-д орсноос ~1 минутын дараа сайт шинэчлэгдэнэ; хөтчийн кэш ~10 минут.</td></tr>
+      <tr><td><b>Нэвтрэлт</b></td><td>«Нэвтрэх» дарахад ArcGIS-ийн нэвтрэх цонх нээгдэнэ. Анх удаа «Request for Permission» дээр Allow дарна. Нэвтрэлт тухайн хөтчийн табад хадгалагдана.</td></tr>
+      <tr><td><b>Хэн харах вэ</b></td><td>ArcGIS-ийн байгууллагын гишүүд, ЭТТ группт байгаа хүмүүс. Тэд зөвхөн уншина.</td></tr>
+      <tr><td><b>Админ</b></td><td>ArcGIS-ийн Administrator эрхтэй хүн нэмэлтээр «Өгөгдлийн чанар» таб, «Засах» товч, админ картуудыг харна.</td></tr>
+      <tr><td><b>Нууцлал</b></td><td>ЭТТ-ийн Excel, зураг, бодит өгөгдөл харагдах видеог GitHub-д хэзээ ч хийхгүй — зөвхөн ArcGIS-д.</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section class="card" id="s-day">
+    <h2>8. Өдөр тутмын дараалал ба асуудал гарвал</h2>
+    <p>Өдөр бүр гараар хийх ганц ажил бол дээжийн зургийг шинэчлэх; бусад нь өөрөө явдаг.</p>
+    <ul class="day">
+      <li><b>Өдрийн турш</b><span>Талбайн ажилчид Survey123 маягт бөглөнө → сайтад шууд харагдана.</span></li>
+      <li><b>Өдрийн турш</b><span>Лабынхан OneDrive-ийн эксэлд бичилт оруулж, зургаа хавтсанд хийнэ.</span></li>
+      <li><b>Цаг тутам / өдөр бүр</b><span>Notebook-ууд эксэлийг ArcGIS руу хуулна.</span></li>
+      <li><b>Өдөрт 1 удаа</b><span>Админ Лаборатори → «Дээжийн зураг шинэчлэх» дарна.</span></li>
+      <li><b>Хэрэгцээтэй үед</b><span>ЭТТ-ийн ажилтан лабын асуулгад сайтаас хариу өгнө.</span></li>
+    </ul>
+    <h3>Асуудал гарвал</h3>
+    <div class="tblwrap"><table class="dt"><thead><tr><th>Асуудал</th><th>Шалтгаан</th><th>Юу хийх</th></tr></thead><tbody>
+      <tr><td>Лабын шинэ бичилт сайтад гарахгүй</td><td>Notebook хараахан ажиллаагүй эсвэл шалгалтад унасан</td><td>ArcGIS → Notebook → Tasks-аас сүүлд хэзээ ажилласныг харах; алдааг notebook-ийн гаралтаас унших. Дээрх «Өгөгдөл хэзээ шинэчлэгдсэн» хүснэгтийг шалгах.</td></tr>
+      <tr><td>OneDrive-ийн файлыг нэр сольсон, зөөсөн</td><td>Хуваалцах холбоос хүчингүй болсон</td><td>Шинэ холбоос үүсгэж, notebook-д солих</td></tr>
+      <tr><td>Эксэлийн баганын нэр өөрчлөгдсөн</td><td>Notebook баганыг нэрээр нь хайдаг</td><td>Нэрийг буцаах эсвэл notebook-г шинэчлэх</td></tr>
+      <tr><td>«Нэвтрэх шаардлагатай» дахин дахин гарна</td><td>Шинэ таб бүр дахин нэвтрэлт шаарддаг</td><td>Нэг табад хэрэгслүүдийн хооронд зүүн цэсээр шилжих</td></tr>
+      <tr><td>Сайтын өөрчлөлт харагдахгүй</td><td>Хөтчийн кэш</td><td>~10 минут хүлээх эсвэл Ctrl+F5</td></tr>
+    </tbody></table></div>
+  </section>
+
+</main>
+
+<div id="signin" role="dialog" aria-modal="true" aria-labelledby="signinH">
+  <div class="box">
+    <img src="../../images/logo-horizontal.png" alt="RegaPro">
+    <h2 id="signinH">Нэвтрэх шаардлагатай</h2>
+    <button class="btn primary" id="signinBtn" type="button">Нэвтрэх</button>
+  </div>
+</div>
+
+<script src="../shared/tools.js?v=20261213a"></script>
+<script src="../shared/ett.js?v=20261213a"></script>
+<script src="app.js?v=20261213a"></script>
+<script src="https://js.arcgis.com/4.32/"></script>
+<script>if (window.ETT) ETT.mountNav({ active: 'data-flow', base: '../' }); DATAFLOW.boot();</script>
+</body>
+</html>
