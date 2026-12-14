@@ -150,6 +150,7 @@ body:not(.is-admin) .adm{display:none !important}
 .mx tr.grp th{position:static;background:#fff;border-bottom:0;padding:2px 3px 0}
 .mx tr.grp th.g{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--c);padding:4px 3px 4px;border-bottom:2px solid var(--c);background:#fff}
 .mx tr.grp th.g0{background:#fff}
+.mxnote{margin:0 0 8px;font-size:12.5px;font-weight:600;color:#1b64be}
 .mx tfoot td{font-weight:700;border-top:2px solid var(--line);background:#fafbfc}
 .mx tfoot td:first-child{background:#fafbfc}
 .mxwrap{overflow:auto;max-height:max(560px,calc(100vh - 190px));border:1px solid var(--line);border-radius:10px}
@@ -592,7 +593,6 @@ body.is-sum .layout{grid-template-columns:minmax(0,1fr)}
 <nav class="tabs" role="tablist" aria-label="Хэсгүүд">
   <button role="tab" id="t-days" aria-controls="p-days" aria-selected="true" data-i18n="tab.days">Өдөр тутмын бүртгэл</button>
   <button role="tab" id="t-overview" aria-controls="p-overview" aria-selected="false" data-i18n="tab.overview">Тойм</button>
-  <button role="tab" id="t-holes" aria-controls="p-holes" aria-selected="false" data-i18n="tab.holes">Цооногоор</button>
   <button role="tab" id="t-orders" aria-controls="p-orders" aria-selected="false" data-i18n="tab.orders">Захиалгын хуудас</button>
   <button role="tab" id="t-insp" aria-controls="p-insp" aria-selected="false" data-i18n="tab.insp">Дээжийн бүртгэл (ЭТТ хариу)</button>
   <button role="tab" id="t-qa" aria-controls="p-qa" aria-selected="false" data-i18n="tab.qa">Боловсруулалтын хяналт</button>
@@ -639,6 +639,7 @@ body.is-sum .layout{grid-template-columns:minmax(0,1fr)}
     <!-- 1. Тойм -->
     <section class="panel" id="p-overview" role="tabpanel" aria-labelledby="t-overview">
       <div class="card">
+        <p class="mxnote" id="mxNote" hidden></p>
         <div class="mxwrap" id="matrix"></div>
       </div>
       <!-- 2026-12-14: доорх хэсгүүд нуугдсан («Өдөр тутмын бүртгэл»-д ижил мэдээлэл бий). Буцаах бол hidden-ийг авна. -->
@@ -895,7 +896,7 @@ body.is-sum .layout{grid-template-columns:minmax(0,1fr)}
 <script src="sumx.js?v=20261214n"></script>
 <script src="qcx.js?v=20261214n"></script>
 <script src="speedx.js?v=20261214n"></script>
-<script src="app.js?v=20261214w"></script>
+<script src="app.js?v=20261214x"></script>
 <script src="tooltip.js?v=20261214n"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'lab-progress', base: '../' }); LP.boot();</script>
