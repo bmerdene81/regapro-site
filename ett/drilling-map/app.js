@@ -19,7 +19,7 @@ window.DM = (function () {
       { id: 'area', url: SVC + 'Project_area/FeatureServer/0', color: [242, 209, 107], width: 2, style: 'solid', where: "Type IS NULL OR Type <> 'SEC LINES'" },   // «SEC LINES» шугамуудыг харуулахгүй
       { id: 'fault', url: SVC + 'Faults/FeatureServer/0', color: [255, 90, 90], width: 1.4, style: 'short-dash' },
       { id: 'lic', url: SVC + 'License/FeatureServer/0', color: [27, 108, 168], width: 2.2, style: 'solid', label: true },   // зөвхөн хүрээ, дүүргэлтгүй
-      { id: 'outcrop', url: SVC + 'Outcrop/FeatureServer/0', color: [51, 53, 58], width: 1.2, opacity: 0.8, style: 'solid', fill: 0.14, fillClosed: true, dark: { color: [236, 234, 228], opacity: 0.85, fill: 0.16 }, point: true, icon: 'band', popup: true }   // бараан саарал хүрээ, хаалттай хүрээнд цайвар дүүргэлт; сансрын/бараан суурь зурагт цайвар
+      { id: 'outcrop', url: SVC + 'Outcrop/FeatureServer/0', color: [64, 62, 62], width: 1, opacity: 0.81, style: 'solid', fill: 0, fillClosed: true, dark: { color: [236, 234, 228], opacity: 0.85 }, point: true, icon: 'band', popup: true }   // «GT PLANNED HOLES» вэб газрын зурагтай ижил нарийн бараан саарал шугам, дүүргэлтгүй (0 = харагдахгүй ч дотор нь дарж болно); зөвхөн «Бараан» суурь зурагт цайвар
     ],
     dailyUrl: SVC + 'survey123_de52e203fb8f4910a02c81194d7b2607/FeatureServer/0',
     tzOffsetH: 8
@@ -552,8 +552,8 @@ window.DM = (function () {
     MAP.map.invalidateSize();
     MAP.map.fitBounds(boundsOf(pts), { padding: [36, 36], maxZoom: 15, animate: !!animate });
   }
-  // Бараан суурь зураг (сансар, бараан) дээр «dark» тохиргоог хэрэглэнэ. fillClosed: зөвхөн хаалттай хүрээг дүүргэнэ (нээлттэй шугамыг биш)
-  const darkBm = () => ['img', 'imgl', 'dark'].indexOf(UI.basemap) >= 0;
+  // «Бараан» суурь зураг дээр «dark» тохиргоог хэрэглэнэ (сансарт бараан хэвээр). fillClosed: зөвхөн хаалттай хүрээг дүүргэнэ (нээлттэй шугамыг биш)
+  const darkBm = () => UI.basemap === 'dark';
   const ovSpec = (o) => (o.dark && darkBm() ? Object.assign({}, o, o.dark) : o);
   const ringClosed = (c) => !!c && c.length >= 4 && Math.abs(c[0][0] - c[c.length - 1][0]) < 1e-7 && Math.abs(c[0][1] - c[c.length - 1][1]) < 1e-7;
   const featClosed = (g) => !!g && (/Polygon/.test(g.type) || (g.type === 'LineString' ? ringClosed(g.coordinates) : g.type === 'MultiLineString' && g.coordinates.length > 0 && g.coordinates.every(ringClosed)));
@@ -1065,7 +1065,7 @@ window.DM = (function () {
       if (o.icon === 'band') {
         // Гарш: нумарсан зурвас (дэлгэц дээрх тэмдэгтэй ижил)
         doc.setLineCap('round');
-        [[[51, 53, 58], 2.4], [[226, 226, 227], 1.6]].forEach(([cc, w]) => { doc.setDrawColor(cc[0], cc[1], cc[2]); doc.setLineWidth(w); doc.lines([[1.5, -0.4, 3.5, 0.2, 4.5, -1.4], [0.8, -1.2, 1.7, -1.4, 2.6, -1.6]], x + 0.6, y + 0.6, [1, 1], 'S'); });
+        [[[64, 62, 62], 2.4], [[255, 255, 255], 1.6]].forEach(([cc, w]) => { doc.setDrawColor(cc[0], cc[1], cc[2]); doc.setLineWidth(w); doc.lines([[1.5, -0.4, 3.5, 0.2, 4.5, -1.4], [0.8, -1.2, 1.7, -1.4, 2.6, -1.6]], x + 0.6, y + 0.6, [1, 1], 'S'); });
         doc.setLineCap('butt');
         font('normal', 8, INK); doc.text(t('s.' + o.id), x + 10, y); y += 5;
         return;
