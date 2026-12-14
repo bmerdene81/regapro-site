@@ -309,11 +309,11 @@
   const AUTH_KEY = 'rp_auth';
   const AUTH_STR = {
     mn: { title: 'Нэвтрэх', sub: 'ЭТТ Геотехникийн судалгааны хэрэгслийн төв', user: 'Нэвтрэх нэр', userPh: 'Нэвтрэх нэрээ бичнэ үү', pass: 'Нууц үг',
-      show: 'Харах', hide: 'Нуух', remember: 'Намайг санах (2 долоо хоног)', go: 'Нэвтрэх', busy: 'Шалгаж байна…', forgot: 'Нууц үгээ мартсан уу?',
+      show: 'Харах', hide: 'Нуух', remember: 'Намайг санах', go: 'Нэвтрэх', busy: 'Шалгаж байна…', forgot: 'Нууц үгээ мартсан бол админд хандана уу',
       note: 'Нууц үг хадгалагдахгүй, зөвхөн нэвтрэхэд ашиглагдана', bad: 'Нэвтрэх нэр эсвэл нууц үг буруу байна. Дахин оролдоно уу.',
       empty: 'Нэвтрэх нэр, нууц үгээ бичнэ үү.', net: 'Холболт амжилтгүй. Интернэтээ шалгаад дахин оролдоно уу.', cancel: 'Нэвтрэлтийг цуцалсан', close: 'Хаах' },
     en: { title: 'Sign in', sub: 'ETT Geotechnical Investigation — tools hub', user: 'Username', userPh: 'Enter your username', pass: 'Password',
-      show: 'Show', hide: 'Hide', remember: 'Keep me signed in (2 weeks)', go: 'Sign in', busy: 'Checking…', forgot: 'Forgot your password?',
+      show: 'Show', hide: 'Hide', remember: 'Keep me signed in', go: 'Sign in', busy: 'Checking…', forgot: 'Forgot your password? Contact the administrator',
       note: 'Your password is not stored; it is used only to sign in', bad: 'Wrong username or password. Please try again.',
       empty: 'Enter your username and password.', net: 'Connection failed. Check the internet and try again.', cancel: 'Sign-in cancelled', close: 'Close' }
   };
@@ -340,7 +340,7 @@
       + '.rpa .rpa-rm input{width:15px;height:15px;margin:0;accent-color:#0C2839}'
       + '.rpa .rpa-go{width:100%;background:#2e8b3a;color:#fff;border:0;border-radius:9px;height:42px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer}'
       + '.rpa .rpa-go:hover{background:#277a32}.rpa .rpa-go:disabled{opacity:.7;cursor:wait}'
-      + '.rpa .rpa-fg{display:block;text-align:center;font-size:12.5px;color:#1B4560;margin-top:12px}'
+      + '.rpa .rpa-fg{text-align:center;font-size:12.5px;color:#3b4853;margin:12px 0 0}'
       + '.rpa .rpa-nt{display:flex;gap:6px;justify-content:center;align-items:center;font-size:11.5px;color:#6b7884;margin-top:10px;text-align:center}'
       + '.rpa .rpa-err{background:#fdecec;color:#8a1f1f;border:1px solid #f3c1c1;border-radius:8px;font-size:12.5px;padding:8px 10px;margin:0 0 12px}'
       + '.rpa .rpa-x{position:absolute;right:12px;top:10px;border:0;background:none;color:#6b7884;font-size:22px;line-height:1;cursor:pointer;padding:4px}'
@@ -366,7 +366,7 @@
         + '<label class="rpa-l" for="rpaP">' + esc(aT('pass')) + '</label><div class="rpa-in">' + ICO_L + '<input id="rpaP" name="password" type="password" autocomplete="current-password" placeholder="••••••••"><button type="button" class="rpa-eye">' + esc(aT('show')) + '</button></div>'
         + '<label class="rpa-rm"><input type="checkbox" id="rpaR" checked> ' + esc(aT('remember')) + '</label>'
         + '<button type="submit" class="rpa-go">' + esc(aT('go')) + '</button>'
-        + '<a class="rpa-fg" target="_blank" rel="noopener" href="' + esc(CFG.portalUrl + '/home/signin.html') + '">' + esc(aT('forgot')) + '</a>'
+        + '<p class="rpa-fg">' + esc(aT('forgot')) + '</p>'
         + '<div class="rpa-nt">' + ICO_S + '<span>' + esc(aT('note')) + '</span></div></form>';
       document.body.appendChild(ov);
       const f = ov.querySelector('form'), u = ov.querySelector('#rpaU'), p = ov.querySelector('#rpaP'), r = ov.querySelector('#rpaR');
