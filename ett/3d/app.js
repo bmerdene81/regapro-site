@@ -21,7 +21,7 @@ window.V3 = (function () {
       { id: 'area', url: SVC + 'Project_area/FeatureServer/0', color: [242, 209, 107], width: 2.5, chk: 'lyArea', where: "Type IS NULL OR Type <> 'SEC LINES'" },   // давхаргад «SEC LINES» шугамууд нэмэгдсэн — зөвхөн хүрээг харуулна
       { id: 'lic', url: SVC + 'License/FeatureServer/0', color: [255, 255, 255], width: 1.8, chk: 'lyLic' },
       { id: 'fault', url: SVC + 'Faults/FeatureServer/0', color: [255, 90, 90], width: 2, chk: 'lyFault' },
-      { id: 'outcrop', url: SVC + 'Outcrop/FeatureServer/0', color: [196, 106, 26], width: 1.6, chk: 'lyOutcrop', popup: true }
+      { id: 'outcrop', url: SVC + 'Outcrop/FeatureServer/0', color: [64, 62, 62], width: 1.6, chk: 'lyOutcrop', popup: true }
     ],
     dailyUrl: SVC + 'survey123_de52e203fb8f4910a02c81194d7b2607/FeatureServer/0',
     imagery: 'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer',
@@ -628,7 +628,7 @@ window.V3 = (function () {
       area: { c: [242, 209, 107], w: 2 },
       lic: lt ? { c: [27, 108, 168], w: 2.2 } : { c: [27, 108, 168], w: 2.2, halo: [255, 255, 255, 0.55] },
       fault: lt ? { c: [255, 90, 90], w: 1.4, dash: true } : { c: [255, 90, 90], w: 1.4, dash: true, halo: [0, 0, 0, 0.45] },
-      outcrop: lt ? { c: [51, 53, 58, 0.8], fill: 0.14, w: 1.2 } : { c: [236, 234, 228, 0.85], fill: 0.16, w: 1.2 }   // бараан саарал хүрээ (Газрын зурагтай ижил); сансрын/бараан суурь дээр цайвар
+      outcrop: SF.bm === 'dark' ? { c: [236, 234, 228, 0.85], fill: 0.01, w: 1 } : { c: [64, 62, 62, 0.81], fill: 0.01, w: 1 }   // «GT PLANNED HOLES» вэб газрын зурагтай ижил нарийн бараан шугам (сансарт ч); «Бараан» суурь дээр цайвар. 0.01 = харагдахгүй ч дарж болно
     })[id];
   }
   const dashPat = { type: 'style', style: 'dash' };
@@ -2893,8 +2893,8 @@ window.V3 = (function () {
   function drawBand(cx, x, y, sz) {
     const k = sz / 24, path = () => { cx.beginPath(); cx.moveTo(x + 5 * k, y + 21 * k); cx.bezierCurveTo(x + 4 * k, y + 14 * k, x + 9 * k, y + 12 * k, x + 11 * k, y + 8 * k); cx.bezierCurveTo(x + 12.5 * k, y + 5 * k, x + 13 * k, y + 4 * k, x + 13 * k, y + 2 * k); };
     cx.save(); cx.lineCap = 'round';
-    path(); cx.strokeStyle = '#33353a'; cx.lineWidth = 7 * k; cx.stroke();
-    path(); cx.strokeStyle = '#e2e2e3'; cx.lineWidth = 5.2 * k; cx.stroke();
+    path(); cx.strokeStyle = '#403e3e'; cx.lineWidth = 7 * k; cx.stroke();
+    path(); cx.strokeStyle = '#ffffff'; cx.lineWidth = 5.2 * k; cx.stroke();
     cx.restore();
   }
   function view3dLegend() {
