@@ -223,6 +223,30 @@ body:not(.is-admin) .adm{display:none !important}
 .dpretty .dmut{color:#8a949d}
 .dpretty .hlink{color:#1B4560;font-weight:600;text-decoration:none;border-bottom:1px dashed #9fb3c2}
 .dsum tbody tr{cursor:pointer}
+/* Цооног сонгох (зүүн самбар) */
+.hpfind{display:block;width:100%;min-height:30px;padding:4px 8px;border:1px solid #cfd8e0;border-radius:8px;font-size:12.5px;margin:0 0 6px;background:#fff;box-sizing:border-box}
+.hpmulti{display:flex;align-items:center;gap:8px;border:0;background:none;padding:2px 0;margin:0 0 6px;font-size:12px;color:var(--ink-2);cursor:pointer;min-height:0}
+.hpmulti i,.fcb{width:15px;height:15px;border:1.5px solid #8a99a6;border-radius:3px;background:#fff;position:relative;flex:none;box-sizing:border-box}
+.hpmulti[aria-checked="true"] i,.fcb.on,.fcb.mid{background:var(--navy-700);border-color:var(--navy-700)}
+.hpmulti[aria-checked="true"] i::after,.fcb.on::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.fcb.mid::after{content:"";position:absolute;left:2px;top:5px;width:8px;height:2px;background:#fff}
+.fcb{display:none;order:-1}#holeList.multi .fcb{display:block}
+.hpmulti:focus-visible{outline:2px solid var(--navy-600);outline-offset:2px;border-radius:4px}
+#holeList{max-height:300px}
+.hrow{display:flex;align-items:center;gap:7px;padding:4px 6px 4px 5px;font-size:13px;cursor:pointer;border-radius:6px;border-left:3px solid transparent}
+.hrow:hover{background:#f3f6f8}
+.hrow:focus-visible{outline:2px solid var(--navy-600);outline-offset:-2px}
+.hrow.on{background:#e6eff8;color:var(--navy-700);border-left-color:var(--navy-700);border-radius:0 6px 6px 0;font-weight:600}
+.hrow input{display:none;width:15px;height:15px;margin:0;accent-color:var(--navy-700);pointer-events:none;order:-1}
+#holeList.multi .hrow input{display:block}
+.hrow .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hrow .tag{margin-left:4px}
+.hrow .dot{width:7px;height:7px;border-radius:50%;flex:none}
+.hrow .meta{font-size:11.5px;color:var(--ink-3);font-weight:400;font-variant-numeric:tabular-nums;min-width:30px;text-align:right}
+.hrow.hall{font-weight:600;border-bottom:1px solid var(--line);border-radius:6px 6px 0 0;margin-bottom:2px}
+.hrow.hall.on{border-radius:0 6px 0 0}
+.hpnone{font-size:12px;color:var(--ink-3);padding:6px}
+.hrow.hhide{display:none}
 /* Б1 — бараан хүснэгт (Өдөр тутмын бүртгэл, Цооног бүрээр нийт) */
 .dkcard{background:#1e2226;border-color:#1e2226;color:#e7ebee;box-shadow:0 2px 10px rgba(0,0,0,.12)}
 .dkcard .hd h2{color:#f1f3f5}.dkcard .hd h2 small{color:#9aa4ad}
@@ -576,7 +600,10 @@ body.is-sum .layout{grid-template-columns:minmax(0,1fr)}
       </div>
       <p class="hint2" data-i18n="f.periodNote" style="margin-top:8px">Хугацаа нь өдөр тутмын хийсэн тоонд нөлөөлнө. Ажлын захиалгын гүйцэтгэл үргэлж нийт дүнгээр.</p>
     </div>
-    <div class="fsec"><h3 data-i18n="f.hole">Цооног</h3><div id="holeList"></div></div>
+    <div class="fsec"><h3 data-i18n="f.hole">Цооног</h3>
+      <input type="search" class="hpfind" id="hpFind" data-i18n-ph="hp.find" placeholder="Цооног хайх…" aria-label="Цооног хайх">
+      <button type="button" class="hpmulti" id="hpMulti" role="switch" aria-checked="false"><i aria-hidden="true"></i><span data-i18n="hp.multi">Олноор сонгох</span></button>
+      <div id="holeList"></div></div>
     <div class="fsec fbtns">
       <button class="btn primary" id="expBtn" type="button"><span aria-hidden="true">⤓</span> <span data-i18n="exp.btn">Тайлан татах</span></button>
     </div>
@@ -843,7 +870,7 @@ body.is-sum .layout{grid-template-columns:minmax(0,1fr)}
 <script src="sumx.js?v=20261214n"></script>
 <script src="qcx.js?v=20261214n"></script>
 <script src="speedx.js?v=20261214n"></script>
-<script src="app.js?v=20261214p"></script>
+<script src="app.js?v=20261214q"></script>
 <script src="tooltip.js?v=20261214n"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'lab-progress', base: '../' }); LP.boot();</script>
