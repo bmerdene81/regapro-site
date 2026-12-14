@@ -113,6 +113,8 @@
       'tc.tip': 'Дарж зөвхөн энэ шинжилгээг харах', 'tc.period': 'Энэ хугацаанд: {0}',
       'm.total': 'Нийт', 'm.noPlan': 'захиалгагүй', 'm.lab': 'лабын нэмэлт',
       'mxg.prep': 'Бэлтгэл', 'mxg.phys': 'Физик шинж чанар', 'mxg.str': 'Бат бөх', 'mxg.dur': 'Тэсвэртэй байдал',
+      'mx.sortBy': 'Эрэмбэ', 'mx.sort.new': 'Сүүлд туршсан', 'mx.sort.wo': 'Хуваарийн дараалал', 'mx.sort.name': 'Нэрээр', 'mx.sep': 'Хуваарьт ороогүй — лабын нэмэлт, захиалгагүй',
+      'mx.sortTip.new': 'Сүүлд шинжилгээ хийсэн цооног дээрээ', 'mx.sortTip.wo': 'Лабын хуваарийн дарааллаар (ажлын захиалгад орсон дараалал) — сүүлийн цооног дээрээ; лабын нэмэлт, захиалгагүй цооног доор тусдаа', 'mx.sortTip.name': 'Цооногийн нэрээр',
       'mx.period': '{0} – {1} · энэ хугацаанд хийсэн / захиалсан', 'mx.inPer': 'энэ хугацаанд', 'mx.all': 'нийт (бүх хугацаа)',
       'col.hole': 'Цооног', 'col.prog': 'Гүйцэтгэл', 'col.last': 'Сүүлд', 'col.date': 'Огноо', 'col.name': 'Хүн', 'col.reg': 'Бүртгэсэн', 'fg.prep': 'Бэлтгэл', 'fg.phys': 'Физик шинж чанар', 'fg.str': 'Бат бөх', 'fg.dur': 'Тэсвэртэй байдал', 'tsd.prep': 'Бэлтгэл', 'tsd.mc': 'Чийг', 'tsd.dens': 'Нягт', 'tsd.sg': 'Хувийн жин', 'tsd.bts': 'Суналт б.б.', 'tsd.ucs': 'Нэг тэнх. б.б.', 'tsd.tri': 'Гурван тэнх. б.б.', 'tsd.dsh': 'Шилжилт б.б.', 'tsd.slk': 'У. задрах тэсвэр', 'tsd.msn': 'Ч. мэдрэмтгий', 'col.note': 'Тэмдэглэл', 'col.sum': 'Нийт', 'col.test': 'Шинжилгээ',
       'col.done': 'Хийсэн', 'col.plan': 'Захиалсан', 'col.left': 'Үлдсэн', 'col.pct': '%', 'col.pace': '7 хоногийн хурд', 'col.eta': 'Дуусах ≈', 'col.value': 'Утга', 'col.period': 'Хугацаа',
@@ -192,6 +194,8 @@
       'tc.tip': 'Click to show only this test', 'tc.period': 'In the period: {0}',
       'm.total': 'Total', 'm.noPlan': 'no order', 'm.lab': 'lab extra',
       'mxg.prep': 'Preparation', 'mxg.phys': 'Physical properties', 'mxg.str': 'Strength', 'mxg.dur': 'Durability',
+      'mx.sortBy': 'Sort', 'mx.sort.new': 'Last tested', 'mx.sort.wo': 'Schedule order', 'mx.sort.name': 'Name', 'mx.sep': 'Not in the schedule — extra lab work, no work order',
+      'mx.sortTip.new': 'Most recently tested hole on top', 'mx.sortTip.wo': 'Same order as the lab schedule (the order holes were added to the work order) — latest hole on top; extra lab holes and holes without a work order are listed separately below', 'mx.sortTip.name': 'By hole name',
       'mx.period': '{0} – {1} · done in this period / ordered', 'mx.inPer': 'in this period', 'mx.all': 'total (all time)',
       'col.hole': 'Hole', 'col.prog': 'Progress', 'col.last': 'Last', 'col.date': 'Date', 'col.name': 'Person', 'col.reg': 'Logged by', 'fg.prep': 'Prep', 'fg.phys': 'Physical', 'fg.str': 'Strength', 'fg.dur': 'Durability', 'tsd.prep': 'Prep', 'tsd.mc': 'Moisture', 'tsd.dens': 'Density', 'tsd.sg': 'SG', 'tsd.bts': 'BTS', 'tsd.ucs': 'UCS', 'tsd.tri': 'Triaxial', 'tsd.dsh': 'Shear', 'tsd.slk': 'Slake', 'tsd.msn': 'M. sensitivity', 'col.note': 'Note', 'col.sum': 'Total', 'col.test': 'Test',
       'col.done': 'Done', 'col.plan': 'Ordered', 'col.left': 'Left', 'col.pct': '%', 'col.pace': 'Per week', 'col.eta': 'Finish ≈', 'col.value': 'Value', 'col.period': 'Period',
@@ -625,6 +629,10 @@
   let FROWS = [], FHOLES = [];
   const F = { preset: 'all', from: null, to: null, exHole: new Set(), test: null };
   let TAB = 'days', SELH = null, BIN = store.get('lp_bin', 'auto');
+  // «Тойм» хүснэгтийн эрэмбэ: wo = лабын хуваарийн дараалал (анхдагч; ажлын захиалгад сүүлд орсон нь эхэнд), new = сүүлд туршсан огноо шинээс, name = цооногийн төрөл/нэрээр
+  let MXSORT = ['new', 'wo', 'name'].includes(store.get('lp_mxsort', 'wo')) ? store.get('lp_mxsort', 'wo') : 'wo';
+  // Ажлын захиалгад цооног орсон дараалал (захиалгын хүснэгтийн мөрийн дарааллаар; 0 = хамгийн эхэнд захиалсан)
+  let WOSEQ = new Map();
   let DSEL = '', DDAY = null; const DHIDE = new Set();   // Өдөр тутмын бүртгэл: сонгосон цооног, тодруулсан өдөр, нуусан шинжилгээ
   const SS = { hq: '', dq: '' };
 
@@ -634,10 +642,11 @@
   const isCatchUp = (note) => /нөхөж|catch[\s-]?up/i.test(note || '');
   const ordered = (v) => v != null && String(v).trim() !== '' && String(v).trim() !== '0';
   function ingest(drRows, woRows) {
-    PLAN = new Map(); SAMPLES = new Map();
+    PLAN = new Map(); SAMPLES = new Map(); WOSEQ = new Map();
     woRows.forEach((r) => {
       const a = r.attributes || r, h = normHole(a.Hole_ID); if (!h) return;
       if (!PLAN.has(h)) { PLAN.set(h, zero()); SAMPLES.set(h, 0); }
+      if (!WOSEQ.has(h)) WOSEQ.set(h, WOSEQ.size);
       const p = PLAN.get(h); SAMPLES.set(h, SAMPLES.get(h) + 1);
       TESTS.forEach((x) => { if (ordered(a[x.wo])) p[x.k]++; });
     });
@@ -1041,19 +1050,41 @@
   }
   function renderMatrix() {
     const box = $('matrix'); box.innerHTML = '';
-    const tb = el('table', { class: 'mx' }, box), thd = el('thead', null, tb), thg = el('tr', { class: 'grp' }, thd), thr = el('tr', null, thd);
+    // Эрэмбэ: хуваарийн дараалал (анхдагч) · сүүлд туршсан · нэрээр
+    const bar = $('mxBar');
+    if (bar) {
+      bar.innerHTML = ''; el('span', { class: 'lb' }, bar, t('mx.sortBy'));
+      const sg = el('div', { class: 'seg2', role: 'group', 'aria-label': t('mx.sortBy') }, bar);
+      ['wo', 'new', 'name'].forEach((m) => {
+        const b = el('button', { type: 'button', title: t('mx.sortTip.' + m), 'aria-pressed': String(MXSORT === m) }, sg, t('mx.sort.' + m));
+        b.addEventListener('click', () => { if (MXSORT === m) return; MXSORT = m; store.set('lp_mxsort', m); renderMatrix(); });
+      });
+    }
+    // Багана: цооног (тогтмол), 10 шинжилгээ (тэнцүү өргөн), гүйцэтгэл (тогтмол)
+    const tb = el('table', { class: 'mx' }, box), cg = el('colgroup', null, tb), thd = el('thead', null, tb), thg = el('tr', { class: 'grp' }, thd), thr = el('tr', null, thd);
+    el('col', { class: 'ch' }, cg); TK.forEach(() => el('col', { class: 'ct' }, cg)); el('col', { class: 'cp' }, cg);
     // Бүлгийн гарчиг (Бэлтгэл · Физик шинж чанар · Бат бөх · Тэсвэртэй байдал)
     el('th', { class: 'g0' }, thg);
     uniq(TK.map(famOf)).forEach((f) => el('th', { colspan: String(TK.filter((k) => famOf(k) === f).length), class: 'g', style: '--c:' + FAM_C[f] }, thg, t('mxg.' + f)));
     el('th', { class: 'g0' }, thg);
-    el('th', { scope: 'col' }, thr, t('col.hole')); TK.forEach((k) => el('th', { scope: 'col', title: t('t.' + k) }, thr, t('ts.' + k))); el('th', { scope: 'col' }, thr, t('col.prog'));
+    el('th', { scope: 'col' }, thr, t('col.hole'));
+    TK.forEach((k) => el('th', { scope: 'col', title: t('t.' + k) }, thr, t('ts.' + k))); el('th', { scope: 'col' }, thr, t('col.prog'));
     const body = el('tbody', null, tb), tot = { d: zero(), p: zero() };
     // Хугацаа сонгосон бол («Бүгд» биш) зөвхөн тэр хугацаанд хийсэн тоог захиалгатай харьцуулна (давхардсан мөр тооцохгүй)
     const whole = (!DATA_MIN || F.from <= DATA_MIN) && F.to >= ubDate(Date.now()), per = whole ? null : new Map();
     if (per) FROWS.forEach((r) => { if (r.dup) return; if (!per.has(r.hole)) per.set(r.hole, zero()); const d = per.get(r.hole); TK.forEach((k) => { d[k] += r.c[k]; }); });
     const note = $('mxNote'); if (note) { note.hidden = whole; note.textContent = whole ? '' : t('mx.period', fmtDate(F.from), fmtDate(F.to)); }
-    FHOLES.forEach((h) => {
-      const r = holeRow(h), tr = el('tr', { tabindex: 0 }, body), done = per ? (per.get(h) || zero()) : r.done;
+    // Эрэмбэ: «wo» = лабын хуваарь буюу захиалгад орсон дараалал, сүүлийнх нь дээр; лабын нэмэлт ба захиалгагүй цооног тусдаа доор
+    //         «new» = сүүлд туршсан огноогоор (туршаагүй нь доор) · «name» = анхны дараалал
+    const hrows = FHOLES.map((h) => ({ h, r: holeRow(h) }));
+    const seq = (h) => (WOSEQ.has(h) ? WOSEQ.get(h) : -1);
+    if (MXSORT === 'new') hrows.sort((a, b) => (!a.r.last) - (!b.r.last) || (b.r.last || '').localeCompare(a.r.last || '') || a.h.localeCompare(b.h));
+    const xtra = (r) => (r.type === 'lab' || !r.plan ? 1 : 0);
+    if (MXSORT === 'wo') hrows.sort((a, b) => xtra(a.r) - xtra(b.r) || seq(b.h) - seq(a.h) || a.h.localeCompare(b.h));
+    let sep = MXSORT === 'wo' && hrows.some((x) => !xtra(x.r));
+    hrows.forEach(({ h, r }) => {
+      if (sep && xtra(r)) { sep = false; el('td', { colspan: String(TK.length + 2) }, el('tr', { class: 'mxsep' }, body), t('mx.sep')); }
+      const tr = el('tr', { tabindex: 0 }, body), done = per ? (per.get(h) || zero()) : r.done;
       const rdn = per ? (r.plan ? TK.reduce((a, k) => a + Math.min(done[k], r.plan[k]), 0) : sumT(done)) : r.dn;
       const th = el('td', { class: 'h' }, tr, h); if (r.type === 'lab' || !r.plan) el('span', { class: 'tag' }, th, r.plan ? t('m.lab') : t('m.noPlan'));
       el('span', { class: 'sub' }, th, r.last ? fmtDate(r.last) : '–');
