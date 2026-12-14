@@ -97,7 +97,7 @@
       'si.rep': 'Хариулсан файлыг татах (Excel)', 'si.repTxt': 'Хариу өгсний дараа энэ файлыг татаж, гүйцэтгэгч (Таван Үндэс) рүү мэйлээр илгээнэ. Файлд лабын асуулга бүрийн ЭТТ-ийн шийдвэр, солих туршилт, тайлбар орсон.', 'si.rm.done': 'Хариулсан асуулгууд', 'si.rm.doneD': 'Flag = Yes, ЭТТ хариулсан · {0}', 'si.rm.q': 'Бүх асуулга', 'si.rm.qD': 'хариу хүлээж буйг хоосон баганатай · {0}', 'si.rm.all': 'Бүх бүртгэл', 'si.rm.allD': 'Sample Records-ийн бүх мөр + хариу · {0}', 'si.xTitle': 'Туршилтанд оруулахаас өмнөх дээж бүртгэл — ЭТТ-ийн хариу', 'si.xSub': 'Захиалагч: ЭТТ · Гүйцэтгэгч: Таван Үндэс · Гаргасан {0} · {1} мөр', 'si.xSum': 'Хураангуй', 'si.xWait': 'Хариу хүлээж буй', 'si.xTotal': 'Нийт', 'si.xN': 'Тоо', 'si.f.dec': 'ЭТТ шийдвэр', 'si.f.tests': 'Солих туршилт', 'si.f.cm': 'ЭТТ тайлбар', 'si.f.by': 'Хариулсан', 'si.f.at': 'Хариулсан огноо',
       'dq.siWait': 'ЭТТ-ийн хариу хүлээж буй асуулга', 'dq.siWait.w': 'Лабын асуулга (Flag = Yes) 3-аас олон хоног хариугүй байна.',
       'dq.woDiff': 'Хуудас ба бүртгэлийн зөрүү', 'dq.woDiff.w': 'Захиалгын хуудасны «хийгдсэн» тэмдгийн тоо өдөр тутмын бүртгэлийн нийлбэрээс зөрж байна.', 'dq.woDiffV': '{0}: хуудсаар {1}, бүртгэлээр {2}',
-      'f.period': 'Хугацаа', 'f.month': 'Сараар', 'f.older': 'Өмнөх сарууд…', 'f.mTip': '{0}: {1} шинжилгээ', 'f.from': 'Эхлэх', 'f.to': 'Дуусах', 'f.hole': 'Цооног', 'hp.find': 'Цооног хайх…', 'hp.multi': 'Олноор сонгох', 'hp.allRow': 'Бүх цооног', 'hp.noMatch': 'Олдсонгүй', 'f.periodNote': 'Хугацаа нь өдөр тутмын хийсэн тоонд нөлөөлнө. Ажлын захиалгын гүйцэтгэл үргэлж нийт дүнгээр.',
+      'f.period': 'Хугацаа', 'f.month': 'Сараар', 'f.older': 'Өмнөх сарууд…', 'f.mTip': '{0}: {1} шинжилгээ', 'f.from': 'Эхлэх', 'f.to': 'Дуусах', 'f.hole': 'Цооног', 'hp.find': 'Цооног хайх…', 'hp.multi': 'Олноор сонгох', 'hp.allRow': 'Бүх цооног', 'hp.noMatch': 'Олдсонгүй', 'hp.lab': 'Лаб-д нэмэлт', 'hp.labTip': 'Лабораторид нэмэлтээр ирсэн', 'f.periodNote': 'Хугацаа нь өдөр тутмын хийсэн тоонд нөлөөлнө. Ажлын захиалгын гүйцэтгэл үргэлж нийт дүнгээр.',
       'p.30': '30 хоног', 'p.90': '90 хоног', 'p.year': 'Энэ он', 'p.all': 'Бүгд',
       'b.day': 'Өдөр', 'b.week': '7 хоног',
       't.prep': 'Дээж бэлтгэл', 't.mc': 'Чийгийн агууламж', 't.dens': 'Нягт', 't.sg': 'Хувийн жин', 't.bts': 'Суналтын бат бөх', 't.ucs': 'Нэг тэнхлэгийн шахалтын бат бөх', 't.tri': 'Гурван тэнхлэгийн шахалтын бат бөх', 't.dsh': 'Шилжилтийн бат бөх', 't.slk': 'Усанд задрах тэсвэр', 't.msn': 'Чийгэнд мэдрэмтгий байдал',
@@ -174,7 +174,7 @@
       'si.rep': 'Download the reply file (Excel)', 'si.repTxt': 'After replying, download this file and email it to the contractor (Tavan Undes). It holds the ETT decision, replacement tests and comment for each lab question.', 'si.rm.done': 'Answered questions', 'si.rm.doneD': 'Flag = Yes, answered by ETT · {0}', 'si.rm.q': 'All questions', 'si.rm.qD': 'awaiting ones with blank reply columns · {0}', 'si.rm.all': 'Whole register', 'si.rm.allD': 'every Sample Records row + replies · {0}', 'si.xTitle': 'Sample register before testing — ETT replies', 'si.xSub': 'Client: ETT · Contractor: Tavan Undes · Issued {0} · {1} rows', 'si.xSum': 'Summary', 'si.xWait': 'Awaiting reply', 'si.xTotal': 'Total', 'si.xN': 'Count', 'si.f.dec': 'ETT decision', 'si.f.tests': 'Replacement tests', 'si.f.cm': 'ETT comment', 'si.f.by': 'Answered by', 'si.f.at': 'Answered at',
       'dq.siWait': 'Lab questions awaiting ETT reply', 'dq.siWait.w': 'A lab question (Flag = Yes) has had no reply for more than 3 days.',
       'dq.woDiff': 'Sheet vs daily entries', 'dq.woDiff.w': 'The number of done marks on the work order differs from the daily entry total.', 'dq.woDiffV': '{0}: sheet {1}, entries {2}',
-      'f.period': 'Period', 'f.month': 'By month', 'f.older': 'Earlier months…', 'f.mTip': '{0}: {1} tests', 'f.from': 'From', 'f.to': 'To', 'f.hole': 'Hole', 'hp.find': 'Find hole…', 'hp.multi': 'Select several', 'hp.allRow': 'All holes', 'hp.noMatch': 'No match', 'f.periodNote': 'The period affects daily counts. Work order progress is always the overall total.',
+      'f.period': 'Period', 'f.month': 'By month', 'f.older': 'Earlier months…', 'f.mTip': '{0}: {1} tests', 'f.from': 'From', 'f.to': 'To', 'f.hole': 'Hole', 'hp.find': 'Find hole…', 'hp.multi': 'Select several', 'hp.allRow': 'All holes', 'hp.noMatch': 'No match', 'hp.lab': 'Lab extra', 'hp.labTip': 'Added at the laboratory', 'f.periodNote': 'The period affects daily counts. Work order progress is always the overall total.',
       'p.30': '30 days', 'p.90': '90 days', 'p.year': 'This year', 'p.all': 'All',
       'b.day': 'Day', 'b.week': 'Week',
       't.prep': 'Sample preparation', 't.mc': 'Moisture content', 't.dens': 'Density', 't.sg': 'Specific gravity', 't.bts': 'Tensile strength (BTS)', 't.ucs': 'Uniaxial compressive strength (UCS)', 't.tri': 'Triaxial compressive strength', 't.dsh': 'Direct shear strength', 't.slk': 'Slake durability', 't.msn': 'Moisture sensitivity',
@@ -790,7 +790,8 @@
   function hpRow(box, cls, label, meta, color, tag, onClick) {
     const r = el('div', { class: 'hrow' + cls, role: 'button', tabindex: '0', title: label }, box);
     return { r, fin() {
-      el('span', { class: 'nm' }, r, label); if (tag) el('span', { class: 'tag' }, r.lastChild, tag);
+      el('span', { class: 'nm' }, r, label);
+      if (tag) { const g = el('span', { class: 'hplab' }, r.lastChild, '· ' + tag); bindTip(g, (T) => el('div', null, T, t('hp.labTip'))); }
       if (color) el('span', { class: 'dot', style: 'background:' + color }, r);
       el('span', { class: 'meta' }, r, meta);
       r.addEventListener('click', onClick);
@@ -807,10 +808,12 @@
     el('span', { class: 'fcb' + (all ? ' on' : none ? '' : ' mid'), 'aria-hidden': 'true' }, a.r);
     a.fin();
     const vis = hpVis(), vs = new Set(vis);
+    let prevLab = true;
     HOLES.forEach((h) => {
-      const r = holeRow(h), sel = !F.exHole.has(h), p = r.pl ? pctN(r.dn, r.pl) : null;
-      const color = p == null ? '#b8c0c7' : p >= 100 ? '#1f9e74' : p >= 50 ? '#2a7fd4' : '#e07b24';
-      const o = hpRow(box, (sel && !all ? ' on' : '') + (vs.has(h) ? '' : ' hhide'), h, r.pl ? pctF(r.dn, r.pl) : fmtI(r.dn), color, r.type === 'lab' ? t('m.lab') : null, () => hpClick(h));
+      const r = holeRow(h), sel = !F.exHole.has(h), p = r.pl ? pctN(r.dn, r.pl) : null, lab = r.type === 'lab';
+      if (lab && !prevLab) el('div', { class: 'hpsep' }, box); prevLab = lab;
+      const color = lab ? null : p == null ? '#b8c0c7' : p >= 100 ? '#1f9e74' : p >= 50 ? '#2a7fd4' : '#e07b24';
+      const o = hpRow(box, (sel && !all ? ' on' : '') + (vs.has(h) ? '' : ' hhide') + (lab ? ' hlab' : ''), h, r.pl ? pctF(r.dn, r.pl) : fmtI(r.dn), color, lab ? t('hp.lab') : null, () => hpClick(h));
       const cb = el('input', { type: 'checkbox', tabindex: '-1', 'aria-hidden': 'true' }, o.r); cb.checked = sel;
       o.fin();
     });
