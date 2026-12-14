@@ -3,7 +3,7 @@
    Мөр: { d: эх мөрийн өгөгдөл (data JSON), h: цооног, l: литологи, r: хатуулаг R1–R7 } — ctx.load(k) буцаана. */
 (function () {
   'use strict';
-  const TABS = [['prep', 'Дээж бэлтгэл', 'Sample prep'], ['dens', 'Нягт', 'Density'], ['mc', 'Чийг', 'Moisture'], ['sg', 'Хувийн жин', 'Specific gravity'], ['bts', 'Суналтын бат бөх', 'Tensile (BTS)'], ['ucs', 'UCS', 'UCS'], ['tri', 'Гурван тэнхлэг', 'Triaxial'], ['dsh', 'Шилжээс', 'Direct shear'], ['slk', 'Слайк', 'Slake durability'], ['msn', 'Ч. мэдрэмтгий', 'Moisture sensitivity']];
+  const TABS = [['prep', 'Дээж бэлтгэл', 'Sample preparation'], ['dens', 'Нягт', 'Density'], ['mc', 'Чийгийн агууламж', 'Moisture content'], ['sg', 'Хувийн жин', 'Specific gravity'], ['bts', 'Суналтын бат бөх', 'Tensile strength (BTS)'], ['ucs', 'Нэг тэнхлэгийн шахалтын бат бөх', 'Uniaxial compressive strength (UCS)'], ['tri', 'Гурван тэнхлэгийн шахалтын бат бөх', 'Triaxial compressive strength'], ['dsh', 'Шилжилтийн бат бөх', 'Direct shear strength'], ['slk', 'Усанд задрах тэсвэр', 'Slake durability'], ['msn', 'Чийгэнд мэдрэмтгий байдал', 'Moisture sensitivity']];
   const FCOL = { prep: '#8a5cd1', dens: '#2a7fd4', mc: '#2a7fd4', sg: '#2a7fd4', bts: '#e07b24', ucs: '#e07b24', tri: '#e07b24', dsh: '#e07b24', slk: '#1f9e74', msn: '#1f9e74' };
   const GRP = [['prep', 1, 'Бэлтгэл', 'Preparation'], ['dens', 3, 'Физик шинж чанар', 'Physical properties'], ['bts', 4, 'Бат бөх', 'Strength'], ['slk', 2, 'Тэсвэртэй байдал', 'Durability']];
   const RCOL = { R1: '#e8f1fa', R2: '#c3daf0', R3: '#93bde3', R4: '#5f98cf', R5: '#3474b4', R6: '#1d5390', R7: '#0e3460' };
