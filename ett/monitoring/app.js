@@ -235,7 +235,9 @@
   const coolNum = (k) => k === 'C?' ? 9999 : k.startsWith('CQ:') ? 5000 : +k.slice(1);
   const ST_COLOR = { ok: '#2e8540', low: '#257de0', high: '#dc3c3d', freeze: '#0e3d7e', ref: '#5b6670' };
   const BAND = '#e3f2e6';
-  let LIM = (() => { const v = store.get('mon_lim', null); return v && isFinite(v.lo) && isFinite(v.hi) && v.lo < v.hi ? v : { lo: 5, hi: 25 }; })();
+  // Зөвшөөрөгдөх температур: +3 … +30 °C (хуучин анхдагч 5/25 хадгалагдсан бол шинэ анхдагчаар солино)
+  const LIM_DEF = { lo: 3, hi: 30 };
+  let LIM = (() => { const v = store.get('mon_lim', null); return v && isFinite(v.lo) && isFinite(v.hi) && v.lo < v.hi && !(v.lo === 5 && v.hi === 25) ? v : LIM_DEF; })();
   function status(k, v) { if (k === OUT.k) return 'ref'; if (v < LIM.lo) return v <= 0 ? 'freeze' : 'low'; if (v > LIM.hi) return 'high'; return 'ok'; }
   const isOut = (x) => x.k !== OUT.k && status(x.k, x.v) !== 'ok';
   const stLbl = (s) => t('s.' + s);
