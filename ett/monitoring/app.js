@@ -47,7 +47,7 @@
       'col.last': 'Сүүлийн утга', 'col.lastAt': 'Сүүлд', 'col.out': 'Гарсан', 'col.inPct': 'Хязгаарт', 'col.month': 'Сар', 'col.status': 'Байдал', 'col.note': 'Тэмдэглэл', 'col.air': 'Гадна, °C',
       'col.cooler': 'Сав', 'col.cond': 'Дээж хэвийн', 'col.photo': 'Зураг', 'col.edit': '', 'col.vals': 'Байршлын температур', 'col.dev': 'Зөрүү', 'col.from': 'Эхлэх', 'col.to': 'Дуусах', 'col.days': 'Өдөр', 'col.value': 'Утга', 'col.qr': 'QR',
       cooler: 'Сав №{0}', coolerQ: 'Сав (дугааргүй)', coolerL: 'Сав ({0})', 'l.coolers': 'Сав', 'l.rooms': 'Байршил', 'l.ref': 'Лавлах',
-      'loc.pick': 'Байршил сонгоно уу', 'loc.stats': '{0} хэмжилт · {1} – {2}', 'loc.inPct': 'Хязгаарт: {0}', 'loc.air': 'Гадна агаарыг харуулах',
+      'loc.pick': 'Байршил сонгоно уу', 'loc.stats': '{0} хэмжилт · {1} – {2}', 'loc.inPct': 'Хязгаарт: {0}', 'loc.air': 'Гадна агаарыг харуулах', 'loc.hint': 'Хэд хэдэн байршил сонгоход нэг график дээр давхарлаж харьцуулна', 'loc.allRooms': 'Бүх байршил', 'loc.only': 'Зөвхөн нэгийг', 'loc.cmp': '{0} байршлын харьцуулалт', 'loc.cmpMeta': '{0} – {1} · {2} хэмжилт', 'loc.open': 'Дэлгэрэнгүй',
       'r.title': 'Хэмжилтийн бүртгэл', 'r.search': 'Огноо, хүн, тэмдэглэл, савны дугаараар хайх', 'r.count': '{0} бүртгэл', 'r.page': '{0}–{1} / {2}', prev: '‹ Өмнөх', next: 'Дараах ›',
       'r.pick': 'Жагсаалтаас бүртгэл сонгоно уу', 'r.noPhoto': 'Энэ бүртгэлд зураг хавсаргаагүй', 'r.keys': '↑ ↓ — дараагийн бүртгэл · ← → — дараагийн зураг', 'r.late': 'Хэмжсэнээс {0} өдрийн дараа оруулсан', 'r.created': 'Оруулсан',
       'ph.gen': 'Ерөнхий зураг', 'ph.c': 'Савны зураг {0}', 'ph.loading': 'Ачаалж байна…', 'ph.err': 'Зураг ачаалагдсангүй', 'ph.open': 'Бүтэн хэмжээгээр татах', 'ph.n': '{0} / {1}', photo: 'Зураг', 's.zoom': 'Бүтэн дэлгэцээр',
@@ -98,7 +98,7 @@
       'col.last': 'Latest', 'col.lastAt': 'Last at', 'col.out': 'Out', 'col.inPct': 'In range', 'col.month': 'Month', 'col.status': 'Status', 'col.note': 'Note', 'col.air': 'Outside, °C',
       'col.cooler': 'Cooler', 'col.cond': 'Samples OK', 'col.photo': 'Photo', 'col.edit': '', 'col.vals': 'Location temperatures', 'col.dev': 'Deviation', 'col.from': 'From', 'col.to': 'To', 'col.days': 'Days', 'col.value': 'Value', 'col.qr': 'QR',
       cooler: 'Cooler {0}', coolerQ: 'Cooler (no number)', coolerL: 'Cooler ({0})', 'l.coolers': 'Coolers', 'l.rooms': 'Locations', 'l.ref': 'Reference',
-      'loc.pick': 'Pick a location', 'loc.stats': '{0} readings · {1} – {2}', 'loc.inPct': 'In range: {0}', 'loc.air': 'Show outside air',
+      'loc.pick': 'Pick a location', 'loc.stats': '{0} readings · {1} – {2}', 'loc.inPct': 'In range: {0}', 'loc.air': 'Show outside air', 'loc.hint': 'Pick several locations to overlay them on one chart', 'loc.allRooms': 'All locations', 'loc.only': 'Just one', 'loc.cmp': 'Comparing {0} locations', 'loc.cmpMeta': '{0} – {1} · {2} readings', 'loc.open': 'Details',
       'r.title': 'Check records', 'r.search': 'Search date, person, note, cooler number', 'r.count': '{0} records', 'r.page': '{0}–{1} of {2}', prev: '‹ Previous', next: 'Next ›',
       'r.pick': 'Select a record in the list', 'r.noPhoto': 'No photo attached to this record', 'r.keys': '↑ ↓ — next record · ← → — next photo', 'r.late': 'Entered {0} days after the check', 'r.created': 'Entered',
       'ph.gen': 'General photo', 'ph.c': 'Cooler photo {0}', 'ph.loading': 'Loading…', 'ph.err': 'Photo did not load', 'ph.open': 'Download full size', 'ph.n': '{0} of {1}', photo: 'Photo', 's.zoom': 'Full screen',
@@ -246,6 +246,7 @@
   const BLOBS = new Map();
   const F = { preset: '30', from: null, to: null, exLoc: new Set(), exPerson: new Set() };
   let TAB = 'overview', SELLOC = null, SHOW_AIR = true;
+  const LOCSEL = new Set();   // Байршлаар: сонгосон байршлууд (олон бол давхарлаж харьцуулна)
   const SER_OFF = new Set();
   const SS = { q: '', page: 0 };
 
@@ -706,14 +707,26 @@
   function renderLoc() {
     const mAll = byKey(READ), mF = byKey(FREAD);
     const keys = orderKeys(mAll.keys()).filter((k) => !F.exLoc.has(locKey(k)));
-    if (!SELLOC || !keys.includes(SELLOC) || !mF.get(SELLOC)) SELLOC = keys.find((k) => mF.get(k) && !isCool(k)) || keys.find((k) => mF.get(k)) || keys[0];
+    [...LOCSEL].forEach((q) => { if (!keys.includes(q) || !mF.get(q)) LOCSEL.delete(q); });
+    if (SELLOC && !LOCSEL.size && keys.includes(SELLOC) && mF.get(SELLOC)) LOCSEL.add(SELLOC);
+    if (!LOCSEL.size) { const d = keys.find((q) => mF.get(q) && !isCool(q)) || keys.find((q) => mF.get(q)) || keys[0]; if (d) LOCSEL.add(d); }
+    const sel = orderKeys(LOCSEL); SELLOC = sel[0] || null;
+    const rooms = keys.filter((q) => LOCS.some((l) => l.k === q) && mF.get(q));
     const chips = $('locChips'); chips.innerHTML = '';
+    const bar = el('div', { class: 'lochint' }, chips); el('span', null, bar, t('loc.hint'));
+    const lk = (txt, fn) => { const b = el('button', { type: 'button', class: 'linkbtn' }, bar, txt); b.addEventListener('click', fn); };
+    if (rooms.length > 1) lk(t('loc.allRooms'), () => { LOCSEL.clear(); rooms.forEach((q) => LOCSEL.add(q)); renderLoc(); });
+    if (sel.length > 1) lk(t('loc.only'), () => { const f = sel[0]; LOCSEL.clear(); LOCSEL.add(f); renderLoc(); });
     const grp = (lbl, ks) => {
-      ks = ks.filter((k) => mF.get(k)); if (!ks.length) return;
+      ks = ks.filter((q) => mF.get(q)); if (!ks.length) return;
       const g = el('div', { class: 'cgrp' }, chips); el('span', { class: 'cgl' }, g, lbl);
-      ks.forEach((k) => { const b = el('button', { type: 'button', class: 'chip' + (k === SELLOC ? ' on' : ''), 'aria-pressed': String(k === SELLOC) }, g); el('i', { style: 'background:' + locColor(k) }, b); b.appendChild(document.createTextNode(locLbl(k))); el('small', null, b, fmtI(mF.get(k).length)); b.addEventListener('click', () => { SELLOC = k; renderLoc(); }); });
+      ks.forEach((q) => { const on = LOCSEL.has(q); const b = el('button', { type: 'button', class: 'chip' + (on ? ' on' : ''), 'aria-pressed': String(on) }, g); el('i', { style: 'background:' + locColor(q) }, b); b.appendChild(document.createTextNode(locLbl(q))); el('small', null, b, fmtI(mF.get(q).length));
+        b.addEventListener('click', () => { if (LOCSEL.has(q)) { if (LOCSEL.size > 1) LOCSEL.delete(q); } else LOCSEL.add(q); renderLoc(); }); });
     };
-    grp(t('l.rooms'), keys.filter((k) => LOCS.some((l) => l.k === k))); grp(t('l.ref'), keys.filter((k) => k === OUT.k)); grp(t('l.coolers'), keys.filter(isCool));
+    grp(t('l.rooms'), keys.filter((q) => LOCS.some((l) => l.k === q))); grp(t('l.ref'), keys.filter((q) => q === OUT.k)); grp(t('l.coolers'), keys.filter(isCool));
+    const multi = sel.length > 1;
+    ['locDetail', 'locListCard', 'locKpis'].forEach((id) => { $(id).style.display = multi ? 'none' : ''; }); $('locCmp').hidden = !multi;
+    if (multi) { renderLocCmp(sel, mF); return; }
     const k = SELLOC, rs = mF.get(k) || [];
     $('locTitle').textContent = k ? locLbl(k) : t('loc.pick');
     const body = $('locBody'); body.hidden = !rs.length;
@@ -751,6 +764,32 @@
       el('td', null, tr, x.r.person || '–'); el('td', { class: 'notecell' }, tr, x.r.note || '');
       const te = el('td', { class: 'adm' }, tr); el('a', { href: editUrl(x.r), target: '_blank', rel: 'noopener', class: 'editl' }, te, t('edit'));
     });
+  }
+  // Олон байршлыг нэг график дээр давхарлаж харьцуулах
+  function renderLocCmp(sel, mF) {
+    const all = sel.flatMap((q) => mF.get(q) || []);
+    $('locTitle').textContent = t('loc.cmp', sel.length);
+    $('locBody').hidden = !all.length;
+    if (!all.length) { $('locMeta').textContent = t('noData'); return; }
+    $('locMeta').textContent = t('loc.cmpMeta', fmtDate(F.from), fmtDate(F.to), fmtI(all.length));
+    const hasOut = sel.includes(OUT.k);
+    $('airTgl').hidden = hasOut; $('airChk').checked = SHOW_AIR;
+    const cw = $('locCmp'); cw.innerHTML = '';
+    const tb = el('table', { class: 'tbl cmpt' }, cw), thr = el('tr', null, el('thead', null, tb));
+    [['col.loc'], ['col.last', 1], ['col.min', 1], ['col.avg', 1], ['col.max', 1], ['col.out', 1], ['col.inPct', 1], ['col.n', 1], ['']].forEach(([q, n]) => el('th', { class: n ? 'num' : null, scope: 'col' }, thr, q ? t(q) : ''));
+    const tbd = el('tbody', null, tb);
+    sel.forEach((q) => {
+      const rs = mF.get(q) || []; if (!rs.length) return;
+      const s = statsOf(q, rs), ref = q === OUT.k, tr = el('tr', null, tbd);
+      const tn = el('td', null, tr); el('i', { class: 'cdot' + (ref ? ' dash' : ''), style: 'background:' + locColor(q) }, tn); tn.appendChild(document.createTextNode(locLbl(q)));
+      const tl = el('td', { class: 'num' }, tr); stChip(tl, q, s.last.v); el('span', { class: 'sub' }, tl, ' ' + fmtDateAuto(s.last.r.date));
+      el('td', { class: 'num' }, tr, fmtT(s.min)); el('td', { class: 'num' }, tr, fmtT1(s.avg)); el('td', { class: 'num' }, tr, fmtT(s.max));
+      el('td', { class: 'num', style: !ref && s.out ? 'color:#b3261e;font-weight:700' : null }, tr, ref ? '–' : (s.out ? fmtI(s.out) : '–'));
+      el('td', { class: 'num' }, tr, ref ? '–' : pct(s.n - s.out, s.n)); el('td', { class: 'num' }, tr, fmtI(s.n));
+      const to = el('td', { class: 'num' }, tr); const ob = el('button', { type: 'button', class: 'linkbtn' }, to, t('loc.open') + ' →'); ob.addEventListener('click', () => { LOCSEL.clear(); LOCSEL.add(q); renderLoc(); });
+    });
+    const reads = all.concat(!hasOut && SHOW_AIR ? (mF.get(OUT.k) || []) : []);
+    renderTrend($('locChart'), $('locLegend'), reads, true);
   }
   const editUrl = (r) => `https://survey123.arcgis.com/share/${CONFIG.formItemId}?mode=edit&objectId=${r.oid}`;
 
