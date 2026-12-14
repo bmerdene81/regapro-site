@@ -390,7 +390,7 @@
       return fetchSched();
     }
     SSTATE = 'loading'; renderSchedule();
-    loadJsApi().then(() => new Promise((res, rej) => window.require(['esri/identity/OAuthInfo', 'esri/identity/IdentityManager', 'esri/request'], (O, I, R) => res([O, I, R]), rej)))
+    loadJsApi().then(() => new Promise((res, rej) => { if (window.ETT && ETT.authHook) ETT.authHook(); window.require(['esri/identity/OAuthInfo', 'esri/identity/IdentityManager', 'esri/request'], (O, I, R) => res([O, I, R]), rej); }))
       .then(([OAuthInfo, esriId, esriRequest]) => {
         const sharing = SC.portalUrl + '/sharing';
         if (!startSched.reg) { esriId.registerOAuthInfos([new OAuthInfo({ appId: SC.appId, portalUrl: SC.portalUrl, popup: false, flowType: 'auto', redirectUri: location.origin + location.pathname })]); startSched.reg = true; }
