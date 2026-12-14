@@ -254,6 +254,7 @@
   function start() {
     $('loading').style.display = 'none'; $('signin').style.display = 'none'; $('df').hidden = false;
     renderTables(); wireDiagram(); checkFresh(); loadNb();
+    if (window.DF_CREDITS) { DF_CREDITS.load(API, P); $('crBtn').addEventListener('click', () => DF_CREDITS.load(API, P)); }
     $('freshBtn').addEventListener('click', checkFresh);
     $('nbBtn').addEventListener('click', loadNb);
     if (location.hash && $(location.hash.slice(1))) $(location.hash.slice(1)).scrollIntoView();
