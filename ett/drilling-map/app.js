@@ -19,7 +19,7 @@ window.DM = (function () {
       { id: 'area', url: SVC + 'Project_area/FeatureServer/0', color: [242, 209, 107], width: 2, style: 'solid', where: "Type IS NULL OR Type <> 'SEC LINES'" },   // «SEC LINES» шугамуудыг харуулахгүй
       { id: 'fault', url: SVC + 'Faults/FeatureServer/0', color: [255, 90, 90], width: 1.4, style: 'short-dash' },
       { id: 'lic', url: SVC + 'License/FeatureServer/0', color: [27, 108, 168], width: 2.2, style: 'solid', label: true },   // зөвхөн хүрээ, дүүргэлтгүй
-      { id: 'outcrop', url: SVC + 'Outcrop/FeatureServer/0', color: [60, 62, 68], width: 0.8, opacity: 0.4, style: 'solid', fill: 0, point: true, icon: 'band', popup: true }   // бүдэг контур, дүүргэлтгүй
+      { id: 'outcrop', url: SVC + 'Outcrop/FeatureServer/0', color: [51, 53, 58], width: 1.2, opacity: 0.8, style: 'solid', fill: 0.14, fillClosed: true, dark: { color: [236, 234, 228], opacity: 0.85, fill: 0.16 }, point: true, icon: 'band', popup: true }   // бараан саарал хүрээ, хаалттай хүрээнд цайвар дүүргэлт; сансрын/бараан суурь зурагт цайвар
     ],
     dailyUrl: SVC + 'survey123_de52e203fb8f4910a02c81194d7b2607/FeatureServer/0',
     tzOffsetH: 8
@@ -552,11 +552,22 @@ window.DM = (function () {
     MAP.map.invalidateSize();
     MAP.map.fitBounds(boundsOf(pts), { padding: [36, 36], maxZoom: 15, animate: !!animate });
   }
-  const ovStyle = (o) => ({
-    color: 'rgb(' + o.color.join(',') + ')', weight: o.width, opacity: o.opacity || 0.95,
-    fill: o.fill != null, fillColor: 'rgb(' + o.color.join(',') + ')', fillOpacity: o.fill || 0,
-    dashArray: o.style === 'solid' ? null : (o.style === 'dash' ? '8 6' : '4 4')
-  });
+  // Бараан суурь зураг (сансар, бараан) дээр «dark» тохиргоог хэрэглэнэ. fillClosed: зөвхөн хаалттай хүрээг дүүргэнэ (нээлттэй шугамыг биш)
+  const darkBm = () => ['img', 'imgl', 'dark'].indexOf(UI.basemap) >= 0;
+  const ovSpec = (o) => (o.dark && darkBm() ? Object.assign({}, o, o.dark) : o);
+  const ringClosed = (c) => !!c && c.length >= 4 && Math.abs(c[0][0] - c[c.length - 1][0]) < 1e-7 && Math.abs(c[0][1] - c[c.length - 1][1]) < 1e-7;
+  const featClosed = (g) => !!g && (/Polygon/.test(g.type) || (g.type === 'LineString' ? ringClosed(g.coordinates) : g.type === 'MultiLineString' && g.coordinates.length > 0 && g.coordinates.every(ringClosed)));
+  const ovStyle = (o, ft) => {
+    const s = ovSpec(o), col = 'rgb(' + s.color.join(',') + ')';
+    return {
+      color: col, weight: s.width, opacity: s.opacity || 0.95,
+      fill: s.fill != null && (!s.fillClosed || !ft || featClosed(ft.geometry)), fillColor: col, fillOpacity: s.fill || 0,
+      dashArray: s.style === 'solid' ? null : (s.style === 'dash' ? '8 6' : '4 4')
+    };
+  };
+  function restyleOverlays() {
+    CONFIG.overlays.forEach((o) => { const ly = MAP.ov && MAP.ov[o.id]; if (o.dark && ly && ly.setStyle) ly.setStyle((ft) => ovStyle(o, ft)); });
+  }
   const SKIP_FIELD = /^(objectid|fid|globalid|shape|shape_length|shape_area|shape__length|shape__area|gdb_geomattr_data|created_user|created_date|last_edited_user|last_edited_date|st_area\(shape\)|st_length\(shape\))$/i;
   function fieldRank(name) {
     const n = String(name || '').toLowerCase();
@@ -606,7 +617,7 @@ window.DM = (function () {
     const isPoint = /Point/i.test(geom) || (feats[0] && feats[0].geometry && /Point/.test(feats[0].geometry.type));
     const opt = {
       interactive: !!(o.popup || o.label),
-      style: ovStyle(o),
+      style: (ft) => ovStyle(o, ft),
       pointToLayer: (ft, latlng) => L.circleMarker(latlng, { radius: 6, color: '#fff', weight: 1.5, fillColor: 'rgb(' + o.color.join(',') + ')', fillOpacity: 0.95 }),
       onEachFeature: (ft, layer) => {
         const props = ft.properties || {};
@@ -663,7 +674,7 @@ window.DM = (function () {
   function setBasemap(id) {
     if (BM_ORDER.indexOf(id) < 0) return;
     UI.basemap = id; savePref('bm', id);
-    applyBasemap();
+    applyBasemap(); restyleOverlays();
     document.querySelectorAll('#bmGrid button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.bm === id)));
     if ($('bmName')) $('bmName').textContent = t('bm.' + id);
   }
@@ -885,7 +896,7 @@ window.DM = (function () {
     const toPx = (lat, lon) => { const p = map.project([lat, lon], z); return { x: p.x - frame.ox, y: p.y - frame.oy }; };
     CONFIG.overlays.forEach((o) => {
       if (!UI.layers[o.id] || !MAP.gj[o.id]) return;
-      const col = 'rgb(' + o.color.join(',') + ')';
+      const sp = ovSpec(o), col = 'rgb(' + sp.color.join(',') + ')';
       (MAP.gj[o.id] || []).forEach((ft) => {
         const g = ft.geometry; if (!g) return;
         const drawRing = (ring, close) => {
@@ -893,8 +904,8 @@ window.DM = (function () {
           ctx.beginPath();
           ring.forEach((c, i) => { const p = toPx(c[1], c[0]); if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); });
           if (close) ctx.closePath();
-          if (o.fill) { ctx.globalAlpha = o.fill; ctx.fillStyle = col; ctx.fill(); }
-          ctx.globalAlpha = o.opacity || 0.95; ctx.strokeStyle = col; ctx.lineWidth = o.width;
+          if (sp.fill && (close || !sp.fillClosed || ringClosed(ring))) { ctx.globalAlpha = sp.fill; ctx.fillStyle = col; ctx.fill(); }
+          ctx.globalAlpha = sp.opacity || 0.95; ctx.strokeStyle = col; ctx.lineWidth = sp.width;
           ctx.setLineDash(o.style === 'solid' ? [] : (o.style === 'dash' ? [8, 6] : [4, 4]));
           ctx.stroke(); ctx.setLineDash([]);
           if (o.label) {
@@ -1054,7 +1065,7 @@ window.DM = (function () {
       if (o.icon === 'band') {
         // Гарш: нумарсан зурвас (дэлгэц дээрх тэмдэгтэй ижил)
         doc.setLineCap('round');
-        [[[142, 144, 150], 2.4], [[255, 255, 255], 1.6]].forEach(([cc, w]) => { doc.setDrawColor(cc[0], cc[1], cc[2]); doc.setLineWidth(w); doc.lines([[1.5, -0.4, 3.5, 0.2, 4.5, -1.4], [0.8, -1.2, 1.7, -1.4, 2.6, -1.6]], x + 0.6, y + 0.6, [1, 1], 'S'); });
+        [[[51, 53, 58], 2.4], [[226, 226, 227], 1.6]].forEach(([cc, w]) => { doc.setDrawColor(cc[0], cc[1], cc[2]); doc.setLineWidth(w); doc.lines([[1.5, -0.4, 3.5, 0.2, 4.5, -1.4], [0.8, -1.2, 1.7, -1.4, 2.6, -1.6]], x + 0.6, y + 0.6, [1, 1], 'S'); });
         doc.setLineCap('butt');
         font('normal', 8, INK); doc.text(t('s.' + o.id), x + 10, y); y += 5;
         return;
