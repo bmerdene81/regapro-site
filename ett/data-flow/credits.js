@@ -21,18 +21,22 @@
   const MON = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
 
   const CATS = [
-    { k: 'nb', n: 'Notebook', c: '#2E8B33' },
-    { k: 'fs', n: 'Feature хадгалалт', c: '#1B6FA8' },
-    { k: 'fl', n: 'Файл, хавсралт хадгалалт', c: '#8FB8D8' },
-    { k: 'ot', n: 'Бусад (геокод, шинжилгээ…)', c: '#d9822b' }];
-  function cat(st, et) {
+    { k: 'fs', n: 'Feature давхаргын хадгалалт', c: '#1B6FA8' },
+    { k: 'nb', n: 'Notebook ажиллагаа', c: '#2E8B33' },
+    { k: 'ns', n: 'Notebook-ийн файл хадгалалт', c: '#9fd3a5' },
+    { k: 'fl', n: 'Файл, зүйлийн хадгалалт', c: '#8FB8D8' },
+    { k: 'fr', n: 'Survey123 тайлан', c: '#7c5cc4' },
+    { k: 'ot', n: 'Бусад', c: '#d9822b' }];
+  const ZERO = () => ({ fs: 0, nb: 0, ns: 0, fl: 0, fr: 0, ot: 0 });
+  function cat(st, et) {   // ArcGIS-ийн stype / etype → ангилал (бодит нэр: features/stg, schdnotebks/compusg, notebooks/stg, portal/stg, featurereport/svcusg …)
     const s = String(st || '').toLowerCase(), e = String(et || '').toLowerCase();
-    if (/notebook/.test(s) || /notebook/.test(e)) return 'nb';
-    if (/stg|storage/.test(e) || /storage/.test(s)) return /feat|hosted|^fs|sds/.test(s) ? 'fs' : 'fl';
-    if (/featurestorage|feature/.test(s)) return 'fs';
-    if (/file|tile|attach|item|portal|scene|vtile/.test(s)) return 'fl';
+    if (/notebook|notebk/.test(s)) return /stg|storage/.test(e) ? 'ns' : 'nb';
+    if (/featurereport|report/.test(s)) return 'fr';
+    if (/stg|storage/.test(e)) return /^features?$|feat|hosted|^fs|sds/.test(s) ? 'fs' : 'fl';
     return 'ot';
   }
+  const TNAME = { 'features / stg': 'Feature давхаргын хадгалалт', 'notebooks / stg': 'Notebook-ийн файл хадгалалт', 'schdnotebks / compusg': 'Хуваарьт notebook ажиллагаа',
+    'portal / stg': 'Файл, зүйлийн хадгалалт (portal)', 'featurereport / svcusg': 'Survey123 тайлан (feature report)', 'tiles / stg': 'Tile давхаргын хадгалалт', 'scene / stg': 'Scene давхаргын хадгалалт', 'scene / tilegencnt': 'Scene tile үүсгэлт' };
 
   let PRICE = PRICE_DEFAULT;
   try { const p = parseFloat(localStorage.getItem('ett_credit_price')); if (p > 0) PRICE = p; } catch (e) { /* хаалттай */ }
@@ -59,7 +63,7 @@
       const c = cat(r.stype, r.etype);
       (r.credits || []).forEach((p) => {
         const t = +p[0], v = parseFloat(p[1]); if (!t || !(v > 0)) return;
-        const k = dkey(t); const d = map[k] || (map[k] = { nb: 0, fs: 0, fl: 0, ot: 0 }); d[c] += v;
+        const k = dkey(t); const d = map[k] || (map[k] = ZERO()); d[c] += v;
       });
       if (perName && r.name) {
         const tot = (r.credits || []).reduce((a, p) => a + (parseFloat(p[1]) || 0), 0);
@@ -98,7 +102,7 @@
 
   function build(raw) {
     const keys = []; for (let t = dms(dkey(Date.now() - 365 * DAY)); t <= Date.now(); t += DAY) keys.push(dkey(t));
-    const daily = keys.map((k) => { const d = raw.days[k] || { nb: 0, fs: 0, fl: 0, ot: 0 }; return { k, d, s: d.nb + d.fs + d.fl + d.ot }; });
+    const daily = keys.map((k) => { const d = raw.days[k] || ZERO(); return { k, d, s: CATS.reduce((a, c) => a + d[c.k], 0) }; });
     const cur = raw.portal.availableCredits;
     // үлдэгдэл: өнөөдрийн үлдэгдлээс ухрааж тооцно (өдрийн төгсгөлийн үлдэгдэл), худалдан авалтыг хасна
     const buys = PURCHASES.map((p) => ({ ...p, k: String(p.date).slice(0, 10) })).sort((a, b) => a.k < b.k ? 1 : -1);
@@ -111,13 +115,14 @@
     if (cur != null && cur < 5) { for (let i = daily.length - 1; i > 0; i--) if (bal[i - 1] >= 5) { outDay = daily[i].k; break; } }
     const lastN = (n) => daily.slice(-n).reduce((a, x) => a + x.s, 0);
     const active = daily.slice(-30).filter((x) => x.d.nb > 0).length;
+    const cum = []; daily.reduce((a, x, i) => (cum[i] = a + x.s), 0);
     const avg30 = lastN(30) / 30;
     // хэвийн үеийн (кредит дуусахаас өмнөх) өдрийн дундаж
     let base = daily; if (outDay) base = daily.filter((x) => x.k < outDay);
     const avgNorm = base.slice(-30).reduce((a, x) => a + x.s, 0) / Math.max(1, Math.min(30, base.length));
-    const months = {}; daily.forEach((x) => { const m = x.k.slice(0, 7); const o = months[m] || (months[m] = { nb: 0, fs: 0, fl: 0, ot: 0, s: 0 }); CATS.forEach((c) => { o[c.k] += x.d[c.k]; }); o.s += x.s; });
+    const months = {}; daily.forEach((x) => { const m = x.k.slice(0, 7); const o = months[m] || (months[m] = Object.assign(ZERO(), { s: 0 })); CATS.forEach((c) => { o[c.k] += x.d[c.k]; }); o.s += x.s; });
     const mk = Object.keys(months).sort().slice(-12).filter((m) => months[m].s > 0 || m === dkey(Date.now()).slice(0, 7));
-    return { daily, bal, cur, outDay, avg30, avgNorm, active, months, mk, buys, sub: raw.portal.subscriptionInfo || {}, perName: raw.perName, types: raw.types, total: lastN(365) };
+    return { daily, bal, cum, cur, outDay, avg30, avgNorm, active, months, mk, buys, sub: raw.portal.subscriptionInfo || {}, perName: raw.perName, types: raw.types, total: lastN(365) };
   }
 
   /* ---- зураг ---- */
@@ -126,7 +131,8 @@
   const md = (k) => k.slice(5).replace('-', '-');
 
   function balSvg(S) {
-    const n = RANGE, d = S.daily.slice(-n), bal = S.bal.slice(-n), W = 640, H = 230, L = 50, B = 22, T = 14;
+    const n = RANGE, d = S.daily.slice(-n), W = 640, H = 230, L = 50, B = 22, T = 14;
+    const c0 = S.cum[S.cum.length - n - 1] || 0, bal = S.buys.length ? S.bal.slice(-n) : S.cum.slice(-n).map((v) => v - c0);
     const { mx, st } = nice(Math.max(...bal, 1));
     const x = (i) => L + i / Math.max(1, n - 1) * (W - L - 8), y = (v) => H - B - Math.max(0, Math.min(v, mx)) / mx * (H - B - T);
     let s = axisY(W, L, H, B, T, mx, st);
@@ -184,20 +190,20 @@
       nbT = '<table class="crt"><tr><th>Notebook</th><th class="n">Кредит</th><th class="n">Хувь</th><th class="n">≈ $</th></tr>' + pn.slice(0, 12).map(([n, o]) => '<tr><td>' + esc(o.title || n) + '</td><td class="n">' + f1(o.c) + '</td><td class="n">' + Math.round(o.c / tot * 100) + '%</td><td class="n">' + usd(o.c * PRICE) + '</td></tr>').join('') + '</table>';
     } else {
       const ty = Object.entries(S.types).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 10), tot = ty.reduce((a, [, v]) => a + v, 0);
-      nbT = '<table class="crt"><tr><th>Үйлчилгээ (ArcGIS-ийн нэр)</th><th class="n">Кредит</th><th class="n">Хувь</th><th class="n">≈ $</th></tr>' + (ty.length ? ty.map(([n, v]) => '<tr><td>' + esc(n) + '</td><td class="n">' + f1(v) + '</td><td class="n">' + Math.round(v / tot * 100) + '%</td><td class="n">' + usd(v * PRICE) + '</td></tr>').join('') : '<tr><td colspan="4" class="muted">Зарцуулалт олдсонгүй</td></tr>') + '</table>';
+      nbT = '<table class="crt"><tr><th>Юунд</th><th class="n">Кредит</th><th class="n">Хувь</th><th class="n">≈ $</th></tr>' + (ty.length ? ty.map(([n, v]) => '<tr><td>' + esc(TNAME[n] || n) + ' <span class="muted" style="font-size:11px">' + esc(n) + '</span></td><td class="n">' + f1(v) + '</td><td class="n">' + Math.round(v / tot * 100) + '%</td><td class="n">' + usd(v * PRICE) + '</td></tr>').join('') : '<tr><td colspan="4" class="muted">Зарцуулалт олдсонгүй</td></tr>') + '</table>';
     }
     const buyT = S.buys.length
       ? '<table class="crt"><tr><th>Огноо</th><th class="n">Кредит</th><th class="n">Үнэ</th><th>Тэмдэглэл</th></tr>' + S.buys.map((p) => '<tr><td>' + esc(p.k) + '</td><td class="n">' + f1(p.credits) + '</td><td class="n">' + (p.usd ? usd(p.usd) : '—') + '</td><td>' + esc(p.note || '') + '</td></tr>').join('') + '</table>'
       : '<p class="muted">Худалдан авалтын бүртгэл оруулаагүй байна. ArcGIS энэ мэдээллийг программаар өгдөггүй тул сайтын кодонд (credits.js → PURCHASES) гараар бичнэ.</p>';
     box.innerHTML = '<div class="crk">' + k.join('') + '</div>'
-      + '<div class="crrow"><div class="crb"><h3>Кредитийн үлдэгдэл<span class="fill"></span>' + seg + '</h3><p>' + (S.buys.length ? 'Худалдан авалт (▲) ба дууссан өдөр (●) тэмдэглэгдэнэ' : 'Өнөөдрийн үлдэгдлээс зарцуулалтыг ухрааж тооцсон. Худалдан авалтын бүртгэл нэмэгдэхэд өмнөх хэсэг нь зөв болно.') + '</p>' + balSvg(S) + '</div>'
+      + '<div class="crrow"><div class="crb"><h3>' + (S.buys.length ? 'Кредитийн үлдэгдэл' : 'Хуримтлагдсан зарцуулалт') + '<span class="fill"></span>' + seg + '</h3><p>' + (S.buys.length ? 'Худалдан авалт (▲) ба дууссан өдөр (●) тэмдэглэгдэнэ' : 'Сонгосон хугацааны эхнээс хэдэн кредит зарцуулсныг өсөхөөр харуулна. Худалдан авалтын бүртгэл нэмэгдвэл үлдэгдлийн график болно.') + '</p>' + balSvg(S) + '</div>'
       + '<div class="crb"><h3>Сарын зарцуулалт</h3><p>Төрөл тус бүрээр, кредит ба үнэ ($)</p>' + monSvg(S) + '</div></div>'
       + '<div class="crb" style="margin-top:14px"><h3>Өдөр тутмын зарцуулалт (сүүлийн ' + Math.min(RANGE, 120) + ' хоног)</h3>' + lg + daySvg(S) + '</div>'
       + '<div class="crrow"><div class="crb"><h3>' + (pn.length ? 'Notebook тус бүрийн зарцуулалт (30 хоног)' : 'Юунд зарцуулсан (1 жил)') + '</h3><p>' + (pn.length ? 'Аль notebook хамгийн их кредит зарцуулдгийг харуулна' : 'ArcGIS-ийн хэрэглээний тайлангийн ангиллаар') + '</p>' + nbT + '</div>'
       + '<div class="crb"><h3>Худалдан авалтын түүх</h3><p>Хэзээ, хэдэн кредит, ямар үнээр авсан</p>' + buyT
       + '<div class="crprice">1 кредитийн үнэ: <input id="crPrice" type="number" step="0.01" min="0" value="' + PRICE + '"> $ <span class="muted">(анхдагч $' + PRICE_DEFAULT + ', энэ хөтөчид хадгалагдана)</span></div>'
       + (sub ? '<p style="margin:8px 0 0;font-size:12.5px">ArcGIS захиалга дуусах огноо: <b>' + esc(sub) + '</b></p>' : '') + '</div></div>'
-      + '<div class="crnote"><b>Кредит юунд зарцуулагддаг вэ?</b> Хуваарьт notebook ажилласан хугацаагаар, feature давхаргын хадгалалт (10 МБ тутамд сард 2.4 кредит), хавсралт/файлын хадгалалт (1 ГБ тутамд сард 1.2 кредит), геокод болон шинжилгээний үйлдлүүд. Кредит дуусахад хуваарьт notebook-ууд эхлэхгүй, лабын шинэ өгөгдөл сайтад орохгүй. Үнэ, доллар нь ойролцоо тооцоо.</div>';
+      + '<div class="crnote"><b>Кредит юунд зарцуулагддаг вэ?</b> Feature давхаргын хадгалалт (10 МБ тутамд сард 2.4 кредит, ихэвчлэн хамгийн том хэсэг), файл, хавсралт, notebook-ийн файлын хадгалалт (1 ГБ тутамд сард 1.2 кредит), хуваарьт notebook ажилласан хугацаа, Survey123-ийн тайлан үүсгэлт. Хадгалалтын кредит notebook зогссон ч өдөр бүр хасагдана. Кредит дуусахад хуваарьт notebook-ууд эхлэхгүй, лабын шинэ өгөгдөл сайтад орохгүй. Үнэ, доллар нь ойролцоо тооцоо.</div>';
     box.querySelectorAll('.crseg button').forEach((b) => b.addEventListener('click', () => { RANGE = +b.dataset.r; render(); }));
     const pi = $('crPrice'); if (pi) pi.addEventListener('change', () => { const v = parseFloat(pi.value); if (v > 0) { PRICE = v; try { localStorage.setItem('ett_credit_price', String(v)); } catch (e) { /* хаалттай */ } render(); } });
   }
