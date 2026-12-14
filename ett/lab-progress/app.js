@@ -112,7 +112,7 @@
       'tc.left': '{0} үлдсэн', 'tc.done': 'Бүрэн дууссан', 'tc.pace': '≈ {0} / 7 хоног · дуусах ≈ {1}', 'tc.stale': 'Сүүлийн {0} хоногт хийгдээгүй', 'tc.noPlan': 'Захиалгагүй', 'tc.over': 'Захиалгаас {0}-аар илүү',
       'tc.tip': 'Дарж зөвхөн энэ шинжилгээг харах', 'tc.period': 'Энэ хугацаанд: {0}',
       'm.total': 'Нийт', 'm.noPlan': 'захиалгагүй', 'm.lab': 'лабын нэмэлт',
-      'col.hole': 'Цооног', 'col.prog': 'Гүйцэтгэл', 'col.last': 'Сүүлд', 'col.date': 'Огноо', 'col.name': 'Хүн', 'col.note': 'Тэмдэглэл', 'col.sum': 'Нийт', 'col.test': 'Шинжилгээ',
+      'col.hole': 'Цооног', 'col.prog': 'Гүйцэтгэл', 'col.last': 'Сүүлд', 'col.date': 'Огноо', 'col.name': 'Хүн', 'col.reg': 'Бүртгэсэн', 'fg.prep': 'Бэлтгэл', 'fg.phys': 'Физик шинж', 'fg.str': 'Бат бэх', 'fg.dur': 'Тэсвэр', 'tsd.prep': 'Бэлтгэл', 'tsd.mc': 'Чийг', 'tsd.dens': 'Нягт', 'tsd.sg': 'Х.жин', 'tsd.bts': 'Сунал.', 'tsd.ucs': 'Нэг тэнх.', 'tsd.tri': 'Гурван тэнх.', 'tsd.dsh': 'Шилж.', 'tsd.slk': 'Слайк', 'tsd.msn': 'Ч.мэдр.', 'col.note': 'Тэмдэглэл', 'col.sum': 'Нийт', 'col.test': 'Шинжилгээ',
       'col.done': 'Хийсэн', 'col.plan': 'Захиалсан', 'col.left': 'Үлдсэн', 'col.pct': '%', 'col.pace': '7 хоногийн хурд', 'col.eta': 'Дуусах ≈', 'col.value': 'Утга', 'col.period': 'Хугацаа',
       'h.search': 'Цооног хайх', 'h.count': '{0} цооног', 'h.pick': 'Жагсаалтаас цооног сонгоно уу', 'h.sum': '{0} – {1} · {2} бүртгэл · {3} шинжилгээ', 'h.entries': 'Бүртгэлүүд', 'h.samples': 'Захиалгад {0} дээж',
       'h.noOrder': 'Энэ цооног ажлын захиалгад алга (лабын нэмэлт шинжилгээ)', 'h.timeline': 'Хийсэн шинжилгээ огноогоор',
@@ -189,7 +189,7 @@
       'tc.left': '{0} left', 'tc.done': 'Complete', 'tc.pace': '≈ {0} / week · finish ≈ {1}', 'tc.stale': 'Not done in the last {0} days', 'tc.noPlan': 'Not ordered', 'tc.over': '{0} over the order',
       'tc.tip': 'Click to show only this test', 'tc.period': 'In the period: {0}',
       'm.total': 'Total', 'm.noPlan': 'no order', 'm.lab': 'lab extra',
-      'col.hole': 'Hole', 'col.prog': 'Progress', 'col.last': 'Last', 'col.date': 'Date', 'col.name': 'Person', 'col.note': 'Note', 'col.sum': 'Total', 'col.test': 'Test',
+      'col.hole': 'Hole', 'col.prog': 'Progress', 'col.last': 'Last', 'col.date': 'Date', 'col.name': 'Person', 'col.reg': 'Logged by', 'fg.prep': 'Prep', 'fg.phys': 'Physical', 'fg.str': 'Strength', 'fg.dur': 'Durability', 'tsd.prep': 'Prep', 'tsd.mc': 'Moist', 'tsd.dens': 'Density', 'tsd.sg': 'SG', 'tsd.bts': 'BTS', 'tsd.ucs': 'UCS', 'tsd.tri': 'Triaxial', 'tsd.dsh': 'Shear', 'tsd.slk': 'Slake', 'tsd.msn': 'M.sens', 'col.note': 'Note', 'col.sum': 'Total', 'col.test': 'Test',
       'col.done': 'Done', 'col.plan': 'Ordered', 'col.left': 'Left', 'col.pct': '%', 'col.pace': 'Per week', 'col.eta': 'Finish ≈', 'col.value': 'Value', 'col.period': 'Period',
       'h.search': 'Find hole', 'h.count': '{0} holes', 'h.pick': 'Pick a hole from the list', 'h.sum': '{0} – {1} · {2} entries · {3} tests', 'h.entries': 'Entries', 'h.samples': '{0} samples in the order',
       'h.noOrder': 'This hole is not in the work order (extra lab tests)', 'h.timeline': 'Tests done by date',
@@ -1049,19 +1049,39 @@
   }
 
   /* ---------------- 3. Өдөр тутмын бүртгэл ---------------- */
+  // Өдөр тутмын хүснэгтүүд: шинжилгээний 4 бүлгийн гарчиг, өнгөт эрчимтэй тоо, «Нийт» зурвас
+  function famHeadRow(thead, lead) {
+    const g = el('tr', { class: 'fgrow' }, thead); el('th', { colspan: lead }, g, '');
+    FAMS.forEach((f) => { const n = TK.filter((k) => famOf(k) === f).length; el('th', { colspan: n, class: 'fgh', style: 'color:' + FAM_C[f] + ';border-bottom-color:' + FAM_C[f] }, g, t('fg.' + f)); });
+    el('th', null, g, '');
+  }
+  function testHeads(thr) { TK.forEach((k) => el('th', { scope: 'col', class: 'num', title: t('t.' + k) }, thr, t('tsd.' + k))); }
+  function hvCell(tr, v, k, mx) {
+    if (!v) { el('td', { class: 'num z' }, tr, '·'); return; }
+    const td = el('td', { class: 'num' }, tr), a = Math.round((0.08 + 0.32 * Math.min(1, v / (mx || 1))) * 255);
+    el('span', { class: 'hv', style: 'background:' + FAM_C[famOf(k)] + a.toString(16).padStart(2, '0') }, td, fmtI(v));
+  }
+  function totCell(tr, v, mx) { const td = el('td', { class: 'num dtot' }, tr); el('b', null, td, fmtI(v)); el('i', { style: 'width:' + Math.max(2, Math.round(v / (mx || 1) * 60)) + 'px' }, td); }
+  const WD_MN = ['Ня', 'Да', 'Мя', 'Лх', 'Пү', 'Ба', 'Бя'], WD_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const wdOf = (d) => (LANG === 'en' ? WD_EN : WD_MN)[new Date(d + 'T00:00:00Z').getUTCDay()];
   function dayTable(wrap, rows, o) {
     o = o || {};
-    const tb = el('table', { class: 'tbl dtbl' }, wrap), thr = el('tr', null, el('thead', null, tb));
-    el('th', { scope: 'col' }, thr, t('col.date')); if (!o.noHole) el('th', { scope: 'col' }, thr, t('col.hole')); el('th', { scope: 'col', class: 'opt' }, thr, t('col.name'));
-    TK.forEach((k) => el('th', { scope: 'col', class: 'num tw' }, thr, t('t.' + k))); el('th', { scope: 'col', class: 'num' }, thr, t('col.sum')); el('th', { scope: 'col' }, thr, t('col.note'));
-    const body = el('tbody', null, tb);
-    rows.slice(0, 1500).forEach((r) => {
-      const tr = el('tr', o.hl && o.hl(r) ? { class: 'hl' } : null, body);
-      el('td', { class: 'nw' }, tr, fmtDate(r.date));
-      if (!o.noHole) { const td = el('td', { class: 'nw' }, tr); const b = el('button', { type: 'button', class: 'linkbtn' }, td, r.hole); b.addEventListener('click', () => openHole(r.hole)); }
-      el('td', { class: 'opt nw' }, tr, r.name || '–');
-      TK.forEach((k) => el('td', { class: 'num' }, tr, r.c[k] ? fmtI(r.c[k]) : ''));
-      el('td', { class: 'num', style: 'font-weight:700' }, tr, fmtI(r.n));
+    const tb = el('table', { class: 'tbl dtbl dpretty' }, wrap), th = el('thead', null, tb);
+    famHeadRow(th, o.noHole ? 2 : 3);
+    const thr = el('tr', null, th);
+    el('th', { scope: 'col' }, thr, t('col.date')); if (!o.noHole) el('th', { scope: 'col' }, thr, t('col.hole')); el('th', { scope: 'col', class: 'opt' }, thr, t('col.reg'));
+    testHeads(thr); el('th', { scope: 'col', class: 'num dtot' }, thr, t('col.sum')); el('th', { scope: 'col' }, thr, t('col.note'));
+    const body = el('tbody', null, tb), list = rows.slice(0, 1500);
+    const mx = Math.max(1, ...list.map((r) => Math.max(...TK.map((k) => r.c[k] || 0)))), mxN = Math.max(1, ...list.map((r) => r.n));
+    let prev = null;
+    list.forEach((r) => {
+      const first = r.date !== prev; prev = r.date;
+      const tr = el('tr', { class: [first ? 'dfirst' : '', o.hl && o.hl(r) ? 'hl' : ''].join(' ').trim() || null }, body);
+      const dt = el('td', { class: 'nw ddate' }, tr); if (first) { el('b', null, dt, fmtDate(r.date)); el('small', null, dt, ' ' + wdOf(r.date)); }
+      if (!o.noHole) { const td = el('td', { class: 'nw' }, tr); const b = el('button', { type: 'button', class: 'linkbtn hlink' }, td, r.hole); b.addEventListener('click', () => openHole(r.hole)); }
+      el('td', { class: 'opt nw dmut' }, tr, r.name || '–');
+      TK.forEach((k) => hvCell(tr, r.c[k], k, mx));
+      totCell(tr, r.n, mxN);
       const nt = el('td', { class: 'note2' }, tr, r.note || ''); if (r.dup) el('span', { class: 'flag' }, nt, t('dq.dup'));
     });
     return tb;
@@ -1184,20 +1204,24 @@
     const by = new Map(); FROWS.forEach((r) => { if (r.dup) return; if (!by.has(r.hole)) by.set(r.hole, { c: zero(), d: new Set(), n: 0 }); const x = by.get(r.hole); TK.forEach((k) => { x.c[k] += r.c[k]; }); x.d.add(r.date); x.n += r.n; });
     const hs = FHOLES.filter((h) => by.has(h));
     if (!hs.length) { el('div', { class: 'empty' }, w, t('noData')); return; }
-    const tb = el('table', { class: 'tbl dtbl dsum' }, w), thr = el('tr', null, el('thead', null, tb));
+    hs.sort((x, y) => by.get(y).n - by.get(x).n);   // нийт шинжилгээгээр, ихээс бага
+    const tb = el('table', { class: 'tbl dtbl dsum dpretty' }, w), th = el('thead', null, tb);
+    famHeadRow(th, 2);
+    const thr = el('tr', null, th);
     el('th', { scope: 'col' }, thr, t('col.hole')); el('th', { scope: 'col', class: 'num' }, thr, t('dy.days'));
-    TK.forEach((k) => el('th', { scope: 'col', class: 'num tw' }, thr, t('t.' + k))); el('th', { scope: 'col', class: 'num' }, thr, t('col.sum'));
+    testHeads(thr); el('th', { scope: 'col', class: 'num dtot' }, thr, t('col.sum'));
     const body = el('tbody', null, tb), tot = { c: zero(), d: new Set(), n: 0 };
+    const mx = Math.max(1, ...hs.map((h) => Math.max(...TK.map((k) => by.get(h).c[k])))), mxN = Math.max(1, ...hs.map((h) => by.get(h).n));
     hs.forEach((h) => {
       const x = by.get(h), tr = el('tr', { class: DSEL === h ? 'sel' : null, tabindex: 0 }, body);
-      el('td', { class: 'hole' }, tr, h); el('td', { class: 'num' }, tr, fmtI(x.d.size));
-      TK.forEach((k) => { el('td', { class: 'num' }, tr, x.c[k] ? fmtI(x.c[k]) : ''); tot.c[k] += x.c[k]; });
-      el('td', { class: 'num', style: 'font-weight:700' }, tr, fmtI(x.n)); x.d.forEach((d) => tot.d.add(d)); tot.n += x.n;
+      const hc = el('td', { class: 'hole' }, tr); el('span', { class: 'hlink' }, hc, h); el('td', { class: 'num dmut' }, tr, fmtI(x.d.size));
+      TK.forEach((k) => { hvCell(tr, x.c[k], k, mx); tot.c[k] += x.c[k]; });
+      totCell(tr, x.n, mxN); x.d.forEach((d) => tot.d.add(d)); tot.n += x.n;
       const go = () => dsel(DSEL === h ? '' : h); tr.addEventListener('click', go); tr.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
     });
     const ft = el('tr', null, el('tfoot', null, tb));
     el('td', null, ft, t('dy.allHoles')); el('td', { class: 'num' }, ft, fmtI(tot.d.size));
-    TK.forEach((k) => el('td', { class: 'num' }, ft, tot.c[k] ? fmtI(tot.c[k]) : '')); el('td', { class: 'num' }, ft, fmtI(tot.n));
+    TK.forEach((k) => el('td', { class: 'num' }, ft, tot.c[k] ? fmtI(tot.c[k]) : '·')); el('td', { class: 'num dtot' }, ft, fmtI(tot.n));
   }
 
   /* ---------------- 4. Захиалгын хуудас ---------------- */
@@ -2862,7 +2886,7 @@
       rows: P.map((p) => [t('t.' + p.k), p.done, p.plan, p.left, pctF(p.done, p.plan), Math.round(p.perWeek), p.eta || (p.left ? '–' : t('tc.done')), p.last || '']) };
     R.mxT = { title: t('rep.tMatrix'), cols: [C(t('col.hole'))].concat(TK.map((k) => C(t('ts.' + k)))).concat([C(t('col.pct'))]),
       rows: FHOLES.map((h) => { const r = holeRow(h); return [h].concat(TK.map((k) => (r.plan ? fmtI(r.done[k]) + '/' + fmtI(r.plan[k]) : (r.done[k] ? fmtI(r.done[k]) : '')))).concat([r.pl ? pctF(r.dn, r.pl) : t('m.noPlan')]); }) };
-    R.dayT = { title: t('rep.tDays'), cols: [C(t('col.date')), C(t('col.hole')), C(t('col.name'))].concat(TK.map((k) => C(t('ts.' + k), 'int'))).concat([C(t('col.sum'), 'int'), C(t('col.note'))]),
+    R.dayT = { title: t('rep.tDays'), cols: [C(t('col.date')), C(t('col.hole')), C(t('col.reg'))].concat(TK.map((k) => C(t('ts.' + k), 'int'))).concat([C(t('col.sum'), 'int'), C(t('col.note'))]),
       rows: FROWS.map((r) => [r.date, r.hole, r.name].concat(TK.map((k) => r.c[k] || null)).concat([r.n, [r.note, r.dup ? t('dq.dup') : ''].filter(Boolean).join(' · ')])) };
     if (ADMIN) { const dq = []; runChecks().forEach((c) => c.rows.forEach((x) => dq.push([t('sev.' + c.sev), t('dq.' + c.id), x.date, x.hole, x.who, String(x.val)]))); R.dqT = { title: t('rep.tDq'), cols: [C('Severity'), C('Check'), C(t('col.date')), C(t('col.hole')), C(t('col.name')), C(t('col.value'))], rows: dq }; }
     return R;
