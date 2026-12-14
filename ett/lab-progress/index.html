@@ -145,9 +145,14 @@ body:not(.is-admin) .adm{display:none !important}
 .cell span{position:relative;display:flex;align-items:center;justify-content:center;height:100%;font-weight:600;color:var(--ink);font-size:12px}
 .cell.done span{color:#14532d}.cell.na{background:transparent}.cell.na span{color:#b9c0c7;font-weight:400}
 .cell.over{outline:2px solid #dc3c3d;outline-offset:-2px}
+.cell.fam{background:color-mix(in srgb,var(--fc) 13%,#fff)}.cell.fam i{opacity:.5}.cell.fam span{color:color-mix(in srgb,var(--fc) 70%,#000)}
+.cell.fam.full i{opacity:1}.cell.fam.full span{color:#fff}
+.mx tr.grp th{position:static;background:#fff;border-bottom:0;padding:2px 3px 0}
+.mx tr.grp th.g{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--c);padding:4px 3px 4px;border-bottom:2px solid var(--c);background:#fff}
+.mx tr.grp th.g0{background:#fff}
 .mx tfoot td{font-weight:700;border-top:2px solid var(--line);background:#fafbfc}
 .mx tfoot td:first-child{background:#fafbfc}
-.mxwrap{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:10px}
+.mxwrap{overflow:auto;max-height:max(560px,calc(100vh - 190px));border:1px solid var(--line);border-radius:10px}
 .tag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:999px;background:#eef4fb;color:#1f4f8f;margin-left:6px;vertical-align:1px}
 .flag{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:999px;background:#fff4e5;color:#7a4a00;margin-left:6px}
 /* Сүүлийн бүртгэл */
@@ -633,7 +638,12 @@ body.is-sum .layout{grid-template-columns:minmax(0,1fr)}
 
     <!-- 1. Тойм -->
     <section class="panel" id="p-overview" role="tabpanel" aria-labelledby="t-overview">
-      <div class="grid kpis" id="kpis"></div>
+      <div class="card">
+        <div class="mxwrap" id="matrix"></div>
+      </div>
+      <!-- 2026-12-14: доорх хэсгүүд нуугдсан («Өдөр тутмын бүртгэл»-д ижил мэдээлэл бий). Буцаах бол hidden-ийг авна. -->
+      <div id="ovMore" hidden>
+      <div class="grid kpis mt" id="kpis"></div>
       <div class="card mt">
         <div class="hd"><h2><span data-i18n="c.prog">Ажлын захиалгын гүйцэтгэл</span> <small data-i18n="c.progSub">хийсэн / захиалсан · үлдсэн · сүүлийн 4 долоо хоногийн хурдаар дуусах огноо</small></h2></div>
         <div class="tgrid" id="testGrid"></div>
@@ -647,9 +657,6 @@ body.is-sum .layout{grid-template-columns:minmax(0,1fr)}
         </div>
         <div class="card"><div class="hd"><h2 data-i18n="c.latest">Сүүлийн бүртгэл</h2></div><div class="lat" id="latest"></div></div>
       </div>
-      <div class="card mt">
-        <div class="hd"><h2><span data-i18n="c.matrix">Цооног × шинжилгээ</span> <small data-i18n="c.matrixSub">хийсэн / захиалсан · мөрөн дээр дарж цооногийг нээнэ</small></h2></div>
-        <div class="mxwrap" id="matrix"></div>
       </div>
     </section>
 
@@ -888,7 +895,7 @@ body.is-sum .layout{grid-template-columns:minmax(0,1fr)}
 <script src="sumx.js?v=20261214n"></script>
 <script src="qcx.js?v=20261214n"></script>
 <script src="speedx.js?v=20261214n"></script>
-<script src="app.js?v=20261214t"></script>
+<script src="app.js?v=20261214w"></script>
 <script src="tooltip.js?v=20261214n"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'lab-progress', base: '../' }); LP.boot();</script>
