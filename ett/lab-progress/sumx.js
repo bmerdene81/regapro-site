@@ -23,7 +23,7 @@
       corr: 'Хамаарал', corrSub: 'дээж бүрийн утга (давтан туршилтын дундаж)', depthAx: 'Гүн, м', colBy: 'Өнгө', logX: 'лог X', logY: 'лог Y',
       nPts: (n) => n + ' цэг', r2: 'R²', noPts: 'Энэ хоёр туршилт хоёулаа хийгдсэн дээж алга', eqLin: 'шугаман', eqPow: 'зэрэгт',
       ratio: (v) => 'UCS / BTS медиан ' + v, over: (n) => n ? 'ρd > SG: ' + n + ' дээж — шалгах' : 'ρd ≤ SG — бүгд зөв', clipped: 'хүрээнээс гадуурх цэгийг захад үзүүлэв', ptHint: 'цэг дээр дарвал дээжийн паспорт',
-      tn: { prep: 'Бэлтгэл', dens: 'Нягт', mc: 'Чийг', sg: 'Хувийн жин', bts: 'Суналт', ucs: 'UCS', tri: 'Гурван тэнхлэг', dsh: 'Шилжээс', slk: 'Слайк', msn: 'Ч. мэдрэмтгий', depth: 'Гүн' }
+      tn: { prep: 'Дээж бэлтгэл', dens: 'Нягт', mc: 'Чийгийн агууламж', sg: 'Хувийн жин', bts: 'Суналтын бат бөх', ucs: 'Нэг тэнхлэгийн шахалтын бат бөх', tri: 'Гурван тэнхлэгийн шахалтын бат бөх', dsh: 'Шилжилтийн бат бөх', slk: 'Усанд задрах тэсвэр', msn: 'Чийгэнд мэдрэмтгий байдал', depth: 'Гүн' }
     },
     en: {
       noLith: 'No lithology', zone: 'Zone', seam: 'Seam', seamOf: (s) => 'Seam ' + s + ' (in the seam, or its roof / floor)', noSeamT: 'No seam', noZone: 'Unknown', hole: 'Hole', lith: 'Lithology', depth: 'Depth', all: 'All', clear: 'Clear',
@@ -36,7 +36,7 @@
       corr: 'Correlation', corrSub: 'one point per sample (repeat tests averaged)', depthAx: 'Depth, m', colBy: 'Colour', logX: 'log X', logY: 'log Y',
       nPts: (n) => n + ' points', r2: 'R²', noPts: 'No samples have both of these tests', eqLin: 'linear', eqPow: 'power',
       ratio: (v) => 'median UCS / BTS ' + v, over: (n) => n ? 'ρd > SG: ' + n + ' samples — check' : 'ρd ≤ SG for all', clipped: 'points outside the range are drawn at the edge', ptHint: 'click a point for the sample passport',
-      tn: { prep: 'Sample prep', dens: 'Density', mc: 'Moisture', sg: 'Specific gravity', bts: 'Tensile', ucs: 'UCS', tri: 'Triaxial', dsh: 'Direct shear', slk: 'Slake', msn: 'Moist. sens.', depth: 'Depth' }
+      tn: { prep: 'Sample preparation', dens: 'Density', mc: 'Moisture content', sg: 'Specific gravity', bts: 'Tensile strength (BTS)', ucs: 'Uniaxial compressive strength (UCS)', tri: 'Triaxial compressive strength', dsh: 'Direct shear strength', slk: 'Slake durability', msn: 'Moisture sensitivity', depth: 'Depth' }
     }
   };
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
