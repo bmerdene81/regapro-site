@@ -210,6 +210,16 @@ body:not(.is-admin) .adm{display:none !important}
 .dtbl tr.hl td{background:#fff6d6!important}
 .dyday{font-size:12.5px;color:var(--ink-2);display:flex;gap:10px;align-items:center}
 .dyday:not(:empty){margin:-2px 0 8px}
+.dpretty{border-collapse:separate;border-spacing:0}
+.dpretty tr.fgrow th{padding:4px 8px 3px;border-bottom:3px solid transparent;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;text-align:center;white-space:nowrap;background:#fff}
+.dpretty tr.fgrow th:first-child,.dpretty tr.fgrow th:last-child{border-bottom:0}
+.dpretty th{white-space:nowrap}
+.dpretty td.z{color:#c9d1d8}
+.dpretty .hv{display:inline-block;min-width:30px;padding:2px 7px;border-radius:6px;font-weight:600;color:#1d2a33;font-variant-numeric:tabular-nums}
+.dpretty .dtot{border-left:1px solid var(--line);padding-right:10px}.dpretty td.dtot b{font-size:13.5px}.dpretty td.dtot i{display:block;height:3px;background:#1B4560;opacity:.5;border-radius:2px;margin:3px 0 0 auto}
+.dpretty tr.dfirst td{border-top:1px solid #dfe5ea}.dpretty .ddate small{color:#8a949d;margin-left:2px}
+.dpretty .dmut{color:#8a949d}
+.dpretty .hlink{color:#1B4560;font-weight:600;text-decoration:none;border-bottom:1px dashed #9fb3c2}
 .dsum tbody tr{cursor:pointer}.dsum tbody tr:hover td{background:#eef4f8}
 .dsum tr.sel td{background:#e8f2e8!important}.dsum tr.sel td:first-child{box-shadow:inset 3px 0 0 #2e7d32}
 .dsum tfoot td{font-weight:700;border-top:2px solid var(--line);background:#fafbfc;position:sticky;bottom:0}
@@ -800,7 +810,7 @@ body.is-sum .layout{grid-template-columns:minmax(0,1fr)}
 <script src="sumx.js?v=20261209a"></script>
 <script src="qcx.js?v=20261210j"></script>
 <script src="speedx.js?v=20261210j"></script>
-<script src="app.js?v=20261213a"></script>
+<script src="app.js?v=20261214a"></script>
 <script src="tooltip.js?v=20261209g"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'lab-progress', base: '../' }); LP.boot();</script>
