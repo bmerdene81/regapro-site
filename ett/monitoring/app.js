@@ -35,8 +35,8 @@
       'p.7': '7 хоног', 'p.30': '30 хоног', 'p.90': '90 хоног', 'p.month': 'Энэ сар', 'p.all': 'Бүгд',
       loading: 'Өгөгдөл ачаалж байна…', noData: 'Сонгосон хугацаанд хэмжилт алга.', unknown: 'Тодорхойгүй', yes: 'Тийм', no: 'Үгүй', other: 'Бусад',
       'k.last': 'Сүүлийн хяналт', 'ago.m': '{0} минутын өмнө', 'ago.h': '{0} цагийн өмнө', 'ago.d': '{0} өдрийн өмнө', 'k.by': '{0}', 'k.days': 'Хяналт хийсэн өдөр', 'k.daysSub': '{0} өдрөөс · хийгдээгүй {1}',
-      'k.recs': 'Хэмжилт', 'k.recsSub': '{0} бүртгэл · {1} уншилт', 'k.out': 'Хязгаараас гарсан', 'k.outSub': 'Уншилтын {0} · сүүлийн 7 хоногт {1}',
-      'k.cond': 'Дээжийн байдал хэвийн', 'k.condSub': '«Үгүй» гэсэн: {0}', 'k.air': 'Гадна агаар', 'k.airSub': 'Хугацаанд: {0} … {1} °C',
+      'k.recs': 'Хэмжилт', 'k.recsSub': '{0} бүртгэл · {1} уншилт', 'k.recsSub2': '{0} уншилт: байршил {1} · сав {2} · гадна {3}', 'k.out': 'Хязгаараас гарсан', 'k.outSub': 'Уншилтын {0} · сүүлд {1}', 'k.outNone': 'Бүх уншилт хязгаарт',
+      'k.cond': 'Дээжийн байдал хэвийн', 'k.condSub': '«Үгүй» гэсэн: {0}', 'k.condSub2': '{0} бүртгэлийн {1} нь «Үгүй» · сүүлд {2}', 'k.condAll': '{0} бүртгэл бүгд «Тийм»', 'k.air': 'Гадна агаар', 'k.airSub': 'Хугацаанд: {0} … {1} °C', 'k.airLast': 'Сүүлд {0}',
       'u.d': 'өдөр',
       'c.locs': 'Байршил бүрийн одоогийн байдал', 'c.trend': 'Температурын явц', 'c.trendSub': '· ногоон зурвас — зөвшөөрөгдөх хязгаар', 'c.cal': 'Хяналтын хуанли', 'c.calSub': '· өдөр бүрийн хяналтын тоо, улаан хүрээ — хязгаараас гарсан',
       'c.coolers': 'Сав (cooler)', 'c.range': 'Байршил бүрийн хүрээ (доод · дундаж · дээд)', 'c.hist': 'Температурын тархалт', 'c.month': 'Сар бүрээр', 'c.readings': 'Хэмжилтийн жагсаалт',
@@ -86,8 +86,8 @@
       'p.7': '7 days', 'p.30': '30 days', 'p.90': '90 days', 'p.month': 'This month', 'p.all': 'All',
       loading: 'Loading data…', noData: 'No readings in the selected period.', unknown: 'Not recorded', yes: 'Yes', no: 'No', other: 'Other',
       'k.last': 'Latest check', 'ago.m': '{0} min ago', 'ago.h': '{0} h ago', 'ago.d': '{0} days ago', 'k.by': '{0}', 'k.days': 'Days checked', 'k.daysSub': 'of {0} · missed {1}',
-      'k.recs': 'Readings', 'k.recsSub': '{0} records · {1} readings', 'k.out': 'Out of range', 'k.outSub': '{0} of readings · last 7 days {1}',
-      'k.cond': 'Samples in good condition', 'k.condSub': '“No” answers: {0}', 'k.air': 'Outside air', 'k.airSub': 'In period: {0} … {1} °C',
+      'k.recs': 'Readings', 'k.recsSub': '{0} records · {1} readings', 'k.recsSub2': '{0} readings: locations {1} · coolers {2} · outside {3}', 'k.out': 'Out of range', 'k.outSub': '{0} of readings · last {1}', 'k.outNone': 'All readings within range',
+      'k.cond': 'Samples in good condition', 'k.condSub': '“No” answers: {0}', 'k.condSub2': '{1} of {0} records “No” · last {2}', 'k.condAll': 'All {0} records “Yes”', 'k.air': 'Outside air', 'k.airSub': 'In period: {0} … {1} °C', 'k.airLast': 'Last {0}',
       'u.d': 'd',
       'c.locs': 'Current state by location', 'c.trend': 'Temperature trend', 'c.trendSub': '· green band — allowed range', 'c.cal': 'Check calendar', 'c.calSub': '· checks per day, red outline — out of range',
       'c.coolers': 'Coolers', 'c.range': 'Range by location (min · mean · max)', 'c.hist': 'Temperature distribution', 'c.month': 'By month', 'c.readings': 'Readings',
@@ -144,7 +144,7 @@
   const fmtI = (v) => fmt(v, 0);
   const fmtT = (v) => (v == null || !isFinite(v)) ? '–' : (Math.round(v * 10) / 10).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 1 });
   const fmtT1 = (v) => (v == null || !isFinite(v)) ? '–' : (Math.round(v * 10) / 10).toFixed(1);
-  const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '–';
+  const pct = (a, b) => { if (!b) return '–'; if (!a) return '0%'; const p = a / b * 100; if (a < b && p > 99) return '99%'; return (p < 10 ? Math.max(0.1, Math.round(p * 10) / 10) : Math.round(p)) + '%'; };   // 10%-иас бага бол 1 оронтой бутархай (0.2%), 0 биш бол 0% гэж харуулахгүй
   const pctF = (a, b) => b ? (a < b ? Math.min(99, Math.floor(a / b * 100)) : 100) + '%' : '–';   // бүрэн биш бол 100% гэж харуулахгүй
   const ubIso = (ms) => new Date(ms + CONFIG.tzOffsetH * 3600e3).toISOString().slice(0, 16);
   const ubDate = (ms) => ubIso(ms).slice(0, 10);
@@ -618,13 +618,20 @@
     kpi(box, t('k.last'), lr ? fmtDateAuto(lr.date) : '–', lr ? lr.iso.slice(11, 16) : '', lr ? [ago(lr.ms), lr.person || ''] : [], stale ? 'warn' : null);
     const total = dayDiff(F.from, F.to) + 1, dm = dayMap(FREC, FREAD), checked = [...dm.keys()].filter((d) => d >= F.from && d <= F.to).length;
     kpi(box, t('k.days'), fmtI(checked), '', [t('k.daysSub', fmtI(total), fmtI(total - checked))], total - checked > 2 ? 'warn' : null);
-    const rr = roomReads(FREAD), out = rr.filter(isOut), s7 = addDays(F.to, -6);
-    kpi(box, t('k.recs'), fmtI(FREC.length), '', [t('k.recsSub', fmtI(FREC.length), fmtI(rr.length))]);
-    kpi(box, t('k.out'), fmtI(out.length), '', [t('k.outSub', pct(out.length, rr.length), fmtI(out.filter((x) => x.r.date >= s7).length))], out.length ? 'bad' : 'good');
-    const ans = FREC.filter((r) => r.good), yes = ans.filter((r) => r.good === 'Yes').length;
-    kpi(box, t('k.cond'), pctF(yes, ans.length), '', [t('k.condSub', fmtI(ans.length - yes))], ans.length - yes ? 'bad' : null);
+    // Бүх тоо сонгосон хугацаа (шүүлтүүр)-ны дотор тооцогдоно
+    const rr = roomReads(FREAD), out = rr.filter(isOut);
+    const nCool = rr.filter((x) => isCool(x.k)).length;
+    kpi(box, t('k.recs'), fmtI(FREC.length), '', [t('k.recsSub2', fmtI(FREAD.length), fmtI(rr.length - nCool), fmtI(nCool), fmtI(FREAD.length - rr.length))]);
+    const oc = { freeze: 0, low: 0, high: 0 }; out.forEach((x) => { oc[status(x.k, x.v)]++; });
+    const lastOut = out.length ? out.reduce((m, x) => x.r.ms > m.r.ms ? x : m, out[0]) : null;
+    kpi(box, t('k.out'), fmtI(out.length), '', out.length
+      ? [['freeze', 'low', 'high'].filter((s) => oc[s]).map((s) => stLbl(s) + ' ' + fmtI(oc[s])).join(' · '), t('k.outSub', pct(out.length, rr.length), fmtDateAuto(lastOut.r.date))]
+      : [t('k.outNone')], out.length ? 'bad' : 'good');
+    const ans = FREC.filter((r) => r.good), no = ans.filter((r) => r.good !== 'Yes');
+    const lastNo = no.length ? no[no.length - 1] : null;
+    kpi(box, t('k.cond'), pctF(ans.length - no.length, ans.length), '', [no.length ? t('k.condSub2', fmtI(ans.length), fmtI(no.length), fmtDateAuto(lastNo.date)) : t('k.condAll', fmtI(ans.length))], !no.length ? 'good' : (ans.length - no.length) / ans.length >= 0.95 ? 'warn' : 'bad');
     const air = FREAD.filter((x) => x.k === OUT.k);
-    if (air.length) kpi(box, t('k.air'), fmtT(air[air.length - 1].v), '°C', [t('k.airSub', fmtT(Math.min(...air.map((x) => x.v))), fmtT(Math.max(...air.map((x) => x.v))))]);
+    if (air.length) { const la = air[air.length - 1]; kpi(box, t('k.air'), fmtT(la.v), '°C', [t('k.airLast', fmtDateAuto(la.r.date) + ' ' + la.r.iso.slice(11, 16)), t('k.airSub', fmtT(Math.min(...air.map((x) => x.v))), fmtT(Math.max(...air.map((x) => x.v))))]); }
     renderLocCards(); renderTrend($('trendChart'), $('trendLegend'), FREAD.filter((x) => !isCool(x.k)), true);
     const st = allStats(FREAD);
     const rc = $('rangeChart'); rc.innerHTML = ''; if (st.length) rc.appendChild(rangeChart(st, { W: Math.max(360, rc.clientWidth || 600) })); else el('div', { class: 'empty' }, rc, t('noData'));
