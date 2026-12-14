@@ -113,6 +113,7 @@
       'tc.tip': 'Дарж зөвхөн энэ шинжилгээг харах', 'tc.period': 'Энэ хугацаанд: {0}',
       'm.total': 'Нийт', 'm.noPlan': 'захиалгагүй', 'm.lab': 'лабын нэмэлт',
       'mxg.prep': 'Бэлтгэл', 'mxg.phys': 'Физик шинж чанар', 'mxg.str': 'Бат бөх', 'mxg.dur': 'Тэсвэртэй байдал',
+      'mx.period': '{0} – {1} · энэ хугацаанд хийсэн / захиалсан', 'mx.inPer': 'энэ хугацаанд', 'mx.all': 'нийт (бүх хугацаа)',
       'col.hole': 'Цооног', 'col.prog': 'Гүйцэтгэл', 'col.last': 'Сүүлд', 'col.date': 'Огноо', 'col.name': 'Хүн', 'col.reg': 'Бүртгэсэн', 'fg.prep': 'Бэлтгэл', 'fg.phys': 'Физик шинж чанар', 'fg.str': 'Бат бөх', 'fg.dur': 'Тэсвэртэй байдал', 'tsd.prep': 'Бэлтгэл', 'tsd.mc': 'Чийг', 'tsd.dens': 'Нягт', 'tsd.sg': 'Хувийн жин', 'tsd.bts': 'Суналт б.б.', 'tsd.ucs': 'Нэг тэнх. б.б.', 'tsd.tri': 'Гурван тэнх. б.б.', 'tsd.dsh': 'Шилжилт б.б.', 'tsd.slk': 'У. задрах тэсвэр', 'tsd.msn': 'Ч. мэдрэмтгий', 'col.note': 'Тэмдэглэл', 'col.sum': 'Нийт', 'col.test': 'Шинжилгээ',
       'col.done': 'Хийсэн', 'col.plan': 'Захиалсан', 'col.left': 'Үлдсэн', 'col.pct': '%', 'col.pace': '7 хоногийн хурд', 'col.eta': 'Дуусах ≈', 'col.value': 'Утга', 'col.period': 'Хугацаа',
       'h.search': 'Цооног хайх', 'h.count': '{0} цооног', 'h.pick': 'Жагсаалтаас цооног сонгоно уу', 'h.sum': '{0} – {1} · {2} бүртгэл · {3} шинжилгээ', 'h.entries': 'Бүртгэлүүд', 'h.samples': 'Захиалгад {0} дээж',
@@ -191,6 +192,7 @@
       'tc.tip': 'Click to show only this test', 'tc.period': 'In the period: {0}',
       'm.total': 'Total', 'm.noPlan': 'no order', 'm.lab': 'lab extra',
       'mxg.prep': 'Preparation', 'mxg.phys': 'Physical properties', 'mxg.str': 'Strength', 'mxg.dur': 'Durability',
+      'mx.period': '{0} – {1} · done in this period / ordered', 'mx.inPer': 'in this period', 'mx.all': 'total (all time)',
       'col.hole': 'Hole', 'col.prog': 'Progress', 'col.last': 'Last', 'col.date': 'Date', 'col.name': 'Person', 'col.reg': 'Logged by', 'fg.prep': 'Prep', 'fg.phys': 'Physical', 'fg.str': 'Strength', 'fg.dur': 'Durability', 'tsd.prep': 'Prep', 'tsd.mc': 'Moisture', 'tsd.dens': 'Density', 'tsd.sg': 'SG', 'tsd.bts': 'BTS', 'tsd.ucs': 'UCS', 'tsd.tri': 'Triaxial', 'tsd.dsh': 'Shear', 'tsd.slk': 'Slake', 'tsd.msn': 'M. sensitivity', 'col.note': 'Note', 'col.sum': 'Total', 'col.test': 'Test',
       'col.done': 'Done', 'col.plan': 'Ordered', 'col.left': 'Left', 'col.pct': '%', 'col.pace': 'Per week', 'col.eta': 'Finish ≈', 'col.value': 'Value', 'col.period': 'Period',
       'h.search': 'Find hole', 'h.count': '{0} holes', 'h.pick': 'Pick a hole from the list', 'h.sum': '{0} – {1} · {2} entries · {3} tests', 'h.entries': 'Entries', 'h.samples': '{0} samples in the order',
@@ -839,7 +841,8 @@
   }
 
   /* ---------------- Табууд ---------------- */
-  const TABS = ['days', 'overview', 'holes', 'orders', 'insp', 'qa', 'qcx', 'sum', 'rel', 'dq'];
+  // «Цооногоор» (holes) таб 2026-12-14-нд хасагдсан — #holes / ?tab=holes нь «Өдөр тутмын бүртгэл» рүү очно
+  const TABS = ['days', 'overview', 'orders', 'insp', 'qa', 'qcx', 'sum', 'rel', 'dq'];
   let ADMIN = false, WANT_DQ = false;
   function setAdmin(v) {
     ADMIN = !!v; document.body.classList.toggle('is-admin', ADMIN);
@@ -870,7 +873,8 @@
     else if (TAB === 'qcx') renderQcx();
     else if (TAB === 'dq') renderDQ();
   }
-  function openHole(id) { SELH = id; if (F.exHole.has(id)) { F.exHole.delete(id); renderFilters(); compute(); } setTab('holes'); }
+  // Цооногийн холбоос (бусад хэрэгсэл, хүснэгтийн мөр): «Өдөр тутмын бүртгэл»-ийг тухайн цооногоор шүүж нээнэ
+  function openHole(id) { SELH = id; if (F.exHole.has(id)) { F.exHole.delete(id); renderFilters(); compute(); } DSEL = id; DDAY = null; setTab('days'); }
   function deepGo() { const d = window.ETT && window.ETT.takeDeepLink && window.ETT.takeDeepLink(); if (d && d.hole && HOLES.includes(d.hole)) openHole(d.hole); }
 
   /* ---------------- Графикууд ---------------- */
@@ -1044,12 +1048,17 @@
     el('th', { class: 'g0' }, thg);
     el('th', { scope: 'col' }, thr, t('col.hole')); TK.forEach((k) => el('th', { scope: 'col', title: t('t.' + k) }, thr, t('ts.' + k))); el('th', { scope: 'col' }, thr, t('col.prog'));
     const body = el('tbody', null, tb), tot = { d: zero(), p: zero() };
+    // Хугацаа сонгосон бол («Бүгд» биш) зөвхөн тэр хугацаанд хийсэн тоог захиалгатай харьцуулна (давхардсан мөр тооцохгүй)
+    const whole = (!DATA_MIN || F.from <= DATA_MIN) && F.to >= ubDate(Date.now()), per = whole ? null : new Map();
+    if (per) FROWS.forEach((r) => { if (r.dup) return; if (!per.has(r.hole)) per.set(r.hole, zero()); const d = per.get(r.hole); TK.forEach((k) => { d[k] += r.c[k]; }); });
+    const note = $('mxNote'); if (note) { note.hidden = whole; note.textContent = whole ? '' : t('mx.period', fmtDate(F.from), fmtDate(F.to)); }
     FHOLES.forEach((h) => {
-      const r = holeRow(h), tr = el('tr', { tabindex: 0 }, body);
+      const r = holeRow(h), tr = el('tr', { tabindex: 0 }, body), done = per ? (per.get(h) || zero()) : r.done;
+      const rdn = per ? (r.plan ? TK.reduce((a, k) => a + Math.min(done[k], r.plan[k]), 0) : sumT(done)) : r.dn;
       const th = el('td', { class: 'h' }, tr, h); if (r.type === 'lab' || !r.plan) el('span', { class: 'tag' }, th, r.plan ? t('m.lab') : t('m.noPlan'));
       el('span', { class: 'sub' }, th, r.last ? fmtDate(r.last) : '–');
-      TK.forEach((k) => { const td = el('td', null, tr), pl = r.plan ? r.plan[k] : 0, dn = r.done[k]; const c = cell(td, dn, pl, famOf(k)); if (r.plan) { tot.p[k] += pl; tot.d[k] += Math.min(dn, pl); } if (pl || dn) bindTip(c, (T) => { tipHead(T, h + ' · ' + t('t.' + k)); tipRow(T, FAM_C[famOf(k)], fmtI(dn) + (pl ? ' / ' + fmtI(pl) : ''), pl ? pctF(dn, pl) : t('m.noPlan')); if (pl && dn < pl) tipRow(T, null, fmtI(pl - dn), t('col.left').toLowerCase()); if (dn > pl && pl) tipRow(T, OVER_C, '+' + fmtI(dn - pl), t('dq.over')); const l = LASTD.get(h + '|' + k); if (l) tipRow(T, null, fmtDate(l), t('col.last').toLowerCase()); }); });
-      const pt = el('td', null, tr); if (r.pl) { const pb = el('div', { class: 'pbar', title: pctF(r.dn, r.pl) }, pt); el('i', { style: 'width:' + Math.min(100, r.dn / r.pl * 100) + '%' }, pb); el('div', { style: 'font-size:11.5px;color:var(--ink-2);margin-top:2px;text-align:right' }, pt, pctF(r.dn, r.pl)); }
+      TK.forEach((k) => { const td = el('td', null, tr), pl = r.plan ? r.plan[k] : 0, dn = done[k], all = r.done[k]; const c = cell(td, dn, pl, famOf(k)); if (r.plan) { tot.p[k] += pl; tot.d[k] += Math.min(dn, pl); } if (pl || dn || all) bindTip(c, (T) => { tipHead(T, h + ' · ' + t('t.' + k)); tipRow(T, FAM_C[famOf(k)], fmtI(dn) + (pl ? ' / ' + fmtI(pl) : ''), (pl ? pctF(dn, pl) : t('m.noPlan')) + (per ? ' · ' + t('mx.inPer') : '')); if (per) tipRow(T, null, fmtI(all) + (pl ? ' / ' + fmtI(pl) : ''), t('mx.all')); if (pl && all < pl) tipRow(T, null, fmtI(pl - all), t('col.left').toLowerCase()); if (all > pl && pl) tipRow(T, OVER_C, '+' + fmtI(all - pl), t('dq.over')); const l = LASTD.get(h + '|' + k); if (l) tipRow(T, null, fmtDate(l), t('col.last').toLowerCase()); }); });
+      const pt = el('td', null, tr); if (r.pl) { const pb = el('div', { class: 'pbar', title: pctF(rdn, r.pl) }, pt); el('i', { style: 'width:' + Math.min(100, rdn / r.pl * 100) + '%' }, pb); el('div', { style: 'font-size:11.5px;color:var(--ink-2);margin-top:2px;text-align:right' }, pt, pctF(rdn, r.pl)); }
       tr.addEventListener('click', () => openHole(h)); tr.addEventListener('keydown', (e) => { if (e.key === 'Enter') openHole(h); });
     });
     const tf = el('tr', null, el('tfoot', null, tb)); el('td', null, tf, t('m.total'));
