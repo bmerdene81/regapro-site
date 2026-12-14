@@ -300,8 +300,126 @@
     document.addEventListener('pointerdown', flyDown, true); document.addEventListener('keydown', flyKey, true);
     if (focusFirst) { const a = el.querySelector('a'); if (a) a.focus(); }
   }
+  /* ---------- RegaPro нэвтрэх цонх (бүх хэрэгсэлд) ----------
+     ArcGIS-ийн нэвтрэх хуудсыг харуулахгүйгээр өөрсдийн цонхоор нэвтэрнэ.
+     Нэр, нууц үгийг шууд портал руу (HTTPS POST, generateToken) илгээж түр эрх авна.
+     Нууц үг хаана ч хадгалагдахгүй; зөвхөн хугацаатай эрх (token) localStorage-д.
+     IdentityManager-ийн getCredential/checkSignInStatus/destroyCredentials-ийг
+     нэг удаа ороож өгдөг тул хэрэгсэл бүрийн кодыг өөрчлөх шаардлагагүй. */
+  const AUTH_KEY = 'rp_auth';
+  const AUTH_STR = {
+    mn: { title: 'Нэвтрэх', sub: 'ЭТТ Геотехникийн судалгааны хэрэгслийн төв', user: 'Нэвтрэх нэр', userPh: 'Нэвтрэх нэрээ бичнэ үү', pass: 'Нууц үг',
+      show: 'Харах', hide: 'Нуух', remember: 'Намайг санах (2 долоо хоног)', go: 'Нэвтрэх', busy: 'Шалгаж байна…', forgot: 'Нууц үгээ мартсан уу?',
+      note: 'Нууц үг хадгалагдахгүй, зөвхөн нэвтрэхэд ашиглагдана', bad: 'Нэвтрэх нэр эсвэл нууц үг буруу байна. Дахин оролдоно уу.',
+      empty: 'Нэвтрэх нэр, нууц үгээ бичнэ үү.', net: 'Холболт амжилтгүй. Интернэтээ шалгаад дахин оролдоно уу.', cancel: 'Нэвтрэлтийг цуцалсан', close: 'Хаах' },
+    en: { title: 'Sign in', sub: 'ETT Geotechnical Investigation — tools hub', user: 'Username', userPh: 'Enter your username', pass: 'Password',
+      show: 'Show', hide: 'Hide', remember: 'Keep me signed in (2 weeks)', go: 'Sign in', busy: 'Checking…', forgot: 'Forgot your password?',
+      note: 'Your password is not stored; it is used only to sign in', bad: 'Wrong username or password. Please try again.',
+      empty: 'Enter your username and password.', net: 'Connection failed. Check the internet and try again.', cancel: 'Sign-in cancelled', close: 'Close' }
+  };
+  const aT = (k) => (AUTH_STR[LANG] || AUTH_STR.mn)[k];
+  const authServer = () => CFG.portalUrl + '/sharing/rest';
+  function authRead() {
+    try { const a = JSON.parse(localStorage.getItem(AUTH_KEY)); if (a && a.t && a.e > Date.now() + 60000) return a; } catch (e) { /* хаалттай */ }
+    authClear(); return null;
+  }
+  function authClear() { try { localStorage.removeItem(AUTH_KEY); } catch (e) { /* хаалттай */ } }
+  function authCss() {
+    if (document.getElementById('rp-auth-css')) return;
+    const s = document.createElement('style'); s.id = 'rp-auth-css';
+    s.textContent = '.rpa-ov{position:fixed;inset:0;z-index:9999;background:rgba(6,20,30,.72);display:flex;align-items:center;justify-content:center;padding:16px}'
+      + '.rpa{position:relative;background:#fff;color:#1f2a33;border-radius:14px;width:100%;max-width:360px;padding:24px 24px 18px;box-sizing:border-box;box-shadow:0 18px 50px rgba(0,0,0,.35);font-family:Inter,"Segoe UI",system-ui,sans-serif}'
+      + '.rpa h2{margin:0 0 2px;font-size:20px;font-weight:700;color:#0C2839}.rpa .rpa-s{margin:0 0 16px;font-size:12.5px;color:#6b7884}'
+      + '.rpa label.rpa-l{display:block;font-size:12.5px;font-weight:600;color:#3b4853;margin:0 0 5px}'
+      + '.rpa .rpa-in{display:flex;align-items:center;gap:8px;border:1px solid #cfd8e0;border-radius:9px;padding:0 10px;height:40px;margin-bottom:12px;background:#fff}'
+      + '.rpa .rpa-in:focus-within{border-color:#1B4560;box-shadow:0 0 0 3px rgba(27,69,96,.15)}'
+      + '.rpa .rpa-in input{border:0;outline:0;flex:1;min-width:0;font:inherit;font-size:14px;background:transparent;height:38px;padding:0;color:#1f2a33}'
+      + '.rpa .rpa-in svg{flex:none;color:#8a99a6}'
+      + '.rpa .rpa-eye{border:0;background:none;color:#1B4560;font-size:12px;font-weight:600;padding:2px 0;cursor:pointer}'
+      + '.rpa .rpa-rm{display:flex;align-items:center;gap:7px;font-size:13px;color:#3b4853;margin:2px 0 14px;cursor:pointer}'
+      + '.rpa .rpa-rm input{width:15px;height:15px;margin:0;accent-color:#0C2839}'
+      + '.rpa .rpa-go{width:100%;background:#2e8b3a;color:#fff;border:0;border-radius:9px;height:42px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer}'
+      + '.rpa .rpa-go:hover{background:#277a32}.rpa .rpa-go:disabled{opacity:.7;cursor:wait}'
+      + '.rpa .rpa-fg{display:block;text-align:center;font-size:12.5px;color:#1B4560;margin-top:12px}'
+      + '.rpa .rpa-nt{display:flex;gap:6px;justify-content:center;align-items:center;font-size:11.5px;color:#6b7884;margin-top:10px;text-align:center}'
+      + '.rpa .rpa-err{background:#fdecec;color:#8a1f1f;border:1px solid #f3c1c1;border-radius:8px;font-size:12.5px;padding:8px 10px;margin:0 0 12px}'
+      + '.rpa .rpa-x{position:absolute;right:12px;top:10px;border:0;background:none;color:#6b7884;font-size:22px;line-height:1;cursor:pointer;padding:4px}'
+      + '.rpa .rpa-x:hover{color:#0C2839}';
+    document.head.appendChild(s);
+  }
+  const ICO_U = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>';
+  const ICO_L = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  const ICO_S = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>';
+  let AUTH_OPEN = null;
+  // Нэвтрэх цонх: амжилттай бол { token, expires, user } буцаана
+  function authDialog() {
+    if (AUTH_OPEN) return AUTH_OPEN;
+    authCss();
+    AUTH_OPEN = new Promise((resolve, reject) => {
+      const prevFocus = document.activeElement;
+      const ov = document.createElement('div'); ov.className = 'rpa-ov';
+      ov.innerHTML = '<form class="rpa" role="dialog" aria-modal="true" aria-labelledby="rpaT" novalidate>'
+        + '<button type="button" class="rpa-x" aria-label="' + esc(aT('close')) + '">×</button>'
+        + '<h2 id="rpaT">' + esc(aT('title')) + '</h2><p class="rpa-s">' + esc(aT('sub')) + '</p>'
+        + '<div class="rpa-err" role="alert" hidden></div>'
+        + '<label class="rpa-l" for="rpaU">' + esc(aT('user')) + '</label><div class="rpa-in">' + ICO_U + '<input id="rpaU" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="' + esc(aT('userPh')) + '"></div>'
+        + '<label class="rpa-l" for="rpaP">' + esc(aT('pass')) + '</label><div class="rpa-in">' + ICO_L + '<input id="rpaP" name="password" type="password" autocomplete="current-password" placeholder="••••••••"><button type="button" class="rpa-eye">' + esc(aT('show')) + '</button></div>'
+        + '<label class="rpa-rm"><input type="checkbox" id="rpaR" checked> ' + esc(aT('remember')) + '</label>'
+        + '<button type="submit" class="rpa-go">' + esc(aT('go')) + '</button>'
+        + '<a class="rpa-fg" target="_blank" rel="noopener" href="' + esc(CFG.portalUrl + '/home/signin.html') + '">' + esc(aT('forgot')) + '</a>'
+        + '<div class="rpa-nt">' + ICO_S + '<span>' + esc(aT('note')) + '</span></div></form>';
+      document.body.appendChild(ov);
+      const f = ov.querySelector('form'), u = ov.querySelector('#rpaU'), p = ov.querySelector('#rpaP'), r = ov.querySelector('#rpaR');
+      const go = ov.querySelector('.rpa-go'), err = ov.querySelector('.rpa-err'), eye = ov.querySelector('.rpa-eye');
+      const fail = (m) => { err.textContent = m; err.hidden = false; go.disabled = false; go.textContent = aT('go'); };
+      const done = (fn, v) => { ov.remove(); document.removeEventListener('keydown', onKey, true); AUTH_OPEN = null; if (prevFocus && prevFocus.focus) try { prevFocus.focus(); } catch (e) { /* алга */ } fn(v); };
+      const cancel = () => { const e = new Error(aT('cancel')); e.name = 'identity-manager:user-aborted'; done(reject, e); };
+      const onKey = (e) => { if (e.key === 'Escape') { e.preventDefault(); cancel(); } };
+      document.addEventListener('keydown', onKey, true);
+      ov.querySelector('.rpa-x').addEventListener('click', cancel);
+      eye.addEventListener('click', () => { const sh = p.type === 'password'; p.type = sh ? 'text' : 'password'; eye.textContent = aT(sh ? 'hide' : 'show'); p.focus(); });
+      [u, p].forEach((x) => x.addEventListener('input', () => { err.hidden = true; }));
+      f.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = u.value.trim(); let pw = p.value;
+        if (!name || !pw) { fail(aT('empty')); (name ? p : u).focus(); return; }
+        go.disabled = true; go.textContent = aT('busy'); err.hidden = true;
+        const body = new URLSearchParams({ username: name, password: pw, client: 'referer', referer: location.origin, expiration: r.checked ? '20160' : '720', f: 'json' });
+        pw = ''; p.value = '';
+        fetch(authServer() + '/generateToken', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString(), credentials: 'omit', cache: 'no-store' })
+          .then((res) => res.json())
+          .then((j) => {
+            if (!j || !j.token) { fail(aT('bad')); p.focus(); return; }
+            const a = { t: j.token, e: +j.expires || Date.now() + 3600e3, u: name };
+            try { localStorage.setItem(AUTH_KEY, JSON.stringify(a)); } catch (x) { /* хаалттай: зөвхөн энэ хуудсанд */ }
+            done(resolve, a);
+          })
+          .catch(() => { fail(aT('net')); });
+      });
+      setTimeout(() => u.focus(), 30);
+    });
+    return AUTH_OPEN;
+  }
+  // IdentityManager-ийг нэг удаа ороох
+  function authPatch(esriId) {
+    if (!esriId || esriId.__rpAuth) return; esriId.__rpAuth = true;
+    const reg = (a) => { try { esriId.registerToken({ server: authServer(), token: a.t, expires: a.e, userId: a.u, ssl: true }); } catch (e) { /* алга */ } };
+    const a0 = authRead(); if (a0) reg(a0);
+    const origGet = esriId.getCredential.bind(esriId), origDestroy = esriId.destroyCredentials.bind(esriId);
+    const ours = (url) => typeof url === 'string' && url.indexOf(CFG.portalUrl) === 0;
+    esriId.getCredential = function (url, opts) {
+      if ((opts && opts.prompt === false) || !ours(url) || esriId.findCredential(url)) return origGet(url, opts);
+      return authDialog().then((a) => { reg(a); return origGet(url, opts); });
+    };
+    esriId.destroyCredentials = function () { authClear(); return origDestroy(); };
+  }
+  function authHook() {
+    if (typeof window.require !== 'function') return;
+    try { window.require(['esri/identity/IdentityManager'], authPatch); } catch (e) { /* сан алга */ }
+  }
   function mountNav(opts) {
     const o = Object.assign({ active: '', base: '../' }, opts || {});
+    authHook();
     const el = document.createElement('nav'); el.className = 'ett-rail';
     document.body.insertBefore(el, document.body.firstChild);
     document.body.classList.add('ett-has-rail');
@@ -637,6 +755,7 @@
     $('lLegacy').href = CFG.legacyDashboard; $('lS123').href = CFG.survey123; $('lAgol').href = CFG.portalUrl + '/home/';
   }
   function hub() {
+    authHook();
     wireHub(); applyHub(); show('checking');
     if (window.DR_FIXTURE) { // зөвхөн локал туршилтад
       USER = window.DR_FIXTURE.user || ''; show('hub'); applyHub();
@@ -927,5 +1046,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sxInit); else sxInit();
 
-  window.ETT = { CFG, icon, mountNav, setLang, hub, t, lang: () => LANG, toolHref, sampleHref, holeLinks, holeMenu, holeButton, sampleLink, deepLink, takeDeepLink, flashRow, normHoleId };
+  window.ETT = { authHook, CFG, icon, mountNav, setLang, hub, t, lang: () => LANG, toolHref, sampleHref, holeLinks, holeMenu, holeButton, sampleLink, deepLink, takeDeepLink, flashRow, normHoleId };
 })();
