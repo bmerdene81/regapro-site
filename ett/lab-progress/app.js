@@ -112,6 +112,7 @@
       'tc.left': '{0} үлдсэн', 'tc.done': 'Бүрэн дууссан', 'tc.pace': '≈ {0} / 7 хоног · дуусах ≈ {1}', 'tc.stale': 'Сүүлийн {0} хоногт хийгдээгүй', 'tc.noPlan': 'Захиалгагүй', 'tc.over': 'Захиалгаас {0}-аар илүү',
       'tc.tip': 'Дарж зөвхөн энэ шинжилгээг харах', 'tc.period': 'Энэ хугацаанд: {0}',
       'm.total': 'Нийт', 'm.noPlan': 'захиалгагүй', 'm.lab': 'лабын нэмэлт',
+      'mxg.prep': 'Бэлтгэл', 'mxg.phys': 'Физик шинж чанар', 'mxg.str': 'Бат бөх', 'mxg.dur': 'Тэсвэртэй байдал',
       'col.hole': 'Цооног', 'col.prog': 'Гүйцэтгэл', 'col.last': 'Сүүлд', 'col.date': 'Огноо', 'col.name': 'Хүн', 'col.reg': 'Бүртгэсэн', 'fg.prep': 'Бэлтгэл', 'fg.phys': 'Физик шинж чанар', 'fg.str': 'Бат бөх', 'fg.dur': 'Тэсвэртэй байдал', 'tsd.prep': 'Бэлтгэл', 'tsd.mc': 'Чийг', 'tsd.dens': 'Нягт', 'tsd.sg': 'Хувийн жин', 'tsd.bts': 'Суналт б.б.', 'tsd.ucs': 'Нэг тэнх. б.б.', 'tsd.tri': 'Гурван тэнх. б.б.', 'tsd.dsh': 'Шилжилт б.б.', 'tsd.slk': 'У. задрах тэсвэр', 'tsd.msn': 'Ч. мэдрэмтгий', 'col.note': 'Тэмдэглэл', 'col.sum': 'Нийт', 'col.test': 'Шинжилгээ',
       'col.done': 'Хийсэн', 'col.plan': 'Захиалсан', 'col.left': 'Үлдсэн', 'col.pct': '%', 'col.pace': '7 хоногийн хурд', 'col.eta': 'Дуусах ≈', 'col.value': 'Утга', 'col.period': 'Хугацаа',
       'h.search': 'Цооног хайх', 'h.count': '{0} цооног', 'h.pick': 'Жагсаалтаас цооног сонгоно уу', 'h.sum': '{0} – {1} · {2} бүртгэл · {3} шинжилгээ', 'h.entries': 'Бүртгэлүүд', 'h.samples': 'Захиалгад {0} дээж',
@@ -189,6 +190,7 @@
       'tc.left': '{0} left', 'tc.done': 'Complete', 'tc.pace': '≈ {0} / week · finish ≈ {1}', 'tc.stale': 'Not done in the last {0} days', 'tc.noPlan': 'Not ordered', 'tc.over': '{0} over the order',
       'tc.tip': 'Click to show only this test', 'tc.period': 'In the period: {0}',
       'm.total': 'Total', 'm.noPlan': 'no order', 'm.lab': 'lab extra',
+      'mxg.prep': 'Preparation', 'mxg.phys': 'Physical properties', 'mxg.str': 'Strength', 'mxg.dur': 'Durability',
       'col.hole': 'Hole', 'col.prog': 'Progress', 'col.last': 'Last', 'col.date': 'Date', 'col.name': 'Person', 'col.reg': 'Logged by', 'fg.prep': 'Prep', 'fg.phys': 'Physical', 'fg.str': 'Strength', 'fg.dur': 'Durability', 'tsd.prep': 'Prep', 'tsd.mc': 'Moisture', 'tsd.dens': 'Density', 'tsd.sg': 'SG', 'tsd.bts': 'BTS', 'tsd.ucs': 'UCS', 'tsd.tri': 'Triaxial', 'tsd.dsh': 'Shear', 'tsd.slk': 'Slake', 'tsd.msn': 'M. sensitivity', 'col.note': 'Note', 'col.sum': 'Total', 'col.test': 'Test',
       'col.done': 'Done', 'col.plan': 'Ordered', 'col.left': 'Left', 'col.pct': '%', 'col.pace': 'Per week', 'col.eta': 'Finish ≈', 'col.value': 'Value', 'col.period': 'Period',
       'h.search': 'Find hole', 'h.count': '{0} holes', 'h.pick': 'Pick a hole from the list', 'h.sum': '{0} – {1} · {2} entries · {3} tests', 'h.entries': 'Entries', 'h.samples': '{0} samples in the order',
@@ -956,6 +958,9 @@
     return c;
   }
   function renderOverview() {
+    renderMatrix();
+    // «Цооног × шинжилгээ» эхэнд. Доорх KPI, цагираг, өдрийн график, сүүлийн бүртгэл (#ovMore) нуугдсан бол зурахгүй
+    const more = $('ovMore'); if (more && more.hidden) return;
     const box = $('kpis'); box.innerHTML = '';
     const P = progress(FHOLES), rows = FROWS.filter((r) => !r.dup);
     const keys = F.test ? [F.test] : TK, sumK = (rs) => rs.reduce((a, r) => a + keys.reduce((s, k) => s + r.c[k], 0), 0);
@@ -973,7 +978,6 @@
     renderTestGrid(P);
     renderDaily(rows);
     renderLatest();
-    renderMatrix();
   }
   function renderTestGrid(P) {
     const g = $('testGrid'); g.innerHTML = '';
@@ -1020,30 +1024,36 @@
       if (r.note) el('div', { class: 'note' }, d, r.note);
     });
   }
-  function cell(td, dn, pl) {
+  // fam өгвөл шинжилгээний бүлгийн өнгөөр (Нэгдсэн хүснэгтийн табтай ижил): цайвар дэвсгэр, хувиараа өнгөт зурвас, дууссан бол бүтэн өнгө + цагаан бичиг
+  function cell(td, dn, pl, fam) {
     const c = el('div', { class: 'cell' }, td);
     if (!pl && !dn) { c.classList.add('na'); el('span', null, c, '·'); return c; }
-    const pc = pl ? Math.min(100, dn / pl * 100) : 100;
-    el('i', { style: `width:${pc}%;background:${!pl ? '#dfe5ea' : dn >= pl ? '#bfe3cc' : PART_C}` }, c);
+    const pc = pl ? Math.min(100, dn / pl * 100) : 100, fc = fam && pl ? FAM_C[fam] : null;
+    if (fc) { c.classList.add('fam'); c.style.setProperty('--fc', fc); if (dn >= pl) c.classList.add('full'); }
+    el('i', { style: `width:${pc}%;background:${fc ? 'var(--fc)' : !pl ? '#dfe5ea' : dn >= pl ? '#bfe3cc' : PART_C}` }, c);
     el('span', null, c, pl ? fmtI(dn) + '/' + fmtI(pl) : fmtI(dn));
     if (pl && dn >= pl) c.classList.add('done'); if (pl && dn > pl) c.classList.add('over');
     return c;
   }
   function renderMatrix() {
     const box = $('matrix'); box.innerHTML = '';
-    const tb = el('table', { class: 'mx' }, box), thr = el('tr', null, el('thead', null, tb));
+    const tb = el('table', { class: 'mx' }, box), thd = el('thead', null, tb), thg = el('tr', { class: 'grp' }, thd), thr = el('tr', null, thd);
+    // Бүлгийн гарчиг (Бэлтгэл · Физик шинж чанар · Бат бөх · Тэсвэртэй байдал)
+    el('th', { class: 'g0' }, thg);
+    uniq(TK.map(famOf)).forEach((f) => el('th', { colspan: String(TK.filter((k) => famOf(k) === f).length), class: 'g', style: '--c:' + FAM_C[f] }, thg, t('mxg.' + f)));
+    el('th', { class: 'g0' }, thg);
     el('th', { scope: 'col' }, thr, t('col.hole')); TK.forEach((k) => el('th', { scope: 'col', title: t('t.' + k) }, thr, t('ts.' + k))); el('th', { scope: 'col' }, thr, t('col.prog'));
     const body = el('tbody', null, tb), tot = { d: zero(), p: zero() };
     FHOLES.forEach((h) => {
       const r = holeRow(h), tr = el('tr', { tabindex: 0 }, body);
       const th = el('td', { class: 'h' }, tr, h); if (r.type === 'lab' || !r.plan) el('span', { class: 'tag' }, th, r.plan ? t('m.lab') : t('m.noPlan'));
       el('span', { class: 'sub' }, th, r.last ? fmtDate(r.last) : '–');
-      TK.forEach((k) => { const td = el('td', null, tr), pl = r.plan ? r.plan[k] : 0, dn = r.done[k]; const c = cell(td, dn, pl); if (r.plan) { tot.p[k] += pl; tot.d[k] += Math.min(dn, pl); } if (pl || dn) bindTip(c, (T) => { tipHead(T, h + ' · ' + t('t.' + k)); tipRow(T, FAM_C[famOf(k)], fmtI(dn) + (pl ? ' / ' + fmtI(pl) : ''), pl ? pctF(dn, pl) : t('m.noPlan')); if (pl && dn < pl) tipRow(T, null, fmtI(pl - dn), t('col.left').toLowerCase()); if (dn > pl && pl) tipRow(T, OVER_C, '+' + fmtI(dn - pl), t('dq.over')); const l = LASTD.get(h + '|' + k); if (l) tipRow(T, null, fmtDate(l), t('col.last').toLowerCase()); }); });
+      TK.forEach((k) => { const td = el('td', null, tr), pl = r.plan ? r.plan[k] : 0, dn = r.done[k]; const c = cell(td, dn, pl, famOf(k)); if (r.plan) { tot.p[k] += pl; tot.d[k] += Math.min(dn, pl); } if (pl || dn) bindTip(c, (T) => { tipHead(T, h + ' · ' + t('t.' + k)); tipRow(T, FAM_C[famOf(k)], fmtI(dn) + (pl ? ' / ' + fmtI(pl) : ''), pl ? pctF(dn, pl) : t('m.noPlan')); if (pl && dn < pl) tipRow(T, null, fmtI(pl - dn), t('col.left').toLowerCase()); if (dn > pl && pl) tipRow(T, OVER_C, '+' + fmtI(dn - pl), t('dq.over')); const l = LASTD.get(h + '|' + k); if (l) tipRow(T, null, fmtDate(l), t('col.last').toLowerCase()); }); });
       const pt = el('td', null, tr); if (r.pl) { const pb = el('div', { class: 'pbar', title: pctF(r.dn, r.pl) }, pt); el('i', { style: 'width:' + Math.min(100, r.dn / r.pl * 100) + '%' }, pb); el('div', { style: 'font-size:11.5px;color:var(--ink-2);margin-top:2px;text-align:right' }, pt, pctF(r.dn, r.pl)); }
       tr.addEventListener('click', () => openHole(h)); tr.addEventListener('keydown', (e) => { if (e.key === 'Enter') openHole(h); });
     });
     const tf = el('tr', null, el('tfoot', null, tb)); el('td', null, tf, t('m.total'));
-    TK.forEach((k) => { const td = el('td', null, tf); cell(td, tot.d[k], tot.p[k]); });
+    TK.forEach((k) => { const td = el('td', null, tf); cell(td, tot.d[k], tot.p[k], famOf(k)); });
     const all = TK.reduce((a, k) => a + tot.p[k], 0), dn = TK.reduce((a, k) => a + tot.d[k], 0); el('td', { style: 'text-align:right' }, tf, pctF(dn, all));
   }
 
