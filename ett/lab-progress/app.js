@@ -1052,13 +1052,14 @@
   // Өдөр тутмын хүснэгтүүд: шинжилгээний 4 бүлгийн гарчиг, өнгөт эрчимтэй тоо, «Нийт» зурвас
   function famHeadRow(thead, lead) {
     const g = el('tr', { class: 'fgrow' }, thead); el('th', { colspan: lead }, g, '');
-    FAMS.forEach((f) => { const n = TK.filter((k) => famOf(k) === f).length; el('th', { colspan: n, class: 'fgh', style: 'color:' + FAM_C[f] + ';border-bottom-color:' + FAM_C[f] }, g, t('fg.' + f)); });
+    FAMS.forEach((f) => { const n = TK.filter((k) => famOf(k) === f).length; el('th', { colspan: n, class: 'fgh f-' + f, style: 'color:' + FAM_C[f] + ';border-bottom-color:' + FAM_C[f] }, g, t('fg.' + f)); });
     el('th', null, g, '');
   }
+  function colGroup(tb, lead) { const cg = el('colgroup', null, tb); lead.forEach((c) => el('col', { class: c }, cg)); TK.forEach((k) => el('col', { class: k === 'msn' ? 'ct ctw' : 'ct' }, cg)); return cg; }
   function testHeads(thr) { TK.forEach((k) => el('th', { scope: 'col', class: 'num', title: t('t.' + k) }, thr, t('tsd.' + k))); }
   function hvCell(tr, v, k, mx) {
     if (!v) { el('td', { class: 'num z' }, tr, '·'); return; }
-    const td = el('td', { class: 'num' }, tr), a = Math.round((0.08 + 0.32 * Math.min(1, v / (mx || 1))) * 255);
+    const td = el('td', { class: 'num f-' + famOf(k) }, tr), a = Math.round((0.08 + 0.32 * Math.min(1, v / (mx || 1))) * 255);
     el('span', { class: 'hv', style: 'background:' + FAM_C[famOf(k)] + a.toString(16).padStart(2, '0') }, td, fmtI(v));
   }
   function totCell(tr, v, mx) { const td = el('td', { class: 'num dtot' }, tr); el('b', null, td, fmtI(v)); el('i', { style: 'width:' + Math.max(2, Math.round(v / (mx || 1) * 60)) + 'px' }, td); }
@@ -1066,23 +1067,25 @@
   const wdOf = (d) => (LANG === 'en' ? WD_EN : WD_MN)[new Date(d + 'T00:00:00Z').getUTCDay()];
   function dayTable(wrap, rows, o) {
     o = o || {};
-    const tb = el('table', { class: 'tbl dtbl dpretty' }, wrap), th = el('thead', null, tb);
+    const tb = el('table', { class: 'tbl dtbl dpretty' }, wrap);
+    const cg = colGroup(tb, o.noHole ? ['cdate', 'creg'] : ['cdate', 'chole', 'creg']); el('col', { class: 'ctot' }, cg); el('col', { class: 'cnote' }, cg);
+    const th = el('thead', null, tb);
     famHeadRow(th, o.noHole ? 2 : 3);
     const thr = el('tr', null, th);
-    el('th', { scope: 'col' }, thr, t('col.date')); if (!o.noHole) el('th', { scope: 'col' }, thr, t('col.hole')); el('th', { scope: 'col', class: 'opt' }, thr, t('col.reg'));
-    testHeads(thr); el('th', { scope: 'col', class: 'num dtot' }, thr, t('col.sum')); el('th', { scope: 'col' }, thr, t('col.note'));
+    el('th', { scope: 'col', class: 'cdate' }, thr, t('col.date')); if (!o.noHole) el('th', { scope: 'col', class: 'chole' }, thr, t('col.hole')); el('th', { scope: 'col', class: 'opt creg' }, thr, t('col.reg'));
+    testHeads(thr); el('th', { scope: 'col', class: 'num dtot' }, thr, t('col.sum')); el('th', { scope: 'col', class: 'cnote' }, thr, t('col.note'));
     const body = el('tbody', null, tb), list = rows.slice(0, 1500);
     const mx = Math.max(1, ...list.map((r) => Math.max(...TK.map((k) => r.c[k] || 0)))), mxN = Math.max(1, ...list.map((r) => r.n));
     let prev = null;
     list.forEach((r) => {
       const first = r.date !== prev; prev = r.date;
       const tr = el('tr', { class: [first ? 'dfirst' : '', o.hl && o.hl(r) ? 'hl' : ''].join(' ').trim() || null }, body);
-      const dt = el('td', { class: 'nw ddate' }, tr); if (first) { el('b', null, dt, fmtDate(r.date)); el('small', null, dt, ' ' + wdOf(r.date)); }
+      const dt = el('td', { class: 'nw ddate' }, tr); if (first || o.everyDate) { el('b', null, dt, fmtDate(r.date)); if (!o.everyDate) el('small', null, dt, ' ' + wdOf(r.date)); }
       if (!o.noHole) { const td = el('td', { class: 'nw' }, tr); const b = el('button', { type: 'button', class: 'linkbtn hlink' }, td, r.hole); b.addEventListener('click', () => openHole(r.hole)); }
       el('td', { class: 'opt nw dmut' }, tr, r.name || '–');
       TK.forEach((k) => hvCell(tr, r.c[k], k, mx));
       totCell(tr, r.n, mxN);
-      const nt = el('td', { class: 'note2' }, tr, r.note || ''); if (r.dup) el('span', { class: 'flag' }, nt, t('dq.dup'));
+      const nt = el('td', { class: 'note2', title: r.note || null }, tr, r.note || ''); if (r.dup) el('span', { class: 'flag' }, nt, t('dq.dup'));
     });
     return tb;
   }
@@ -1098,7 +1101,7 @@
     const db = $('dyDay'); db.innerHTML = '';
     if (DDAY) { el('span', null, db, t('dy.dayOn', DDAY.label)); const x = el('button', { type: 'button', class: 'linkbtn' }, db, t('dy.clear')); x.addEventListener('click', () => { DDAY = null; renderDays(); }); }
     if (!rows.length) { el('div', { class: 'empty' }, w, t('noData')); return; }
-    dayTable(w, rows, { noHole: !!DSEL, hl: DDAY ? (r) => r.date >= DDAY.a && r.date <= DDAY.b : null });
+    dayTable(w, rows, { noHole: !!DSEL, everyDate: true, hl: DDAY ? (r) => r.date >= DDAY.a && r.date <= DDAY.b : null });
     if (DDAY) { const tr = w.querySelector('tr.hl'); if (tr) tr.scrollIntoView({ block: 'nearest' }); }
   }
   function dsel(h) { DSEL = h; DDAY = null; renderDays(); }
@@ -1205,10 +1208,12 @@
     const hs = FHOLES.filter((h) => by.has(h));
     if (!hs.length) { el('div', { class: 'empty' }, w, t('noData')); return; }
     hs.sort((x, y) => by.get(y).n - by.get(x).n);   // нийт шинжилгээгээр, ихээс бага
-    const tb = el('table', { class: 'tbl dtbl dsum dpretty' }, w), th = el('thead', null, tb);
+    const tb = el('table', { class: 'tbl dtbl dsum dpretty' }, w);
+    el('col', { class: 'ctot' }, colGroup(tb, ['chole', 'cdays']));
+    const th = el('thead', null, tb);
     famHeadRow(th, 2);
     const thr = el('tr', null, th);
-    el('th', { scope: 'col' }, thr, t('col.hole')); el('th', { scope: 'col', class: 'num' }, thr, t('dy.days'));
+    el('th', { scope: 'col', class: 'chole' }, thr, t('col.hole')); el('th', { scope: 'col', class: 'num cdays' }, thr, t('dy.days'));
     testHeads(thr); el('th', { scope: 'col', class: 'num dtot' }, thr, t('col.sum'));
     const body = el('tbody', null, tb), tot = { c: zero(), d: new Set(), n: 0 };
     const mx = Math.max(1, ...hs.map((h) => Math.max(...TK.map((k) => by.get(h).c[k])))), mxN = Math.max(1, ...hs.map((h) => by.get(h).n));
