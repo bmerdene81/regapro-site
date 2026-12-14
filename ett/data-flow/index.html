@@ -141,7 +141,7 @@ code{background:#f1f4f7;border-radius:4px;padding:1px 5px;font-size:12px}
       <div class="layer l4"><span class="n">4</span><b>Сайт</b><small>regapro.com/ett</small><p>Нэвтэрсэн хэрэглэгчид ArcGIS-ээс өгөгдлийг шууд уншиж харуулна.</p></div>
     </div>
     <nav class="toc" aria-label="Агуулга">
-      <a href="#s-map">Урсгалын зураг</a><a href="#s-field">Талбайн маягт</a><a href="#s-onedrive">OneDrive → notebook</a><a href="#s-nb">Notebook-ууд</a><a href="#s-tools">Хэрэгсэл бүрийн эх сурвалж</a><a href="#s-fresh">Өгөгдөл хэзээ шинэчлэгдсэн</a><a href="#s-write">Сайтаас бичигддэг өгөгдөл</a><a href="#s-site">Сайт ба эрх</a><a href="#s-day">Өдөр тутам ба асуудал гарвал</a>
+      <a href="#s-map">Урсгалын зураг</a><a href="#s-field">Талбайн маягт</a><a href="#s-onedrive">OneDrive → notebook</a><a href="#s-nb">Notebook-ууд</a><a href="#s-credit">ArcGIS кредит</a><a href="#s-tools">Хэрэгсэл бүрийн эх сурвалж</a><a href="#s-fresh">Өгөгдөл хэзээ шинэчлэгдсэн</a><a href="#s-write">Сайтаас бичигддэг өгөгдөл</a><a href="#s-site">Сайт ба эрх</a><a href="#s-day">Өдөр тутам ба асуудал гарвал</a>
     </nav>
   </section>
 
@@ -299,6 +299,12 @@ code{background:#f1f4f7;border-radius:4px;padding:1px 5px;font-size:12px}
     <p class="muted" style="margin-top:8px">Эх сурвалж, бичдэг хүснэгтийг notebook бүрийн кодноос автоматаар уншиж харуулж байна (холбоос, нууц мэдээлэл харуулахгүй). Хуваарийн цагийг Улаанбаатарын цагаар (UTC+8) бичсэн.</p>
   </section>
 
+  <section class="card" id="s-credit">
+    <div class="fresh-hd"><h2>ArcGIS кредит</h2><span class="fill"></span><button class="btn" id="crBtn" type="button">↻ Дахин шалгах</button></div>
+    <p class="muted">Кредит хэр их, юунд зарцуулагдаж, хэзээ дууссан, хэдэн доллар болж байгааг нэг дор харуулна. Зарцуулалтыг ArcGIS-ийн хэрэглээний тайлангаас шууд уншина.</p>
+    <div id="crBody"><p class="muted">Кредитийн хэрэглээг уншиж байна…</p></div>
+  </section>
+
   <section class="card" id="s-tools">
     <h2>4. Хэрэгсэл бүр хаанаас өгөгдөл авдаг</h2>
     <p><span class="pill p-direct">шууд</span> = талбайн маягтаас, хэдэн секундэд · <span class="pill p-nb">notebook</span> = OneDrive-ийн эксэлээс хуваарийн дагуу · <span class="pill p-admin">админ</span> = сайтын товчоор · <span class="pill p-static">хөтөч</span> = хаана ч хадгалахгүй</p>
@@ -371,7 +377,8 @@ code{background:#f1f4f7;border-radius:4px;padding:1px 5px;font-size:12px}
 
 <script src="../shared/tools.js?v=20261213b"></script>
 <script src="../shared/ett.js?v=20261213b"></script>
-<script src="app.js?v=20261213c"></script>
+<script src="credits.js?v=20261214a"></script>
+<script src="app.js?v=20261214a"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'data-flow', base: '../' }); DATAFLOW.boot();</script>
 </body>
