@@ -628,7 +628,7 @@ window.V3 = (function () {
       area: { c: [242, 209, 107], w: 2 },
       lic: lt ? { c: [27, 108, 168], w: 2.2 } : { c: [27, 108, 168], w: 2.2, halo: [255, 255, 255, 0.55] },
       fault: lt ? { c: [255, 90, 90], w: 1.4, dash: true } : { c: [255, 90, 90], w: 1.4, dash: true, halo: [0, 0, 0, 0.45] },
-      outcrop: lt ? { c: [60, 62, 68, 0.4], fill: 0.01, w: 0.8 } : { c: [240, 236, 226, 0.45], fill: 0.01, w: 0.8 }   // бүдэг контур; 0.01 = харагдахгүй ч дарж болно
+      outcrop: lt ? { c: [51, 53, 58, 0.8], fill: 0.14, w: 1.2 } : { c: [236, 234, 228, 0.85], fill: 0.16, w: 1.2 }   // бараан саарал хүрээ (Газрын зурагтай ижил); сансрын/бараан суурь дээр цайвар
     })[id];
   }
   const dashPat = { type: 'style', style: 'dash' };
@@ -2893,8 +2893,8 @@ window.V3 = (function () {
   function drawBand(cx, x, y, sz) {
     const k = sz / 24, path = () => { cx.beginPath(); cx.moveTo(x + 5 * k, y + 21 * k); cx.bezierCurveTo(x + 4 * k, y + 14 * k, x + 9 * k, y + 12 * k, x + 11 * k, y + 8 * k); cx.bezierCurveTo(x + 12.5 * k, y + 5 * k, x + 13 * k, y + 4 * k, x + 13 * k, y + 2 * k); };
     cx.save(); cx.lineCap = 'round';
-    path(); cx.strokeStyle = '#8e9096'; cx.lineWidth = 7 * k; cx.stroke();
-    path(); cx.strokeStyle = '#ffffff'; cx.lineWidth = 5.2 * k; cx.stroke();
+    path(); cx.strokeStyle = '#33353a'; cx.lineWidth = 7 * k; cx.stroke();
+    path(); cx.strokeStyle = '#e2e2e3'; cx.lineWidth = 5.2 * k; cx.stroke();
     cx.restore();
   }
   function view3dLegend() {
