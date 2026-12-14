@@ -73,7 +73,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
 .ln{width:18px;height:0;border-top:2px solid;flex:none}
 .ln.dash{border-top-style:dashed}
 .ln.dot{border-top-style:dotted}
-.gsh{display:inline-block;width:18px;height:18px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M5 21C4 14 9 12 11 8C12.5 5 13 4 13 2' stroke='%2333353a' stroke-width='7'/%3E%3Cpath d='M5 21C4 14 9 12 11 8C12.5 5 13 4 13 2' stroke='%23e2e2e3' stroke-width='5.2'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.gsh{display:inline-block;width:18px;height:18px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M5 21C4 14 9 12 11 8C12.5 5 13 4 13 2' stroke='%23403e3e' stroke-width='7'/%3E%3Cpath d='M5 21C4 14 9 12 11 8C12.5 5 13 4 13 2' stroke='%23ffffff' stroke-width='5.2'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
 .xbtn{display:flex;flex-wrap:wrap;gap:6px}
 .xbtn .btn{min-height:40px;flex:1 1 calc(50% - 6px)}
 #expStat{min-height:1.2em;font-size:12px;color:var(--ink-3);margin:6px 0 0}
@@ -156,7 +156,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
 .lyr>span:not(.lsw){flex:1 1 auto;min-width:0}
 .lsw{width:24px;height:15px;border-radius:3px;background:#f3f6f8;box-shadow:inset 0 0 0 1px #dde3e8;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden;color:#0c2839;font:700 9.5px/1 var(--font)}
 .lsw b{display:block;width:16px;height:0;border-top:2.5px solid}
-.lsw b.oc{height:4px;border:0;background:#1d1d1f;border-radius:1px}
+.lsw b.oc{height:4px;border:0;border-top:1px solid #403e3e;border-bottom:1px solid #403e3e;background:#fff;border-radius:0}
 input.tg{-webkit-appearance:none;appearance:none;width:30px;height:17px;border-radius:9px;background:#c4ccd3;position:relative;flex:none;cursor:pointer;margin:0;transition:background .15s}
 input.tg::after{content:'';position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}
 input.tg:checked{background:#2e7d32}
@@ -308,7 +308,7 @@ input.tg:focus-visible{outline:2px solid #2e7d32;outline-offset:2px}
 <script src="../shared/tools.js?v=20261207e"></script>
 <script src="../shared/ett.js?v=20261212f"></script>
 <script src="../shared/lib/leaflet/leaflet.js"></script>
-<script src="app.js?v=20261214a"></script>
+<script src="app.js?v=20261214b"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'drilling-map', base: '../' }); DM.boot();</script>
 </body>
