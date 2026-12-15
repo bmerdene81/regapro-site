@@ -197,7 +197,8 @@
       row.classList.add('ett-grow');
       live.forEach((x) => {
         const cl = document.createElement('div'); cl.className = 'ett-cl' + (x.id === active ? ' on' : ''); cl.dataset.tool = x.id;
-        const h = document.createElement('b'); h.className = 'ett-cl-h'; cl.appendChild(h);
+        // Өөр хэрэгслийн гарчиг нь тэр хэрэгсэл рүү очих холбоос (жишээ нь «Мэдээллийн урсгал»)
+        const h = document.createElement(x.id === active ? 'b' : 'a'); h.className = 'ett-cl-h'; if (x.id !== active) h.href = base + x.path; cl.appendChild(h);
         const tb = document.createElement('div'); tb.className = 'ett-cl-t'; cl.appendChild(tb);
         if (x.id === active) {
           own.forEach((b) => tb.appendChild(b));
