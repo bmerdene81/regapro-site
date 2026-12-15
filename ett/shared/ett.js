@@ -85,6 +85,7 @@
 
   /* ---------- Дүрс тэмдэг (stroke SVG) ---------- */
   const ICONS = {
+    chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.4"/><path d="M12 14.6v.01"/>',
     flow: '<circle cx="5" cy="6" r="2.5"/><circle cx="5" cy="18" r="2.5"/><rect x="14" y="9" width="7" height="6" rx="1.5"/><path d="M7.5 6h3a2 2 0 0 1 2 2v2.5M7.5 18h3a2 2 0 0 0 2-2v-2.5M12.5 12H14"/>',
     guide: '<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3"/><path d="M10.5 7.5v6l4.5-3z"/>',
     home: '<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>',
