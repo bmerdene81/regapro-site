@@ -148,7 +148,9 @@
     /* 2026-12-06: бүлэг бүр НЭГ товч (дэлгэдэг цэсгүй), цэсний үндсэн загвартай (өнгөгүй).
        Идэвхтэй хэрэгслийн бүлгийн хуудсанд таб мөрийг renderGroupRow бүтээнэ (бүлгийн өнгө g.color). */
     let cur = null;
-    el.innerHTML = head + groups.map((g, i) => {
+    // band: 'log' | 'pulse' | 'strata' — дараалсан бүлгүүдийг GeoLog/GeoPulse/GeoStrata хүрээнд; 'foot' — доод хэсэгт (Бүгд-ийн дээр)
+    const BANDS = { log: 'Log', pulse: 'Pulse', strata: 'Strata' };
+    const html = groups.map((g, i) => {
       const gi = g[LANG] || g.mn, st = '';
       if (g.tool && g.tab) { // хэрэгслийн нэг таб руу шууд товч (жишээ нь Дээжлэлтийн төлөвлөгөө)
         const x = tools().find((y) => y.id === g.tool); if (!x) return '';
@@ -160,7 +162,17 @@
       const on = live.some((x) => x.id === active);
       if (on) cur = g;
       return '<a class="ett-c" data-gi="' + i + '" href="' + esc(base + live[0].path) + '"' + (on ? ' aria-current="page"' : '') + st + ' title="' + esc(gi.name) + '">' + icon(g.icon) + '<span>' + esc(gi.short) + '</span></a>';
-    }).join('') + tail;
+    });
+    let body = '', foot = '', open = '';
+    groups.forEach((g, i) => {
+      const h = html[i]; if (!h) return;
+      if (g.band === 'foot') { foot += h; return; }
+      const bd = BANDS[g.band] ? g.band : '';
+      if (bd !== open) { if (open) body += '</div>'; if (bd) body += '<div class="ett-band ett-b-' + bd + '"><b class="ett-bl">Geo<i>' + BANDS[bd] + '</i></b>'; open = bd; }
+      body += h;
+    });
+    if (open) body += '</div>';
+    el.innerHTML = head + body + '<div class="ett-fill"></div>' + (foot ? '<hr>' + foot : '') + tail.replace('<div class="ett-fill"></div>', '');
     if (cur) renderGroupRow(cur);
     tabButtons(groups, active, cur);
   }
