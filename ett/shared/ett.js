@@ -417,9 +417,223 @@
     if (typeof window.require !== 'function') return;
     try { window.require(['esri/identity/IdentityManager'], authPatch); } catch (e) { /* сан алга */ }
   }
+  /* ---------- Цайвар / бараан горим (нар ↔ сар товч) ----------
+     Сонголт localStorage('rp_theme')-д. Бараан үед:
+     1) DARK_CSS — гараар бичсэн үндсэн дүрмүүд (хувьсагч, толгой, хүснэгт…);
+     2) хуудасны өөрийн CSS-ийг уншиж цайвар дэвсгэр/хүрээ → бараан, бараан бичиг → цайвар
+        болгосон дүрмүүдийг автоматаар үүсгэнэ (өнгөний өнгө аяс хадгалагдана);
+     3) JS-ээр зурсан SVG/inline өнгийг мөн адил хувиргана (буцаахдаа анхныхыг сэргээнэ). */
+  const THEME_KEY = 'rp_theme';
+  const DARK_CSS = `html[data-theme="dark"]{color-scheme:dark;--surface:#0f2a3c;--plane:#081c29;--line:#1f4560;--grid:#1a3d55;--axis:#3a6585;--ink:#e7ebee;--ink-2:#a9b8c5;--ink-3:#7f93a3;--ett-plane:#081c29;--ett-line:#1f4560;--ett-ink:#e7ebee;--ett-ink-2:#a9b8c5;--ett-ink-3:#7f93a3}
+html[data-theme="dark"] body:not(.hub){background:var(--plane);color:var(--ink)}
+html[data-theme="dark"] .presets button[aria-pressed="true"],html[data-theme="dark"] .seg2 button[aria-pressed="true"],html[data-theme="dark"] .smchip[aria-pressed="true"],html[data-theme="dark"] .qx-seg.on{background:#e7ebee!important;border-color:#e7ebee!important;color:#0C2839!important}
+html[data-theme="dark"] .smchip[aria-pressed="true"] b,html[data-theme="dark"] .qx-seg.on b{color:#33546c!important}
+html[data-theme="dark"] .tabs button[aria-selected="true"],html[data-theme="dark"] .tabs.ett-grow .ett-px[aria-current=true]{color:#fff}
+html[data-theme="dark"] .tabs.ett-grow .ett-cl.on .ett-cl-h{color:#081C29}
+html[data-theme="dark"] body.ett-gc{--gcd:color-mix(in srgb,var(--gc) 62%,#fff)}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{color-scheme:dark}
+html[data-theme="dark"] .chk input,html[data-theme="dark"] input[type=checkbox],html[data-theme="dark"] input[type=radio]{accent-color:#6cc04a}
+html[data-theme="dark"] #tip{box-shadow:0 8px 24px rgba(0,0,0,.5)}
+html[data-theme="dark"] .card,html[data-theme="dark"] .filters{box-shadow:none}
+.ett-theme{min-width:36px;min-height:36px;padding:0;border-radius:8px;border:1px solid #2f5068;background:transparent;color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.ett-theme:hover{background:#174059}.ett-theme svg{width:18px;height:18px;display:block}
+.hub .ett-theme{border-color:#3d5b70;min-height:38px;min-width:38px}
+@media print{html[data-theme="dark"] .ett-theme{display:none}}`;
+  // Хувиргахгүй хэсгүүд: аль хэдийн бараан толгой, цэс, нэвтрэх цонх, зургийн цонх, бараан картууд
+  const TH_SKIP = /(^|[\s,>+~])(:root|\.top\b|\.lang\b|\.tbtn\b|\.ett-rail|\.ett-fly|\.ett-theme|\.dkcard|#photoDlg|\.pdlg|\.pnav|\.rpa\b|\.rpa-|\.hub\b)/;
+  const TH_PROPS = ['background-color', 'background-image', 'color', 'border-top-color', 'border-right-color', 'border-bottom-color', 'border-left-color', 'outline-color', 'fill', 'stroke', 'text-decoration-color', 'column-rule-color'];
+  // sRGB ↔ OKLab
+  const lin = (c) => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+  const gam = (c) => (c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055);
+  function toLab(r, g, b) {
+    r = lin(r / 255); g = lin(g / 255); b = lin(b / 255);
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
+  }
+  function fromLab(L, A, B) {
+    const l = Math.pow(L + 0.3963377774 * A + 0.2158037573 * B, 3), m = Math.pow(L - 0.1055613458 * A - 0.0638541728 * B, 3), s = Math.pow(L - 0.0894841775 * A - 1.291485548 * B, 3);
+    const f = (v) => Math.max(0, Math.min(255, Math.round(gam(v) * 255)));
+    return [f(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s), f(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s), f(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s)];
+  }
+  const NAVY_AB = [-0.016, -0.04]; // #0f2a3c-ийн өнгө аяс
+  // role: 'bg' (дэвсгэр), 'bd' (хүрээ), 'tx' (бичиг). Өөрчлөх шаардлагагүй бол null.
+  function thColor(r, g, b, a, role) {
+    const [L, A, B] = toLab(r, g, b), C = Math.hypot(A, B);
+    let nL, k;
+    if (role === 'tx') { if (L > 0.6) return null; nL = Math.min(0.92, 1.08 - L * 0.78); k = 1.15; }
+    else { if (L < 0.7) return null; nL = (role === 'bd' ? 0.42 : 0.275) + (1 - L) * (role === 'bd' ? 0.6 : 0.9); k = Math.min(2.2, 1.4 + (0.03 - Math.min(C, 0.03)) * 20); }
+    let nA = A * k, nB = B * k;
+    if (role !== 'tx') { const w = Math.max(0, 1 - C / 0.05); nA += NAVY_AB[0] * w; nB += NAVY_AB[1] * w; }
+    const [R, G, Bb] = fromLab(nL, nA, nB);
+    return a < 1 ? 'rgba(' + R + ',' + G + ',' + Bb + ',' + a + ')' : 'rgb(' + R + ',' + G + ',' + Bb + ')';
+  }
+  const TH_NAMED = { white: [255, 255, 255], black: [0, 0, 0] };
+  const TH_RE = /#([0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})\b|rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:[\s,/]+([\d.]+%?))?\s*\)|\b(white|black)\b/gi;
+  let TH_ROOTCS = null;
+  const thVars = (v) => (v.indexOf('var(') < 0 ? v : v.replace(/var\(\s*(--[\w-]+)\s*(?:,\s*([^()]*(?:\([^()]*\))?[^()]*))?\)/g, (m, n, fb) => { const x = (TH_ROOTCS || getComputedStyle(document.documentElement)).getPropertyValue(n).trim(); return x || (fb || '').trim() || m; }));
+  function thValue(v, role) {
+    let changed = false;
+    if (v.indexOf('var(') >= 0) { const r = thVars(v); if (r !== v) { TH_RE.lastIndex = 0; const n = TH_RE.test(r) ? thValue(r, role) : null; TH_RE.lastIndex = 0; return n; } }
+    const out = v.replace(TH_RE, (m, hex, r, g, b, a, nm) => {
+      let rgb, al = 1;
+      if (hex) {
+        let h = hex; if (h.length <= 4) h = h.split('').map((c) => c + c).join('');
+        rgb = [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)]; if (h.length === 8) al = parseInt(h.slice(6, 8), 16) / 255;
+      } else if (nm) rgb = TH_NAMED[nm.toLowerCase()];
+      else { rgb = [+r, +g, +b]; if (a != null) al = a.endsWith('%') ? parseFloat(a) / 100 : +a; }
+      if (al === 0) return m;
+      const n = thColor(rgb[0], rgb[1], rgb[2], al, role); if (!n) return m;
+      changed = true; return n;
+    });
+    return changed ? out : null;
+  }
+  const roleOf = (p, sel) => (p === 'color' ? 'tx' : p.indexOf('border') === 0 || p === 'outline-color' || p === 'stroke' || p === 'column-rule-color' ? 'bd' : p === 'fill' && /\btext\b|tspan/.test(sel) ? 'tx' : 'bg');
+  function thSplit(sel) { const out = []; let d = 0, cur = ''; for (const ch of sel) { if (ch === '(' || ch === '[') d++; else if (ch === ')' || ch === ']') d--; if (ch === ',' && !d) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out.map((s) => s.trim()).filter(Boolean); }
+  const thPrefix = (s) => (/^html\b/i.test(s) ? s.replace(/^html/i, 'html[data-theme="dark"]') : 'html[data-theme="dark"] ' + s);
+  function thRules(rules, out) {
+    for (const r of rules) {
+      if (r.type === 4) { if (/print/.test(r.media.mediaText) && !/screen/.test(r.media.mediaText)) continue; const inner = []; thRules(r.cssRules, inner); if (inner.length) out.push('@media ' + r.media.mediaText + '{' + inner.join('\n') + '}'); continue; }
+      if (r.type === 12) { const inner = []; thRules(r.cssRules, inner); if (inner.length) out.push('@supports ' + r.conditionText + '{' + inner.join('\n') + '}'); continue; }
+      if (r.type !== 1 || !r.selectorText || /data-theme/.test(r.selectorText)) continue;
+      const sels = thSplit(r.selectorText).filter((s) => !TH_SKIP.test(s));
+      if (!sels.length) continue;
+      const decl = [];
+      for (const p of TH_PROPS) {
+        const v = r.style.getPropertyValue(p); TH_RE.lastIndex = 0;
+        if (!v || (!TH_RE.test(v) && v.indexOf('var(--') < 0)) continue;
+        TH_RE.lastIndex = 0;
+        const n = thValue(v, roleOf(p, r.selectorText)); TH_RE.lastIndex = 0;
+        if (n) decl.push(p + ':' + n + (r.style.getPropertyPriority(p) ? '!important' : ''));
+      }
+      for (const p of ['background', 'border', 'border-top', 'border-right', 'border-bottom', 'border-left', 'outline']) {
+        const v = r.style.getPropertyValue(p); if (!v || v.indexOf('var(') < 0) continue; // var() агуулсан товчлол — урт хэлбэр нь хоосон байдаг
+        TH_RE.lastIndex = 0; const n = thValue(v, p === 'background' ? 'bg' : 'bd'); TH_RE.lastIndex = 0;
+        if (n) decl.push(p + ':' + n + (r.style.getPropertyPriority(p) ? '!important' : ''));
+      }
+      if (decl.length) out.push(sels.map(thPrefix).join(',') + '{' + decl.join(';') + '}');
+    }
+  }
+  function thBuild() {
+    const out = []; TH_ROOTCS = getComputedStyle(document.documentElement);
+    for (const sh of document.styleSheets) {
+      if (sh.ownerNode && (sh.ownerNode.id === 'rp-theme-auto' || sh.ownerNode.id === 'rp-theme-css')) continue;
+      let rules; try { rules = sh.cssRules; } catch (e) { continue; } // өөр домэйны (газрын зургийн сан)
+      if (rules) thRules(rules, out);
+    }
+    TH_ROOTCS = null; return out.join('\n');
+  }
+  // JS-ээр зурсан inline өнгө (SVG fill/stroke, style="…"). Анхны утгыг data-th-* дээр хадгална
+  // (хуулбар/экспортод дагаж явна; serializeToString үед анхны цайвар өнгийг сэргээнэ).
+  const TH_ATTRS = ['fill', 'stroke', 'style'];
+  function thStamp(el, at, orig, conv) { el.setAttribute('data-th-' + at, orig + '\u0001' + conv); el.setAttribute(at, conv); }
+  function thOrig(el, at) { const d = el.getAttribute('data-th-' + at); if (d == null) return null; const i = d.indexOf('\u0001'); return { o: d.slice(0, i), c: d.slice(i + 1) }; }
+  function thInline(el) {
+    if (el.nodeType !== 1 || el.closest('.top,.ett-rail,.ett-fly,.dkcard,#photoDlg,.rpa-ov,.esri-ui,.esri-view-surface')) return;
+    const svg = el instanceof SVGElement, tag = el.tagName.toLowerCase(), isText = tag === 'text' || tag === 'tspan';
+    for (const at of TH_ATTRS) {
+      if (at !== 'style' && !svg) continue;
+      const v = el.getAttribute(at); if (!v || v === 'none') continue;
+      const prev = thOrig(el, at); if (prev && prev.c === v) continue; // аль хэдийн хувиргасан
+      let n = null;
+      if (at === 'style') {
+        TH_RE.lastIndex = 0; if (!TH_RE.test(v)) { TH_RE.lastIndex = 0; continue; } TH_RE.lastIndex = 0;
+        let ch = false;
+        const nst = v.replace(/(^|;)\s*(background(?:-color)?|color|border(?:-[a-z]+)?(?:-color)?|fill|stroke|outline(?:-color)?)\s*:\s*([^;]+)/gi, (m, pre, p, val) => {
+          const pl = p.toLowerCase();
+          const x = thValue(val, pl === 'color' ? 'tx' : pl.indexOf('border') === 0 || pl.indexOf('outline') === 0 || pl === 'stroke' ? 'bd' : pl === 'fill' && isText ? 'tx' : 'bg'); TH_RE.lastIndex = 0;
+          if (!x) return m; ch = true; return pre + p + ':' + x;
+        });
+        if (ch) n = nst;
+      } else { n = thValue(v, at === 'fill' ? (isText ? 'tx' : 'bg') : 'bd'); TH_RE.lastIndex = 0; }
+      if (n) thStamp(el, at, v, n); else if (prev) el.removeAttribute('data-th-' + at);
+    }
+  }
+  const TH_SEL = '[data-th-fill],[data-th-stroke],[data-th-style]';
+  function thUnstamp(root, restore) {
+    const list = root.matches && root.matches(TH_SEL) ? [root] : [];
+    root.querySelectorAll(TH_SEL).forEach((e) => list.push(e));
+    for (const e of list) for (const at of TH_ATTRS) { const d = thOrig(e, at); if (!d) continue; if (restore) e.setAttribute(at, d.o); e.removeAttribute('data-th-' + at); }
+  }
+  // Экспорт (PNG/SVG/PDF) цайвар хэвээр гарахын тулд SVG-г сериал болгохдоо анхны өнгийг сэргээнэ
+  let TH_XS = null;
+  function thSerializerPatch() {
+    if (TH_XS || typeof XMLSerializer === 'undefined') return;
+    TH_XS = XMLSerializer.prototype.serializeToString;
+    XMLSerializer.prototype.serializeToString = function (node) {
+      if (node && node.nodeType === 1 && node.querySelector && ((node.matches && node.matches(TH_SEL)) || node.querySelector(TH_SEL))) { const c = node.cloneNode(true); thUnstamp(c, true); return TH_XS.call(this, c); }
+      return TH_XS.call(this, node);
+    };
+  }
+  function thWalk(root) { if (root.nodeType !== 1) return; thInline(root); root.querySelectorAll('[style],svg [fill],svg [stroke]').forEach(thInline); }
+  let TH_MO = null, TH_Q = [], TH_RAF = 0;
+  function thObserve(on) {
+    if (TH_MO) { TH_MO.disconnect(); TH_MO = null; }
+    if (!on) return;
+    TH_MO = new MutationObserver((ms) => {
+      for (const m of ms) { if (m.type === 'childList') m.addedNodes.forEach((n) => TH_Q.push(n)); else if (m.target && !(m.attributeName || '').startsWith('data-th-')) TH_Q.push(m.target); }
+      if (!TH_RAF) TH_RAF = requestAnimationFrame(() => { TH_RAF = 0; const q = TH_Q; TH_Q = []; q.forEach(thWalk); });
+    });
+    TH_MO.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'fill', 'stroke'] });
+  }
+  let TH_HMO = null, TH_HT = 0;
+  function thHeadWatch(on) {
+    if (TH_HMO) { TH_HMO.disconnect(); TH_HMO = null; }
+    if (!on) return;
+    TH_HMO = new MutationObserver((ms) => {
+      const added = []; ms.forEach((m) => m.addedNodes.forEach((n) => { if ((n.tagName === 'STYLE' || n.tagName === 'LINK') && !/^rp-theme/.test(n.id || '')) added.push(n); }));
+      if (!added.length) return;
+      added.forEach((n) => { if (n.tagName === 'LINK') n.addEventListener('load', () => { const a = document.getElementById('rp-theme-auto'); if (a && document.documentElement.getAttribute('data-theme') === 'dark') a.textContent = thBuild(); }, { once: true }); });
+      clearTimeout(TH_HT); TH_HT = setTimeout(() => { const a = document.getElementById('rp-theme-auto'); if (a && document.documentElement.getAttribute('data-theme') === 'dark') a.textContent = thBuild(); }, 60);
+    });
+    TH_HMO.observe(document.head, { childList: true });
+  }
+  function thRestore() { if (document.body) thUnstamp(document.body, true); }
+  const themeGet = () => { try { return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light'; } catch (e) { return 'light'; } };
+  function themeCss() { if (!document.getElementById('rp-theme-css')) { const s = document.createElement('style'); s.id = 'rp-theme-css'; s.textContent = DARK_CSS; document.head.appendChild(s); } }
+  function themeApply(t) {
+    themeCss();
+    const root = document.documentElement, dark = t === 'dark';
+    if (dark) {
+      root.setAttribute('data-theme', 'dark');
+      let a = document.getElementById('rp-theme-auto'); if (!a) { a = document.createElement('style'); a.id = 'rp-theme-auto'; document.head.appendChild(a); }
+      a.textContent = thBuild();
+      thSerializerPatch();
+      if (document.body) { thWalk(document.body); thObserve(true); } thHeadWatch(true);
+    } else {
+      root.removeAttribute('data-theme'); thObserve(false); thHeadWatch(false); thRestore();
+      const a = document.getElementById('rp-theme-auto'); if (a) a.textContent = '';
+    }
+    document.querySelectorAll('.ett-theme').forEach(themeBtnSync);
+  }
+  const ICO_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  const ICO_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+  function themeBtnSync(b) {
+    const dark = themeGet() === 'dark';
+    b.innerHTML = dark ? ICO_SUN : ICO_MOON;
+    const lbl = LANG === 'en' ? (dark ? 'Switch to light mode' : 'Switch to dark mode') : (dark ? 'Цайвар горим руу шилжих' : 'Бараан горим руу шилжих');
+    b.setAttribute('aria-label', lbl); b.title = lbl; b.setAttribute('aria-pressed', String(dark));
+  }
+  function themeMount() {
+    themeCss();
+    const lang = document.querySelector('.top .lang');
+    if (lang && !document.querySelector('.ett-theme')) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'ett-theme';
+      b.addEventListener('click', () => { const t = themeGet() === 'dark' ? 'light' : 'dark'; try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* хаалттай */ } themeApply(t); });
+      lang.parentNode.insertBefore(b, lang); themeBtnSync(b);
+    }
+    if (themeGet() === 'dark') themeApply('dark');
+    if (!window.__rpThPrint) { // хэвлэхэд цайвар
+      window.__rpThPrint = true;
+      window.addEventListener('beforeprint', () => { if (themeGet() === 'dark') themeApply('light'); });
+      window.addEventListener('afterprint', () => { if (themeGet() === 'dark') themeApply('dark'); });
+    }
+  }
+  // Бараан горимыг аль болох эрт (скрипт ачаалагдмагц) — цайвар анивчихаас сэргийлнэ
+  if (themeGet() === 'dark') { themeCss(); document.documentElement.setAttribute('data-theme', 'dark'); }
   function mountNav(opts) {
     const o = Object.assign({ active: '', base: '../' }, opts || {});
     authHook();
+    themeMount();
     const el = document.createElement('nav'); el.className = 'ett-rail';
     document.body.insertBefore(el, document.body.firstChild);
     document.body.classList.add('ett-has-rail');
@@ -756,6 +970,7 @@
   }
   function hub() {
     authHook();
+    themeMount();
     wireHub(); applyHub(); show('checking');
     if (window.DR_FIXTURE) { // зөвхөн локал туршилтад
       USER = window.DR_FIXTURE.user || ''; show('hub'); applyHub();
