@@ -22,7 +22,7 @@
       newH: 'Шинэ асуулт, хүсэлт', newHint: 'Асуулт, санал эсвэл алдааны талаар бичнэ үү. Хариуг энэ хуудсаас харна.',
       kind: 'Төрөл', 'k.question': 'Асуулт', 'k.request': 'Хүсэлт / санал', 'k.bug': 'Алдаа', tool: 'Аль хэрэгсэлтэй холбоотой', toolGen: 'Ерөнхий / сайт бүхэлдээ',
       ttl: 'Гарчиг', ttlPh: 'Товч гарчиг', body: 'Дэлгэрэнгүй', bodyPh: 'Юу болсон, юу хүсэж байгаагаа бичнэ үү…', att: 'Зураг хавсаргах', opt: '(заавал биш)', pick: 'Дэлгэцийн зураг сонгох',
-      send: 'Илгээх', sending: 'Илгээж байна…', sent: 'Илгээлээ. Баярлалаа!', need: 'Гарчиг ба дэлгэрэнгүйг бичнэ үү.', big: 'Зураг 10 МБ-аас бага байх ёстой.', fail: 'Илгээж чадсангүй: {0}',
+      send: 'Илгээх', sending: 'Илгээж байна…', sent: 'Илгээлээ. Таны дугаар: {0}. Баярлалаа!', tk: 'Дугаар', need: 'Гарчиг ба дэлгэрэнгүйг бичнэ үү.', big: 'Зураг 10 МБ-аас бага байх ёстой.', fail: 'Илгээж чадсангүй: {0}',
       mine: 'Миний илгээсэн', all: 'Бүх асуулт, хүсэлт', empty: 'Одоохондоо илгээсэн зүйл алга.', emptyF: 'Энэ төлөвт зүйл алга.',
       'st.all': 'Бүгд', 'st.new': 'Хүлээгдэж буй', 'st.progress': 'Хийгдэж буй', 'st.done': 'Шийдсэн', reply: 'Хариу', replyPh: 'Хариу бичих…', save: 'Хадгалах', saved: 'Хадгаллаа',
       photo: 'Зураг', more: 'Цааш харах', by: '{0}', signin: 'Нэвтрэх шаардлагатай', signinBtn: 'Нэвтрэх', logout: 'Гарах',
@@ -33,7 +33,7 @@
       newH: 'New question or request', newHint: 'Write a question, suggestion or bug. You will see the reply on this page.',
       kind: 'Type', 'k.question': 'Question', 'k.request': 'Request / idea', 'k.bug': 'Bug', tool: 'Related tool', toolGen: 'General / whole site',
       ttl: 'Title', ttlPh: 'Short title', body: 'Details', bodyPh: 'Describe what happened or what you need…', att: 'Attach a picture', opt: '(optional)', pick: 'Choose a screenshot',
-      send: 'Send', sending: 'Sending…', sent: 'Sent. Thank you!', need: 'Enter a title and details.', big: 'The picture must be under 10 MB.', fail: 'Could not send: {0}',
+      send: 'Send', sending: 'Sending…', sent: 'Sent. Your ticket: {0}. Thank you!', tk: 'Ticket', need: 'Enter a title and details.', big: 'The picture must be under 10 MB.', fail: 'Could not send: {0}',
       mine: 'My submissions', all: 'All questions and requests', empty: 'Nothing sent yet.', emptyF: 'Nothing with this status.',
       'st.all': 'All', 'st.new': 'Waiting', 'st.progress': 'In progress', 'st.done': 'Resolved', reply: 'Reply', replyPh: 'Write a reply…', save: 'Save', saved: 'Saved',
       photo: 'Picture', more: 'Show more', by: '{0}', signin: 'Sign-in required', signinBtn: 'Sign in', logout: 'Sign out',
@@ -47,6 +47,15 @@
   let API = null, USER = '', ADMIN = false, ROWS = [], KIND = 'question', FLT = 'all', SHOW = 30, FILE = null;
 
   const toolName = (id) => { const x = (window.ETT_TOOLS || []).find((y) => y.id === id); return x ? ((x[LANG] || x.mn).name) : (id ? id : t('toolGen')); };
+  /* Дугаар (2026-12-15): төрлийн үсэг (Q асуулт · R хүсэлт/санал · E алдаа) - илгээсэн огноо (UTC — Монгол ба Денверийн ажлын цагт
+     тухайн өдрийн огноотой таардаг) - бичлэгийн дугаар, жишээ Q-20261215-05. Хүснэгтэд хадгалдаггүй — хуудас бүр
+     OBJECTID ба CreationDate-ээс ижилхэн тооцно (хэнд ч, аль ч цагийн бүсэд адилхан). */
+  const LETTER = { question: 'Q', request: 'R', bug: 'E' };
+  const ticketId = (r) => {
+    if (!r || r.OBJECTID == null) return '';
+    const d = r.CreationDate ? new Date(r.CreationDate) : null, p = (n) => String(n).padStart(2, '0');
+    return (LETTER[r.kind] || 'Q') + '-' + (d ? d.getUTCFullYear() + p(d.getUTCMonth() + 1) + p(d.getUTCDate()) : '00000000') + '-' + p(r.OBJECTID);
+  };
   const fmtDate = (ms) => { if (!ms) return ''; const d = new Date(ms), p = (n) => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); };
 
   /* ---------- өгөгдөл ---------- */
@@ -73,8 +82,9 @@
         if (a.error) throw new Error(a.error.message);
       }
       $('fTitle').value = ''; $('fBody').value = ''; clearFile();
-      m.textContent = t('sent'); m.classList.add('ok');
-      await load(); FLT = 'all'; renderList();
+      let row = null; try { await load(); row = ROWS.find((x) => x.OBJECTID === res.objectId) || null; } catch (e2) { /* жагсаалт дараа шинэчлэгдэнэ */ }
+      m.textContent = t('sent', ticketId(row || { OBJECTID: res.objectId, kind: attrs.kind, CreationDate: Date.now() })); m.classList.add('ok');
+      FLT = 'all'; renderList();
     } catch (err) { m.textContent = t('fail', (err && err.message) || err); m.classList.add('bad'); }
     btn.disabled = false;
   }
@@ -122,7 +132,8 @@
     if (!rows.length) { box.innerHTML = '<p class="empty">' + esc(ROWS.length ? t('emptyF') : t('empty')) + '</p>'; return; }
     box.innerHTML = rows.slice(0, SHOW).map((r) => {
       const st = STS.includes(r.status) ? r.status : 'new';
-      return '<article class="it" data-oid="' + r.OBJECTID + '"><div class="h"><b>' + esc(r.title) + '</b><span class="st ' + st + '">' + esc(t('st.' + st)) + '</span>' +
+      const tk = ticketId(r);
+      return '<article class="it" data-oid="' + r.OBJECTID + '" id="' + esc(tk) + '"><div class="h"><span class="tk" title="' + esc(t('tk')) + '">' + esc(tk) + '</span><b>' + esc(r.title) + '</b><span class="st ' + st + '">' + esc(t('st.' + st)) + '</span>' +
         '<span class="kd">' + esc(t('k.' + (r.kind || 'question'))) + '</span></div>' +
         '<div class="meta">' + esc(toolName(r.tool)) + ' · ' + esc(fmtDate(r.CreationDate)) + (ADMIN && r.Creator ? ' · ' + esc(r.Creator) : '') + '</div>' +
         '<div class="body">' + esc(r.body) + '</div>' +
