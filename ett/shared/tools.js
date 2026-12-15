@@ -5,6 +5,9 @@
    section: 'pulse' (GeoPulse) · 'log' (GeoLog) · 'strata' (GeoStrata)
    ===================================================================== */
 window.ETT_TOOLS = [
+  { id: 'feedback', section: 'pulse', path: 'feedback/', status: 'ready', icon: 'chat', legacy: 'Feedback',
+    mn: { name: 'Асуулт, хүсэлт', short: 'Асуулт, хүсэлт', desc: 'Сайтын талаар асуулт, санал, алдааны мэдэгдэл илгээх; хариу, төлөвийг харах.' },
+    en: { name: 'Questions and requests', short: 'Feedback', desc: 'Send questions, suggestions and bug reports about the site; see replies and status.' } },
   { id: 'work-orders', section: 'pulse', path: 'work-orders/', status: 'ready', icon: 'order', legacy: 'Work orders',
     mn: { name: 'Захиалгын хуудас', short: 'Захиалгын хуудас', desc: 'Лабын шинжилгээний захиалга: өмнөх захиалгыг шалгуураар харьцуулах, дээжийн зурагтай лог, дүрмээр шинэ захиалга бэлдэх, Excel (лабын загвар).', tabs: ['Өмнөх захиалга', 'Захиалга бэлдэх', 'Дүрэм ба зарчим'] },
     en: { name: 'Work orders', short: 'Work orders', desc: 'Lab test orders: past orders against the criteria, sample log with photos, rule-based new order, Excel in the lab template.', tabs: ['Past orders', 'Prepare order', 'Rules & principles'] } },
@@ -89,7 +92,9 @@ window.ETT_NAV = [
   { id: 'map', color: '#5fb4ff', icon: 'maph', mn: { name: 'Өрөмдлөгийн зураг', short: 'Газрын зураг' }, en: { name: 'Drilling map', short: 'Map' },
     items: ['drilling-map'] },
   { id: '3d', color: '#f48fc0', icon: 'block', mn: { name: 'Цооногийн 3D орчин', short: '3D орчин' }, en: { name: 'Drillhole 3D', short: '3D' },
-    items: ['3d'] }
+    items: ['3d'] },
+  { id: 'feedback', color: '#6cc04a', icon: 'chat', mn: { name: 'Асуулт, хүсэлт илгээх', short: 'Асуулт, хүсэлт' }, en: { name: 'Questions and requests', short: 'Feedback' },
+    items: ['feedback'] }
 ];
 
 window.ETT_SECTIONS = [
