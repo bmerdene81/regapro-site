@@ -57,7 +57,7 @@ window.RegaPro3D && RegaPro3D.register('dashboard-gis', function (c) {
   [[sites[3].p, bp.position], [sites[10].p, lp.position], [sites[7].p, kpi.position]].forEach(function (b) {
     S.add(c.line([b[0].clone(), new T.Vector3(b[1].x, b[1].y - 3.2, b[1].z)], c.CYAN, 0.35, true));
   });
-  var tl = c.label('ArcGIS Dashboard', { scale: 0.05, px: 16 }); tl.position.set(-9, 13.6, -5); S.add(tl);
+  var tl = c.label('RegaPro Dashboard', { scale: 0.05, px: 16 }); tl.position.set(-9, 13.6, -5); S.add(tl);
 
   c.orbit.target.set(1, 5.2, 0); c.orbit.radius = 36; c.orbit.elev = 19; c.orbit.yaw = Math.PI / 2 - 0.25;
   c.orbit.sway = 0.3; c.orbit.swaySpeed = 0.3; c.orbit.tiltYaw = 0.35; c.orbit.tiltElev = 8;
