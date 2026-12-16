@@ -97,15 +97,16 @@ window.ETT_NAV = [
     items: ['feedback'] }
 ];
 
+/* Төвийн бүлгүүдийн дараалал (2026-12-15): GeoLog → GeoPulse → GeoStrata (зүүн цэстэй ижил) */
 window.ETT_SECTIONS = [
-  { id: 'pulse', accent: '#3fd0b0', iconBg: '#124e48', mark: 'Pulse', icon: 'pulse',
-    tools: ['dailyreport', 'monitoring', 'transportation', 'safety', 'sample-list', 'lab-progress'],
-    mn: { tag: 'Хяналтын / Оффисын программ', kicker: 'БОДИТ ЦАГИЙН ХЯНАЛТ / REAL-TIME MONITORING', desc: 'Өрөмдлөг, дээжлэлтийн мэдээлэл — нэг дор, бодит цагаар.', chips: ['Шууд дашбоард', 'MN / EN', 'Тайлан гаргах'] },
-    en: { tag: 'Monitoring / office software', kicker: 'REAL-TIME MONITORING', desc: 'Drilling and sampling data — in one place, in real time.', chips: ['Live dashboard', 'MN / EN', 'Produce reports'] } },
   { id: 'log', accent: '#e8892b', iconBg: '#e8892b', mark: 'Log', icon: 'log',
     tools: ['rock-sampling', 'run-info', 'sample-log', 'sampling-plan', 'water-depth'],
     mn: { tag: 'Хээрийн программ', kicker: 'ХЭЭРИЙН ЦАХИМ БҮРТГЭЛ / DIGITAL LOGGING', desc: 'Керний хайрцагаас өгөгдлийн сан руу — цаасгүйгээр.', chips: ['Офлайн ажиллана', 'MN / EN', 'Мэдээлэл татах'] },
     en: { tag: 'Field software', kicker: 'DIGITAL LOGGING', desc: 'From the core box into the database — without paper.', chips: ['Works offline', 'MN / EN', 'Download data'] } },
+  { id: 'pulse', accent: '#3fd0b0', iconBg: '#124e48', mark: 'Pulse', icon: 'pulse',
+    tools: ['dailyreport', 'monitoring', 'transportation', 'safety', 'sample-list', 'lab-progress'],
+    mn: { tag: 'Хяналтын / Оффисын программ', kicker: 'БОДИТ ЦАГИЙН ХЯНАЛТ / REAL-TIME MONITORING', desc: 'Өрөмдлөг, дээжлэлтийн мэдээлэл — нэг дор, бодит цагаар.', chips: ['Шууд дашбоард', 'MN / EN', 'Тайлан гаргах'] },
+    en: { tag: 'Monitoring / office software', kicker: 'REAL-TIME MONITORING', desc: 'Drilling and sampling data — in one place, in real time.', chips: ['Live dashboard', 'MN / EN', 'Produce reports'] } },
   { id: 'strata', accent: '#f2c230', iconBg: '#1c3d2e', mark: 'Strata', icon: 'strata',
     tools: ['3d', 'drilling-map'],
     mn: { tag: 'Мэдээллийн боловсруулалт, загварчлал', kicker: '3D ДҮРСЛЭЛ / 3D VIEW', desc: 'Өгөгдлөөс 3D загвар — загвараас шийдвэр.', chips: ['Веб 3D дүрслэл', 'MN / EN', 'Cross section', 'Тайлан, зүсэлт гаргах'] },
