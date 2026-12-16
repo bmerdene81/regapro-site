@@ -34,6 +34,11 @@
 .eyebrow::before{content:"";width:28px;height:2px;background:currentColor;border-radius:2px}
 .hero-title{margin:0 0 18px;font:800 clamp(1.9rem,3.3vw,2.7rem)/1.14 var(--ett-font-head);letter-spacing:-.01em;color:#fff}
 .hero-title .accent{color:#6cc04a}
+/* GeoXplore брэнд (2026-12-15) — .prod-brand-тэй ижил хэлбэр */
+.hub-brand{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.hub-ic{width:46px;height:46px;border-radius:12px;background:#2f7d32;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 8px 18px -10px rgba(0,0,0,.8)}
+.hub-ic svg{width:26px;height:26px;display:block}
+.hub-name{margin:0;font:800 clamp(1.7rem,2.7vw,2.4rem)/1 var(--ett-font-head);color:#fff;letter-spacing:-.02em}.hub-name .acc{color:#6cc04a}
 .hero-lead{margin:0 0 26px;font-size:clamp(1rem,1.35vw,1.1rem);line-height:1.65;max-width:560px;color:rgba(255,255,255,.82)}
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 26px;border-radius:10px;border:2px solid transparent;
