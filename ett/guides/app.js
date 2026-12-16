@@ -19,7 +19,7 @@
   let LANG = store.get('lang', 'mn') === 'en' ? 'en' : 'mn';
   const I18N = {
     mn: {
-      crumb: 'ЭТТ Геотехникийн судалгаа', title: 'Ашиглах заавар', sub: 'Хэрэгсэл бүрийг хэрхэн ашиглах видео заавар', add: 'Заавар нэмэх',
+      crumb: 'ЭТТ Далд Уурхайн Геотехникийн Судалгаа', title: 'Ашиглах заавар', sub: 'Хэрэгсэл бүрийг хэрхэн ашиглах видео заавар', add: 'Заавар нэмэх',
       loading: 'Заавруудыг ачаалж байна…', chapters: 'Агуулга', search: 'Заавар хайх', signin: 'Нэвтрэх шаардлагатай', signinBtn: 'Нэвтрэх', logout: 'Гарах',
       catalog: 'Каталог', all: 'Бүх заавар', general: 'Ерөнхий', nGuides: '{0} заавар', minutes: '{0} мин', none: 'Энэ ангилалд заавар хараахан алга. Удахгүй нэмэгдэнэ.',
       noMatch: '«{0}»-д тохирох заавар олдсонгүй.', same: 'Энэ ангиллын бусад заавар', go: 'Хэрэгсэл рүү очих →', updated: 'шинэчилсэн {0}', hidden: 'Нуусан',
@@ -33,7 +33,7 @@
       saved: 'Хадгаллаа', fail: 'Алдаа: {0}', needTitle: 'Гарчиг бөглөнө үү', noTool: '— хэрэгсэлгүй —', loadErr: 'Заавруудыг ачаалж чадсангүй: {0}', libErr: 'Шаардлагатай сан ачаалагдсангүй. Холболтоо шалгаад дахин ачаална уу.'
     },
     en: {
-      crumb: 'ETT Geotechnical Investigation', title: 'User guides', sub: 'Video guides for every tool', add: 'Add guide',
+      crumb: 'ETT Underground Mine Geotechnical Investigation', title: 'User guides', sub: 'Video guides for every tool', add: 'Add guide',
       loading: 'Loading the guides…', chapters: 'Contents', search: 'Search guides', signin: 'Sign-in required', signinBtn: 'Sign in', logout: 'Sign out',
       catalog: 'Catalogue', all: 'All guides', general: 'General', nGuides: '{0} guides', minutes: '{0} min', none: 'No guides in this category yet. Coming soon.',
       noMatch: 'No guide matches «{0}».', same: 'More in this category', go: 'Open the tool →', updated: 'updated {0}', hidden: 'Hidden',
