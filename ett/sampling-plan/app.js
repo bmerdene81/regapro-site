@@ -18,7 +18,7 @@
   /* ---------------- Хэл ---------------- */
   const STR = {
     mn: {
-      crumb: 'ЭТТ Геотехникийн судалгаа', title: 'Дээжлэлтийн төлөвлөгөө', docTitle: 'Дээжлэлтийн төлөвлөгөө · RegaPro',
+      crumb: 'ЭТТ Далд Уурхайн Геотехникийн Судалгаа', title: 'Дээжлэлтийн төлөвлөгөө', docTitle: 'Дээжлэлтийн төлөвлөгөө · RegaPro',
       sub: 'Логоос бүс, ТҮ дээж, PLT-ийн төлөвлөгөө гаргана', subFile: '{0} · {1} цооног · {2} мөр',
       'tab.gen': 'Төлөвлөгөө гаргах', 'tab.rules': 'Ерөнхий заавар', settings: 'Тохиргоо',
       'f.file': '1. Логийн файл', 'drop.b': 'Excel эсвэл CSV файл чирж оруулах', 'drop.s': 'эсвэл энд дарж сонгох',
@@ -70,7 +70,7 @@
       'r.zones.h': 'Бүс хэрхэн тогтоох вэ', 'r.calc.h': 'Дээж, PLT-ийн тоо', 'r.check.h': 'Жишээтэй тулгасан', 'r.file.h': 'Оролтын файл'
     },
     en: {
-      crumb: 'ETT Geotechnical Investigation', title: 'Sampling plan', docTitle: 'Sampling plan · RegaPro',
+      crumb: 'ETT Underground Mine Geotechnical Investigation', title: 'Sampling plan', docTitle: 'Sampling plan · RegaPro',
       sub: 'Zones, lab samples and PLT tests from a hole log', subFile: '{0} · {1} holes · {2} rows',
       'tab.gen': 'Create plan', 'tab.rules': 'General guideline', settings: 'Settings',
       'f.file': '1. Log file', 'drop.b': 'Drop an Excel or CSV file', 'drop.s': 'or click to choose one',
