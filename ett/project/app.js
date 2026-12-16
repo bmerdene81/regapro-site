@@ -1,9 +1,11 @@
 /* =====================================================================
    RegaPro · ЭТТ · Төслийн тойм (Project overview)
+   «Ажлын цар хүрээ» таб — тоо (цооног, метр, дээж, лаб, ХАБ), ажлын хэсгүүдийн гүйцэтгэл, гол үе шат:
+   нэвтэрсний дараа хөтөч дотор тооцно (цооног, метр — Өрөмдлөгийн зурагтай ижил тооцоо).
    «Хуваарь» таб — бодит огноо, нэвтэрсний дараа хөтөч дотор татна (репод өгөгдөл байхгүй).
    «Баг, холбоо барих» таб — нэр, и-мэйлийг ETT_Project_Contacts хүснэгтээс нэвтэрсний дараа татна
    (байгууллагад хуваалцсан, зөвхөн унших; засварыг ArcGIS дээр хийнэ).
-   Бусад таб (PROJECT) — жишээ агуулга. Репо public: бодит өгөгдлийг энд бичихгүй.
+   Баримт бичиг таб, «Хамрахгүй зүйл» жагсаалт — жишээ агуулга. Репо public: бодит өгөгдлийг энд бичихгүй.
    ===================================================================== */
 (function () {
   'use strict';
@@ -23,6 +25,25 @@
         signP: 'Нэр, и-мэйл зөвхөн нэвтэрсэн хэрэглэгчид харагдана.',
         empty: 'Холбоо барих хүн бүртгэгдээгүй байна.'
       },
+      sp: {
+        signHd: 'Бодит тоог харахын тулд нэвтэрнэ үү',
+        signP: 'Цооног, метр, дээж, лабын тоог өрөмдлөгийн зураг, өдөр тутмын мэдээ, лабын тайлангаас шууд тооцно.',
+        wait: 'Нэвтэрсний дараа харагдана',
+        kpi: { holes: 'GT цооног', m: 'Өрөмдсөн метр', samp: 'Дээж', lab: 'Лабын туршилт', field: 'Өрөмдлөг эхэлснээс', hse: 'Осолгүй хоног' },
+        hs: { done: 'дууссан', drill: 'өрөмдөж буй', plan: 'төлөвлөсөн', rej: 'цуцалсан', other: 'бусад' },
+        holesTip: 'Өрөмдлөгийн зурагтай ижил: хөтөлбөрийн цооног + өдөр тутмын мэдээнд л байгаа цооног',
+        mPct: (p) => 'төлөвлөгөөний ' + p, mTip: (a, b) => 'Төлөвлөсөн гүнтэй цооногоор: ' + a + ' / ' + b + ' м',
+        sampSub: (n) => 'лабд захиалсан: ' + n, sampTip: 'Өрөмдлөгийн өдөр тутмын мэдээ (цооног бүрийн нийт дээж); захиалга — лабын захиалгын хуудас',
+        labSub: (p, n) => '<b>' + p + '</b> · захиалсан ' + n,   // p, n — форматласан тоо
+        fieldSub: (d) => d + '-нд эхэлсэн', dU: 'хоног',
+        hseSub: (d) => d + '-нөөс хойш ХАБ-ын тайлангаар', hseInc: (d) => 'Сүүлийн осол: ' + d,
+        qDrill: (n, m) => n + ' цооног · ' + m + ' м', qHoles: (n) => n + ' цооног', qTests: (n) => n + ' шинжилгээ',
+        pHoles: (a, b) => a + ' / ' + b + ' цооног', pM: (m) => m + ' м',
+        wsNote: '«—» — хэрэгслүүдэд хэмжих өгөгдөл одоогоор алга. Цооногийн тоо — хөтөлбөрийн цуцлаагүй цооногоос.',
+        ex: 'жишээ', exTip: 'Жишээ жагсаалт — бодит агуулгаар солино',
+        nRun: (n) => n + ' цооног', drillNow: 'Өрөмдөж байна',
+        noPace: (n, d) => n + ' төрөлд сүүлийн 4 долоо хоногт ахиц алга' + (d ? ' · сүүлийн бүртгэл ' + d : '')
+      },
       'c.next': 'Гол үе шат', 'c.allSched': 'Бүтэн хуваарь →', 'c.ws': 'Ажлын хэсгүүд', 'c.wsSub': 'төлөвлөгөө ба гүйцэтгэл',
       'c.tests': 'Лабораторийн туршилт', 'c.testsSub': 'захиалсан ба хийгдсэн', 'c.excl': 'Хамрахгүй зүйл, таамаглал',
       'c.gantt': 'Төслийн хуваарь', 'c.ms': 'Гол үе шат', 'c.kd': 'Гол огноо', 'c.docs': 'Баримт бичиг ба тайлан',
@@ -34,8 +55,6 @@
       leg: { pl: 'Төлөвлөгөө', ac: 'Гүйцэтгэл', fc: 'Таамаг', ms: 'Үе шат', td: 'Өнөөдөр' },
       today: 'Өнөөдөр', ganttSub: (a, b) => a + ' – ' + b, done: 'хийгдсэн', of: '/', days: (n) => n + ' хоног', left: (n) => n + ' хоног үлдсэн', ago: (n) => n + ' хоногийн өмнө',
       months: ['1-р', '2-р', '3-р', '4-р', '5-р', '6-р', '7-р', '8-р', '9-р', '10-р', '11-р', '12-р'],
-      kpi: { holes: 'GT цооног', m: 'Өрөмдсөн метр', samp: 'Дээж', lab: 'Лабын туршилт', time: 'Хугацааны явц', hse: 'Осолгүй хоног' },
-      kpiSub: { holes: 'төлөвлөсөн', m: 'төлөвлөсөн', samp: 'захиалсан', lab: 'захиалсан', time: 'хугацаа өнгөрсөн', hse: 'сүүлийн тайлангаар' },
       sc: {
         signHd: 'Бодит хуваарийг харахын тулд нэвтэрнэ үү',
         signP: 'Огноог өрөмдлөгийн өдөр тутмын мэдээ, лабын өдрийн тайлан, захиалгын хуудаснаас шууд татна.',
@@ -76,6 +95,25 @@
         signP: 'Names and emails are shown to signed-in users only.',
         empty: 'No contacts have been added yet.'
       },
+      sp: {
+        signHd: 'Sign in to see the real figures',
+        signP: 'Hole, metre, sample and lab figures are calculated live from the drilling map, daily reports and lab reports.',
+        wait: 'Shown after sign-in',
+        kpi: { holes: 'GT holes', m: 'Metres drilled', samp: 'Samples', lab: 'Lab tests', field: 'Since drilling began', hse: 'Incident-free days' },
+        hs: { done: 'done', drill: 'drilling', plan: 'planned', rej: 'rejected', other: 'other' },
+        holesTip: 'Same as the drilling map: programme holes plus holes found only in the daily reports',
+        mPct: (p) => p + ' of plan', mTip: (a, b) => 'Holes with a planned depth: ' + a + ' / ' + b + ' m',
+        sampSub: (n) => 'ordered for lab: ' + n, sampTip: 'Daily drilling reports (total samples per hole); orders from the lab work orders',
+        labSub: (p, n) => '<b>' + p + '</b> of ' + n + ' ordered',
+        fieldSub: (d) => 'started ' + d, dU: 'days',
+        hseSub: (d) => 'since ' + d + ', by the HSE reports', hseInc: (d) => 'Last incident: ' + d,
+        qDrill: (n, m) => n + ' holes · ' + m + ' m', qHoles: (n) => n + ' holes', qTests: (n) => n + ' tests',
+        pHoles: (a, b) => a + ' / ' + b + ' holes', pM: (m) => m + ' m',
+        wsNote: '"—" — no measurable data in the tools yet. Hole counts are out of the programme holes that are not rejected.',
+        ex: 'example', exTip: 'Example list — to be replaced with the real content',
+        nRun: (n) => n + (n === 1 ? ' hole' : ' holes'), drillNow: 'Drilling now',
+        noPace: (n, d) => 'no progress on ' + n + ' test types in the last 4 weeks' + (d ? ' · last entry ' + d : '')
+      },
       'c.next': 'Key milestones', 'c.allSched': 'Full schedule →', 'c.ws': 'Workstreams', 'c.wsSub': 'planned vs actual',
       'c.tests': 'Laboratory testing', 'c.testsSub': 'ordered vs completed', 'c.excl': 'Exclusions and assumptions',
       'c.gantt': 'Project schedule', 'c.ms': 'Key milestones', 'c.kd': 'Key dates', 'c.docs': 'Documents and deliverables',
@@ -87,8 +125,6 @@
       leg: { pl: 'Planned', ac: 'Actual', fc: 'Forecast', ms: 'Milestone', td: 'Today' },
       today: 'Today', ganttSub: (a, b) => a + ' – ' + b, done: 'done', of: 'of', days: (n) => n + ' days', left: (n) => n + ' days left', ago: (n) => n + ' days ago',
       months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-      kpi: { holes: 'GT holes', m: 'Metres drilled', samp: 'Samples', lab: 'Lab tests', time: 'Time elapsed', hse: 'Incident-free days' },
-      kpiSub: { holes: 'planned', m: 'planned', samp: 'ordered', lab: 'ordered', time: 'of contract period', hse: 'per latest report' },
       sc: {
         signHd: 'Sign in to see the real schedule',
         signP: 'Dates are pulled live from the daily drilling reports, the lab daily reports and the work orders.',
@@ -124,7 +160,7 @@
   const t = (k) => { const S = STR[LANG]; const v = k in S ? S[k] : k.split('.').reduce((o, p) => (o ? o[p] : undefined), S); return v == null ? k : v; };
   const L = (o) => (o && typeof o === 'object' && ('mn' in o || 'en' in o)) ? (o[LANG] || o.mn) : o;
 
-  /* ---------- ЖИШЭЭ агуулга (бүгд зохиомол) ---------- */
+  /* ---------- Төслийн тогтмол мэдээлэл (тоо байхгүй — тоог нэвтэрсний дараа тооцно) ---------- */
   const PROJECT = {
     name: { mn: 'ЭТТ Далд Уурхайн Геотехникийн Судалгаа', en: 'ETT Underground Mine Geotechnical Investigation' },
     lead: {
@@ -142,44 +178,24 @@
       ['advisor', { mn: 'М.Эрхэмбаяр', en: 'M. Erkhembayar' }]
     ],
     status: 'ongoing',
-    start: '2026-01-05', end: '2027-03-31',
-    kpis: [
-      { k: 'holes', v: 142, of: 160, u: '' },
-      { k: 'm', v: 18450, of: 21000, u: 'м' },
-      { k: 'samp', v: 2860, of: 3100, u: '' },
-      { k: 'lab', v: 7420, of: 10600, u: '' },
-      { k: 'time', pct: true },
-      { k: 'hse', v: 214, u: { mn: 'хоног', en: 'days' }, hero: true }
-    ],
+    // Ажлын хэсгүүд: нэр, хэрэгсэл. Төлөвлөгөө, гүйцэтгэлийг нэвтэрсний дараа тооцно (m: хэмжүүр; байхгүй бол «—»)
     ws: [
-      { nm: { mn: 'Геотехникийн өрөмдлөг', en: 'Geotechnical drilling' }, d: { mn: 'GT цооног, керн', en: 'GT holes, core' }, qty: { mn: '160 цооног · 21,000 м', en: '160 holes · 21,000 m' }, p: 0.88, tools: ['dailyreport', 'drilling-map'] },
-      { nm: { mn: 'Керний баримтжуулалт', en: 'Core logging and photos' }, d: { mn: 'Run бүрийн зураг, лог', en: 'Run photos, logs' }, qty: { mn: 'бүх цооног', en: 'all holes' }, p: 0.86, tools: ['run-info', 'sample-log'] },
-      { nm: { mn: 'Дээжлэлт', en: 'Rock and soil sampling' }, d: { mn: 'Дээж, сав, паспорт', en: 'Samples, coolers, passports' }, qty: { mn: '3,100 дээж', en: '3,100 samples' }, p: 0.92, tools: ['rock-sampling', 'sample-list'] },
-      { nm: { mn: 'Геофизикийн каротаж', en: 'Downhole geophysics' }, d: { mn: 'Гамма, нягт, эсэргүүцэл, sonic, AC', en: 'Gamma, density, resistivity, sonic, televiewer' }, qty: { mn: '120 цооног', en: '120 holes' }, p: 0.71, tools: ['sample-log'] },
-      { nm: { mn: 'Усны түвшний хэмжилт', en: 'Water level monitoring' }, d: { mn: 'Цооног дахь усны түвшин', en: 'Water level in holes' }, qty: { mn: 'бүх цооног', en: 'all holes' }, p: 0.83, tools: ['water-depth'] },
-      { nm: { mn: 'Дээж тээвэрлэлт, хадгалалт', en: 'Sample transport and storage' }, d: { mn: 'Тээврийн акт, температур', en: 'Chain of custody, temperature' }, qty: { mn: 'бүх дээж', en: 'all samples' }, p: 0.9, tools: ['transportation', 'monitoring'] },
-      { nm: { mn: 'Лабораторийн туршилт', en: 'Laboratory testing' }, d: { mn: '9 төрлийн туршилт', en: '9 test types' }, qty: { mn: '10,600 туршилт', en: '10,600 tests' }, p: 0.7, tools: ['lab-progress'] },
-      { nm: { mn: '3D загвар, зүсэлт', en: '3D model and sections' }, d: { mn: 'Цооногийн 3D, геологийн зүсэлт', en: 'Drillhole 3D, geological sections' }, qty: { mn: '1 загвар', en: '1 model' }, p: 0.35, tools: ['3d'] },
-      { nm: { mn: 'Тайлагнал', en: 'Reporting' }, d: { mn: 'Өдөр тутмын, ХАБ, эцсийн тайлан', en: 'Daily, HSE and final reports' }, qty: { mn: 'гэрээний дагуу', en: 'per contract' }, p: 0.5, tools: ['dailyreport', 'safety'] }
+      { m: 'drill', nm: { mn: 'Геотехникийн өрөмдлөг', en: 'Geotechnical drilling' }, d: { mn: 'GT цооног, керн', en: 'GT holes, core' }, tools: ['dailyreport', 'drilling-map'] },
+      { m: 'log', nm: { mn: 'Керний баримтжуулалт', en: 'Core logging and photos' }, d: { mn: 'Run бүрийн зураг, лог', en: 'Run photos, logs' }, tools: ['run-info', 'sample-log'] },
+      { m: 'samp', nm: { mn: 'Дээжлэлт', en: 'Rock and soil sampling' }, d: { mn: 'Дээж, сав, паспорт', en: 'Samples, coolers, passports' }, tools: ['rock-sampling', 'sample-list'] },
+      { nm: { mn: 'Геофизикийн каротаж', en: 'Downhole geophysics' }, d: { mn: 'Гамма, нягт, эсэргүүцэл, sonic, AC', en: 'Gamma, density, resistivity, sonic, televiewer' }, tools: ['sample-log'] },
+      { m: 'water', nm: { mn: 'Усны түвшний хэмжилт', en: 'Water level monitoring' }, d: { mn: 'Цооног дахь усны түвшин', en: 'Water level in holes' }, tools: ['water-depth'] },
+      { nm: { mn: 'Дээж тээвэрлэлт, хадгалалт', en: 'Sample transport and storage' }, d: { mn: 'Тээврийн акт, температур', en: 'Chain of custody, temperature' }, tools: ['transportation', 'monitoring'] },
+      { m: 'lab', nm: { mn: 'Лабораторийн туршилт', en: 'Laboratory testing' }, d: { mn: 'Захиалгын хуудсаар', en: 'Per the lab work orders' }, tools: ['lab-progress'] },
+      { nm: { mn: '3D загвар, зүсэлт', en: '3D model and sections' }, d: { mn: 'Цооногийн 3D, геологийн зүсэлт', en: 'Drillhole 3D, geological sections' }, tools: ['3d'] },
+      { nm: { mn: 'Тайлагнал', en: 'Reporting' }, d: { mn: 'Өдөр тутмын, ХАБ, эцсийн тайлан', en: 'Daily, HSE and final reports' }, tools: ['dailyreport', 'safety'] }
     ],
-    tests: [
-      ['Чийг', 'Moisture', 1900, 1640], ['Нягт', 'Density', 1800, 1420], ['Хувийн жин', 'Specific gravity', 1500, 1180],
-      ['BTS (сунах)', 'Tensile (BTS)', 1200, 860], ['UCS', 'UCS', 1300, 820], ['Гурван тэнхлэгт', 'Triaxial', 700, 390],
-      ['Шууд зүсэлт', 'Direct shear', 600, 300], ['Slake', 'Slake durability', 900, 520], ['Чийгт мэдрэмж', 'Moisture sensitivity', 700, 177]
-    ],
+    // ЖИШЭЭ (зохиомол) — бодит жагсаалтаар солино
     excl: [
       { mn: 'Гидрогеологийн шахалтын туршилт хамрахгүй', en: 'Hydrogeological pumping tests are excluded' },
       { mn: 'Талбайд нэвтрэх зам, хуаранг захиалагч хариуцна', en: 'Site access and camp provided by the client' },
       { mn: 'Цаг агаарын улмаас зогссон хоногийг хуваарьт тооцохгүй', en: 'Weather stand-down days are excluded from the schedule' },
       { mn: 'Лабын туршилтыг гэрээт лабораторид хийнэ', en: 'Testing is done at the contracted laboratory' }
-    ],
-    ms: [
-      { nm: { mn: 'Ажил эхэлсэн', en: 'Project start' }, d: '2026-01-05', a: '2026-01-05', st: 'ok' },
-      { nm: { mn: 'Өрөмдлөг 1-р үе дууссан', en: 'Drilling phase 1 complete' }, d: '2026-06-30', a: '2026-07-04', st: 'ok' },
-      { nm: { mn: 'Хээрийн ажил дуусах', en: 'Field work complete' }, d: '2026-11-30', a: '2026-12-20', st: 'late' },
-      { nm: { mn: 'Лабын туршилт дуусах', en: 'Laboratory testing complete' }, d: '2027-01-15', a: '2027-02-05', st: 'risk' },
-      { nm: { mn: 'Тайлангийн төсөл хүлээлгэх', en: 'Draft report submitted' }, d: '2027-02-28', a: '2027-02-28', st: 'go' },
-      { nm: { mn: 'Эцсийн тайлан хүлээлгэх', en: 'Final report submitted' }, d: '2027-03-31', a: '2027-03-31', st: 'go' }
     ],
     // Баг: нэр, и-мэйл кодонд байхгүй — нэвтэрсний дараа ETT_Project_Contacts-оос (grp = client · regapro · sub)
     teamGroups: [
@@ -187,7 +203,7 @@
       { k: 'regapro', g: 'RegaPro', col: '#2E8B33' },
       { k: 'sub', g: { mn: 'Туслан гүйцэтгэгч', en: 'Subcontractors' }, col: '#f47230' }
     ],
-    docs: [
+    docs: [   // ЖИШЭЭ (зохиомол)
       { ic: 'PDF', col: '#c62828', n: { mn: 'Гэрээ ба ажлын даалгавар', en: 'Contract and scope of work' }, v: 'v1.0', d: '2026-01-05', o: 'RegaPro', st: 'ok' },
       { ic: 'PDF', col: '#c62828', n: { mn: 'Өрөмдлөгийн хөтөлбөр', en: 'Drilling programme' }, v: 'v2.1', d: '2026-07-01', o: 'RegaPro', st: 'ok' },
       { ic: 'PDF', col: '#c62828', n: { mn: 'ХАБ-ын төлөвлөгөө', en: 'HSE plan' }, v: 'v1.2', d: '2026-02-01', o: 'RegaPro', st: 'ok' },
@@ -211,36 +227,84 @@
   const stChip = (s) => '<span class="st ' + s + '">' + esc(t('st.' + s)) + '</span>';
   const bar = (p, col) => '<div class="pbar"><i style="width:' + Math.max(0, Math.min(100, p * 100)).toFixed(1) + '%' + (col ? ';background:' + col : '') + '"></i></div>';
 
-  /* ---------- Ажлын цар хүрээ ---------- */
+  /* ---------- Ажлын цар хүрээ: тоог нэвтэрсний дараа (SDATA) ---------- */
+  const muted = (x) => '<span style="color:var(--ink-3)">' + esc(x) + '</span>';
+  const kpiCard = (lbl, val, unit, barHtml, dl, tip, hero) => '<div class="card kpi"' + (tip ? ' title="' + esc(tip) + '"' : '') + '><span class="lbl">' + esc(lbl) + '</span>'
+    + '<span class="val"' + (hero ? ' style="color:#1e5e2c"' : '') + '>' + val + (unit ? '<small>' + esc(unit) + '</small>' : '') + '</span>' + (barHtml || '') + '<span class="dl">' + dl + '</span></div>';
+  const stack = (parts) => '<div class="pbar" style="display:flex">' + parts.filter((x) => x[0] > 0).map(([p, c]) => '<i style="width:' + (p * 100).toFixed(1) + '%;background:' + c + ';border-radius:0"></i>').join('') + '</div>';
+  function scopeGate(sp) {
+    const s = t('sc');
+    if (SSTATE === 'signin') return '<div class="card" style="grid-column:1/-1"><div class="sc-gate" style="padding:28px 16px"><b>' + esc(sp.signHd) + '</b><span>' + esc(sp.signP) + '</span><button type="button" class="btn primary" id="spSign">' + esc(s.signBtn) + '</button></div></div>';
+    if (SSTATE === 'error') return '<div class="card" style="grid-column:1/-1"><div class="sc-gate err" style="padding:28px 16px"><b>' + esc(s.err) + '</b><span>' + esc(SERR) + '</span><button type="button" class="btn" id="spRetry">' + esc(s.retry) + '</button></div></div>';
+    return '<div class="card" style="grid-column:1/-1"><div class="sc-gate" style="padding:28px 16px"><span class="spin" aria-hidden="true"></span><span>' + esc(s.loading) + '</span></div></div>';
+  }
+  function scopeRows(S) {   // гол үе шат: [нэр, тайлбар, огноо/утга, үргэлжилж байна?]
+    const s = t('sc'), k = s.k, sp = t('sp'), T = S.T, dr = S.drill, run = dr.filter((x) => x.run), fin = dr.filter((x) => !x.run);
+    const first = dr[0] || null, lastF = fin.reduce((p, x) => (!p || x.e > p.e ? x : p), null), l0 = S.lab.filter((x) => x.s)[0] || null;
+    const R = [];
+    if (first) R.push([k.start, first.h, first.s]);
+    if (lastF) R.push([k.lastDone, lastF.h, lastF.e]);
+    if (run.length) R.push([sp.drillNow, run.map((v) => v.h + (v.eta ? ' · ' + s.eta(v.eta) : '')).join(', '), sp.nRun(run.length), true]);
+    if (S.prog) R.push([k.plan, '', sp.nRun(S.planned.length)]);
+    if (l0) R.push([k.labStart, l0.h, l0.s]);
+    if (S.tPlan) R.push([k.labPct, s.labSum2(fmtI(S.tDone), fmtI(S.tPlan), S.lab.filter((x) => x.plan).length), pct(S.tDone / S.tPlan), true]);
+    if (S.tPlan) R.push([k.labEta, S.labEta ? s.paceNote(fmtI(S.perWeek)) : sp.noPace(S.noPace.length, S.lastLab), S.labEta || s.unknown, S.tDone < S.tPlan]);
+    return R;
+  }
   function renderScope() {
-    const P = PROJECT, now = today();
-    const s = D(P.start), e = D(P.end), tp = Math.max(0, Math.min(1, (now - s) / (e - s)));
+    const P = PROJECT, now = today(), sp = t('sp'), th = t('th'), mu = LANG === 'en' ? 'm' : 'м';
     $('pjCard').innerHTML = '<h2 class="big">' + esc(L(P.name)) + '</h2><p class="lead">' + esc(L(P.lead)) + '</p>'
       + '<dl class="kv">' + P.facts.map(([k, v]) => '<dt>' + esc(t(k)) + '</dt><dd>' + esc(L(v)) + '</dd>').join('')
       + '<dt>' + esc(t('status')) + '</dt><dd>' + stChip(P.status || 'risk') + '</dd></dl>';
-    $('kpis').innerHTML = P.kpis.map((k) => {
-      if (k.pct) {
-        const left = Math.round((e - now) / DAY);
-        return '<div class="card kpi"><span class="lbl">' + esc(t('kpi.' + k.k)) + '</span><span class="val">' + pct(tp) + '</span>' + bar(tp, '#1B4560') + '<span class="dl">' + esc(t('left')(left)) + '</span></div>';
-      }
-      if (k.hero) return '<div class="card kpi"><span class="lbl">' + esc(t('kpi.' + k.k)) + '</span><span class="val" style="color:#1e5e2c">' + fmtI(k.v) + '<small>' + esc(L(k.u)) + '</small></span><span class="dl">' + esc(t('kpiSub.' + k.k)) + '</span></div>';
-      const p = k.v / k.of;
-      return '<div class="card kpi"><span class="lbl">' + esc(t('kpi.' + k.k)) + '</span><span class="val">' + fmtI(k.v) + (k.u ? '<small>' + esc(LANG === 'en' && k.u === 'м' ? 'm' : k.u) + '</small>' : '') + '</span>'
-        + bar(p) + '<span class="dl"><b>' + pct(p) + '</b>' + esc(t('of')) + ' ' + fmtI(k.of) + ' ' + esc(t('kpiSub.' + k.k)) + '</span></div>';
-    }).join('');
-    const th = t('th');
-    $('wsTbl').innerHTML = '<table class="tbl ws"><thead><tr><th>' + th.n + '</th><th>' + esc(th.ws) + '</th><th class="hide-s">' + esc(th.qty) + '</th><th>' + esc(th.prog) + '</th><th class="hide-s">' + esc(th.tools) + '</th></tr></thead><tbody>'
-      + P.ws.map((w, i) => '<tr><td class="n">' + (i + 1) + '</td><td class="nm"><b>' + esc(L(w.nm)) + '</b><span>' + esc(L(w.d)) + '</span></td><td class="hide-s">' + esc(L(w.qty)) + '</td>'
-        + '<td class="pr"><small><b>' + pct(w.p) + '</b> ' + esc(t('done')) + '</small>' + bar(w.p, w.p >= 0.85 ? '' : w.p >= 0.6 ? '#257de0' : '#f2a600') + '</td>'
-        + '<td class="hide-s"><div class="tl">' + w.tools.map((id) => { const x = toolOf(id); return x ? '<a href="../' + esc(x.path) + '">' + esc(toolName(id)) + ' →</a>' : ''; }).join('') + '</div></td></tr>').join('')
-      + '</tbody></table>';
-    $('tests').innerHTML = P.tests.map(([mn, en, o, d]) => '<div class="tst"><b>' + esc(LANG === 'en' ? en : mn) + '</b><span>' + fmtI(d) + ' / ' + fmtI(o) + ' · ' + pct(d / o) + '</span>' + bar(d / o, '#00a07a') + '</div>').join('');
     $('excl').innerHTML = P.excl.map((x) => '<li>' + esc(L(x)) + '</li>').join('');
-    $('msMini').innerHTML = '<table class="tbl"><tbody>' + P.ms.map((m) => {
-      const dd = Math.round((D(m.a || m.d) - now) / DAY);
-      return '<tr><td><b style="font-weight:600">' + esc(L(m.nm)) + '</b><div style="font-size:12px;color:var(--ink-3)">' + esc(m.a || m.d) + (m.st === 'ok' ? '' : ' · ' + esc(dd >= 0 ? t('left')(dd) : t('ago')(-dd))) + '</div></td><td class="num">' + stChip(m.st) + '</td></tr>';
-    }).join('') + '</tbody></table>';
+    $('exTag').textContent = sp.ex; $('exTag').title = sp.exTip;
     $('asof').textContent = t('asof')(ymd(now));
+    const S = SSTATE === 'ready' && SDATA ? SDATA : null, M = S && S.map;
+    const wsRow = (w, i, q, pr) => '<tr><td class="n">' + (i + 1) + '</td><td class="nm"><b>' + esc(L(w.nm)) + '</b><span>' + esc(L(w.d)) + '</span></td><td class="hide-s">' + q + '</td><td class="pr">' + pr + '</td>'
+      + '<td class="hide-s"><div class="tl">' + w.tools.map((id) => { const x = toolOf(id); return x ? '<a href="../' + esc(x.path) + '">' + esc(toolName(id)) + ' →</a>' : ''; }).join('') + '</div></td></tr>';
+    const wsHead = '<table class="tbl ws"><thead><tr><th>' + th.n + '</th><th>' + esc(th.ws) + '</th><th class="hide-s">' + esc(th.qty) + '</th><th>' + esc(th.prog) + '</th><th class="hide-s">' + esc(th.tools) + '</th></tr></thead><tbody>';
+    if (!S || !M) {
+      $('kpis').innerHTML = scopeGate(sp);
+      const b1 = $('spSign'), b2 = $('spRetry');
+      if (b1) b1.addEventListener('click', () => startLive(true, 'scope'));
+      if (b2) b2.addEventListener('click', () => startLive(true, 'scope'));
+      const w8 = muted(SSTATE === 'loading' || SSTATE === 'idle' ? '…' : '—');
+      $('wsTbl').innerHTML = wsHead + P.ws.map((w, i) => wsRow(w, i, w8, w8)).join('') + '</tbody></table>';
+      $('tests').innerHTML = '<div style="grid-column:1/-1;font-size:13px">' + muted(sp.wait) + '</div>';
+      $('msMini').innerHTML = '<div style="font-size:13px;padding:6px 0">' + muted(sp.wait) + '</div>';
+      return;
+    }
+    // KPI
+    const hsP = [['done', M.done], ['drill', M.drilling], ['plan', M.plan], ['rej', M.rej], ['other', M.other]].filter((x) => x[1] > 0);
+    const smp = S.drill.reduce((q, v) => q + v.smp, 0), ord = S.nOrd || 0, f0 = S.drill[0] || null, H = S.hse;
+    const K = [
+      kpiCard(sp.kpi.holes, fmtI(M.n), '', stack([[M.done / M.n, '#257de0'], [M.drilling / M.n, '#00b894']]), hsP.map(([k, n]) => fmtI(n) + ' ' + esc(sp.hs[k])).join(' · '), sp.holesTip),
+      kpiCard(sp.kpi.m, fmtI(M.metres), mu, M.pct != null ? bar(M.pct / 100) : '', M.pct != null ? '<b>' + esc(sp.mPct(M.pct + '%')) + '</b>' : '', sp.mTip(fmtI(M.got), fmtI(M.planM))),
+      kpiCard(sp.kpi.samp, fmtI(smp), '', smp ? bar(Math.min(1, ord / smp), '#00a07a') : '', esc(sp.sampSub(fmtI(ord))), sp.sampTip),
+      S.tPlan ? kpiCard(sp.kpi.lab, fmtI(S.tDone), '', bar(S.tDone / S.tPlan, '#1f6fb5'), sp.labSub(pct(S.tDone / S.tPlan), fmtI(S.tPlan))) : '',
+      f0 ? kpiCard(sp.kpi.field, fmtI(dDiff(f0.s, S.T)), sp.dU, '', esc(sp.fieldSub(f0.s))) : '',
+      H && H.days != null ? kpiCard(sp.kpi.hse, fmtI(H.days), sp.dU, '', esc(H.last ? sp.hseInc(H.last) : sp.hseSub(H.since)), '', true) : ''
+    ];
+    $('kpis').innerHTML = K.join('');
+    // Ажлын хэсгүүд
+    const nAct = M.n - M.rej, hp = (n) => '<small><b>' + pct(n / nAct) + '</b> · ' + esc(sp.pHoles(fmtI(n), fmtI(nAct))) + '</small>' + bar(n / nAct, n / nAct >= 0.85 ? '' : n / nAct >= 0.6 ? '#257de0' : '#f2a600');
+    const C0 = S.cover || {}, dash = muted('—');
+    const MEAS = {
+      drill: () => [esc(sp.qDrill(fmtI(nAct), fmtI(M.planM))), M.pct != null ? '<small><b>' + M.pct + '%</b> · ' + esc(sp.pM(fmtI(M.metres))) + '</small>' + bar(M.pct / 100, M.pct >= 85 ? '' : M.pct >= 60 ? '#257de0' : '#f2a600') : dash],
+      log: () => (C0.run != null ? [esc(sp.qHoles(fmtI(nAct))), hp(C0.run)] : [dash, dash]),
+      samp: () => (C0.rock != null ? [esc(sp.qHoles(fmtI(nAct))), hp(C0.rock)] : [dash, dash]),
+      water: () => (C0.water != null ? [esc(sp.qHoles(fmtI(nAct))), hp(C0.water)] : [dash, dash]),
+      lab: () => (S.tPlan ? [esc(sp.qTests(fmtI(S.tPlan))), '<small><b>' + pct(S.tDone / S.tPlan) + '</b> · ' + fmtI(S.tDone) + ' / ' + fmtI(S.tPlan) + '</small>' + bar(S.tDone / S.tPlan, S.tDone / S.tPlan >= 0.85 ? '' : S.tDone / S.tPlan >= 0.6 ? '#257de0' : '#f2a600')] : [dash, dash])
+    };
+    $('wsTbl').innerHTML = wsHead + P.ws.map((w, i) => { const v = w.m && MEAS[w.m] ? MEAS[w.m]() : [dash, dash]; return wsRow(w, i, v[0], v[1]); }).join('') + '</tbody></table>'
+      + '<p style="margin:8px 2px 0;font-size:12px;color:var(--ink-3)">' + esc(sp.wsNote) + '</p>';
+    // Лабын туршилт: төрөл бүр (захиалгын хуудас ба өдрийн тайлан)
+    const tn = t('sc').tn, kp = S.kPlan || [], kd = S.kDone || [];
+    $('tests').innerHTML = LT.map((_, i) => i).filter((i) => kp[i] > 0).map((i) => '<div class="tst"><b>' + esc(tn[i]) + '</b><span>' + fmtI(kd[i]) + ' / ' + fmtI(kp[i]) + ' · ' + pct(kd[i] / kp[i]) + '</span>' + bar(kd[i] / kp[i], '#00a07a') + '</div>').join('')
+      || '<div style="grid-column:1/-1;font-size:13px">' + muted('—') + '</div>';
+    // Гол үе шат
+    $('msMini').innerHTML = '<table class="tbl"><tbody>' + scopeRows(S).map(([a, b, c, on]) => '<tr><td><b style="font-weight:600">' + esc(a) + '</b>' + (b ? '<div style="font-size:12px;color:var(--ink-3)">' + esc(b) + '</div>' : '') + '</td><td class="num" style="white-space:nowrap">'
+      + (on ? stChip('ongoing') + '<div style="font-size:12px;color:var(--ink-2);margin-top:3px;text-align:right">' + esc(c) + '</div>' : '<span style="font-size:13px">' + esc(c) + '</span>') + '</td></tr>').join('') + '</tbody></table>';
   }
 
   /* ---------- Хуваарь: бодит огноо ----------
@@ -255,11 +319,17 @@
     lab: { url: SVC + 'daily_report/FeatureServer/0', oid: 'FID' },
     order: { url: SVC + 'Work_order/FeatureServer/0', oid: 'ObjectId' },
     contacts: { url: SVC + 'ETT_Project_Contacts/FeatureServer/0', oid: 'OBJECTID' },   // item 391a06013ac8470d88e1f1b959337094
-    programs: [
-      { url: SVC + 'GT_planned/FeatureServer/0', plan: 'Planned_Depth' },
-      { url: SVC + 'Aug_2026/FeatureServer/0', plan: 'PLANNED_DE' },
-      { url: SVC + 'july_2026_Phase2/FeatureServer/0', plan: 'Final_Dept' }
+    programs: [   // id, more: Өрөмдлөгийн зурагтай ижил тооцоонд (mapStats)
+      { id: 'gt', url: SVC + 'GT_planned/FeatureServer/0', plan: 'Planned_Depth', more: 'Completed_Depth' },
+      { id: 'aug26', url: SVC + 'Aug_2026/FeatureServer/0', plan: 'PLANNED_DE', more: 'Final_Dept' },
+      { id: 'ph2', url: SVC + 'july_2026_Phase2/FeatureServer/0', plan: 'Final_Dept' }
     ],
+    mapOrder: ['aug26', 'ph2', 'gt'],   // Өрөмдлөгийн зураг: эхний хөтөлбөр төлөв, төлөвлөсөн гүнийг тодорхойлно
+    // Ажлын хэсгүүдийн гүйцэтгэл (цооногийн тоо), ХАБ
+    runInfo: { url: SVC + 'service_c8efe5127ff14b08829de32219ec6bf5/FeatureServer/0', oid: 'objectid', f: ['drillhole_id', 'drillhole_id_other'] },
+    rock: { url: SVC + 'service_e2a62e28a59f48c0a380402e682d994d/FeatureServer/0', oid: 'objectid', f: ['drillhole_id', 'drillhole_id_other'] },
+    water: { url: SVC + 'service_a6bacbe471e54406a417b92d56024e69/FeatureServer/0', oid: 'objectid', f: ['Hole_ID', 'Hole_ID_other'] },
+    safety: { url: SVC + 'service_7f5c1e16361743c89a88da97b88b5fa6/FeatureServer/0', oid: 'objectid' },
     tzH: 8,            // Улаанбаатар
     paceDays: 28,      // лабын хурд (Лаборатори хуудастай ижил)
     drillPaceDays: 7,  // өрөмдлөгийн хурд
@@ -278,6 +348,62 @@
   const addD = (s, n) => { const d = D(s); d.setDate(d.getDate() + n); return ymd(d); };
   const maxS = (arr) => arr.filter(Boolean).reduce((a, b) => (b > a ? b : a), '');
   const minS = (arr) => arr.filter(Boolean).reduce((a, b) => (!a || b < a ? b : a), '');
+
+  /* Өрөмдлөгийн зурагтай ижил тооцоо (drilling-map: normStatus, normHole, ingestPrograms, ingestDaily, kpiPack) */
+  const MAP_RE = /^[A-Z]{2,6}_\d{3,6}[A-Z]?$/;
+  const LAB_ONLY = new Set((window.ETT_LAB_ONLY_HOLES || []).map((x) => holeKey(x)));
+  const mapHole = (s) => { const h = holeKey(s); return MAP_RE.test(h) && !LAB_ONLY.has(h) ? h : null; };
+  function mapStatus(s) {
+    const v = String(s || '').trim().toLowerCase();
+    if (!v || /^planned?$/.test(v)) return 'plan';
+    if (/work\s*order/.test(v)) return 'wo';
+    if (/finish|complete|дууссан/.test(v)) return 'done';
+    if (/drill/.test(v)) return 'drill';
+    if (/lab/.test(v)) return 'lab';
+    if (/reject|cancel/.test(v)) return 'rej';
+    return 'other';
+  }
+  function mapStats(dr, progs) {
+    const B = new Map(), blank = () => ({ st: 'other', planned: null, layerDone: null, depth: null });
+    SC.mapOrder.forEach((id) => {
+      const i = SC.programs.findIndex((p) => p.id === id);
+      ((progs || [])[i] || []).forEach((a) => {
+        const h = mapHole(a.Label); if (!h) return;
+        let o = B.get(h); const first = !o; if (!o) B.set(h, (o = blank()));
+        const pl = id === 'aug26' ? (num(a.Final_Dept) || num(a.PLANNED_DE)) : id === 'ph2' ? num(a.Final_Dept) : num(a.Planned_Depth);
+        if (first) { o.st = mapStatus(a.GT_status); o.planned = pl; }
+        if (o.planned == null && pl != null) o.planned = pl;
+        if (id === 'gt' && num(a.Completed_Depth) != null) o.layerDone = num(a.Completed_Depth);
+      });
+    });
+    (dr || []).forEach((a) => {
+      if (a.is_transport != null && a.is_transport !== '' && !/^(no|false|0|үгүй)$/i.test(String(a.is_transport))) return;
+      const raw = String(a.drillholes || '').trim(), src = (!raw || raw.toLowerCase() === 'other') ? String(a.drillholes_other || '') : raw;
+      const h = src.split(/[,;/]+/).map(mapHole).filter(Boolean)[0]; if (!h) return;
+      let o = B.get(h); if (!o) B.set(h, (o = blank()));
+      if (a._date == null && !a.CreationDate) return;
+      const d = num(a.total_depth_m); if (d != null && (o.depth == null || d > o.depth)) o.depth = d;
+    });
+    const k = { n: 0, plan: 0, drilling: 0, done: 0, rej: 0, other: 0, metres: 0, got: 0, planM: 0, drilled: new Set() };
+    B.forEach((o, h) => {
+      k.n++;
+      const dd = o.depth > 0 ? o.depth : o.layerDone > 0 ? o.layerDone : null;
+      if (o.st === 'plan' || o.st === 'wo') k.plan++; else if (o.st === 'drill') k.drilling++; else if (o.st === 'done' || o.st === 'lab') k.done++; else if (o.st === 'rej') k.rej++; else k.other++;
+      if (dd > 0) { k.metres += dd; k.drilled.add(h); }
+      if (o.planned > 0) { k.planM += o.planned; if (dd > 0) k.got += dd; }
+    });
+    k.pct = k.planM > 0 ? Math.round(k.got / k.planM * 100) : null;
+    return k;
+  }
+  // цооногийн тоо: тухайн хэрэгсэлд бүртгэлтэй (жагсаалтаас сонгосон эсвэл «other» бол гараар бичсэн)
+  const holeCount = (rows, f) => (rows ? new Set(rows.map((a) => mapHole(!a[f[0]] || a[f[0]] === 'other' ? a[f[1]] : a[f[0]])).filter(Boolean)).size : null);
+  function hseStats(rows, T) {   // ХАБ хуудастай ижил: сүүлийн осол, байхгүй бол эхний тайлангаас хойш
+    if (!rows) return null;
+    const ds = rows.map((a) => ({ d: ubDate(a._date || a.CreationDate || null), inc: a.safety_incident === 'YES' })).filter((x) => x.d).sort((a, b) => a.d.localeCompare(b.d));
+    if (!ds.length) return null;
+    const last = maxS(ds.filter((x) => x.inc).map((x) => x.d)) || null, since = last || ds[0].d;
+    return { last, since, days: dDiff(since, T) };
+  }
 
   function buildSched(dr, lab, wo, progs, T) {
     // өрөмдлөгийн хөтөлбөр: төлөв, төлөвлөсөн гүн
@@ -345,13 +471,17 @@
     // нийт гүйцэтгэл ба дуусах огноо: шинжилгээ бүрийн сүүлийн 4 долоо хоногийн хурдаар, хамгийн удаан нь
     const p0 = addD(T, -(SC.paceDays - 1)), leftK = LT.map(() => 0), recK = LT.map(() => 0);
     let tPlan = 0, tDone = 0;
-    labH.forEach((x) => { if (!x.plan) return; tPlan += x.plan; tDone += x.done; x.left.forEach((v, i) => { leftK[i] += v; }); });
+    const kPlan = LT.map(() => 0), kDone = LT.map(() => 0);
+    labH.forEach((x) => {
+      if (!x.plan) return; tPlan += x.plan; tDone += x.done; x.left.forEach((v, i) => { leftK[i] += v; });
+      const p = PLAN.get(x.h), d = DONE.get(x.h) || LT.map(() => 0); LT.forEach((_, i) => { kPlan[i] += p[i]; kDone[i] += Math.min(p[i], d[i]); });
+    });
     rows.forEach((r) => { if (r.dup || r.cu || r.date < p0 || r.date > T || !PLAN.has(r.hole)) return; r.c.forEach((v, i) => { recK[i] += v; }); });
     const wk = SC.paceDays / 7, noPace = LT.map((_, i) => i).filter((i) => leftK[i] > 0 && !recK[i]);
     const labEta = tPlan && tDone < tPlan && !noPace.length ? maxS(LT.map((_, i) => (leftK[i] > 0 ? addD(T, Math.ceil(leftK[i] / (recK[i] / wk) * 7)) : ''))) : null;
     const planned = [...PG.entries()].filter(([h, o]) => o.st === 'Planned' && !DR.has(h)).map(([h]) => h).sort();
     return {
-      T, drill, lab: labH, tPlan, tDone, labEta, noPace, perWeek: recK.reduce((x, y) => x + y, 0) / wk,
+      T, drill, lab: labH, tPlan, tDone, kPlan, kDone, nOrd: [...NS.values()].reduce((x, y) => x + y, 0), labEta, noPace, perWeek: recK.reduce((x, y) => x + y, 0) / wk,
       lastLab: maxS(rows.filter((r) => !r.dup && r.n > 0).map((r) => r.date)) || null, planned, prog: PG.size > 0
     };
   }
@@ -374,24 +504,32 @@
     });
     return step(0);
   }
+  // Цар хүрээ, хуваарь хоёр нэг өгөгдлөөр (SDATA) зурна
+  function renderLive() { renderScope(); if ($('p-schedule').classList.contains('on')) renderSchedule(); }
   function fetchSched() {
-    SSTATE = 'loading'; renderSchedule();
-    const opt = (p) => p.catch(() => null);
+    SSTATE = 'loading'; renderLive();
+    const opt = (p) => p.catch(() => null), T = ymd(today());
     return Promise.all([
-      queryAll(SC.drill, 'objectid,drillholes,drillholes_other,_date,drilled_m_per_day,total_depth_m,total_sample,sample_per_day'),
+      queryAll(SC.drill, 'objectid,drillholes,drillholes_other,_date,CreationDate,drilled_m_per_day,total_depth_m,total_sample,sample_per_day,is_transport'),
       opt(queryAll(SC.lab, '*')),
       opt(queryAll(SC.order, 'Hole_ID,' + LT.map((x) => x[1]).join(','))),
-      Promise.all(SC.programs.map((p) => opt(queryAll({ url: p.url, oid: 'FID' }, 'Label,GT_status,' + p.plan))))
-    ]).then(([dr, lab, wo, pg]) => {
-      SDATA = buildSched(dr, lab || [], wo || [], pg, ymd(today()));
+      Promise.all(SC.programs.map((p) => opt(queryAll({ url: p.url, oid: 'FID' }, 'Label,GT_status,' + p.plan + (p.more ? ',' + p.more : ''))))),
+      Promise.all([SC.runInfo, SC.rock, SC.water].map((x) => opt(queryAll(x, x.f.join(','))))),
+      opt(queryAll(SC.safety, '_date,CreationDate,safety_incident'))
+    ]).then(([dr, lab, wo, pg, cv, sf]) => {
+      SDATA = buildSched(dr, lab || [], wo || [], pg, T);
       SDATA.miss = [!lab && 'lab', !wo && 'order'].filter(Boolean);
-      SAT = new Date(); SSTATE = 'ready'; renderSchedule();
-    }).catch((e) => { SSTATE = 'error'; SERR = (e && e.message) || String(e); renderSchedule(); });
+      SDATA.map = mapStats(dr, pg);
+      SDATA.cover = { run: holeCount(cv[0], SC.runInfo.f), rock: holeCount(cv[1], SC.rock.f), water: holeCount(cv[2], SC.water.f) };
+      SDATA.hse = hseStats(sf, T);
+      SAT = new Date(); SSTATE = 'ready'; renderLive();
+    }).catch((e) => { SSTATE = 'error'; SERR = (e && e.message) || String(e); renderLive(); });
   }
   // Нэвтрэлт: хуваарь, баг хоёуланд нэг (true = нэвтэрсэн, false = нэвтрэх товч харуулна)
   function apiReady(interactive, tab) {
     if (window.PRJ_FIXTURE) {   // зөвхөн локал туршилтад (зохиомол эсвэл репод ороогүй өгөгдөл)
-      const fx = window.PRJ_FIXTURE, pick = (url) => (url === SC.drill.url ? fx.drill : url === SC.lab.url ? fx.lab : url === SC.order.url ? fx.order : url === SC.contacts.url ? fx.contacts : (fx.programs || [])[SC.programs.findIndex((p) => p.url === url)]) || [];
+      const fx = window.PRJ_FIXTURE, by = [[SC.drill, 'drill'], [SC.lab, 'lab'], [SC.order, 'order'], [SC.contacts, 'contacts'], [SC.runInfo, 'run'], [SC.rock, 'rock'], [SC.water, 'water'], [SC.safety, 'safety']];
+      const pick = (url) => { const m = by.find(([x]) => x.url === url); return (m ? fx[m[1]] : (fx.programs || [])[SC.programs.findIndex((p) => p.url === url)]) || []; };
       SAPI = { q: (url) => Promise.resolve({ features: pick(url).map((a) => ({ attributes: a })) }) };
       return Promise.resolve(true);
     }
@@ -407,11 +545,11 @@
         });
       });
   }
-  function startSched(interactive) {
-    SSTATE = 'loading'; renderSchedule();
-    apiReady(interactive, 'schedule')
-      .then((ok) => { if (ok) return fetchSched(); SSTATE = 'signin'; renderSchedule(); return null; })
-      .catch((e) => { SSTATE = 'error'; SERR = (e && e.message) || String(e); renderSchedule(); });
+  function startLive(interactive, tab) {
+    SSTATE = 'loading'; renderLive();
+    apiReady(interactive, tab || 'schedule')
+      .then((ok) => { if (ok) return fetchSched(); SSTATE = 'signin'; renderLive(); return null; })
+      .catch((e) => { SSTATE = 'error'; SERR = (e && e.message) || String(e); renderLive(); });
   }
 
   /* ---------- Баг: ETT_Project_Contacts ---------- */
@@ -560,7 +698,7 @@
     box.querySelectorAll('[data-g]').forEach((bt) => bt.addEventListener('click', () => { SVIEW.open[bt.dataset.g] = !SVIEW.open[bt.dataset.g]; drawSched(); }));
     box.querySelectorAll('[data-sc]').forEach((bt) => bt.addEventListener('click', () => {
       const k = bt.dataset.sc;
-      if (k === 'reload') { if (window.PRJ_FIXTURE) fetchSched(); else startSched(false); return; }
+      if (k === 'reload') { if (window.PRJ_FIXTURE) fetchSched(); else startLive(false, 'schedule'); return; }
       SVIEW.open.d = SVIEW.open.l = k === 'open'; drawSched();
     }));
     $('scLinks').addEventListener('change', (e) => { SVIEW.links = e.target.checked; drawSched(); });
@@ -596,10 +734,10 @@
     $('glg').innerHTML = ''; $('msTbl').innerHTML = ''; $('ganttSub').textContent = '';
     if (SSTATE === 'signin') {
       box.innerHTML = '<div class="sc-gate"><b>' + esc(s.signHd) + '</b><span>' + esc(s.signP) + '</span><button type="button" class="btn primary" id="scSign">' + esc(s.signBtn) + '</button></div>';
-      $('scSign').addEventListener('click', () => startSched(true));
+      $('scSign').addEventListener('click', () => startLive(true, 'schedule'));
     } else if (SSTATE === 'error') {
       box.innerHTML = '<div class="sc-gate err"><b>' + esc(s.err) + '</b><span>' + esc(SERR) + '</span><button type="button" class="btn" id="scRetry">' + esc(s.retry) + '</button></div>';
-      $('scRetry').addEventListener('click', () => startSched(true));
+      $('scRetry').addEventListener('click', () => startLive(true, 'schedule'));
     } else box.innerHTML = '<div class="sc-gate"><span class="spin" aria-hidden="true"></span><span>' + esc(s.loading) + '</span></div>';
   }
 
@@ -643,9 +781,10 @@
       const b = $('t-' + x), p = $('p-' + x); if (!b || !p) return;
       b.setAttribute('aria-selected', String(x === id)); p.classList.toggle('on', x === id);
     });
-    const dft = document.querySelector('.draft'); if (dft) dft.style.display = id === 'schedule' || id === 'team' ? 'none' : '';   // хуваарь, баг — бодит өгөгдөл
+    const dft = document.querySelector('.draft'); if (dft) dft.style.display = id === 'docs' ? '' : 'none';   // жишээ агуулга зөвхөн баримт бичиг табд
     document.body.classList.toggle('sched-on', id === 'schedule');
-    if (id === 'schedule') { if (SSTATE === 'idle') startSched(false); else renderSchedule(); }
+    if (id === 'scope' && SSTATE === 'idle') startLive(false, 'scope');
+    if (id === 'schedule') { if (SSTATE === 'idle') startLive(false, 'schedule'); else renderSchedule(); }
     if (id === 'team' && TSTATE === 'idle') startTeam(false);
     if (push) { const u = new URL(location.href); u.searchParams.set('tab', id); history.replaceState(null, '', u); }
   }
