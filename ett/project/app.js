@@ -1,6 +1,8 @@
 /* =====================================================================
    RegaPro · ЭТТ · Төслийн тойм (Project overview)
    «Хуваарь» таб — бодит огноо, нэвтэрсний дараа хөтөч дотор татна (репод өгөгдөл байхгүй).
+   «Баг, холбоо барих» таб — нэр, и-мэйлийг ETT_Project_Contacts хүснэгтээс нэвтэрсний дараа татна
+   (байгууллагад хуваалцсан, зөвхөн унших; засварыг ArcGIS дээр хийнэ).
    Бусад таб (PROJECT) — жишээ агуулга. Репо public: бодит өгөгдлийг энд бичихгүй.
    ===================================================================== */
 (function () {
@@ -16,6 +18,11 @@
       crumb: 'ЭТТ Далд Уурхайн Геотехникийн Судалгаа', title: 'Төслийн тойм', print: 'PDF / Хэвлэх',
       'tab.scope': 'Ажлын цар хүрээ', 'tab.schedule': 'Хуваарь', 'tab.team': 'Баг, холбоо барих', 'tab.docs': 'Баримт бичиг',
       draft: 'Загвар: нэр, тоо, огноо бүгд жишээ. Бодит агуулгаар солино.',
+      tm: {
+        signHd: 'Холбоо барих мэдээллийг харахын тулд нэвтэрнэ үү',
+        signP: 'Нэр, и-мэйл зөвхөн нэвтэрсэн хэрэглэгчид харагдана.',
+        empty: 'Холбоо барих хүн бүртгэгдээгүй байна.'
+      },
       'c.next': 'Гол үе шат', 'c.allSched': 'Бүтэн хуваарь →', 'c.ws': 'Ажлын хэсгүүд', 'c.wsSub': 'төлөвлөгөө ба гүйцэтгэл',
       'c.tests': 'Лабораторийн туршилт', 'c.testsSub': 'захиалсан ба хийгдсэн', 'c.excl': 'Хамрахгүй зүйл, таамаглал',
       'c.gantt': 'Төслийн хуваарь', 'c.ms': 'Гол үе шат', 'c.kd': 'Гол огноо', 'c.docs': 'Баримт бичиг ба тайлан',
@@ -64,6 +71,11 @@
       crumb: 'ETT Underground Mine Geotechnical Investigation', title: 'Project overview', print: 'PDF / Print',
       'tab.scope': 'Scope of work', 'tab.schedule': 'Schedule', 'tab.team': 'Team & contacts', 'tab.docs': 'Documents',
       draft: 'Draft layout: all names, numbers and dates are examples, to be replaced with the real content.',
+      tm: {
+        signHd: 'Sign in to see the contacts',
+        signP: 'Names and emails are shown to signed-in users only.',
+        empty: 'No contacts have been added yet.'
+      },
       'c.next': 'Key milestones', 'c.allSched': 'Full schedule →', 'c.ws': 'Workstreams', 'c.wsSub': 'planned vs actual',
       'c.tests': 'Laboratory testing', 'c.testsSub': 'ordered vs completed', 'c.excl': 'Exclusions and assumptions',
       'c.gantt': 'Project schedule', 'c.ms': 'Key milestones', 'c.kd': 'Key dates', 'c.docs': 'Documents and deliverables',
@@ -169,19 +181,11 @@
       { nm: { mn: 'Тайлангийн төсөл хүлээлгэх', en: 'Draft report submitted' }, d: '2027-02-28', a: '2027-02-28', st: 'go' },
       { nm: { mn: 'Эцсийн тайлан хүлээлгэх', en: 'Final report submitted' }, d: '2027-03-31', a: '2027-03-31', st: 'go' }
     ],
-    team: [
-      { g: { mn: 'Захиалагч', en: 'Client' }, p: [
-        { n: { mn: '[Нэр Овог]', en: '[Full name]' }, r: { mn: 'Төслийн хариуцагч', en: 'Project representative' }, o: { mn: '[Захиалагч]', en: '[Client]' }, c: 'name@client.mn · +976 ….', col: '#5b6670' },
-        { n: { mn: '[Нэр Овог]', en: '[Full name]' }, r: { mn: 'Геотехникийн инженер', en: 'Geotechnical engineer' }, o: { mn: '[Захиалагч]', en: '[Client]' }, c: 'name@client.mn', col: '#5b6670' }] },
-      { g: { mn: 'RegaPro', en: 'RegaPro' }, p: [
-        { n: { mn: '[Нэр Овог]', en: '[Full name]' }, r: { mn: 'Төслийн менежер', en: 'Project manager' }, o: 'RegaPro', c: 'name@regapro.com · +976 ….', col: '#2E8B33' },
-        { n: { mn: '[Нэр Овог]', en: '[Full name]' }, r: { mn: 'Ахлах геологич (талбай)', en: 'Senior site geologist' }, o: 'RegaPro', c: 'name@regapro.com', col: '#2E8B33' },
-        { n: { mn: '[Нэр Овог]', en: '[Full name]' }, r: { mn: 'ХАБ-ын ажилтан', en: 'HSE officer' }, o: 'RegaPro', c: 'name@regapro.com', col: '#2E8B33' },
-        { n: { mn: '[Нэр Овог]', en: '[Full name]' }, r: { mn: 'Өгөгдөл, GIS', en: 'Data and GIS' }, o: 'RegaPro', c: 'name@regapro.com', col: '#2E8B33' }] },
-      { g: { mn: 'Туслан гүйцэтгэгч', en: 'Subcontractors' }, p: [
-        { n: { mn: '[Компани]', en: '[Company]' }, r: { mn: 'Өрөмдлөг', en: 'Drilling' }, o: { mn: '[Холбоо барих хүн]', en: '[Contact person]' }, c: '+976 ….', col: '#f47230' },
-        { n: { mn: '[Лаборатори]', en: '[Laboratory]' }, r: { mn: 'Лабораторийн туршилт', en: 'Laboratory testing' }, o: { mn: '[Холбоо барих хүн]', en: '[Contact person]' }, c: '+976 ….', col: '#00a07a' },
-        { n: { mn: '[Компани]', en: '[Company]' }, r: { mn: 'Геофизикийн каротаж', en: 'Downhole geophysics' }, o: { mn: '[Холбоо барих хүн]', en: '[Contact person]' }, c: '+976 ….', col: '#6a4ce2' }] }
+    // Баг: нэр, и-мэйл кодонд байхгүй — нэвтэрсний дараа ETT_Project_Contacts-оос (grp = client · regapro · sub)
+    teamGroups: [
+      { k: 'client', g: { mn: 'Захиалагч', en: 'Client' }, col: '#5b6670' },
+      { k: 'regapro', g: 'RegaPro', col: '#2E8B33' },
+      { k: 'sub', g: { mn: 'Туслан гүйцэтгэгч', en: 'Subcontractors' }, col: '#f47230' }
     ],
     docs: [
       { ic: 'PDF', col: '#c62828', n: { mn: 'Гэрээ ба ажлын даалгавар', en: 'Contract and scope of work' }, v: 'v1.0', d: '2026-01-05', o: 'RegaPro', st: 'ok' },
@@ -250,6 +254,7 @@
     drill: { url: SVC + 'survey123_de52e203fb8f4910a02c81194d7b2607/FeatureServer/0', oid: 'objectid' },
     lab: { url: SVC + 'daily_report/FeatureServer/0', oid: 'FID' },
     order: { url: SVC + 'Work_order/FeatureServer/0', oid: 'ObjectId' },
+    contacts: { url: SVC + 'ETT_Project_Contacts/FeatureServer/0', oid: 'OBJECTID' },   // item 391a06013ac8470d88e1f1b959337094
     programs: [
       { url: SVC + 'GT_planned/FeatureServer/0', plan: 'Planned_Depth' },
       { url: SVC + 'Aug_2026/FeatureServer/0', plan: 'PLANNED_DE' },
@@ -383,25 +388,43 @@
       SAT = new Date(); SSTATE = 'ready'; renderSchedule();
     }).catch((e) => { SSTATE = 'error'; SERR = (e && e.message) || String(e); renderSchedule(); });
   }
-  function startSched(interactive) {
+  // Нэвтрэлт: хуваарь, баг хоёуланд нэг (true = нэвтэрсэн, false = нэвтрэх товч харуулна)
+  function apiReady(interactive, tab) {
     if (window.PRJ_FIXTURE) {   // зөвхөн локал туршилтад (зохиомол эсвэл репод ороогүй өгөгдөл)
-      const fx = window.PRJ_FIXTURE, pick = (url) => (url === SC.drill.url ? fx.drill : url === SC.lab.url ? fx.lab : url === SC.order.url ? fx.order : (fx.programs || [])[SC.programs.findIndex((p) => p.url === url)]) || [];
+      const fx = window.PRJ_FIXTURE, pick = (url) => (url === SC.drill.url ? fx.drill : url === SC.lab.url ? fx.lab : url === SC.order.url ? fx.order : url === SC.contacts.url ? fx.contacts : (fx.programs || [])[SC.programs.findIndex((p) => p.url === url)]) || [];
       SAPI = { q: (url) => Promise.resolve({ features: pick(url).map((a) => ({ attributes: a })) }) };
-      return fetchSched();
+      return Promise.resolve(true);
     }
-    SSTATE = 'loading'; renderSchedule();
-    loadJsApi().then(() => new Promise((res, rej) => { if (window.ETT && ETT.authHook) ETT.authHook(); window.require(['esri/identity/OAuthInfo', 'esri/identity/IdentityManager', 'esri/request'], (O, I, R) => res([O, I, R]), rej); }))
+    return loadJsApi().then(() => new Promise((res, rej) => { if (window.ETT && ETT.authHook) ETT.authHook(); window.require(['esri/identity/OAuthInfo', 'esri/identity/IdentityManager', 'esri/request'], (O, I, R) => res([O, I, R]), rej); }))
       .then(([OAuthInfo, esriId, esriRequest]) => {
         const sharing = SC.portalUrl + '/sharing';
-        if (!startSched.reg) { esriId.registerOAuthInfos([new OAuthInfo({ appId: SC.appId, portalUrl: SC.portalUrl, popup: false, flowType: 'auto', redirectUri: location.origin + location.pathname })]); startSched.reg = true; }
+        if (!apiReady.reg) { esriId.registerOAuthInfos([new OAuthInfo({ appId: SC.appId, portalUrl: SC.portalUrl, popup: false, flowType: 'auto', redirectUri: location.origin + location.pathname })]); apiReady.reg = true; }
         SAPI = { q: (url, q) => esriRequest(url + '/query', { query: Object.assign({ f: 'json', where: '1=1', returnGeometry: false }, q), responseType: 'json' }).then((r) => r.data) };
-        return esriId.checkSignInStatus(sharing).then(fetchSched, () => {
-          if (!interactive) { SSTATE = 'signin'; renderSchedule(); return null; }
-          try { sessionStorage.setItem('prj_tab', 'schedule'); } catch (e) { /* хаалттай */ }
-          return esriId.getCredential(sharing).then(fetchSched);
+        return esriId.checkSignInStatus(sharing).then(() => true, () => {
+          if (!interactive) return false;
+          try { sessionStorage.setItem('prj_tab', tab); } catch (e) { /* хаалттай */ }
+          return esriId.getCredential(sharing).then(() => true);
         });
-      })
+      });
+  }
+  function startSched(interactive) {
+    SSTATE = 'loading'; renderSchedule();
+    apiReady(interactive, 'schedule')
+      .then((ok) => { if (ok) return fetchSched(); SSTATE = 'signin'; renderSchedule(); return null; })
       .catch((e) => { SSTATE = 'error'; SERR = (e && e.message) || String(e); renderSchedule(); });
+  }
+
+  /* ---------- Баг: ETT_Project_Contacts ---------- */
+  let TDATA = null, TSTATE = 'idle', TERR = '';
+  function startTeam(interactive) {
+    TSTATE = 'loading'; renderTeam();
+    apiReady(interactive, 'team')
+      .then((ok) => {
+        if (!ok) { TSTATE = 'signin'; renderTeam(); return null; }
+        return queryAll(SC.contacts, 'grp,sort,name_mn,name_en,role_mn,role_en,org_mn,org_en,email,phone')
+          .then((rows) => { TDATA = rows; TSTATE = 'ready'; renderTeam(); });
+      })
+      .catch((e) => { TSTATE = 'error'; TERR = (e && e.message) || String(e); renderTeam(); });
   }
 
   /* --- зурах --- */
@@ -581,11 +604,31 @@
   }
 
   /* ---------- Баг, баримт ---------- */
+  const two = (mn, en) => (LANG === 'en' ? en || mn : mn || en) || '';
   function renderTeam() {
-    $('teamBox').innerHTML = PROJECT.team.map((g) => '<p class="grp">' + esc(L(g.g)) + '</p><div class="team" style="margin-bottom:16px">' + g.p.map((p) => {
-      const n = L(p.n), ini = n.replace(/[[\]]/g, '').split(/\s+/).map((w) => w[0] || '').join('').slice(0, 2).toUpperCase();
-      return '<div class="pc"><div class="av" style="background:' + p.col + '">' + esc(ini) + '</div><div><b>' + esc(n) + '</b><div class="rl">' + esc(L(p.r)) + '</div><div class="org">' + esc(L(p.o)) + '</div><div class="ct">' + esc(p.c) + '</div></div></div>';
-    }).join('') + '</div>').join('');
+    const box = $('teamBox'), s = t('sc'), tm = t('tm');
+    if (TSTATE === 'signin') {
+      box.innerHTML = '<div class="sc-gate"><b>' + esc(tm.signHd) + '</b><span>' + esc(tm.signP) + '</span><button type="button" class="btn primary" id="tmSign">' + esc(s.signBtn) + '</button></div>';
+      $('tmSign').addEventListener('click', () => startTeam(true)); return;
+    }
+    if (TSTATE === 'error') {
+      box.innerHTML = '<div class="sc-gate err"><b>' + esc(s.err) + '</b><span>' + esc(TERR) + '</span><button type="button" class="btn" id="tmRetry">' + esc(s.retry) + '</button></div>';
+      $('tmRetry').addEventListener('click', () => startTeam(true)); return;
+    }
+    if (TSTATE !== 'ready') { box.innerHTML = '<div class="sc-gate"><span class="spin" aria-hidden="true"></span><span>' + esc(s.loading) + '</span></div>'; return; }
+    const rows = (TDATA || []).slice().sort((a, b) => (+a.sort || 0) - (+b.sort || 0));
+    const html = PROJECT.teamGroups.map((g) => {
+      const ps = rows.filter((r) => String(r.grp || '').trim().toLowerCase() === g.k);
+      if (!ps.length) return '';
+      return '<p class="grp">' + esc(L(g.g)) + '</p><div class="team" style="margin-bottom:16px">' + ps.map((p) => {
+        const n = two(p.name_mn, p.name_en), ini = n.split(/[\s.]+/).filter(Boolean).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+        const ct = [p.email && '<a href="mailto:' + esc(p.email) + '">' + esc(p.email) + '</a>', p.phone && esc(p.phone)].filter(Boolean).join(' · ');
+        return '<div class="pc"><div class="av" style="background:' + g.col + '">' + esc(ini) + '</div><div><b>' + esc(n) + '</b><div class="rl">' + esc(two(p.role_mn, p.role_en)) + '</div><div class="org">' + esc(two(p.org_mn, p.org_en)) + '</div>' + (ct ? '<div class="ct">' + ct + '</div>' : '') + '</div></div>';
+      }).join('') + '</div>';
+    }).join('');
+    box.innerHTML = html || '<div class="sc-gate"><span>' + esc(tm.empty) + '</span></div>';
+  }
+  function renderDocs() {
     const th = t('th');
     $('docTbl').innerHTML = '<table class="tbl docs"><thead><tr><th>' + esc(th.doc) + '</th><th>' + esc(th.ver) + '</th><th>' + esc(th.date) + '</th><th>' + esc(th.owner) + '</th><th>' + esc(th.st) + '</th></tr></thead><tbody>'
       + PROJECT.docs.map((d) => '<tr><td class="nm"><span class="ic" style="background:' + d.col + '">' + d.ic + '</span><a href="#" onclick="return false">' + esc(L(d.n)) + '</a></td><td>' + esc(d.v) + '</td><td>' + esc(d.d) + '</td><td>' + esc(L(d.o)) + '</td><td>' + stChip(d.st) + '</td></tr>').join('')
@@ -600,9 +643,10 @@
       const b = $('t-' + x), p = $('p-' + x); if (!b || !p) return;
       b.setAttribute('aria-selected', String(x === id)); p.classList.toggle('on', x === id);
     });
-    const dft = document.querySelector('.draft'); if (dft) dft.style.display = id === 'schedule' ? 'none' : '';   // хуваарь — бодит өгөгдөл
+    const dft = document.querySelector('.draft'); if (dft) dft.style.display = id === 'schedule' || id === 'team' ? 'none' : '';   // хуваарь, баг — бодит өгөгдөл
     document.body.classList.toggle('sched-on', id === 'schedule');
     if (id === 'schedule') { if (SSTATE === 'idle') startSched(false); else renderSchedule(); }
+    if (id === 'team' && TSTATE === 'idle') startTeam(false);
     if (push) { const u = new URL(location.href); u.searchParams.set('tab', id); history.replaceState(null, '', u); }
   }
   function applyLang() {
@@ -610,7 +654,7 @@
     document.querySelectorAll('[data-i18n]').forEach((n) => { n.textContent = t(n.dataset.i18n); });
     document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
     document.title = t('title') + ' · RegaPro';
-    renderScope(); renderTeam();
+    renderScope(); renderTeam(); renderDocs();
     if ($('p-schedule').classList.contains('on')) renderSchedule();
   }
   function boot() {
@@ -621,9 +665,9 @@
     let rt = null; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if ($('p-schedule').classList.contains('on') && SSTATE === 'ready') drawSched(); }, 150); });
     applyLang();
     // нэвтрээд буцаж ирэхэд хуваарийн таб нээгдэнэ
-    let back = false; try { back = sessionStorage.getItem('prj_tab') === 'schedule'; sessionStorage.removeItem('prj_tab'); } catch (e) { /* хаалттай */ }
+    let back = ''; try { back = sessionStorage.getItem('prj_tab') || ''; sessionStorage.removeItem('prj_tab'); } catch (e) { /* хаалттай */ }
     const qs = new URLSearchParams(location.search);
-    showTab(back || qs.has('code') || /access_token=/.test(location.hash) ? 'schedule' : qs.get('tab') || 'scope', false);
+    showTab(back || (qs.has('code') || /access_token=/.test(location.hash) ? 'schedule' : qs.get('tab') || 'scope'), false);
   }
   window.PRJ = { boot };
 })();
