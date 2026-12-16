@@ -45,7 +45,7 @@
   /* ---------------- Хэл ---------------- */
   const I18N = {
     mn: {
-      docTitle: 'Дээжийн жагсаалт · RegaPro', crumb: 'ЭТТ Геотехникийн судалгаа', title: 'Дээжийн жагсаалт',
+      docTitle: 'Дээжийн жагсаалт · RegaPro', crumb: 'ЭТТ Далд Уурхайн Геотехникийн Судалгаа', title: 'Дээжийн жагсаалт',
       asof: 'Сүүлийн дээжлэлт: {0} · {1} дээж · {2} цооног', updated: 'Шинэчилсэн {0}', refresh: 'Шинэчлэх', signout: 'Гарах',
       download: 'Тайлан татах', 'exp.btn': 'Тайлан татах', cancel: 'Болих', filters: 'Шүүлтүүр', clear: 'Цэвэрлэх', loading: 'Өгөгдөл ачаалж байна…', noData: 'Сонгосон шүүлтүүрт дээж алга',
       'tab.overview': 'Тойм', 'tab.samples': 'Дээж', 'tab.holes': 'Цооног', 'tab.tests': 'Туршилт', 'tab.dq': 'Өгөгдлийн чанар',
@@ -112,7 +112,7 @@
       'err.lib': 'Шаардлагатай сан ачаалагдсангүй. Холболтоо шалгаад дахин ачаална уу.', 'err.load': 'Өгөгдөл ачаалж чадсангүй: {0}', 'err.part': 'Зарим өгөгдөл ачаалагдсангүй: {0}', 'err.signin': 'Нэвтэрч чадсангүй: {0}'
     },
     en: {
-      docTitle: 'Sample list · RegaPro', crumb: 'ETT Geotechnical Investigation', title: 'Sample list',
+      docTitle: 'Sample list · RegaPro', crumb: 'ETT Underground Mine Geotechnical Investigation', title: 'Sample list',
       asof: 'Latest sampling: {0} · {1} samples · {2} holes', updated: 'Updated {0}', refresh: 'Refresh', signout: 'Sign out',
       download: 'Download report', 'exp.btn': 'Download report', cancel: 'Cancel', filters: 'Filters', clear: 'Clear', loading: 'Loading data…', noData: 'No samples match the filters',
       'tab.overview': 'Overview', 'tab.samples': 'Samples', 'tab.holes': 'Holes', 'tab.tests': 'Tests', 'tab.dq': 'Data quality',
