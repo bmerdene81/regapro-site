@@ -48,6 +48,7 @@
 
     <link rel="preload" as="image" href="images/hero-1.jpg">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="geoxplore.css?v=20261216a">
 
     <!-- Хадгалсан хэлийг хуудас зурагдахаас өмнө тохируулна (анивчилт гаргахгүй) -->
     <script>
@@ -141,22 +142,22 @@
 }
 </script>
 </head>
-<body>
+<body class="gx">
 
 <a class="skip-link" href="#main" data-i18n="a11y.skip">Үндсэн агуулга руу шилжих</a>
 
 <!-- ================= HEADER ================= -->
 <header class="site-header" id="top">
     <div class="container header-inner">
-        <a href="#home" class="brand" aria-label="RegaPro">
-            <img class="brand-logo brand-logo--light" src="images/logo-horizontal-white.png" alt="RegaPro" width="239" height="48">
-            <img class="brand-logo brand-logo--dark" src="images/logo-horizontal.png" alt="RegaPro" width="239" height="48">
+        <a href="#home" class="brand gxb" aria-label="GeoXplore by RegaPro">
+            <span class="gxb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>
+            <span class="gxb-txt"><span class="gxb-name">Geo<b>Xplore</b></span><span class="gxb-by">by RegaPro</span></span>
         </a>
 
         <nav class="main-nav" id="main-nav" aria-label="Үндсэн цэс" data-i18n-aria="a11y.nav">
             <a href="#home" class="nav-link" data-i18n="nav.home">Нүүр</a>
             <a href="#workflow" class="nav-link" data-i18n="nav.workflow">Ажлын урсгал</a>
-            <a href="#services" class="nav-link" data-i18n="nav.services">Үйлчилгээ</a>
+            <a href="#services" class="nav-link" data-i18n="gx.nav.platform">Платформ</a>
             <a href="#advantages" class="nav-link" data-i18n="nav.advantages">Давуу талууд</a>
             <a href="#about" class="nav-link" data-i18n="nav.about">Бидний тухай</a>
             <a href="#contact" class="nav-link" data-i18n="nav.contact">Холбоо барих</a>
@@ -192,22 +193,20 @@
         <div class="hero-content">
             <p class="eyebrow eyebrow--light">
                 <span class="eyebrow-dot"></span>
-                <span data-i18n="hero.eyebrow">RegaPro геоплатформ</span>
+                <span data-i18n="hero.eyebrow">Цооногийн&nbsp;мэдээллийн&nbsp;удирдлага&nbsp;· Мэдээлэл&nbsp;боловсруулалт&nbsp;· Дүрслэл&nbsp;· 3D&nbsp;геологийн&nbsp;загварчлал</span>
             </p>
 
-            <h1 class="hero-title" data-i18n="hero.title">Геологи, уул уурхайн мэдээллийн <span class="accent">цахимжуулалт, автоматжуулалт</span></h1>
+            <div class="gx-hero-brand"><span class="gx-hero-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span class="gx-hero-name">Geo<b>Xplore</b></span></div>
 
-            <p class="hero-lead" data-i18n="hero.lead">Мэдээллийг нэг стандартаар цуглуулж, автомат шалгалтаар найдвартай, нэгдсэн санд хадгалдах Геоплатформ.</p>
+            <h1 class="hero-title" data-i18n="hero.title">Геологи, уул уурхайн <span class="accent">онлайн платформ</span></h1>
 
-            <ul class="hero-checks">
-                <li data-i18n="hero.check1">Ашиглахад хялбар дизайн</li>
-                <li data-i18n="hero.check2">Найдвартай платформ дээр суурилсан</li>
-                <li data-i18n="hero.check3">Мэдээллийн найдвартай байдлыг хангана</li>
-                <li data-i18n="hero.check4">Автомат шалгалт: алдаа, давхардлыг илрүүлнэ</li>
-                <li data-i18n="hero.check5">Бүх төрлийн хээрийн мэдээллийг цахимаар</li>
-                <li data-i18n="hero.check6">Өрмийн цооногийн өгөгдлийн 3D дүрслэл</li>
-                <li data-i18n="hero.check7">Төслийн хяналтын самбар (dashboard)</li>
-            </ul>
+            <p class="hero-lead" data-i18n="gx.hero.lead">Хээрийн мэдээллийг нэг стандартаар цуглуулж, автомат шалгалтаар баталгаажуулж, нэгдсэн санд найдвартай хадгална.</p>
+
+            <nav class="gx-comps" aria-label="GeoXplore">
+                <a class="gx-comp" href="#geolog" style="--acc:#e8892b;--ic:#e8892b"><span class="gx-comp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="3.5" width="14" height="4.2" rx="1" fill="#fff"/><rect x="5" y="9.9" width="14" height="4.2" rx="1" fill="#fff" opacity=".78"/><rect x="5" y="16.3" width="14" height="4.2" rx="1" fill="#fff" opacity=".5"/></svg></span><span class="gx-comp-t"><span class="gx-comp-n">Geo<b>Log</b></span><span class="gx-comp-d" data-i18n="gx.c.log.short">Хээрийн цахим бүртгэл</span></span></a>
+                <a class="gx-comp" href="#geopulse" style="--acc:#3fd0b0;--ic:#124e48"><span class="gx-comp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2 12h4l2.2-6 3.6 12 2.2-6H22"/></svg></span><span class="gx-comp-t"><span class="gx-comp-n">Geo<b>Pulse</b></span><span class="gx-comp-d" data-i18n="gx.c.pulse.short">Бодит цагийн хяналт</span></span></a>
+                <a class="gx-comp" href="#geostrata" style="--acc:#f2c230;--ic:#1c3d2e"><span class="gx-comp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3.5 8.2 12 4l8.5 4.2L12 12.4z" fill="#f2c230"/><path d="M3.5 12.2 12 16.4l8.5-4.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M3.5 16.2 12 20.4l8.5-4.2" fill="none" stroke="#f2c230" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="gx-comp-t"><span class="gx-comp-n">Geo<b>Strata</b></span><span class="gx-comp-d" data-i18n="gx.c.strata.short">Боловсруулалт, 3D загварчлал</span></span></a>
+            </nav>
 
             <div class="hero-buttons">
                 <a href="#experience" class="btn btn-primary" data-i18n="hero.cta1">Ажлын туршлага</a>
@@ -226,7 +225,7 @@
 
     <!-- Давуу талууд (hero-ийн доод зурвас) -->
     <div class="container">
-        <h2 class="sr-only" data-i18n="features.heading">Яагаад RegaPro гэж?</h2>
+        <h2 class="sr-only" data-i18n="gx.features.heading">Яагаад GeoXplore гэж?</h2>
         <div class="feature-strip">
             <article class="feature">
                 <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1.2a6 6 0 0 1-4.6-2.2L4 16.2a1.5 1.5 0 0 1 2.3-1.9L9 17V11"/><path d="M5 5 3.5 3.5M9.5 2V1M14 3.5 15.5 2"/></svg>
@@ -286,7 +285,7 @@
                 </div>
                 <span class="step-num">02</span>
                 <h3 data-i18n="workflow.s2.title">Илгээх</h3>
-                <p data-i18n="workflow.s2.text">Онлайн холбоонд ормогц мэдээлэл RegaPro-гийн нэгдсэн сан руу илгээгдэнэ.</p>
+                <p data-i18n="gx.workflow.s2.text">Онлайн холбоонд ормогц мэдээлэл GeoXplore-ын нэгдсэн сан руу илгээгдэнэ.</p>
             </li>
             <li class="step reveal">
                 <div class="step-icon">
@@ -310,57 +309,92 @@
     </div>
 </section>
 
-<!-- ================= SERVICES ================= -->
-<section class="section services" id="services">
+<!-- ================= PLATFORM: GeoLog · GeoPulse · GeoStrata ================= -->
+<section class="section services gx-plat" id="services">
     <div class="container">
         <header class="section-head reveal">
-            <p class="eyebrow" data-i18n="services.kicker">Үйлчилгээ</p>
-            <h2 class="section-title" data-i18n="services.title">Хээрийн ажлын бүх шатанд</h2>
-            <p class="section-sub" data-i18n="services.sub">Танай төслийн стандартад тааруулж цахим маягт, өгөгдлийн сан, тайланг бүтээж нэвтрүүлнэ.</p>
+            <p class="eyebrow" data-i18n="gx.plat.kicker">GeoXplore платформ</p>
+            <h2 class="section-title" data-i18n="gx.plat.title">Гурван бүрэлдэхүүн —&nbsp;<span class="accent">нэг&nbsp;платформ</span></h2>
+            <p class="section-sub" data-i18n="gx.plat.sub">GeoLog хээрт бүртгэж, GeoPulse бодит цагт хянаж, GeoStrata боловсруулж 3D-ээр загварчилна. Танай төслийн стандартад тааруулж нэвтрүүлнэ.</p>
         </header>
 
-        <div class="service-grid">
+        <div class="gx-prod" id="geolog" style="--acc:#e8892b;--ic:#e8892b">
+            <div class="gx-prod-h reveal">
+                <div class="gx-prod-meta"><span class="gx-prod-tag" data-i18n="gx.c.log.tag">Хээрийн программ</span><p class="gx-prod-k" data-i18n="gx.c.log.kicker">Хээрийн цахим бүртгэл</p></div>
+                <p class="gx-prod-n" data-i18n="gx.c.log.n">5 үйлчилгээ</p>
+                <h3 class="gx-prod-brand"><span class="gx-prod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="3.5" width="14" height="4.2" rx="1" fill="#fff"/><rect x="5" y="9.9" width="14" height="4.2" rx="1" fill="#fff" opacity=".78"/><rect x="5" y="16.3" width="14" height="4.2" rx="1" fill="#fff" opacity=".5"/></svg></span><span class="gx-prod-name">Geo<b>Log</b></span></h3>
+                <p class="gx-prod-d" data-i18n="gx.c.log.desc">Керний хайрцагаас өгөгдлийн сан руу — цаасгүйгээр.</p>
+                <div class="gx-prod-chips"><span data-i18n="gx.c.log.ch1">Офлайн ажиллана</span><span data-i18n="gx.c.log.ch2">Таблет, гар утас</span><span data-i18n="gx.c.log.ch3">QR дээж</span></div>
+            </div>
+            <div class="gx-prod-rule"></div>
+            <div class="service-grid">
             <article class="service reveal">
                 <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2.5" width="8" height="19" rx="1.5"/><path d="M8 7h8M8 11.5h8M8 16h8"/><path d="M4 5v14M20 5v14"/></svg></div>
-                <h3><a href="geologiin-log.html" class="service-link" data-i18n="services.s1.title">Геологийн лог</a></h3>
+                <h4><a href="geologiin-log.html" class="service-link" data-i18n="services.s1.title">Геологийн лог</a></h4>
                 <p data-i18n="services.s1.text">Литологи, бүтэц, хувирал, эрдэсжилт, зураг бүхий цооногийн цахим лог.</p><span class="service-more-text" aria-hidden="true" data-i18n="services.more">Дэлгэрэнгүй</span>
             </article>
             <article class="service reveal">
                 <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 9.5 8l4 6 2.5-3.5L21 20z"/><path d="m9.5 8 1.8 5.2M14.5 5.5l2 1.2"/></svg></div>
-                <h3><a href="geotekhnikiin-log.html" class="service-link" data-i18n="services.s2.title">Геотехникийн лог</a></h3>
+                <h4><a href="geotekhnikiin-log.html" class="service-link" data-i18n="services.s2.title">Геотехникийн лог</a></h4>
                 <p data-i18n="services.s2.text">RQD, хагарлын давтамж, тодорхойлолт, хэмжилт, чулуулгийн бат бэх.</p><span class="service-more-text" aria-hidden="true" data-i18n="services.more">Дэлгэрэнгүй</span>
             </article>
+            <article class="service reveal"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><h4><a href="field-maps.html" class="service-link" data-i18n="services.s7.title">Хээрийн зураглалын апп</a></h4><p data-i18n="gx.services.s7.text">GeoLog-ийн хээрийн зураглалын аппаар газар дээр цэг, шугам, талбай бүртгэж, офлайн ажиллаад синк хийнэ.</p><span class="service-more-text" aria-hidden="true" data-i18n="services.more">Дэлгэрэнгүй</span></article>
+            <article class="service reveal"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg></div><h4><a href="deej-qr.html" class="service-link" data-i18n="services.s11.title">Дээжийн бүртгэл ба QR</a></h4><p data-i18n="services.s11.text">Дээж бүрийг QR кодоор камераар уншиж бүртгэн, интервал болон лабораторийн үр дүнтэй холбоно.</p><span class="service-more-text" aria-hidden="true" data-i18n="services.more">Дэлгэрэнгүй</span></article>
+            <article class="service reveal"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4"/><path d="M8.5 11l2 2 4-4"/><path d="M8.5 17h7"/></svg></div><h4><a href="standartchilal.html" class="service-link" data-i18n="services.s8.title">Хээрийн мэдээллийн стандартчилал</a></h4><p data-i18n="services.s8.text">Нэгдсэн маягт, кодын жагсаалт, ОУ стандартын кодоор өгөгдлийн чанар, нийцлийг хангана.</p><span class="service-more-text" aria-hidden="true" data-i18n="services.more">Дэлгэрэнгүй</span></article>
+            </div>
+        </div>
+
+        <div class="gx-prod" id="geopulse" style="--acc:#3fd0b0;--ic:#124e48">
+            <div class="gx-prod-h reveal">
+                <div class="gx-prod-meta"><span class="gx-prod-tag" data-i18n="gx.c.pulse.tag">Хяналтын / Оффисын программ</span><p class="gx-prod-k" data-i18n="gx.c.pulse.kicker">Бодит цагийн хяналт</p></div>
+                <p class="gx-prod-n" data-i18n="gx.c.pulse.n">4 үйлчилгээ</p>
+                <h3 class="gx-prod-brand"><span class="gx-prod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2 12h4l2.2-6 3.6 12 2.2-6H22"/></svg></span><span class="gx-prod-name">Geo<b>Pulse</b></span></h3>
+                <p class="gx-prod-d" data-i18n="gx.c.pulse.desc">Өрөмдлөг, дээжлэлтийн мэдээлэл — нэг дор, бодит цагаар.</p>
+                <div class="gx-prod-chips"><span data-i18n="gx.c.pulse.ch1">Шууд дашбоард</span><span data-i18n="gx.c.pulse.ch2">Автомат тайлан</span><span data-i18n="gx.c.pulse.ch3">Нөөцлөлт, эрхийн тохиргоо</span></div>
+            </div>
+            <div class="gx-prod-rule"></div>
+            <div class="service-grid">
             <article class="service reveal">
                 <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="2"/><path d="M2.5 8.5h19"/><path d="M6 17l3.5-4 3 2.5 5-5.5"/></svg></div>
-                <h3><a href="dashboard-gis.html" class="service-link" data-i18n="services.s5.title">Dashboard ба GIS</a></h3>
+                <h4><a href="dashboard-gis.html" class="service-link" data-i18n="services.s5.title">Dashboard ба GIS</a></h4>
                 <p data-i18n="services.s5.text">Хяналтын самбар (dashboard), газрын зураг, ажлын явцын бодит цагийн хяналт.</p><span class="service-more-text" aria-hidden="true" data-i18n="services.more">Дэлгэрэнгүй</span>
             </article>
             <article class="service reveal">
                 <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div>
-                <h3><a href="avtomatjuulalt.html" class="service-link" data-i18n="services.s6.title">Автоматжуулалт</a></h3>
+                <h4><a href="avtomatjuulalt.html" class="service-link" data-i18n="services.s6.title">Автоматжуулалт</a></h4>
                 <p data-i18n="services.s6.text">Python скрипт, Excel, SharePoint холболтоор тайланг автоматаар бэлтгэнэ.</p><span class="service-more-text" aria-hidden="true" data-i18n="services.more">Дэлгэрэнгүй</span>
             </article>
-            <article class="service reveal"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><h3><a href="field-maps.html" class="service-link" data-i18n="services.s7.title">Хээрийн зураглалын апп</a></h3><p data-i18n="services.s7.text">RegaPro-гийн хээрийн зураглалын аппаар газар дээр цэг, шугам, талбай бүртгэж, офлайн ажиллаад синк хийнэ.</p><span class="service-more-text" aria-hidden="true" data-i18n="services.more">Дэлгэрэнгүй</span></article>
-            <article class="service reveal"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4"/><path d="M8.5 11l2 2 4-4"/><path d="M8.5 17h7"/></svg></div><h3><a href="standartchilal.html" class="service-link" data-i18n="services.s8.title">Хээрийн мэдээллийн стандартчилал</a></h3><p data-i18n="services.s8.text">Нэгдсэн маягт, кодын жагсаалт, ОУ стандартын кодоор өгөгдлийн чанар, нийцлийг хангана.</p><span class="service-more-text" aria-hidden="true" data-i18n="services.more">Дэлгэрэнгүй</span></article>
-            <article class="service reveal"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></div><h3><a href="3d-durslel.html" class="service-link" data-i18n="services.s10.title">Талбайн цооногуудын 3D дүрслэл</a></h3><p data-i18n="services.s10.text">Цооногуудын байршил, литологи, дээжийн интервалыг 3D орчинд харуулж, орон зайн шинжилгээ хийнэ.</p><span class="service-more-text" aria-hidden="true" data-i18n="services.more">Дэлгэрэнгүй</span></article>
-            <article class="service reveal"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg></div><h3><a href="deej-qr.html" class="service-link" data-i18n="services.s11.title">Дээжийн бүртгэл ба QR</a></h3><p data-i18n="services.s11.text">Дээж бүрийг QR кодоор камераар уншиж бүртгэн, интервал болон лабораторийн үр дүнтэй холбоно.</p><span class="service-more-text" aria-hidden="true" data-i18n="services.more">Дэлгэрэнгүй</span></article>
-            <article class="service reveal"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg></div><h3><a href="hadgalalt.html" class="service-link" data-i18n="services.s9.title">Найдвартай хадгалалт</a></h3><p data-i18n="services.s9.text">Бүх өгөгдөл нөөцлөгдөж, эрхийн тохиргоотой, хаанаас ч хандана.</p><span class="service-more-text" aria-hidden="true" data-i18n="services.more">Дэлгэрэнгүй</span></article>
+            <article class="service reveal"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg></div><h4><a href="hadgalalt.html" class="service-link" data-i18n="services.s9.title">Найдвартай хадгалалт</a></h4><p data-i18n="services.s9.text">Бүх өгөгдөл нөөцлөгдөж, эрхийн тохиргоотой, хаанаас ч хандана.</p><span class="service-more-text" aria-hidden="true" data-i18n="services.more">Дэлгэрэнгүй</span></article>
             <article class="service reveal">
-                <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v18M9 3c2 3-2 5 0 8s-2 5 0 10M15 3c-1 4 3 5 1 9s2 6 0 9M20 3v18"/></svg></div>
-                <h3><a href="karotazh.html" class="service-link" data-i18n="services.s12.title">Каротажийн өгөгдөл боловсруулалт</a></h3>
-                <p data-i18n="services.s12.text">LAS файлыг автоматаар уншиж, стандартчилан, нүүрсний давхаргыг ялган мэдээллийн санд оруулна.</p><span class="service-more-text" aria-hidden="true" data-i18n="services.more">Дэлгэрэнгүй</span>
+                <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7.5L16 6v2"/><path d="M13.5 3.5V6H16"/><path d="M4 7h7.5L14 9.5V20H4z"/><path d="M11.5 7V9.5H14"/><path d="M6.2 12h5M6.2 14.6h5M6.2 17.2h3.2"/><path d="M15.3 12.6h2.5"/><path d="m17 11.3 1.8 1.3-1.8 1.3"/><ellipse cx="20.2" cy="11.5" rx="2.3" ry=".85"/><path d="M17.9 11.5v5.2c0 .5 1 .9 2.3.9s2.3-.4 2.3-.9v-5.2"/><ellipse cx="20.2" cy="14.1" rx="2.3" ry=".85"/></svg></div>
+                <h4><a href="tsakhimjuulalt.html" class="service-link" data-i18n="services.s14.title">Хуучин өгөгдөл цахимжуулах ба нэвтрүүлэлт</a></h4>
+                <p data-i18n="services.s14.text">Хуучин Excel, цаасан логийг цэгцэлж мэдээллийн санд оруулан, багийн сургалт, нэвтрүүлэлтийг хамт хийнэ.</p><span class="service-more-text" aria-hidden="true" data-i18n="services.more">Дэлгэрэнгүй</span>
             </article>
+            </div>
+        </div>
+
+        <div class="gx-prod" id="geostrata" style="--acc:#f2c230;--ic:#1c3d2e">
+            <div class="gx-prod-h reveal">
+                <div class="gx-prod-meta"><span class="gx-prod-tag" data-i18n="gx.c.strata.tag">Мэдээллийн боловсруулалт, загварчлал</span><p class="gx-prod-k" data-i18n="gx.c.strata.kicker">3D дүрслэл, загварчлал</p></div>
+                <p class="gx-prod-n" data-i18n="gx.c.strata.n">3 үйлчилгээ</p>
+                <h3 class="gx-prod-brand"><span class="gx-prod-ic" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3.5 8.2 12 4l8.5 4.2L12 12.4z" fill="#f2c230"/><path d="M3.5 12.2 12 16.4l8.5-4.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M3.5 16.2 12 20.4l8.5-4.2" fill="none" stroke="#f2c230" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span class="gx-prod-name">Geo<b>Strata</b></span></h3>
+                <p class="gx-prod-d" data-i18n="gx.c.strata.desc">Өгөгдлөөс 3D загвар — загвараас шийдвэр.</p>
+                <div class="gx-prod-chips"><span data-i18n="gx.c.strata.ch1">Веб 3D дүрслэл</span><span data-i18n="gx.c.strata.ch2">Зүсэлт (cross section)</span><span data-i18n="gx.c.strata.ch3">Каротаж (LAS)</span></div>
+            </div>
+            <div class="gx-prod-rule"></div>
+            <div class="service-grid">
+            <article class="service reveal"><div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></div><h4><a href="3d-durslel.html" class="service-link" data-i18n="services.s10.title">Талбайн цооногуудын 3D дүрслэл</a></h4><p data-i18n="services.s10.text">Цооногуудын байршил, литологи, дээжийн интервалыг 3D орчинд харуулж, орон зайн шинжилгээ хийнэ.</p><span class="service-more-text" aria-hidden="true" data-i18n="services.more">Дэлгэрэнгүй</span></article>
             <article class="service reveal">
                 <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8c3-2 5 1 9-1s6 0 9-1"/><path d="M7 7.6V20M12 7V16M17 6.6V18.5"/></svg></div>
-                <h3><a href="tsoonogiin-zuselt.html" class="service-link" data-i18n="services.s13.title">Талбайн цооногуудын зүсэлт боловсруулалт</a></h3>
+                <h4><a href="tsoonogiin-zuselt.html" class="service-link" data-i18n="services.s13.title">Талбайн цооногуудын зүсэлт боловсруулалт</a></h4>
                 <p data-i18n="services.s13.text">Газрын зураг дээр шугам татахад геологийн зүсэлт автоматаар гарч, PDF, Word, Excel, AutoCAD-аар татна.</p><span class="service-more-text" aria-hidden="true" data-i18n="services.more">Дэлгэрэнгүй</span>
             </article>
             <article class="service reveal">
-                <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h7.5L16 6v2"/><path d="M13.5 3.5V6H16"/><path d="M4 7h7.5L14 9.5V20H4z"/><path d="M11.5 7V9.5H14"/><path d="M6.2 12h5M6.2 14.6h5M6.2 17.2h3.2"/><path d="M15.3 12.6h2.5"/><path d="m17 11.3 1.8 1.3-1.8 1.3"/><ellipse cx="20.2" cy="11.5" rx="2.3" ry=".85"/><path d="M17.9 11.5v5.2c0 .5 1 .9 2.3.9s2.3-.4 2.3-.9v-5.2"/><ellipse cx="20.2" cy="14.1" rx="2.3" ry=".85"/></svg></div>
-                <h3><a href="tsakhimjuulalt.html" class="service-link" data-i18n="services.s14.title">Хуучин өгөгдөл цахимжуулах ба нэвтрүүлэлт</a></h3>
-                <p data-i18n="services.s14.text">Хуучин Excel, цаасан логийг цэгцэлж мэдээллийн санд оруулан, багийн сургалт, нэвтрүүлэлтийг хамт хийнэ.</p><span class="service-more-text" aria-hidden="true" data-i18n="services.more">Дэлгэрэнгүй</span>
+                <div class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v18M9 3c2 3-2 5 0 8s-2 5 0 10M15 3c-1 4 3 5 1 9s2 6 0 9M20 3v18"/></svg></div>
+                <h4><a href="karotazh.html" class="service-link" data-i18n="services.s12.title">Каротажийн өгөгдөл боловсруулалт</a></h4>
+                <p data-i18n="services.s12.text">LAS файлыг автоматаар уншиж, стандартчилан, нүүрсний давхаргыг ялган мэдээллийн санд оруулна.</p><span class="service-more-text" aria-hidden="true" data-i18n="services.more">Дэлгэрэнгүй</span>
             </article>
-
+            </div>
         </div>
     </div>
 </section>
@@ -371,7 +405,7 @@
         <header class="section-head reveal">
             <p class="eyebrow" data-i18n="work.kicker">Ажлын туршлага</p>
             <h2 class="section-title" data-i18n="work.title">Бодит төсөл дээр хэрэгжүүлсэн шийдэл</h2>
-            <p class="section-sub" data-i18n="work.sub">Далд уурхайн геотехникийн судалгааны төсөлд өрөмдлөг, дээжлэлт, тээвэрлэлт, лабораторийн туршилтын бүх мэдээллийг RegaPro платформоор цуглуулж, 20 гаруй бодит цагийн хяналтын самбараар удирдаж байна. Доорх зургууд нь тухайн системийн гол хэсгүүд. Цооног, дээжийн дугаарыг нууцлалын үүднээс бүдгэрүүлсэн.</p>
+            <p class="section-sub" data-i18n="gx.work.sub">Далд уурхайн геотехникийн судалгааны төсөлд өрөмдлөг, дээжлэлт, тээвэрлэлт, лабораторийн туршилтын бүх мэдээллийг GeoXplore платформоор цуглуулж, 20 гаруй бодит цагийн хяналтын самбараар удирдаж байна. Доорх зургууд нь тухайн системийн гол хэсгүүд. Цооног, дээжийн дугаарыг нууцлалын үүднээс бүдгэрүүлсэн.</p>
         </header>
 
         <div class="projects-block">
@@ -495,12 +529,12 @@
         <header class="section-head reveal">
             <span class="adv-pill" data-i18n="adv.kicker">ХАРЬЦУУЛАЛТ</span>
             <h2 class="section-title" data-i18n="adv.title">Давуу талууд</h2>
-            <p class="section-sub" data-i18n="adv.sub">RegaPro ба бусад хээрийн мэдээлэл цуглуулах шийдлүүдийн харьцуулалт</p>
+            <p class="section-sub" data-i18n="gx.adv.sub">GeoXplore ба бусад хээрийн мэдээлэл цуглуулах шийдлүүдийн харьцуулалт</p>
         </header>
         <div class="adv-grid">
             <article class="adv-card adv-card--main reveal">
                 <span class="adv-badge" data-i18n="adv.badge">САНАЛ БОЛГОХ</span>
-                <h3 class="adv-name"><span class="adv-rega">Rega</span><span class="adv-pro">Pro</span></h3>
+                <h3 class="adv-name"><span class="adv-rega">Geo</span><span class="adv-pro">Xplore</span></h3>
                 <p class="adv-desc" data-i18n="adv.mainSub">Хээрийн мэдээллийг бүрэн цахимжуулсан шийдэл</p>
                 <ul class="adv-list">
                     <li class="adv-row"><span class="adv-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><span class="adv-text" data-i18n="adv.r1">Хээрийн мэдээллийг цахим хэлбэрээр бүрдүүлэх</span><span class="adv-status is-yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></li>
@@ -538,7 +572,7 @@
                 <li><span class="gain-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg></span><span data-i18n="about.gain2">Мэдээллийн хяналтыг тогтооно</span></li>
                 <li><span class="gain-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4"/><path d="M8.5 11l2 2 4-4"/><path d="M8.5 17h7"/></svg></span><span data-i18n="about.gain3">Нэгдсэн, стандартчилсан өгөгдөл</span></li>
             </ul>
-            <p data-i18n="about.p1">RegaPro нь геологи, уул уурхайн хээрийн мэдээллийг бүрэн цахимжуулах шийдлийг хөгжүүлж, хээрийн багийн бодит хэрэгцээнд тулгуурлан RegaPro платформоор найдвартай, стандартчилсан, ашиглахад хялбар системээр цаасан лог, дахин шивэх, файл дамжуулах ажлыг халж, хээрт бүртгэсэн мэдээллийг автомат шалгалтаар хянаж, тэр даруй оффис, удирдлагад хүргэснээр шийдвэр гаргах, хяналт тавих боломжийг бүрдүүлдэг, олон улсад хөгжиж буй цахим мэдээллийн системийг геологи, уул уурхайн салбарт хэрэгжүүлэх нь бидний зорилго юм.</p>
+            <p data-i18n="gx.about.p1">RegaPro нь геологи, уул уурхайн хээрийн мэдээллийг бүрэн цахимжуулах шийдлийг хөгжүүлж, хээрийн багийн бодит хэрэгцээнд тулгуурлан GeoXplore платформоор найдвартай, стандартчилсан, ашиглахад хялбар системээр цаасан лог, дахин шивэх, файл дамжуулах ажлыг халж, хээрт бүртгэсэн мэдээллийг автомат шалгалтаар хянаж, тэр даруй оффис, удирдлагад хүргэснээр шийдвэр гаргах, хяналт тавих боломжийг бүрдүүлдэг, олон улсад хөгжиж буй цахим мэдээллийн системийг геологи, уул уурхайн салбарт хэрэгжүүлэх нь бидний зорилго юм.</p>
             <div class="about-tagline"><img src="images/logo-mark.png" alt="RegaPro" width="38" height="40"><span>COLLECT • CONNECT • ANALYZE • DECIDE</span></div>
         </div>
         <div class="about-side">
@@ -586,7 +620,7 @@
                 </ul>
             </div>
             <div class="cmp-col cmp-col--good">
-                <p class="cmp-label" data-i18n="contact.goodLabel">RegaPro шийдэл</p>
+                <p class="cmp-label" data-i18n="gx.contact.goodLabel">GeoXplore шийдэл</p>
                 <ul class="cmp-list">
                     <li class="cmp-card"><span class="cmp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12.5l3.2 3.2L17 9"/></svg></span><div><h3 data-i18n="contact.good1t">Цаасан логоос салах цаг болжээ.</h3><p data-i18n="contact.good1">Танай төслийн онцлогт тохирсон цахим шийдлийг хамтдаа боловсруулъя.</p></div></li>
                     <li class="cmp-card"><span class="cmp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12.5l3.2 3.2L17 9"/></svg></span><div><h3 data-i18n="contact.good2t">Хээрийн мэдээллээ нэг дор, бодит цагт.</h3><p data-i18n="contact.good2">Үнэгүй зөвлөгөө аваад, танай багт ямар шийдэл тохирохыг мэдээрэй.</p></div></li>
@@ -610,12 +644,12 @@
 <footer class="site-footer">
     <div class="container footer-grid">
         <div class="footer-brand">
-            <img src="images/logo-horizontal-white.png" alt="RegaPro" width="199" height="40" loading="lazy">
-            <p data-i18n="footer.desc">RegaPro платформ — геологи, уул уурхайн хээрийн мэдээллийн цахим шийдэл.</p>
+            <a href="#home" class="gxb gxb--foot" aria-label="GeoXplore by RegaPro"><span class="gxb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span class="gxb-txt"><span class="gxb-name">Geo<b>Xplore</b></span><span class="gxb-by">by RegaPro</span></span></a>
+            <p data-i18n="gx.footer.desc">GeoXplore — RegaPro-гийн геологи, уул уурхайн онлайн платформ.</p>
         </div>
         <nav class="footer-nav" aria-label="Footer">
             <a href="#workflow" data-i18n="nav.workflow">Ажлын урсгал</a>
-            <a href="#services" data-i18n="nav.services">Үйлчилгээ</a>
+            <a href="#services" data-i18n="gx.nav.platform">Платформ</a>
             <a href="karotazh.html" data-i18n="nav.karotazh">Каротаж</a>
             <a href="tsoonogiin-zuselt.html" data-i18n="nav.zuselt">Зүсэлт</a>
             <a href="#about" data-i18n="nav.about">Бидний тухай</a>
