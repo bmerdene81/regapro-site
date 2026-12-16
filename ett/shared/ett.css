@@ -71,3 +71,11 @@ body.ett-has-rail{padding-left:76px}
 .ett-crumb-sep{color:#6f8fa5;margin:0 .4em;font-weight:400}
 @media (max-width:900px){.ett-rail,.ett-fly{display:none} body.ett-has-rail{padding-left:0}}
 @media print{.ett-rail,.ett-fly{display:none!important} body.ett-has-rail{padding-left:0!important} .ett-crumb{color:inherit} .ett-crumb-sep{color:inherit}}
+
+/* GeoXplore лого (2026-12-15) — толгойн RegaPro логог орлосон (луужин + Geo/Xplore, төвийн брэндтэй ижил) */
+.brand.gx{display:inline-flex;align-items:center;gap:9px;text-decoration:none;flex:none}
+.brand.gx .gx-ic{width:30px;height:30px;border-radius:8px;background:#2f7d32;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.brand.gx .gx-ic svg{width:19px;height:19px;display:block}
+.brand.gx .gx-name{font:800 23px/1 var(--ett-font-head);color:#fff;letter-spacing:-.02em;white-space:nowrap}
+.brand.gx .gx-name b{font-weight:inherit;color:#6cc04a}
+@media print{.brand.gx .gx-name{color:#0b2233}}
