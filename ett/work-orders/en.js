@@ -306,7 +306,7 @@ window.WO_EN = {
   "Гарах": "Sign out",
   "Шаардлагатай сан ачаалагдсангүй. Холболтоо шалгаад дахин ачаална уу.": "A required library did not load. Check the connection and reload.",
   "Нэвтэрч чадсангүй: {0}": "Sign-in failed: {0}",
-  "ЭТТ Геотехникийн судалгаа": "ETT Geotechnical Investigation",
+  "ЭТТ Далд Уурхайн Геотехникийн Судалгаа": "ETT Underground Mine Geotechnical Investigation",
   "Шинэчлэх": "Refresh",
   "Захиалга бэлдэх": "Prepare order",
   "Дүрэм ба зарчим": "Rules & principles",
