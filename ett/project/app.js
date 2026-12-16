@@ -13,7 +13,7 @@
 
   const STR = {
     mn: {
-      crumb: 'ЭТТ Геотехникийн судалгаа', title: 'Төслийн тойм', print: 'PDF / Хэвлэх',
+      crumb: 'ЭТТ Далд Уурхайн Геотехникийн Судалгаа', title: 'Төслийн тойм', print: 'PDF / Хэвлэх',
       'tab.scope': 'Ажлын цар хүрээ', 'tab.schedule': 'Хуваарь', 'tab.team': 'Баг, холбоо барих', 'tab.docs': 'Баримт бичиг',
       draft: 'Загвар: нэр, тоо, огноо бүгд жишээ. Бодит агуулгаар солино.',
       'c.next': 'Гол үе шат', 'c.allSched': 'Бүтэн хуваарь →', 'c.ws': 'Ажлын хэсгүүд', 'c.wsSub': 'төлөвлөгөө ба гүйцэтгэл',
@@ -61,7 +61,7 @@
       },
     },
     en: {
-      crumb: 'ETT Geotechnical Investigation', title: 'Project overview', print: 'PDF / Print',
+      crumb: 'ETT Underground Mine Geotechnical Investigation', title: 'Project overview', print: 'PDF / Print',
       'tab.scope': 'Scope of work', 'tab.schedule': 'Schedule', 'tab.team': 'Team & contacts', 'tab.docs': 'Documents',
       draft: 'Draft layout: all names, numbers and dates are examples, to be replaced with the real content.',
       'c.next': 'Key milestones', 'c.allSched': 'Full schedule →', 'c.ws': 'Workstreams', 'c.wsSub': 'planned vs actual',
@@ -114,7 +114,7 @@
 
   /* ---------- ЖИШЭЭ агуулга (бүгд зохиомол) ---------- */
   const PROJECT = {
-    name: { mn: 'ЭТТ Геотехникийн судалгаа', en: 'ETT Geotechnical Investigation' },
+    name: { mn: 'ЭТТ Далд Уурхайн Геотехникийн Судалгаа', en: 'ETT Underground Mine Geotechnical Investigation' },
     lead: {
       mn: 'Уурхайн хэсгийн чулуулаг, хөрсний геотехникийн нөхцөлийг тодорхойлох: геотехникийн өрөмдлөг, керний баримтжуулалт, дээжлэлт, геофизикийн каротаж, лабораторийн туршилт, 3D загвар болон тайлан.',
       en: 'Characterise rock and soil conditions across the mine area: geotechnical drilling, core logging, sampling, downhole geophysics, laboratory testing, a 3D model and reporting.'
