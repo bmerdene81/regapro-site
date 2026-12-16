@@ -1,5 +1,5 @@
 /* =====================================================================
-   RegaPro · GeoXplore (Геологи, хайгуулын мэдээллийн нэгдсэн платформ; хуучин нэр «ЭТТ хэрэгслийн төв») — нийтлэг скрипт
+   RegaPro · GeoXplore («Хээрээс 3D хүртэл — бодит цагаар»; хуучин нэр «ЭТТ хэрэгслийн төв») — нийтлэг скрипт
    - ETT.mountNav({ active, base }) : хэрэгсэл доторх зүүн цэс
    - ETT.hub()                      : /ett/ төв нүүр (нэвтрэлт, товч мэдээ, хэрэгслүүд)
    Нэвтрэлт: ArcGIS OAuth (нэг апп, нэг домэйн → бүх хэрэгсэлд нэг нэвтрэлт)
@@ -40,8 +40,8 @@
       signout: 'Гарах', navHome: 'ЭТТ', navHub: 'Төв', navAll: 'Бүгд', navLabel: 'ЭТТ хэрэгслүүд', navSoon: 'удахгүй', crumb: 'GeoXplore',
       errLib: 'Шаардлагатай сан ачаалагдсангүй. Интернэт холболтоо шалгаад дахин ачаална уу.', errSignin: 'Нэвтэрч чадсангүй: {0}',
       uM: 'м', uPcs: 'ш',
-      crumbHub: 'ЭТТ Далд Уурхайн Геотехникийн Судалгаа', heroA: 'Геологи, хайгуулын мэдээллийн', heroB: 'нэгдсэн платформ',
-      heroLead: 'Хээрээс ирсэн мэдээлэл тайлан, график, газрын зураг болж шууд харагдана. Бүх хэрэгсэл нэг нэвтрэлтээр.',
+      crumbHub: 'ЭТТ Далд Уурхайн Геотехникийн Судалгаа', heroA: 'Хээрээс 3D хүртэл\u00a0—', heroB: 'бодит\u00a0цагаар',
+      heroLead: 'Цооногийн\u00a0мэдээлэл · Мэдээлэл\u00a0боловсруулалт · Дүрслэл · 3D\u00a0геологийн\u00a0загварчлал',
       ctaDaily: 'Өдөр тутмын тайлан', ctaTools: 'Бүх хэрэгсэл', toolsEyebrow: 'Хэрэгслүүд', toolsTitle: 'Ажлын хэсэг бүрт — нэг хэрэгсэл',
       toolsLead: 'Бэлэн болсон хэрэгсэл шууд нээгдэнэ. Бусад нь шинээр хийгдэх хүртэл хуучин dashboard-оор ажиллана.',
       'n.ready': '{0} бэлэн', 'n.soon': '{0} удахгүй', 'n.planned': '{0} төлөвлөгөө',
@@ -67,8 +67,8 @@
       signout: 'Sign out', navHome: 'ETT', navHub: 'Hub', navAll: 'All', navLabel: 'ETT tools', navSoon: 'soon', crumb: 'GeoXplore',
       errLib: 'A required library did not load. Check the connection and reload.', errSignin: 'Sign-in failed: {0}',
       uM: 'm', uPcs: '',
-      crumbHub: 'ETT Underground Mine Geotechnical Investigation', heroA: 'Integrated geology and exploration', heroB: 'data platform',
-      heroLead: 'Field data shows up straight away as reports, charts and maps. Every tool with one sign-in.',
+      crumbHub: 'ETT Underground Mine Geotechnical Investigation', heroA: 'Field to 3D\u00a0—', heroB: 'in\u00a0real\u00a0time',
+      heroLead: 'Drillhole\u00a0data · Data\u00a0processing · Visualization · 3D\u00a0geological\u00a0modelling',
       ctaDaily: 'Daily report', ctaTools: 'All tools', toolsEyebrow: 'Tools', toolsTitle: 'One tool for each part of the work',
       toolsLead: 'Ready tools open straight away. The rest keep running on the old dashboard until they are rebuilt.',
       'n.ready': '{0} ready', 'n.soon': '{0} soon', 'n.planned': '{0} planned',
