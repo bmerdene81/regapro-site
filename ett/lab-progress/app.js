@@ -61,7 +61,7 @@
   /* ---------------- Хэл ---------------- */
   const I18N = {
     mn: {
-      docTitle: 'Лаборатори · RegaPro', crumb: 'ЭТТ Геотехникийн судалгаа', title: 'Лаборатори',
+      docTitle: 'Лаборатори · RegaPro', crumb: 'ЭТТ Далд Уурхайн Геотехникийн Судалгаа', title: 'Лаборатори',
       asof: 'Сүүлийн бүртгэл: {0} · {1} цооног · ажлын захиалга {2} дээж', updated: 'Шинэчилсэн {0}', refresh: 'Шинэчлэх', signout: 'Гарах',
       'exp.btn': 'Тайлан татах', cancel: 'Болих', filters: 'Шүүлтүүр', clear: 'Цэвэрлэх', loading: 'Өгөгдөл ачаалж байна…', noData: 'Сонгосон хугацаанд бүртгэл алга',
       'tab.overview': 'Тойм', 'tab.holes': 'Цооногоор', 'tab.days': 'Өдөр тутмын бүртгэл', 'tab.orders': 'Захиалгын хуудас', 'tab.insp': 'Дээжийн бүртгэл (ЭТТ хариу)', 'tab.dq': 'Өгөгдлийн чанар',
@@ -142,7 +142,7 @@
       'all': 'Бүгд', 'none': '–', 'type.WTSBH': 'WTSBH', 'type.OBH': 'OBH', 'type.lab': 'Лабын нэмэлт'
     },
     en: {
-      docTitle: 'Laboratory · RegaPro', crumb: 'ETT Geotechnical Investigation', title: 'Laboratory',
+      docTitle: 'Laboratory · RegaPro', crumb: 'ETT Underground Mine Geotechnical Investigation', title: 'Laboratory',
       asof: 'Latest entry: {0} · {1} holes · work order {2} samples', updated: 'Updated {0}', refresh: 'Refresh', signout: 'Sign out',
       'exp.btn': 'Download report', cancel: 'Cancel', filters: 'Filters', clear: 'Clear', loading: 'Loading data…', noData: 'No entries in the selected period',
       'tab.overview': 'Overview', 'tab.holes': 'By hole', 'tab.days': 'Daily entries', 'tab.orders': 'Work orders', 'tab.insp': 'Sample register (ETT reply)', 'tab.dq': 'Data quality',
