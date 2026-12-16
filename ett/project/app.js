@@ -31,7 +31,7 @@
         wait: 'Нэвтэрсний дараа харагдана',
         kpi: { holes: 'GT цооног', m: 'Өрөмдсөн метр', samp: 'Дээж', lab: 'Лабын туршилт', field: 'Өрөмдлөг эхэлснээс', hse: 'Осолгүй хоног' },
         hs: { done: 'дууссан', drill: 'өрөмдөж буй', plan: 'төлөвлөсөн', rej: 'цуцалсан', other: 'бусад' },
-        holesTip: 'Өрөмдлөгийн зурагтай ижил: хөтөлбөрийн цооног + өдөр тутмын мэдээнд л байгаа цооног',
+        holesTip: 'Хөтөлбөрийн цооног + өдөр тутмын мэдээнд л байгаа цооног (Өрөмдлөгийн зурагтай ижил). Дууссан, өрөмдөж буй — өдөр тутмын мэдээгээр (Хуваарьтай ижил); бусад нь хөтөлбөрийн төлөвөөр.',
         mPct: (p) => 'төлөвлөгөөний ' + p, mTip: (a, b) => 'Төлөвлөсөн гүнтэй цооногоор: ' + a + ' / ' + b + ' м',
         sampSub: (n) => 'лабд захиалсан: ' + n, sampTip: 'Өрөмдлөгийн өдөр тутмын мэдээ (цооног бүрийн нийт дээж); захиалга — лабын захиалгын хуудас',
         labSub: (p, n) => '<b>' + p + '</b> · захиалсан ' + n,   // p, n — форматласан тоо
@@ -101,7 +101,7 @@
         wait: 'Shown after sign-in',
         kpi: { holes: 'GT holes', m: 'Metres drilled', samp: 'Samples', lab: 'Lab tests', field: 'Since drilling began', hse: 'Incident-free days' },
         hs: { done: 'done', drill: 'drilling', plan: 'planned', rej: 'rejected', other: 'other' },
-        holesTip: 'Same as the drilling map: programme holes plus holes found only in the daily reports',
+        holesTip: 'Programme holes plus holes found only in the daily reports (as on the drilling map). Done and drilling come from the daily reports (as on the Schedule tab); the rest from the programme status.',
         mPct: (p) => p + ' of plan', mTip: (a, b) => 'Holes with a planned depth: ' + a + ' / ' + b + ' m',
         sampSub: (n) => 'ordered for lab: ' + n, sampTip: 'Daily drilling reports (total samples per hole); orders from the lab work orders',
         labSub: (p, n) => '<b>' + p + '</b> of ' + n + ' ordered',
@@ -275,10 +275,13 @@
       return;
     }
     // KPI
-    const hsP = [['done', M.done], ['drill', M.drilling], ['plan', M.plan], ['rej', M.rej], ['other', M.other]].filter((x) => x[1] > 0);
+    // цооног: өрөмдсөн / өрөмдөж буйг өдөр тутмын мэдээгээр (Хуваарьтай ижил), үлдсэнийг хөтөлбөрийн төлөвөөр
+    const dSet = new Set(S.drill.map((x) => x.h)), nRun = S.drill.filter((x) => x.run).length, HC = { done: S.drill.length - nRun, drill: nRun, plan: 0, rej: 0, other: 0 };
+    M.st.forEach((st, h) => { if (!dSet.has(h)) HC[st === 'plan' || st === 'wo' ? 'plan' : st === 'rej' ? 'rej' : 'other']++; });
+    const hN = HC.done + HC.drill + HC.plan + HC.rej + HC.other, hsP = ['done', 'drill', 'plan', 'rej', 'other'].map((k) => [k, HC[k]]).filter((x) => x[1] > 0);
     const smp = S.drill.reduce((q, v) => q + v.smp, 0), ord = S.nOrd || 0, f0 = S.drill[0] || null, H = S.hse;
     const K = [
-      kpiCard(sp.kpi.holes, fmtI(M.n), '', stack([[M.done / M.n, '#257de0'], [M.drilling / M.n, '#00b894']]), hsP.map(([k, n]) => fmtI(n) + ' ' + esc(sp.hs[k])).join(' · '), sp.holesTip),
+      kpiCard(sp.kpi.holes, fmtI(hN), '', stack([[HC.done / hN, '#257de0'], [HC.drill / hN, '#00b894']]), hsP.map(([k, n]) => fmtI(n) + ' ' + esc(sp.hs[k])).join(' · '), sp.holesTip),
       kpiCard(sp.kpi.m, fmtI(M.metres), mu, M.pct != null ? bar(M.pct / 100) : '', M.pct != null ? '<b>' + esc(sp.mPct(M.pct + '%')) + '</b>' : '', sp.mTip(fmtI(M.got), fmtI(M.planM))),
       kpiCard(sp.kpi.samp, fmtI(smp), '', smp ? bar(Math.min(1, ord / smp), '#00a07a') : '', esc(sp.sampSub(fmtI(ord))), sp.sampTip),
       S.tPlan ? kpiCard(sp.kpi.lab, fmtI(S.tDone), '', bar(S.tDone / S.tPlan, '#1f6fb5'), sp.labSub(pct(S.tDone / S.tPlan), fmtI(S.tPlan))) : '',
@@ -384,9 +387,9 @@
       if (a._date == null && !a.CreationDate) return;
       const d = num(a.total_depth_m); if (d != null && (o.depth == null || d > o.depth)) o.depth = d;
     });
-    const k = { n: 0, plan: 0, drilling: 0, done: 0, rej: 0, other: 0, metres: 0, got: 0, planM: 0, drilled: new Set() };
+    const k = { n: 0, plan: 0, drilling: 0, done: 0, rej: 0, other: 0, metres: 0, got: 0, planM: 0, drilled: new Set(), st: new Map() };
     B.forEach((o, h) => {
-      k.n++;
+      k.n++; k.st.set(h, o.st);
       const dd = o.depth > 0 ? o.depth : o.layerDone > 0 ? o.layerDone : null;
       if (o.st === 'plan' || o.st === 'wo') k.plan++; else if (o.st === 'drill') k.drilling++; else if (o.st === 'done' || o.st === 'lab') k.done++; else if (o.st === 'rej') k.rej++; else k.other++;
       if (dd > 0) { k.metres += dd; k.drilled.add(h); }
