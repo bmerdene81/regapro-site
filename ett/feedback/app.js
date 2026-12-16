@@ -21,7 +21,7 @@
   let LANG = store.get('lang', 'mn') === 'en' ? 'en' : 'mn';
   const I18N = {
     mn: {
-      crumb: 'ЭТТ Геотехникийн судалгаа', title: 'Асуулт, хүсэлт илгээх', sub: 'Сайтын талаар асуулт, санал, алдааны мэдэгдэл', loading: 'Ачаалж байна…',
+      crumb: 'ЭТТ Далд Уурхайн Геотехникийн Судалгаа', title: 'Асуулт, хүсэлт илгээх', sub: 'Сайтын талаар асуулт, санал, алдааны мэдэгдэл', loading: 'Ачаалж байна…',
       newH: 'Шинэ асуулт, хүсэлт', newHint: 'Асуулт, санал эсвэл алдааны талаар бичнэ үү. Хариуг энэ хуудсаас харна.',
       kind: 'Төрөл', 'k.question': 'Асуулт', 'k.request': 'Хүсэлт / санал', 'k.bug': 'Алдаа', tool: 'Аль хэрэгсэлтэй холбоотой', toolGen: 'Ерөнхий / сайт бүхэлдээ',
       ttl: 'Гарчиг', ttlPh: 'Товч гарчиг', body: 'Дэлгэрэнгүй', bodyPh: 'Юу болсон, юу хүсэж байгаагаа бичнэ үү…', att: 'Зураг хавсаргах', opt: '(заавал биш)', pick: 'Дэлгэцийн зураг сонгох',
@@ -33,7 +33,7 @@
       loadErr: 'Ачаалж чадсангүй: {0}', libErr: 'Газрын зургийн сан ачаалагдсангүй. Хуудсаа дахин ачаална уу.'
     },
     en: {
-      crumb: 'ETT Geotechnical Investigation', title: 'Questions and requests', sub: 'Questions, suggestions and bug reports about the site', loading: 'Loading…',
+      crumb: 'ETT Underground Mine Geotechnical Investigation', title: 'Questions and requests', sub: 'Questions, suggestions and bug reports about the site', loading: 'Loading…',
       newH: 'New question or request', newHint: 'Write a question, suggestion or bug. You will see the reply on this page.',
       kind: 'Type', 'k.question': 'Question', 'k.request': 'Request / idea', 'k.bug': 'Bug', tool: 'Related tool', toolGen: 'General / whole site',
       ttl: 'Title', ttlPh: 'Short title', body: 'Details', bodyPh: 'Describe what happened or what you need…', att: 'Attach a picture', opt: '(optional)', pick: 'Choose a screenshot',
