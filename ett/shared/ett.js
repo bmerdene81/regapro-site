@@ -1,5 +1,5 @@
 /* =====================================================================
-   RegaPro · ЭТТ хэрэгслийн төв — нийтлэг скрипт
+   RegaPro · GeoXplore (Геологи, хайгуулын мэдээллийн нэгдсэн платформ; хуучин нэр «ЭТТ хэрэгслийн төв») — нийтлэг скрипт
    - ETT.mountNav({ active, base }) : хэрэгсэл доторх зүүн цэс
    - ETT.hub()                      : /ett/ төв нүүр (нэвтрэлт, товч мэдээ, хэрэгслүүд)
    Нэвтрэлт: ArcGIS OAuth (нэг апп, нэг домэйн → бүх хэрэгсэлд нэг нэвтрэлт)
@@ -22,8 +22,8 @@
 
   const STR = {
     mn: {
-      docTitle: 'ЭТТ хэрэгслийн төв · RegaPro', hubTitle: 'ЭТТ Геотехникийн судалгаа — Хэрэгслийн төв', hubSub: 'regapro.com/ett',
-      checking: 'Нэвтрэлт шалгаж байна…', gateKick: 'ЭТТ ГЕОТЕХНИКИЙН СУДАЛГАА', gateTitle: 'Хэрэгслийн төв',
+      docTitle: 'GeoXplore · ЭТТ · RegaPro', hubTitle: 'ЭТТ Геотехникийн судалгаа — GeoXplore', hubSub: 'regapro.com/ett',
+      checking: 'Нэвтрэлт шалгаж байна…', gateKick: 'ЭТТ ГЕОТЕХНИКИЙН СУДАЛГАА', gateTitle: 'GeoXplore',
       gateLead: 'Өрөмдлөг, дээжлэлт, лабораторийн ажлын хэрэгслүүд нэг дор.',
       gateB1: 'Өдөр тутмын өрөмдлөгийн тайлан', gateB2: 'Удахгүй: чулуулгийн дээжлэлт, дээж тээвэрлэлт, дээжийн жагсаалт…',
       signinH: 'Нэвтрэх', signinP: 'Нэг удаа нэвтэрвэл бүх хэрэгсэлд нэвтэрсэн хэвээр байна.',
@@ -37,10 +37,10 @@
       legacyNow: 'Одоогоор: хуучин dashboard ↗', legacyShort: 'Хуучин dashboard ↗', noTools: 'Хайлтад тохирох хэрэгсэл алга.',
       news: 'Сүүлийн шинэчлэлт', links: 'Шуурхай холбоос', lS123: 'Маягтууд ↗', lAgol: 'Өгөгдлийн портал ↗', lLegacy: 'Хуучин dashboard ↗', lSite: 'RegaPro сайт',
       gBtn: 'Ашиглах заавар', gAll: 'Бүх заавар ↗', gClose: 'Хаах',
-      signout: 'Гарах', navHome: 'ЭТТ', navHub: 'Төв', navAll: 'Бүгд', navLabel: 'ЭТТ хэрэгслүүд', navSoon: 'удахгүй', crumb: 'ЭТТ хэрэгслийн төв',
+      signout: 'Гарах', navHome: 'ЭТТ', navHub: 'Төв', navAll: 'Бүгд', navLabel: 'ЭТТ хэрэгслүүд', navSoon: 'удахгүй', crumb: 'GeoXplore',
       errLib: 'Шаардлагатай сан ачаалагдсангүй. Интернэт холболтоо шалгаад дахин ачаална уу.', errSignin: 'Нэвтэрч чадсангүй: {0}',
       uM: 'м', uPcs: 'ш',
-      crumbHub: 'ЭТТ Геотехникийн судалгаа', eyebrow: 'Хэрэгслийн төв', heroA: 'Өрөмдлөг, дээжлэлтийн мэдээлэл —', heroB: 'нэг дор, бодит цагаар',
+      crumbHub: 'ЭТТ Геотехникийн судалгаа', heroA: 'Геологи, хайгуулын мэдээллийн', heroB: 'нэгдсэн платформ',
       heroLead: 'Хээрээс ирсэн мэдээлэл тайлан, график, газрын зураг болж шууд харагдана. Бүх хэрэгсэл нэг нэвтрэлтээр.',
       ctaDaily: 'Өдөр тутмын тайлан', ctaTools: 'Бүх хэрэгсэл', toolsEyebrow: 'Хэрэгслүүд', toolsTitle: 'Ажлын хэсэг бүрт — нэг хэрэгсэл',
       toolsLead: 'Бэлэн болсон хэрэгсэл шууд нээгдэнэ. Бусад нь шинээр хийгдэх хүртэл хуучин dashboard-оор ажиллана.',
@@ -49,8 +49,8 @@
       lkHole: 'Энэ цооног бусад хэрэгсэлд:', lkMenu: '{0} — бусад хэрэгсэлд', lkSample: 'Дээжийн паспорт ↗', lkSampleT: '{0} — дээжийн жагсаалтад нээх'
     },
     en: {
-      docTitle: 'ETT tools hub · RegaPro', hubTitle: 'ETT Geotechnical Investigation — Tools hub', hubSub: 'regapro.com/ett',
-      checking: 'Checking sign-in…', gateKick: 'ETT GEOTECHNICAL INVESTIGATION', gateTitle: 'Tools hub',
+      docTitle: 'GeoXplore · ETT · RegaPro', hubTitle: 'ETT Geotechnical Investigation — GeoXplore', hubSub: 'regapro.com/ett',
+      checking: 'Checking sign-in…', gateKick: 'ETT GEOTECHNICAL INVESTIGATION', gateTitle: 'GeoXplore',
       gateLead: 'Drilling, sampling and laboratory tools in one place.',
       gateB1: 'Daily drilling report', gateB2: 'Coming: rock sampling, sample transport, sample list…',
       signinH: 'Sign in', signinP: 'Sign in once and every tool stays signed in.',
@@ -64,10 +64,10 @@
       legacyNow: 'For now: old dashboard ↗', legacyShort: 'Old dashboard ↗', noTools: 'No tools match your search.',
       news: 'Recent updates', links: 'Quick links', lS123: 'Forms ↗', lAgol: 'Data portal ↗', lLegacy: 'Old dashboard ↗', lSite: 'RegaPro website',
       gBtn: 'User guide', gAll: 'All guides ↗', gClose: 'Close',
-      signout: 'Sign out', navHome: 'ETT', navHub: 'Hub', navAll: 'All', navLabel: 'ETT tools', navSoon: 'soon', crumb: 'ETT tools hub',
+      signout: 'Sign out', navHome: 'ETT', navHub: 'Hub', navAll: 'All', navLabel: 'ETT tools', navSoon: 'soon', crumb: 'GeoXplore',
       errLib: 'A required library did not load. Check the connection and reload.', errSignin: 'Sign-in failed: {0}',
       uM: 'm', uPcs: '',
-      crumbHub: 'ETT Geotechnical Investigation', eyebrow: 'Tools hub', heroA: 'Drilling and sampling data —', heroB: 'in one place, in real time',
+      crumbHub: 'ETT Geotechnical Investigation', heroA: 'Integrated geology and exploration', heroB: 'data platform',
       heroLead: 'Field data shows up straight away as reports, charts and maps. Every tool with one sign-in.',
       ctaDaily: 'Daily report', ctaTools: 'All tools', toolsEyebrow: 'Tools', toolsTitle: 'One tool for each part of the work',
       toolsLead: 'Ready tools open straight away. The rest keep running on the old dashboard until they are rebuilt.',
@@ -322,11 +322,11 @@
      нэг удаа ороож өгдөг тул хэрэгсэл бүрийн кодыг өөрчлөх шаардлагагүй. */
   const AUTH_KEY = 'rp_auth';
   const AUTH_STR = {
-    mn: { title: 'Нэвтрэх', sub: 'ЭТТ Геотехникийн судалгааны хэрэгслийн төв', user: 'Нэвтрэх нэр', userPh: 'Нэвтрэх нэрээ бичнэ үү', pass: 'Нууц үг',
+    mn: { title: 'Нэвтрэх', sub: 'GeoXplore — ЭТТ Геотехникийн судалгаа', user: 'Нэвтрэх нэр', userPh: 'Нэвтрэх нэрээ бичнэ үү', pass: 'Нууц үг',
       show: 'Харах', hide: 'Нуух', remember: 'Намайг санах', go: 'Нэвтрэх', busy: 'Шалгаж байна…', forgot: 'Нууц үгээ мартсан бол админд хандана уу',
       note: 'Нууц үг хадгалагдахгүй, зөвхөн нэвтрэхэд ашиглагдана', bad: 'Нэвтрэх нэр эсвэл нууц үг буруу байна. Дахин оролдоно уу.',
       empty: 'Нэвтрэх нэр, нууц үгээ бичнэ үү.', net: 'Холболт амжилтгүй. Интернэтээ шалгаад дахин оролдоно уу.', cancel: 'Нэвтрэлтийг цуцалсан', close: 'Хаах' },
-    en: { title: 'Sign in', sub: 'ETT Geotechnical Investigation — tools hub', user: 'Username', userPh: 'Enter your username', pass: 'Password',
+    en: { title: 'Sign in', sub: 'GeoXplore — ETT Geotechnical Investigation', user: 'Username', userPh: 'Enter your username', pass: 'Password',
       show: 'Show', hide: 'Hide', remember: 'Keep me signed in', go: 'Sign in', busy: 'Checking…', forgot: 'Forgot your password? Contact the administrator',
       note: 'Your password is not stored; it is used only to sign in', bad: 'Wrong username or password. Please try again.',
       empty: 'Enter your username and password.', net: 'Connection failed. Check the internet and try again.', cancel: 'Sign-in cancelled', close: 'Close' }
