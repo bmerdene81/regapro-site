@@ -49,7 +49,7 @@ window.V3 = (function () {
       'c.prog': 'Хөтөлбөр', 'c.planned': 'Төлөвлөсөн гүн', 'c.drilled': 'Өрөмдсөн гүн', 'c.collar': 'Аман хэсгийн өндөр', 'c.bottom': 'Ёроолын өндөр', 'c.dip': 'Налуу · азимут', 'c.coord': 'Байршил', 'c.open': 'Дээжийн бүртгэлд нээх ↗',
       'u.m': 'м', 'u.masl': 'м (д.т.д)', 'signin.h': 'Нэвтрэх шаардлагатай', 'signin.btn': 'Нэвтрэх',
       'err.lib': 'Номын сан ачаалагдсангүй. Хуудсыг дахин ачаална уу.', 'err.load': 'Өгөгдөл ачаалагдсангүй: {0}', 'err.scene': '3D орчин нээгдсэнгүй: {0}. Төхөөрөмж эсвэл хөтөч WebGL дэмжихгүй байж магадгүй.',
-      's.color': 'Өнгөөр ялгах', 'cb.status': 'Төлөв', 'cb.lith': 'Литологи', 'cb.trig': 'Trigtek лог', 'cb.zone': 'Геотех бүс',
+      's.color': 'Өнгөөр ялгах', 'cb.status': 'Төлөв', 'cb.line': 'Зөвхөн шугам', 'lg.line': 'Цооног бүр нимгэн шугам, өнгө нь төлөв — багана (литологи, бүс) нуугдана.', 'cb.lith': 'Литологи', 'cb.trig': 'Trigtek лог', 'cb.zone': 'Геотех бүс',
       'cbs.lith': 'төлөвлөгөөт', 'cbs.trig': 'өрөмдлөгийн бодит', 'cbs.zone': 'бүс · давхарга',
       'lg.loading': 'Лог өгөгдөл ачаалж байна…', 'lg.none': 'Лог өгөгдлийн файл олдсонгүй.', 'lg.err': 'Лог өгөгдөл уншигдсангүй: {0}',
       'lg.holes': '{0} цооногт өгөгдөл байна · {1} м', 'lg.fade': 'Цайвар хэсэг — өрөмдөөгүй гүн (төлөвлөгөө)', 'lg.thin': 'Нимгэн шугам — энэ баганын өгөгдөлгүй цооног',
@@ -120,7 +120,7 @@ window.V3 = (function () {
       'c.prog': 'Programme', 'c.planned': 'Planned depth', 'c.drilled': 'Drilled depth', 'c.collar': 'Collar elevation', 'c.bottom': 'Bottom elevation', 'c.dip': 'Dip · azimuth', 'c.coord': 'Location', 'c.open': 'Open in Sample log ↗',
       'u.m': 'm', 'u.masl': 'm a.s.l.', 'signin.h': 'Sign-in required', 'signin.btn': 'Sign in',
       'err.lib': 'Library failed to load. Please reload the page.', 'err.load': 'Data failed to load: {0}', 'err.scene': 'The 3D scene could not open: {0}. The device or browser may not support WebGL.',
-      's.color': 'Colour by', 'cb.status': 'Status', 'cb.lith': 'Lithology', 'cb.trig': 'Trigtek log', 'cb.zone': 'Geotech zone',
+      's.color': 'Colour by', 'cb.status': 'Status', 'cb.line': 'Lines only', 'lg.line': 'Each hole as a thin line coloured by status — the log columns (lithology, zones) are hidden.', 'cb.lith': 'Lithology', 'cb.trig': 'Trigtek log', 'cb.zone': 'Geotech zone',
       'cbs.lith': 'planned', 'cbs.trig': 'as drilled', 'cbs.zone': 'zone · seam',
       'lg.loading': 'Loading log data…', 'lg.none': 'The log data file was not found.', 'lg.err': 'Log data could not be read: {0}',
       'lg.holes': 'Data for {0} holes · {1} m', 'lg.fade': 'Pale part — not yet drilled (plan)', 'lg.thin': 'Thin line — hole without data for this column',
@@ -244,7 +244,7 @@ window.V3 = (function () {
   const F = { q: '', exSt: new Set(store.get('exSt', [])), exG: {} };
   LOG_COLS.forEach((c) => { F.exG[c] = new Set(store.get('exG_' + c, [])); });
   let COLOR_BY = store.get('colorBy', 'lith');
-  if (COLOR_BY !== 'status' && !LOG_COLS.includes(COLOR_BY)) COLOR_BY = 'lith';
+  if (COLOR_BY !== 'status' && COLOR_BY !== 'line' && !LOG_COLS.includes(COLOR_BY)) COLOR_BY = 'lith';   // line = зөвхөн шугам (баганагүй)
   // Лог өгөгдөл: by — цооног → { lith:[], trig:[], zone:[] }; L_LOG — баганын давхарга (сонгох үед үүсгэнэ)
   const LOG = { state: 'idle', by: new Map(), err: '', stats: {} };
   const L_LOG = {};
@@ -351,7 +351,7 @@ window.V3 = (function () {
       else { LOG.by = await parseLog(await API.file(item)); LOG.state = 'ok'; }
     } catch (e) { console.warn('log', e); LOG.state = 'err'; LOG.err = (e && e.message) || String(e); }
     await PLACED;
-    if (LOG.state !== 'ok') COLOR_BY = 'status';   // хадгалсан сонголтыг өөрчлөхгүй
+    if (LOG.state !== 'ok' && COLOR_BY !== 'line') COLOR_BY = 'status';   // хадгалсан сонголтыг өөрчлөхгүй
     if (LOG.state === 'ok') { computeLogStats(); if (COLOR_BY !== 'status') await setColorBy(COLOR_BY, true); }
     renderLegend(); renderCard();
     initSeams();
@@ -493,11 +493,12 @@ window.V3 = (function () {
     };
   }
   async function setColorBy(mode, force) {
-    if (mode !== 'status' && LOG.state !== 'ok') { COLOR_BY = mode; store.set('colorBy', mode); renderLegend(); return; }
-    if (mode === COLOR_BY && !force && (mode === 'status' || (L_LOG[mode] && L_LOG[mode].visible))) return;
+    const isLog = LOG_COLS.includes(mode);
+    if (isLog && LOG.state !== 'ok') { COLOR_BY = mode; store.set('colorBy', mode); renderLegend(); return; }
+    if (mode === COLOR_BY && !force && (!isLog || (L_LOG[mode] && L_LOG[mode].visible))) return;
     COLOR_BY = mode; store.set('colorBy', mode);
     if (L_TRACE) {
-      if (mode !== 'status') { const ly = buildLogLayer(mode); if (!LV[mode]) LV[mode] = await VIEW.whenLayerView(ly).catch(() => null); }
+      if (isLog) { const ly = buildLogLayer(mode); if (!LV[mode]) LV[mode] = await VIEW.whenLayerView(ly).catch(() => null); }
       LOG_COLS.forEach((c) => { if (L_LOG[c]) L_LOG[c].visible = c === mode; });
       L_TRACE.renderer = traceRenderer(mode !== 'status');
       applyFilter(); select(SEL, false);
@@ -805,7 +806,7 @@ window.V3 = (function () {
     L_TRACE = new FeatureLayer({
       source: traces, objectIdField: 'oid', fields, geometryType: 'polyline', hasZ: true, spatialReference: { wkid: 4326 },
       elevationInfo: { mode: 'absolute-height' }, popupEnabled: false, outFields: ['*'],
-      renderer: traceRenderer(COLOR_BY !== 'status' && LOG.state === 'ok')
+      renderer: traceRenderer(COLOR_BY === 'line' || (COLOR_BY !== 'status' && LOG.state === 'ok'))
     });
     MAP.addMany([L_TRACE, L_COLLAR]);
     try { buildFracLayer(); } catch (e) { console.warn('frac', e); }
@@ -819,7 +820,7 @@ window.V3 = (function () {
     LOG_COLS.forEach((c) => { delete L_LOG[c]; delete LV[c]; });
     old.forEach((l) => { if (l) { MAP.remove(l); l.destroy(); } });
     await buildHoleLayers();
-    if (COLOR_BY !== 'status' && LOG.state === 'ok') await setColorBy(COLOR_BY, true); else select(SEL, false);
+    if (LOG_COLS.includes(COLOR_BY) && LOG.state === 'ok') await setColorBy(COLOR_BY, true); else select(SEL, false);
   }
   async function setExag(v) {
     if (v === EX) return;
@@ -1893,7 +1894,7 @@ window.V3 = (function () {
   const niceStep = (range, target) => { const raw = range / Math.max(1, target), p = Math.pow(10, Math.floor(Math.log10(raw))); for (const m of [1, 2, 2.5, 5, 10]) if (m * p >= raw) return m * p; return 10 * p; };
   const SVGNS = 'http://www.w3.org/2000/svg';
   const S = (tag, attrs, parent, text) => { const n = document.createElementNS(SVGNS, tag); if (attrs) Object.keys(attrs).forEach((k) => { if (attrs[k] != null) n.setAttribute(k, attrs[k]); }); if (text != null) n.textContent = text; if (parent) parent.appendChild(n); return n; };
-  function secColumn() { return COLOR_BY !== 'status' && LOG.state === 'ok' ? COLOR_BY : 'status'; }
+  function secColumn() { return LOG_COLS.includes(COLOR_BY) && LOG.state === 'ok' ? COLOR_BY : 'status'; }
   // Зүсэлтийн SVG. opts: { W, availH, exp } — exp=true бол гарчиг, тайлбартай (татаж авах)
   function sectionSvg(opts) {
     const D = SEC.data, W = opts.W, exp = !!opts.exp;
@@ -2900,7 +2901,7 @@ window.V3 = (function () {
   function view3dLegend() {
     const items = [];
     if (SEAM.state === 'ok' && SEAM.on) SEAM.models.filter((M) => !SEAM.ex.has(M.s)).forEach((M) => items.push([SEAM_COLOR[M.s], M.s]));
-    const col = COLOR_BY !== 'status' && LOG.state === 'ok' ? COLOR_BY : 'status';
+    const col = LOG_COLS.includes(COLOR_BY) && LOG.state === 'ok' ? COLOR_BY : 'status';
     const head = t('sec.col', t('cb.' + col));
     let cols = [];
     if (col === 'status') { const used = new Set(HOLES.filter((h) => h.lon != null && !F.exSt.has(h.status)).map((h) => h.status)); cols = ST_ORDER.filter((k) => used.has(k)).map((k) => [ST_COLOR[k], t('st.' + k)]); }
@@ -3380,7 +3381,7 @@ window.V3 = (function () {
     if (h && TAB !== 'holes' && !SEC.drawing) setTab('holes');
     if (h && LV.c && h.oidC) {
       HL.push(LV.c.highlight([h.oidC])); if (h.oidT.length) HL.push(LV.t.highlight(h.oidT));
-      const c = COLOR_BY; if (c !== 'status' && LV[c] && h.seg && h.seg[c] && h.seg[c].length) HL.push(LV[c].highlight(h.seg[c]));
+      const c = COLOR_BY; if (LOG_COLS.includes(c) && LV[c] && h.seg && h.seg[c] && h.seg[c].length) HL.push(LV[c].highlight(h.seg[c]));
     }
     renderCard(); renderList();
     history.replaceState(null, '', SEL ? '#' + SEL : location.pathname + location.search);
@@ -3473,12 +3474,14 @@ window.V3 = (function () {
   function renderLegend() {
     const seg = $('cbSeg'); if (!seg) return;
     seg.innerHTML = '';
-    ['status'].concat(LOG_COLS).forEach((m) => {
-      const b = el('button', { type: 'button', role: 'radio', 'aria-checked': String(m === COLOR_BY), disabled: m !== 'status' && (LOG.state === 'none' || LOG.state === 'err') ? true : null, title: m !== 'status' ? t('cb.' + m) + ' · ' + t('cbs.' + m) : null }, seg);
-      el('span', null, b, t('cb.' + m)); if (m !== 'status') el('small', null, b, t('cbs.' + m));
+    ['status'].concat(LOG_COLS, ['line']).forEach((m) => {
+      const lg = LOG_COLS.includes(m);
+      const b = el('button', { type: 'button', role: 'radio', 'aria-checked': String(m === COLOR_BY), disabled: lg && (LOG.state === 'none' || LOG.state === 'err') ? true : null, title: lg ? t('cb.' + m) + ' · ' + t('cbs.' + m) : m === 'line' ? t('lg.line') : null }, seg);
+      el('span', null, b, t('cb.' + m)); if (lg) el('small', null, b, t('cbs.' + m));
       b.addEventListener('click', () => setColorBy(m));
     });
     const box = $('lgBox'); box.innerHTML = '';
+    if (COLOR_BY === 'line') { box.hidden = false; el('div', { class: 'lgsum' }, box, t('lg.line')); return; }
     if (COLOR_BY === 'status') {
       box.hidden = !(LOG.state === 'none' || LOG.state === 'err');
       if (!box.hidden) el('div', { class: 'lgmsg' }, box, LOG.state === 'none' ? t('lg.none') : t('lg.err', LOG.err));
@@ -3562,8 +3565,8 @@ window.V3 = (function () {
       if (gp.ac.length) { const ds = gp.ac.map((p) => p.dip); row('c.frac', t('c.fracV', gp.ac.length, fmt(Math.min(...ds), 0), fmt(Math.max(...ds), 0))); }
       if (gp.meta && gp.meta.water != null) row('c.wl', fmt(gp.meta.water) + ' ' + t('u.m'));
     }
-    if (h.planned && h.drilled && (COLOR_BY === 'status' || LOG.state !== 'ok')) { const bar = el('div', { class: 'bar' }, c); const s = el('span', null, bar); s.style.width = Math.min(100, h.drilled / h.planned * 100) + '%'; s.style.background = ST_COLOR[h.status]; }
-    if (COLOR_BY !== 'status' && LOG.state === 'ok') {
+    if (h.planned && h.drilled && (!LOG_COLS.includes(COLOR_BY) || LOG.state !== 'ok')) { const bar = el('div', { class: 'bar' }, c); const s = el('span', null, bar); s.style.width = Math.min(100, h.drilled / h.planned * 100) + '%'; s.style.background = ST_COLOR[h.status]; }
+    if (LOG_COLS.includes(COLOR_BY) && LOG.state === 'ok') {
       // Гүнээр нь нимгэн багана (зүүнээс баруун тийш = дээрээс доош)
       const col = COLOR_BY, L = LOG.by.get(h.hole), rows = L ? L[col] : [];
       if (!rows.length) el('div', { class: 'lgno' }, c, t('c.noLog', t('cb.' + col)));
