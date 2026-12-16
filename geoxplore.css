@@ -1,0 +1,278 @@
+/* =========================================================
+   GeoXplore by RegaPro — нүүр хуудасны загвар (2026-12-16)
+   style.css-ийн дараа зөвхөн index.html дээр ачаална (body.gx).
+   Өнгө: regapro.com/ett (GeoXplore төв)-тэй ижил бараан navy.
+   Бүрэлдэхүүн: GeoLog #e8892b · GeoPulse #3fd0b0 · GeoStrata #f2c230
+   ========================================================= */
+
+body.gx {
+    --gx-bg: #08131d;
+    --gx-bg2: #0b1b28;
+    --gx-deep: #060e15;
+    --gx-card: rgba(14, 30, 48, .62);
+    --gx-ink: rgba(224, 246, 255, .8);
+    --gx-mute: rgba(224, 246, 255, .62);
+    --gx-line: rgba(174, 195, 204, .16);
+    --gx-cyan: #7dd3fc;
+    --gx-green: #6cc04a;
+    --gx-brand: #2f7d32;
+    --text: var(--gx-ink);
+    --heading: #fff;
+    --muted: var(--gx-mute);
+    background: var(--gx-bg);
+    color: var(--gx-ink);
+}
+body.gx h4 { font-family: var(--font-head); color: #fff; line-height: 1.2; letter-spacing: -0.01em; }
+body.gx .section-sub { color: var(--gx-mute); }
+body.gx .section-head .eyebrow { color: var(--gx-cyan); }
+body.gx .section-title .accent { color: var(--gx-green); }
+
+/* ---------- GeoXplore лого (толгой, хөл) ---------- */
+body.gx .gxb { display: inline-flex; align-items: center; gap: 10px; height: auto; text-decoration: none; flex: none; }
+body.gx .gxb-ic {
+    width: 36px; height: 36px; border-radius: 10px; background: var(--gx-brand); flex: none;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 8px 18px -10px rgba(0, 0, 0, .8);
+}
+body.gx .gxb-ic svg { width: 22px; height: 22px; }
+body.gx .gxb-txt { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+body.gx .gxb-name { font: 800 26px/1 var(--font-head); color: #fff; letter-spacing: -.02em; white-space: nowrap; }
+body.gx .gxb-name b { font-weight: inherit; color: var(--gx-green); }
+body.gx .gxb-by { font: 600 12px/1 var(--font-body); color: var(--gx-mute); letter-spacing: .02em; white-space: nowrap; }
+body.gx .gxb--foot { margin-bottom: 16px; }
+
+/* ---------- Толгой: гүйлгэхэд бараан шил ---------- */
+body.gx .site-header.is-scrolled {
+    background: rgba(8, 19, 29, .9);
+    box-shadow: 0 1px 0 rgba(174, 195, 204, .12), 0 8px 24px -14px rgba(0, 0, 0, .8);
+}
+body.gx .is-scrolled .nav-link { color: rgba(255, 255, 255, .88); }
+body.gx .is-scrolled .nav-link:hover { color: #fff; }
+body.gx .is-scrolled .nav-link::after { background: var(--gx-green); }
+body.gx .is-scrolled .lang-switch { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .22); }
+body.gx .is-scrolled .lang-btn { color: rgba(255, 255, 255, .8); }
+body.gx .is-scrolled .lang-btn:hover { color: #fff; }
+body.gx .is-scrolled .lang-btn.is-active { background: #fff; color: var(--navy-800); }
+body.gx .is-scrolled .nav-toggle span { background: #fff; }
+
+/* ---------- Hero ---------- */
+body.gx .hero { background: var(--gx-bg); }
+body.gx .hero-overlay {
+    background:
+        linear-gradient(90deg, rgba(8, 19, 29, .97) 0%, rgba(8, 19, 29, .9) 36%, rgba(8, 19, 29, .58) 64%, rgba(8, 19, 29, .4) 100%),
+        linear-gradient(0deg, rgba(8, 19, 29, .98) 0%, rgba(8, 19, 29, .6) 24%, rgba(8, 19, 29, 0) 46%);
+}
+body.gx .hero-overlay::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(174, 195, 204, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(174, 195, 204, .07) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(ellipse at 70% 35%, #000 15%, transparent 72%);
+    mask-image: radial-gradient(ellipse at 70% 35%, #000 15%, transparent 72%);
+}
+body.gx .gx-hero-brand { display: flex; align-items: center; gap: 14px; margin: 6px 0 14px; }
+body.gx .gx-hero-ic {
+    width: 58px; height: 58px; border-radius: 15px; background: var(--gx-brand); flex: none;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 0 34px -6px rgba(108, 192, 74, .6);
+}
+body.gx .gx-hero-ic svg { width: 34px; height: 34px; }
+body.gx .gx-hero-name { font: 800 clamp(2.5rem, 5.2vw, 3.9rem)/1 var(--font-head); color: #fff; letter-spacing: -.025em; }
+body.gx .gx-hero-name b { font-weight: inherit; color: var(--gx-green); }
+body.gx .hero-title { font-size: clamp(1.35rem, 2.5vw, 2.05rem); max-width: 660px; margin-bottom: 16px; letter-spacing: .005em; }
+
+/* 3 бүрэлдэхүүний товч карт */
+body.gx .gx-comps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 780px; margin: 4px 0 30px; }
+body.gx .gx-comp {
+    display: flex; align-items: center; gap: 12px; min-width: 0; padding: 12px 14px; border-radius: 14px; color: #fff;
+    border: 1px solid transparent;
+    background:
+        linear-gradient(rgba(10, 24, 36, .82), rgba(10, 24, 36, .82)) padding-box,
+        linear-gradient(135deg, var(--acc), rgba(255, 255, 255, .12) 60%, color-mix(in srgb, var(--acc) 40%, transparent)) border-box;
+    box-shadow: 0 0 24px -10px color-mix(in srgb, var(--acc) 70%, transparent);
+    transition: transform .2s var(--ease), box-shadow .2s;
+}
+body.gx .gx-comp:hover { transform: translateY(-2px); box-shadow: 0 0 32px -8px color-mix(in srgb, var(--acc) 80%, transparent); }
+body.gx .gx-comp:focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; }
+body.gx .gx-comp-ic {
+    width: 40px; height: 40px; border-radius: 11px; background: var(--ic); flex: none;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .1);
+}
+body.gx .gx-comp-ic svg { width: 22px; height: 22px; }
+body.gx .gx-comp-t { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+body.gx .gx-comp-n { font: 800 1.08rem/1.1 var(--font-head); letter-spacing: -.01em; }
+body.gx .gx-comp-n b { font-weight: inherit; color: var(--acc); }
+body.gx .gx-comp-d { font-size: .78rem; line-height: 1.3; color: var(--gx-mute); }
+
+body.gx .feature-strip { background: rgba(8, 19, 29, .66); border-color: rgba(125, 211, 252, .18); }
+body.gx .feature:hover { background: rgba(108, 192, 74, .12); }
+
+/* ---------- Ажлын урсгал ---------- */
+body.gx .workflow { position: relative; background: var(--gx-bg); border-top: 1px solid rgba(174, 195, 204, .08); }
+body.gx .steps::before { background: repeating-linear-gradient(90deg, rgba(174, 195, 204, .3) 0 8px, transparent 8px 14px); }
+body.gx .step-icon {
+    background: #0d2232; border-color: var(--gx-green);
+    box-shadow: 0 0 0 8px var(--gx-bg), 0 0 30px -8px rgba(108, 192, 74, .55);
+}
+body.gx .step-icon svg { stroke: var(--gx-green); }
+body.gx .step:hover .step-icon { background: var(--gx-brand); }
+body.gx .step:hover .step-icon svg { stroke: #fff; }
+body.gx .step-num { color: var(--gx-green); }
+body.gx .tagline { color: rgba(224, 246, 255, .75); }
+
+/* ---------- Платформ: GeoLog · GeoPulse · GeoStrata ---------- */
+body.gx .gx-plat {
+    position: relative; overflow: hidden; isolation: isolate;
+    background: linear-gradient(180deg, var(--gx-bg2) 0, #090d16 260px), #090d16;
+}
+body.gx .gx-plat::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .9;
+    background:
+        repeating-radial-gradient(ellipse 60% 42% at 85% 12%, rgba(56, 189, 248, 0) 0 26px, rgba(56, 189, 248, .09) 27px 28px),
+        repeating-radial-gradient(ellipse 50% 36% at 8% 88%, rgba(108, 192, 74, 0) 0 24px, rgba(108, 192, 74, .07) 25px 26px);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 220px);
+    mask-image: linear-gradient(180deg, transparent 0, #000 220px);
+}
+body.gx .gx-plat::after {
+    content: ""; position: absolute; z-index: -1; width: 640px; height: 640px; right: -160px; top: -180px; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, rgba(56, 189, 248, .18), rgba(56, 189, 248, 0) 66%);
+}
+body.gx .gx-prod { margin: 0 0 64px; scroll-margin-top: calc(var(--header-h) + 16px); }
+body.gx .gx-prod:last-child { margin-bottom: 0; }
+body.gx .gx-prod-h { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 18px; row-gap: 10px; align-items: start; }
+body.gx .gx-prod-meta { grid-column: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+body.gx .gx-prod-tag {
+    display: inline-flex; align-items: center; font: 600 .74rem/1.2 var(--font-body); color: var(--acc);
+    border: 1px solid color-mix(in srgb, var(--acc) 50%, transparent);
+    background: color-mix(in srgb, var(--acc) 12%, transparent);
+    border-radius: 999px; padding: 5px 11px;
+}
+body.gx .gx-prod-k { margin: 0; font: 700 .74rem/1.35 var(--font-head); letter-spacing: .1em; text-transform: uppercase; color: rgba(224, 246, 255, .62); }
+body.gx .gx-prod-n { grid-column: 2; grid-row: 1 / span 2; margin: 4px 0 0; font: 600 .9rem/1.3 var(--font-body); color: rgba(224, 246, 255, .72); white-space: nowrap; }
+body.gx .gx-prod-brand { grid-column: 1; display: flex; align-items: center; gap: 12px; margin: 0; }
+body.gx .gx-prod-ic {
+    width: 48px; height: 48px; border-radius: 12px; background: var(--ic); flex: none;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 8px 18px -10px rgba(0, 0, 0, .8);
+}
+body.gx .gx-prod-ic svg { width: 27px; height: 27px; }
+body.gx .gx-prod-name { font: 800 clamp(1.8rem, 2.8vw, 2.5rem)/1 var(--font-head); color: #fff; letter-spacing: -.02em; }
+body.gx .gx-prod-name b { font-weight: inherit; color: var(--acc); }
+body.gx .gx-prod-d { grid-column: 1 / -1; margin: 2px 0 0; color: rgba(224, 246, 255, .8); font-size: 1.05rem; max-width: 760px; }
+body.gx .gx-prod-chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
+body.gx .gx-prod-chips span {
+    font: 600 .76rem/1.2 var(--font-body); color: rgba(224, 246, 255, .7);
+    background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .12); border-radius: 999px; padding: 5px 11px;
+}
+body.gx .gx-prod-rule { height: 1px; margin: 18px 0 22px; background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 60%, transparent), rgba(255, 255, 255, .08) 42%, transparent); }
+
+/* Үйлчилгээний карт — бүрэлдэхүүний өнгөөр */
+body.gx .gx-prod .service {
+    color: #fff; border: 1px solid transparent;
+    background:
+        linear-gradient(rgba(12, 28, 40, .8), rgba(12, 28, 40, .8)) padding-box,
+        linear-gradient(135deg, color-mix(in srgb, var(--acc) 85%, transparent), rgba(255, 255, 255, .12) 58%, color-mix(in srgb, var(--acc) 35%, transparent)) border-box;
+    box-shadow: 0 0 26px -12px color-mix(in srgb, var(--acc) 70%, transparent), 0 20px 40px -26px rgba(0, 0, 0, .8);
+}
+body.gx .gx-prod .service:hover {
+    border-color: transparent;
+    box-shadow: 0 0 34px -8px color-mix(in srgb, var(--acc) 75%, transparent), 0 20px 40px -26px rgba(0, 0, 0, .8);
+}
+body.gx .gx-prod .service::after { background: var(--acc); }
+body.gx .gx-prod .service-icon {
+    background: color-mix(in srgb, var(--acc) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--acc) 50%, transparent);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--acc) 28%, transparent);
+}
+body.gx .gx-prod .service-icon svg { stroke: var(--acc); }
+body.gx .service h4 { font-size: 1.125rem; font-weight: 700; margin-bottom: 10px; }
+body.gx .service p { color: var(--gx-mute); }
+body.gx .gx-prod .service-more-text { color: var(--acc); }
+body.gx .service:has(.service-link:focus-visible) { outline-color: var(--acc, var(--gx-green)); }
+
+/* ---------- Ажлын туршлага ---------- */
+body.gx .experience { background: var(--gx-bg); border-top: 1px solid rgba(174, 195, 204, .08); }
+body.gx .projects-label { color: var(--gx-cyan); }
+body.gx .proj-card { border: 1px solid rgba(125, 211, 252, .16); }
+body.gx .work-filter { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .14); color: rgba(224, 246, 255, .75); }
+body.gx .work-filter:hover { color: #fff; border-color: rgba(255, 255, 255, .35); }
+body.gx .work-filter.is-active { background: #fff; border-color: #fff; color: var(--navy-800); }
+body.gx .work-thumb { box-shadow: 0 0 0 1px rgba(174, 195, 204, .14), 0 20px 40px -26px rgba(0, 0, 0, .9); }
+body.gx .work-item figcaption strong { color: #fff; }
+body.gx .work-desc { color: var(--gx-mute); }
+body.gx .work-item[data-group="drill"] .work-tag { color: #3fd0b0; }
+body.gx .work-item[data-group="viz3d"] .work-tag { color: #f2c230; }
+body.gx .work-more-btn { border-color: rgba(255, 255, 255, .7); color: #fff; }
+body.gx .work-more-btn:hover { background: #fff; color: var(--navy-800); }
+
+/* ---------- Давуу талууд ---------- */
+body.gx .advantages { background: var(--gx-bg2); border-top: 1px solid rgba(174, 195, 204, .08); }
+body.gx .adv-pill { background: rgba(125, 211, 252, .1); color: var(--gx-cyan); }
+body.gx .adv-card { background: var(--gx-card); border-color: var(--gx-line); box-shadow: 0 20px 40px -26px rgba(0, 0, 0, .9); }
+body.gx .adv-card--main { border: 2px solid rgba(108, 192, 74, .75); box-shadow: 0 0 40px -14px rgba(108, 192, 74, .55), 0 20px 40px -26px rgba(0, 0, 0, .9); }
+body.gx .adv-card--other { background: rgba(255, 255, 255, .03); }
+body.gx .adv-name { color: #fff; }
+body.gx .adv-rega { color: #fff; }
+body.gx .adv-pro { color: var(--gx-green); }
+body.gx .adv-card--other .adv-name, body.gx .adv-card--other .adv-text { color: var(--gx-mute); }
+body.gx .adv-row { border-top-color: var(--gx-line); }
+body.gx .adv-icon { background: rgba(108, 192, 74, .14); }
+body.gx .adv-icon svg { stroke: var(--gx-green); }
+body.gx .adv-card--other .adv-icon { background: rgba(255, 255, 255, .06); }
+body.gx .adv-card--other .adv-icon svg { stroke: var(--gx-mute); }
+body.gx .adv-status.is-muted { background: rgba(255, 255, 255, .1); }
+body.gx .adv-status.is-muted svg { stroke: #9fb0bb; }
+body.gx .adv-status.is-no { background: rgba(214, 69, 69, .18); }
+body.gx .adv-status.is-no svg { stroke: #ff8a8e; }
+
+/* ---------- Бидний тухай ---------- */
+body.gx .about {
+    background: radial-gradient(900px 500px at 100% 0%, rgba(87, 169, 58, .14), transparent 60%), var(--gx-bg);
+    border-top: 1px solid rgba(174, 195, 204, .08);
+}
+
+/* ---------- Холбоо барих ---------- */
+body.gx .contact { background: var(--gx-bg2); border-top: 1px solid rgba(174, 195, 204, .08); }
+body.gx .cmp-col--bad .cmp-label { color: #ff8a7e; }
+body.gx .cmp-col--good .cmp-label { color: var(--gx-green); }
+body.gx .cmp-col--bad .cmp-card { background: rgba(208, 71, 58, .08); border-color: rgba(208, 71, 58, .35); }
+body.gx .cmp-col--good .cmp-card { background: rgba(108, 192, 74, .08); border-color: rgba(108, 192, 74, .35); }
+body.gx .cmp-card h3 { color: #fff; }
+body.gx .cmp-card p { color: var(--gx-mute); }
+body.gx .cinfo-card { background: var(--gx-card); border-color: var(--gx-line); border-top-color: var(--gx-green); box-shadow: 0 20px 40px -26px rgba(0, 0, 0, .9); }
+body.gx .cinfo-ico { background: rgba(108, 192, 74, .14); }
+body.gx .cinfo-ico svg { stroke: var(--gx-green); }
+body.gx .cinfo-card small { color: var(--gx-mute); }
+body.gx .cinfo-card a, body.gx .cinfo-card span { color: #fff; }
+body.gx .cinfo-card a:hover { color: var(--gx-green); }
+
+/* ---------- Хөл ---------- */
+body.gx .site-footer { background: var(--gx-deep); border-top: 1px solid rgba(174, 195, 204, .08); }
+
+/* ---------- Таблет / утас ---------- */
+@media (max-width: 980px) {
+    body.gx .brand { height: auto; }
+    body.gx .main-nav { background: var(--gx-bg2); }
+    body.gx .main-nav .nav-link { color: #fff; border-bottom-color: var(--gx-line); }
+    body.gx .main-nav .nav-link.is-current { color: var(--gx-green); }
+    body.gx .menu-open.site-header { background: var(--gx-bg); box-shadow: 0 1px 0 var(--gx-line); }
+    body.gx .menu-open .nav-toggle span { background: #fff; }
+    body.gx .menu-open .lang-switch { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .22); }
+    body.gx .menu-open .lang-btn { color: rgba(255, 255, 255, .8); }
+    body.gx .menu-open .lang-btn.is-active { background: #fff; color: var(--navy-800); }
+    body.gx .gx-prod-n { display: none; }
+}
+@media (max-width: 760px) {
+    body.gx .gx-comps { grid-template-columns: 1fr; gap: 10px; }
+}
+@media (max-width: 640px) {
+    body.gx .brand { height: auto; }
+    body.gx .gxb-ic { width: 32px; height: 32px; }
+    body.gx .gxb-ic svg { width: 19px; height: 19px; }
+    body.gx .gxb-txt { flex-direction: column; align-items: flex-start; gap: 3px; }
+    body.gx .gxb-name { font-size: 21px; }
+    body.gx .gxb-by { font-size: 10.5px; }
+    body.gx .gx-hero-ic { width: 46px; height: 46px; border-radius: 12px; }
+    body.gx .gx-hero-ic svg { width: 27px; height: 27px; }
+    body.gx .gx-prod { margin-bottom: 52px; }
+}
