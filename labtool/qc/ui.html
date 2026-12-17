@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лабораторийн өгөгдлийн QC шалгагч</title>
+<style>
+:root{
+  --bg:#f5f6f8; --panel:#ffffff; --ink:#182230; --muted:#657084; --line:#e3e7ee;
+  --accent:#1f4e79; --err:#c0392b; --errbg:#fdecea; --warn:#a86a00; --warnbg:#fff6e0;
+  --info:#1565a0; --infobg:#e8f2fb; --ok:#1e7d4f;
+  --crit:#ffffff; --critbg:#b3261e; --critline:#8c1d18;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#12161c; --panel:#1a1f27; --ink:#e6eaf1; --muted:#94a0b4; --line:#2a323d;
+         --accent:#7fb2e5; --errbg:#3a1d1b; --warnbg:#3a2e12; --infobg:#15293b;
+         --err:#ff8a80; --warn:#f0b429; --info:#7fc4f5;
+         --crit:#ffffff; --critbg:#c62828; --critline:#ef5350; }
+}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--panel);border-bottom:1px solid var(--line);padding:12px 20px;position:sticky;top:0;z-index:20;
+       display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+h1{font-size:17px;margin:0;font-weight:650}
+.sub{color:var(--muted);font-size:12px}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--accent);color:#fff;border:0;border-radius:7px;padding:7px 14px;cursor:pointer}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+button:disabled{opacity:.5;cursor:default}
+main{padding:16px 20px 60px;max-width:1900px;margin:0 auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card .n{font-size:24px;font-weight:700;line-height:1.1}
+.card .l{color:var(--muted);font-size:12px;margin-top:2px}
+.card.err .n{color:var(--err)} .card.warn .n{color:var(--warn)}
+.card.crit{border-color:var(--critline);background:linear-gradient(180deg,rgba(179,38,30,.10),transparent)}
+.card.crit .n{color:var(--critbg)}
+@media (prefers-color-scheme: dark){ .card.crit .n{color:var(--critline)} }
+.layout{display:grid;grid-template-columns:290px 1fr;gap:14px;align-items:start}
+@media(max-width:1100px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.panel h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.fgroup{margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer;background:transparent;color:var(--ink)}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chip.sev-critical{border-color:var(--critline);font-weight:600}
+button.modeon{background:#0b6b53;border-color:#0b6b53;color:#fff}
+.duptbl{border-collapse:collapse;font-size:13px}
+.duptbl td,.duptbl th{padding:3px 10px 3px 0;text-align:left;white-space:nowrap}
+.duptbl th{color:var(--mut);font-weight:600}
+.lowpct{color:var(--warn);font-weight:600}
+.chip.sev-critical.on{background:var(--critbg);border-color:var(--critbg);color:#fff}
+.chip.sev-error.on{background:var(--err);border-color:var(--err)}
+.chip.sev-warning.on{background:var(--warn);border-color:var(--warn);color:#241a00}
+select,input[type=text],input[type=date]{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:var(--bg)}
+select[multiple]{height:120px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{position:sticky;top:0;background:var(--panel);text-align:left;padding:8px 8px;border-bottom:2px solid var(--line);
+   font-size:12px;color:var(--muted);cursor:pointer;white-space:nowrap;z-index:5}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.row{cursor:pointer}
+tr.row:hover td{background:rgba(127,127,127,.07)}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.b-critical{background:var(--critbg);color:#fff}
+.b-error{background:var(--errbg);color:var(--err)} .b-warning{background:var(--warnbg);color:var(--warn)}
+tr.row.crit td{box-shadow:inset 3px 0 0 var(--critbg)}
+.b-info{background:var(--infobg);color:var(--info)}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.detail td{background:var(--bg)}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:4px 12px;font-size:13px}
+.kv b{color:var(--muted);font-weight:500}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:3px}
+.bar>i{display:block;height:100%;background:var(--accent)}
+.statline{display:flex;justify-content:space-between;font-size:12px;margin-top:8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.toast{position:fixed;right:18px;bottom:18px;background:var(--panel);border:1px solid var(--line);
+       border-radius:9px;padding:12px 16px;box-shadow:0 6px 24px rgba(0,0,0,.18);max-width:460px;z-index:50}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid var(--line);border-top-color:var(--accent);
+      border-radius:50%;animation:s .8s linear infinite;vertical-align:-2px}
+@keyframes s{to{transform:rotate(360deg)}}
+.empty{padding:44px;text-align:center;color:var(--muted)}
+.tablewrap{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:auto;max-height:calc(100vh - 260px)}
+.linkish{color:var(--accent);cursor:pointer;text-decoration:underline dotted}
+.rulehint{font-size:11px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Лабораторийн өгөгдлийн QC шалгагч</h1>
+    <div class="sub" id="rootline">…</div>
+  </div>
+  <div style="flex:1"></div>
+  <span class="sub" id="genline"></span>
+  <button class="ghost" id="btnDupMode" title="Зөвхөн дубликат дээжийн шалгалтыг харах">Дубликат шалгах</button>
+  <button id="btnScan">Дахин шалгах</button>
+</header>
+
+<main>
+  <div id="depbanner" style="display:none;background:var(--errbg);color:var(--err);border:1px solid var(--err);
+       border-radius:9px;padding:10px 14px;margin-bottom:12px;font-size:13px"></div>
+  <div class="cards" id="cards"></div>
+  <div id="dupPanel" style="display:none;background:var(--panel);border:1px solid var(--line);
+       border-radius:10px;padding:14px 16px;margin-bottom:12px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+      <b style="font-size:15px">Дубликат дээжийн тойм</b>
+      <span class="sub" id="dupHead"></span>
+      <span style="flex:1"></span>
+      <button class="ghost" id="btnDupOff">Бүх шалгалт руу буцах</button>
+    </div>
+    <div id="dupBody" style="display:flex;gap:26px;flex-wrap:wrap;font-size:13px"></div>
+  </div>
+
+  <div class="layout">
+    <div class="panel" id="filters">
+      <h3>Шүүлтүүр</h3>
+
+      <div class="fgroup"><b>Хүндрэл</b><div class="chips" id="fSev"></div></div>
+      <div class="fgroup"><b>Туршилтын төрөл</b><div class="chips" id="fTest"></div></div>
+      <div class="fgroup"><b>Сар</b><div class="chips" id="fMonth"></div></div>
+
+      <div class="fgroup"><b>Цооног</b>
+        <select id="fHole" multiple></select></div>
+
+      <div class="fgroup"><b>Огноо (эхлэх / дуусах)</b>
+        <div style="display:flex;gap:6px">
+          <input type="date" id="fFrom"><input type="date" id="fTo">
+        </div>
+      </div>
+
+      <div class="fgroup"><b>Алдааны бүлэг</b><select id="fGroup" multiple></select></div>
+      <div class="fgroup"><b>Дүрмийн код</b><select id="fRule" multiple></select></div>
+      <div class="fgroup"><b>Гүйцэтгэсэн ажилтан</b><select id="fPerson" multiple></select></div>
+      <div class="fgroup"><b>Литологи</b><select id="fLith" multiple></select></div>
+      <div class="fgroup"><b>Хайлт (SAM_ID, LAB_ID, текст)</b>
+        <input type="text" id="fSearch" placeholder="жишээ: 25241_213"></div>
+
+      <div style="display:flex;gap:8px">
+        <button class="ghost" id="btnClear" style="flex:1">Цэвэрлэх</button>
+      </div>
+
+      <h3 style="margin-top:18px">Дүрмээр</h3>
+      <div id="ruleStats"></div>
+    </div>
+
+    <div>
+      <div class="actions">
+        <button id="btnExport">Excel тайлан гаргах</button>
+        <button class="ghost" id="btnErrList">LAB error list-д бичих</button>
+        <button class="ghost" id="btnHighlight">Эх файл дээр өнгөөр тэмдэглэх</button>
+        <span style="flex:1"></span>
+        <span class="sub" id="count"></span>
+      </div>
+      <div class="tablewrap">
+        <table id="tbl">
+          <thead><tr>
+            <th data-k="severity">Хүндрэл</th>
+            <th data-k="test_name">Туршилт</th>
+            <th data-k="hole">Цооног</th>
+            <th data-k="lab_id">LAB_ID</th>
+            <th data-k="date">Огноо</th>
+            <th data-k="excel_row">Мөр</th>
+            <th data-k="column">Багана</th>
+            <th data-k="rule">Код</th>
+            <th data-k="detail">Тайлбар</th>
+            <th data-k="value">Excel утга</th>
+            <th data-k="expected">Байх ёстой</th>
+            <th data-k="tested">Гүйцэтгэсэн</th>
+          </tr></thead>
+          <tbody id="tb"></tbody>
+        </table>
+        <div class="empty" id="empty" style="display:none">Алдаа олдсонгүй 🎉</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let STATE={}, ROWS=[], sortKey='severity', sortDir=1, DUPMODE=false;
+const SEVMN={critical:'Ноцтой алдаа',error:'Алдаа',warning:'Анхаарах',info:'Мэдээлэл'};
+
+function toast(html,ms=6000){
+  const d=document.createElement('div'); d.className='toast'; d.innerHTML=html; document.body.appendChild(d);
+  setTimeout(()=>d.remove(),ms);
+}
+/* regapro.com: /api/* дуудлагыг эх хуудас (QC.api) хөтөч доторх Python-д дамжуулна. */
+async function api(p,o){ return window.parent.QC.api(p,o); }
+
+function chipBox(el,items,key){
+  el.innerHTML='';
+  items.forEach(it=>{
+    const b=document.createElement('button');
+    b.className='chip'+(key==='severities'?(' sev-'+it.key):'');
+    b.textContent=it.label; b.dataset.v=it.key; b.dataset.k=key;
+    b.onclick=()=>{b.classList.toggle('on');load();};
+    el.appendChild(b);
+  });
+}
+function fillSel(el,items){
+  el.innerHTML=''; items.forEach(it=>{ const o=document.createElement('option');
+    o.value=it.key||it; o.textContent=it.label||it; el.appendChild(o); });
+  el.onchange=load;
+}
+function selected(el){ return [...el.selectedOptions].map(o=>o.value); }
+function chipsOn(key){ return $$('.chip.on').filter(c=>c.dataset.k===key).map(c=>c.dataset.v); }
+
+function filters(){
+  return {
+    severities:chipsOn('severities').join(','),
+    tests:chipsOn('tests').join(','),
+    months:chipsOn('months').join(','),
+    holes:selected($('#fHole')).join(','),
+    groups:DUPMODE?'Дубликат':selected($('#fGroup')).join(','),
+    rules:selected($('#fRule')).join(','),
+    people:selected($('#fPerson')).join(','),
+    liths:selected($('#fLith')).join(','),
+    date_from:$('#fFrom').value, date_to:$('#fTo').value,
+    search:$('#fSearch').value
+  };
+}
+
+async function boot(){
+  const s=await api('/api/state');
+  if(!s.ready){
+    $('#rootline').innerHTML='<span class="spin"></span> Шалгалт явагдаж байна…';
+    $('#genline').textContent=(s.log||[]).slice(-1)[0]||'';
+    return setTimeout(boot,1200);
+  }
+  STATE=s;
+  $('#rootline').textContent=s.root;
+  $('#genline').textContent='Шалгасан: '+s.meta.generated+' ('+s.meta.seconds+' сек)';
+  const deps=(s.meta.deps)||{};
+  const bad=Object.entries(deps).filter(([k,v])=>String(v).indexOf('БАЙХГҮЙ')>=0);
+  const bn=$('#depbanner');
+  if(bad.length){
+    bn.style.display='block';
+    bn.innerHTML='<b>Анхаар:</b> '+bad.map(([k])=>k).join(', ')+
+      ' сан ачаалагдсангүй — Chart (PDF) тулгалт хийгдэхгүй. '+
+      'Хуудсыг дахин ачаална уу.';
+  } else { bn.style.display='none'; }
+  const f=s.facets;
+  chipBox($('#fSev'),f.severities.map(x=>({key:x,label:SEVMN[x]||x})),'severities');
+  $$('#fSev .chip').forEach(c=>{ if(c.dataset.v!=='info') c.classList.add('on'); });
+  chipBox($('#fTest'),f.tests.map(t=>({key:t.key,label:t.name})),'tests');
+  chipBox($('#fMonth'),f.months.map(m=>({key:m.key,label:m.label})),'months');
+  fillSel($('#fHole'),f.holes); fillSel($('#fGroup'),f.groups);
+  fillSel($('#fRule'),f.rules.map(r=>({key:r,label:r+' — '+((f.rule_info[r]||{}).title||'')})));
+  fillSel($('#fPerson'),f.people); fillSel($('#fLith'),f.liths);
+  cards(s.summary,s.meta);
+  dupPanel(s.meta.dup||{});
+  load();
+}
+
+function dupPanel(d){
+  const p=$('#dupPanel');
+  if(!DUPMODE){ p.style.display='none'; return; }
+  p.style.display='block';
+  if(d.error){ $('#dupHead').textContent='алдаа: '+d.error; $('#dupBody').innerHTML=''; return; }
+  const bt=Object.entries(d.by_test||{}).sort((a,b)=>b[1]-a[1]);
+  const bh=Object.entries(d.by_hole||{}).sort((a,b)=>a[0]<b[0]?-1:1);
+  const fl=d.files||{};
+  $('#dupHead').textContent='нийт '+(d.rows||0)+' дубликат мөр';
+  $('#dupBody').innerHTML=
+    '<div><table class="duptbl"><tr><th>Туршилт</th><th>Дубликат</th></tr>'+
+      (bt.length?bt.map(([k,v])=>'<tr><td>'+k+'</td><td>'+v+'</td></tr>').join('')
+                :'<tr><td colspan=2 class="sub">алга</td></tr>')+'</table></div>'+
+    '<div><table class="duptbl"><tr><th>Цооног</th><th>Дубликат</th><th>Нийт</th><th>Хувь</th></tr>'+
+      (bh.length?bh.map(([k,v])=>'<tr><td>'+k+'</td><td>'+v.dup+'</td><td>'+v.total+'</td>'+
+        '<td class="'+(v.pct<5?'lowpct':'')+'">'+v.pct.toFixed(1)+'%</td></tr>').join('')
+                :'<tr><td colspan=4 class="sub">алга</td></tr>')+'</table></div>'+
+    '<div><table class="duptbl"><tr><th>Дубликат файл</th><th>Тоо</th></tr>'+
+      '<tr><td>Түүхий өгөгдөл</td><td>'+(fl.raw||0)+'</td></tr>'+
+      '<tr><td>Chart</td><td>'+(fl.chart||0)+'</td></tr>'+
+      '<tr><td>Зураг</td><td>'+(fl.photo||0)+'</td></tr>'+
+      '<tr><td>Excel мөргүй файл</td><td>'+(d.orphan_files||0)+'</td></tr>'+
+      '<tr><td>Хүлээн авалтын зураг</td><td>'+(d.inspect_photos||0)+'</td></tr></table></div>';
+}
+
+function setDupMode(on){
+  DUPMODE=on;
+  $('#btnDupMode').classList.toggle('modeon',on);
+  $('#filters').style.opacity = on ? '0.55' : '1';
+  $('#fGroup').disabled = on;
+  if(STATE&&STATE.meta) dupPanel(STATE.meta.dup||{});
+  load();
+}
+
+function cards(sum,meta){
+  const rows=Object.values(sum.rows_by_test||{}).reduce((a,b)=>a+b,0);
+  const c=[
+    ['crit',sum.by_severity.critical||0,'Ноцтой алдаа'],
+    ['err',sum.by_severity.error||0,'Алдаа'],
+    ['warn',sum.by_severity.warning||0,'Анхаарах'],
+    ['',rows,'Шалгасан мөр'],
+    ['',meta.raw_files,'Түүхий файл'],
+    ['',meta.chart_files,'Chart файл'],
+    ['',Object.keys(sum.by_hole||{}).length,'Цооног'],
+    ['',(meta.dup&&meta.dup.rows)||0,'Дубликат дээж'],
+  ];
+  $('#cards').innerHTML=c.map(([k,n,l])=>
+    `<div class="card ${k}"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+}
+
+async function load(){
+  const q=new URLSearchParams(filters());
+  const d=await api('/api/findings?'+q);
+  ROWS=d.rows; $('#count').textContent=d.total+' бичлэг';
+  render(); ruleStats(d.summary);
+}
+
+function ruleStats(sum){
+  if(!sum||!sum.by_rule){ $('#ruleStats').innerHTML=''; return; }
+  const max=Math.max(1,...sum.by_rule.map(r=>r[1]));
+  const info=(STATE.facets||{}).rule_info||{};
+  $('#ruleStats').innerHTML=sum.by_rule.slice(0,18).map(([code,n])=>`
+    <div style="margin-bottom:7px">
+      <div class="statline"><span class="mono">${code}</span><b>${n}</b></div>
+      <div class="rulehint">${(info[code]||{}).title||''}</div>
+      <div class="bar"><i style="width:${n/max*100}%"></i></div>
+    </div>`).join('');
+}
+
+function esc(s){ return String(s==null?'':s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+function render(){
+  const tb=$('#tb'); tb.innerHTML='';
+  const order={critical:0,error:1,warning:2,info:3};
+  const rows=[...ROWS].sort((a,b)=>{
+    let x=a[sortKey],y=b[sortKey];
+    if(sortKey==='severity'){x=order[x];y=order[y];}
+    if(sortKey==='excel_row'){x=+x||0;y=+y||0;}
+    return (x>y?1:x<y?-1:0)*sortDir;
+  });
+  $('#empty').style.display=rows.length?'none':'block';
+  rows.forEach(f=>{
+    const tr=document.createElement('tr'); tr.className='row'+(f.severity==='critical'?' crit':'');
+    tr.innerHTML=`
+      <td><span class="badge b-${f.severity}">${SEVMN[f.severity]||f.severity}</span></td>
+      <td>${esc(f.test_name)}</td><td class="mono">${esc(f.hole)}</td>
+      <td class="mono">${esc(f.lab_id)}</td><td class="mono">${esc(f.date)}</td>
+      <td class="mono">${esc(f.excel_row)}</td><td class="mono">${esc(f.column)}</td>
+      <td class="mono">${esc(f.rule)}</td>
+      <td>${esc(f.detail)}</td>
+      <td class="mono">${esc(f.value)}</td><td class="mono">${esc(f.expected)}</td>
+      <td>${esc(f.tested)}</td>`;
+    const det=document.createElement('tr'); det.className='detail'; det.style.display='none';
+    det.innerHTML=`<td colspan="12"><div class="kv">
+      <b>Алдааны төрөл</b><span>${esc(f.title)} <span class="mono">(${esc(f.rule)})</span></span>
+      <b>Бүлэг</b><span>${esc(f.group)}</span>
+      <b>Дээж</b><span class="mono">${esc(f.sam_id)} / ${esc(f.lab_id)}</span>
+      <b>Литологи</b><span>${esc(f.lith)}</span>
+      <b>Excel байрлал</b><span class="mono">${esc(f.file)} → ${esc(f.cell||('мөр '+f.excel_row))}</span>
+      <b>Тайлбар</b><span>${esc(f.detail)}</span>
+      <b>Excel утга</b><span class="mono">${esc(f.value)}</span>
+      <b>Байх ёстой</b><span class="mono">${esc(f.expected)}</span>
+      <b>Засах арга</b><span>${esc(f.fix||'')}</span>
+      <b>Эх сурвалж</b><span class="mono">${esc(f.source)}</span>
+      <b>Гүйцэтгэсэн / Хянасан</b><span>${esc(f.tested)} / ${esc(f.checked)}</span>
+      <b></b><span><span class="linkish" data-open="${esc(f.file)}">Excel файлыг нээх</span></span>
+    </div></td>`;
+    tr.onclick=()=>{det.style.display=det.style.display==='none'?'':'none';};
+    tb.appendChild(tr); tb.appendChild(det);
+  });
+  $$('[data-open]').forEach(el=>el.onclick=async e=>{
+    e.stopPropagation();
+    const r=await api('/api/open?path='+encodeURIComponent(el.dataset.open));
+    if(!r.ok) toast('Нээж чадсангүй: '+(r.error||''));
+  });
+}
+
+$$('#tbl th').forEach(th=>th.onclick=()=>{
+  const k=th.dataset.k; sortDir=(k===sortKey)?-sortDir:1; sortKey=k; render();
+});
+$('#fSearch').oninput=(()=>{let t;return()=>{clearTimeout(t);t=setTimeout(load,300)}})();
+$('#fFrom').onchange=$('#fTo').onchange=load;
+$('#btnDupMode').onclick=()=>{
+  const on=!DUPMODE;
+  if(on){ $$('#fSev .chip').forEach(c=>c.classList.add('on')); }
+  setDupMode(on);
+};
+$('#btnDupOff').onclick=()=>setDupMode(false);
+
+$('#btnClear').onclick=()=>{
+  $$('.chip.on').forEach(c=>c.classList.remove('on'));
+  ['#fHole','#fGroup','#fRule','#fPerson','#fLith'].forEach(s=>$$(s+' option').forEach(o=>o.selected=false));
+  $('#fFrom').value=''; $('#fTo').value=''; $('#fSearch').value=''; load();
+};
+$('#btnScan').onclick=async()=>{
+  $('#btnScan').disabled=true; await api('/api/rescan',{method:'POST'});
+  $('#rootline').innerHTML='<span class="spin"></span> Дахин шалгаж байна…';
+  const t=setInterval(async()=>{
+    const p=await api('/api/progress');
+    $('#genline').textContent=(p.log||[]).slice(-1)[0]||'';
+    if(!p.busy){clearInterval(t);$('#btnScan').disabled=false;boot();}
+  },1000);
+};
+$('#btnExport').onclick=async()=>{
+  toast('<span class="spin"></span> Тайлан бэлдэж байна…',3000);
+  const d=await api('/api/export',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({filters:filters()})});
+  if(d.error) return toast('Алдаа: '+d.error);
+  toast('Тайлан хадгалагдлаа ('+d.count+' бичлэг):<br><span class="mono">'+esc(d.path)+
+        '</span><br><br><span class="linkish" id="op">Нээх</span>',12000);
+  setTimeout(()=>{const b=$('#op'); if(b) b.onclick=()=>api('/api/open?path='+encodeURIComponent(d.path));},50);
+};
+$('#btnErrList').onclick=async()=>{
+  const who=prompt('Хэний нэрээр бүртгэх вэ?','QC Checker'); if(who===null) return;
+  if(!confirm('Шүүгдсэн НОЦТОЙ болон АЛДАА түвшний бичлэгүүдийг LAB error list.xlsx-д нэмэх үү?\n(нөөц хувилбар автоматаар үүснэ)')) return;
+  const d=await api('/api/errorlist',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({filters:filters(),author:who,only_errors:true})});
+  if(d.error) return toast('Алдаа: '+d.error);
+  toast(d.added+' мөр нэмэгдлээ:<br><span class="mono">'+esc(d.path)+'</span>');
+};
+$('#btnHighlight').onclick=async()=>{
+  if(!confirm('Шүүгдсэн алдаануудыг Data entry файлууд дээр улаанаар будаж, тайлбар нэмэх үү?\n(эх файлын нөөц _QC_backup хавтаст хадгалагдана)')) return;
+  toast('<span class="spin"></span> Тэмдэглэж байна…',4000);
+  const d=await api('/api/highlight',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({filters:filters()})});
+  if(d.error) return toast('Алдаа: '+d.error);
+  toast('Тэмдэглэгдлээ: '+(d.files||[]).join(', ')+
+        '<br><br><b>Чухал:</b> эдгээр файлыг Excel дээр нэг удаа нээгээд Ctrl+S дарж хадгална уу — '+
+        'эс тэгвэл дараагийн шалгалтад томьёоны утга хоосон уншигдана.',14000);
+};
+boot();
+</script>
+</body>
+</html>

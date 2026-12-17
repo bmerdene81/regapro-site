@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TY Data QC Checker · RegaPro</title>
+<link rel="icon" href="../../images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../ett/shared/ett.css?v=20261208a">
+<link rel="stylesheet" href="../../ett/shared/hub.css?v=20261208a">
+<style>
+.qc{background:#090d16;color:#fff;min-height:100vh;display:flex;flex-direction:column}
+.qc .bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:10px 20px;border-bottom:1px solid rgba(125,211,252,.18);background:rgba(255,255,255,.03)}
+.qc .back{color:#a9e28f;font-weight:600;text-decoration:none;font-size:14px}
+.qc .lbl{color:#b9d3e1;font-size:13px}
+.qc .folder{min-width:220px;max-width:520px;padding:6px 10px;border:1px dashed rgba(125,211,252,.45);border-radius:8px;font-size:14px;color:#cfefff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qc .folder.ok{border-style:solid;border-color:rgba(143,224,122,.55)}
+.qc .btn{display:inline-flex;align-items:center;min-height:34px;padding:6px 14px;border-radius:9px;border:0;font:700 13px var(--ett-font);cursor:pointer;color:#fff;background:#2e8b33}
+.qc .btn.ghost{background:transparent;border:1px solid #3d5b70}
+.qc .btn:disabled{opacity:.45;cursor:default}
+.qc .msg{font-size:13px;color:#dff3ff}
+.qc .msg.bad{color:#ffa094}
+.qc .pbar{width:160px;height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.qc .pbar span{display:block;height:100%;width:0;background:#2e8b33;transition:width .25s}
+.qc iframe{flex:1;width:100%;border:0;background:#12161c;min-height:calc(100vh - 120px)}
+.qc .gate{padding:48px 20px;color:#dce6ec}
+.appwrap{display:flex;flex-direction:column;flex:1}
+.appwrap[hidden]{display:none}
+.qc .help{font-size:12px;color:#8fa5b4;padding:0 20px 8px}
+</style>
+</head>
+<body class="hub qc">
+<header class="top">
+  <a class="brand" href="../../" aria-label="RegaPro"><img src="../../images/logo-horizontal-white.png" alt="RegaPro" width="150" height="30"></a>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="ttl"><span>TY Data QC Checker</span><small>regapro.com/labtool/qc</small></div>
+  <div class="acts"><button class="tbtn" id="userBtn" type="button" hidden></button></div>
+</header>
+<div id="app" class="appwrap" hidden>
+  <div class="bar">
+    <a class="back" href="../">← Лабын хэрэгслүүд</a>
+    <span class="lbl">TY Data хавтас:</span>
+    <div class="folder" id="folderName">Сонгоогүй</div>
+    <button class="btn ghost" type="button" id="pick">Сонгох…</button>
+    <button class="btn" type="button" id="grant" hidden>Зөвшөөрөх</button>
+    <div class="pbar" id="pbar"><span id="pbarIn"></span></div>
+    <span class="msg" id="msg">Програм ачаалж байна…</span>
+  </div>
+  <p class="help">«TY Data» хавтсаа (0. Data entry, 3. Raw Data, 4. Charts агуулсан) нэг удаа сонгоно. Шалгалт компьютер дээрх QC Checker-тэй ижил Python кодоор хөтөч дотор явагдана. Файл хаашаа ч илгээгдэхгүй. Excel тайлан «6. QC Checker\output» хавтсанд хадгалагдана.</p>
+  <iframe id="ui" title="QC Checker" src="about:blank"></iframe>
+</div>
+<p class="gate" id="gate" hidden></p>
+<script src="app.js?v=20261218a"></script>
+<script src="https://js.arcgis.com/4.32/"></script>
+<script>QC.boot();</script>
+</body>
+</html>
