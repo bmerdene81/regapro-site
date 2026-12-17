@@ -225,6 +225,27 @@ body{display:flex;flex-direction:column;overflow:hidden}
 .v3 .sp-ctl .annbtn[hidden]{display:none}
 .v3 .sp-ctl .cutbtn[aria-pressed=true]{background:#b54900;border-color:#b54900;color:#fff}
 .v3 .sp-ctl .slicebtn[aria-pressed=true]{background:#006d77;border-color:#006d77;color:#fff}
+/* Зүсэлтийн тохиргоо, тайлбар зүүн самбарт (босоо) */
+.v3 .spside[hidden]{display:none}
+.v3 .spside .splg{margin-top:14px}
+.v3 .spside .sp-ctl.spv{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
+.v3 .spv>label,.v3 .spv>.mvbox,.v3 .spv>.annbtn,.v3 .spv>.rep{grid-column:1/-1}
+.v3 .spv>label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.v3 .spv select{min-width:132px;padding:3px 4px}
+.v3 .spv button{padding:5px 8px}
+.v3 .spv .mvbox{display:grid;grid-template-columns:auto auto auto auto 1fr;grid-template-areas:"lb lb lb lb sel" "l v r rs ." "lim lim lim lim lim";gap:6px 4px;align-items:center}
+.v3 .spv .mvbox>span{grid-area:lb}
+.v3 .spv .mvbox>select{grid-area:sel;justify-self:end;margin:0}
+.v3 .spv #secMvL{grid-area:l}.v3 .spv #secMvV{grid-area:v;min-width:58px;text-align:center}.v3 .spv #secMvR{grid-area:r}.v3 .spv #secMvRst{grid-area:rs}
+.v3 .spv .mvbox .mvlim{grid-area:lim;margin:0}
+.v3 .spv .mvbox[hidden]{display:none}
+.v3 .spv .repbtn{width:100%;justify-content:center}
+.v3 .spv .repmenu{left:0;right:auto;width:100%}
+.v3 .spside .sp-leg{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;padding:0;font-size:12px}
+.v3 .spside .sp-leg .sep{display:none}
+.v3 .spside .sp-leg .cap,.v3 .spside .sp-leg .warn{grid-column:1/-1}
+.v3 .spside .sp-leg span{align-items:flex-start;line-height:1.3}
+.v3 .spside .sp-leg i{flex:none;margin-top:2px}
 .v3 .sp-ctl .cutbtn[hidden],.v3 .sp-ctl .cutflip[hidden]{display:none}
 .v3 .sp-ctl .cutbtn,.v3 .sp-ctl .cutflip,.v3 .sp-ctl .annbtn{white-space:nowrap}
 .v3 .glog .chk small{margin-left:auto;color:var(--ink-3);font-size:11px;font-weight:500}
@@ -496,6 +517,12 @@ body{display:flex;flex-direction:column;overflow:hidden}
         <h2 data-i18n="s.glog">Каротаж</h2>
         <div id="glogBox"></div>
       </div>
+      <div class="sec spside" id="secSide" hidden>
+        <h2 data-i18n="sp.side">Зүсэлтийн тохиргоо</h2>
+        <div class="sp-ctl spv" id="secSideCtl"></div>
+        <h2 class="splg" data-i18n="sp.leg">Тайлбар</h2>
+        <div id="secSideLeg"></div>
+      </div>
     </div>
   </aside>
   <div class="scene">
@@ -551,7 +578,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
 
 <script src="../shared/tools.js?v=20261215g"></script>
 <script src="../shared/ett.js?v=20261216a"></script>
-<script src="app.js?v=20261217a"></script>
+<script src="app.js?v=20261217b"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: '3d', base: '../' }); V3.boot();</script>
 </body>
