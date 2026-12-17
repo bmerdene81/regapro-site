@@ -81,7 +81,13 @@ body.gx .gx-hero-name b { font-weight: inherit; color: var(--gx-green); }
 body.gx .hero-title { font-size: clamp(1.35rem, 2.5vw, 2.05rem); max-width: 660px; margin-bottom: 16px; letter-spacing: .005em; }
 
 /* 3 бүрэлдэхүүний товч карт */
-body.gx .gx-comps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; width: min(940px, calc(100vw - 64px)); margin: 8px 0 34px; }
+/* картууд доорх 6 давуу талын зурвастай ижил өргөн (контейнерийн бүтэн өргөн) */
+body.gx .hero-content { max-width: none; }
+body.gx .hero-content > :not(.gx-comps) { max-width: 780px; }   /* гарчиг, тайлбар 780 px хүртэл өргөн */
+/* Картууд доод зурвасын яг дээр (20 px), гарчгийн хэсэг үлдсэн зайн голд — дээд ба доод сул зай тэнцүү */
+body.gx .hero-content { flex: 1; display: flex; flex-direction: column; padding-bottom: 0; }
+body.gx .hero-content > :first-child { margin-top: auto; }
+body.gx .gx-comps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; width: 100%; margin: auto 0 20px; padding-top: 8px; }
 body.gx .gx-comp {
     display: flex; align-items: center; gap: 16px; min-width: 0; min-height: 104px; padding: 18px 20px; border-radius: 18px; color: #fff;
     border: 1px solid transparent;
@@ -106,6 +112,16 @@ body.gx .gx-comp-d { font-size: .92rem; line-height: 1.35; color: var(--gx-mute)
 
 body.gx .feature-strip { background: rgba(8, 19, 29, .66); border-color: rgba(125, 211, 252, .18); }
 body.gx .feature:hover { background: rgba(108, 192, 74, .12); }
+/* 6 давуу тал — бүрэлдэхүүн тус бүрд 2 (картын өнгөөр) */
+body.gx .feature[style*="--acc"] { box-shadow: inset 0 3px 0 color-mix(in srgb, var(--acc) 75%, transparent); }
+body.gx .feature[style*="--acc"]:hover { background: color-mix(in srgb, var(--acc) 12%, transparent); }
+body.gx .feature[style*="--acc"] .feature-icon { stroke: var(--acc); margin-bottom: 10px; }
+body.gx .gx-ft {
+    display: inline-block; margin-bottom: 10px; padding: 3px 9px; border-radius: 999px;
+    font: 800 .7rem/1.2 var(--font-head); color: #fff; letter-spacing: .01em;
+    background: color-mix(in srgb, var(--acc) 16%, transparent); border: 1px solid color-mix(in srgb, var(--acc) 45%, transparent);
+}
+body.gx .gx-ft b { font-weight: inherit; color: var(--acc); }
 
 /* ---------- Ажлын урсгал ---------- */
 body.gx .workflow { position: relative; background: var(--gx-bg); border-top: 1px solid rgba(174, 195, 204, .08); }
@@ -138,6 +154,7 @@ body.gx .gx-plat::after {
     background: radial-gradient(circle, rgba(56, 189, 248, .18), rgba(56, 189, 248, 0) 66%);
 }
 body.gx .gx-prod { margin: 0 0 64px; scroll-margin-top: calc(var(--header-h) + 16px); }
+body.gx .gx-anchor { display: block; height: 0; scroll-margin-top: calc(var(--header-h) + 16px); }
 body.gx .gx-prod:last-child { margin-bottom: 0; }
 body.gx .gx-prod-h { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 18px; row-gap: 10px; align-items: start; }
 body.gx .gx-prod-meta { grid-column: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
