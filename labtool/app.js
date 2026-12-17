@@ -1,7 +1,7 @@
 /* =====================================================================
    RegaPro · Лабын хэрэгслүүд — эхний харагдац
    Нэвтрэлт /ett-тэй ижил ArcGIS OAuth (нэг апп). redirectUri = origin + pathname.
-   Ачааллын хурд шалгагч нээлттэй. Бусад карт «Удахгүй». Өгөгдөл хадгалахгүй.
+   Ачааллын хурд шалгагч, QC Checker, тайлан гаргагч нээлттэй. Бусад карт «Удахгүй». Өгөгдөл хадгалахгүй.
    ===================================================================== */
 window.LAB = (function () {
   'use strict';
@@ -64,7 +64,7 @@ window.LAB = (function () {
       en: { name: 'Drilling Daily QA Checker', desc: 'Checks that each day’s drilling record is complete and consistent.' }
     },
     {
-      group: 'check', icon: 'qc',
+      group: 'check', icon: 'qc', ready: true, path: 'qc/',
       mn: { name: 'TY Data QC Checker', desc: 'Оруулсан өгөгдлийг түүхий өгөгдөл, графиктай тулгаж QC тайлан гаргана.' },
       en: { name: 'TY Data QC Checker', desc: 'Compares entered data with the raw data and charts, then writes a QC report.' }
     },
