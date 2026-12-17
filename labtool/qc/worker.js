@@ -7,7 +7,10 @@
 
 const PYODIDE_VERSION = '0.27.7';
 const DEFAULT_INDEX = 'https://cdn.jsdelivr.net/pyodide/v' + PYODIDE_VERSION + '/full/';
-const TYQC = ['__init__.py', '__main__.py', 'autofill.py', 'config.py', 'dup.py', 'engine.py', 'entry.py',
+/* GitHub Pages (Jekyll) «_»-ээр эхэлсэн файлыг нийтэлдэггүй тул __init__.py, __main__.py-г
+   pkg-init.py, pkg-main.py нэрээр хадгалж, энд жинхэнэ нэрээр нь бичнэ. */
+const RENAME = { 'pkg-init.py': '__init__.py', 'pkg-main.py': '__main__.py' };
+const TYQC = ['pkg-init.py', 'pkg-main.py', 'autofill.py', 'config.py', 'dup.py', 'engine.py', 'entry.py',
   'report.py', 'rules.py', 'rules_extra.py', 'server.py', 'sources.py', 'util.py'];
 const WHEELS = ['et_xmlfile-2.0.0-py3-none-any.whl', 'openpyxl-3.1.5-py2.py3-none-any.whl', 'pypdf-5.4.0-py3-none-any.whl'];
 
@@ -39,7 +42,7 @@ async function init(opts) {
   }
   post({ type: 'boot', percent: 75, text: 'QC Checker програм ачаалж байна…' });
   py.FS.mkdirTree('/app/tyqc');
-  for (const name of TYQC) py.FS.writeFile('/app/tyqc/' + name, await fetchBytes(base + 'py/tyqc/' + name + v));
+  for (const name of TYQC) py.FS.writeFile('/app/tyqc/' + (RENAME[name] || name), await fetchBytes(base + 'py/tyqc/' + name + v));
   py.FS.writeFile('/app/config.json', await fetchBytes(base + 'py/config.json' + v));
   py.FS.writeFile('/app/web_bridge.py', await fetchBytes(base + 'py/web_bridge.py' + v));
   for (const dir of ['/ty', '/out', '/work']) py.FS.mkdirTree(dir);

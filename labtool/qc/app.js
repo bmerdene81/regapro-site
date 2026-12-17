@@ -8,7 +8,7 @@
 window.QC = (function () {
   'use strict';
 
-  const VERSION = '20261218a';
+  const VERSION = '20261218b';
   const CFG = { portalUrl: 'https://indi2435f4406830.maps.arcgis.com', appId: 'nZpUBgxKIR0dSIDO' };
   /* config.json-ийн хавтасны нэрс (програмынхтай ижил) */
   const DIRS = { entry: '0. Data entry', photos: '2. Sample Photos', raw: '3. Raw Data', charts: '4. Charts',

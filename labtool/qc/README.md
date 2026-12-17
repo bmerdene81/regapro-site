@@ -25,6 +25,9 @@
 
 ## Програм шинэчлэх
 
+GitHub Pages «_»-ээр эхэлсэн файлыг нийтэлдэггүй тул `tyqc/__init__.py` → `py/tyqc/pkg-init.py`,
+`tyqc/__main__.py` → `py/tyqc/pkg-main.py` нэрээр хадгалсан (агуулга нь ижил). worker.js тэдгээрийг жинхэнэ нэрээр нь сэргээнэ.
+
 `6. QC Checker\tyqc\*.py`, `templates\index.html`, `config.json`-ийг хуулна.
 `ui.html`-д зөвхөн `api()` мөр болон vendor-ийн тухай нэг мөр өөр. `?v=` хувилбарыг ахиулна.
 
