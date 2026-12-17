@@ -334,21 +334,28 @@
         var lbTag = lb.querySelector('.lb-tag');
         var lbCount = lb.querySelector('.lb-count');
         var lbClose = lb.querySelector('.lb-close');
-        var visible = [], idx = 0, lastFocus = null;
+        var lbSlides = [], idx = 0, lastFocus = null;
 
+        // Нэг хавтан олон зурагтай байж болно (.work-item--set): зураг бүр тусдаа слайд
+        function slidesOf(it) {
+            var imgs = it.querySelectorAll('.work-thumb img'), isSet = it.classList.contains('work-item--set');
+            var list = isSet ? Array.prototype.slice.call(imgs) : [imgs[0]];
+            return list.map(function (img) { return { it: it, img: img, set: isSet }; });
+        }
         function render() {
-            var it = visible[idx];
-            var img = it.querySelector('img');
+            var s = lbSlides[idx], it = s.it, img = s.img;
             lbImg.src = img.getAttribute('src');
             lbImg.alt = img.alt;
             lbTitle.textContent = it.querySelector('figcaption strong').textContent;
-            lbDesc.textContent = it.querySelector('.work-desc').textContent;
+            lbDesc.textContent = s.set ? img.alt : it.querySelector('.work-desc').textContent;
             lbTag.textContent = it.querySelector('.work-tag').textContent;
-            lbCount.textContent = (idx + 1) + ' / ' + visible.length;
+            lbCount.textContent = (idx + 1) + ' / ' + lbSlides.length;
         }
         function openLb(item) {
-            visible = workItems.filter(function (i) { return !i.hidden; });
-            idx = Math.max(0, visible.indexOf(item));
+            lbSlides = [];
+            workItems.filter(function (i) { return !i.hidden; }).forEach(function (i) { lbSlides = lbSlides.concat(slidesOf(i)); });
+            idx = 0;
+            for (var k = 0; k < lbSlides.length; k++) { if (lbSlides[k].it === item) { idx = k; break; } }
             lastFocus = document.activeElement;
             render();
             lb.hidden = false;
@@ -360,7 +367,7 @@
             document.body.classList.remove('no-scroll');
             if (lastFocus) lastFocus.focus();
         }
-        function step(d) { idx = (idx + d + visible.length) % visible.length; render(); }
+        function step(d) { idx = (idx + d + lbSlides.length) % lbSlides.length; render(); }
 
         workItems.forEach(function (it) {
             it.querySelector('.work-thumb').addEventListener('click', function () { openLb(it); });
