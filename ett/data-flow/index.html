@@ -111,6 +111,18 @@ code{background:#f1f4f7;border-radius:4px;padding:1px 5px;font-size:12px}
 .nbbody p{font-size:13px}
 .mflow{width:100%;height:auto;display:block;margin:6px 0 4px}
 .err{font-size:12.5px;color:#8c1d18;background:#fdecea;border-radius:8px;padding:8px 10px;margin-top:6px}
+.lf{display:grid;grid-template-columns:minmax(0,1.25fr) 22px minmax(0,1fr) 22px minmax(0,.8fr) 22px minmax(0,1fr);gap:8px 4px;align-items:stretch;margin-top:10px;min-width:820px}
+.lf .h{font-size:12px;font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:.03em;padding-bottom:2px}
+.lf .b{border:1px solid;border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.35;display:flex;flex-direction:column;justify-content:center}
+.lf .b small{display:block;font-size:11.5px;opacity:.85;margin-top:2px}
+.lf .src{background:#fff;border-color:#9aa7b2;color:#0c2839}
+.lf .job{background:#f6f3ff;border-color:#b49cff;color:#3c2a85}
+.lf .man{background:#fff3ec;border-color:#e0946a;color:#7a3413}
+.lf .tbl{background:#eaf7f1;border-color:#4bb08a;color:#0f5a44;font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+.lf .tab{background:#fff;border:1.5px solid #7d8a95;color:#0c2839;font-weight:600}
+.lf .ar{display:flex;align-items:center;justify-content:center;color:#7d8a95;font-size:16px}
+.lf-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);margin-top:10px}
+.lf-leg i{display:inline-block;width:11px;height:11px;border-radius:3px;border:1px solid;vertical-align:-1px;margin-right:5px}
 </style>
 </head>
 <body>
@@ -141,7 +153,7 @@ code{background:#f1f4f7;border-radius:4px;padding:1px 5px;font-size:12px}
       <div class="layer l4"><span class="n">4</span><b>Сайт</b><small>regapro.com/ett</small><p>Нэвтэрсэн хэрэглэгчид ArcGIS-ээс өгөгдлийг шууд уншиж харуулна.</p></div>
     </div>
     <nav class="toc" aria-label="Агуулга">
-      <a href="#s-map">Урсгалын зураг</a><a href="#s-field">Талбайн маягт</a><a href="#s-onedrive">OneDrive → notebook</a><a href="#s-nb">Notebook-ууд</a><a href="#s-credit">ArcGIS кредит</a><a href="#s-tools">Хэрэгсэл бүрийн эх сурвалж</a><a href="#s-fresh">Өгөгдөл хэзээ шинэчлэгдсэн</a><a href="#s-write">Сайтаас бичигддэг өгөгдөл</a><a href="#s-site">Сайт ба эрх</a><a href="#s-day">Өдөр тутам ба асуудал гарвал</a>
+      <a href="#s-map">Урсгалын зураг</a><a href="#s-field">Талбайн маягт</a><a href="#s-onedrive">OneDrive → notebook</a><a href="#s-lab">Лаборатори: файл бүрийн зам</a><a href="#s-nb">Notebook-ууд</a><a href="#s-credit">ArcGIS кредит</a><a href="#s-tools">Хэрэгсэл бүрийн эх сурвалж</a><a href="#s-fresh">Өгөгдөл хэзээ шинэчлэгдсэн</a><a href="#s-write">Сайтаас бичигддэг өгөгдөл</a><a href="#s-site">Сайт ба эрх</a><a href="#s-day">Өдөр тутам ба асуудал гарвал</a>
     </nav>
   </section>
 
@@ -272,6 +284,24 @@ code{background:#f1f4f7;border-radius:4px;padding:1px 5px;font-size:12px}
     <p>OneDrive-ийн мянга мянган зургийг notebook-оор татах нь удаан, найдваргүй. Тиймээс админ өдөрт нэг удаа Лаборатори → «Дээжийн зураг шинэчлэх» товчийг дарж, компьютер дээрх «2. Sample Photos» хавтаснаас зөвхөн шинэ зургийг 2048 px болгон жижигрүүлж хуулдаг. Зургийг файлын нэрээр нь таньдаг тул дахин хуулахгүй.</p>
   </section>
 
+  <section class="card" id="s-lab">
+    <h2>2а. Лаборатори хуудас — файл бүрийн зам</h2>
+    <p>Лаборатори хуудасны таб бүр аль OneDrive файлаас, ямар ажлаар, аль ArcGIS хүснэгтээр дамжиж ирдэгийг харуулна. Бүх эх файл OneDrive-ийн «Laboratory/Results/TY Data» дотор. Сайт эдгээр хүснэгтийг нээгдэхэд уншиж, 15 минут тутам дахин шинэчилнэ — тиймээс шөнийн ажлаар орох өгөгдөл маргааш өглөө харагдана. Notebook бүрийн бодит төлөв (идэвхтэй / зогссон) доорх 3-р хэсэгт.</p>
+    <div style="overflow-x:auto"><div class="lf">
+      <div class="h">Эх сурвалж (OneDrive · TY Data)</div><div></div><div class="h">Ажил (notebook / хүн)</div><div></div><div class="h">ArcGIS хүснэгт</div><div></div><div class="h">Лаборатори таб</div>
+      <div class="b src">0. Data entry/Daily_report.xlsx<small>лаб өдөр бүр бөглөнө</small></div><div class="ar">→</div><div class="b job">Lab daily report sync<small>өдөр бүр 23:50 · бүхэлд нь солино</small></div><div class="ar">→</div><div class="b tbl">daily_report</div><div class="ar">→</div><div class="b tab">Өдөр тутмын бүртгэл, Тойм</div>
+      <div class="b src">Work Orders/All work order.xlsx<small>захиалга + «хийгдсэн» тэмдэг</small></div><div class="ar">→</div><div class="b job">Work order sync<small>өдөр бүр 23:30 · шалгаад бичнэ</small></div><div class="ar">→</div><div class="b tbl">Work_order</div><div class="ar">→</div><div class="b tab">Гүйцэтгэлийн %, Үлдсэн, Захиалгын хуудас</div>
+      <div class="b src">0. Data entry/Sample_Inspection.xlsx<small>«Sample Records» хуудас</small></div><div class="ar">→</div><div class="b job">Sample inspection sync<small>цаг бүрийн :15 · одоо хуваарь унтраалттай</small></div><div class="ar">→</div><div class="b tbl">Sample_inspection</div><div class="ar">→</div><div class="b tab">Дээжийн бүртгэл (ЭТТ хариу)</div>
+      <div class="b src">Сайт дээр ЭТТ хариу өгнө<small>«Хадгалах» товч</small></div><div class="ar">→</div><div class="b man">ЭТТ-ийн ажилтан<small>Excel татаж, Гүйцэтгэгч рүү гараар мэйлдэнэ</small></div><div class="ar">→</div><div class="b tbl">ETT_response</div><div class="ar">→</div><div class="b tab">Дээжийн бүртгэл (ЭТТ хариу)</div>
+      <div class="b src">6. Summary Sheet/Summary Sheet_all.xlsx</div><div class="ar">→</div><div class="b job">Summary Sheet → Lab_Summary<small>өдөр бүр 10:40 · зөвхөн өөрчлөгдсөн мөр</small></div><div class="ar">→</div><div class="b tbl">Lab_Summary</div><div class="ar">→</div><div class="b tab">Нэгдсэн хүснэгт, Статистик, Чанарын хяналт</div>
+      <div class="b src">6. QC Checker → QA_web.xlsx</div><div class="ar">→</div><div class="b job">Сард 1 удаа ачаална<small>бичдэг ажил тодорхойгүй</small></div><div class="ar">→</div><div class="b tbl">Lab_QA</div><div class="ar">→</div><div class="b tab">Боловсруулалтын хяналт</div>
+      <div class="b src">3. Raw Data (Time–Load) + 05/06/07 xlsx</div><div class="ar">→</div><div class="b job">Хурдны тооцоо<small>өдөр бүр · бичдэг ажил тодорхойгүй</small></div><div class="ar">→</div><div class="b tbl">Lab_Speed</div><div class="ar">→</div><div class="b tab">Чанарын хяналт → Хурдны шалгалт</div>
+      <div class="b src">2. Sample Photos/…/00.Sample Inspection</div><div class="ar">→</div><div class="b man">Админ «Зураг шинэчлэх» товч<small>компьютерээс шууд</small></div><div class="ar">→</div><div class="b tbl">Sample_photos</div><div class="ar">→</div><div class="b tab">Дээжийн зураг (бүх таб)</div>
+    </div></div>
+    <div class="lf-leg"><span><i style="background:#f6f3ff;border-color:#b49cff"></i>автомат (notebook)</span><span><i style="background:#fff3ec;border-color:#e0946a"></i>хүн гараар (сайт дээр)</span><span><i style="background:#eaf7f1;border-color:#4bb08a"></i>ArcGIS хүснэгт</span></div>
+    <div class="note">Нэмэлт эх сурвалж: «ETT_log_data» Excel (порталд, LITH хуудас) — давхарга, литологийн шүүлтүүр; талбайн дээжлэлтийн маягт — дээж авах үеийн зураг, дээжлэлтийн бүс; 8-р сар хүртэлх хуучин дээжийн зургийн давхарга. ЭТТ-ийн хариу зөвхөн ETT_response-д бичигдэнэ, OneDrive-ийн Excel-ийг өөрчлөхгүй.</div>
+  </section>
+
   <section class="card" id="s-nb">
     <div class="fresh-hd"><h2>3. Notebook-ууд — хуваарьт автоматжуулалт</h2><span class="fill"></span><button class="btn" id="nbBtn" type="button">↻ Дахин шалгах</button></div>
     <p>Notebook бол ArcGIS Online дотор хадгалагдсан Python скрипт. «Хуваарьт даалгавар» (task) түүнийг заасан цагт өөрөө ажиллуулна — таны компьютер асаалттай байх шаардлагагүй. Нэг удаа ажиллах бүрт ArcGIS-ийн <b>кредит</b> зарцуулдаг; кредит дуусвал бүх notebook зогсоно.</p>
@@ -329,7 +359,7 @@ code{background:#f1f4f7;border-radius:4px;padding:1px 5px;font-size:12px}
       <tr><td>Хэрэгслүүдийн «Засах» товч</td><td>Админ</td><td>Бичлэгийн алдаа засвар</td><td>Тухайн маягтын давхарга</td></tr>
       <tr><td><a href="../guides/">Ашиглах заавар → Заавар нэмэх, Засах</a></td><td>Админ</td><td>Видео, нүүр зураг, алхмын зураг, тайлбар</td><td>ETT_guides</td></tr>
     </tbody></table></div>
-    <div class="note">ЭТТ-ийн хариуг мэйлээр автоматаар илгээх ажил хойшлогдсон (Cloudflare + Microsoft 365-аар хийх төлөвлөгөөтэй).</div>
+    <div class="note">ЭТТ-ийн хариуг автоматаар мэйлдэхгүй. Хариу өгсний дараа ЭТТ-ийн ажилтан Лаборатори → «Хариулсан файлыг татах (Excel)»-ээр файлыг татаж, Гүйцэтгэгч (Таван Үндэс) рүү мэйлээр илгээнэ. Файлд лабын асуулга бүрийн ЭТТ-ийн шийдвэр, солих туршилт, тайлбар орсон.</div>
   </section>
 
   <section class="card" id="s-site">
@@ -378,7 +408,7 @@ code{background:#f1f4f7;border-radius:4px;padding:1px 5px;font-size:12px}
 <script src="../shared/tools.js?v=20261215g"></script>
 <script src="../shared/ett.js?v=20261216a"></script>
 <script src="credits.js?v=20261214b"></script>
-<script src="app.js?v=20261214a"></script>
+<script src="app.js?v=20261217a"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'data-flow', base: '../' }); DATAFLOW.boot();</script>
 </body>
