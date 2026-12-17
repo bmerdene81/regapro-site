@@ -90,7 +90,7 @@ window.V3 = (function () {
       'sl.rename': 'Зүсэлтийн нэр', 'sl.base': 'суурь', 'sl.step': 'Алхам', 'sl.count': 'Тоо', 'sl.side': 'Тал', 'sl.both': 'Хоёр тал', 'sl.left': 'Зүүн', 'sl.right': 'Баруун',
       'sl.make': 'Үүсгэх', 'sl.cancel': 'Болих', 'sl.undel': '{0} устгасан', 'sl.undo': 'Буцаах', 'sl.n': '{0} зүсэлт', 'sl.parHint': 'Чиглэл нь {0}-ийн эхнээс төгсгөл рүү. Шинэ зүсэлтүүд ижил урт, ижил хэлбэртэй.',
       'sec.dock': 'Зүсэлт', 'sec.dockTip': 'Зүсэлтийг нээх (3D дээрх шугам, хана дээр дарж ч нээнэ)',
-      'sec.cmp': 'Зэрэгцүүлж харах', 'sec.cross': '{0} огтлол', 'r.cross': 'Огтлолцох зүсэлт', 'r.allTitle': 'Зүсэлтүүдийн байршил', 'r.tSecs': 'Зүсэлтүүд', 'r.secCol': 'Зүсэлт',
+      'sec.cmp': 'Зэрэгцүүлж харах', 'sz.in': 'Томруулах', 'sz.out': 'Жижигрүүлэх', 'sz.fit': 'Бүтнээр харах', 'sz.hint': 'Ctrl + хулганы дугуй — томруулах, чирж зөөх', 'sec.cross': '{0} огтлол', 'r.cross': 'Огтлолцох зүсэлт', 'r.allTitle': 'Зүсэлтүүдийн байршил', 'r.tSecs': 'Зүсэлтүүд', 'r.secCol': 'Зүсэлт',
       'rf.pdfall': 'Бүх зүсэлт нэг PDF-д (байршлын зурагтай)', 'rf.allLbl': 'Бүгд',
       'b.sec': 'Зүсэлт', 'sec.title': 'Зүсэлт {0}', 'sec.draw': 'Зүсэлтийн шугам',
       'sec.hint': 'Газар эсвэл цооног дээр дарж шугамын цэгүүдийг нэмнэ (цооног дээр дарвал яг тэр цооногоор дайруулна). 2 ба түүнээс дээш цэг нэмээд «Зүсэлт гаргах» дарна (эсвэл Enter, давхар товшилт). Esc — болих.',
@@ -163,7 +163,7 @@ window.V3 = (function () {
       'sl.rename': 'Section name', 'sl.base': 'base', 'sl.step': 'Spacing', 'sl.count': 'Count', 'sl.side': 'Side', 'sl.both': 'Both', 'sl.left': 'Left', 'sl.right': 'Right',
       'sl.make': 'Create', 'sl.cancel': 'Cancel', 'sl.undel': '{0} deleted', 'sl.undo': 'Undo', 'sl.n': '{0} sections', 'sl.parHint': 'Direction runs from the start to the end of {0}. New sections keep its length and shape.',
       'sec.dock': 'Sections', 'sec.dockTip': 'Open a section (or click its line or wall in 3D)',
-      'sec.cmp': 'Compare', 'sec.cross': '{0} crossing', 'r.cross': 'Crossing sections', 'r.allTitle': 'Section locations', 'r.tSecs': 'Sections', 'r.secCol': 'Section',
+      'sec.cmp': 'Compare', 'sz.in': 'Zoom in', 'sz.out': 'Zoom out', 'sz.fit': 'Fit to panel', 'sz.hint': 'Ctrl + mouse wheel to zoom, drag to pan', 'sec.cross': '{0} crossing', 'r.cross': 'Crossing sections', 'r.allTitle': 'Section locations', 'r.tSecs': 'Sections', 'r.secCol': 'Section',
       'rf.pdfall': 'All sections in one PDF (with location map)', 'rf.allLbl': 'All',
       'b.sec': 'Section', 'sec.title': 'Section {0}', 'sec.draw': 'Section line',
       'sec.hint': 'Click the ground or a hole to add line points (clicking a hole runs the line exactly through it). Add 2 or more points, then press “Make section” (or Enter, or double-click). Esc — cancel.',
@@ -1808,9 +1808,10 @@ window.V3 = (function () {
   function renderCompare() {
     const vis = SEC.list.filter((x) => !x.hidden && x.data), body = $('secBody'); if (!body) return;
     secCursorOff();
+    const st0 = body.scrollTop, sl0 = body.scrollLeft, zf = SEC.zoom || 1;
     body.innerHTML = '';
     const keepC = SEC.cur, keepD = SEC.data, keepV = SEC.view;
-    const W = Math.max(320, body.clientWidth - 2), perH = Math.max(240, Math.min(420, body.clientHeight - 34));
+    const W = Math.round(Math.max(320, body.clientWidth - 2) * zf), perH = Math.max(240, Math.min(420, body.clientHeight - 34)) * zf;
     let ve = SEC.ve === 'auto' ? null : +SEC.ve;
     if (!ve) ve = Math.min(...vis.map((it) => { SEC.cur = it; SEC.data = it.data; return sectionSvg({ W, availH: perH }).ve; }));
     const seams = new Set(), hsAll = [];
@@ -1822,6 +1823,7 @@ window.V3 = (function () {
       r.seamsShown.forEach((s) => seams.add(s)); hsAll.push(...r.holes);
     });
     SEC.cur = keepC; SEC.data = keepD; SEC.view = keepV;
+    body.scrollTop = st0; body.scrollLeft = sl0; szUpd();
     const lg = $('secLeg'); lg.innerHTML = '';
     seams.forEach((s) => { const c = el('span', null, lg); el('i', { style: 'background:' + SEAM_COLOR[s] }, c); c.appendChild(document.createTextNode(s)); });
     if (seams.size) el('span', { class: 'sep' }, lg);
@@ -2040,7 +2042,7 @@ window.V3 = (function () {
       S('text', { x: X(x.s) + 4, y: m.t + 14, 'font-size': 10.5, 'font-weight': 700, fill: x.it.c, stroke: '#fff', 'stroke-width': 2.6, 'paint-order': 'stroke', 'pointer-events': 'none' }, gp, nm);
     });
     // Цооногууд
-    const col = secColumn(), cw = Math.max(5, Math.min(12, plotW / 90));
+    const col = secColumn(), cw = Math.max(5, Math.min(12 * (exp ? 1 : Math.min(2, Math.sqrt(SEC.zoom || 1))), plotW / 90));
     const hs = D.holes.filter((o) => o.d <= SEC.buf).sort((a, b) => a.s - b.s);
     hs.forEach((o) => {
       const h = o.h, Lg = LOG.by.get(h.hole), rows = col !== 'status' && Lg ? Lg[col] : [];
@@ -2370,7 +2372,7 @@ window.V3 = (function () {
     if (SEC.cut.on) setCut(false);
     if (SEC.slice.on) setSlice(false);
     secCursorOff(); SEC.an.on = false; SEC.an.dr = null; updAnBar();
-    $('secPanel').hidden = true; $('view').parentNode.classList.remove('has-sec'); spDock();
+    $('secPanel').hidden = true; $('view').parentNode.classList.remove('has-sec'); spDock(); SEC.zoom = 1; szUpd();
     SEC.tok++; SEC.cur = null; SEC.data = null; SEC.cmp = false;
     drawSectionLine(); drawSectionWall(); renderSecList(); renderSecTabs();
   }
@@ -2380,9 +2382,9 @@ window.V3 = (function () {
     const D = SEC.data, body = $('secBody'); if (!D || !body) return;
     secCursorOff();
     $('secTtl').textContent = t('sec.title', curNm()); $('secMeta').textContent = secMeta();
-    const st0 = body.scrollTop; body.innerHTML = '';
-    const r = sectionSvg({ W: Math.max(320, body.clientWidth - 2), availH: body.clientHeight - 4 });
-    body.appendChild(r.svg); body.scrollTop = st0;
+    const st0 = body.scrollTop, sl0 = body.scrollLeft, zf = SEC.zoom || 1; body.innerHTML = '';
+    const r = sectionSvg({ W: Math.round(Math.max(320, body.clientWidth - 2) * zf), availH: (body.clientHeight - 4) * zf });
+    body.appendChild(r.svg); body.scrollTop = st0; body.scrollLeft = sl0; szUpd();
     const lg = $('secLeg'); lg.innerHTML = '';
     if (!r.holes.length) el('span', { class: 'warn' }, lg, t('sec.noHoles'));
     r.seamsShown.forEach((s) => { const c = el('span', null, lg); el('i', { style: 'background:' + SEAM_COLOR[s] }, c); c.appendChild(document.createTextNode(s)); });
@@ -2972,6 +2974,65 @@ window.V3 = (function () {
       SEC.hvBusy = false;
     })();
   }
+  /* ---- Зүсэлтийн зургийг томруулах / жижигрүүлэх, чирж зөөх ---- */
+  const SZ_MIN = 1, SZ_MAX = 8;
+  SEC.zoom = 1;
+  function szUpd() {
+    const box = $('secZoom'); if (!box) return;
+    const z = SEC.zoom || 1;
+    $('secZIn').disabled = z >= SZ_MAX - 1e-3; $('secZOut').disabled = z <= SZ_MIN + 1e-3;
+    $('secZFit').textContent = (z < 10 ? (Math.round(z * 10) / 10) : Math.round(z)) + '×';
+    $('secZIn').title = t('sz.in'); $('secZOut').title = t('sz.out'); $('secZFit').title = t('sz.fit');
+    $('secZIn').setAttribute('aria-label', t('sz.in')); $('secZOut').setAttribute('aria-label', t('sz.out')); $('secZFit').setAttribute('aria-label', t('sz.fit'));
+    box.title = t('sz.hint');
+    const b = $('secBody'); if (b) b.classList.toggle('szon', z > 1 + 1e-3);
+  }
+  // z — шинэ томруулалт; (cx, cy) — самбар дахь тогтвортой цэг (хулганы байрлал), өгөөгүй бол төв
+  function secZoom(z, cx, cy) {
+    const body = $('secBody'); if (!body || HZ.on || !(SEC.data || SEC.cmp)) return;
+    z = Math.max(SZ_MIN, Math.min(SZ_MAX, Math.round(z * 100) / 100));
+    if (Math.abs(z - (SEC.zoom || 1)) < 1e-3) return;
+    if (cx == null) { cx = body.clientWidth / 2; cy = body.clientHeight / 2; }
+    const ax = body.scrollLeft + cx, ay = body.scrollTop + cy, w0 = body.scrollWidth, h0 = body.scrollHeight;
+    SEC.zoom = z; $('secTip').hidden = true; renderSection();
+    body.scrollLeft = ax * body.scrollWidth / w0 - cx; body.scrollTop = ay * body.scrollHeight / h0 - cy;
+    szUpd();
+  }
+  function wireSecZoom() {
+    const body = $('secBody');
+    $('secZIn').addEventListener('click', () => secZoom((SEC.zoom || 1) * 1.5));
+    $('secZOut').addEventListener('click', () => secZoom((SEC.zoom || 1) / 1.5));
+    $('secZFit').addEventListener('click', () => secZoom(1));
+    // Ctrl / ⌘ + дугуй (touchpad-ын чимхэлт мөн) — хулганы байрлалыг тогтоон томруулна
+    let acc = 0, at = null, rq = 0;
+    body.addEventListener('wheel', (e) => {
+      if (!(e.ctrlKey || e.metaKey) || HZ.on || !(SEC.data || SEC.cmp)) return;
+      e.preventDefault();
+      const rc = body.getBoundingClientRect(); acc += e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY; at = [e.clientX - rc.left, e.clientY - rc.top];
+      if (rq) return;
+      rq = requestAnimationFrame(() => { rq = 0; const d = acc; acc = 0; secZoom((SEC.zoom || 1) * Math.exp(-d * 0.0025), at[0], at[1]); });
+    }, { passive: false });
+    // Томруулсан үед чирж зөөнө (тэмдэглэгээ зурж байхад биш)
+    let pd = null;
+    body.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || (SEC.zoom || 1) <= 1 + 1e-3 || (SEC.an.on && !SEC.cmp) || e.target.closest('button')) return;
+      pd = { x: e.clientX, y: e.clientY, l: body.scrollLeft, t: body.scrollTop, id: e.pointerId, mv: false };
+    });
+    body.addEventListener('pointermove', (e) => {
+      if (!pd || e.pointerId !== pd.id) return;
+      const dx = e.clientX - pd.x, dy = e.clientY - pd.y;
+      if (!pd.mv && Math.hypot(dx, dy) < 5) return;
+      if (!pd.mv) { pd.mv = true; try { body.setPointerCapture(pd.id); } catch (_) {} body.classList.add('szdrag'); $('secTip').hidden = true; }
+      body.scrollLeft = pd.l - dx; body.scrollTop = pd.t - dy;
+    });
+    const end = (e) => {
+      if (!pd || (e && e.pointerId !== pd.id)) return;
+      if (pd.mv) { body.classList.remove('szdrag'); const stop = (ev) => { ev.stopPropagation(); ev.preventDefault(); }; body.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => body.removeEventListener('click', stop, { capture: true }), 0); }
+      pd = null;
+    };
+    body.addEventListener('pointerup', end); body.addEventListener('pointercancel', end);
+    szUpd();
+  }
   function secPointer(e) {
     const tip = $('secTip'), svg = (e.target.closest && e.target.closest('svg')) || e.currentTarget.querySelector('svg'), V = (svg && SEC.views.get(svg)) || SEC.view; if (!V || !svg) return;
     const rc = svg.getBoundingClientRect(), x = e.clientX - rc.left, y = e.clientY - rc.top;
@@ -3024,7 +3085,7 @@ window.V3 = (function () {
     body.addEventListener('mouseleave', () => { $('secTip').hidden = true; secCursorOff(); if (SEC.an.on) { const g = document.querySelector('#secBody g.sdraft'); if (g && !SEC.an.dr) g.remove(); } });
     body.addEventListener('click', (e) => { if (SEC.an.on && !SEC.cmp) { anClick(e); return; } const g = e.target.closest && e.target.closest('[data-hole]'); if (g) select(g.getAttribute('data-hole'), false); });
     body.addEventListener('dblclick', (e) => { if (SEC.an.on && !SEC.cmp) { e.preventDefault(); anFinish(); } });
-    buildAnBar(); renderGlogBox();
+    buildAnBar(); renderGlogBox(); wireSecZoom();
     $('secCut').addEventListener('click', () => setCut(!SEC.cut.on));
     $('secCutFlip').addEventListener('click', () => { if (!SEC.cut.on) return; SEC.cut.side = -SEC.cut.side; cutApply(); });
     $('secSlice').addEventListener('click', () => setSlice(!SEC.slice.on));
@@ -3879,7 +3940,7 @@ window.V3 = (function () {
     if (USER) $('userBtn').textContent = USER + ' · ' + t('signout');
     if (window.ETT) window.ETT.setLang(LANG);
   }
-  function renderAll() { const keep = OC_LAST; applyI18n(); renderHeader(); renderSurface(); renderLegend(); renderSeams(); renderStatus(); renderGlogBox(); renderList(); renderCard(); renderMeasure(); renderLayerNote(); renderSecList(); renderSecTabs(); renderSecDraw(); secMvUpd(); if (SEC.cmp || SEC.data) renderSection(); if (keep && VIEW) openOutcropPopup(keep); }
+  function renderAll() { const keep = OC_LAST; applyI18n(); renderHeader(); renderSurface(); renderLegend(); renderSeams(); renderStatus(); renderGlogBox(); renderList(); renderCard(); renderMeasure(); renderLayerNote(); renderSecList(); renderSecTabs(); renderSecDraw(); secMvUpd(); szUpd(); if (SEC.cmp || SEC.data) renderSection(); if (keep && VIEW) openOutcropPopup(keep); }
   function showMsg(s, spin) { const m = $('msg'); m.innerHTML = ''; if (!s) { m.style.display = 'none'; return; } m.style.display = 'flex'; if (spin) el('span', { class: 'spin', 'aria-hidden': 'true' }, m); el('span', null, m, s); }
 
   function wire() {
