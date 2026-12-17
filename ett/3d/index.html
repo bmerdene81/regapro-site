@@ -212,8 +212,15 @@ body{display:flex;flex-direction:column;overflow:hidden}
 .v3 .sp-leg .sep{width:1px;height:12px;background:#d5dce2}
 .v3 .sp-leg .cap{font-weight:600;color:var(--ink)}
 .v3 .sp-leg .warn{color:#8a5a00;background:#fff3d6;border-radius:5px;padding:1px 6px}
-.v3 .sp-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable;border-top:1px solid #eef1f4;position:relative}
+.v3 .sp-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:auto;scrollbar-gutter:stable;border-top:1px solid #eef1f4;position:relative}
 .v3 .sp-body svg{display:block}
+.v3 .sp-body.szon{cursor:grab}.v3 .sp-body.szdrag,.v3 .sp-body.szdrag *{cursor:grabbing!important;user-select:none}
+.v3 .sp-zoom{position:absolute;right:22px;bottom:16px;z-index:3;display:flex;flex-direction:column;background:#fff;border:1px solid #c9d2da;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.15);overflow:hidden}
+.v3 .sp-zoom button{width:34px;height:30px;border:0;background:#fff;color:#0c2839;font:700 17px/1 Inter,'Segoe UI',Arial,sans-serif;cursor:pointer;padding:0}
+.v3 .sp-zoom button+button{border-top:1px solid #eef1f4}
+.v3 .sp-zoom button.zf{font-size:11px;font-weight:700;color:#33404a}
+.v3 .sp-zoom button:hover:not(:disabled){background:#eef4f8}.v3 .sp-zoom button:disabled{color:#b9c2ca;cursor:default}
+.v3 .secpanel[data-hz] .sp-zoom{display:none}
 .v3 .sp-body .shole{cursor:pointer}
 .v3 .sp-wait{padding:20px}
 .v3 .sp-tip{position:absolute;z-index:8;pointer-events:none;background:rgba(8,28,41,.94);color:#fff;border-radius:8px;padding:6px 10px;font-size:12px;max-width:320px;box-shadow:0 2px 10px rgba(0,0,0,.35);white-space:nowrap}
@@ -560,6 +567,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
       <div class="sp-leg" id="secLeg"></div>
       <div class="sp-body" id="secBody"></div>
       <div class="sp-tip" id="secTip" hidden></div>
+      <div class="sp-zoom" id="secZoom" role="group"><button type="button" id="secZIn" aria-label="Томруулах">+</button><button type="button" id="secZFit" class="zf" aria-label="Бүтнээр харах">1×</button><button type="button" id="secZOut" aria-label="Жижигрүүлэх">−</button></div>
     </div>
     <div class="coord" id="coord" hidden></div>
     <div class="card" id="card" hidden></div>
@@ -578,7 +586,7 @@ body{display:flex;flex-direction:column;overflow:hidden}
 
 <script src="../shared/tools.js?v=20261215g"></script>
 <script src="../shared/ett.js?v=20261216a"></script>
-<script src="app.js?v=20261217b"></script>
+<script src="app.js?v=20261217c"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: '3d', base: '../' }); V3.boot();</script>
 </body>
