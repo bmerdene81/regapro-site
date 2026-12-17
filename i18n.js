@@ -874,6 +874,7 @@ window.REGAPRO_I18N = {
         /* GeoXplore нүүр хуудас (2026-12-16): GeoXplore by RegaPro, GeoLog · GeoPulse · GeoStrata */
         "gx.nav.platform": "Platform",
         "gx.hero.lead": "Collect field data to one standard, verify it with automated checks and keep it safe in one database.",
+        "gx.wf.all": "Examples from every tool",
         "gx.c.log.short": "Digital field logging",
         "gx.c.pulse.short": "Real-time monitoring",
         "gx.c.strata.short": "Processing and 3D modelling",
