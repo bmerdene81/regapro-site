@@ -26,7 +26,7 @@
 
   /* ---------- notebook-ууд ---------- */
   const NB = [
-    ['Summary Sheet → Lab_Summary', 'Summary Sheet_all.xlsx', 'Lab_Summary', 'Өдөр бүр', [['lab-progress/#sum', 'Лаборатори → Нэгдсэн хүснэгт']]],
+    ['Summary Sheet → Lab_Summary', 'Summary Sheet_all.xlsx', 'Lab_Summary', 'Өдөр бүр 10:40', [['lab-progress/#sum', 'Лаборатори → Нэгдсэн хүснэгт']]],
     ['Work order sync', 'All work order.xlsx', 'Work_order', 'Хуваарьт', [['work-orders/', 'Захиалгын хуудас'], ['lab-progress/', 'Лаборатори']]],
     ['Sample Inspection sync', 'Sample_Inspection.xlsx', 'Sample_inspection', 'Цаг тутам', [['lab-progress/#insp', 'Лаборатори → Дээжийн бүртгэл (ЭТТ хариу)']]],
     ['Lab daily report sync', 'Daily_report.xlsx', 'daily_report', 'Хуваарьт', [['lab-progress/#days', 'Лаборатори → Өдөр тутмын бүртгэл, Тойм, Цооногоор']]],
