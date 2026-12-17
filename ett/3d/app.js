@@ -99,7 +99,7 @@ window.V3 = (function () {
       's.glog': 'Каротаж', 'gl.gamma': 'Гамма', 'gl.den': 'Нягт', 'gl.res': 'Эсэргүүцэл', 'gl.cal': 'Кавернометр', 'gl.son': 'Акустик',
       'gl.ugamma': 'API', 'gl.uden': 'г/см³', 'gl.ures': 'Ом·м', 'gl.ucal': 'мм', 'gl.uson': 'µs/м', 'gl.one': 'Нэг замд', 'gl.sep': 'Тусдаа',
       'gl.load': 'Каротажийн өгөгдөл ачаалж байна…', 'gl.none': 'Каротажийн өгөгдөл олдсонгүй.', 'gl.n': '{0} цооногт каротаж бий. Зүсэлт дээр цооногийн хажууд харагдана.',
-      'cut.btn': '✂ Тайрах', 'cut.tip': '3D талбайг энэ зүсэлтээр тайрч нэг талыг түр нуух', 'cut.flip': '⇄ Тал солих', 'cut.flipTip': 'Нөгөө талыг нуух',
+      'cut.btn': '✂ Тайрах', 'cut.tip': '3D талбайг энэ зүсэлтээр тайрч нэг талыг түр нуух', 'cut.flip': '⇄ Тал солих', 'cut.flipTip': 'Нөгөө талыг нуух', 'slc.btn': '▤ Зүсмэл', 'slc.tip': '3D дээр зөвхөн зүсэлтийн зурвасыг (±{0} м) харуулж, гадна талыг түр нуух',
       'an.btn': '✎ Тэмдэглэгээ', 'an.horizon': 'Давхарга холбох', 'an.contact': 'Литологийн зааг', 'an.fault': 'Хагарал', 'an.water': 'Усны түвшин', 'an.line': 'Зураас', 'an.text': 'Текст',
       'an.lbl': 'Нэр / тайлбар', 'an.ph': 'Жишээ: C3 нүүрсний үе', 'an.undo': '↶ Сүүлийнхийг буцаах', 'an.restore': '↶ Сэргээх', 'an.clear': 'Цэвэрлэх', 'an.cleared': '{0} тэмдэглэгээ арилгалаа. «↶ Сэргээх» дарж буцаана.',
       'an.hint': '{0}: зүсэлт дээр цэгүүд тавиад, сүүлийн цэг дээр давхар дарж дуусгана. Цооногийн заагт ойртоход цэг өөрөө наалдана.',
@@ -171,7 +171,7 @@ window.V3 = (function () {
       's.glog': 'Geophysical logs', 'gl.gamma': 'Gamma', 'gl.den': 'Density', 'gl.res': 'Resistivity', 'gl.cal': 'Caliper', 'gl.son': 'Sonic',
       'gl.ugamma': 'API', 'gl.uden': 'g/cc', 'gl.ures': 'Ohm·m', 'gl.ucal': 'mm', 'gl.uson': 'µs/m', 'gl.one': 'One track', 'gl.sep': 'Separate',
       'gl.load': 'Loading geophysical logs…', 'gl.none': 'No geophysical logs found.', 'gl.n': '{0} holes have logs. Shown next to each hole on the section.',
-      'cut.btn': '✂ Cut away', 'cut.tip': 'Cut the 3D scene along this section and hide one side', 'cut.flip': '⇄ Flip side', 'cut.flipTip': 'Hide the other side',
+      'cut.btn': '✂ Cut away', 'cut.tip': 'Cut the 3D scene along this section and hide one side', 'cut.flip': '⇄ Flip side', 'cut.flipTip': 'Hide the other side', 'slc.btn': '▤ Slice', 'slc.tip': 'Show only the section corridor (±{0} m) in 3D and hide everything outside it',
       'an.btn': '✎ Annotate', 'an.horizon': 'Correlate horizon', 'an.contact': 'Lithological contact', 'an.fault': 'Fault', 'an.water': 'Water level', 'an.line': 'Line', 'an.text': 'Text',
       'an.lbl': 'Name / note', 'an.ph': 'e.g. C3 coal seam', 'an.undo': '↶ Undo last', 'an.restore': '↶ Restore', 'an.clear': 'Clear', 'an.cleared': '{0} annotations removed. Press “↶ Restore” to bring them back.',
       'an.hint': '{0}: place points on the section and double-click the last point to finish. Points snap to hole contacts nearby.',
@@ -1930,8 +1930,8 @@ window.V3 = (function () {
     SEC.wall.removeAll();
     const pend = [];
     SEC.list.forEach((it) => {
-      const ci = cutCur();
-      if (it.hidden || (ci && it !== ci)) return;
+      const ci = cutCur(), sl = sliceCur();
+      if (it.hidden || (ci && it !== ci) || (sl && it !== sl)) return;
       const st = wallStations(it);
       if (!st) { if (!it.data && !it.wz) pend.push(it); return; }
       const act = it === SEC.cur && !SEC.cmp, rgb = hexArr(it.c), n0 = SEC.wall.graphics.length;
@@ -2198,6 +2198,7 @@ window.V3 = (function () {
   async function hzOpen() {
     if (SEC.drawing) toggleSection(false);
     if (SEC.cut.on) setCut(false);
+    if (SEC.slice.on) setSlice(false);
     secCursorOff(); SEC.an.on = false; SEC.an.dr = null; updAnBar();
     SEC.tok++; SEC.cur = null; SEC.data = null; SEC.cmp = false;
     HZ.on = true;
@@ -2345,6 +2346,7 @@ window.V3 = (function () {
   function closeSectionPanel() {
     hzOff();
     if (SEC.cut.on) setCut(false);
+    if (SEC.slice.on) setSlice(false);
     secCursorOff(); SEC.an.on = false; SEC.an.dr = null; updAnBar();
     $('secPanel').hidden = true; $('view').parentNode.classList.remove('has-sec');
     SEC.tok++; SEC.cur = null; SEC.data = null; SEC.cmp = false;
@@ -2450,34 +2452,59 @@ window.V3 = (function () {
   // side: нуух тал (+1 = A→A′ чиглэлийн зүүн, −1 = баруун)
   SEC.cut = { on: false, side: 1, n: null, tex: null, busy: null };
   const cutCur = () => (SEC.cut.on && !SEC.cmp && SEC.cur && !SEC.cur.hidden && SEC.cur.data ? SEC.cur : null);
+  /* ---- Зүсмэл: идэвхтэй зүсэлтийн зурвасаас (±buf, A…A′) гадна талыг 3D-д түр нууна ---- */
+  SEC.slice = { on: false, n: null, d: null, buf: null };
+  const sliceCur = () => (SEC.slice.on && !SEC.cmp && SEC.cur && !SEC.cur.hidden && SEC.cur.data ? SEC.cur : null);
+  // Шугамын дагуух зай u (A = 0, A′ = L; үзүүрээс цааш сөрөг / L-ээс их) ба шугамаас тэмдэгтэй зай w
+  function sliceUW(F, lon, lat) {
+    const [x, y] = F.toXY(lon, lat); let bi = 0, bd = Infinity;
+    F.segs.forEach((g, i) => {
+      const dx = g.b[0] - g.a[0], dy = g.b[1] - g.a[1], l2 = dx * dx + dy * dy || 1, tt = Math.max(0, Math.min(1, ((x - g.a[0]) * dx + (y - g.a[1]) * dy) / l2));
+      const d = Math.hypot(x - g.a[0] - tt * dx, y - g.a[1] - tt * dy); if (d < bd) { bd = d; bi = i; }
+    });
+    const g = F.segs[bi], dx = g.b[0] - g.a[0], dy = g.b[1] - g.a[1], len = g.len || 1;
+    let tt = ((x - g.a[0]) * dx + (y - g.a[1]) * dy) / (len * len);
+    if (bi > 0) tt = Math.max(0, tt); if (bi < F.segs.length - 1) tt = Math.min(1, tt);
+    return { u: g.c0 + tt * len, w: (dx * (y - g.a[1]) - dy * (x - g.a[0])) / len };
+  }
+  // Зурвасын хайрцгийн 4 хавтгай: бүгд ≥ 0 бол дотор (шулуун зүсэлтэд яг хавтгай ирмэг гарна)
+  const sliceFns = (F, b) => [(p) => b - sliceUW(F, p.lon, p.lat).w, (p) => b + sliceUW(F, p.lon, p.lat).w, (p) => sliceUW(F, p.lon, p.lat).u, (p) => F.L - sliceUW(F, p.lon, p.lat).u];
   const cutHidden = (F, lon, lat) => { const p = F.project(...F.toXY(lon, lat)); return !!p && p.side === SEC.cut.side && p.d > 0.5; };
   function cutCamSide(F) {
     const c = VIEW && VIEW.camera && VIEW.camera.position; if (!c) return 1;
     const p = F.project(...F.toXY(c.longitude, c.latitude)); return p && p.side ? p.side : 1;
   }
   function cutHoles() {
-    const it = cutCur(); if (!it) return [];
-    const F = it.data.F0;
-    return HOLES.filter((h) => h.lon != null && cutHidden(F, h.lon, h.lat)).map((h) => h.hole);
+    const it = cutCur(), sl = sliceCur(); if (!it && !sl) return [];
+    const F = it && it.data.F0, FS = sl && sl.data.F0;
+    // Зүсмэлд 2D зүсэлттэй ижил дүрэм: шугамаас ≤ buf зайтай цооног үлдэнэ
+    return HOLES.filter((h) => h.lon != null && ((F && cutHidden(F, h.lon, h.lat)) || (FS && FS.project(...FS.toXY(h.lon, h.lat)).d > SEC.buf))).map((h) => h.hole);
   }
   // Нүүрсний давхаргын загварыг зүсэлтийн хавтгайгаар огтолно (огтолсон ирмэг дээр хана үүснэ)
   function seamClip(M) {
-    const it = cutCur(); if (!it) return { pts: M.pts, tris: M.tris, keep: M.pts };
-    const F = it.data.F0, sg = SEC.cut.side;
-    const val = (p) => { const q = F.project(...F.toXY(p.lon, p.lat)); return q ? -sg * (q.side || 0) * q.d : 0; };
-    const pts = M.pts.slice(), v = pts.map(val), tris = [], cache = new Map();
+    const it = cutCur(), sl = sliceCur(), fns = [];
+    if (it) { const F = it.data.F0, sg = SEC.cut.side; fns.push((p) => { const q = F.project(...F.toXY(p.lon, p.lat)); return q ? -sg * (q.side || 0) * q.d : 0; }); }
+    if (sl) fns.push(...sliceFns(sl.data.F0, SEC.buf));
+    if (!fns.length) return { pts: M.pts, tris: M.tris, keep: M.pts };
+    let C = { pts: M.pts.slice(), tris: M.tris };
+    fns.forEach((fn) => { C = clipHalf(C.pts, C.tris, fn); });
+    return { pts: C.pts, tris: C.tris, keep: M.pts.filter((p) => fns.every((fn) => fn(p) >= 0)) };
+  }
+  // Гурвалжин торыг нэг хавтгайгаар (val ≥ 0 тал үлдэнэ) огтолно
+  function clipHalf(pts0, tris0, val) {
+    const pts = pts0.slice(), v = pts.map(val), tris = [], cache = new Map();
     const mid = (a, b) => {
       const k = a < b ? a + ',' + b : b + ',' + a; if (cache.has(k)) return cache.get(k);
       const t = v[a] / (v[a] - v[b]), A = pts[a], B = pts[b];
       pts.push({ lon: A.lon + (B.lon - A.lon) * t, lat: A.lat + (B.lat - A.lat) * t, top: A.top + (B.top - A.top) * t, bot: A.bot + (B.bot - A.bot) * t }); v.push(0);
       cache.set(k, pts.length - 1); return pts.length - 1;
     };
-    M.tris.forEach((tr) => {
+    tris0.forEach((tr) => {
       const poly = [];
       for (let i = 0; i < 3; i++) { const a = tr[i], b = tr[(i + 1) % 3]; if (v[a] >= 0) poly.push(a); if ((v[a] >= 0) !== (v[b] >= 0)) poly.push(mid(a, b)); }
       for (let i = 1; i + 1 < poly.length; i++) tris.push([poly[0], poly[i], poly[i + 1]]);
     });
-    return { pts, tris, keep: M.pts.filter((p, i) => v[i] >= 0) };
+    return { pts, tris };
   }
   const cutKey = (it) => [it.n, EX, SEC.buf, secColumn(), SEAM.on ? [...SEAM.ex].join('.') : 'off', SEAM.models ? SEAM.models.length : 0, JSON.stringify(it.an || []), LANG, it.data.L.toFixed(1), GEO3.state, [...SEC.glog.on].join('.'), SEC.glog.mode, ocShown()].join('|');
   // Зүсэлтийн зургийг (давхарга, литологи, тэмдэглэгээ) хананы бүтэц (texture) болгоно
@@ -2521,13 +2548,38 @@ window.V3 = (function () {
   }
   function cutApply() { applyFilter(); if (SEAM.state === 'ok' && SEAM.models && SEAM.models.length) drawSeams(); drawSectionWall(); }
   function groundOpUser() { const g = +($('groundOp') && $('groundOp').value); return isFinite(g) ? g / 100 : 0.55; }
+  // Тайрах эсвэл зүсмэл идэвхтэй бол газрыг тунгалаг болгож, изохипсийг нууна (газар доорх зүйл харагдана)
+  function cutGround() {
+    const any = SEC.cut.on || SEC.slice.on;
+    if (MAP) MAP.ground.opacity = any ? Math.min(groundOpUser(), 0.2) : groundOpUser();
+    if (CT.layer) CT.layer.visible = !any && !!SF.ct;
+  }
   function setCut(on) {
     on = !!on && !!(SEC.cur && SEC.cur.data && !SEC.cmp);
     if (!on && !SEC.cut.on) { updCutBtn(); return; }
     SEC.cut.on = on; SEC.cut.n = null;
-    if (MAP) MAP.ground.opacity = on ? Math.min(groundOpUser(), 0.2) : groundOpUser();
-    if (CT.layer) CT.layer.visible = !on && !!SF.ct;   // изохипс тайрсан нүүрийг халхлахгүй
+    cutGround();
     if (on) { const it = cutCur(); SEC.cut.n = it.n; SEC.cut.side = cutCamSide(it.data.F0); }
+    cutApply(); updCutBtn();
+  }
+  // Зүсмэлийг харах: зүсэлтэд перпендикуляр, A зүүн талд (2D зүсэлттэй ижил чиглэл)
+  function sliceView(it) {
+    if (!VIEW) return;
+    const F = it.data.F0, a = F.V[0], b = F.V[F.V.length - 1], az = Math.atan2(b[0] - a[0], b[1] - a[1]) * 180 / Math.PI;
+    const R = secRange(it.data), [mx, my] = F.at(F.L / 2), [lon, lat] = F.toLL(mx, my);
+    // Зүсэлтийн самбар 3D-ийн доод хэсгийг бүрхдэг: зүсмэлийг самбарын дээрх хэсэгт багтааж, голыг нь тийш өргөнө
+    const pan = $('secPanel'), vr = VIEW.container.getBoundingClientRect(), pr = pan && !pan.hidden ? pan.getBoundingClientRect() : null;
+    const pb = pr ? Math.max(0, Math.min(vr.height * 0.7, vr.bottom - pr.top)) : 0;
+    const mpp = Math.max(F.L * 1.15 / Math.max(200, vr.width), (R.zTop - R.zBot) * EX * 1.4 / Math.max(120, vr.height - pb));   // м / пиксель: урт нь өргөнд, гүн нь өндөрт багтана
+    const z = (R.zTop + R.zBot) / 2 * EX - pb / 2 * mpp;
+    VIEW.goTo({ target: new ESRI.Point({ x: lon, y: lat, z, spatialReference: { wkid: 4326 } }), heading: (az - 90 + 360) % 360, tilt: 82, scale: mpp * 3779.5 }, { duration: 1400 }).catch(() => {});
+  }
+  function setSlice(on) {
+    on = !!on && !!(SEC.cur && SEC.cur.data && !SEC.cmp);
+    if (!on && !SEC.slice.on) { updCutBtn(); return; }
+    SEC.slice.on = on; SEC.slice.n = null; SEC.slice.d = null;
+    cutGround();
+    if (on) { const it = sliceCur(); SEC.slice.n = it.n; SEC.slice.d = it.data; SEC.slice.buf = SEC.buf; sliceView(it); }
     cutApply(); updCutBtn();
   }
   // Идэвхтэй зүсэлт солигдох, харьцуулах горим, самбар хаагдахад тайралтыг тааруулна
@@ -2537,12 +2589,18 @@ window.V3 = (function () {
       if (!it) { if (SEC.cmp || !SEC.cur || $('secPanel').hidden) setCut(false); }
       else if (SEC.cut.n !== it.n) { SEC.cut.n = it.n; SEC.cut.side = cutCamSide(it.data.F0); cutApply(); }
     }
+    if (SEC.slice.on) {   // зүсэлт солигдох, зөөх (◀ ▶), зурвасын өргөн өөрчлөгдөхөд дагана
+      const it = sliceCur();
+      if (!it) { if (SEC.cmp || !SEC.cur || $('secPanel').hidden) setSlice(false); }
+      else if (SEC.slice.n !== it.n || SEC.slice.d !== it.data || SEC.slice.buf !== SEC.buf) { SEC.slice.n = it.n; SEC.slice.d = it.data; SEC.slice.buf = SEC.buf; cutApply(); }
+    }
     updCutBtn();
   }
   function updCutBtn() {
     const b = $('secCut'), f = $('secCutFlip'); if (!b) return;
     b.hidden = SEC.cmp || !SEC.cur; b.title = t('cut.tip'); b.setAttribute('aria-pressed', String(SEC.cut.on));
     if (f) { f.hidden = !SEC.cut.on || b.hidden; f.title = t('cut.flipTip'); }
+    const z = $('secSlice'); if (z) { z.hidden = b.hidden; z.title = t('slc.tip', nf0.format(SEC.buf)); z.setAttribute('aria-pressed', String(SEC.slice.on)); }
   }
   /* ---- Геологийн тэмдэглэгээ: цэгийг зүсэлтийн дагуух зай (s) ба өндөр (z)-өөр хадгална ---- */
   const ANNO = {
@@ -2828,6 +2886,7 @@ window.V3 = (function () {
     buildAnBar(); renderGlogBox();
     $('secCut').addEventListener('click', () => setCut(!SEC.cut.on));
     $('secCutFlip').addEventListener('click', () => { if (!SEC.cut.on) return; SEC.cut.side = -SEC.cut.side; cutApply(); });
+    $('secSlice').addEventListener('click', () => setSlice(!SEC.slice.on));
     $('secAnn').addEventListener('click', () => { SEC.an.on = !SEC.an.on; SEC.an.dr = null; SEC.an.msg = ''; anPreview(); updAnBar(); });
     if (window.ResizeObserver) new ResizeObserver(debounce(() => { const sp = $('secPanel'); if ((SEC.data || SEC.cmp) && sp && !sp.hidden) renderSection(); }, 120)).observe(body);
     // Самбарын өндрийг чирж өөрчилнө
@@ -3676,13 +3735,13 @@ window.V3 = (function () {
     if (USER) $('userBtn').textContent = USER + ' · ' + t('signout');
     if (window.ETT) window.ETT.setLang(LANG);
   }
-  function renderAll() { const keep = OC_LAST; applyI18n(); renderHeader(); renderSurface(); renderLegend(); renderSeams(); renderStatus(); renderGlogBox(); renderList(); renderCard(); renderMeasure(); renderLayerNote(); renderSecList(); renderSecTabs(); renderSecDraw(); if (SEC.cmp || SEC.data) renderSection(); if (keep && VIEW) openOutcropPopup(keep); }
+  function renderAll() { const keep = OC_LAST; applyI18n(); renderHeader(); renderSurface(); renderLegend(); renderSeams(); renderStatus(); renderGlogBox(); renderList(); renderCard(); renderMeasure(); renderLayerNote(); renderSecList(); renderSecTabs(); renderSecDraw(); secMvUpd(); if (SEC.cmp || SEC.data) renderSection(); if (keep && VIEW) openOutcropPopup(keep); }
   function showMsg(s, spin) { const m = $('msg'); m.innerHTML = ''; if (!s) { m.style.display = 'none'; return; } m.style.display = 'flex'; if (spin) el('span', { class: 'spin', 'aria-hidden': 'true' }, m); el('span', null, m, s); }
 
   function wire() {
     wireTabs();
     document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => { LANG = b.dataset.lang; store.set('lang', LANG); renderAll(); }));
-    $('groundOp').addEventListener('input', (e) => { const v = +e.target.value; $('groundOut').textContent = v + '%'; if (MAP) MAP.ground.opacity = v / 100; store.set('groundOp', v); });
+    $('groundOp').addEventListener('input', (e) => { const v = +e.target.value; $('groundOut').textContent = v + '%'; store.set('groundOp', v); cutGround(); });
     $('lyLabels').addEventListener('change', (e) => { if (L_COLLAR) L_COLLAR.labelsVisible = e.target.checked; });
     $('lyHs').addEventListener('change', (e) => { SF.hs = e.target.checked; store.set('hs', SF.hs); if (HS) HS.visible = SF.hs; });
     $('lyCt').addEventListener('change', (e) => { SF.ct = e.target.checked; store.set('ct', SF.ct); buildContours(); });
