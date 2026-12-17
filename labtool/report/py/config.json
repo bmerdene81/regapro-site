@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "paths": {
+    "data_root": "D:\\Aga geology ajil\\TY Data\\0. Data entry",
+    "photo_root": "D:\\Aga geology ajil\\TY Data\\2. Sample Photos",
+    "chart_root": "D:\\Aga geology ajil\\TY Data\\4. Charts",
+    "output_root": "D:\\Aga geology ajil\\LAB\\Results\\2026 LAB report",
+    "logo_root": "D:\\Aga geology ajil\\Tailan\\logo"
+  },
+  "defaults": {
+    "drillhole": "WTSBH_25171",
+    "scope_mode": "date",
+    "date": "2026-07-31",
+    "month": "2026-07",
+    "report_date": "",
+    "qc": "Baljinnyam.G",
+    "qa": "Jamsran.G"
+  },
+  "known_drillholes": [
+    "WTSBH_25171",
+    "WTSBH_25215",
+    "WTSBH_25241"
+  ],
+  "internal_control": {
+    "batch_code": "26_07",
+    "source_sheet": "QC",
+    "density_sheet": "QC",
+    "moisture_sheet": "QC",
+    "photo_root_base": "D:\\Aga geology ajil\\TY Data\\2. Sample Photos\\QC",
+    "output_root_base": "D:\\Aga geology ajil\\LAB\\Results\\Дотоод хяналт report",
+    "drillhole_label": "Other",
+    "photo_layout": "direct_test_folders",
+    "temperature_overrides": {
+      "26_07": {
+        "tensile": 22.5,
+        "ucs": 22.5,
+        "triaxial": 23.5
+      }
+    }
+  },
+  "other_reports": {
+    "default_drillhole": "ETSBH_GTE_26201",
+    "photo_root": "D:\\Aga geology ajil\\TY Data\\2. Sample Photos\\Бусад",
+    "output_root": "D:\\Aga geology ajil\\LAB\\Results\\Бусад report"
+  },
+  "appendix_reports": {
+    "default_drillhole": "WTSBH_25171",
+    "chart_root": "D:\\Aga geology ajil\\TY Data\\4. Charts",
+    "output_root": "D:\\Aga geology ajil\\LAB\\Results\\2026 LAB report"
+  },
+  "report_metadata": {
+    "client": "ERDENES TAVANTOLGOI JSC",
+    "project_name": "Geotechnical Sampling and Testing for Underground Coal Mine",
+    "project_location": "Umnugobi aimag Tsogttsetsii soum",
+    "laboratory_name": "T A V A N   U N D E S   L L C",
+    "laboratory_subtitle": "G E O T E C H N I C A L   A C C R E D I T E D   L A B O R A T O R Y"
+  },
+  "policies": {
+    "source_files_read_only": true,
+    "overwrite_existing_pdf": false,
+    "missing_photos": "warning_blank_panel",
+    "temperature": {
+      "source_workbook": "Sample_Inspection.xlsx",
+      "strategy": "nearest_date",
+      "prefer_previous_on_tie": true
+    },
+    "triaxial_show_friction_cohesion": false,
+    "direct_shear_regression": "stress_domain",
+    "direct_shear_two_stage_documented_failure": "warning",
+    "moisture_sensitivity_rating_max": 21
+  },
+  "tensile_loading_speed_mpa_sec": 0.02,
+  "output_folders": {
+    "tensile": "5. Tensile Strength",
+    "ucs": "6. Uniaxial Strenght Testing",
+    "triaxial": "7. Triaxial",
+    "direct_shear": "8. Direct Shear",
+    "slake": "9. Slake durability",
+    "moisture_sensitivity": "10. Moisture Sensitivity"
+  }
+}
