@@ -1,0 +1,128 @@
+{
+  "root": "D:\\Aga geology ajil\\TY Data",
+  "data_entry_dir": "0. Data entry",
+  "raw_dir": "3. Raw Data",
+  "charts_dir": "4. Charts",
+  "error_records_dir": "5. Lab Error Records",
+  "error_list_file": "LAB error list.xlsx",
+  "output_dir": "6. QC Checker/output",
+  "locale_date_order": "MDY",
+  "future_date_grace_days": 1,
+  "tolerances": {
+    "rel_formula": 0.005,
+    "abs_mean_mm": 0.01,
+    "abs_area_mm2": 2.0,
+    "abs_vol_cm3": 0.5,
+    "peak_kn": 0.06,
+    "peak_kn_tensile": 0.06,
+    "time_s": 1.6,
+    "pdf_strength_mpa": 0.2,
+    "pdf_modulus": 0.2,
+    "pdf_height_mm": 0.06,
+    "pdf_area_cm2": 0.03,
+    "pdf_depth_m": 0.02,
+    "interval_m": 0.005,
+    "moisture_xref_pct": 0.05,
+    "container_mass_g": 0.2,
+    "pan_mass_g": 1.5,
+    "pdf_poisson": 0.003
+  },
+  "ranges": {
+    "diameter_mm": [
+      40,
+      110
+    ],
+    "height_mm": [
+      15,
+      175
+    ],
+    "hd_ratio_ucs": [
+      2.0,
+      3.0
+    ],
+    "hd_ratio_tensile": [
+      0.3,
+      0.9
+    ],
+    "spread_h_mm": 0.6,
+    "spread_d_mm": 0.6,
+    "density_gcm3": [
+      1.4,
+      3.3
+    ],
+    "moisture_pct": [
+      0.0,
+      30.0
+    ],
+    "sg": [
+      1.7,
+      3.4
+    ],
+    "absorption_pct": [
+      0.0,
+      20.0
+    ],
+    "porosity_pct": [
+      0.0,
+      40.0
+    ],
+    "ucs_mpa": [
+      0.5,
+      300.0
+    ],
+    "tensile_mpa": [
+      0.05,
+      30.0
+    ],
+    "triaxial_mpa": [
+      1.0,
+      500.0
+    ],
+    "poisson": [
+      0.03,
+      0.49
+    ],
+    "friction_deg": [
+      10.0,
+      70.0
+    ],
+    "shear_dia_diff_mm": 1.0,
+    "slake_index_pct": [
+      0.0,
+      100.0
+    ],
+    "water_temp_c": [
+      10.0,
+      30.0
+    ],
+    "test_time_s": [
+      3.0,
+      3600.0
+    ]
+  },
+  "stat_outlier": {
+    "enabled": true,
+    "min_group_size": 12,
+    "robust_z": 4.0
+  },
+  "severity_overrides": {},
+  "muted_rules": [],
+  "ranges_by_lith": {
+    "CO": {
+      "density_gcm3": [
+        1.1,
+        1.9
+      ],
+      "sg": [
+        1.1,
+        2.0
+      ]
+    }
+  },
+  "hardcode_min_ratio": 0.6,
+  "hardcode_min_rows": 20,
+  "hardcode_ignore_cols": [
+    "HOLE_ID",
+    "Hole ID"
+  ]
+}
