@@ -563,20 +563,16 @@
     const D = repDay();
     const list = $('holeList'); list.innerHTML = '';
     const sorted = [...keys.keys()].sort((a, b) => a === '__other' ? 1 : b === '__other' ? -1 : (keys.get(b).localeCompare(keys.get(a)) || a.localeCompare(b)));
-    sorted.forEach((k) => {
-      const lab = el('label', { class: 'chk' }, list);
-      const cb = el('input', { type: 'checkbox' }, lab); cb.checked = !F.exHoles.has(k);
-      cb.addEventListener('change', () => { if (cb.checked) F.exHoles.delete(k); else F.exHoles.add(k); update(); });
+    const items = sorted.map((k) => {
       const info = k === '__other' ? null : holeInfo(k, D);
-      const dot = el('span', { class: 'dot' }, lab); dot.style.background = info ? statusColor(info.status) : 'transparent';
-      if (!info) dot.style.border = '1px solid #c3cbd3';
-      if (info && info.extra) { dot.style.background = stripeCss(statusColor(info.status)); lab.title = t('x.tip'); }
-      el('span', null, lab, k === '__other' ? t('other') : k);
-      if (info) el('span', { class: 'meta' }, lab, fmt(info.depth) + ' ' + t('u.m'));
+      const it = { key: k, label: k === '__other' ? t('other') : k, meta: info ? fmt(info.depth) + ' ' + t('u.m') : '' };
+      if (info) { it.dot = statusColor(info.status); if (info.extra) { it.dotCss = stripeCss(statusColor(info.status)); it.title = t('x.tip'); } }
+      else it.dotBorder = '1px solid #c3cbd3';
+      return it;
     });
-    const anyEx = sorted.some((k) => F.exHoles.has(k));
-    $('holesAll').textContent = anyEx ? t('f.selectAll') : t('f.selectNone');
-    $('holesAll').onclick = () => { if (anyEx) sorted.forEach((k) => F.exHoles.delete(k)); else sorted.forEach((k) => F.exHoles.add(k)); update(); };
+    // Лабын хуудасны загвар: хайлт, «Олноор сонгох», «Бүх цооног» (shared/holepick.js)
+    if (window.ETTHolePick) ETTHolePick.render(list, { id: 'dailyreport', lang: LANG, items, ex: F.exHoles, onChange: update });
+    $('holesAll').style.display = 'none';
     // Төрөл
     const types = [...new Set(sorted.map(typeOf))].sort((a, b) => a === '__other' ? 1 : b === '__other' ? -1 : a.localeCompare(b));
     const tl = $('typeList'); tl.innerHTML = '';
