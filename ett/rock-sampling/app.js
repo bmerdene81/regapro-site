@@ -378,13 +378,19 @@
     el('span', null, lab, label);
     el('span', { class: 'meta' }, lab, fmtI(count));
   }
+  // Цооногийн жагсаалт — лабын хуудасны загвар (shared/holepick.js)
+  function renderHoles() {
+    const hl = $('holeList');
+    const items = HOLES.map(({ h, n }) => ({ key: h, label: h || t('unknown'), meta: fmtI(n), lab: LAB_ONLY.has(h) }));
+    items.sort((a, b) => (a.lab ? 1 : 0) - (b.lab ? 1 : 0));
+    if (window.ETTHolePick) ETTHolePick.render(hl, { id: 'rock-sampling', lang: LANG, items, ex: F.exHoles, onChange: () => { renderHoles(); update(); } });
+    $('holesToggle').style.display = 'none';
+  }
   function renderFilters() {
     document.querySelectorAll('#presets button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.days === F.preset)));
     $('dFrom').value = F.from || ''; $('dTo').value = F.to || '';
     $('dFrom').min = $('dTo').min = DATA_MIN || ''; $('dFrom').max = $('dTo').max = DATA_MAX || '';
-    const hl = $('holeList'); hl.innerHTML = '';
-    HOLES.forEach(({ h, n }) => chkRow(hl, h || t('unknown'), n, !F.exHoles.has(h), (on) => { if (on) F.exHoles.delete(h); else F.exHoles.add(h); update(); }));
-    $('holesToggle').textContent = F.exHoles.size ? t('f.all') : t('f.none');
+    renderHoles();
     const cnt = (fn) => { const m = new Map(); RECS.forEach((r) => { const k = key(fn(r)); m.set(k, (m.get(k) || 0) + 1); }); return m; };
     const uc = cnt((r) => r.unit), ul = $('unitList'); ul.innerHTML = '';
     [...UNIT_ORDER, ...[...uc.keys()].filter((k) => !UNIT_ORDER.includes(k))].filter((u) => uc.get(u)).forEach((u) =>
