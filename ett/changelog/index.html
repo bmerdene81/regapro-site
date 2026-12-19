@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Шинэчлэлтийн мэдээлэл · RegaPro</title>
+<link rel="icon" href="../../images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/ett.css?v=20261215e">
+<link rel="stylesheet" href="../shared/tool.css?v=20261128b">
+<style>
+.cl{max-width:1240px;margin:0 auto;padding:16px 20px 40px;display:flex;flex-direction:column;gap:14px}
+.cl[hidden]{display:none!important}
+.kp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.k{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.k p{margin:0;font-size:12px;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.k b{display:block;font:700 22px/1.2 var(--font-head);color:var(--navy-800);margin-top:4px}
+.k small{font-size:11.5px;color:var(--ink-3)}
+.fl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fl .chip{border:1px solid #cfd8e0;background:#fff;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600;color:#33414c;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.fl .chip[aria-pressed="true"]{background:var(--navy-800);border-color:var(--navy-800);color:#fff}
+.fl select,.fl input[type=search]{min-height:32px;border:1px solid #cfd8e0;border-radius:8px;padding:4px 8px;font-size:12.5px;background:#fff}
+.fl input[type=search]{min-width:200px}
+.fl .fill{flex:1}
+.av{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:700 11.5px var(--font);flex:none}
+.av.sm{width:16px;height:16px;font-size:9px}
+.av.p-er{background:#E1F5EE;color:#085041}.av.p-eg{background:#EEEDFE;color:#3C3489}.av.p-un{background:#eef1f4;color:#5b6670}.av.p-web{background:#FAEEDA;color:#633806}
+.day{font:600 13px var(--font);color:var(--ink-2);margin:14px 0 6px;display:flex;gap:8px;align-items:center}
+.day span{font-weight:500;color:var(--ink-3)}
+.row{border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:6px}
+.row>.rh{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;cursor:pointer;border-radius:10px}
+.row>.rh:hover{background:#f6f9fb}
+.row .tx{flex:1;min-width:0}
+.row .tx a.tool{font-weight:700;color:var(--navy-800);text-decoration:none}
+.row .tx a.tool:hover{text-decoration:underline}
+.row .tx p{margin:2px 0 0;font-size:13px;color:#2c3a45;line-height:1.45}
+.row .tx .orig{font-size:11.5px;color:var(--ink-3);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .meta{text-align:right;font-size:12px;color:var(--ink-2);white-space:nowrap}
+.row .meta small{display:block;color:var(--ink-3);font-size:11.5px}
+.row .car{color:var(--ink-3);font-size:12px;transition:transform .15s;margin-top:4px}
+.row.open .car{transform:rotate(90deg)}
+.row .det{display:none;border-top:1px solid #eef1f4;padding:10px 12px 12px 46px;font-size:12.5px;color:#2c3a45}
+.row.open .det{display:block}
+.det dl{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;margin:0 0 8px}
+.det dt{color:var(--ink-2)}.det dd{margin:0;word-break:break-word}
+.det ul{margin:4px 0 0;padding-left:18px;columns:2;column-gap:24px}@media (max-width:700px){.det ul{columns:1}}
+.det li{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;line-height:1.6}
+.det .add{color:#1e7d32}.det .del{color:#b3261e}
+.det .acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;white-space:nowrap;margin-left:6px;vertical-align:1px}
+.pill.k-add{background:#e3f4e6;color:#1e6b2c}.pill.k-fix{background:#fde8e6;color:#9b2a20}.pill.k-imp{background:#e8eef6;color:#1b4560}
+.note{font-size:12.5px;color:var(--ink-2);background:#f6f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.55}
+.more{display:flex;justify-content:center;margin-top:8px}
+.muted{color:var(--ink-2);font-size:13px}
+.assign{display:inline-flex;gap:4px;margin-left:6px}
+.assign button{font-size:11px;padding:1px 7px;border-radius:6px;border:1px solid #cfd8e0;background:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand gx" href="../" aria-label="GeoXplore"><span class="gx-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span class="gx-name">Geo<b>Xplore</b></span></a>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="ttl">
+    <h1><a class="ett-crumb" href="../">ЭТТ Далд Уурхайн Геотехникийн Судалгаа</a><span class="ett-crumb-sep" aria-hidden="true">›</span><span>Шинэчлэлтийн мэдээлэл</span></h1>
+    <div class="sub">Сайтад хэн, хэзээ, юу өөрчилсөн — бүх өөрчлөлтийн жагсаалт</div>
+  </div>
+  <div class="acts">
+    <button class="tbtn" id="userBtn" type="button" hidden></button>
+  </div>
+</header>
+<div id="errbox" role="alert"></div>
+<div id="loading"><span class="spin" aria-hidden="true"></span> <span>Ачаалж байна…</span></div>
+
+<main class="cl" id="cl" hidden>
+  <div class="kp" id="kp"></div>
+  <section class="card">
+    <div class="fl" id="fl">
+      <span id="pChips"></span>
+      <select id="fTool" aria-label="Хэрэгсэл"><option value="">Хэрэгсэл: бүгд</option></select>
+      <select id="fKind" aria-label="Төрөл"><option value="">Төрөл: бүгд</option><option value="add">Шинэ боломж</option><option value="fix">Алдааны засвар</option><option value="imp">Сайжруулалт</option></select>
+      <input type="search" id="fQ" placeholder="Хайх (хэрэгсэл, тайлбар, файл)…" aria-label="Хайх">
+      <span class="fill"></span>
+      <button class="btn" id="reload" type="button">↻ Шинэчлэх</button>
+    </div>
+    <div id="list" aria-live="polite"><p class="muted">Өөрчлөлтүүдийг уншиж байна…</p></div>
+    <div class="more"><button class="btn" id="moreBtn" type="button" hidden>Өмнөх өөрчлөлтүүдийг ачаалах</button></div>
+  </section>
+  <p class="note" id="note"></p>
+</main>
+
+<div id="signin" role="dialog" aria-modal="true" aria-labelledby="signinH">
+  <div class="box">
+    <img src="../../images/logo-horizontal.png" alt="RegaPro">
+    <h2 id="signinH">Нэвтрэх шаардлагатай</h2>
+    <button class="btn primary" id="signinBtn" type="button">Нэвтрэх</button>
+  </div>
+</div>
+
+<script src="../shared/tools.js?v=20261219b"></script>
+<script src="../shared/ett.js?v=20261219b"></script>
+<script src="app.js?v=20261219a"></script>
+<script src="https://js.arcgis.com/4.32/"></script>
+<script>if (window.ETT) ETT.mountNav({ active: 'changelog', base: '../' }); CHANGELOG.boot();</script>
+</body>
+</html>
