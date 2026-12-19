@@ -61,6 +61,8 @@
     if (by) { const v = by.replace(/^[^:]+:\s*/, '').toLowerCase(); who = /egg|эгги|эрхэм/.test(v) ? 'eg' : /эрдэн|erden/.test(v) ? 'er' : 'un'; whoSrc = 'commit-ын «Хийсэн» мөр'; }
     if (who === 'un' && sess && AUTHORS[sess]) { who = AUTHORS[sess]; whoSrc = 'Claude-ын ажлын дугаар'; }
     if (who === 'un' && sess && LOCAL_AUTH[sess]) { who = LOCAL_AUTH[sess]; whoSrc = 'админ оноосон (энэ хөтөч)'; }
+    // 2026-12-19: тодорхойгүй өөрчлөлтийг Eggy гэж үзнэ (хэрэглэгчийн шийдвэр). «Хийсэн:» мөр, AUTHORS давуу.
+    if (who === 'un') { who = 'eg'; whoSrc = 'тодорхойгүй — Eggy гэж үзсэн'; }
     const via = sess ? 'Claude (ажлын дугаар …' + sess.slice(-6) + ')' : c.cn === 'GitHub' ? 'GitHub вэб хуудсаар гараар' : 'Git (компьютероос)';
     const N = window.ETT && ETT.news;
     const byId = new Map((window.ETT_TOOLS || []).map((x) => [x.id, x]));
@@ -104,12 +106,12 @@
     const oldest = COMMITS.length ? COMMITS[COMMITS.length - 1].day : '';
     $('kp').innerHTML =
       '<div class="k"><p>Ачаалсан өөрчлөлт</p><b>' + COMMITS.length + '</b><small>' + (oldest ? oldest.slice(5).replace('-', '.') + '-аас хойш' : '') + '</small></div>' +
-      ['eg', 'er', 'un'].map((w) => '<div class="k"><p>' + av(w, true) + ' ' + esc(PEOPLE[w].name) + '</p><b>' + n(w) + '</b><small>сүүлийн 30 хоногт</small></div>').join('') +
+      ['eg', 'er', 'un'].filter((w) => w !== 'un' || n('un')).map((w) => '<div class="k"><p>' + av(w, true) + ' ' + esc(PEOPLE[w].name) + '</p><b>' + n(w) + '</b><small>сүүлийн 30 хоногт</small></div>').join('') +
       '<div class="k"><p>Сүүлд шинэчилсэн</p><b style="font-size:17px">' + (last ? esc(last.day.slice(5).replace('-', '.') + ' ' + last.time) : '–') + '</b><small>' + (last ? esc(PEOPLE[last.who].name) : '') + '</small></div>';
   }
   function renderFilters() {
     const cnt = (w) => COMMITS.filter((c) => !w || c.who === w).length;
-    $('pChips').innerHTML = [['', 'Бүгд'], ['eg', 'Eggy'], ['er', 'Эрдэнэ'], ['un', 'Тодорхойгүй']].map(([w, l]) =>
+    $('pChips').innerHTML = [['', 'Бүгд'], ['eg', 'Eggy'], ['er', 'Эрдэнэ'], ['un', 'Тодорхойгүй']].filter(([w]) => w !== 'un' || cnt('un')).map(([w, l]) =>
       '<button type="button" class="chip" data-who="' + w + '" aria-pressed="' + (F.who === w) + '">' + (w ? av(w, true) : '') + esc(l) + ' <span style="opacity:.7">' + cnt(w) + '</span></button>').join(' ');
     $('pChips').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { F.who = b.dataset.who; render(); }));
     const tools = new Map(); COMMITS.forEach((c) => tools.set(c.toolId, c.tname));
@@ -142,7 +144,7 @@
     const c = COMMITS.find((x) => x.sha === r.dataset.sha), box = r.querySelector('.det');
     const base = '<dl>' +
       '<dt>Хэн</dt><dd>' + esc(PEOPLE[c.who].name) + (c.whoSrc ? ' <span class="muted">(' + esc(c.whoSrc) + ')</span>' : '') +
-        (c.who === 'un' && c.sess ? ' <span class="assign">Оноох: <button type="button" data-w="eg">Eggy</button><button type="button" data-w="er">Эрдэнэ</button></span>' : '') + '</dd>' +
+        ((c.who === 'un' || /^тодорхойгүй/.test(c.whoSrc)) && c.sess ? ' <span class="assign">Оноох: <button type="button" data-w="eg">Eggy</button><button type="button" data-w="er">Эрдэнэ</button></span>' : '') + '</dd>' +
       '<dt>Хэзээ</dt><dd>' + esc(c.day + ' ' + c.time) + ' (Улаанбаатарын цаг)</dd>' +
       '<dt>Ямар аргаар</dt><dd>' + esc(c.via) + '</dd>' +
       '<dt>Хуудас</dt><dd>' + (c.href ? '<a href="' + esc(c.href) + '">' + esc(c.tname) + '</a>' : esc(c.tname)) + '</dd>' +
