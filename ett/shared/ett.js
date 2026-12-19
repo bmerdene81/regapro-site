@@ -660,6 +660,7 @@ html[data-theme="dark"] .card,html[data-theme="dark"] .filters{box-shadow:none}
     renderNav();
     guideInit();
     adminInit();
+    usageInit(o.active);
     /* ?tab=түлхүүр — самбарын табтай хэрэгсэлд (бусад хэрэгсэл #түлхүүр-ээ өөрөө уншдаг) */
     const qt = (() => { try { return new URLSearchParams(location.search).get('tab'); } catch (e) { return null; } })();
     if (qt) window.addEventListener('load', () => setTimeout(() => {
@@ -674,6 +675,79 @@ html[data-theme="dark"] .card,html[data-theme="dark"] .filters{box-shadow:none}
      заавар байвал толгойд «Ашиглах заавар» товч гарна; дарахад видео + зураган заавар цонхонд нээгдэнэ. */
   const GUIDE_TBL = 'https://services6.arcgis.com/kXYSrbCkSfymtsXt/arcgis/rest/services/ETT_guides/FeatureServer/0';
   let ADM_DONE = false;
+  /* ---------- Хэрэглээний бүртгэл (ETT_usage, зөвхөн админ уншина) ----------
+     Хэн (ArcGIS нэр — editor tracking), аль төхөөрөмж (хөтөч бүрт санамсаргүй ID), хэзээ, аль хэсэг/таб,
+     хэр удаан, тайлан татсан эсэх. IP, хөтөч, үйлдлийн системийн мэдээлэл цуглуулахгүй. */
+  const USAGE_URL = 'https://services6.arcgis.com/kXYSrbCkSfymtsXt/arcgis/rest/services/ETT_usage/FeatureServer/0';
+  const USE = { on: false, tool: '', q: [], tok: '', name: '', view: null, t0: 0, tab: '', busy: false };
+  const rid = (n) => { const a = new Uint8Array(n); (window.crypto || window.msCrypto).getRandomValues(a); return [...a].map((b) => b.toString(16).padStart(2, '0')).join('').toUpperCase(); };
+  function devId() {
+    try { let d = localStorage.getItem('ett_dev'); if (!d) { d = rid(4); localStorage.setItem('ett_dev', d); } return d; } catch (e) { return 'NOSTORE'; }
+  }
+  const USE_SESS = (() => { try { let s = sessionStorage.getItem('ett_sess'); if (!s) { s = rid(4); sessionStorage.setItem('ett_sess', s); } return s; } catch (e) { return rid(4); } })();
+  function useRow(kind, extra) {
+    return Object.assign({ kind, tool: USE.tool, tab: USE.tab || '', path: (location.pathname + location.hash).slice(0, 200), dev_id: devId(), sess: USE_SESS, full_name: USE.name, ts: Date.now() }, extra || {});
+  }
+  function usePush(kind, extra) {
+    if (window.DR_FIXTURE || window.CHANGELOG_FIXTURE || window.USAGE_FIXTURE || /^(localhost|127\.)/.test(location.hostname)) return;
+    USE.q.push(useRow(kind, extra)); useFlush();
+  }
+  function useFlush() {
+    if (!USE.tok || USE.busy || !USE.q.length) return;
+    USE.busy = true;
+    const rows = USE.q.splice(0, 20), adds = rows.map((a) => ({ attributes: a }));
+    const body = new URLSearchParams({ f: 'json', token: USE.tok, adds: JSON.stringify(adds), rollbackOnFailure: 'false' });
+    fetch(USAGE_URL + '/applyEdits', { method: 'POST', body, credentials: 'omit' }).then((r) => r.json()).then((d) => {
+      const res = (d && d.addResults) || [];
+      rows.forEach((row, i) => { if (row.kind === 'view' && res[i] && res[i].success && USE.view === row) USE.view.oid = res[i].objectId; });
+    }).catch(() => {}).finally(() => { USE.busy = false; if (USE.q.length) setTimeout(useFlush, 500); });
+  }
+  function useLeave() {   // хуудас/таб хаагдахад үзсэн хугацааг шинэчилнэ
+    const v = USE.view; if (!v || !v.oid || !USE.tok || v.sent) return;
+    const dur = Math.round((Date.now() - USE.t0) / 1000); if (dur < 2) return;
+    v.sent = true;
+    const body = new URLSearchParams({ f: 'json', token: USE.tok, updates: JSON.stringify([{ attributes: { OBJECTID: v.oid, dur_s: dur } }]) });
+    try { fetch(USAGE_URL + '/applyEdits', { method: 'POST', body, keepalive: true, credentials: 'omit' }); } catch (e) { /* ignore */ }
+  }
+  function useView() {
+    useLeave();
+    USE.t0 = Date.now(); const row = useRow('view'); USE.view = row; USE.q.push(row); useFlush();
+  }
+  function useTabName() {
+    const sel = document.querySelector('[role="tab"][aria-selected="true"], .tabs button[aria-selected="true"], .tabs [aria-pressed="true"]');
+    return sel ? sel.textContent.replace(/\s+/g, ' ').trim().slice(0, 120) : '';
+  }
+  function usageInit(tool) {
+    if (USE.on) return; USE.on = true; USE.tool = tool || 'hub';
+    if (window.DR_FIXTURE || window.CHANGELOG_FIXTURE || window.USAGE_FIXTURE || /^(localhost|127\.)/.test(location.hostname)) return;
+    let n = 0;
+    const tick = () => {
+      if (++n > 120) return;
+      if (typeof window.require !== 'function') { setTimeout(tick, 2000); return; }
+      window.require(['esri/identity/IdentityManager', 'esri/request'], (idm, rq) => {
+        const c = idm.findCredential && idm.findCredential('https://services6.arcgis.com') || (idm.credentials || [])[0];
+        if (!c || !c.token) { setTimeout(tick, 2000); return; }
+        USE.tok = c.token;
+        rq('https://indi2435f4406830.maps.arcgis.com/sharing/rest/community/self', { query: { f: 'json' } }).then((r) => { USE.name = (r.data && (r.data.fullName || r.data.username)) || ''; }).catch(() => {}).finally(() => {
+          USE.tab = useTabName(); useView();
+          let lastTab = USE.tab;
+          const tabCheck = () => { const t = useTabName(); if (t && t !== lastTab) { lastTab = t; USE.tab = t; useView(); } };
+          document.addEventListener('click', (e) => {
+            setTimeout(tabCheck, 300);
+            const b = e.target.closest && e.target.closest('button, a');
+            if (!b) return;
+            const tx = (b.textContent || '').replace(/\s+/g, ' ').trim();
+            if (/татах|export|download|\bpdf\b|excel|xlsx|docx|тайлан гаргах/i.test(tx + ' ' + (b.getAttribute('download') != null ? 'download' : ''))) usePush('export', { label: tx.slice(0, 200) });
+          }, true);
+          window.addEventListener('hashchange', () => setTimeout(tabCheck, 300));
+          document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') useLeave(); else if (USE.view && USE.view.sent) useView(); });
+          window.addEventListener('pagehide', useLeave);
+          setInterval(() => { const c2 = (idm.credentials || [])[0]; if (c2 && c2.token) USE.tok = c2.token; }, 60000);
+        });
+      }, () => {});
+    };
+    setTimeout(tick, 1500);
+  }
   function adminInit() {   // нэвтэрсний дараа эрхийг шалгаж, adminOnly хэрэгслийг цэсэнд нэмнэ/хасна
     if (ADM_DONE || !(window.ETT_TOOLS || []).some((x) => x.adminOnly)) return;
     let n = 0;
@@ -1069,6 +1143,7 @@ html[data-theme="dark"] .card,html[data-theme="dark"] .filters{box-shadow:none}
     authHook();
     themeMount();
     wireHub(); applyHub(); show('checking');
+    usageInit('hub');
     if (window.DR_FIXTURE) { // зөвхөн локал туршилтад
       USER = window.DR_FIXTURE.user || ''; show('hub'); applyHub();
       loadSummary(null, window.DR_FIXTURE.daily);
@@ -1359,5 +1434,5 @@ html[data-theme="dark"] .card,html[data-theme="dark"] .filters{box-shadow:none}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sxInit); else sxInit();
 
   window.ETT = { authHook, CFG, icon, mountNav, setLang, hub, t, lang: () => LANG, toolHref, sampleHref, holeLinks, holeMenu, holeButton, sampleLink, deepLink, takeDeepLink, flashRow, normHoleId,
-    news: { tool: newsTool, kind: newsKind, topics: newsTopics, hub: NEWS_HUB, ubDate } };
+    news: { tool: newsTool, kind: newsKind, topics: newsTopics, hub: NEWS_HUB, ubDate }, usage: { url: USAGE_URL, devId } };
 })();

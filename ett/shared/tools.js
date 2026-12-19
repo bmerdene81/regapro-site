@@ -20,6 +20,9 @@ window.ETT_TOOLS = [
   { id: 'changelog', section: 'pulse', path: 'changelog/', status: 'ready', icon: 'sched', adminOnly: true, legacy: 'Changelog',
     mn: { name: 'Шинэчлэлтийн мэдээлэл', short: 'Шинэчлэлт', desc: 'Сайтад хэн, хэзээ, юу өөрчилсөн: бүх өөрчлөлтийн жагсаалт, хүн ба хэрэгслээр шүүх, өөрчлөгдсөн хуудас руу шилжих.', tabs: ['Өөрчлөлтүүд'] },
     en: { name: 'Change log', short: 'Changes', desc: 'Who changed what on the site and when: every change, filter by person and tool, jump to the changed page.', tabs: ['Changes'] } },
+  { id: 'usage', section: 'pulse', path: 'usage/', status: 'ready', icon: 'chart', adminOnly: true, legacy: 'Usage',
+    mn: { name: 'Хэрэглээний мэдээлэл', short: 'Хэрэглээ', desc: 'Хэн, хэзээ, аль төхөөрөмжөөс сайтын аль хэсгийг ашигласан: хэрэглэгч, төхөөрөмж, үйлдлийн бүртгэл.', tabs: ['Хэрэглээ'] },
+    en: { name: 'Usage', short: 'Usage', desc: 'Who used which part of the site, when and from which device.', tabs: ['Usage'] } },
   { id: 'project', section: 'pulse', path: 'project/', status: 'ready', icon: 'proj', legacy: 'Project overview',
     mn: { name: 'Төслийн тойм', short: 'Төсөл', desc: 'Ажлын цар хүрээний товч, төлөвлөгөө ба гүйцэтгэл, төслийн хуваарь (Гант), гол үе шат, баг, баримт бичиг.', tabs: ['Ажлын цар хүрээ', 'Хуваарь', 'Баг, холбоо барих', 'Баримт бичиг'] },
     en: { name: 'Project overview', short: 'Project', desc: 'Scope of work summary, planned vs actual, project schedule (Gantt), milestones, team and documents.', tabs: ['Scope of work', 'Schedule', 'Team & contacts', 'Documents'] } },
@@ -74,7 +77,7 @@ window.ETT_TOOLS = [
    { tool, mn, en, q } — нэрийг өөрчлөх / хаягт ?q нэмэх, { soon: true, mn, en } — удахгүй (идэвхгүй).
    Нэг л идэвхтэй хэрэгсэлтэй бүлэг шууд холбоос болно. */
 window.ETT_NAV = [
-  { id: 'guides', color: '#9ad0ff', icon: 'guide', mn: { name: 'Ашиглах заавар', short: 'Ашиглах заавар' }, en: { name: 'User guides', short: 'User guides' }, items: ['guides', 'data-flow', 'changelog'] },
+  { id: 'guides', color: '#9ad0ff', icon: 'guide', mn: { name: 'Ашиглах заавар', short: 'Ашиглах заавар' }, en: { name: 'User guides', short: 'User guides' }, items: ['guides', 'data-flow', 'changelog', 'usage'] },
   { id: 'project', color: '#8fd16a', icon: 'sched', mn: { name: 'Төслийн тойм', short: 'Төсөл' }, en: { name: 'Project overview', short: 'Project' }, items: ['project'] },
   /* Дээжлэлтийн төлөвлөгөө — тусдаа хэрэгсэл (ett/sampling-plan/) */
   { id: 'plan', band: 'log', color: '#f2c230', icon: 'corecol', mn: { name: 'Дээжлэлтийн төлөвлөгөө', short: 'Дээжийн төлөвлөгөө' }, en: { name: 'Sampling plan', short: 'Sampling plan' },
