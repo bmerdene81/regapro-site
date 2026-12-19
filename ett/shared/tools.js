@@ -17,6 +17,9 @@ window.ETT_TOOLS = [
   { id: 'data-flow', section: 'pulse', path: 'data-flow/', status: 'ready', icon: 'flow', adminOnly: true, legacy: 'Data flow',
     mn: { name: 'Мэдээллийн урсгал', short: 'Урсгал', desc: 'Өгөгдөл хаанаас ирж, хаана хадгалагдаж, хэрэгсэл бүрт хэрхэн харагддаг вэ: урсгалын зураг, notebook-ууд, шинэлэг байдал.', tabs: ['Урсгалын зураг', 'Notebook', 'Шинэлэг байдал'] },
     en: { name: 'Data flow', short: 'Data flow', desc: 'Where the data comes from, where it is stored and how each tool shows it.', tabs: ['Flow map', 'Notebooks', 'Freshness'] } },
+  { id: 'changelog', section: 'pulse', path: 'changelog/', status: 'ready', icon: 'sched', adminOnly: true, legacy: 'Changelog',
+    mn: { name: 'Шинэчлэлтийн мэдээлэл', short: 'Шинэчлэлт', desc: 'Сайтад хэн, хэзээ, юу өөрчилсөн: бүх өөрчлөлтийн жагсаалт, хүн ба хэрэгслээр шүүх, өөрчлөгдсөн хуудас руу шилжих.', tabs: ['Өөрчлөлтүүд'] },
+    en: { name: 'Change log', short: 'Changes', desc: 'Who changed what on the site and when: every change, filter by person and tool, jump to the changed page.', tabs: ['Changes'] } },
   { id: 'project', section: 'pulse', path: 'project/', status: 'ready', icon: 'proj', legacy: 'Project overview',
     mn: { name: 'Төслийн тойм', short: 'Төсөл', desc: 'Ажлын цар хүрээний товч, төлөвлөгөө ба гүйцэтгэл, төслийн хуваарь (Гант), гол үе шат, баг, баримт бичиг.', tabs: ['Ажлын цар хүрээ', 'Хуваарь', 'Баг, холбоо барих', 'Баримт бичиг'] },
     en: { name: 'Project overview', short: 'Project', desc: 'Scope of work summary, planned vs actual, project schedule (Gantt), milestones, team and documents.', tabs: ['Scope of work', 'Schedule', 'Team & contacts', 'Documents'] } },
@@ -71,7 +74,7 @@ window.ETT_TOOLS = [
    { tool, mn, en, q } — нэрийг өөрчлөх / хаягт ?q нэмэх, { soon: true, mn, en } — удахгүй (идэвхгүй).
    Нэг л идэвхтэй хэрэгсэлтэй бүлэг шууд холбоос болно. */
 window.ETT_NAV = [
-  { id: 'guides', color: '#9ad0ff', icon: 'guide', mn: { name: 'Ашиглах заавар', short: 'Ашиглах заавар' }, en: { name: 'User guides', short: 'User guides' }, items: ['guides', 'data-flow'] },
+  { id: 'guides', color: '#9ad0ff', icon: 'guide', mn: { name: 'Ашиглах заавар', short: 'Ашиглах заавар' }, en: { name: 'User guides', short: 'User guides' }, items: ['guides', 'data-flow', 'changelog'] },
   { id: 'project', color: '#8fd16a', icon: 'sched', mn: { name: 'Төслийн тойм', short: 'Төсөл' }, en: { name: 'Project overview', short: 'Project' }, items: ['project'] },
   /* Дээжлэлтийн төлөвлөгөө — тусдаа хэрэгсэл (ett/sampling-plan/) */
   { id: 'plan', band: 'log', color: '#f2c230', icon: 'corecol', mn: { name: 'Дээжлэлтийн төлөвлөгөө', short: 'Дээжийн төлөвлөгөө' }, en: { name: 'Sampling plan', short: 'Sampling plan' },

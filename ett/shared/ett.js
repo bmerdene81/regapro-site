@@ -1358,5 +1358,6 @@ html[data-theme="dark"] .card,html[data-theme="dark"] .filters{box-shadow:none}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sxInit); else sxInit();
 
-  window.ETT = { authHook, CFG, icon, mountNav, setLang, hub, t, lang: () => LANG, toolHref, sampleHref, holeLinks, holeMenu, holeButton, sampleLink, deepLink, takeDeepLink, flashRow, normHoleId };
+  window.ETT = { authHook, CFG, icon, mountNav, setLang, hub, t, lang: () => LANG, toolHref, sampleHref, holeLinks, holeMenu, holeButton, sampleLink, deepLink, takeDeepLink, flashRow, normHoleId,
+    news: { tool: newsTool, kind: newsKind, topics: newsTopics, hub: NEWS_HUB, ubDate } };
 })();
