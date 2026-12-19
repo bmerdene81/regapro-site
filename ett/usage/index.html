@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Хэрэглээний мэдээлэл · RegaPro</title>
+<link rel="icon" href="../../images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../images/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/ett.css?v=20261215e">
+<link rel="stylesheet" href="../shared/tool.css?v=20261128b">
+<style>
+.us{max-width:1280px;margin:0 auto;padding:16px 20px 40px;display:flex;flex-direction:column;gap:14px}
+.us[hidden]{display:none!important}
+.fl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fl .chip{border:1px solid #cfd8e0;background:#fff;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600;color:#33414c;cursor:pointer}
+.fl .chip[aria-pressed="true"]{background:var(--navy-800);border-color:var(--navy-800);color:#fff}
+.fl select{min-height:32px;border:1px solid #cfd8e0;border-radius:8px;padding:4px 8px;font-size:12.5px;background:#fff;max-width:220px}
+.fl .fill{flex:1}
+.kp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.k{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.k p{margin:0;font-size:12px;color:var(--ink-2)}.k b{display:block;font:700 22px/1.2 var(--font-head);color:var(--navy-800);margin-top:4px}.k small{font-size:11.5px;color:var(--ink-3)}
+.g2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
+@media (max-width:900px){.g2{grid-template-columns:1fr}}
+.card h2{font:700 15px/1.3 var(--font-head);color:var(--navy-800);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.card h2 small{font:500 12px var(--font);color:var(--ink-3)}
+.chart svg{width:100%;height:auto;display:block}
+.hb{display:grid;grid-template-columns:150px 1fr 48px;gap:8px;align-items:center;font-size:12.5px;margin:5px 0}
+.hb .nm{color:#2c3a45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb .tr{background:#eef1f4;border-radius:5px;height:10px;overflow:hidden}.hb .tr i{display:block;height:100%;background:#1D9E75;border-radius:5px}
+.hb .n{text-align:right;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.dt{width:100%;border-collapse:collapse;font-size:12.5px}
+.dt th{background:#f3f6f8;text-align:left;font-weight:600;color:#33414c;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0}
+.dt td{padding:7px 10px;border-bottom:1px solid #eef1f4;white-space:nowrap}
+.dt tr.click{cursor:pointer}.dt tr.click:hover td{background:#f6f9fb}.dt tr.sel td{background:#e6eff8}
+.dt .num{text-align:right;font-variant-numeric:tabular-nums}
+.dt a{color:#1b4f8a;font-weight:600;text-decoration:none}.dt a:hover{text-decoration:underline}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.dv{display:inline-block;padding:1px 7px;border-radius:6px;background:#EEEDFE;color:#3C3489;font-weight:700}
+.kd{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700}.kd.export{background:#FAEEDA;color:#633806}.kd.view{background:#e8eef6;color:#1b4560}
+.nmbtn{border:1px solid #cfd8e0;background:#fff;border-radius:6px;font-size:11px;padding:1px 7px;cursor:pointer;margin-left:6px}
+.scroll{max-height:460px;overflow:auto}
+.muted{color:var(--ink-2);font-size:13px}
+.note{font-size:12.5px;color:var(--ink-2);background:#f6f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.55}
+.pill{display:inline-block;border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:700;background:#e3f4e6;color:#1e6b2c}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand gx" href="../" aria-label="GeoXplore"><span class="gx-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span class="gx-name">Geo<b>Xplore</b></span></a>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="ttl">
+    <h1><a class="ett-crumb" href="../">ЭТТ Далд Уурхайн Геотехникийн Судалгаа</a><span class="ett-crumb-sep" aria-hidden="true">›</span><span>Хэрэглээний мэдээлэл</span></h1>
+    <div class="sub">Хэн, хэзээ, ямар төхөөрөмжөөс сайтын аль хэсгийг ашигласан</div>
+  </div>
+  <div class="acts">
+    <button class="tbtn" id="userBtn" type="button" hidden></button>
+  </div>
+</header>
+<div id="errbox" role="alert"></div>
+<div id="loading"><span class="spin" aria-hidden="true"></span> <span>Ачаалж байна…</span></div>
+
+<main class="us" id="us" hidden>
+  <section class="card"><div class="fl">
+    <span id="pChips"></span>
+    <select id="fUser" aria-label="Хэрэглэгч"></select>
+    <select id="fDev" aria-label="Төхөөрөмж"></select>
+    <select id="fTool" aria-label="Хэрэгсэл"></select>
+    <span class="fill"></span>
+    <button class="btn" id="clr" type="button">Цэвэрлэх</button>
+    <button class="btn" id="reload" type="button">↻ Шинэчлэх</button>
+  </div></section>
+  <div class="kp" id="kp"></div>
+  <div class="g2">
+    <section class="card"><h2>Өдөр бүрийн хэрэглээ <small>хуудас үзсэн тоо</small></h2><div class="chart" id="daily"></div></section>
+    <section class="card"><h2>Хамгийн их ашигласан хэсэг</h2><div id="topTools"></div></section>
+  </div>
+  <section class="card"><h2>Хэрэглэгчид <small>мөр дээр дарвал тухайн хүнээр шүүнэ</small></h2><div class="tblwrap"><table class="dt" id="tUsers"></table></div></section>
+  <section class="card"><h2>Төхөөрөмжүүд <small>хөтөч бүр өөрийн ID-тэй · «Нэр өгөх»-өөр таних нэр өгнө</small></h2><div class="tblwrap"><table class="dt" id="tDevs"></table></div></section>
+  <section class="card"><h2>Үйлдлийн бүртгэл <small id="logSub"></small></h2><div class="tblwrap scroll"><table class="dt" id="tLog"></table></div></section>
+  <p class="note" id="note"></p>
+</main>
+
+<div id="signin" role="dialog" aria-modal="true" aria-labelledby="signinH">
+  <div class="box">
+    <img src="../../images/logo-horizontal.png" alt="RegaPro">
+    <h2 id="signinH">Нэвтрэх шаардлагатай</h2>
+    <button class="btn primary" id="signinBtn" type="button">Нэвтрэх</button>
+  </div>
+</div>
+
+<script src="../shared/tools.js?v=20261219c"></script>
+<script src="../shared/ett.js?v=20261219c"></script>
+<script src="app.js?v=20261219a"></script>
+<script src="https://js.arcgis.com/4.32/"></script>
+<script>if (window.ETT) ETT.mountNav({ active: 'usage', base: '../' }); USAGE.boot();</script>
+</body>
+</html>
