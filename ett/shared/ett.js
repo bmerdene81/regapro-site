@@ -945,12 +945,95 @@ html[data-theme="dark"] .card,html[data-theme="dark"] .filters{box-shadow:none}
     host.hidden = false;
     host.innerHTML = parts.join('') || '<div class="empty">' + esc(t('noTools')) + '</div>';
   }
+  // «Сүүлийн шинэчлэлт» — гараар бичсэн мэдээ (ETT_NEWS) + GitHub-ын commit-оос автоматаар.
+  // Commit-ын тайлбарт «Мэдээ: …» (эсвэл «News: …») мөр байвал тэр текстийг шууд харуулна,
+  // үгүй бол хэрэгсэл, өдрөөр нэгтгээд «шинэ боломж нэмэгдсэн / алдаа засагдсан / сайжруулсан» гэж энгийнээр бичнэ.
+  const NEWS_REPO = 'bmerdene81/regapro-site';
+  const NEWS_HUB = { id: '_hub', mn: { name: 'Ерөнхий цэс' }, en: { name: 'Main menu' } };
+  const NEWS_TX = {
+    mn: { add: 'шинэ боломж нэмэгдсэн', fix: 'алдаа засагдсан', imp: 'сайжруулсан', n: ' ({0} өөрчлөлт)' },
+    en: { add: 'new features', fix: 'fixes', imp: 'improvements', n: ' ({0} changes)' }
+  };
+  const nnorm = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9а-яөүё]/g, '');
+  function newsTool(subject, byId) {
+    const pre = nnorm(subject.split(':')[0].replace(/\(.*?\)/g, ''));
+    if (!pre || /^(tools\.js|ett\.js|delete |add files|merge |revert |main site)/i.test(subject)) return null;
+    let best = null, bl = 0;
+    byId.forEach((tl) => {
+      [tl.id, tl.path, tl.legacy, tl.en && tl.en.name, tl.mn && tl.mn.name].forEach((k) => {
+        const n = nnorm(k); if (n.length >= 2 && pre.startsWith(n) && n.length > bl) { best = tl; bl = n.length; }
+      });
+    });
+    if (best) return best;
+    if (/^(lab|qcchecker|labtool|labreport)/.test(pre)) return byId.get('lab-progress') || null;
+    if (/^(geoxplore|ett|hub)/.test(pre)) return NEWS_HUB;
+    return null;
+  }
+  // Commit-ын англи үгнээс энгийн сэдэв (хэрэглэгчид ойлгомжтой)
+  const NEWS_TOPICS = [
+    [/\bslice|cross.?section|section zoom|section settings/i, 'зүсэлт', 'cross-section'], [/zoom|\bpan\b/i, 'томруулах ба чирэх', 'zoom and pan'],
+    [/hole (list|picker)|hole list/i, 'цооногийн жагсаалт', 'hole list'], [/filter/i, 'шүүлтүүр', 'filters'],
+    [/chart|graph|plot/i, 'график', 'charts'], [/table|column|\brow/i, 'хүснэгт', 'tables'],
+    [/export|excel|xlsx|pdf|docx|report/i, 'тайлан татах', 'report export'], [/search|find/i, 'хайлт', 'search'],
+    [/\bmap\b|basemap|layer/i, 'газрын зураг', 'map'], [/photo|image|picture|gallery/i, 'зураг', 'photos'],
+    [/dark|light mode|day mode|theme/i, 'өдөр/шөнийн горим', 'day and night mode'], [/sign.?in|login|auth/i, 'нэвтрэлт', 'sign-in'],
+    [/mobile|phone|small screen/i, 'гар утас', 'mobile'], [/guide|tutorial|video/i, 'заавар', 'guides'],
+    [/tooltip|hover|info icon/i, 'тайлбар', 'tooltips'], [/colou?r/i, 'өнгө', 'colours'], [/measure/i, 'хэмжилт', 'measuring'],
+    [/card|tile/i, 'карт', 'cards'], [/menu|\bnav|rail|sidebar|panel/i, 'цэс ба самбар', 'menu and panels'],
+    [/schedule|sync|notebook/i, 'автомат шинэчлэлт', 'automatic sync'], [/qc|check/i, 'шалгалт', 'checks'],
+    [/summary|total|kpi|stat/i, 'нэгдсэн дүн', 'summary'], [/sample/i, 'дээж', 'samples'], [/speed|load|fast|slow|cache/i, 'хурд', 'speed'],
+    [/text|label|wording|translation|\ben\b|i18n/i, 'текст', 'text']
+  ];
+  const newsTopics = (m) => NEWS_TOPICS.filter(([re]) => re.test(m)).map(([, mn, en]) => (LANG === 'en' ? en : mn));
+  const newsKind = (m) => /\b(fix|fixes|fixed|bug|broken|clash|repair)\b/i.test(m) ? 'fix' : /\b(add|adds|added|new|introduce|show|open)\b/i.test(m) ? 'add' : 'imp';
+  const ubDate = (iso) => { const d = new Date(new Date(iso).getTime() + 8 * 3600e3); return d.toISOString().slice(0, 10); };
+  async function newsCommits() {
+    const KEY = 'ett_news_auto_v1';
+    try { const c = JSON.parse(localStorage.getItem(KEY) || 'null'); if (c && Date.now() - c.t < 20 * 60e3) return c.d; } catch (e) {}
+    const r = await fetch('https://api.github.com/repos/' + NEWS_REPO + '/commits?per_page=100&path=ett', { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' });
+    if (!r.ok) throw new Error('gh ' + r.status);
+    const d = (await r.json()).map((c) => ({ m: (c.commit && c.commit.message) || '', d: (c.commit && (c.commit.committer || c.commit.author) || {}).date }));
+    try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), d })); } catch (e) {}
+    return d;
+  }
+  function newsAuto(commits, byId) {
+    const L = NEWS_TX[LANG] || NEWS_TX.mn, groups = new Map(), out = [];
+    commits.forEach((c) => {
+      if (!c.d || !c.m) return;
+      const lines = c.m.split('\n'), subj = lines[0];
+      const tool = newsTool(subj, byId); if (!tool) return;
+      const date = ubDate(c.d);
+      const note = lines.map((x) => x.trim()).find((x) => LANG === 'en' ? /^news\s*:/i.test(x) : /^мэдээ\s*:/i.test(x));
+      if (note) { out.push({ date, tool: tool.id, _tool: tool, text: note.replace(/^[^:]+:\s*/, '') }); return; }
+      const k = date + '|' + tool.id;
+      if (!groups.has(k)) groups.set(k, { date, tool: tool.id, _tool: tool, kinds: new Set(), topics: new Map(), n: 0 });
+      const g = groups.get(k); g.kinds.add(newsKind(subj)); g.n++;
+      newsTopics(subj.replace(/^[^:]*:/, '')).forEach((tp) => g.topics.set(tp, (g.topics.get(tp) || 0) + 1));
+    });
+    groups.forEach((g) => {
+      if (out.some((o) => o.date === g.date && o.tool === g.tool)) return;   // «Мэдээ:» бичсэн бол түүнийг л харуулна
+      const ks = ['add', 'fix', 'imp'].filter((k) => g.kinds.has(k)).map((k) => L[k]);
+      const tps = [...g.topics].sort((a, b) => b[1] - a[1]).slice(0, 3).map((x) => x[0]);
+      const txt = ks.join(', ') + (tps.length ? ': ' + tps.join(', ') : '');
+      out.push({ date: g.date, tool: g.tool, _tool: g._tool, text: txt.charAt(0).toUpperCase() + txt.slice(1) + (g.n > 1 ? L.n.replace('{0}', g.n) : '') });
+    });
+    return out;
+  }
+  let NEWS_COMMITS = [];
   function renderNews() {
     const byId = new Map(tools().map((x) => [x.id, x]));
-    $('newsList').innerHTML = (window.ETT_NEWS || []).slice(0, 5).map((n) => {
-      const tool = byId.get(n.tool);
-      return '<li><time datetime="' + esc(n.date) + '">' + esc(fshort(n.date)) + '</time><span>' + (tool ? '<b>' + esc(tx(tool).name) + '</b> — ' : '') + esc(n[LANG] || n.mn) + '</span></li>';
+    const manual = (window.ETT_NEWS || []).map((n) => ({ date: n.date, tool: n.tool, _tool: byId.get(n.tool), text: n[LANG] || n.mn, man: true }))
+      .filter((n) => !n.tool || n._tool);
+    const auto = newsAuto(NEWS_COMMITS, new Map((window.ETT_TOOLS || []).map((x) => [x.id, x]))).filter((a) => a._tool === NEWS_HUB || byId.has(a.tool)).filter((a) => !manual.some((m) => m.date === a.date && m.tool === a.tool));
+    const all = manual.concat(auto).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.man ? 1 : 0) - (a.man ? 1 : 0));
+    $('newsList').innerHTML = all.slice(0, 6).map((n) => {
+      const tool = n._tool;
+      return '<li><time datetime="' + esc(n.date) + '">' + esc(fshort(n.date)) + '</time><span>' + (tool ? '<b>' + esc(tx(tool).name) + '</b> — ' : '') + esc(n.text) + '</span></li>';
     }).join('');
+    if (!renderNews.started) {
+      renderNews.started = true;
+      newsCommits().then((c) => { NEWS_COMMITS = c || []; renderNews(); }).catch(() => {});
+    }
   }
   let STATE = 'checking';
   function show(which) {
