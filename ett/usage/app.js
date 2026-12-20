@@ -56,8 +56,12 @@
     NAMES.forEach((v, k) => { if (!first.has(k)) first.set(k, Infinity); });
     DCOL = new Map([...first].sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0])).map(([d], i) => [d, i % 10]));
   }
+  // Төхөөрөмж бүрийн сүүлийн хөтөч / систем / төрөл
+  let DINFO = new Map();
+  function buildInfo() { DINFO = new Map(); ROWS.slice().sort((a, b) => a.ts - b.ts).forEach((r) => { if (r.dev_id && (r.browser || r.os || r.dev_type)) DINFO.set(r.dev_id, { b: r.browser || '', o: r.os || '', t: r.dev_type || '' }); }); }
+  const devInfo = (d) => { const i = DINFO.get(d); return i ? [i.t, i.o, i.b].filter(Boolean).join(' · ') : ''; };
   const dc = (d) => 'dc' + (DCOL.has(d) ? DCOL.get(d) : 0);
-  const devBadge = (d, full) => '<span class="dv mono ' + dc(d) + '" title="' + esc((NAMES.get(d) ? NAMES.get(d) + ' · ' : '') + d) + '">' + esc(full ? String(d || '?') : String(d || '?').slice(0, 4)) + '</span>';
+  const devBadge = (d, full) => '<span class="dv mono ' + dc(d) + '" title="' + esc((NAMES.get(d) ? NAMES.get(d) + ' · ' : '') + d + (devInfo(d) ? ' · ' + devInfo(d) : '')) + '">' + esc(full ? String(d || '?') : String(d || '?').slice(0, 4)) + '</span>';
   const devLbl = (d) => (NAMES.get(d) ? esc(NAMES.get(d)) + ' ' : '') + devBadge(d);
   const pname = (u) => { const r = ROWS.find((x) => x.who === u && x.full_name); return r ? r.full_name : u; };
   function filtered() {
@@ -74,14 +78,14 @@
     opt($('fUser'), 'Хэрэглэгч: бүгд', users, F.user); opt($('fDev'), 'Төхөөрөмж: бүгд', devs, F.dev); opt($('fTool'), 'Хэрэгсэл: бүгд', tools, F.tool);
   }
   function render() {
-    buildColors();
+    buildColors(); buildInfo();
     renderFilters();
     const R = filtered(), V = R.filter((r) => r.kind === 'view'), E = R.filter((r) => r.kind === 'export');
     const users = new Set(R.map((r) => r.who)), devs = new Set(R.map((r) => r.dev_id)), sess = new Set(R.map((r) => r.sess));
     const tot = V.reduce((s, r) => s + (r.dur_s || 0), 0);
     $('kp').innerHTML = [
       ['Идэвхтэй хэрэглэгч', fmtI(users.size), 'ArcGIS нэвтрэх нэр'],
-      ['Төхөөрөмж', fmtI(devs.size), 'өөр өөр хөтөч'],
+      ['Төхөөрөмж', fmtI(devs.size), (() => { const c = {}; [...devs].forEach((d) => { const t = (DINFO.get(d) || {}).t || 'Тодорхойгүй'; c[t] = (c[t] || 0) + 1; }); return Object.entries(c).map(([k, v]) => k + ' ' + v).join(' · ') || 'өөр өөр хөтөч'; })()],
       ['Нэвтрэлт (сесс)', fmtI(sess.size), fmtI(V.length) + ' хуудас үзсэн'],
       ['Нийт хугацаа', fdur(tot), V.length ? 'дунджаар ' + fdur(tot / Math.max(1, sess.size)) + ' / сесс' : ''],
       ['Тайлан татсан', fmtI(E.length), 'PDF, Excel, Word …']
@@ -123,10 +127,10 @@
     R.forEach((r) => { if (!r.dev_id) return; if (!g.has(r.dev_id)) g.set(r.dev_id, { d: r.dev_id, last: 0, first: Infinity, v: 0, users: new Set(), dur: 0 }); const x = g.get(r.dev_id);
       x.last = Math.max(x.last, r.ts); x.first = Math.min(x.first, r.ts); x.users.add(r.who); if (r.kind === 'view') { x.v++; x.dur += r.dur_s || 0; } });
     const rows = [...g.values()].sort((a, b) => b.last - a.last);
-    $('tDevs').innerHTML = '<thead><tr><th>Төхөөрөмж</th><th>ID</th><th>Хэрэглэгч</th><th>Анх</th><th>Сүүлд</th><th class="num">Хуудас</th><th class="num">Нийт хугацаа</th></tr></thead><tbody>' +
+    $('tDevs').innerHTML = '<thead><tr><th>Төхөөрөмж</th><th>ID</th><th>Төрөл</th><th>Систем</th><th>Хөтөч</th><th>Хэрэглэгч</th><th>Анх</th><th>Сүүлд</th><th class="num">Хуудас</th><th class="num">Нийт хугацаа</th></tr></thead><tbody>' +
       (rows.length ? rows.map((x) => { const l = ub(x.last), f = ub(x.first);
-        return '<tr class="click' + (F.dev === x.d ? ' sel' : '') + '" data-d="' + esc(x.d) + '"><td><span class="ddot ' + dc(x.d) + '"></span>' + (NAMES.get(x.d) ? '<b>' + esc(NAMES.get(x.d)) + '</b>' : '<span class="muted">нэргүй</span>') + '<button type="button" class="nmbtn" data-nm="' + esc(x.d) + '">Нэр өгөх</button></td><td>' + devBadge(x.d, true) + '</td><td>' + [...x.users].map((u) => esc(pname(u))).join(', ') + '</td><td>' + f.day.slice(5).replace('-', '.') + '</td><td>' + l.day.slice(5).replace('-', '.') + ' ' + l.time + '</td><td class="num">' + x.v + '</td><td class="num">' + fdur(x.dur) + '</td></tr>'; }).join('')
-        : '<tr><td colspan="7" class="muted">Бүртгэл алга.</td></tr>') + '</tbody>';
+        return '<tr class="click' + (F.dev === x.d ? ' sel' : '') + '" data-d="' + esc(x.d) + '"><td><span class="ddot ' + dc(x.d) + '"></span>' + (NAMES.get(x.d) ? '<b>' + esc(NAMES.get(x.d)) + '</b>' : '<span class="muted">нэргүй</span>') + '<button type="button" class="nmbtn" data-nm="' + esc(x.d) + '">Нэр өгөх</button></td><td>' + devBadge(x.d, true) + '</td><td>' + esc((DINFO.get(x.d) || {}).t || '—') + '</td><td>' + esc((DINFO.get(x.d) || {}).o || '—') + '</td><td>' + esc((DINFO.get(x.d) || {}).b || '—') + '</td><td>' + [...x.users].map((u) => esc(pname(u))).join(', ') + '</td><td>' + f.day.slice(5).replace('-', '.') + '</td><td>' + l.day.slice(5).replace('-', '.') + ' ' + l.time + '</td><td class="num">' + x.v + '</td><td class="num">' + fdur(x.dur) + '</td></tr>'; }).join('')
+        : '<tr><td colspan="10" class="muted">Бүртгэл алга.</td></tr>') + '</tbody>';
     $('tDevs').querySelectorAll('tr.click').forEach((tr) => tr.onclick = (e) => { if (e.target.closest('.nmbtn')) return; F.dev = F.dev === tr.dataset.d ? '' : tr.dataset.d; render(); });
     $('tDevs').querySelectorAll('.nmbtn').forEach((b) => b.onclick = () => {
       const d = b.dataset.nm, td = b.parentElement;
@@ -142,10 +146,10 @@
   function renderLog(R) {
     const rows = R.slice().sort((a, b) => b.ts - a.ts), show = rows.slice(0, 500);
     $('logSub').textContent = rows.length > 500 ? 'сүүлийн 500 (нийт ' + fmtI(rows.length) + ')' : fmtI(rows.length) + ' бичлэг';
-    $('tLog').innerHTML = '<thead><tr><th>Цаг</th><th>Хэрэглэгч</th><th>Төхөөрөмж</th><th>Үйлдэл</th><th>Хэсэг</th><th>Таб / тайлбар</th><th class="num">Хугацаа</th></tr></thead><tbody>' +
+    $('tLog').innerHTML = '<thead><tr><th>Цаг</th><th>Хэрэглэгч</th><th>Төхөөрөмж</th><th>Төрөл · систем · хөтөч</th><th>Үйлдэл</th><th>Хэсэг</th><th>Таб / тайлбар</th><th class="num">Хугацаа</th></tr></thead><tbody>' +
       (show.length ? show.map((r) => { const h = tHref(r.tool);
-        return '<tr><td>' + r.day.slice(5).replace('-', '.') + ' ' + r.time + '</td><td>' + esc(pname(r.who)) + '</td><td>' + devLbl(r.dev_id) + '</td><td><span class="kd ' + (r.kind === 'export' ? 'export">Тайлан татсан' : 'view">Үзсэн') + '</span></td><td>' + (h ? '<a href="' + esc(h) + '">' + esc(tName(r.tool)) + '</a>' : esc(tName(r.tool))) + '</td><td>' + esc(r.kind === 'export' ? r.label : r.tab) + '</td><td class="num">' + (r.kind === 'view' && r.dur_s ? fdur(r.dur_s) : '') + '</td></tr>'; }).join('')
-        : '<tr><td colspan="7" class="muted">Энэ хугацаанд бүртгэл алга.</td></tr>') + '</tbody>';
+        return '<tr><td>' + r.day.slice(5).replace('-', '.') + ' ' + r.time + '</td><td>' + esc(pname(r.who)) + '</td><td>' + devLbl(r.dev_id) + '</td><td class="muted" style="font-size:12px">' + esc([r.dev_type, r.os, r.browser].filter(Boolean).join(' · ') || devInfo(r.dev_id) || '—') + '</td><td><span class="kd ' + (r.kind === 'export' ? 'export">Тайлан татсан' : 'view">Үзсэн') + '</span></td><td>' + (h ? '<a href="' + esc(h) + '">' + esc(tName(r.tool)) + '</a>' : esc(tName(r.tool))) + '</td><td>' + esc(r.kind === 'export' ? r.label : r.tab) + '</td><td class="num">' + (r.kind === 'view' && r.dur_s ? fdur(r.dur_s) : '') + '</td></tr>'; }).join('')
+        : '<tr><td colspan="8" class="muted">Энэ хугацаанд бүртгэл алга.</td></tr>') + '</tbody>';
   }
   function alertBox(s) { const b = $('errbox'); b.textContent = s; b.style.display = 'block'; setTimeout(() => { b.style.display = 'none'; }, 6000); }
 
@@ -154,7 +158,7 @@
   function denied() { $('loading').style.display = 'none'; $('signin').style.display = 'none'; const b = $('errbox'); b.textContent = 'Энэ хуудас зөвхөн админд зориулагдсан.'; b.style.display = 'block'; }
   async function start() {
     $('loading').style.display = 'none'; $('signin').style.display = 'none'; $('us').hidden = false;
-    $('note').textContent = 'Хэрэглэгч сайтын хуудас, таб нээх бүрт нэг мөр бичигдэнэ: хэн (ArcGIS нэвтрэх нэр), аль төхөөрөмж (хөтөч бүрт өөрийн санамсаргүй ID — нэг эрхээр олон хүн орсон ч төхөөрөмжөөр ялгарна), хэзээ, аль хэсэг, хэр удаан, тайлан татсан эсэх. IP, хөтөч, үйлдлийн системийг бүртгэдэггүй. Нэг компьютер дээрх өөр хөтөч, хөтчийн өгөгдөл цэвэрлэсэн эсвэл нууц цонх шинэ ID авна. ' + KEEP_DAYS + ' хоногоос хуучин бичлэг автоматаар устна.';
+    $('note').textContent = 'Хэрэглэгч сайтын хуудас, таб нээх бүрт нэг мөр бичигдэнэ: хэн (ArcGIS нэвтрэх нэр), аль төхөөрөмж (хөтөч бүрт өөрийн санамсаргүй ID — нэг эрхээр олон хүн орсон ч төхөөрөмжөөр ялгарна), хэзээ, аль хэсэг, хэр удаан, тайлан татсан эсэх. Мөн хөтөч (Chrome, Edge …), систем (Windows, Android, iOS …), компьютер / утас / таблет эсэхийг бүртгэнэ. IP хаяг, утасны нарийн загварыг бүртгэдэггүй. Нэг компьютер дээрх өөр хөтөч, хөтчийн өгөгдөл цэвэрлэсэн эсвэл нууц цонх шинэ ID авна. ' + KEEP_DAYS + ' хоногоос хуучин бичлэг автоматаар устна.';
     ['fUser', 'fDev', 'fTool'].forEach((id) => $(id).addEventListener('change', (e) => { F[{ fUser: 'user', fDev: 'dev', fTool: 'tool' }[id]] = e.target.value; render(); }));
     $('clr').onclick = () => { F.user = F.dev = F.tool = ''; render(); };
     $('reload').onclick = () => load().catch((e) => showError(String(e.message || e)));
