@@ -677,7 +677,7 @@ html[data-theme="dark"] .card,html[data-theme="dark"] .filters{box-shadow:none}
   let ADM_DONE = false;
   /* ---------- Хэрэглээний бүртгэл (ETT_usage, зөвхөн админ уншина) ----------
      Хэн (ArcGIS нэр — editor tracking), аль төхөөрөмж (хөтөч бүрт санамсаргүй ID), хэзээ, аль хэсэг/таб,
-     хэр удаан, тайлан татсан эсэх. IP, хөтөч, үйлдлийн системийн мэдээлэл цуглуулахгүй. */
+     хэр удаан, тайлан татсан эсэх, хөтөч, систем, компьютер/утас/таблет. IP, нарийн загвар цуглуулахгүй. */
   const USAGE_URL = 'https://services6.arcgis.com/kXYSrbCkSfymtsXt/arcgis/rest/services/ETT_usage/FeatureServer/0';
   const USE = { on: false, tool: '', q: [], tok: '', name: '', view: null, t0: 0, tab: '', busy: false };
   const rid = (n) => { const a = new Uint8Array(n); (window.crypto || window.msCrypto).getRandomValues(a); return [...a].map((b) => b.toString(16).padStart(2, '0')).join('').toUpperCase(); };
@@ -685,8 +685,28 @@ html[data-theme="dark"] .card,html[data-theme="dark"] .filters{box-shadow:none}
     try { let d = localStorage.getItem('ett_dev'); if (!d) { d = rid(4); localStorage.setItem('ett_dev', d); } return d; } catch (e) { return 'NOSTORE'; }
   }
   const USE_SESS = (() => { try { let s = sessionStorage.getItem('ett_sess'); if (!s) { s = rid(4); sessionStorage.setItem('ett_sess', s); } return s; } catch (e) { return rid(4); } })();
+  // Хөтөч, систем, төхөөрөмжийн төрөл (компьютер / утас / таблет) — нарийн загвар, IP авахгүй
+  const UA_INFO = (() => {
+    const ua = navigator.userAgent || '', d = navigator.userAgentData;
+    let browser = 'Бусад', m;
+    if ((m = ua.match(/Edg(?:A|iOS)?\/(\d+)/))) browser = 'Edge ' + m[1];
+    else if ((m = ua.match(/OPR\/(\d+)/))) browser = 'Opera ' + m[1];
+    else if ((m = ua.match(/SamsungBrowser\/(\d+)/))) browser = 'Samsung ' + m[1];
+    else if ((m = ua.match(/YaBrowser\/(\d+)/))) browser = 'Yandex ' + m[1];
+    else if ((m = ua.match(/(?:Chrome|CriOS)\/(\d+)/))) browser = 'Chrome ' + m[1];
+    else if ((m = ua.match(/(?:Firefox|FxiOS)\/(\d+)/))) browser = 'Firefox ' + m[1];
+    else if ((m = ua.match(/Version\/(\d+).*Safari/))) browser = 'Safari ' + m[1];
+    let os = 'Бусад';
+    if (/Windows/.test(ua)) os = 'Windows'; else if (/Android/.test(ua)) os = 'Android' + ((m = ua.match(/Android (\d+)/)) ? ' ' + m[1] : '');
+    else if (/iPhone|iPad|iPod/.test(ua)) os = 'iOS' + ((m = ua.match(/OS (\d+)_/)) ? ' ' + m[1] : '');
+    else if (/Mac OS X|Macintosh/.test(ua)) os = navigator.maxTouchPoints > 1 ? 'iPadOS' : 'macOS'; else if (/CrOS/.test(ua)) os = 'ChromeOS'; else if (/Linux/.test(ua)) os = 'Linux';
+    if (d && d.platform && os === 'Бусад') os = d.platform;
+    const tablet = /iPad|Tablet/.test(ua) || os === 'iPadOS' || (/Android/.test(ua) && !/Mobile/.test(ua));
+    const phone = !tablet && ((d && d.mobile) || /Mobi|iPhone|Android.*Mobile/.test(ua));
+    return { browser, os, dev_type: tablet ? 'Таблет' : phone ? 'Утас' : 'Компьютер' };
+  })();
   function useRow(kind, extra) {
-    return Object.assign({ kind, tool: USE.tool, tab: USE.tab || '', path: (location.pathname + location.hash).slice(0, 200), dev_id: devId(), sess: USE_SESS, full_name: USE.name, ts: Date.now() }, extra || {});
+    return Object.assign({ browser: UA_INFO.browser, os: UA_INFO.os, dev_type: UA_INFO.dev_type, kind, tool: USE.tool, tab: USE.tab || '', path: (location.pathname + location.hash).slice(0, 200), dev_id: devId(), sess: USE_SESS, full_name: USE.name, ts: Date.now() }, extra || {});
   }
   function usePush(kind, extra) {
     if (window.DR_FIXTURE || window.CHANGELOG_FIXTURE || window.USAGE_FIXTURE || /^(localhost|127\.)/.test(location.hostname)) return;
