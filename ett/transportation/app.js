@@ -31,7 +31,7 @@
     mn: {
       docTitle: 'Дээж тээвэрлэлт · RegaPro', crumb: 'ЭТТ Далд Уурхайн Геотехникийн Судалгаа', title: 'Дээж тээвэрлэлт',
       asof: 'Сүүлийн тээвэрлэлт: {0} · {1} бүртгэл', updated: 'Шинэчилсэн {0}', refresh: 'Шинэчлэх', signout: 'Гарах',
-      'tab.overview': 'Тойм', 'tab.trips': 'Тээвэрлэлт', 'tab.holes': 'Цооног ба дээж', 'tab.dq': 'Өгөгдлийн чанар',
+      'tab.overview': 'Тойм', 'tab.trips': 'Тээвэрлэлт', 'tab.holes': 'Цооног ба дээж', 'tab.gps': 'Машины байршил', 'tab.dq': 'Өгөгдлийн чанар',
       filters: 'Шүүлтүүр', clear: 'Цэвэрлэх', 'f.period': 'Хугацаа', 'f.from': 'Эхлэх', 'f.to': 'Дуусах', 'f.kind': 'Дээжийн төрөл', 'f.status': 'Төлөв',
       'p.30': '30 хоног', 'p.90': '90 хоног', 'p.180': '180 хоног', 'p.year': 'Энэ он', 'p.all': 'Бүгд',
       loading: 'Өгөгдөл ачаалж байна…', noData: 'Сонгосон хугацаанд тээвэрлэлт алга.', unknown: 'Тодорхойгүй', other: 'Бусад', none: '–',
@@ -100,7 +100,7 @@
     en: {
       docTitle: 'Sample transport · RegaPro', crumb: 'ETT Underground Mine Geotechnical Investigation', title: 'Sample transport',
       asof: 'Latest shipment: {0} · {1} records', updated: 'Updated {0}', refresh: 'Refresh', signout: 'Sign out',
-      'tab.overview': 'Overview', 'tab.trips': 'Shipments', 'tab.holes': 'Holes & samples', 'tab.dq': 'Data quality',
+      'tab.overview': 'Overview', 'tab.trips': 'Shipments', 'tab.holes': 'Holes & samples', 'tab.gps': 'Vehicle location', 'tab.dq': 'Data quality',
       filters: 'Filters', clear: 'Clear', 'f.period': 'Period', 'f.from': 'From', 'f.to': 'To', 'f.kind': 'Sample type', 'f.status': 'Status',
       'p.30': '30 days', 'p.90': '90 days', 'p.180': '180 days', 'p.year': 'This year', 'p.all': 'All',
       loading: 'Loading data…', noData: 'No shipments in the selected period.', unknown: 'Not recorded', other: 'Other', none: '–',
@@ -652,11 +652,12 @@
   }
 
   /* ---------------- Табууд ---------------- */
-  const TABS = ['overview', 'trips', 'holes', 'dq'];
+  const TABS = ['overview', 'trips', 'holes', 'gps', 'dq'];
   let ADMIN = false, WANT_DQ = false;
   function setAdmin(v) {
     ADMIN = !!v; document.body.classList.toggle('is-admin', ADMIN);
     if (ADMIN && WANT_DQ && RECS.length) { setTab('dq'); return; }
+    document.querySelectorAll('.gps-adm').forEach((e) => { e.hidden = !ADMIN; });
     if (!ADMIN && TAB === 'dq') setTab('overview');
     ISSUE_CACHE = null; if (RECS.length) renderTab();
   }
@@ -668,6 +669,7 @@
     document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('on', p.id === 'p-' + name));
     if (!noHash) history.replaceState(null, '', '#' + name);
     tipHide(); renderTab();
+    if (name === 'gps') loadGps();
   }
   function renderTab() {
     if (!RECS.length) return;
@@ -684,6 +686,44 @@
     if (d.hole && HOLES.some((h) => h.hole === d.hole)) { setPreset('all'); F.exKind.clear(); F.exSt.clear(); renderFilters(); compute(); SELHOLE = d.hole; setTab('holes'); }
   }
   function openTrip(T) { SELTRIP = T; if (!FTRIPS.includes(T)) { F.exKind.delete(T.kind); F.exSt.delete(T.status); if (T.date < F.from || T.date > F.to) setPreset('all'); renderFilters(); compute(); } setTab('trips'); }
+
+  /* ---------------- Машины байршил (Wialon Locator) ----------------
+     Locator холбоосыг кодод биш, ArcGIS-ийн ETT_config хүснэгтэд (түлхүүр wialon_locator) хадгална:
+     зөвхөн нэвтэрсэн ЭТТ бүлгийн гишүүд уншина, админ солино. */
+  const CFG_URL = 'https://services6.arcgis.com/kXYSrbCkSfymtsXt/arcgis/rest/services/ETT_config/FeatureServer/0';
+  let GPS = { loaded: false, oid: null, url: '' };
+  const okLocator = (u) => /^https:\/\/[a-z0-9.-]+\.(wialon\.com|wialon\.us|wialon\.org|gurtam\.com)\//i.test(u) || /^https:\/\/[a-z0-9.-]+\/locator\//i.test(u);
+  function gpsShow() {
+    const box = $('gpsFrameBox'), empty = $('gpsEmpty'), open = $('gpsOpen');
+    if (GPS.url) {
+      empty.hidden = true; box.hidden = false; open.hidden = false; open.href = GPS.url;
+      const f = $('gpsFrame'); if (f.getAttribute('src') !== GPS.url) f.setAttribute('src', GPS.url);
+    } else { box.hidden = true; open.hidden = true; empty.hidden = false; }
+    $('gpsUrl').value = GPS.url;
+  }
+  function loadGps(force) {
+    if ((GPS.loaded && !force) || !API) { if (GPS.loaded) gpsShow(); return; }
+    API.query(CFG_URL, { where: "cfg_key = 'wialon_locator'", outFields: 'OBJECTID,cfg_value,EditDate', orderByFields: 'EditDate DESC', resultRecordCount: 1 }).then((d) => {
+      const f = (d.features || [])[0]; GPS.loaded = true; GPS.oid = f ? f.attributes.OBJECTID : null; GPS.url = f ? (f.attributes.cfg_value || '') : '';
+      gpsShow();
+    }).catch(() => { $('gpsEmpty').hidden = false; $('gpsEmpty').textContent = LANG === 'en' ? 'Could not read the link.' : 'Холбоосыг уншиж чадсангүй.'; });
+  }
+  function wireGps() {
+    $('gpsSave').addEventListener('click', () => {
+      const v = $('gpsUrl').value.trim(), msg = $('gpsMsg');
+      if (v && !okLocator(v)) { msg.textContent = LANG === 'en' ? 'Paste a Wialon Locator link (https://…).' : 'Wialon Locator-ын холбоос (https://…) оруулна уу.'; return; }
+      const attrs = { cfg_key: 'wialon_locator', cfg_value: v, note: 'Wialon Locator — машины байршил' };
+      const body = GPS.oid ? { updates: JSON.stringify([{ attributes: Object.assign({ OBJECTID: GPS.oid }, attrs) }]) } : { adds: JSON.stringify([{ attributes: attrs }]) };
+      msg.textContent = LANG === 'en' ? 'Saving…' : 'Хадгалж байна…';
+      API.post(CFG_URL + '/applyEdits', body).then((d) => {
+        const r = (d.addResults && d.addResults[0]) || (d.updateResults && d.updateResults[0]);
+        if (!r || !r.success) throw new Error((r && r.error && r.error.description) || 'applyEdits');
+        if (d.addResults) GPS.oid = r.objectId; GPS.url = v; gpsShow();
+        msg.textContent = LANG === 'en' ? 'Saved.' : 'Хадгалагдлаа.';
+      }).catch((e) => { msg.textContent = (LANG === 'en' ? 'Not saved: ' : 'Хадгалагдсангүй: ') + (e.message || e); });
+    });
+    $('gpsReload').addEventListener('click', () => { const f = $('gpsFrame'); const u = GPS.url; if (u) { f.setAttribute('src', 'about:blank'); setTimeout(() => f.setAttribute('src', u), 50); } });
+  }
 
   /* ---------------- Жижиг элементүүд ---------------- */
   function stChip(box, s, short) { return el('span', { class: 'stl st-' + s, style: '--c:' + ST_C[s] }, box, t('st.' + s + (short ? '.s' : ''))); }
@@ -1497,6 +1537,7 @@
   /* ---------------- Эхлэл ---------------- */
   function boot() {
     applyI18n(); wire();
+    wireGps();
     const h = location.hash.slice(1); if (TABS.includes(h)) setTab(h, true);
     if (window.COC_FIXTURE) { // зөвхөн локал туршилтад
       const fx = window.COC_FIXTURE;
@@ -1516,7 +1557,8 @@
       API = {
         query: (url, q) => esriRequest(url + '/query', { query: Object.assign({ f: 'json' }, q), responseType: 'json' }).then((r) => r.data),
         get: (url, q) => esriRequest(url, { query: Object.assign({ f: 'json' }, q), responseType: 'json' }).then((r) => r.data),
-        blob: (url) => esriRequest(url, { responseType: 'blob' }).then((r) => r.data)
+        blob: (url) => esriRequest(url, { responseType: 'blob' }).then((r) => r.data),
+        post: (url, q) => esriRequest(url, { query: Object.assign({ f: 'json' }, q), method: 'post', responseType: 'json' }).then((r) => r.data)
       };
       let started = false;
       const start = () => {
@@ -1525,6 +1567,7 @@
           USER = (p.user && (p.user.fullName || p.user.username)) || ''; const ub = $('userBtn'); ub.hidden = !USER; ub.textContent = USER + ' · ' + t('signout');
           ub.onclick = () => { esriId.destroyCredentials(); location.reload(); };
           setAdmin(!!(p.user && p.user.role === 'org_admin'));
+          if (TAB === 'gps') loadGps();
         }).catch(() => {});
         loadData(false);
       };
