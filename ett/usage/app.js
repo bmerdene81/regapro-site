@@ -49,7 +49,16 @@
   const TOOL = () => new Map((window.ETT_TOOLS || []).map((t) => [t.id, t]));
   const tName = (id) => { const t = TOOL().get(id); return id === 'hub' ? 'Нүүр хуудас' : t ? t.mn.name : (id || '—'); };
   const tHref = (id) => { const t = TOOL().get(id); return id === 'hub' ? '../' : t ? '../' + t.path : ''; };
-  const devLbl = (d) => (NAMES.get(d) ? esc(NAMES.get(d)) + ' ' : '') + '<span class="dv mono">' + esc(String(d || '?').slice(0, 4)) + '</span>';
+  // Төхөөрөмж бүрт тогтмол өнгө: анх бүртгэгдсэн дарааллаар 10 өнгөнөөс (дараа нь давтагдана)
+  let DCOL = new Map();
+  function buildColors() {
+    const first = new Map(); ROWS.forEach((r) => { if (r.dev_id && (!first.has(r.dev_id) || r.ts < first.get(r.dev_id))) first.set(r.dev_id, r.ts); });
+    NAMES.forEach((v, k) => { if (!first.has(k)) first.set(k, Infinity); });
+    DCOL = new Map([...first].sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0])).map(([d], i) => [d, i % 10]));
+  }
+  const dc = (d) => 'dc' + (DCOL.has(d) ? DCOL.get(d) : 0);
+  const devBadge = (d, full) => '<span class="dv mono ' + dc(d) + '" title="' + esc((NAMES.get(d) ? NAMES.get(d) + ' · ' : '') + d) + '">' + esc(full ? String(d || '?') : String(d || '?').slice(0, 4)) + '</span>';
+  const devLbl = (d) => (NAMES.get(d) ? esc(NAMES.get(d)) + ' ' : '') + devBadge(d);
   const pname = (u) => { const r = ROWS.find((x) => x.who === u && x.full_name); return r ? r.full_name : u; };
   function filtered() {
     const cut = Date.now() - F.days * 86400e3;
@@ -65,6 +74,7 @@
     opt($('fUser'), 'Хэрэглэгч: бүгд', users, F.user); opt($('fDev'), 'Төхөөрөмж: бүгд', devs, F.dev); opt($('fTool'), 'Хэрэгсэл: бүгд', tools, F.tool);
   }
   function render() {
+    buildColors();
     renderFilters();
     const R = filtered(), V = R.filter((r) => r.kind === 'view'), E = R.filter((r) => r.kind === 'export');
     const users = new Set(R.map((r) => r.who)), devs = new Set(R.map((r) => r.dev_id)), sess = new Set(R.map((r) => r.sess));
@@ -102,9 +112,9 @@
     R.forEach((r) => { if (!g.has(r.who)) g.set(r.who, { u: r.who, last: 0, v: 0, days: new Set(), devs: new Set(), dur: 0, ex: 0, tools: new Map() }); const x = g.get(r.who);
       x.last = Math.max(x.last, r.ts); x.days.add(r.day); x.devs.add(r.dev_id); if (r.kind === 'view') { x.v++; x.dur += r.dur_s || 0; x.tools.set(r.tool, (x.tools.get(r.tool) || 0) + 1); } if (r.kind === 'export') x.ex++; });
     const rows = [...g.values()].sort((a, b) => b.last - a.last);
-    $('tUsers').innerHTML = '<thead><tr><th>Хэрэглэгч</th><th>Нэвтрэх нэр</th><th>Сүүлд</th><th class="num">Хуудас</th><th class="num">Өдөр</th><th class="num">Төхөөрөмж</th><th class="num">Нийт хугацаа</th><th class="num">Тайлан</th><th>Их ашигласан</th></tr></thead><tbody>' +
+    $('tUsers').innerHTML = '<thead><tr><th>Хэрэглэгч</th><th>Нэвтрэх нэр</th><th>Сүүлд</th><th class="num">Хуудас</th><th class="num">Өдөр</th><th>Төхөөрөмж</th><th class="num">Нийт хугацаа</th><th class="num">Тайлан</th><th>Их ашигласан</th></tr></thead><tbody>' +
       (rows.length ? rows.map((x) => { const l = ub(x.last), top = [...x.tools].sort((a, b) => b[1] - a[1])[0];
-        return '<tr class="click' + (F.user === x.u ? ' sel' : '') + '" data-u="' + esc(x.u) + '"><td><b>' + esc(pname(x.u)) + '</b></td><td class="mono">' + esc(x.u) + '</td><td>' + l.day.slice(5).replace('-', '.') + ' ' + l.time + '</td><td class="num">' + x.v + '</td><td class="num">' + x.days.size + '</td><td class="num">' + x.devs.size + '</td><td class="num">' + fdur(x.dur) + '</td><td class="num">' + x.ex + '</td><td>' + (top ? esc(tName(top[0])) : '') + '</td></tr>'; }).join('')
+        return '<tr class="click' + (F.user === x.u ? ' sel' : '') + '" data-u="' + esc(x.u) + '"><td><b>' + esc(pname(x.u)) + '</b></td><td class="mono">' + esc(x.u) + '</td><td>' + l.day.slice(5).replace('-', '.') + ' ' + l.time + '</td><td class="num">' + x.v + '</td><td class="num">' + x.days.size + '</td><td><span class="dchips">' + [...x.devs].filter(Boolean).map((d) => devBadge(d)).join('') + '</span></td><td class="num">' + fdur(x.dur) + '</td><td class="num">' + x.ex + '</td><td>' + (top ? esc(tName(top[0])) : '') + '</td></tr>'; }).join('')
         : '<tr><td colspan="9" class="muted">Бүртгэл алга.</td></tr>') + '</tbody>';
     $('tUsers').querySelectorAll('tr.click').forEach((tr) => tr.onclick = () => { F.user = F.user === tr.dataset.u ? '' : tr.dataset.u; render(); });
   }
@@ -115,7 +125,7 @@
     const rows = [...g.values()].sort((a, b) => b.last - a.last);
     $('tDevs').innerHTML = '<thead><tr><th>Төхөөрөмж</th><th>ID</th><th>Хэрэглэгч</th><th>Анх</th><th>Сүүлд</th><th class="num">Хуудас</th><th class="num">Нийт хугацаа</th></tr></thead><tbody>' +
       (rows.length ? rows.map((x) => { const l = ub(x.last), f = ub(x.first);
-        return '<tr class="click' + (F.dev === x.d ? ' sel' : '') + '" data-d="' + esc(x.d) + '"><td>' + (NAMES.get(x.d) ? '<b>' + esc(NAMES.get(x.d)) + '</b>' : '<span class="muted">нэргүй</span>') + '<button type="button" class="nmbtn" data-nm="' + esc(x.d) + '">Нэр өгөх</button></td><td class="mono">' + esc(x.d) + '</td><td>' + [...x.users].map((u) => esc(pname(u))).join(', ') + '</td><td>' + f.day.slice(5).replace('-', '.') + '</td><td>' + l.day.slice(5).replace('-', '.') + ' ' + l.time + '</td><td class="num">' + x.v + '</td><td class="num">' + fdur(x.dur) + '</td></tr>'; }).join('')
+        return '<tr class="click' + (F.dev === x.d ? ' sel' : '') + '" data-d="' + esc(x.d) + '"><td><span class="ddot ' + dc(x.d) + '"></span>' + (NAMES.get(x.d) ? '<b>' + esc(NAMES.get(x.d)) + '</b>' : '<span class="muted">нэргүй</span>') + '<button type="button" class="nmbtn" data-nm="' + esc(x.d) + '">Нэр өгөх</button></td><td>' + devBadge(x.d, true) + '</td><td>' + [...x.users].map((u) => esc(pname(u))).join(', ') + '</td><td>' + f.day.slice(5).replace('-', '.') + '</td><td>' + l.day.slice(5).replace('-', '.') + ' ' + l.time + '</td><td class="num">' + x.v + '</td><td class="num">' + fdur(x.dur) + '</td></tr>'; }).join('')
         : '<tr><td colspan="7" class="muted">Бүртгэл алга.</td></tr>') + '</tbody>';
     $('tDevs').querySelectorAll('tr.click').forEach((tr) => tr.onclick = (e) => { if (e.target.closest('.nmbtn')) return; F.dev = F.dev === tr.dataset.d ? '' : tr.dataset.d; render(); });
     $('tDevs').querySelectorAll('.nmbtn').forEach((b) => b.onclick = () => {
