@@ -326,7 +326,7 @@
 
   window.PDFX = {
     state: S,
-    render(body, ctx) { CTX = ctx; BODY = body; if (S.st === 'idle') load(); draw(); },
+    render(body, ctx) { CTX = ctx; BODY = body; if (ctx.api && (S.st === 'idle' || S.st === 'err')) load(); draw(); },   // нэвтрэлт дуусаагүй (api алга) бол хүлээнэ
     reload() { return load(true); }
   };
 })();
