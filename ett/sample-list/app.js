@@ -56,8 +56,9 @@
       'st.tested.d': 'Ядаж нэг туршилтын үр дүн орсон', 'st.lab.d': 'Лабд хүлээн авсан, туршилт хүлээгдэж буй', 'st.transit.d': 'Илгээсэн, лабд хүлээн авсан бүртгэлгүй', 'st.field.d': 'Тээвэрлэлтийн бүртгэлд ороогүй',
       'stg.logged': 'Дээжилсэн', 'stg.sent': 'Илгээсэн', 'stg.recv': 'Лабд хүлээн авсан', 'stg.insp': 'Лабын үзлэг', 'stg.tested': 'Туршсан',
       'u.d': 'хоног', 'u.m': 'м', 'u.s': 'дээж', 'u.r': 'үр дүн',
-      'tst.mc': 'Чийгшил', 'tst.dens': 'Нягт', 'tst.sg': 'Хувийн жин', 'tst.ucs': 'Нэг тэнхлэгт шахалт', 'tst.bts': 'Суналтын бат бэх', 'tst.tri': 'Гурван тэнхлэгт шахалт', 'tst.dsh': 'Шилжээс', 'tst.slk': 'Слайк', 'tst.msn': 'Чийгний мэдрэмтгий',
-      'ts.mc': 'W', 'ts.dens': 'ρ', 'ts.sg': 'SG', 'ts.ucs': 'UCS', 'ts.bts': 'BTS', 'ts.tri': 'TRI', 'ts.dsh': 'DS', 'ts.slk': 'SDI', 'ts.msn': 'MS',
+      'tst.mc': 'Чийгийн агууламж', 'tst.dens': 'Нягт', 'tst.sg': 'Хувийн жин', 'tst.ucs': 'Нэг тэнхлэгийн шахалтын бат бөх', 'tst.bts': 'Суналтын бат бөх', 'tst.tri': 'Гурван тэнхлэгийн шахалтын бат бөх', 'tst.dsh': 'Шилжилтийн бат бөх', 'tst.slk': 'Усанд задрах тэсвэр', 'tst.msn': 'Чийгэнд мэдрэмтгий байдал',
+      'ts.mc': 'Чийг', 'ts.dens': 'Нягт', 'ts.sg': 'Хувийн жин', 'ts.ucs': 'Нэг тэнх. б.б.', 'ts.bts': 'Суналт б.б.', 'ts.tri': 'Гурван тэнх. б.б.', 'ts.dsh': 'Шилжилт б.б.', 'ts.slk': 'У. задрах тэсвэр', 'ts.msn': 'Ч. мэдрэмтгий',
+      'tsy.mc': 'W', 'tsy.dens': 'ρ', 'tsy.sg': 'SG', 'tsy.ucs': 'UCS', 'tsy.bts': 'BTS', 'tsy.tri': 'TRI', 'tsy.dsh': 'DS', 'tsy.slk': 'SDI', 'tsy.msn': 'MS',
       'tv.mc': 'Чийг, %', 'tv.dens': 'Нягт, g/cm³', 'tv.sg': 'Хувийн жин', 'tv.ucs': 'σc, MPa', 'tv.bts': 'σt, MPa', 'tv.tri': 'σ1, MPa', 'tv.dsh': 'c, MPa', 'tv.slk': 'Id2, %', 'tv.msn': 'Үнэлгээ',
       't2.dens': 'хуурай', 't2.sg': 'шингээлт %', 't2.ucs': 'Esec GPa', 't2.tri': 'σ3', 't2.dsh': 'φ°', 't2.slk': 'төрөл',
       // KPI
@@ -125,6 +126,7 @@
       'u.d': 'days', 'u.m': 'm', 'u.s': 'samples', 'u.r': 'results',
       'tst.mc': 'Moisture content', 'tst.dens': 'Density', 'tst.sg': 'Specific gravity', 'tst.ucs': 'Uniaxial compression', 'tst.bts': 'Tensile (Brazilian)', 'tst.tri': 'Triaxial compression', 'tst.dsh': 'Direct shear', 'tst.slk': 'Slake durability', 'tst.msn': 'Moisture sensitivity',
       'ts.mc': 'W', 'ts.dens': 'ρ', 'ts.sg': 'SG', 'ts.ucs': 'UCS', 'ts.bts': 'BTS', 'ts.tri': 'TRI', 'ts.dsh': 'DS', 'ts.slk': 'SDI', 'ts.msn': 'MS',
+      'tsy.mc': 'W', 'tsy.dens': 'ρ', 'tsy.sg': 'SG', 'tsy.ucs': 'UCS', 'tsy.bts': 'BTS', 'tsy.tri': 'TRI', 'tsy.dsh': 'DS', 'tsy.slk': 'SDI', 'tsy.msn': 'MS',
       'tv.mc': 'Moisture, %', 'tv.dens': 'Density, g/cm³', 'tv.sg': 'Specific gravity', 'tv.ucs': 'σc, MPa', 'tv.bts': 'σt, MPa', 'tv.tri': 'σ1, MPa', 'tv.dsh': 'c, MPa', 'tv.slk': 'Id2, %', 'tv.msn': 'Rating',
       't2.dens': 'dry', 't2.sg': 'absorption %', 't2.ucs': 'Esec GPa', 't2.tri': 'σ3', 't2.dsh': 'φ°', 't2.slk': 'type',
       'k.samples': 'Samples', 'k.samplesSub': 'in {0} holes · {1} m', 'k.recv': 'Reached the lab', 'k.recvSub': '{0}%', 'k.tested': 'Tested', 'k.testedSub': '{0}% · {1} results',
@@ -178,6 +180,8 @@
     get(k, d) { try { const v = localStorage.getItem('dr_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem('dr_' + k, JSON.stringify(v)); } catch (e) { /* хаалттай */ } }
   };
+  // Нэршлийн стандарт: shared/tools.js → window.ETT_TEST_NAMES (ts = товч, tst = дэлгэрэнгүй)
+  if (window.ETT_TEST_NAMES) Object.keys(window.ETT_TEST_NAMES).forEach((k) => { const n = window.ETT_TEST_NAMES[k]; if (('ts.' + k) in I18N.mn) { I18N.mn['ts.' + k] = n.s; I18N.mn['tst.' + k] = n.f; } });
   let LANG = store.get('lang', 'mn') === 'en' ? 'en' : 'mn';
   function t(k, ...a) {
     const L = I18N[LANG], v = (k in L) ? L[k] : (k in I18N.mn ? I18N.mn[k] : k);
@@ -1037,7 +1041,7 @@
     const body = el('tbody', null, tb);
     st.forEach((x) => {
       const tr = el('tr', { style: 'cursor:pointer' }, body); tr.addEventListener('click', () => openList({ test: x.k }));
-      const c1 = el('td', null, tr); el('b', null, c1, t('tst.' + x.k)); el('span', { class: 'sub' }, c1, t('ts.' + x.k) + ' · ' + t('tv.' + x.k));
+      const c1 = el('td', null, tr); el('b', null, c1, t('tst.' + x.k)); el('span', { class: 'sub' }, c1, t('tsy.' + x.k) + ' · ' + t('tv.' + x.k));
       el('td', { class: 'num b' }, tr, fmtI(x.n)); el('td', { class: 'num opt' }, tr, fmtI(x.r)); el('td', { class: 'num opt' }, tr, fmtI(x.holes));
       el('td', { class: 'opt nw' }, tr, fmtDate(x.first, 'short') + ' – ' + fmtDate(x.last, 'short'));
       el('td', { class: 'num b' }, tr, fmt(x.med, x.T.d)); el('td', { class: 'num opt' }, tr, fmt(x.min, x.T.d)); el('td', { class: 'num opt' }, tr, fmt(x.max, x.T.d));
@@ -1178,7 +1182,7 @@
     R.holeT = { title: t('rep.tHoles'), cols: [C(t('col.hole')), C(t('col.samples'), 'int'), C(t('col.from'), 'n1'), C(t('col.to'), 'n1'), C(t('st.field'), 'int'), C(t('st.transit'), 'int'), C(t('st.lab'), 'int'), C(t('st.tested'), 'int'), C(t('col.pTested') + ', %', 'int'), C(t('col.nTests'), 'int'), C(t('col.logged')), C(t('col.last'))],
       rows: holes.map((h) => [h.id, h.n, h.from, h.to, h.cnt.field, h.cnt.transit, h.cnt.lab, h.cnt.tested, pctI(h.nTested, h.n), h.nRes, h.first, h.last]) };
     R.testT = { title: t('rep.tTests'), cols: [C(t('col.test')), C(t('col.n'), 'int'), C(t('col.rows'), 'int'), C(t('col.holes'), 'int'), C(t('col.period')), C(t('col.value')), C(t('col.med'), 'n2'), C(t('col.min'), 'n2'), C(t('col.max'), 'n2')],
-      rows: testStats(ss).map((x) => [t('tst.' + x.k) + ' (' + t('ts.' + x.k) + ')', x.n, x.r, x.holes, (x.first || '') + ' – ' + (x.last || ''), t('tv.' + x.k), x.med, x.min, x.max]) };
+      rows: testStats(ss).map((x) => [t('tst.' + x.k) + ' (' + t('tsy.' + x.k) + ')', x.n, x.r, x.holes, (x.first || '') + ' – ' + (x.last || ''), t('tv.' + x.k), x.med, x.min, x.max]) };
     R.sampT = { title: t('rep.tSamples'), cols: [C(t('col.id')), C(t('col.hole')), C(t('col.from'), 'n2'), C(t('col.to'), 'n2'), C(t('col.thk'), 'n2'), C(t('col.lith')), C(t('col.cond')), C(t('col.zone')), C(t('col.unit')), C(t('col.str')), C(t('col.wth')), C(t('col.cooler')),
       C(t('col.logged')), C(t('col.sent')), C(t('col.recv')), C(t('col.labCode')), C(t('col.firstTest')), C(t('col.stage')), C(t('col.tests'))].concat(testCols()),
       rows: ss.map((x) => [x.id, x.hole, x.from, x.to, x.thk, x.lith, x.cond, x.zone, x.unit, x.str, x.wth, x.cooler, x.date, x.sent ? x.sent.date : null, x.recvDate, x.insp ? x.insp.lab : null, x.testFirst, t('st.' + x.stage), x.testKeys.map((k) => t('ts.' + k)).join(', ')].concat(TESTS.map((T) => tMean(x, T.k)))) };
@@ -1369,7 +1373,7 @@
     document.querySelectorAll('[data-i18n-ph]').forEach((n) => { n.placeholder = t(n.dataset.i18nPh); });
     document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
     if (USER) $('userBtn').textContent = USER + ' · ' + t('signout');
-    const ts = $('sampTest'); if (ts) { const v = ts.value; ts.innerHTML = ''; el('option', { value: '' }, ts, t('s.anyTest')); TESTS.forEach((T) => el('option', { value: T.k }, ts, t('ts.' + T.k) + ' — ' + t('tst.' + T.k))); el('option', { value: '-' }, ts, t('s.noTest')); ts.value = v; }
+    const ts = $('sampTest'); if (ts) { const v = ts.value; ts.innerHTML = ''; el('option', { value: '' }, ts, t('s.anyTest')); TESTS.forEach((T) => el('option', { value: T.k }, ts, t('tsy.' + T.k) + ' — ' + t('tst.' + T.k))); el('option', { value: '-' }, ts, t('s.noTest')); ts.value = v; }
     if (window.ETT) window.ETT.setLang(LANG);
   }
   function wire() {
