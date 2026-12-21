@@ -29,7 +29,8 @@
 .fl .fill{flex:1}
 .av{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:700 11.5px var(--font);flex:none}
 .av.sm{width:16px;height:16px;font-size:9px}
-.av.p-er{background:#E1F5EE;color:#085041}.av.p-eg{background:#EEEDFE;color:#3C3489}.av.p-un{background:#eef1f4;color:#5b6670}.av.p-web{background:#FAEEDA;color:#633806}
+.av{border-radius:7px;font-family:ui-monospace,Consolas,monospace;font-size:10px;letter-spacing:-.02em}.av.sm{width:20px;height:18px;font-size:8.5px;border-radius:5px}
+.av.s1{background:#E1F5EE;color:#085041}.av.s2{background:#EEEDFE;color:#3C3489}.av.s3{background:#FAEEDA;color:#633806}.av.s4{background:#E6F1FB;color:#0C447C}.av.s5{background:#FBEAF0;color:#72243E}.av.s6{background:#EAF3DE;color:#27500A}.av.s-web{background:#eef1f4;color:#44515c}.av.s-git{background:#FAECE7;color:#712B13}
 .day{font:600 13px var(--font);color:var(--ink-2);margin:14px 0 6px;display:flex;gap:8px;align-items:center}
 .day span{font-weight:500;color:var(--ink-3)}
 .row{border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:6px}
@@ -57,8 +58,6 @@
 .note{font-size:12.5px;color:var(--ink-2);background:#f6f9fb;border:1px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.55}
 .more{display:flex;justify-content:center;margin-top:8px}
 .muted{color:var(--ink-2);font-size:13px}
-.assign{display:inline-flex;gap:4px;margin-left:6px}
-.assign button{font-size:11px;padding:1px 7px;border-radius:6px;border:1px solid #cfd8e0;background:#fff;cursor:pointer}
 </style>
 </head>
 <body>
@@ -103,7 +102,7 @@
 
 <script src="../shared/tools.js?v=20261219b"></script>
 <script src="../shared/ett.js?v=20261219b"></script>
-<script src="app.js?v=20261219b"></script>
+<script src="app.js?v=20261221a"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'changelog', base: '../' }); CHANGELOG.boot();</script>
 </body>
