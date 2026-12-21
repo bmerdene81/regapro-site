@@ -75,7 +75,7 @@
     const users = [...new Set(ROWS.map((r) => r.who))].sort().map((u) => [u, pname(u) + (pname(u) !== u ? ' (' + u + ')' : '')]);
     const devs = [...new Set(ROWS.map((r) => r.dev_id))].filter(Boolean).sort().map((d) => [d, (NAMES.get(d) ? NAMES.get(d) + ' · ' : '') + d.slice(0, 4)]);
     const tools = [...new Set(ROWS.map((r) => r.tool))].filter(Boolean).map((t) => [t, tName(t)]).sort((a, b) => a[1].localeCompare(b[1]));
-    opt($('fUser'), 'Хэрэглэгч: бүгд', users, F.user); opt($('fDev'), 'Төхөөрөмж: бүгд', devs, F.dev); opt($('fTool'), 'Хэрэгсэл: бүгд', tools, F.tool);
+    opt($('fUser'), 'Хэрэглэгч: бүгд', users, F.user); opt($('fDev'), 'Төхөөрөмж: бүгд', devs, F.dev); opt($('fTool'), 'Функц: бүгд', tools, F.tool);
   }
   function render() {
     buildColors(); buildInfo();
