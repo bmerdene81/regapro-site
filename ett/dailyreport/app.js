@@ -1530,7 +1530,7 @@
     const hInfo = new Map(), D0 = repDay();
     const hCol = (h) => { if (!hInfo.has(h)) hInfo.set(h, holeInfo(h, D0)); const i = hInfo.get(h); return i ? statusColor(i.status) : '#c3cbd3'; };
     const mxM = Math.max(1e-9, ...drill.map(mVal)), mxS = Math.max(1e-9, ...drill.map(sVal));
-    const tb = el('table', { class: 'tbl drt' }, host);
+    const tb = el('table', { class: 'tbl drt' + (grouped ? ' grp' : '') }, host);
     const cg = el('colgroup', null, tb);
     [150, 90, 128, 128, 124, 100, null, 90, 96].forEach((w) => el('col', { style: w ? 'width:' + w + 'px' : null }, cg));
     const hr = el('tr', null, el('thead', null, tb));
@@ -1571,9 +1571,10 @@
       return cap;
     };
     let curDate = null;
-    rows.forEach((r) => {
+    rows.forEach((r, ri) => {
       if (grouped && r.date !== curDate) {
         curDate = r.date;
+        el('td', { colspan: 9 }, el('tr', { class: 'dgap', 'aria-hidden': 'true' }, body));
         const day = rows.filter((x) => x.date === curDate), dd = day.filter((x) => x.drillRec);
         const g = el('tr', { class: 'dg' }, body), gtd = el('td', { colspan: 9 }, g);
         el('span', { class: 'd' }, gtd, curDate);
@@ -1584,7 +1585,8 @@
         gi(fmtI(new Set(day.flatMap((x) => x.holes.length ? x.holes : [x.other || '–'])).size), ' ' + t('r.gH'));
       }
       const zero = r.drillRec && r.mTot != null && mVal(r) === 0 && r.hasSplit !== undefined;
-      const tr = el('tr', { class: [r.transport ? 'ship' : '', zero ? 'zero' : ''].join(' ').trim() || null }, body);
+      const dl = grouped && (!rows[ri + 1] || rows[ri + 1].date !== r.date);   // өдрийн картын сүүлийн мөр
+      const tr = el('tr', { class: [r.transport ? 'ship' : '', zero ? 'zero' : '', dl ? 'dl' : ''].join(' ').trim() || null }, body);
       const htd = el('td', { class: 'hole' }, tr);
       const hp = el('span', { class: 'hp' }, htd); el('i', { style: 'background:' + hCol(r.holes[0] || r.other || '–') }, hp); hp.appendChild(document.createTextNode(hName(r)));
       if (r.transport) el('span', { class: 'badge' }, htd, t('r.ship') + (r.soil ? ' · ' + t('col.soilTag') : ''));
