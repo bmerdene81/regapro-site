@@ -1,24 +1,25 @@
 /* =====================================================================
    RegaPro · ЭТТ · Шинэчлэлтийн мэдээлэл (зөвхөн админ)
-   Сайтын GitHub repo-гийн бүх commit-ыг жагсааж, хэн (Eggy / Эрдэнэ), хэзээ, ямар хэрэгслээр,
+   Сайтын GitHub repo-гийн бүх commit-ыг жагсааж, ямар эх үүсвэрээс (ID), хэзээ, ямар хэрэгслээр,
    аль хуудсанд юу өөрчилснийг энгийн монголоор харуулна. Мөр дээр дарахад дэлгэрэнгүй (өөрчлөгдсөн
    файлууд, GitHub холбоос), хэрэгслийн нэр дээр дарахад тухайн хуудас руу шилжинэ.
-   Хэн хийснийг: 1) commit дахь «Хийсэн: Eggy|Эрдэнэ» мөр, 2) Claude-ын ажлын дугаар → хүн (AUTHORS),
-   3) админы энэ хөтөчид оноосон (localStorage) дарааллаар тодорхойлно.
+   Эх үүсвэр (2026-12-21-ээс): Claude-ын ажлын дугаар (Claude-Session-ийн сүүлийн 12 тэмдэгт),
+   дугааргүй бол оруулсан арга (GitHub вэб / Git компьютер). Хүний нэр ашиглахгүй.
    ===================================================================== */
 (function () {
   'use strict';
   const CONFIG = { portalUrl: 'https://indi2435f4406830.maps.arcgis.com', appId: 'nZpUBgxKIR0dSIDO' };
   const REPO = 'bmerdene81/regapro-site';
-  // Claude-ын ажлын дугаарын (Claude-Session-ийн сүүлийн 12 тэмдэгт) эзэн. Шинэ дугаар гарвал энд нэмнэ.
-  const AUTHORS = {
-    pTBMZdrtYqUZ: 'er'
-  };
-  const PEOPLE = {
-    er: { name: 'Эрдэнэ', ini: 'Э', cls: 'p-er' },
-    eg: { name: 'Eggy', ini: 'E', cls: 'p-eg' },
-    un: { name: 'Тодорхойгүй', ini: '?', cls: 'p-un' }
-  };
+  // 2026-12-21: хүний нэрээр биш, эх үүсвэрийн ID-аар ялгана (хэрэглэгчийн шийдвэр).
+  // ID = Claude-Session-ийн сүүлийн 12 тэмдэгт; ажлын дугааргүй бол оруулсан арга (GitHub вэб / Git компьютер).
+  const SRC_COLORS = ['s1', 's2', 's3', 's4', 's5', 's6'];
+  const hashIdx = (str) => { let h = 0; for (let k = 0; k < str.length; k++) h = (h * 31 + str.charCodeAt(k)) >>> 0; return h % SRC_COLORS.length; };
+  function srcInfo(key) {
+    if (key === 'web') return { label: 'GitHub вэб (гараар)', full: 'GitHub вэб хуудсаар гараар', ini: 'GH', cls: 's-web' };
+    if (key === 'git') return { label: 'Git (компьютер)', full: 'Git-ээр компьютероос', ini: 'PC', cls: 's-git' };
+    const id = key.slice(2);
+    return { label: '…' + id.slice(0, 6), full: 'Claude, ажлын дугаар ' + id, ini: id.slice(0, 2).toUpperCase(), cls: SRC_COLORS[hashIdx(id)] };
+  }
   const KIND = { add: ['Шинэ', 'k-add', 'Шинэ боломж нэмэгдсэн'], fix: ['Засвар', 'k-fix', 'Алдаа засагдсан'], imp: ['Сайжруулалт', 'k-imp', 'Сайжруулсан'] };
   const WD = ['Ням', 'Даваа', 'Мягмар', 'Лхагва', 'Пүрэв', 'Баасан', 'Бямба'];
   const $ = (id) => document.getElementById(id);
@@ -27,9 +28,8 @@
   const ss = { get(k) { try { return JSON.parse(sessionStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
   let COMMITS = [], PAGE = 0, MORE = true, LOADING = false;
-  const F = { who: '', tool: '', kind: '', q: '' };
+  const F = { src: '', tool: '', kind: '', q: '' };
   const DETAIL = new Map();
-  let LOCAL_AUTH = ls.get('ett_cl_authors', {});
 
   /* ---------- GitHub ---------- */
   async function gh(url) {
@@ -56,13 +56,7 @@
   function enrich(c) {
     const lines = c.m.split('\n'), subj = lines[0];
     const sess = (c.m.match(/Claude-Session:\s*\S*?([A-Za-z0-9]{12})\s*$/m) || [])[1] || '';
-    const by = lines.map((x) => x.trim()).find((x) => /^(хийсэн|өөрчилсөн|by)\s*:/i.test(x));
-    let who = 'un', whoSrc = '';
-    if (by) { const v = by.replace(/^[^:]+:\s*/, '').toLowerCase(); who = /egg|эгги|эрхэм/.test(v) ? 'eg' : /эрдэн|erden/.test(v) ? 'er' : 'un'; whoSrc = 'commit-ын «Хийсэн» мөр'; }
-    if (who === 'un' && sess && AUTHORS[sess]) { who = AUTHORS[sess]; whoSrc = 'Claude-ын ажлын дугаар'; }
-    if (who === 'un' && sess && LOCAL_AUTH[sess]) { who = LOCAL_AUTH[sess]; whoSrc = 'админ оноосон (энэ хөтөч)'; }
-    // 2026-12-19: тодорхойгүй өөрчлөлтийг Eggy гэж үзнэ (хэрэглэгчийн шийдвэр). «Хийсэн:» мөр, AUTHORS давуу.
-    if (who === 'un') { who = 'eg'; whoSrc = 'тодорхойгүй — Eggy гэж үзсэн'; }
+    const src = sess ? 's:' + sess : c.cn === 'GitHub' ? 'web' : 'git';
     const via = sess ? 'Claude (ажлын дугаар …' + sess.slice(-6) + ')' : c.cn === 'GitHub' ? 'GitHub вэб хуудсаар гараар' : 'Git (компьютероос)';
     const N = window.ETT && ETT.news;
     const byId = new Map((window.ETT_TOOLS || []).map((x) => [x.id, x]));
@@ -80,7 +74,7 @@
     else if (c.delPath) text = 'Хуучин файл устгасан: ' + c.delPath;
     else { const tp = N ? N.topics(subj.replace(/^[^:]*:/, '')) : []; text = KIND[kind][2] + (tp.length ? ': ' + tp.slice(0, 3).join(', ') : ''); }
     const date = c.d ? ubParts(c.d) : { day: '', time: '' };
-    return Object.assign({}, c, { subj, sess, who, whoSrc, via, href, tname, toolId: tool ? tool.id : tname, kind, text, day: date.day, time: date.time,
+    return Object.assign({}, c, { subj, sess, src, via, href, tname, toolId: tool ? tool.id : tname, kind, text, day: date.day, time: date.time,
       hay: (subj + ' ' + text + ' ' + tname + ' ' + c.m).toLowerCase() });
   }
   function ubParts(iso) {
@@ -93,27 +87,29 @@
   }
 
   /* ---------- зурах ---------- */
-  const av = (w, sm) => '<span class="av ' + PEOPLE[w].cls + (sm ? ' sm' : '') + '" aria-hidden="true">' + PEOPLE[w].ini + '</span>';
+  const av = (k, sm) => { const S = srcInfo(k); return '<span class="av ' + S.cls + (sm ? ' sm' : '') + '" aria-hidden="true">' + esc(S.ini) + '</span>'; };
   function filtered() {
     const q = F.q.trim().toLowerCase();
-    return COMMITS.filter((c) => (!F.who || c.who === F.who) && (!F.tool || c.toolId === F.tool) && (!F.kind || c.kind === F.kind) && (!q || c.hay.includes(q) || (DETAIL.get(c.sha) || { files: '' }).files.includes(q)));
+    return COMMITS.filter((c) => (!F.src || c.src === F.src) && (!F.tool || c.toolId === F.tool) && (!F.kind || c.kind === F.kind) && (!q || c.hay.includes(q) || (DETAIL.get(c.sha) || { files: '' }).files.includes(q)));
   }
   function renderKpi() {
     const since = new Date(Date.now() - 30 * 86400e3).toISOString().slice(0, 10);
     const R = COMMITS.filter((c) => c.day >= since);
-    const n = (w) => R.filter((c) => c.who === w).length;
+    const cnt30 = new Map(); R.forEach((c) => cnt30.set(c.src, (cnt30.get(c.src) || 0) + 1));
+    const top = [...cnt30].sort((a, b) => b[1] - a[1]).slice(0, 2);
     const last = COMMITS[0];
     const oldest = COMMITS.length ? COMMITS[COMMITS.length - 1].day : '';
     $('kp').innerHTML =
       '<div class="k"><p>Ачаалсан өөрчлөлт</p><b>' + COMMITS.length + '</b><small>' + (oldest ? oldest.slice(5).replace('-', '.') + '-аас хойш' : '') + '</small></div>' +
-      ['eg', 'er', 'un'].filter((w) => w !== 'un' || n('un')).map((w) => '<div class="k"><p>' + av(w, true) + ' ' + esc(PEOPLE[w].name) + '</p><b>' + n(w) + '</b><small>сүүлийн 30 хоногт</small></div>').join('') +
-      '<div class="k"><p>Сүүлд шинэчилсэн</p><b style="font-size:17px">' + (last ? esc(last.day.slice(5).replace('-', '.') + ' ' + last.time) : '–') + '</b><small>' + (last ? esc(PEOPLE[last.who].name) : '') + '</small></div>';
+      top.map(([k, v]) => '<div class="k"><p>' + av(k, true) + ' ' + esc(k.startsWith('s:') ? 'ID ' + srcInfo(k).label : srcInfo(k).label) + '</p><b>' + v + '</b><small>сүүлийн 30 хоногт</small></div>').join('') +
+      '<div class="k"><p>Сүүлд шинэчилсэн</p><b style="font-size:17px">' + (last ? esc(last.day.slice(5).replace('-', '.') + ' ' + last.time) : '–') + '</b><small>' + (last ? esc((last.src.startsWith('s:') ? 'ID ' : '') + srcInfo(last.src).label) : '') + '</small></div>';
   }
   function renderFilters() {
-    const cnt = (w) => COMMITS.filter((c) => !w || c.who === w).length;
-    $('pChips').innerHTML = [['', 'Бүгд'], ['eg', 'Eggy'], ['er', 'Эрдэнэ'], ['un', 'Тодорхойгүй']].filter(([w]) => w !== 'un' || cnt('un')).map(([w, l]) =>
-      '<button type="button" class="chip" data-who="' + w + '" aria-pressed="' + (F.who === w) + '">' + (w ? av(w, true) : '') + esc(l) + ' <span style="opacity:.7">' + cnt(w) + '</span></button>').join(' ');
-    $('pChips').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { F.who = b.dataset.who; render(); }));
+    const cnt = new Map(); COMMITS.forEach((c) => cnt.set(c.src, (cnt.get(c.src) || 0) + 1));
+    const keys = [...cnt].sort((a, b) => b[1] - a[1]).map((x) => x[0]);
+    $('pChips').innerHTML = '<button type="button" class="chip" data-src="" aria-pressed="' + (F.src === '') + '">Бүгд <span style="opacity:.7">' + COMMITS.length + '</span></button> ' +
+      keys.map((k) => '<button type="button" class="chip" data-src="' + esc(k) + '" aria-pressed="' + (F.src === k) + '" title="' + esc(srcInfo(k).full) + '">' + av(k, true) + esc(srcInfo(k).label) + ' <span style="opacity:.7">' + cnt.get(k) + '</span></button>').join(' ');
+    $('pChips').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { F.src = b.dataset.src; render(); }));
     const tools = new Map(); COMMITS.forEach((c) => tools.set(c.toolId, c.tname));
     const cur = F.tool;
     $('fTool').innerHTML = '<option value="">Хэрэгсэл: бүгд</option>' + [...tools].sort((a, b) => a[1].localeCompare(b[1])).map(([id, nm]) => '<option value="' + esc(id) + '"' + (id === cur ? ' selected' : '') + '>' + esc(nm) + '</option>').join('');
@@ -126,10 +122,10 @@
     rows.forEach((c) => {
       if (c.day !== day) { day = c.day; const k = rows.filter((x) => x.day === day).length; html += '<div class="day">' + esc(dayLabel(day)) + ' <span>· ' + k + ' өөрчлөлт</span></div>'; }
       const K = KIND[c.kind];
-      html += '<div class="row" data-sha="' + c.sha + '"><div class="rh" role="button" tabindex="0" aria-expanded="false">' + av(c.who) +
+      html += '<div class="row" data-sha="' + c.sha + '"><div class="rh" role="button" tabindex="0" aria-expanded="false">' + av(c.src) +
         '<div class="tx">' + (c.href ? '<a class="tool" href="' + esc(c.href) + '" title="Энэ хуудас руу очих">' + esc(c.tname) + ' ↗</a>' : '<b>' + esc(c.tname) + '</b>') +
         '<span class="pill ' + K[1] + '">' + K[0] + '</span><p>' + esc(c.text) + '</p><div class="orig" title="' + esc(c.subj) + '">' + esc(c.subj) + '</div></div>' +
-        '<div class="meta">' + esc(c.time) + '<small>' + esc(PEOPLE[c.who].name) + '</small></div><span class="car" aria-hidden="true">▶</span></div>' +
+        '<div class="meta">' + esc(c.time) + '<small>' + esc((c.src.startsWith('s:') ? 'ID ' : '') + srcInfo(c.src).label) + '</small></div><span class="car" aria-hidden="true">▶</span></div>' +
         '<div class="det"></div></div>';
     });
     $('list').innerHTML = html;
@@ -143,8 +139,7 @@
   async function detail(r) {
     const c = COMMITS.find((x) => x.sha === r.dataset.sha), box = r.querySelector('.det');
     const base = '<dl>' +
-      '<dt>Хэн</dt><dd>' + esc(PEOPLE[c.who].name) + (c.whoSrc ? ' <span class="muted">(' + esc(c.whoSrc) + ')</span>' : '') +
-        ((c.who === 'un' || /^тодорхойгүй/.test(c.whoSrc)) && c.sess ? ' <span class="assign">Оноох: <button type="button" data-w="eg">Eggy</button><button type="button" data-w="er">Эрдэнэ</button></span>' : '') + '</dd>' +
+      '<dt>Эх үүсвэр</dt><dd>' + av(c.src, true) + ' ' + esc(srcInfo(c.src).full) + '</dd>' +
       '<dt>Хэзээ</dt><dd>' + esc(c.day + ' ' + c.time) + ' (Улаанбаатарын цаг)</dd>' +
       '<dt>Ямар аргаар</dt><dd>' + esc(c.via) + '</dd>' +
       '<dt>Хуудас</dt><dd>' + (c.href ? '<a href="' + esc(c.href) + '">' + esc(c.tname) + '</a>' : esc(c.tname)) + '</dd>' +
@@ -155,7 +150,6 @@
     const fhtml = (f) => '<div><b>Өөрчлөгдсөн файл (' + f.list.length + ')</b><ul>' + f.list.map((x) => '<li>' + esc(x.n) + ' <span class="add">+' + x.a + '</span> <span class="del">−' + x.d + '</span></li>').join('') + '</ul></div>';
     const acts = '<div class="acts">' + (c.href ? '<a class="btn" href="' + esc(c.href) + '">Хуудас руу очих</a>' : '') + '<a class="btn" href="' + esc(c.url) + '" target="_blank" rel="noopener">GitHub дээр харах ↗</a></div>';
     box.innerHTML = base + (files ? fhtml(files) : '<p class="muted">Өөрчлөгдсөн файлуудыг уншиж байна…</p>') + acts;
-    wireAssign(box, c);
     if (!files) {
       try {
         const d = await gh('repos/' + REPO + '/commits/' + c.sha);
@@ -163,7 +157,7 @@
         const f = { list, files: list.map((x) => x.n.toLowerCase()).join(' ') };
         DETAIL.set(c.sha, f);
         if (c.tname === 'Бусад') { const t = toolFromFiles(list); if (t) { c.tname = t.name; c.href = t.href; } }
-        box.innerHTML = base + fhtml(f) + acts; wireAssign(box, c);
+        box.innerHTML = base + fhtml(f) + acts;
       } catch (e) { box.querySelector('p.muted') && (box.querySelector('p.muted').textContent = String(e.message || e)); }
     }
   }
@@ -173,13 +167,6 @@
     const t = (window.ETT_TOOLS || []).find((x) => x.path === m[1] + '/');
     return t ? { name: t.mn.name, href: '../' + t.path } : null;
   }
-  function wireAssign(box, c) {
-    box.querySelectorAll('.assign button').forEach((b) => b.addEventListener('click', () => {
-      LOCAL_AUTH[c.sess] = b.dataset.w; ls.set('ett_cl_authors', LOCAL_AUTH);
-      COMMITS = COMMITS.map((x) => (x.sess === c.sess ? enrich(x) : x)); render();
-    }));
-  }
-
   /* ---------- суурь ---------- */
   function showError(s) { const b = $('errbox'); b.textContent = s; b.style.display = 'block'; $('loading').style.display = 'none'; }
   function denied() {
@@ -188,7 +175,7 @@
   }
   function start() {
     $('loading').style.display = 'none'; $('signin').style.display = 'none'; $('cl').hidden = false;
-    $('note').innerHTML = 'Өөрчлөлтүүдийг сайтын GitHub repo-оос шууд уншина. Та, Eggy хоёр нэг GitHub нэрээр (bmerdene81) оруулдаг тул хэн хийснийг Claude-ын ажлын дугаар эсвэл commit-ын «Хийсэн: Eggy / Эрдэнэ» мөрөөр тодорхойлно. «Тодорхойгүй» өөрчлөлтийг дэлгэрэнгүй дотроос «Оноох» товчоор хүнд онооно (энэ хөтөчид хадгалагдана). GitHub нь өөрчлөлт оруулсан хүний IP хаяг, хөтчийн мэдээллийг нийтэд өгдөггүй тул энд харуулах боломжгүй.';
+    $('note').innerHTML = 'Өөрчлөлтүүдийг сайтын GitHub repo-оос шууд уншина. Бүх өөрчлөлт нэг GitHub нэрээр (bmerdene81) орж ирдэг тул эх үүсвэрийг Claude-ын ажлын дугаараар (ID — шинэ Claude яриа бүрт шинэ ID), дугааргүй бол оруулсан аргаар (GitHub вэб / Git компьютер) ялгана. GitHub нь өөрчлөлт оруулсан төхөөрөмж, IP хаяг, хөтчийн мэдээллийг нийтэд өгдөггүй тул энд харуулах боломжгүй.';
     $('fTool').addEventListener('change', (e) => { F.tool = e.target.value; render(); });
     $('fKind').addEventListener('change', (e) => { F.kind = e.target.value; render(); });
     let tq; $('fQ').addEventListener('input', (e) => { clearTimeout(tq); tq = setTimeout(() => { F.q = e.target.value; render(); }, 200); });
