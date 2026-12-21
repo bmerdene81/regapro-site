@@ -112,7 +112,7 @@
     $('pChips').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { F.src = b.dataset.src; render(); }));
     const tools = new Map(); COMMITS.forEach((c) => tools.set(c.toolId, c.tname));
     const cur = F.tool;
-    $('fTool').innerHTML = '<option value="">Хэрэгсэл: бүгд</option>' + [...tools].sort((a, b) => a[1].localeCompare(b[1])).map(([id, nm]) => '<option value="' + esc(id) + '"' + (id === cur ? ' selected' : '') + '>' + esc(nm) + '</option>').join('');
+    $('fTool').innerHTML = '<option value="">Функц: бүгд</option>' + [...tools].sort((a, b) => a[1].localeCompare(b[1])).map(([id, nm]) => '<option value="' + esc(id) + '"' + (id === cur ? ' selected' : '') + '>' + esc(nm) + '</option>').join('');
   }
   function render() {
     renderKpi(); renderFilters();
