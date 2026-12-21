@@ -17,6 +17,8 @@
     insp: SV + 'Sample_inspection/FeatureServer/0',   // Sample_Inspection.xlsx-ийн хуулбар
     resp: SV + 'ETT_response/FeatureServer/0',        // ЭТТ-ийн хариу (сайтаас нэмэгдэнэ)
     sph: SV + 'service_810a15df63ab45f48b17368b74562228/FeatureServer/1',   // хуучин дээжийн зураг (8-р сар хүртэл, хавсралт)
+    rep: SV + 'Lab_Reports/FeatureServer/0',         // «Тайлан (PDF)»: компьютер дээрх «Lab Report - цооногоор ангилсан» PDF → админы «PDF тайлан шинэчлэх» (pdfx.js)
+    repOd: 'https://tavanundesmn-my.sharepoint.com/my?id=%2Fpersonal%2Fett_geotech_sample_tavanundes_mn%2FDocuments%2FLaboratory%2FResults%2FLab%20Report%20-%20%D1%86%D0%BE%D0%BE%D0%BD%D0%BE%D0%B3%D0%BE%D0%BE%D1%80%20%D0%B0%D0%BD%D0%B3%D0%B8%D0%BB%D1%81%D0%B0%D0%BD',
     phot: SV + 'Sample_photos/FeatureServer/0',       // дээжийн зураг: OneDrive «00.Sample Inspection» → сайтын «Зураг шинэчлэх» (админ)
     fph: SV + 'service_e2a62e28a59f48c0a380402e682d994d/FeatureServer/1',   // дээж авах үеийн (талбайн) зураг — Дээжийн бүртгэл
     phMax: 2048,       // хуулахдаа зургийн урт талыг ийм px болгож багасгана
@@ -507,7 +509,7 @@
       "sm.samplesWord": "samples"
   });
   Object.assign(I18N.mn, {
-    'tab.qa': 'Боловсруулалтын хяналт', 'tab.qcx': 'Чанарын хяналт QC/QA', 'qx.wait': 'Шинжилгээний үр дүнг ачаалж байна…', 'qa.err': 'QC/QA жагсаалт ачаалагдсангүй: {0}', 'qa.wait': 'QC/QA жагсаалтыг ачаалж байна…',
+    'tab.qa': 'Боловсруулалтын хяналт', 'tab.pdf': 'Тайлан (PDF)', 'tab.qcx': 'Чанарын хяналт QC/QA', 'qx.wait': 'Шинжилгээний үр дүнг ачаалж байна…', 'qa.err': 'QC/QA жагсаалт ачаалагдсангүй: {0}', 'qa.wait': 'QC/QA жагсаалтыг ачаалж байна…',
     'qa.src': 'Зөвхөн мэдээлэл: QC Checker-ийн тайлангуудаас (сарын QA-1, QC ажиллалт, бие даасан шалгалт) уншсан алдаа. Сонгосон хугацаанд туршсан огноогоор (огноогүй бол илэрсэн огноогоор) харуулна, сард нэг удаа шинэчлэгдэнэ', 'qa.built': 'файл {0}',
     'qa.k.total': 'Илэрсэн алдаа', 'qa.k.totalSub': '{0}', 'qa.k.samples': 'Дээж', 'qa.k.samplesSub': '{0} цооногт', 'qa.per.all': 'бүх хугацаанд', 'qa.byMonth': 'Сараар', 'qa.monthSub': 'дарвал тэр сарыг сонгоно', 'qa.c.total': 'Нийт', 'qa.c.samples': 'Дээж', 'qa.c.dates': 'Огноо', 'qa.c.date': 'Огноо', 'qa.found': '(илэрсэн)',
     'qa.k.sevSub.N': 'үр дүнд нөлөөлөх', 'qa.k.sevSub.E': 'засах ёстой', 'qa.k.sevSub.W': 'шалгах',
@@ -525,7 +527,7 @@
     'qa.t.daily': 'Өдрийн тайлан', 'qa.t.other': 'Бусад'
   });
   Object.assign(I18N.en, {
-    'tab.qa': 'Processing control', 'tab.qcx': 'Quality control QC/QA', 'qx.wait': 'Loading the test results…', 'qa.err': 'QC/QA list did not load: {0}', 'qa.wait': 'Loading the QC/QA list…',
+    'tab.qa': 'Processing control', 'tab.pdf': 'Reports (PDF)', 'tab.qcx': 'Quality control QC/QA', 'qx.wait': 'Loading the test results…', 'qa.err': 'QC/QA list did not load: {0}', 'qa.wait': 'Loading the QC/QA list…',
     'qa.src': 'Information only: errors read from the QC Checker reports (monthly QA-1, QC runs, independent checks), shown by test date in the selected period (detection date when no test date), updated monthly', 'qa.built': 'file {0}',
     'qa.k.total': 'Errors detected', 'qa.k.totalSub': '{0}', 'qa.k.samples': 'Samples', 'qa.k.samplesSub': 'in {0} holes', 'qa.per.all': 'all time', 'qa.byMonth': 'By month', 'qa.monthSub': 'click to select the month', 'qa.c.total': 'Total', 'qa.c.samples': 'Samples', 'qa.c.dates': 'Dates', 'qa.c.date': 'Date', 'qa.found': '(detected)',
     'qa.k.sevSub.N': 'affects results', 'qa.k.sevSub.E': 'must be fixed', 'qa.k.sevSub.W': 'to check',
@@ -851,26 +853,26 @@
 
   /* ---------------- Табууд ---------------- */
   // «Цооногоор» (holes) таб 2026-12-14-нд хасагдсан — #holes / ?tab=holes нь «Өдөр тутмын бүртгэл» рүү очно
-  const TABS = ['days', 'overview', 'orders', 'insp', 'qa', 'qcx', 'sum', 'rel', 'dq'];
+  const TABS = ['days', 'overview', 'orders', 'insp', 'qa', 'qcx', 'sum', 'rel', 'pdf', 'dq'];
   let ADMIN = false, WANT_DQ = false;
   function setAdmin(v) {
     ADMIN = !!v; document.body.classList.toggle('is-admin', ADMIN);
     if (ADMIN && WANT_DQ && ROWS.length) { setTab('dq'); return; }
     if (!ADMIN && TAB === 'dq') setTab('days');
-    DQ_CACHE = null; if (ROWS.length) renderTab();
+    DQ_CACHE = null; if (ROWS.length || TAB === 'pdf') renderTab();
   }
   function setTab(name, noHash) {
     if (!TABS.includes(name)) name = 'days';
     if (name === 'dq' && !ADMIN) { WANT_DQ = true; name = 'days'; noHash = true; } else WANT_DQ = false;
     TAB = name;
-    document.body.classList.toggle('is-sum', name === 'sum' || name === 'rel' || name === 'qcx');
+    document.body.classList.toggle('is-sum', name === 'sum' || name === 'rel' || name === 'qcx' || name === 'pdf');
     document.querySelectorAll('.tabs [role=tab]').forEach((b) => b.setAttribute('aria-selected', String(b.id === 't-' + name)));
     document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('on', p.id === 'p-' + name));
     if (!noHash) history.replaceState(null, '', '#' + name);
     tipHide(); renderTab();
   }
   function renderTab() {
-    if (!ROWS.length && !PLAN.size && TAB !== 'sum' && TAB !== 'rel' && TAB !== 'qcx') return;
+    if (!ROWS.length && !PLAN.size && TAB !== 'sum' && TAB !== 'rel' && TAB !== 'qcx' && TAB !== 'pdf') return;
     if (TAB === 'overview') renderOverview();
     else if (TAB === 'holes') renderHoles();
     else if (TAB === 'days') renderDays();
@@ -880,6 +882,7 @@
     else if (TAB === 'sum') renderSum();
     else if (TAB === 'rel') renderRel();
     else if (TAB === 'qcx') renderQcx();
+    else if (TAB === 'pdf') renderPdf();
     else if (TAB === 'dq') renderDQ();
   }
   // Цооногийн холбоос (бусад хэрэгсэл, хүснэгтийн мөр): «Өдөр тутмын бүртгэл»-ийг тухайн цооногоор шүүж нээнэ
@@ -2245,7 +2248,7 @@
     } catch (e) { SM.st = 'err'; SM.err = (e && e.message) || String(e); }
     if (window.SUMTAB) { window.SUMTAB.state.cache = {}; window.SUMTAB.state.stat = {}; }
     RL.st = 'idle'; QX.st = 'idle';
-    if (TAB === 'sum') renderSum(); else if (TAB === 'rel') renderRel(); else if (TAB === 'qcx') renderQcx();
+    if (TAB === 'sum') renderSum(); else if (TAB === 'rel') renderRel(); else if (TAB === 'qcx') renderQcx(); else if (TAB === 'pdf') renderPdf();
   }
   async function sumLoadData(k) {   // тухайн туршилтын бүх багана
     if (SM.dataSt[k] === 'ok' || SM.dataSt[k] === 'load') return;
@@ -2885,6 +2888,14 @@
     window.QCX.render(body, { rows: SM.rows, dataOf: (oid) => SM.data[oid], stamp: QX.stamp, inspN: QX.siN, inspOf: (sid) => QX.ins.get(String(sid || '').toUpperCase()), inspAll: () => QX.ins, today: ubDate(Date.now()),
       speedRows: QX.speed, speedStamp: QX.stamp, admin: ADMIN, hardOf: (sid, hole, fr) => (SR.recs.length ? sumHard(sid, hole, fr) : null),
       get lang() { return LANG; }, lithName, labOnly: (h) => LAB_ONLY.has(String(h || '').toUpperCase()), holeRank, onSample: (sid) => sumOpen(sid), loadLib, saveBlob });
+  }
+
+  /* ---------------- «Тайлан (PDF)» (pdfx.js) — туршилт хийгдсэн дээжийн PDF тайлан бүрэн эсэх ---------------- */
+  function renderPdf() {
+    if (!window.PDFX || !window.PDFX_CORE) { $('pxBody').textContent = t('err.lib'); return; }
+    if (SM.st === 'idle') loadSum();
+    window.PDFX.render($('pxBody'), { api: phApi(), url: CONFIG.rep, odBase: CONFIG.repOd, admin: ADMIN, get lang() { return LANG; }, idb,
+      tested: () => (SM.st === 'ok' ? SM.rows : null), sumState: () => ({ st: SM.st, err: SM.err }), onSample: (sid) => sumOpen(sid) });
   }
 
   /* ---------------- 5. Өгөгдлийн чанар ---------------- */
