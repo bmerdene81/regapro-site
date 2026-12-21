@@ -13,7 +13,7 @@
     mn: {
       'n.bts': 'Суналт', 'n.ucs': 'Нэг тэнхлэг', 'n.tri': 'Гурван тэнхлэг', 'n.dsh': 'Шилжээс', 'n.slk': 'Слайк', 'n.msn': 'Ч. мэдр.',
       hole: 'Цооног', allHoles: 'Бүх цооног', allTests: 'Бүх туршилт', q: 'Лаб № эсвэл дээж хайх', lab: 'Лаб №', sid: 'Дээжийн дугаар', depth: 'Гүн, м', total: 'Нийт',
-      mMiss: 'Зөвхөн дутуу', mExtra: 'НХ-д алга', mAll: 'Бүгд', kTested: 'туршилт хийгдсэн (Нэгдсэн хүснэгт)', kHave: 'PDF тайлантай · {0}', kMiss: 'PDF тайлан дутуу', kExtra: 'PDF бий, Нэгдсэн хүснэгтэд алга', dupNote: 'Дубликат дээж (лаб дугаар _D) {0} — PDF тайланд ордоггүй тул тооцоогүй.',
+      mMiss: 'Зөвхөн дутуу', mExtra: 'НХ-д алга', mAll: 'Бүгд', kTested: 'туршилт хийгдсэн (Нэгдсэн хүснэгт)', kHave: 'PDF тайлантай · {0}', kMiss: 'PDF тайлан дутуу', kExtra: 'PDF бий, Нэгдсэн хүснэгтэд алга', dupNote: 'Дубликат дээж (лаб дугаар _D) {0} — PDF тайланд ордоггүй тул тооцоогүй.', labTag: 'Лаб-д нэмэлт', labTip: 'Лабораторид нэмэлтээр ирсэн', kLab: 'Лаб-д нэмэлт: {0}', grpMain: 'Үндсэн цооног · {0} · PDF {1} / {2}', grpLab: 'Лаб-д нэмэлт · {0} · PDF {1} / {2}', mainHoles: 'Үндсэн цооног', labHoles: 'Лаб-д нэмэлт',
       matrix: 'Цооног × туршилт', matrixSub: '— мөр дээр дарвал доорх жагсаалт тэр цооногоор шүүгдэнэ', list: 'Дээж бүрээр', missN: '{0} дутуу', full: 'бүрэн',
       noPdf: 'PDF алга', subMiss: '{0} алга', extra: 'PDF бий · НХ-д алга', allOk: 'Шүүлтэд тохирох дутуу тайлан алга.', noData: 'PDF тайлан хараахан уншигдаагүй байна. Админ «PDF тайлан шинэчлэх» товчоор уншуулна.',
       sumWait: 'Нэгдсэн хүснэгтийг ачаалж байна…', sumErr: 'Нэгдсэн хүснэгт ачаалагдсангүй: {0}', legend: '✓ — туршилт хийгдсэн, PDF тайлан бий · улаан — Нэгдсэн хүснэгтэд үр дүн бий, PDF алга · цэнхэр — PDF бий, Нэгдсэн хүснэгтэд алга · хоосон — туршилт хийгдээгүй.',
@@ -26,7 +26,7 @@
     en: {
       'n.bts': 'Tensile', 'n.ucs': 'UCS', 'n.tri': 'Triaxial', 'n.dsh': 'Direct shear', 'n.slk': 'Slake', 'n.msn': 'Moist. sens.',
       hole: 'Hole', allHoles: 'All holes', allTests: 'All tests', q: 'Search lab no. or sample', lab: 'Lab no.', sid: 'Sample ID', depth: 'Depth, m', total: 'Total',
-      mMiss: 'Missing only', mExtra: 'Not in summary', mAll: 'All', kTested: 'tests done (summary sheet)', kHave: 'with PDF report · {0}', kMiss: 'PDF report missing', kExtra: 'PDF exists, not in summary sheet', dupNote: 'Duplicate samples (lab ID _D) {0} — not in the PDF reports, so not counted.',
+      mMiss: 'Missing only', mExtra: 'Not in summary', mAll: 'All', kTested: 'tests done (summary sheet)', kHave: 'with PDF report · {0}', kMiss: 'PDF report missing', kExtra: 'PDF exists, not in summary sheet', dupNote: 'Duplicate samples (lab ID _D) {0} — not in the PDF reports, so not counted.', labTag: 'Lab extra', labTip: 'Added to the lab separately', kLab: 'Lab extra: {0}', grpMain: 'Main holes · {0} · PDF {1} / {2}', grpLab: 'Lab extra · {0} · PDF {1} / {2}', mainHoles: 'Main holes', labHoles: 'Lab extra',
       matrix: 'Hole × test', matrixSub: '— click a row to filter the list below', list: 'By sample', missN: '{0} missing', full: 'complete',
       noPdf: 'no PDF', subMiss: '{0} missing', extra: 'PDF · not in summary', allOk: 'No missing reports for this filter.', noData: 'PDF reports have not been read yet. An admin reads them with «Update PDF reports».',
       sumWait: 'Loading the summary sheet…', sumErr: 'Summary sheet did not load: {0}', legend: '✓ — test done, PDF report exists · red — result in summary sheet, no PDF · blue — PDF exists, not in summary sheet · empty — test not done.',
@@ -45,6 +45,10 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = (v, d) => (v == null || v === '' ? '' : typeof v === 'number' ? (d === 'x' ? v.toFixed(2) : String(+v.toFixed(d == null ? 2 : d))) : String(v));
   const holeOfLab = (lab) => String(lab || '').split('_')[0];
+  // «Лаб-д нэмэлт» цооног — «Өдөр тутмын бүртгэл»-тэй ижил (app.js typeOf === 'lab')
+  const isLab = (h) => !!(h && h !== '—' && CTX && CTX.isLab && CTX.isLab(h));
+  const labTag = () => '<span class="px-lt" title="' + esc(t('labTip')) + '">· ' + esc(t('labTag')) + '</span>';
+  const holeHit = (h) => !S.hole || (S.hole === '@main' ? !isLab(h) : S.hole === '@lab' ? isLab(h) : h === S.hole);
   const store = { get(k, d) { try { const v = localStorage.getItem('lp_pdf_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('lp_pdf_' + k, JSON.stringify(v)); } catch (e) { /* */ } } };
 
   /* ---------- өгөгдөл ---------- */
@@ -70,7 +74,7 @@
   }
 
   /* ---------- бүрэн эсэх: Нэгдсэн хүснэгт (туршилт хийгдсэн) ↔ PDF тайлан ---------- */
-  const normLab = (x) => String(x || '').trim().toUpperCase().replace(/\s+/g, '');
+  const normLab = (x) => String(x || '').trim().toUpperCase().replace(/\s+/g, '').replace(/^GTE_(?=\d{5}_)/, '');   // НХ: «GTE_26201_001» = PDF: «26201_001»
   const isDup = (x) => /_D$/.test(normLab(x));   // дубликат дээж (25171_005_D) — PDF тайланд ордоггүй
   const baseLab = (x) => normLab(x).replace(/^(\d{5}_\d{3})_?([A-Z])$/, '$1');
   const subOf = (x) => { const m = /^\d{5}_\d{3}_?([A-Z])$/.exec(normLab(x)); return m ? m[1] : ''; };
@@ -122,21 +126,26 @@
     const C = coverage(); if (!C) { BODY.innerHTML = adm + '<p class="muted">' + esc(t('sumWait')) + '</p>'; wireAdmin(); return; }
     const cells = C.list.filter((c) => c.units.length || c.extra);
     const holes = [...new Set(cells.map((c) => c.hole).filter(Boolean))].sort(holeOrder);
-    if (S.hole && !holes.includes(S.hole)) S.hole = '';
+    if (S.hole && S.hole[0] !== '@' && !holes.includes(S.hole)) S.hole = '';
+    const anyLab = holes.some(isLab);
     const all = totals(cells), pct = all.t ? (100 * all.h / all.t).toFixed(1) + '%' : '–';
+    const lt = totals(cells.filter((c) => isLab(c.hole))), ks = (n) => (anyLab ? '<span class="px-ks">' + esc(t('kLab', n)) + '</span>' : '');
     // цооног × туршилт
     const byH = new Map(); cells.forEach((c) => { const h = c.hole || '—'; if (!byH.has(h)) byH.set(h, []); byH.get(h).push(c); });
-    const mtx = [...byH.keys()].sort(holeOrder).map((h) => {
+    const hRow = (h) => {
       const cs = byH.get(h), tot = totals(cs);
-      return '<tr class="px-hr' + (h === S.hole ? ' on' : '') + '" data-h="' + esc(h) + '"><td><b>' + esc(h) + '</b></td>' + TESTS.map((k) => {
+      return '<tr class="px-hr' + (h === S.hole ? ' on' : '') + '" data-h="' + esc(h) + '"><td><b>' + esc(h) + '</b>' + (isLab(h) ? labTag() : '') + '</td>' + TESTS.map((k) => {
         const tt = totals(cs.filter((c) => c.k === k)); if (!tt.t) return '<td class="px-m">' + (tt.x ? '<span class="px-ex">+' + tt.x + '</span>' : '—') + '</td>';
         const w = Math.round(100 * tt.h / tt.t);
         return '<td class="px-m">' + tt.h + '/' + tt.t + '<div class="px-b"><i style="width:' + w + '%"></i></div></td>';
       }).join('') + '<td>' + (!tot.t ? '<span class="px-ex">' + (tot.x ? '+' + tot.x : '—') + '</span>' : tot.m ? '<span class="px-no">' + esc(t('missN', tot.m)) + '</span>' : '<span class="px-ok">' + esc(t('full')) + '</span>') + '</td></tr>';
-    }).join('');
+    };
+    const hAll = [...byH.keys()].sort(holeOrder), hMain = hAll.filter((h) => !isLab(h)), hLab = hAll.filter(isLab);
+    const grp = (hs, key, cls) => { const tt = totals(hs.flatMap((h) => byH.get(h))); return '<tr class="px-g' + cls + '"><td colspan="' + (TESTS.length + 2) + '">' + esc(t(key, hs.length, tt.h, tt.t)) + '</td></tr>'; };
+    const mtx = hLab.length ? grp(hMain, 'grpMain', '') + hMain.map(hRow).join('') + grp(hLab, 'grpLab', ' lb') + hLab.map(hRow).join('') : hAll.map(hRow).join('');
     // дээжийн жагсаалт
     const q = S.q.trim().toLowerCase();
-    let cs = cells.filter((c) => (!S.hole || c.hole === S.hole) && (!S.test || c.k === S.test) && (!q || (c.lab + ' ' + c.sid).toLowerCase().includes(q)));
+    let cs = cells.filter((c) => holeHit(c.hole) && (!S.test || c.k === S.test) && (!q || (c.lab + ' ' + c.sid).toLowerCase().includes(q)));
     if (S.mode === 'miss') cs = cs.filter((c) => c.miss.length);
     else if (S.mode === 'extra') cs = cs.filter((c) => c.extra);
     const bySample = new Map(); cs.forEach((c) => { if (!bySample.has(c.lab)) bySample.set(c.lab, { lab: c.lab, sid: c.sid, hole: c.hole, fr: c.fr, to: c.to, T: {} }); const s = bySample.get(c.lab); s.T[c.k] = c; if (!s.sid) s.sid = c.sid; if (s.fr == null) { s.fr = c.fr; s.to = c.to; } });
@@ -152,18 +161,18 @@
       return '<td>' + b('ok', '✓ ' + esc(ok)) + ' ' + b('no', esc(t('subMiss', c.miss.join(', ')))) + '</td>';
     };
     BODY.innerHTML = adm + (S.rows.length ? '' : '<p class="muted">' + esc(t('noData')) + '</p>') +
-      '<div class="px-k"><div><b>' + all.t + '</b><small>' + esc(t('kTested')) + '</small></div><div class="g"><b>' + all.h + '</b><small>' + esc(t('kHave', pct)) + '</small></div>' +
-      '<div class="' + (all.m ? 'r' : '') + '"><b>' + all.m + '</b><small>' + esc(t('kMiss')) + '</small></div><div><b>' + all.x + '</b><small>' + esc(t('kExtra')) + '</small></div></div>' +
+      '<div class="px-k"><div><b>' + all.t + '</b><small>' + esc(t('kTested')) + '</small>' + ks(lt.t) + '</div><div class="g"><b>' + all.h + '</b><small>' + esc(t('kHave', pct)) + '</small>' + ks(lt.h) + '</div>' +
+      '<div class="' + (all.m ? 'r' : '') + '"><b>' + all.m + '</b><small>' + esc(t('kMiss')) + '</small>' + ks(lt.m) + '</div><div><b>' + all.x + '</b><small>' + esc(t('kExtra')) + '</small></div></div>' +
       (C.dup ? '<p class="px-note">' + esc(t('dupNote', C.dup)) + '</p>' : '') +
       '<h3 class="px-h">' + esc(t('matrix')) + ' <small>' + esc(t('matrixSub')) + '</small></h3>' +
       '<div class="px-tw px-mw"><table class="px-t"><thead><tr><th>' + esc(t('hole')) + '</th>' + TESTS.map((k) => '<th>' + esc(t('n.' + k)) + '</th>').join('') + '<th>' + esc(t('total')) + '</th></tr></thead><tbody>' + mtx + '</tbody></table></div>' +
       '<h3 class="px-h">' + esc(t('list')) + '</h3>' +
-      '<div class="px-bar"><select id="pxHole" aria-label="' + esc(t('hole')) + '"><option value="">' + esc(t('allHoles')) + '</option>' + holes.map((h) => '<option' + (h === S.hole ? ' selected' : '') + '>' + esc(h) + '</option>').join('') + '</select>' +
+      '<div class="px-bar"><select id="pxHole" aria-label="' + esc(t('hole')) + '"><option value="">' + esc(t('allHoles')) + '</option>' + (anyLab ? '<option value="@main"' + (S.hole === '@main' ? ' selected' : '') + '>' + esc(t('mainHoles')) + '</option><option value="@lab"' + (S.hole === '@lab' ? ' selected' : '') + '>' + esc(t('labHoles')) + '</option>' : '') + holes.map((h) => '<option' + (h === S.hole ? ' selected' : '') + '>' + esc(h) + '</option>').join('') + '</select>' +
       '<select id="pxTest" aria-label="' + esc(t('allTests')) + '"><option value="">' + esc(t('allTests')) + '</option>' + TESTS.map((k) => '<option value="' + k + '"' + (k === S.test ? ' selected' : '') + '>' + esc(t('n.' + k)) + '</option>').join('') + '</select>' +
       '<div class="px-seg" role="group">' + [['miss', 'mMiss'], ['extra', 'mExtra'], ['all', 'mAll']].map(([m, l]) => '<button type="button" data-m="' + m + '" aria-pressed="' + (S.mode === m) + '">' + esc(t(l)) + '</button>').join('') + '</div>' +
       '<input type="search" id="pxQ" placeholder="' + esc(t('q')) + '" aria-label="' + esc(t('q')) + '" value="' + esc(S.q) + '"></div>' +
       '<div class="px-lay"><div class="px-tw">' + (samples.length ? '<table class="px-t"><thead><tr><th>' + esc(t('lab')) + '</th><th>' + esc(t('sid')) + '</th><th>' + esc(t('depth')) + '</th>' + cols.map((k) => '<th>' + esc(t('n.' + k)) + '</th>').join('') + '</tr></thead><tbody>' +
-      samples.slice(0, 800).map((s) => '<tr' + (S.sel && S.sel.startsWith(s.lab + '|') ? ' class="on"' : '') + '><td><b>' + esc(s.lab) + '</b></td><td>' + (CTX.onSample && s.sid ? '<a href="#" class="px-s" data-sid="' + esc(s.sid) + '">' + esc(s.sid) + '</a>' : esc(s.sid)) + '</td>' +
+      samples.slice(0, 800).map((s) => '<tr' + (S.sel && S.sel.startsWith(s.lab + '|') ? ' class="on"' : '') + '><td><b>' + esc(s.lab) + '</b>' + (isLab(s.hole) ? labTag() : '') + '</td><td>' + (CTX.onSample && s.sid ? '<a href="#" class="px-s" data-sid="' + esc(s.sid) + '">' + esc(s.sid) + '</a>' : esc(s.sid)) + '</td>' +
         '<td class="n">' + (s.fr != null ? esc(fmt(s.fr, 'x')) + '–' + esc(fmt(s.to, 'x')) : '') + '</td>' + cols.map((k) => cellHtml(s.T[k])).join('') + '</tr>').join('') + '</tbody></table>' +
       (samples.length > 800 ? '<p class="muted">… +' + (samples.length - 800) + '</p>' : '') : '<p class="muted px-pad">' + esc(t('allOk')) + '</p>') + '</div><aside class="px-d" id="pxD2">' + detail(C) + '</aside></div>' +
       '<p class="note">' + esc(t('legend')) + '</p>';
