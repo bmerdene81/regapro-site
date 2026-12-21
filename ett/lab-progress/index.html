@@ -581,6 +581,39 @@ body.is-sum .layout{grid-template-columns:minmax(0,1fr)}
 @media (max-width:520px){
   #p-sum .tgrid{grid-template-columns:minmax(0,1fr)}
 }
+/* Тайлан (PDF) — pdfx.js (2026-12-21) */
+.px-adm{border:1px dashed #e0b44c;background:#fffaf0;border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.px-ab{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.px-dir{font-size:12px;color:var(--ink-3,#5b6670)}
+.px-msg{font-size:12.5px;margin-top:6px;min-height:1em}.px-msg.err{color:#a32d2d}.px-msg.ok{color:#2e7d32}.px-msg.warn{color:#8a5a00}
+.px-note{font-size:11.5px;color:var(--ink-3,#5b6670);margin-top:4px}
+.px-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0 10px}
+.px-bar select,.px-bar input[type=search]{border:1px solid #cfd8e0;border-radius:8px;padding:6px 9px;font:inherit;font-size:13px;background:#fff}
+.px-bar input[type=search]{min-width:200px}
+.px-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px}
+.px-k>div{border:1px solid #dbe3ea;border-radius:10px;padding:8px 10px;background:#fff}.px-k b{display:block;font-size:20px}.px-k small{font-size:11.5px;color:var(--ink-3,#5b6670)}
+.px-k>div.r b{color:#a32d2d}.px-k>div.g b{color:#2e7d32}
+.px-h{font-size:14px;margin:14px 0 6px}.px-h small{font-weight:400;color:var(--ink-3,#5b6670);font-size:12px}
+.px-mw{max-height:340px}.px-hr{cursor:pointer}.px-hr:hover td{background:#f5f8fa}.px-m{font-variant-numeric:tabular-nums}
+.px-b{height:5px;border-radius:3px;background:#f6d5d5;overflow:hidden;margin-top:3px;width:80px}.px-b i{display:block;height:100%;background:#2e8b3a}
+.px-no{display:inline-block;background:#fdecea;color:#a32d2d;border:1px solid #efb0b0;border-radius:6px;padding:0 6px;font-size:11.5px}.px-ok{color:#2e7d32;font-weight:600}.px-ex{color:#0C447C;font-size:11.5px}
+.px-seg{display:inline-flex;border:1px solid #cfd8e0;border-radius:8px;overflow:hidden}.px-seg button{border:0;background:#fff;padding:6px 10px;font:inherit;font-size:12.5px;cursor:pointer}.px-seg button[aria-pressed=true]{background:#0C2839;color:#fff}
+.px-v.ok{border-color:#b9dcb9;background:#eef7ee;color:#2e7d32}.px-v.no{border-color:#efb0b0;background:#fdecea;color:#a32d2d}.px-v.x{border-color:#b5d4f4;background:#E6F1FB;color:#0C447C}
+.px-pad{padding:8px 12px;margin:0}.px-w{color:#a32d2d}
+.px-lay{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px;align-items:start}
+.px-tw{overflow:auto;max-height:640px;border:1px solid #dbe3ea;border-radius:10px}
+.px-t{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px}
+.px-t th{position:sticky;top:0;background:#0C2839;color:#fff;text-align:left;font-size:11px;font-weight:600;padding:8px 7px;white-space:nowrap;z-index:1}
+.px-t td{padding:6px 7px;border-top:1px solid #edf0f3;vertical-align:top;white-space:nowrap}.px-t td.n{text-align:right}
+.px-t tr.on td{background:#eaf1f6}
+.px-v{display:inline-block;border:1px solid #cfd8e0;border-radius:6px;padding:1px 6px;margin:0 3px 2px 0;background:#fbfcfd;font:inherit;font-size:12px;cursor:pointer;color:#0C2839}
+.px-v:hover{filter:brightness(.97)}
+.px-d{position:sticky;top:8px;border:1px solid #dbe3ea;border-radius:10px;background:#fff;padding:0;font-size:12.5px}
+.px-d:empty{display:none}
+.px-dh{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 0}.px-x{border:0;background:none;cursor:pointer;font-size:14px;color:#5b6670}
+.px-dm{padding:2px 12px 8px;color:#5b6670;font-size:11.5px;border-bottom:1px solid #edf0f3}
+.px-d dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0;padding:10px 12px}.px-d dt{color:#5b6670}.px-d dd{margin:0;font-weight:600}.px-d dd.px-f{font-weight:400;word-break:break-word}
+.px-d dd.px-w{color:#8a5a00}.px-d .btn{display:block;margin:0 12px 10px;text-align:center}
+@media (max-width:1100px){.px-lay{grid-template-columns:minmax(0,1fr)}.px-d{position:static}}
 </style>
 </head>
 <body>
@@ -612,6 +645,7 @@ body.is-sum .layout{grid-template-columns:minmax(0,1fr)}
   <button role="tab" id="t-qcx" aria-controls="p-qcx" aria-selected="false" data-i18n="tab.qcx">Чанарын хяналт QC/QA</button>
   <button role="tab" id="t-sum" aria-controls="p-sum" aria-selected="false" data-i18n="tab.sum">Нэгдсэн хүснэгт</button>
   <button role="tab" id="t-rel" aria-controls="p-rel" aria-selected="false" data-i18n="tab.rel">Статистик</button>
+  <button role="tab" id="t-pdf" aria-controls="p-pdf" aria-selected="false" data-i18n="tab.pdf">Тайлан (PDF)</button>
   <button role="tab" id="t-dq" class="adm" aria-controls="p-dq" aria-selected="false" data-i18n="tab.dq">Өгөгдлийн чанар</button>
   <button class="btn fbtn" type="button" id="filterToggle" aria-expanded="false" data-i18n="filters">Шүүлтүүр</button>
 </nav>
@@ -854,6 +888,11 @@ body.is-sum .layout{grid-template-columns:minmax(0,1fr)}
       </div>
     </section>
 
+    <!-- Тайлан (PDF) — pdfx.js -->
+    <section class="panel" id="p-pdf" role="tabpanel" aria-labelledby="t-pdf">
+      <div class="card"><div class="hd"><h2 data-i18n="tab.pdf">Тайлан (PDF)</h2></div><div id="pxBody"></div></div>
+    </section>
+
     <!-- 7. Өгөгдлийн чанар -->
     <section class="panel adm" id="p-dq" role="tabpanel" aria-labelledby="t-dq">
       <div class="grid kpis dqk" id="dqKpis"></div>
@@ -910,7 +949,9 @@ body.is-sum .layout{grid-template-columns:minmax(0,1fr)}
 <script src="sumx.js?v=20261214n"></script>
 <script src="qcx.js?v=20261214n"></script>
 <script src="speedx.js?v=20261214n"></script>
-<script src="app.js?v=20261217a"></script>
+<script src="pdfcore.js?v=20261221a"></script>
+<script src="pdfx.js?v=20261221a"></script>
+<script src="app.js?v=20261221b"></script>
 <script src="tooltip.js?v=20261214n"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'lab-progress', base: '../' }); LP.boot();</script>
