@@ -1626,6 +1626,7 @@
       }
       el('a', { href: editUrl(r.oid), target: '_blank', rel: 'noopener', class: 'editl adm' }, atd, t('edit'));
     });
+    if (grouped) el('td', { colspan: 9 }, el('tr', { class: 'dgap', 'aria-hidden': 'true' }, body));   // сүүлийн карт ба «Нийт» мөрийн хоорондох зай
   }
   // Тайлбар: ээлжийн өнгө + эрэмбэлэх заавар
   function renderRecLegend() {
