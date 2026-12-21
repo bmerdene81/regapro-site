@@ -13,7 +13,7 @@
     mn: {
       'n.bts': 'Суналт', 'n.ucs': 'Нэг тэнхлэг', 'n.tri': 'Гурван тэнхлэг', 'n.dsh': 'Шилжээс', 'n.slk': 'Слайк', 'n.msn': 'Ч. мэдр.',
       hole: 'Цооног', allHoles: 'Бүх цооног', allTests: 'Бүх туршилт', q: 'Лаб № эсвэл дээж хайх', lab: 'Лаб №', sid: 'Дээжийн дугаар', depth: 'Гүн, м', total: 'Нийт',
-      mMiss: 'Зөвхөн дутуу', mExtra: 'НХ-д алга', mAll: 'Бүгд', kTested: 'туршилт хийгдсэн (Нэгдсэн хүснэгт)', kHave: 'PDF тайлантай · {0}', kMiss: 'PDF тайлан дутуу', kExtra: 'PDF бий, Нэгдсэн хүснэгтэд алга',
+      mMiss: 'Зөвхөн дутуу', mExtra: 'НХ-д алга', mAll: 'Бүгд', kTested: 'туршилт хийгдсэн (Нэгдсэн хүснэгт)', kHave: 'PDF тайлантай · {0}', kMiss: 'PDF тайлан дутуу', kExtra: 'PDF бий, Нэгдсэн хүснэгтэд алга', dupNote: 'Дубликат дээж (лаб дугаар _D) {0} — PDF тайланд ордоггүй тул тооцоогүй.',
       matrix: 'Цооног × туршилт', matrixSub: '— мөр дээр дарвал доорх жагсаалт тэр цооногоор шүүгдэнэ', list: 'Дээж бүрээр', missN: '{0} дутуу', full: 'бүрэн',
       noPdf: 'PDF алга', subMiss: '{0} алга', extra: 'PDF бий · НХ-д алга', allOk: 'Шүүлтэд тохирох дутуу тайлан алга.', noData: 'PDF тайлан хараахан уншигдаагүй байна. Админ «PDF тайлан шинэчлэх» товчоор уншуулна.',
       sumWait: 'Нэгдсэн хүснэгтийг ачаалж байна…', sumErr: 'Нэгдсэн хүснэгт ачаалагдсангүй: {0}', legend: '✓ — туршилт хийгдсэн, PDF тайлан бий · улаан — Нэгдсэн хүснэгтэд үр дүн бий, PDF алга · цэнхэр — PDF бий, Нэгдсэн хүснэгтэд алга · хоосон — туршилт хийгдээгүй.',
@@ -26,7 +26,7 @@
     en: {
       'n.bts': 'Tensile', 'n.ucs': 'UCS', 'n.tri': 'Triaxial', 'n.dsh': 'Direct shear', 'n.slk': 'Slake', 'n.msn': 'Moist. sens.',
       hole: 'Hole', allHoles: 'All holes', allTests: 'All tests', q: 'Search lab no. or sample', lab: 'Lab no.', sid: 'Sample ID', depth: 'Depth, m', total: 'Total',
-      mMiss: 'Missing only', mExtra: 'Not in summary', mAll: 'All', kTested: 'tests done (summary sheet)', kHave: 'with PDF report · {0}', kMiss: 'PDF report missing', kExtra: 'PDF exists, not in summary sheet',
+      mMiss: 'Missing only', mExtra: 'Not in summary', mAll: 'All', kTested: 'tests done (summary sheet)', kHave: 'with PDF report · {0}', kMiss: 'PDF report missing', kExtra: 'PDF exists, not in summary sheet', dupNote: 'Duplicate samples (lab ID _D) {0} — not in the PDF reports, so not counted.',
       matrix: 'Hole × test', matrixSub: '— click a row to filter the list below', list: 'By sample', missN: '{0} missing', full: 'complete',
       noPdf: 'no PDF', subMiss: '{0} missing', extra: 'PDF · not in summary', allOk: 'No missing reports for this filter.', noData: 'PDF reports have not been read yet. An admin reads them with «Update PDF reports».',
       sumWait: 'Loading the summary sheet…', sumErr: 'Summary sheet did not load: {0}', legend: '✓ — test done, PDF report exists · red — result in summary sheet, no PDF · blue — PDF exists, not in summary sheet · empty — test not done.',
@@ -71,15 +71,18 @@
 
   /* ---------- бүрэн эсэх: Нэгдсэн хүснэгт (туршилт хийгдсэн) ↔ PDF тайлан ---------- */
   const normLab = (x) => String(x || '').trim().toUpperCase().replace(/\s+/g, '');
-  const baseLab = (x) => normLab(x).replace(/^(\d{5}_\d{3})[A-Z]$/, '$1');
-  const subOf = (x) => { const m = /^\d{5}_\d{3}([A-Z])$/.exec(normLab(x)); return m ? m[1] : ''; };
+  const isDup = (x) => /_D$/.test(normLab(x));   // дубликат дээж (25171_005_D) — PDF тайланд ордоггүй
+  const baseLab = (x) => normLab(x).replace(/^(\d{5}_\d{3})_?([A-Z])$/, '$1');
+  const subOf = (x) => { const m = /^\d{5}_\d{3}_?([A-Z])$/.exec(normLab(x)); return m ? m[1] : ''; };
   let COV = null;
   function coverage() {
     const sum = CTX.tested ? CTX.tested() : null; if (!sum) return null;
     if (COV && COV.n === S.rows.length && COV.sn === sum.length && COV.at === S.at) return COV;
     const M = new Map(), get = (lab, k) => { const key = baseLab(lab) + '|' + k; let c = M.get(key); if (!c) { c = { key, lab: baseLab(lab), k, hole: '', sid: '', fr: null, to: null, t: new Set(), tAny: false, p: new Map(), pAny: [] }; M.set(key, c); } return c; };
+    let dup = 0;
     sum.forEach((r) => {
       if (!TESTS.includes(r.k) || !r.lab) return;
+      if (isDup(r.lab)) { dup++; return; }
       const c = get(r.lab, r.k), sb = subOf(r.lab);
       if (sb) c.t.add(sb); else c.tAny = true;
       c.hole = c.hole || r.hole || ''; c.sid = c.sid || r.sid || ''; if (c.fr == null && r.fr != null) { c.fr = r.fr; c.to = r.to; }
@@ -99,7 +102,7 @@
         else { const ok = c.pAny.length > 0; c.units.push({ sb: '', ok }); if (!ok) c.miss.push(''); }
       } else if (c.pAny.length) c.extra = true;
     });
-    COV = { n: S.rows.length, sn: sum.length, at: S.at, M, list: [...M.values()] };
+    COV = { n: S.rows.length, sn: sum.length, at: S.at, M, list: [...M.values()], dup };
     return COV;
   }
   function holeOrder(a, b) { return String(a).localeCompare(String(b)); }
@@ -151,6 +154,7 @@
     BODY.innerHTML = adm + (S.rows.length ? '' : '<p class="muted">' + esc(t('noData')) + '</p>') +
       '<div class="px-k"><div><b>' + all.t + '</b><small>' + esc(t('kTested')) + '</small></div><div class="g"><b>' + all.h + '</b><small>' + esc(t('kHave', pct)) + '</small></div>' +
       '<div class="' + (all.m ? 'r' : '') + '"><b>' + all.m + '</b><small>' + esc(t('kMiss')) + '</small></div><div><b>' + all.x + '</b><small>' + esc(t('kExtra')) + '</small></div></div>' +
+      (C.dup ? '<p class="px-note">' + esc(t('dupNote', C.dup)) + '</p>' : '') +
       '<h3 class="px-h">' + esc(t('matrix')) + ' <small>' + esc(t('matrixSub')) + '</small></h3>' +
       '<div class="px-tw px-mw"><table class="px-t"><thead><tr><th>' + esc(t('hole')) + '</th>' + TESTS.map((k) => '<th>' + esc(t('n.' + k)) + '</th>').join('') + '<th>' + esc(t('total')) + '</th></tr></thead><tbody>' + mtx + '</tbody></table></div>' +
       '<h3 class="px-h">' + esc(t('list')) + '</h3>' +
