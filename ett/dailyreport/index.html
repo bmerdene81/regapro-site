@@ -307,14 +307,19 @@ th[aria-sort=ascending] .sortb,th[aria-sort=descending] .sortb{color:var(--navy-
 .drt tfoot tr.totrow td:first-child{border-radius:0 0 0 10px}.drt tfoot tr.totrow td:last-child{border-radius:0 0 10px 0}
 .drt tfoot td.num{font-size:16px}
 .drt tfoot td small{color:#9fb6c7}
-/* А хувилбар (2026-12-21): огноогоор бүлэглэсэн үед өдөр бүр нэг хүрээтэй карт */
-.drt.grp tr.dgap td{height:10px;padding:0;border:0;background:transparent}
-.drt.grp tr.dg td{border:1.5px solid #1B4560;border-bottom:0;border-radius:10px 10px 0 0}
-.drt.grp tbody tr:not(.dg):not(.dgap) td:first-child{border-left:1.5px solid #1B4560}
-.drt.grp tbody tr:not(.dg):not(.dgap) td:last-child{border-right:1.5px solid #1B4560}
-.drt.grp tbody tr.dl td{border-bottom:1.5px solid #1B4560}
-.drt.grp tbody tr.dl td:first-child{border-radius:0 0 0 10px}.drt.grp tbody tr.dl td:last-child{border-radius:0 0 10px 0}
-html[data-theme="dark"] .drt.grp tr.dg td,html[data-theme="dark"] .drt.grp tbody tr:not(.dg):not(.dgap) td:first-child,html[data-theme="dark"] .drt.grp tbody tr:not(.dg):not(.dgap) td:last-child,html[data-theme="dark"] .drt.grp tbody tr.dl td{border-color:#4f7c9c}
+/* А хувилбар (2026-12-21): огноогоор бүлэглэсэн үед өдөр бүр нэг хүрээтэй карт.
+   1-р хувилбар: толгой, хоёр хажуу, хөл — нэг нимгэн хар хөх хүрээ; картууд дотор нь 8px зайтай */
+.drt.grp{--cl:#1B4560;--dv:#edf0f3;border:2px solid #0C2839;border-radius:12px}
+.drt.grp tbody td{background-clip:padding-box;border-bottom:0}
+.drt.grp tr.dgap td{height:8px;padding:0;border:0;background:transparent}
+.drt.grp tr.dg td{border:0 solid transparent;border-width:0 8px;border-radius:18px 18px 0 0;box-shadow:inset 0 1.5px 0 var(--cl),inset 1.5px 0 0 var(--cl),inset -1.5px 0 0 var(--cl)}
+.drt.grp tbody tr:not(.dg):not(.dgap) td{box-shadow:inset 0 -1px 0 var(--dv)}
+.drt.grp tbody tr:not(.dg):not(.dgap) td:first-child{border-left:8px solid transparent;box-shadow:inset 1.5px 0 0 var(--cl),inset 0 -1px 0 var(--dv)}
+.drt.grp tbody tr:not(.dg):not(.dgap) td:last-child{border-right:8px solid transparent;box-shadow:inset -1.5px 0 0 var(--cl),inset 0 -1px 0 var(--dv)}
+.drt.grp tbody tr.dl td{box-shadow:inset 0 -1.5px 0 var(--cl)!important}
+.drt.grp tbody tr.dl td:first-child{border-radius:0 0 0 18px;box-shadow:inset 1.5px 0 0 var(--cl),inset 0 -1.5px 0 var(--cl)!important}
+.drt.grp tbody tr.dl td:last-child{border-radius:0 0 18px 0;box-shadow:inset -1.5px 0 0 var(--cl),inset 0 -1.5px 0 var(--cl)!important}
+html[data-theme="dark"] .drt.grp{--cl:#4f7c9c;--dv:rgba(255,255,255,.08);border-color:#2f5a78}
 .rleg{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
 .rleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 @media print{.drt thead th,.drt tfoot tr.totrow td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
@@ -620,7 +625,7 @@ dialog#expDlg::backdrop{background:rgba(8,28,41,.5)}
 <script src="../shared/tools.js?v=20261215g"></script>
 <script src="../shared/ett.js?v=20261216a"></script>
 <script src="../shared/holepick.js?v=20261218a"></script>
-<script src="app.js?v=20261221a"></script>
+<script src="app.js?v=20261221b"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'dailyreport', base: '../' }); DR.boot();</script>
 </body>
