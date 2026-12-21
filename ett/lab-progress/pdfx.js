@@ -11,7 +11,8 @@
   const DIR2T = [[/tensile/i, 'bts'], [/uniaxial/i, 'ucs'], [/triaxial/i, 'tri'], [/shear/i, 'dsh'], [/slake/i, 'slk'], [/moisture\s*sens/i, 'msn']];
   const I18N = {
     mn: {
-      'n.bts': 'Суналт', 'n.ucs': 'Нэг тэнхлэг', 'n.tri': 'Гурван тэнхлэг', 'n.dsh': 'Шилжээс', 'n.slk': 'Слайк', 'n.msn': 'Ч. мэдр.',
+      'n.bts': 'Суналт б.б.', 'n.ucs': 'Нэг тэнх. б.б.', 'n.tri': 'Гурван тэнх. б.б.', 'n.dsh': 'Шилжилт б.б.', 'n.slk': 'У. задрах тэсвэр', 'n.msn': 'Ч. мэдрэмтгий',
+      'f.bts': 'Суналтын бат бөх', 'f.ucs': 'Нэг тэнхлэгийн шахалтын бат бөх', 'f.tri': 'Гурван тэнхлэгийн шахалтын бат бөх', 'f.dsh': 'Шилжилтийн бат бөх', 'f.slk': 'Усанд задрах тэсвэр', 'f.msn': 'Чийгэнд мэдрэмтгий байдал',
       hole: 'Цооног', allHoles: 'Бүх цооног', allTests: 'Бүх туршилт', q: 'Лаб № эсвэл дээжийн дугаар', lab: 'Лаб №', sid: 'Дээжийн дугаар', depth: 'Гүн, м', total: 'Нийт',
       mMiss: 'PDF дутуу', mExtra: 'Нэгдсэн хүснэгтэд ороогүй дээж', mAll: 'Бүх дээж', fHole: 'Цооног', fTest: 'Туршилт', fShow: 'Харуулах', fFind: 'Хайх', pdfView: 'PDF харах', help: 'Ногоон «PDF харах» товч дээр дарж тайланг OneDrive дээр нээнэ. Улаан «PDF алга» — PDF тайлан олдоогүй. Нүдний хоосон хэсэг дээр дарвал баруун талд дэлгэрэнгүй гарна.',
       ttMiss: 'Туршилт хийгдсэн ч PDF тайлан нь олдоогүй дээжүүд.', ttExtra: 'PDF бий, гэхдээ Нэгдсэн хүснэгтэд үр дүн нь алга.', ttAll: 'Туршилт хийгдсэн бүх дээж. Тайланг ногоон «PDF харах» товчоор нээнэ.', ttN: '{0} дээж',
@@ -26,10 +27,17 @@
       scan: 'Файлуудыг жагсааж байна… {0}', plan: '{0} PDF · шинэ/өөрчлөгдсөн {1} · өмнө уншсан {2}', read: 'Уншиж байна {0}/{1} · {2}', done: 'Дууслаа: {0} PDF уншиж {1} тайлан хадгаллаа{2}.', errs: ', {0} алдаа',
       upToDate: 'Бүх PDF өмнө уншигдсан — шинэчлэх зүйл алга.', browser: 'Энэ хөтөч компьютерийн хавтас уншиж чадахгүй — Chrome эсвэл Edge ашиглана уу.', perm: 'Хавтас унших зөвшөөрөл өгөгдсөнгүй.', lib: 'PDF уншигч (pdf.js) ачаалагдсангүй.',
       notReport: 'Тайлангийн хуудас олдсонгүй', adminNote: 'PDF файл сайт руу хуулагдахгүй — зөвхөн дээжийн дугаар, файлын нэр, хуудас хадгалагдана.',
+      warnT: 'Анхааруулга: энд уншуулах PDF-үүд OneDrive дээрх PDF үр дүнгийн файлуудтай яг адилхан байх ёстой.',
+      warn: ['Сонгох хавтас нь OneDrive-ийн «Laboratory / Results / Lab Report - цооногоор ангилсан» хавтасны компьютер дээрх синк хийгдсэн хуулбар байна. Өөр хавтас, өөр хуулбар сонгохгүй.',
+        'Хавтас, файлын нэр, бүтэц OneDrive дээрхтэй ижил байна: цооног / туршилтын хавтас / файл (жишээ: WTSBH_25171 / 5. Tensile Strength / … .pdf). Сайтын «PDF харах» товч яг энэ замаар OneDrive дээрх файлыг нээдэг.',
+        'Шинэ PDF-ийг эхлээд OneDrive-д оруулна. Компьютер дээр синк дууссаны дараа «PDF тайлан шинэчлэх» дарна.',
+        'Зөвхөн компьютер дээрээ нэмсэн, нэрийг нь сольсон, өөр газар зөөсөн файлын «PDF харах» холбоос OneDrive дээр нээгдэхгүй.',
+        'OneDrive-аас устгасан эсвэл нэрийг нь сольсон файлын хуучин мөр жагсаалтад үлдэнэ (одоогоор автоматаар цэвэрлэгддэггүй).'],
       dTested: 'Туршсан', dFile: 'Файл', dPage: '{0}-р хуудас', open: 'PDF нээх ({0}-р хуудас)', openOd: 'OneDrive хавтас нээх', odView: 'харах', odViewTip: 'PDF тайланг OneDrive дээр нээх', odOpen: 'OneDrive-д нээх ({0}-р хуудас)', odHint: 'OneDrive дээр нээгдэнэ — «Татах» (Download) товчоор татна. Файл олон хуудастай бол дээрх хуудас руу гүйлгэнэ. Нээгдэхгүй бол OneDrive-ийн хавтсанд эрх хэрэгтэй.', close: 'Хаах', dNoPdf: 'Нэгдсэн хүснэгтэд үр дүн бий боловч PDF тайлан олдсонгүй.', dExtra: 'PDF бий, гэхдээ Нэгдсэн хүснэгтэд энэ туршилтын үр дүн нь алга.'
     },
     en: {
       'n.bts': 'Tensile', 'n.ucs': 'UCS', 'n.tri': 'Triaxial', 'n.dsh': 'Direct shear', 'n.slk': 'Slake', 'n.msn': 'Moist. sens.',
+      'f.bts': 'Tensile strength', 'f.ucs': 'Uniaxial compressive strength', 'f.tri': 'Triaxial compressive strength', 'f.dsh': 'Direct shear strength', 'f.slk': 'Slake durability', 'f.msn': 'Moisture sensitivity',
       hole: 'Hole', allHoles: 'All holes', allTests: 'All tests', q: 'Search lab no. or sample', lab: 'Lab no.', sid: 'Sample ID', depth: 'Depth, m', total: 'Total',
       mMiss: 'PDF missing', mExtra: 'Not in summary', mAll: 'All samples', fHole: 'Hole', fTest: 'Test', fShow: 'Show', fFind: 'Search', pdfView: 'View PDF', help: 'Click the green «View PDF» button to open the report in OneDrive. Red «no PDF» — no PDF report found. Click the empty part of a cell for details on the right.',
       ttMiss: 'Samples tested but with no PDF report found.', ttExtra: 'Samples with a PDF report but no result for this test in the summary sheet.', ttAll: 'All tested samples. Open the report with the green «View PDF» button.', ttN: '{0} samples',
@@ -44,9 +52,17 @@
       scan: 'Listing files… {0}', plan: '{0} PDF · new/changed {1} · already read {2}', read: 'Reading {0}/{1} · {2}', done: 'Done: read {0} PDF, saved {1} reports{2}.', errs: ', {0} errors',
       upToDate: 'All PDFs already read — nothing to update.', browser: 'This browser cannot read computer folders — use Chrome or Edge.', perm: 'Folder read permission was not given.', lib: 'PDF reader (pdf.js) did not load.',
       notReport: 'No report page found', adminNote: 'PDF files are not copied to the site — only sample IDs, file names and pages are stored.',
+      warnT: 'Warning: the PDFs read here must be exactly the same as the PDF result files in OneDrive.',
+      warn: ['Choose the computer’s synced copy of the OneDrive folder «Laboratory / Results / Lab Report - цооногоор ангилсан» — no other folder or copy.',
+        'Folder names, file names and structure must match OneDrive: hole / test folder / file (e.g. WTSBH_25171 / 5. Tensile Strength / … .pdf). The site’s «View PDF» button opens the OneDrive file by exactly this path.',
+        'Put new PDFs into OneDrive first. Press «Update PDF reports» after the computer has finished syncing.',
+        '«View PDF» will not open files that were only added, renamed or moved on this computer.',
+        'Rows for files deleted or renamed in OneDrive stay in the list (not cleaned up automatically yet).'],
       dTested: 'Tested', dFile: 'File', dPage: 'page {0}', open: 'Open PDF (page {0})', openOd: 'Open OneDrive folder', odView: 'view', odViewTip: 'Open the PDF report in OneDrive', odOpen: 'Open in OneDrive (page {0})', odHint: 'Opens in OneDrive — use «Download» to save it. In a multi-page file, scroll to the page above. If it does not open, you need access to the OneDrive folder.', close: 'Close', dNoPdf: 'The summary sheet has a result but no PDF report was found.', dExtra: 'The summary sheet has no result for this test.'
     }
   };
+  // Нэршлийн стандарт: shared/tools.js → window.ETT_TEST_NAMES (s = товч, f = дэлгэрэнгүй)
+  if (window.ETT_TEST_NAMES) TESTS.forEach((k) => { const n = window.ETT_TEST_NAMES[k]; if (n) { I18N.mn['n.' + k] = n.s; I18N.mn['f.' + k] = n.f; } });
   const S = { st: 'idle', err: '', rows: [], at: 0, hole: '', test: '', q: '', mode: 'miss', sel: null, run: false, stop: false, dirName: '', dirH: null, msg: '', msgKind: '' };
   let CTX = null, BODY = null;
   const $q = (s) => BODY.querySelector(s);
@@ -136,7 +152,8 @@
   function draw() {
     if (!BODY) return;
     if (CTX.tipHide) CTX.tipHide();
-    const adm = CTX.admin ? '<div class="px-adm"><div class="px-ab"><button type="button" class="btn primary" id="pxGo"' + tt(t('go'), t('ttGo')) + '>' + esc(t('go')) + '</button>' +
+    const warn = '<div class="px-warn" role="note"><b>⚠ ' + esc(t('warnT')) + '</b><ul>' + (L().warn || []).map((l) => '<li>' + esc(l) + '</li>').join('') + '</ul></div>';
+    const adm = CTX.admin ? '<div class="px-adm">' + warn + '<div class="px-ab"><button type="button" class="btn primary" id="pxGo"' + tt(t('go'), t('ttGo')) + '>' + esc(t('go')) + '</button>' +
       '<button type="button" class="btn" id="pxPick"' + tt(t('pick'), t('ttPick')) + '>' + esc(t('pick')) + '</button><button type="button" class="btn" id="pxStop" hidden' + tt(t('stop'), t('ttStop')) + '>' + esc(t('stop')) + '</button>' +
       '<span class="px-dir" id="pxDir"></span></div><div class="px-msg" id="pxMsg" role="status" aria-live="polite"></div><div class="px-note">' + esc(t('adminNote')) + '</div></div>' : '';
     const sumSt = CTX.sumState ? CTX.sumState() : { st: 'ok' };
@@ -174,7 +191,7 @@
     const cols = TESTS.filter((k) => (!S.test || k === S.test) && cs.some((c) => c.k === k));
     const cellHtml = (c) => {
       if (!c) return '<td></td>';
-      const nm = c.lab + ' · ' + t('n.' + c.k);
+      const nm = c.lab + ' · ' + t('f.' + c.k);
       const b = (cls, txt, body) => '<button type="button" class="px-v ' + cls + '" data-key="' + esc(c.key) + '"' + tt(nm, body) + '>' + txt + '</button>';
       const view = (r, lbl) => { const u = r && odFile(r.file); if (!u) return ''; return '<a class="px-pv" target="_blank" rel="noopener" href="' + esc(u) + '"' + tt(nm + (r.sub && r.sub !== c.lab ? ' · ' + r.sub : ''), r.file.split('/').pop() + ' · ' + t('dPage', r.page) + (r.td ? '\n' + t('dTested') + ': ' + r.td : '') + '\n' + t('ttView')) + '><span aria-hidden="true">📄</span> ' + esc(lbl) + '</a>'; };
       const reps = repsOf(c);
@@ -198,7 +215,7 @@
       '<div class="px-tw px-mw"><table class="px-t"><thead><tr><th>' + esc(t('hole')) + '</th>' + TESTS.map((k) => '<th>' + esc(t('n.' + k)) + '</th>').join('') + '<th>' + esc(t('total')) + '</th></tr></thead><tbody>' + mtx + '</tbody></table></div>' +
       '<h3 class="px-h">' + esc(t('list')) + '</h3>' +
       '<div class="px-bar"><div class="px-f"' + tt(t('fHole'), t('ttHoleSel')) + '><label for="pxHole">' + esc(t('fHole')) + '</label><select id="pxHole"><option value="">' + esc(t('allHoles')) + '</option>' + (anyLab ? '<option value="@main"' + (S.hole === '@main' ? ' selected' : '') + '>' + esc(t('mainHoles')) + '</option><option value="@lab"' + (S.hole === '@lab' ? ' selected' : '') + '>' + esc(t('labHoles')) + '</option>' : '') + holes.map((h) => '<option' + (h === S.hole ? ' selected' : '') + '>' + esc(h) + '</option>').join('') + '</select></div>' +
-      '<div class="px-f"' + tt(t('fTest'), t('ttTestSel')) + '><label for="pxTest">' + esc(t('fTest')) + '</label><select id="pxTest"><option value="">' + esc(t('allTests')) + '</option>' + TESTS.map((k) => '<option value="' + k + '"' + (k === S.test ? ' selected' : '') + '>' + esc(t('n.' + k)) + '</option>').join('') + '</select></div>' +
+      '<div class="px-f"' + tt(t('fTest'), t('ttTestSel')) + '><label for="pxTest">' + esc(t('fTest')) + '</label><select id="pxTest"><option value="">' + esc(t('allTests')) + '</option>' + TESTS.map((k) => '<option value="' + k + '"' + (k === S.test ? ' selected' : '') + '>' + esc(t('f.' + k)) + '</option>').join('') + '</select></div>' +
       '<div class="px-f"><label>' + esc(t('fShow')) + '</label><div class="px-seg" role="group" aria-label="' + esc(t('fShow')) + '">' + [['miss', 'mMiss', 'ttMiss'], ['extra', 'mExtra', 'ttExtra'], ['all', 'mAll', 'ttAll']].map(([m, l, d]) => '<button type="button" data-m="' + m + '" aria-pressed="' + (S.mode === m) + '"' + tt(t(l) + ' · ' + t('ttN', segN[m]), t(d)) + '>' + esc(t(l)) + ' <span class="px-n">' + segN[m] + '</span></button>').join('') + '</div></div>' +
       '<div class="px-f"' + tt(t('fFind'), t('ttFind')) + '><label for="pxQ">' + esc(t('fFind')) + '</label><input type="search" id="pxQ" placeholder="' + esc(t('q')) + '" value="' + esc(S.q) + '"></div></div>' +
       '<p class="px-help">ⓘ ' + esc(t('help')) + '</p>' +
@@ -212,7 +229,7 @@
   function detail(C) {
     const c = S.sel && C.M.get(S.sel); if (!c) return '';
     const reps = repsOf(c);
-    return '<div class="px-dh"><b>' + esc(c.lab) + ' · ' + esc(t('n.' + c.k)) + '</b><button type="button" class="px-x" id="pxClose" aria-label="' + esc(t('close')) + '">✕</button></div>' +
+    return '<div class="px-dh"><b>' + esc(c.lab) + ' · ' + esc(t('f.' + c.k)) + '</b><button type="button" class="px-x" id="pxClose" aria-label="' + esc(t('close')) + '">✕</button></div>' +
       '<div class="px-dm">' + esc(c.sid) + (c.fr != null ? ' · ' + esc(fmt(c.fr, 'x')) + '–' + esc(fmt(c.to, 'x')) + ' м' : '') + '</div>' +
       (c.miss.length && !c.extra ? '<p class="px-w px-pad">' + esc(t('dNoPdf')) + (c.miss.join('') ? ' (' + esc(c.miss.join(', ')) + ')' : '') + '</p>' : '') +
       (c.extra ? '<p class="px-pad" style="color:#0C447C">' + esc(t('dExtra')) + '</p>' : '') +
