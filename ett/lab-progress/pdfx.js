@@ -12,10 +12,15 @@
   const I18N = {
     mn: {
       'n.bts': 'Суналт', 'n.ucs': 'Нэг тэнхлэг', 'n.tri': 'Гурван тэнхлэг', 'n.dsh': 'Шилжээс', 'n.slk': 'Слайк', 'n.msn': 'Ч. мэдр.',
-      hole: 'Цооног', allHoles: 'Бүх цооног', allTests: 'Бүх туршилт', q: 'Лаб № эсвэл дээж хайх', lab: 'Лаб №', sid: 'Дээжийн дугаар', depth: 'Гүн, м', total: 'Нийт',
-      mMiss: 'Зөвхөн дутуу', mExtra: 'НХ-д алга', mAll: 'Бүгд', kTested: 'туршилт хийгдсэн (Нэгдсэн хүснэгт)', kHave: 'PDF тайлантай · {0}', kMiss: 'PDF тайлан дутуу', kExtra: 'PDF бий, Нэгдсэн хүснэгтэд алга', dupNote: 'Дубликат дээж (лаб дугаар _D) {0} — PDF тайланд ордоггүй тул тооцоогүй.', labTag: 'Лаб-д нэмэлт', labTip: 'Лабораторид нэмэлтээр ирсэн', kLab: 'Лаб-д нэмэлт: {0}', grpMain: 'Үндсэн цооног · {0} · PDF {1} / {2}', grpLab: 'Лаб-д нэмэлт · {0} · PDF {1} / {2}', mainHoles: 'Үндсэн цооног', labHoles: 'Лаб-д нэмэлт',
+      hole: 'Цооног', allHoles: 'Бүх цооног', allTests: 'Бүх туршилт', q: 'Лаб № эсвэл дээжийн дугаар', lab: 'Лаб №', sid: 'Дээжийн дугаар', depth: 'Гүн, м', total: 'Нийт',
+      mMiss: 'PDF дутуу', mExtra: 'Нэгдсэн хүснэгтэд алга', mAll: 'Бүх дээж', fHole: 'Цооног', fTest: 'Туршилт', fShow: 'Харуулах', fFind: 'Хайх', pdfView: 'PDF харах', help: 'Ногоон «PDF харах» товч дээр дарж тайланг OneDrive дээр нээнэ. Улаан «PDF алга» — PDF тайлан олдоогүй. Нүдний хоосон хэсэг дээр дарвал баруун талд дэлгэрэнгүй гарна.',
+      ttMiss: 'Туршилт хийгдсэн боловч PDF тайлан олдоогүй дээжүүд.', ttExtra: 'PDF тайлан байгаа боловч Нэгдсэн хүснэгтэд энэ туршилтын үр дүн алга дээжүүд.', ttAll: 'Туршилт хийгдсэн бүх дээж. Ногоон «PDF харах» товчоор тайланг нээнэ.', ttN: '{0} дээж',
+      ttHoleSel: 'Доорх жагсаалтыг цооногоор шүүнэ. «Үндсэн цооног», «Лаб-д нэмэлт» гэж бүлгээр нь ч сонгож болно.', ttTestSel: 'Доорх жагсаалтыг нэг туршилтаар шүүнэ.', ttFind: 'Лабын дугаар (жишээ 25171_005) эсвэл дээжийн дугаараар хайна.',
+      ttView: 'Дарахад OneDrive дээр шинэ цонхонд нээгдэнэ. Тэндээс «Download» товчоор татна.', ttNo: 'Нэгдсэн хүснэгтэд үр дүн бий боловч PDF тайлан олдсонгүй. Дарж дэлгэрэнгүйг харна.', ttExtraC: 'PDF бий, Нэгдсэн хүснэгтэд энэ туршилтын үр дүн алга. Дарж дэлгэрэнгүйг харна.', ttCell: 'Дарж дэлгэрэнгүйг харна',
+      ttRow: 'Дарвал доорх «Дээж бүрээр» жагсаалт энэ цооногоор шүүгдэж, PDF харах товчнууд гарна.', ttGo: 'Сонгосон хавтасны шинэ болон өөрчлөгдсөн PDF-ийг уншиж жагсаалтыг шинэчилнэ. Өмнө уншсан файлыг алгасна.', ttPick: 'PDF хавтсыг дахин сонгоно («Lab Report - цооногоор ангилсан»).', ttStop: 'Уншиж буй ажлыг зогсооно. Уншсан хэсэг нь хадгалагдсан хэвээр.',
+      kTested: 'туршилт хийгдсэн (Нэгдсэн хүснэгт)', kHave: 'PDF тайлантай · {0}', kMiss: 'PDF тайлан дутуу', kExtra: 'PDF бий, Нэгдсэн хүснэгтэд алга', dupNote: 'Дубликат дээж (лаб дугаар _D) {0} — PDF тайланд ордоггүй тул тооцоогүй.', labTag: 'Лаб-д нэмэлт', labTip: 'Лабораторид нэмэлтээр ирсэн', kLab: 'Лаб-д нэмэлт: {0}', grpMain: 'Үндсэн цооног · {0} · PDF {1} / {2}', grpLab: 'Лаб-д нэмэлт · {0} · PDF {1} / {2}', mainHoles: 'Үндсэн цооног', labHoles: 'Лаб-д нэмэлт',
       matrix: 'Цооног × туршилт', matrixSub: '— мөр дээр дарвал доорх жагсаалт тэр цооногоор шүүгдэнэ', list: 'Дээж бүрээр', missN: '{0} дутуу', full: 'бүрэн',
-      noPdf: 'PDF алга', subMiss: '{0} алга', extra: 'PDF бий · НХ-д алга', allOk: 'Шүүлтэд тохирох дутуу тайлан алга.', noData: 'PDF тайлан хараахан уншигдаагүй байна. Админ «PDF тайлан шинэчлэх» товчоор уншуулна.',
+      noPdf: 'PDF алга', subMiss: '{0} алга', extra: 'PDF бий · Нэгдсэн хүснэгтэд алга', allOk: 'Шүүлтэд тохирох дутуу тайлан алга.', noData: 'PDF тайлан хараахан уншигдаагүй байна. Админ «PDF тайлан шинэчлэх» товчоор уншуулна.',
       sumWait: 'Нэгдсэн хүснэгтийг ачаалж байна…', sumErr: 'Нэгдсэн хүснэгт ачаалагдсангүй: {0}', legend: '✓ — туршилт хийгдсэн, PDF тайлан бий · улаан — Нэгдсэн хүснэгтэд үр дүн бий, PDF алга · цэнхэр — PDF бий, Нэгдсэн хүснэгтэд алга · хоосон — туршилт хийгдээгүй.',
       go: 'PDF тайлан шинэчлэх', pick: 'Хавтас солих', stop: 'Зогсоох', dir: 'Хавтас: {0}', noDir: 'Эхний удаа «Lab Report - цооногоор ангилсан» хавтсыг сонгоно', last: 'сүүлд {0}',
       scan: 'Файлуудыг жагсааж байна… {0}', plan: '{0} PDF · шинэ/өөрчлөгдсөн {1} · өмнө уншсан {2}', read: 'Уншиж байна {0}/{1} · {2}', done: 'Дууслаа: {0} PDF уншиж {1} тайлан хадгаллаа{2}.', errs: ', {0} алдаа',
@@ -26,7 +31,12 @@
     en: {
       'n.bts': 'Tensile', 'n.ucs': 'UCS', 'n.tri': 'Triaxial', 'n.dsh': 'Direct shear', 'n.slk': 'Slake', 'n.msn': 'Moist. sens.',
       hole: 'Hole', allHoles: 'All holes', allTests: 'All tests', q: 'Search lab no. or sample', lab: 'Lab no.', sid: 'Sample ID', depth: 'Depth, m', total: 'Total',
-      mMiss: 'Missing only', mExtra: 'Not in summary', mAll: 'All', kTested: 'tests done (summary sheet)', kHave: 'with PDF report · {0}', kMiss: 'PDF report missing', kExtra: 'PDF exists, not in summary sheet', dupNote: 'Duplicate samples (lab ID _D) {0} — not in the PDF reports, so not counted.', labTag: 'Lab extra', labTip: 'Added to the lab separately', kLab: 'Lab extra: {0}', grpMain: 'Main holes · {0} · PDF {1} / {2}', grpLab: 'Lab extra · {0} · PDF {1} / {2}', mainHoles: 'Main holes', labHoles: 'Lab extra',
+      mMiss: 'PDF missing', mExtra: 'Not in summary', mAll: 'All samples', fHole: 'Hole', fTest: 'Test', fShow: 'Show', fFind: 'Search', pdfView: 'View PDF', help: 'Click the green «View PDF» button to open the report in OneDrive. Red «no PDF» — no PDF report found. Click the empty part of a cell for details on the right.',
+      ttMiss: 'Samples tested but with no PDF report found.', ttExtra: 'Samples with a PDF report but no result for this test in the summary sheet.', ttAll: 'All tested samples. Open the report with the green «View PDF» button.', ttN: '{0} samples',
+      ttHoleSel: 'Filter the list below by hole, or by group: «Main holes» / «Lab extra».', ttTestSel: 'Filter the list below by one test.', ttFind: 'Search by lab number (e.g. 25171_005) or sample ID.',
+      ttView: 'Opens in OneDrive in a new window. Use «Download» there to save it.', ttNo: 'The summary sheet has a result but no PDF report was found. Click for details.', ttExtraC: 'PDF exists but the summary sheet has no result for this test. Click for details.', ttCell: 'Click for details',
+      ttRow: 'Click to filter the «By sample» list below by this hole and show the View PDF buttons.', ttGo: 'Read new and changed PDFs from the chosen folder and update the list. Already-read files are skipped.', ttPick: 'Choose the PDF folder again («Lab Report - цооногоор ангилсан»).', ttStop: 'Stop reading. What was read stays saved.',
+      kTested: 'tests done (summary sheet)', kHave: 'with PDF report · {0}', kMiss: 'PDF report missing', kExtra: 'PDF exists, not in summary sheet', dupNote: 'Duplicate samples (lab ID _D) {0} — not in the PDF reports, so not counted.', labTag: 'Lab extra', labTip: 'Added to the lab separately', kLab: 'Lab extra: {0}', grpMain: 'Main holes · {0} · PDF {1} / {2}', grpLab: 'Lab extra · {0} · PDF {1} / {2}', mainHoles: 'Main holes', labHoles: 'Lab extra',
       matrix: 'Hole × test', matrixSub: '— click a row to filter the list below', list: 'By sample', missN: '{0} missing', full: 'complete',
       noPdf: 'no PDF', subMiss: '{0} missing', extra: 'PDF · not in summary', allOk: 'No missing reports for this filter.', noData: 'PDF reports have not been read yet. An admin reads them with «Update PDF reports».',
       sumWait: 'Loading the summary sheet…', sumErr: 'Summary sheet did not load: {0}', legend: '✓ — test done, PDF report exists · red — result in summary sheet, no PDF · blue — PDF exists, not in summary sheet · empty — test not done.',
@@ -55,6 +65,7 @@
     const root = CTX.odBase.slice(0, i), dir = decodeURIComponent(CTX.odBase.slice(i + 4)), parts = String(rel).split('/');
     return root + '?id=' + encodeURIComponent(dir + '/' + parts.join('/')) + '&parent=' + encodeURIComponent(dir + (parts.length > 1 ? '/' + parts.slice(0, -1).join('/') : ''));
   };
+  const tt = (title, body) => ' data-tt="' + esc(title) + '" data-tb="' + esc(body || '') + '"';
   const repsOf = (c) => c.pAny.slice().sort((a, b) => String(a.sub).localeCompare(String(b.sub)) || a.page - b.page);
   const odLink = (c) => { const r = c.pAny.length ? repsOf(c)[0] : null, u = r && odFile(r.file); return u ? ' <a class="px-od" target="_blank" rel="noopener" href="' + esc(u) + '" title="' + esc(t('odViewTip')) + '">' + esc(t('odView')) + '</a>' : ''; };
   const holeHit = (h) => !S.hole || (S.hole === '@main' ? !isLab(h) : S.hole === '@lab' ? isLab(h) : h === S.hole);
@@ -124,8 +135,9 @@
   /* ---------- зурах ---------- */
   function draw() {
     if (!BODY) return;
-    const adm = CTX.admin ? '<div class="px-adm"><div class="px-ab"><button type="button" class="btn primary" id="pxGo">' + esc(t('go')) + '</button>' +
-      '<button type="button" class="btn" id="pxPick">' + esc(t('pick')) + '</button><button type="button" class="btn" id="pxStop" hidden>' + esc(t('stop')) + '</button>' +
+    if (CTX.tipHide) CTX.tipHide();
+    const adm = CTX.admin ? '<div class="px-adm"><div class="px-ab"><button type="button" class="btn primary" id="pxGo"' + tt(t('go'), t('ttGo')) + '>' + esc(t('go')) + '</button>' +
+      '<button type="button" class="btn" id="pxPick"' + tt(t('pick'), t('ttPick')) + '>' + esc(t('pick')) + '</button><button type="button" class="btn" id="pxStop" hidden' + tt(t('stop'), t('ttStop')) + '>' + esc(t('stop')) + '</button>' +
       '<span class="px-dir" id="pxDir"></span></div><div class="px-msg" id="pxMsg" role="status" aria-live="polite"></div><div class="px-note">' + esc(t('adminNote')) + '</div></div>' : '';
     const sumSt = CTX.sumState ? CTX.sumState() : { st: 'ok' };
     if (S.st !== 'ok' || sumSt.st !== 'ok') {
@@ -143,7 +155,7 @@
     const byH = new Map(); cells.forEach((c) => { const h = c.hole || '—'; if (!byH.has(h)) byH.set(h, []); byH.get(h).push(c); });
     const hRow = (h) => {
       const cs = byH.get(h), tot = totals(cs);
-      return '<tr class="px-hr' + (h === S.hole ? ' on' : '') + '" data-h="' + esc(h) + '"><td><b>' + esc(h) + '</b>' + (isLab(h) ? labTag() : '') + '</td>' + TESTS.map((k) => {
+      return '<tr class="px-hr' + (h === S.hole ? ' on' : '') + '" data-h="' + esc(h) + '"' + tt(h, t('ttRow')) + '><td><b>' + esc(h) + '</b>' + (isLab(h) ? labTag() : '') + '</td>' + TESTS.map((k) => {
         const tt = totals(cs.filter((c) => c.k === k)); if (!tt.t) return '<td class="px-m">' + (tt.x ? '<span class="px-ex">+' + tt.x + '</span>' : '—') + '</td>';
         const w = Math.round(100 * tt.h / tt.t);
         return '<td class="px-m">' + tt.h + '/' + tt.t + '<div class="px-b"><i style="width:' + w + '%"></i></div></td>';
@@ -162,13 +174,22 @@
     const cols = TESTS.filter((k) => (!S.test || k === S.test) && cs.some((c) => c.k === k));
     const cellHtml = (c) => {
       if (!c) return '<td></td>';
-      const b = (cls, txt) => '<button type="button" class="px-v ' + cls + '" data-key="' + esc(c.key) + '">' + txt + '</button>';
-      if (c.extra) return '<td>' + b('x', esc(t('extra'))) + odLink(c) + '</td>';
-      const ok = c.units.filter((u) => u.ok).map((u) => u.sb).join(' ');
-      if (!c.miss.length) return '<td>' + b('ok', '✓' + (ok ? ' ' + esc(ok) : '')) + odLink(c) + '</td>';
-      if (c.miss.length === c.units.length) return '<td>' + b('no', esc(t('noPdf')) + (c.miss.join('') ? ' ' + esc(c.miss.join(', ')) : '')) + '</td>';
-      return '<td>' + b('ok', '✓ ' + esc(ok)) + ' ' + b('no', esc(t('subMiss', c.miss.join(', ')))) + odLink(c) + '</td>';
+      const nm = c.lab + ' · ' + t('n.' + c.k);
+      const b = (cls, txt, body) => '<button type="button" class="px-v ' + cls + '" data-key="' + esc(c.key) + '"' + tt(nm, body) + '>' + txt + '</button>';
+      const view = (r, lbl) => { const u = r && odFile(r.file); if (!u) return ''; return '<a class="px-pv" target="_blank" rel="noopener" href="' + esc(u) + '"' + tt(nm + (r.sub && r.sub !== c.lab ? ' · ' + r.sub : ''), r.file.split('/').pop() + ' · ' + t('dPage', r.page) + (r.td ? '\n' + t('dTested') + ': ' + r.td : '') + '\n' + t('ttView')) + '><span aria-hidden="true">📄</span> ' + esc(lbl) + '</a>'; };
+      const reps = repsOf(c);
+      const pv = () => { if (!reps.length) return ''; if (c.p.size > 1) return [...c.p.keys()].sort().map((sb) => view(c.p.get(sb)[0], sb)).join(' '); return view(reps[0], t('pdfView')); };
+      const td = (inner) => '<td class="px-c" data-key="' + esc(c.key) + '">' + inner + '</td>';
+      if (c.extra) return td(b('x', esc(t('extra')), t('ttExtraC')) + ' ' + pv());
+      const viewHtml = pv() || b('ok', '✓', t('ttCell'));
+      if (!c.miss.length) return td(viewHtml);
+      if (c.miss.length === c.units.length) return td(b('no', esc(t('noPdf')) + (c.miss.join('') ? ' ' + esc(c.miss.join(', ')) : ''), t('ttNo')));
+      return td(viewHtml + ' ' + b('no', esc(t('subMiss', c.miss.join(', '))), t('ttNo')));
     };
+    // «Харуулах» товч бүрийн дээжийн тоо (цооног/туршилт/хайлтын шүүлтүүрээр)
+    const base = cells.filter((c) => holeHit(c.hole) && (!S.test || c.k === S.test) && (!q || (c.lab + ' ' + c.sid).toLowerCase().includes(q)));
+    const nS = (f) => new Set(base.filter(f).map((c) => c.lab)).size;
+    const segN = { miss: nS((c) => c.miss.length), extra: nS((c) => c.extra), all: nS(() => true) };
     BODY.innerHTML = adm + (S.rows.length ? '' : '<p class="muted">' + esc(t('noData')) + '</p>') +
       '<div class="px-k"><div><b>' + all.t + '</b><small>' + esc(t('kTested')) + '</small>' + ks(lt.t) + '</div><div class="g"><b>' + all.h + '</b><small>' + esc(t('kHave', pct)) + '</small>' + ks(lt.h) + '</div>' +
       '<div class="' + (all.m ? 'r' : '') + '"><b>' + all.m + '</b><small>' + esc(t('kMiss')) + '</small>' + ks(lt.m) + '</div><div><b>' + all.x + '</b><small>' + esc(t('kExtra')) + '</small></div></div>' +
@@ -176,10 +197,11 @@
       '<h3 class="px-h">' + esc(t('matrix')) + ' <small>' + esc(t('matrixSub')) + '</small></h3>' +
       '<div class="px-tw px-mw"><table class="px-t"><thead><tr><th>' + esc(t('hole')) + '</th>' + TESTS.map((k) => '<th>' + esc(t('n.' + k)) + '</th>').join('') + '<th>' + esc(t('total')) + '</th></tr></thead><tbody>' + mtx + '</tbody></table></div>' +
       '<h3 class="px-h">' + esc(t('list')) + '</h3>' +
-      '<div class="px-bar"><select id="pxHole" aria-label="' + esc(t('hole')) + '"><option value="">' + esc(t('allHoles')) + '</option>' + (anyLab ? '<option value="@main"' + (S.hole === '@main' ? ' selected' : '') + '>' + esc(t('mainHoles')) + '</option><option value="@lab"' + (S.hole === '@lab' ? ' selected' : '') + '>' + esc(t('labHoles')) + '</option>' : '') + holes.map((h) => '<option' + (h === S.hole ? ' selected' : '') + '>' + esc(h) + '</option>').join('') + '</select>' +
-      '<select id="pxTest" aria-label="' + esc(t('allTests')) + '"><option value="">' + esc(t('allTests')) + '</option>' + TESTS.map((k) => '<option value="' + k + '"' + (k === S.test ? ' selected' : '') + '>' + esc(t('n.' + k)) + '</option>').join('') + '</select>' +
-      '<div class="px-seg" role="group">' + [['miss', 'mMiss'], ['extra', 'mExtra'], ['all', 'mAll']].map(([m, l]) => '<button type="button" data-m="' + m + '" aria-pressed="' + (S.mode === m) + '">' + esc(t(l)) + '</button>').join('') + '</div>' +
-      '<input type="search" id="pxQ" placeholder="' + esc(t('q')) + '" aria-label="' + esc(t('q')) + '" value="' + esc(S.q) + '"></div>' +
+      '<div class="px-bar"><div class="px-f"' + tt(t('fHole'), t('ttHoleSel')) + '><label for="pxHole">' + esc(t('fHole')) + '</label><select id="pxHole"><option value="">' + esc(t('allHoles')) + '</option>' + (anyLab ? '<option value="@main"' + (S.hole === '@main' ? ' selected' : '') + '>' + esc(t('mainHoles')) + '</option><option value="@lab"' + (S.hole === '@lab' ? ' selected' : '') + '>' + esc(t('labHoles')) + '</option>' : '') + holes.map((h) => '<option' + (h === S.hole ? ' selected' : '') + '>' + esc(h) + '</option>').join('') + '</select></div>' +
+      '<div class="px-f"' + tt(t('fTest'), t('ttTestSel')) + '><label for="pxTest">' + esc(t('fTest')) + '</label><select id="pxTest"><option value="">' + esc(t('allTests')) + '</option>' + TESTS.map((k) => '<option value="' + k + '"' + (k === S.test ? ' selected' : '') + '>' + esc(t('n.' + k)) + '</option>').join('') + '</select></div>' +
+      '<div class="px-f"><label>' + esc(t('fShow')) + '</label><div class="px-seg" role="group" aria-label="' + esc(t('fShow')) + '">' + [['miss', 'mMiss', 'ttMiss'], ['extra', 'mExtra', 'ttExtra'], ['all', 'mAll', 'ttAll']].map(([m, l, d]) => '<button type="button" data-m="' + m + '" aria-pressed="' + (S.mode === m) + '"' + tt(t(l) + ' · ' + t('ttN', segN[m]), t(d)) + '>' + esc(t(l)) + ' <span class="px-n">' + segN[m] + '</span></button>').join('') + '</div></div>' +
+      '<div class="px-f"' + tt(t('fFind'), t('ttFind')) + '><label for="pxQ">' + esc(t('fFind')) + '</label><input type="search" id="pxQ" placeholder="' + esc(t('q')) + '" value="' + esc(S.q) + '"></div></div>' +
+      '<p class="px-help">ⓘ ' + esc(t('help')) + '</p>' +
       '<div class="px-lay"><div class="px-tw">' + (samples.length ? '<table class="px-t"><thead><tr><th>' + esc(t('lab')) + '</th><th>' + esc(t('sid')) + '</th><th>' + esc(t('depth')) + '</th>' + cols.map((k) => '<th>' + esc(t('n.' + k)) + '</th>').join('') + '</tr></thead><tbody>' +
       samples.slice(0, 800).map((s) => '<tr' + (S.sel && S.sel.startsWith(s.lab + '|') ? ' class="on"' : '') + '><td><b>' + esc(s.lab) + '</b>' + (isLab(s.hole) ? labTag() : '') + '</td><td>' + (CTX.onSample && s.sid ? '<a href="#" class="px-s" data-sid="' + esc(s.sid) + '">' + esc(s.sid) + '</a>' : esc(s.sid)) + '</td>' +
         '<td class="n">' + (s.fr != null ? esc(fmt(s.fr, 'x')) + '–' + esc(fmt(s.to, 'x')) : '') + '</td>' + cols.map((k) => cellHtml(s.T[k])).join('') + '</tr>').join('') + '</tbody></table>' +
@@ -200,12 +222,18 @@
   }
   function wire() {
     const on = (id, ev, fn) => { const e = $q('#' + id); if (e) e.addEventListener(ev, fn); };
-    on('pxHole', 'change', (e) => { S.hole = e.target.value; S.sel = null; draw(); });
+    on('pxHole', 'change', (e) => { S.hole = e.target.value; S.sel = null; if (S.hole) S.mode = 'all'; draw(); });
     on('pxTest', 'change', (e) => { S.test = e.target.value; draw(); });
     let tq; on('pxQ', 'input', (e) => { clearTimeout(tq); tq = setTimeout(() => { S.q = e.target.value; draw(); const q = $q('#pxQ'); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } }, 220); });
     BODY.querySelectorAll('.px-seg button').forEach((b) => b.addEventListener('click', () => { S.mode = b.dataset.m; draw(); }));
-    BODY.querySelectorAll('.px-hr').forEach((tr) => tr.addEventListener('click', () => { S.hole = S.hole === tr.dataset.h ? '' : tr.dataset.h; S.sel = null; draw(); }));
-    BODY.querySelectorAll('.px-v').forEach((b) => b.addEventListener('click', () => { S.sel = b.dataset.key; draw(); }));
+    BODY.querySelectorAll('.px-hr').forEach((tr) => tr.addEventListener('click', () => { S.hole = S.hole === tr.dataset.h ? '' : tr.dataset.h; S.sel = null; if (S.hole) S.mode = 'all'; draw(); const l = $q('.px-bar'); if (S.hole && l) l.scrollIntoView({ block: 'start', behavior: 'smooth' }); }));
+    BODY.querySelectorAll('.px-c').forEach((c) => c.addEventListener('click', (e) => { if (e.target.closest('a')) return; S.sel = c.dataset.key; draw(); }));
+    BODY.querySelectorAll('[data-tt]').forEach((n) => {
+      if (n.dataset.tb0) return; n.dataset.tb0 = 1;
+      const ti = n.dataset.tt, tb = n.dataset.tb || '';
+      if (!CTX.tip) { n.title = ti + (tb ? '\n' + tb : ''); return; }
+      CTX.tip(n, (T) => { const h = document.createElement('div'); h.className = 'th'; h.textContent = ti; T.appendChild(h); tb.split('\n').forEach((l) => { if (!l) return; const d = document.createElement('div'); d.className = 'px-tl'; d.textContent = l; T.appendChild(d); }); });
+    });
     BODY.querySelectorAll('.px-s').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); CTX.onSample(a.dataset.sid); }));
     on('pxClose', 'click', () => { S.sel = null; draw(); });
     BODY.querySelectorAll('.px-open').forEach((b) => b.addEventListener('click', () => { const c = COV && COV.M.get(S.sel); if (!c) return; const reps = c.pAny.slice().sort((a, x) => String(a.sub).localeCompare(String(x.sub)) || a.page - x.page); openLocal(reps[+b.dataset.i]); }));
@@ -235,6 +263,7 @@
     $q('#pxGo').addEventListener('click', () => run(false));
     $q('#pxPick').addEventListener('click', () => run(true));
     $q('#pxStop').addEventListener('click', () => { S.stop = true; });
+    if (CTX.tip) ['pxGo', 'pxPick', 'pxStop'].forEach((id) => { const n = $q('#' + id); if (n && !n.dataset.tb0) { n.dataset.tb0 = 1; CTX.tip(n, (T) => { const h = document.createElement('div'); h.className = 'th'; h.textContent = n.dataset.tt; T.appendChild(h); const d = document.createElement('div'); d.className = 'px-tl'; d.textContent = n.dataset.tb; T.appendChild(d); }); } });
     adminUi();
   }
   const picker = () => (window.LP_FIXTURE && window.LP_FIXTURE.pickPdfDir) || (window.showDirectoryPicker ? () => window.showDirectoryPicker({ id: 'ett-lab-reports', mode: 'read' }) : null);
