@@ -471,6 +471,18 @@ dialog#expDlg::backdrop{background:rgba(8,28,41,.5)}
     <!-- 1. Өдрийн тойм -->
     <section class="panel" id="p-overview" role="tabpanel" aria-labelledby="t-overview">
       <div class="grid kpis" id="kpis"></div>
+      <!-- Өдөр тутмын мэдээ (KPI-ийн доор, графикийн дээр — 2026-12-21) -->
+      <div class="grid row-r">
+        <div class="card recs" id="recCard">
+          <div class="hd"><h2><span data-i18n="r.title">Өдөр тутмын мэдээ</span> <small id="recSub"></small></h2>
+            <div class="rtools noprint">
+              <input type="search" id="recSearch" data-i18n-ph="r.search" placeholder="Цооног эсвэл тэмдэглэлээр хайх" aria-label="Хайх">
+              <label class="chk"><input type="checkbox" id="recShip" checked><span data-i18n="r.ships">Тээврийн мэдээг харуулах</span></label>
+            </div></div>
+          <div class="tblwrap rwrap" id="recTbl"></div>
+          <div class="note rleg" id="recLeg"></div>
+        </div>
+      </div>
       <div class="grid row-a">
         <div class="card">
           <div class="hd"><h2><span data-i18n="c.shift">Ээлжээр өрөмдсөн метр</span> <small id="shiftSub"></small></h2>
@@ -482,18 +494,6 @@ dialog#expDlg::backdrop{background:rgba(8,28,41,.5)}
           <div class="hd"><h2><span data-i18n="c.progress">Цооногийн явц</span> <small data-i18n="c.progressSub">· одоогийн ба төлөвлөсөн гүн</small></h2>
             <div class="legend" id="statusLegend"></div></div>
           <div class="chart" id="progressChart"></div>
-        </div>
-      </div>
-      <!-- Өдөр тутмын мэдээ (графикийн доор) -->
-      <div class="grid row-r">
-        <div class="card recs" id="recCard">
-          <div class="hd"><h2><span data-i18n="r.title">Өдөр тутмын мэдээ</span> <small id="recSub"></small></h2>
-            <div class="rtools noprint">
-              <input type="search" id="recSearch" data-i18n-ph="r.search" placeholder="Цооног эсвэл тэмдэглэлээр хайх" aria-label="Хайх">
-              <label class="chk"><input type="checkbox" id="recShip" checked><span data-i18n="r.ships">Тээврийн мэдээг харуулах</span></label>
-            </div></div>
-          <div class="tblwrap rwrap" id="recTbl"></div>
-          <div class="note rleg" id="recLeg"></div>
         </div>
       </div>
       <div class="grid row-b">
