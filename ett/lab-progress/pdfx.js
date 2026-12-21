@@ -21,7 +21,7 @@
       scan: 'Файлуудыг жагсааж байна… {0}', plan: '{0} PDF · шинэ/өөрчлөгдсөн {1} · өмнө уншсан {2}', read: 'Уншиж байна {0}/{1} · {2}', done: 'Дууслаа: {0} PDF уншиж {1} тайлан хадгаллаа{2}.', errs: ', {0} алдаа',
       upToDate: 'Бүх PDF өмнө уншигдсан — шинэчлэх зүйл алга.', browser: 'Энэ хөтөч компьютерийн хавтас уншиж чадахгүй — Chrome эсвэл Edge ашиглана уу.', perm: 'Хавтас унших зөвшөөрөл өгөгдсөнгүй.', lib: 'PDF уншигч (pdf.js) ачаалагдсангүй.',
       notReport: 'Тайлангийн хуудас олдсонгүй', adminNote: 'PDF файл сайт руу хуулагдахгүй — зөвхөн дээжийн дугаар, файлын нэр, хуудас хадгалагдана.',
-      dTested: 'Туршсан', dFile: 'Файл', dPage: '{0}-р хуудас', open: 'PDF нээх ({0}-р хуудас)', openOd: 'OneDrive хавтас нээх', close: 'Хаах', dNoPdf: 'Нэгдсэн хүснэгтэд үр дүн бий боловч PDF тайлан олдсонгүй.', dExtra: 'Нэгдсэн хүснэгтэд энэ туршилтын үр дүн алга.'
+      dTested: 'Туршсан', dFile: 'Файл', dPage: '{0}-р хуудас', open: 'PDF нээх ({0}-р хуудас)', openOd: 'OneDrive хавтас нээх', odView: 'харах', odViewTip: 'PDF тайланг OneDrive дээр нээх', odOpen: 'OneDrive-д нээх ({0}-р хуудас)', odHint: 'OneDrive дээр нээгдэнэ — «Татах» (Download) товчоор татна. Файл олон хуудастай бол дээрх хуудас руу гүйлгэнэ. Нээгдэхгүй бол OneDrive-ийн хавтсанд эрх хэрэгтэй.', close: 'Хаах', dNoPdf: 'Нэгдсэн хүснэгтэд үр дүн бий боловч PDF тайлан олдсонгүй.', dExtra: 'Нэгдсэн хүснэгтэд энэ туршилтын үр дүн алга.'
     },
     en: {
       'n.bts': 'Tensile', 'n.ucs': 'UCS', 'n.tri': 'Triaxial', 'n.dsh': 'Direct shear', 'n.slk': 'Slake', 'n.msn': 'Moist. sens.',
@@ -34,7 +34,7 @@
       scan: 'Listing files… {0}', plan: '{0} PDF · new/changed {1} · already read {2}', read: 'Reading {0}/{1} · {2}', done: 'Done: read {0} PDF, saved {1} reports{2}.', errs: ', {0} errors',
       upToDate: 'All PDFs already read — nothing to update.', browser: 'This browser cannot read computer folders — use Chrome or Edge.', perm: 'Folder read permission was not given.', lib: 'PDF reader (pdf.js) did not load.',
       notReport: 'No report page found', adminNote: 'PDF files are not copied to the site — only sample IDs, file names and pages are stored.',
-      dTested: 'Tested', dFile: 'File', dPage: 'page {0}', open: 'Open PDF (page {0})', openOd: 'Open OneDrive folder', close: 'Close', dNoPdf: 'The summary sheet has a result but no PDF report was found.', dExtra: 'The summary sheet has no result for this test.'
+      dTested: 'Tested', dFile: 'File', dPage: 'page {0}', open: 'Open PDF (page {0})', openOd: 'Open OneDrive folder', odView: 'view', odViewTip: 'Open the PDF report in OneDrive', odOpen: 'Open in OneDrive (page {0})', odHint: 'Opens in OneDrive — use «Download» to save it. In a multi-page file, scroll to the page above. If it does not open, you need access to the OneDrive folder.', close: 'Close', dNoPdf: 'The summary sheet has a result but no PDF report was found.', dExtra: 'The summary sheet has no result for this test.'
     }
   };
   const S = { st: 'idle', err: '', rows: [], at: 0, hole: '', test: '', q: '', mode: 'miss', sel: null, run: false, stop: false, dirName: '', dirH: null, msg: '', msgKind: '' };
@@ -48,6 +48,15 @@
   // «Лаб-д нэмэлт» цооног — «Өдөр тутмын бүртгэл»-тэй ижил (app.js typeOf === 'lab')
   const isLab = (h) => !!(h && h !== '—' && CTX && CTX.isLab && CTX.isLab(h));
   const labTag = () => '<span class="px-lt" title="' + esc(t('labTip')) + '">· ' + esc(t('labTag')) + '</span>';
+  // OneDrive дээрх файл: CTX.odBase = «…/my?id=<хавтасны зам>» → «my?id=<файл>&parent=<хавтас>» (OneDrive-ийн үзүүлэгч, «Татах» товчтой)
+  const odFile = (rel) => {
+    if (!CTX || !CTX.odBase || !rel) return '';
+    const i = CTX.odBase.indexOf('?id='); if (i < 0) return '';
+    const root = CTX.odBase.slice(0, i), dir = decodeURIComponent(CTX.odBase.slice(i + 4)), parts = String(rel).split('/');
+    return root + '?id=' + encodeURIComponent(dir + '/' + parts.join('/')) + '&parent=' + encodeURIComponent(dir + (parts.length > 1 ? '/' + parts.slice(0, -1).join('/') : ''));
+  };
+  const repsOf = (c) => c.pAny.slice().sort((a, b) => String(a.sub).localeCompare(String(b.sub)) || a.page - b.page);
+  const odLink = (c) => { const r = c.pAny.length ? repsOf(c)[0] : null, u = r && odFile(r.file); return u ? ' <a class="px-od" target="_blank" rel="noopener" href="' + esc(u) + '" title="' + esc(t('odViewTip')) + '">' + esc(t('odView')) + '</a>' : ''; };
   const holeHit = (h) => !S.hole || (S.hole === '@main' ? !isLab(h) : S.hole === '@lab' ? isLab(h) : h === S.hole);
   const store = { get(k, d) { try { const v = localStorage.getItem('lp_pdf_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('lp_pdf_' + k, JSON.stringify(v)); } catch (e) { /* */ } } };
 
@@ -154,11 +163,11 @@
     const cellHtml = (c) => {
       if (!c) return '<td></td>';
       const b = (cls, txt) => '<button type="button" class="px-v ' + cls + '" data-key="' + esc(c.key) + '">' + txt + '</button>';
-      if (c.extra) return '<td>' + b('x', esc(t('extra'))) + '</td>';
+      if (c.extra) return '<td>' + b('x', esc(t('extra'))) + odLink(c) + '</td>';
       const ok = c.units.filter((u) => u.ok).map((u) => u.sb).join(' ');
-      if (!c.miss.length) return '<td>' + b('ok', '✓' + (ok ? ' ' + esc(ok) : '')) + '</td>';
+      if (!c.miss.length) return '<td>' + b('ok', '✓' + (ok ? ' ' + esc(ok) : '')) + odLink(c) + '</td>';
       if (c.miss.length === c.units.length) return '<td>' + b('no', esc(t('noPdf')) + (c.miss.join('') ? ' ' + esc(c.miss.join(', ')) : '')) + '</td>';
-      return '<td>' + b('ok', '✓ ' + esc(ok)) + ' ' + b('no', esc(t('subMiss', c.miss.join(', ')))) + '</td>';
+      return '<td>' + b('ok', '✓ ' + esc(ok)) + ' ' + b('no', esc(t('subMiss', c.miss.join(', ')))) + odLink(c) + '</td>';
     };
     BODY.innerHTML = adm + (S.rows.length ? '' : '<p class="muted">' + esc(t('noData')) + '</p>') +
       '<div class="px-k"><div><b>' + all.t + '</b><small>' + esc(t('kTested')) + '</small>' + ks(lt.t) + '</div><div class="g"><b>' + all.h + '</b><small>' + esc(t('kHave', pct)) + '</small>' + ks(lt.h) + '</div>' +
@@ -180,14 +189,14 @@
   }
   function detail(C) {
     const c = S.sel && C.M.get(S.sel); if (!c) return '';
-    const reps = c.pAny.slice().sort((a, b) => String(a.sub).localeCompare(String(b.sub)) || a.page - b.page);
+    const reps = repsOf(c);
     return '<div class="px-dh"><b>' + esc(c.lab) + ' · ' + esc(t('n.' + c.k)) + '</b><button type="button" class="px-x" id="pxClose" aria-label="' + esc(t('close')) + '">✕</button></div>' +
       '<div class="px-dm">' + esc(c.sid) + (c.fr != null ? ' · ' + esc(fmt(c.fr, 'x')) + '–' + esc(fmt(c.to, 'x')) + ' м' : '') + '</div>' +
       (c.miss.length && !c.extra ? '<p class="px-w px-pad">' + esc(t('dNoPdf')) + (c.miss.join('') ? ' (' + esc(c.miss.join(', ')) + ')' : '') + '</p>' : '') +
       (c.extra ? '<p class="px-pad" style="color:#0C447C">' + esc(t('dExtra')) + '</p>' : '') +
       reps.map((r, i) => '<dl><dt>' + esc(t('dFile')) + '</dt><dd class="px-f">' + esc(r.file.split('/').pop()) + ' · ' + esc(t('dPage', r.page)) + (r.sub && r.sub !== r.lab ? ' · ' + esc(r.sub) : '') + '</dd>' +
-        '<dt>' + esc(t('dTested')) + '</dt><dd>' + esc(r.td) + '</dd></dl>' + (S.dirH ? '<button type="button" class="btn px-open" data-i="' + i + '">' + esc(t('open', r.page)) + '</button>' : '')).join('') +
-      (CTX.odBase && reps[0] ? '<a class="btn" target="_blank" rel="noopener" href="' + esc(CTX.odBase + encodeURIComponent('/' + reps[0].file.split('/').slice(0, -1).join('/'))) + '">' + esc(t('openOd')) + '</a>' : '');
+        '<dt>' + esc(t('dTested')) + '</dt><dd>' + esc(r.td) + '</dd></dl>' + (odFile(r.file) ? '<a class="btn primary" target="_blank" rel="noopener" href="' + esc(odFile(r.file)) + '">' + esc(t('odOpen', r.page)) + '</a>' : '') + (S.dirH ? '<button type="button" class="btn px-open" data-i="' + i + '">' + esc(t('open', r.page)) + '</button>' : '')).join('') +
+      (CTX.odBase && reps[0] ? '<a class="btn" target="_blank" rel="noopener" href="' + esc(CTX.odBase + encodeURIComponent('/' + reps[0].file.split('/').slice(0, -1).join('/'))) + '">' + esc(t('openOd')) + '</a><p class="px-note px-pad">' + esc(t('odHint')) + '</p>' : '');
   }
   function wire() {
     const on = (id, ev, fn) => { const e = $q('#' + id); if (e) e.addEventListener(ev, fn); };
