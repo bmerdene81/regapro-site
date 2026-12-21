@@ -2896,7 +2896,7 @@
     if (SM.st === 'idle') loadSum();
     window.PDFX.render($('pxBody'), { api: phApi(), url: CONFIG.rep, odBase: CONFIG.repOd, admin: ADMIN, get lang() { return LANG; }, idb,
       tested: () => (SM.st === 'ok' ? SM.rows : null), sumState: () => ({ st: SM.st, err: SM.err }), onSample: (sid) => sumOpen(sid),
-      isLab: (h) => typeOf(String(h || '').trim().toUpperCase()) === 'lab' });
+      isLab: (h) => typeOf(String(h || '').trim().toUpperCase()) === 'lab', tip: bindTip, tipHide });
   }
 
   /* ---------------- 5. Өгөгдлийн чанар ---------------- */
