@@ -7,6 +7,13 @@
 (function () {
   'use strict';
 
+  /* ---------- Газрын зургийн сангийн «зангуу» скрипт (2026-12-22) ----------
+     Сан ачаалагдахдаа хуудасны ЭХНИЙ <script>-ийг санаж аваад, дараагийн хэсгүүдээ түүний өмнө нэмдэг. Хөтчийн нэмэлт
+     (extension) өөрийн скриптээ эхэнд оруулж, дараа нь арилгавал «Cannot read properties of null (reading 'insertBefore')»
+     алдаа гардаг. Иймд санг ачаалах хүртэл эхний скриптийн оронд хэзээ ч арилдаггүй энэ скриптийг (ett.js) өгнө. */
+  const SCR = document.currentScript, scrOff = () => { if (Object.prototype.hasOwnProperty.call(document, 'getElementsByTagName')) delete document.getElementsByTagName; };
+  if (SCR) { document.getElementsByTagName = (t) => (String(t).toLowerCase() === 'script' ? [SCR] : Document.prototype.getElementsByTagName.call(document, t)); window.addEventListener('load', scrOff, { once: true }); }
+
   const CFG = {
     portalUrl: 'https://indi2435f4406830.maps.arcgis.com',
     appId: 'nZpUBgxKIR0dSIDO',
@@ -646,6 +653,7 @@ html[data-theme="dark"] .card,html[data-theme="dark"] .filters{box-shadow:none}
   // Бараан горимыг аль болох эрт (скрипт ачаалагдмагц) — цайвар анивчихаас сэргийлнэ
   if (themeGet() === 'dark') { themeCss(); document.documentElement.setAttribute('data-theme', 'dark'); }
   function mountNav(opts) {
+    scrOff();
     const o = Object.assign({ active: '', base: '../' }, opts || {});
     authHook();
     themeMount();
