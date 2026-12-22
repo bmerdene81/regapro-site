@@ -1724,8 +1724,14 @@
     $('siSub').textContent = '· ' + t('si.count', fmtI(list.length));
     const w = $('siList'); w.innerHTML = '';
     if (!list.length) { el('div', { class: 'empty' }, w, SI_ERR ? '–' : t(IS.st === 'wait' && !q && !IS.ty ? 'si.none' : 'si.noMatch')); return; }
+    if (window.SUGX) { sugPrep(); if (IS.st !== 'done') window.SUGX.head(w); }
     IS.phv = list.slice(0, 200);
     IS.phv.forEach((x) => qCard(w, x));
+  }
+  // Санал болгосон хариу (sugx.js) — дүрмээр; зөвхөн маягт бөглөнө, хадгалахгүй
+  function sugPrep() {
+    window.SUGX.prepare({ api: phApi(), fphUrl: CONFIG.fph, sumQuery, key: phKey, get lang() { return LANG; }, tn: (k) => t('t.' + k), wo: WOBY, si: SI, waiting: SI.filter((x) => x.flag && siWaiting(x)),
+      ready: () => { if (TAB === 'insp') renderInsp(); } });
   }
   function qCard(w, x) {
     const st = siState(x), R = RESP.get(x.sid), L = R && R.last, wo = WOBY.get(x.sid);
@@ -1758,6 +1764,10 @@
       el('b', null, d, (st === 'changed' ? t('si.prev') : t('si.ett')) + ' ' + decText(L));
       if (L.cm) el('div', null, d, L.cm);
       el('div', { class: 'qm' }, d, [L.by, siWhen(L.at), R.hist.length > 1 ? t('si.nAns', fmtI(R.hist.length)) : ''].filter(Boolean).join(' · '));
+    }
+    if (st !== 'done' && window.SUGX) {
+      if (!FORM.has(x.sid)) FORM.set(x.sid, { dec: '', tests: new Set(), cm: '' });
+      window.SUGX.card(c, x, { form: FORM.get(x.sid), redraw: renderInsp });
     }
     if (st !== 'done' || IS.open.has(x.sid)) ansForm(el('div', { class: 'qf' }, c), x, [x.sid]);
     else { const b = el('button', { type: 'button', class: 'linkbtn qchg' }, c, t('si.change')); b.addEventListener('click', () => { IS.open.add(x.sid); renderInsp(); }); }
