@@ -99,8 +99,8 @@
     const dg = el('div', 'ctx-dg', c), tools = el('div', 'ctx-tl', c), chips = el('div', 'ctx-ch', c), nt = el('ul', 'ctx-nt', c);
     const lb = el('label', '', tools, t.len + ' '), inp = el('input', '', lb); inp.type = 'number'; inp.min = 5; inp.max = 150; inp.step = 1; inp.value = S.len; lb.appendChild(document.createTextNode(' ' + t.cm));
     inp.addEventListener('input', () => { const v = +inp.value; if (v >= 5 && v <= 150) { S.len = v; up(); } }); inp.addEventListener('change', () => o.end());
-    if (o.photo) { const b = el('button', 'linkbtn', tools, t.full); b.type = 'button'; b.addEventListener('click', () => { b.textContent = ph.classList.toggle('all') ? t.crop : t.full; }); }
-    const cl = el('button', 'linkbtn', tools, t.clr); cl.type = 'button'; cl.addEventListener('click', () => { S.m = []; S.whole = false; up(); o.end(); });
+    if (o.photo) { const b = el('button', 'linkbtn', tools, t.full); b.type = 'button'; b.dataset.gt = 'full'; b.addEventListener('click', () => { b.textContent = ph.classList.toggle('all') ? t.crop : t.full; }); }
+    const cl = el('button', 'linkbtn', tools, t.clr); cl.type = 'button'; cl.dataset.gt = 'clr'; cl.addEventListener('click', () => { S.m = []; S.whole = false; up(); o.end(); });
     const toCm = (x) => (x - S.a) / (S.b - S.a) * S.len;
     const marks = () => S.m.map((m) => ({ c: toCm(m.x), w: m.w / (S.b - S.a) * S.len })).filter((m) => m.c > 0 && m.c < S.len);
     function up() {
@@ -114,8 +114,8 @@
       const need = o.need(), pl = plan(pieces(S.len, marks()), need);
       dg.style.marginLeft = (S.a * 100) + '%'; dg.style.width = ((S.b - S.a) * 100) + '%'; const any = S.m.length > 0 || !!S.whole; cl.hidden = !any;
       if (any) draw(dg, pl.P, S.len, t); else { dg.innerHTML = ''; el('div', 'ctx-want', dg, o.pcs > 1 ? fmt(t.want, o.pcs, o.pcs - 1) : t.want0); }
-      chips.innerHTML = ''; if (!any && !(o.pcs > 1)) { const b = el('button', 'btn sgx-b', chips, t.whole); b.type = 'button'; b.addEventListener('click', () => { S.whole = true; up(); o.end(); }); } else if (!S.m.length && any) el('span', 'ctx-no', chips, t.none);
-      S.m.forEach((m) => { const b = el('button', 'ctx-c', chips, (m.w ? t.zone + ' ' + r1(toCm(m.x - m.w / 2)) + '–' + r1(toCm(m.x + m.w / 2)) : t.crack + ' ' + r1(toCm(m.x))) + ' ' + t.cm + ' ×'); b.type = 'button'; b.setAttribute('aria-label', b.textContent + ' ' + t.del); b.addEventListener('click', () => { S.m = S.m.filter((q) => q !== m); up(); o.end(); }); });
+      chips.innerHTML = ''; if (!any && !(o.pcs > 1)) { const b = el('button', 'btn sgx-b', chips, t.whole); b.type = 'button'; b.dataset.gt = 'whole'; b.addEventListener('click', () => { S.whole = true; up(); o.end(); }); } else if (!S.m.length && any) el('span', 'ctx-no', chips, t.none);
+      S.m.forEach((m) => { const b = el('button', 'ctx-c', chips, (m.w ? t.zone + ' ' + r1(toCm(m.x - m.w / 2)) + '–' + r1(toCm(m.x + m.w / 2)) : t.crack + ' ' + r1(toCm(m.x))) + ' ' + t.cm + ' ×'); b.type = 'button'; b.dataset.gt = 'crack'; b.setAttribute('aria-label', b.textContent + ' ' + t.del); b.addEventListener('click', () => { S.m = S.m.filter((q) => q !== m); up(); o.end(); }); });
       nt.innerHTML = ''; const big = Math.max(0, ...pl.P.map((p) => p.b - p.a));
       if (any && o.pcs > 1 && pl.P.length !== o.pcs) el('li', 'w', nt, fmt(t.diff, o.pcs, pl.P.length));
       if (o.tri && any && big >= TRI_MIN) el('li', 'w', nt, fmt(t.tri, Math.floor(big)));
@@ -141,7 +141,7 @@
       const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key], h = e.target; if (!d || !h.__set) return; e.preventDefault();
       const i = [...lay.querySelectorAll('.ctx-h')].indexOf(h); h.__set(parseFloat(h.style.left) / 100 + d * (S.b - S.a) / S.len / 2); up(); const n = lay.querySelectorAll('.ctx-h')[i]; if (n) n.focus();
     });
-    if (o.swap) { const b = el('button', 'linkbtn', tools, T9S[o.lang === 'en' ? 'en' : 'mn'].toS); b.type = 'button'; b.addEventListener('click', o.swap); }
+    if (o.swap) { const b = el('button', 'linkbtn', tools, T9S[o.lang === 'en' ? 'en' : 'mn'].toS); b.type = 'button'; b.dataset.gt = 'toS'; b.addEventListener('click', o.swap); }
     up(); requestAnimationFrame(() => { if (dg.isConnected) up(); });
   }
   /* ---------- зүссэн дээж ----------
@@ -190,7 +190,7 @@
       else { if (q.k) el('b', '', tx, t.n[q.k] + (q.p ? ' · ' + q.p + ' ' + ts.mpa : '')); if (q.frag && q.frag.length) el('span', '', tx, q.frag.map((k) => t.n[k]).join(', ')); if (!q.k && !(q.frag && q.frag.length)) el('span', '', tx, q.st !== 'ok' ? ts.bad : S.some((z) => z.st === '?') ? ts.ok : ts.spare); }
       if (!pick) { el('div', 'ctx-l2', c, q.st === 'ok' ? ts.ok : ts.bad); return; }
       const g = el('div', 'cts-g', c); g.setAttribute('role', 'group'); g.setAttribute('aria-label', nm);
-      [['ok', ts.ok], ['bad', ts.bad]].forEach(([k, n]) => { const z = el('button', 'cts-k ' + (k === 'ok' ? 'y' : 'x'), g, n); z.type = 'button'; z.setAttribute('aria-pressed', String(q.st === k)); z.addEventListener('click', () => pick(q.i, q.st === k ? '?' : k)); });
+      [['ok', ts.ok], ['bad', ts.bad]].forEach(([k, n]) => { const z = el('button', 'cts-k ' + (k === 'ok' ? 'y' : 'x'), g, n); z.type = 'button'; z.dataset.gt = k; z.setAttribute('aria-pressed', String(q.st === k)); z.addEventListener('click', () => pick(q.i, q.st === k ? '?' : k)); });
     });
   }
   /* o: { lang, st: [..3], letters, press, cp: [3 даралт] | [], rec(n) → use, use, bts, frag, change({text, any, n, use}), end() } */
@@ -204,12 +204,12 @@
       const S = planS(M.st, { use, cp: cps(n), bts: any && use !== 'tri' && use !== 'order' && o.bts, frag: any && use !== 'order' ? o.frag(use) : [] });
       drawS(dg, S, t, ts, o.letters, (i, k) => { M.st[i] = k; M.use = ''; up(true); });
       op.innerHTML = '';
-      if (any && n === 2) { el('span', 'qk', op, ts.opt + ':'); [['tri', ts.oT], ['ucs', ts.oU]].forEach(([k, nm]) => { const b = el('button', 'wtg', op, nm); b.type = 'button'; b.setAttribute('aria-pressed', String(use === k)); b.addEventListener('click', () => { M.use = k; up(true); }); }); }
+      if (any && n === 2) { el('span', 'qk', op, ts.opt + ':'); [['tri', ts.oT], ['ucs', ts.oU]].forEach(([k, nm]) => { const b = el('button', 'wtg', op, nm); b.type = 'button'; b.dataset.gt = k; b.setAttribute('aria-pressed', String(use === k)); b.addEventListener('click', () => { M.use = k; up(true); }); }); }
       nt.innerHTML = ''; if (!any) el('li', 'w', nt, ts.ask); if (any && n === 3) el('li', 'w', nt, ts.all); if (any && S.some((q) => q.k === 'bts')) el('li', '', nt, ts.bts); if (any && !o.letters && n < 3) el('li', '', nt, ts.which);
       o.change({ text: textS(S, o.letters), any, n, use }); if (fire) o.end();
     }
     up(false);
-    if (o.swap) { const b = el('button', 'linkbtn', el('div', 'ctx-sw', c), ts.toP); b.type = 'button'; b.addEventListener('click', o.swap); }
+    if (o.swap) { const b = el('button', 'linkbtn', el('div', 'ctx-sw', c), ts.toP); b.type = 'button'; b.dataset.gt = 'toP'; b.addEventListener('click', o.swap); }
   }
   function viewS(box, cm, lang) { const r = readS(cm); if (!r) return false; const lg = lang === 'en' ? 'en' : 'mn'; drawS(el('div', 'cts cts-v', box), r.S, T9N[lg], T9S[lg], r.letters, null); return true; }
   function view(box, cm, lang) { if (viewS(box, cm, lang)) return true; const r = read(cm); if (!r) return false; const d = el('div', 'ctx-dg ctx-v', box); draw(d, r.P, r.len, T9N[lang === 'en' ? 'en' : 'mn']); return true; }
