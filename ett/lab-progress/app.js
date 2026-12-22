@@ -1731,6 +1731,7 @@
   // Санал болгосон хариу (sugx.js) — дүрмээр; зөвхөн маягт бөглөнө, хадгалахгүй
   function sugPrep() {
     window.SUGX.prepare({ api: phApi(), fphUrl: CONFIG.fph, sumQuery, key: phKey, get lang() { return LANG; }, tn: (k) => t('t.' + k), wo: WOBY, si: SI, waiting: SI.filter((x) => x.flag && siWaiting(x)),
+      photo: (x) => { const p = photosOf(x)[0]; return p ? () => blobUrl(sizedUrl(p, 1600)).catch(() => blobUrl(p.url)) : null; },
       ready: () => { if (TAB === 'insp') renderInsp(); } });
   }
   function qCard(w, x) {
@@ -1762,7 +1763,7 @@
     if (L && L.dec !== 'reopen') {
       const d = el('div', { class: 'qa' + (st === 'changed' ? ' old' : '') }, c);
       el('b', null, d, (st === 'changed' ? t('si.prev') : t('si.ett')) + ' ' + decText(L));
-      if (L.cm) el('div', null, d, L.cm);
+      if (L.cm) { el('div', null, d, L.cm); if (window.CUTX) window.CUTX.view(d, L.cm, LANG); }
       el('div', { class: 'qm' }, d, [L.by, siWhen(L.at), R.hist.length > 1 ? t('si.nAns', fmtI(R.hist.length)) : ''].filter(Boolean).join(' · '));
     }
     if (st !== 'done' && window.SUGX) {
