@@ -11,6 +11,7 @@
       high: 'Итгэлцэл: өндөр', mid: 'Итгэлцэл: дунд', low: 'Мэргэжилтэн үзэх шаардлагатай', sum: 'Санал бэлэн {0} · Мэргэжилтэн үзэх {1}',
       sub: 'Өөр туршилтаар солих', exist: 'Байгаа 2 дээжээр, 2 даралтаар хийх', why: 'Яагаад', check: 'Шалгах', alt: 'Өөр хувилбар',
       use: 'Ашиглах', no: 'Тохирохгүй', back: 'Саналыг харуулах', add: 'Тайлбарт нэмэх', added: 'Нэмсэн', filled: 'Маягтад бөглөлөө. Хянаад «Хариу хадгалах» дарна уу.',
+      h: { line: '«Ашиглах» дарвал доорх маягт энэ саналаар бөглөгдөнө. Хариу хадгалагдахгүй.', more: 'Юу хийгдэх вэ?', dec: 'Шийдвэр сонгогдоно: ', tests: 'Солих туршилт сонгогдоно: ', cm: 'Лабд очих тайлбар бичигдэнэ. Өмнө нь тайлбар бичсэн бол солигдоно.', photo: 'Гол дээжийн зураг нээгдэнэ. Хагарлыг тэмдэглэхэд аль хэсгээс ямар туршилт авах зураглал гарч, тайлбарт нэмэгдэнэ.', cut: 'Зүссэн 3 дээж нээгдэнэ. Бүтэн, гэмтсэнийг нь тэмдэглэхэд аль дээжээр ямар туршилт хийх нь гарч, шийдвэр, тайлбар дагаж өөрчлөгдөнө.', end: 'Дараа нь бүгдийг гараар засаж болно. «Хариу хадгалах» дарж байж ЭТТ-ийн хариу болж, лабд илгээх Excel файлд орно.', d: { existing: 'Байгаа дээжээр хийх', substitute: 'Өөр туршилтаар солих', order: 'Захиалгаар хийх' } },
       f: { len: 'Дээж {0} см', pcs: '{0} хэсэг', rem: 'лаб: {0} дээж гарна', cond: { '1 piece solid': '1 бүтэн', '2 pieces solid': '2 бүтэн', '3 pieces solid': '3 бүтэн', '1 piece fractured': '1 ан цавтай', '2 pieces fractured': '2 ан цавтай', '3 pieces fractured': '3 ан цавтай', 'Broken pieces': 'бутархай' }, at: 'дээж авахад {0}', now: 'лабд {0}' },
       w: {
         pcs: '{0} хэсэг болсон тул гурван тэнхлэгийн дүрэм (1 бүтэн, {1} см-ээс урт) хангахгүй', rem: 'Гурван тэнхлэгт 3 дээж хэрэгтэй, {0} л гарна', short: 'Гурван тэнхлэгт 3 × 12.5 см, зүсэлттэй нь {0} см хэрэгтэй', brk: 'Бэлтгэх явцад гэмтсэн тул 3 дээж гарахгүй',
@@ -30,6 +31,7 @@
       high: 'Confidence: high', mid: 'Confidence: medium', low: 'Needs a specialist', sum: 'Suggestion ready {0} · Needs a specialist {1}',
       sub: 'Replace with other tests', exist: 'Test the 2 remaining specimens at 2 pressures', why: 'Why', check: 'Check', alt: 'Alternatives',
       use: 'Use', no: 'Not suitable', back: 'Show suggestion', add: 'Add to comment', added: 'Added', filled: 'Filled in the form. Review it, then press «Save reply».',
+      h: { line: '«Use» fills in the form below with this suggestion. It does not save the reply.', more: 'What will happen?', dec: 'The decision is selected: ', tests: 'The replacement tests are selected: ', cm: 'The comment for the lab is written. It replaces any comment you typed before.', photo: 'The core photo opens. Mark the breaks to see which test to take from which piece; this is added to the comment.', cut: 'The 3 cut specimens open. Mark them intact or damaged to see which test each one gets; the decision and comment follow.', end: 'You can change everything by hand. It becomes the ETT reply, and goes into the Excel file for the lab, only when you press «Save reply».', d: { existing: 'Test the remaining specimens', substitute: 'Replace with other tests', order: 'Test as ordered' } },
       f: { len: 'Sample {0} cm', pcs: '{0} pieces', rem: 'lab: {0} specimens possible', cond: {}, at: 'when sampled: {0}', now: 'at the lab: {0}' },
       w: {
         pcs: 'In {0} pieces, so it does not meet the triaxial rule (1 solid piece longer than {1} cm)', rem: 'Triaxial needs 3 specimens; only {0} can be cut', short: 'Triaxial needs 3 × 12.5 cm, {0} cm with cutting', brk: 'Damaged during preparation, so 3 specimens cannot be cut',
@@ -239,6 +241,42 @@
   }
   const NO = { get() { try { return JSON.parse(localStorage.getItem('dr_lp_sugno') || '{}'); } catch (e) { return {}; } }, set(o) { try { localStorage.setItem('dr_lp_sugno', JSON.stringify(o)); } catch (e) { /* хаалттай */ } } };
 
+  /* ---------- товчны тайлбар: [data-gt="түлхүүр"] дээр хулгана аваачих эсвэл Tab-аар очиход ---------- */
+  const TIPS = {
+    mn: {
+      use: 'Доорх маягтыг энэ саналаар бөглөнө: шийдвэр, туршилт, тайлбар. Хариу хадгалагдахгүй.', no: 'Энэ саналыг нууна. Зөвхөн энэ хөтөч дээр нуугдана, хариунд нөлөөлөхгүй. Дараа нь буцааж харуулж болно.', back: 'Нуусан саналыг буцааж харуулна.', add: 'Гурван тэнхлэгийг энэ нөөц дээжээр нөхнө гэсэн өгүүлбэрийг тайлбарт нэмнэ.', more: '«Ашиглах» дарахад юу өөрчлөгдөхийг алхмаар харуулна.',
+      order: 'Захиалгын хуудсанд бичсэн туршилтыг өөрчлөлтгүй хийнэ.', existing: 'Бүтэн үлдсэн дээжээр захиалсан туршилтыг хийнэ. Дээжийн тоо захиалснаас цөөн байж болно.', substitute: 'Захиалсан туршилтын оронд өөр туршилт хийнэ. Дарахад туршилтын жагсаалт гарна.', skip: 'Энэ дээжид асуулгад дурдсан туршилтыг хийхгүй.',
+      test: 'Дарж сонгоно, дахин дарвал хасна. Хэд хэдийг сонгож болно.', save: 'Шийдвэр, туршилт, тайлбарыг ЭТТ-ийн хариу болгож хадгална. Лабд илгээх Excel файлд орно.', change: 'Өгсөн хариуг өөрчилж, шинээр хадгална. Өмнөх хариу түүхэнд үлдэнэ.', cancel: 'Өөрчлөлтийг хадгалахгүй хаана.',
+      bulk: 'Сонгосон бүх асуулгад ижил хариу өгөх маягт нээнэ.', close: 'Сонгосон асуулгуудыг өмнө нь шийдэгдсэн гэж хаана. Баталгаажуулахын тулд дахин дарна.', rep: 'Лабд илгээх Excel файлыг татна. Аль асуулгуудыг оруулахыг эхлээд сонгоно.',
+      ok: 'Дээж хагаралгүй, 12.5 см-ийн туршилтад тохирно. Дахин дарвал тэмдэглэгээг арилгана.', bad: 'Дээж хагарсан, имтэрсэн тул шахалтын туршилтад тохирохгүй. Дахин дарвал тэмдэглэгээг арилгана.', tri: 'Бүтэн 2 дээжийг 2 өөр даралтаар турших. Үр дүн нь 3 дээжтэйгээс бага нарийвчлалтай.', ucs: 'Бүтэн 1 дээжээр нэг тэнхлэгийн шахалт хийж, нөгөөг нь нөөцөд үлдээнэ.',
+      toP: 'Гол дээжийн зураг нээж, хагарлыг тэмдэглэнэ. Одоогийн тэмдэглэгээ арилна.', toS: 'Зургийн оронд зүссэн 3 дээж гаргана. Бүтэн, гэмтсэнийг нь тэмдэглэнэ.', full: 'Зургийг бүхэлд нь эсвэл зөвхөн дээжийн хэсгийг харуулна.', clr: 'Тэмдэглэсэн бүх хагарал, хаягдлыг арилгана.', whole: 'Дээжид хагарал байхгүй гэж тэмдэглэж, зураглал гаргана.', crack: 'Дарвал энэ тэмдэглэгээг арилгана.'
+    },
+    en: {
+      use: 'Fills in the form below with this suggestion: decision, tests, comment. It does not save the reply.', no: 'Hides this suggestion in this browser only. It does not affect the reply, and you can show it again.', back: 'Shows the hidden suggestion again.', add: 'Adds a sentence to the comment: replace the triaxial with this spare sample.', more: 'Shows step by step what «Use» changes.',
+      order: 'Run the tests in the work order without changes.', existing: 'Run the ordered test with the intact specimens. There may be fewer than ordered.', substitute: 'Run other tests instead of the ordered one. A list of tests appears.', skip: 'Do not run the test asked about on this sample.',
+      test: 'Click to select, click again to remove. You can select several.', save: 'Saves the decision, tests and comment as the ETT reply. It goes into the Excel file for the lab.', change: 'Changes the reply and saves a new one. The earlier reply stays in the history.', cancel: 'Closes without saving the changes.',
+      bulk: 'Opens a form to give the same reply to all selected questions.', close: 'Closes the selected questions as resolved earlier. Click again to confirm.', rep: 'Downloads the Excel file for the lab. You first choose which questions to include.',
+      ok: 'The specimen has no breaks and suits a 12.5 cm test. Click again to clear.', bad: 'The specimen is broken or chipped, so it does not suit compression tests. Click again to clear.', tri: 'Test the 2 intact specimens at 2 pressures. Less accurate than 3 specimens.', ucs: 'UCS on 1 intact specimen; keep the other as a spare.',
+      toP: 'Opens the core photo to mark breaks. The current marks are cleared.', toS: 'Shows the 3 cut specimens instead of the photo, to mark intact or damaged.', full: 'Shows the whole photo or only the core.', clr: 'Removes all marked breaks and zones.', whole: 'Marks the sample as having no breaks and draws the plan.', crack: 'Click to remove this mark.'
+    }
+  };
+  (function () {
+    let tip = null, on = null, tm = 0;
+    const hide = () => { clearTimeout(tm); if (on) on.removeAttribute('aria-describedby'); on = null; if (tip) tip.hidden = true; };
+    const show = (b) => {
+      const tx = TIPS[document.documentElement.lang === 'en' || (CTX && CTX.lang === 'en') ? 'en' : 'mn'][b.dataset.gt]; if (!tx || !b.isConnected) return;
+      if (!tip) { tip = document.createElement('div'); tip.id = 'sgxTip'; tip.className = 'sgx-tip'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip); }
+      tip.textContent = tx; tip.hidden = false; on = b; b.setAttribute('aria-describedby', 'sgxTip');
+      const r = b.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight, above = r.top - h - 8 > 4;
+      tip.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px'; tip.style.top = (above ? r.top - h - 8 : r.bottom + 8) + 'px';
+    };
+    const of = (e) => (e.target && e.target.closest ? e.target.closest('[data-gt]') : null);
+    document.addEventListener('pointerover', (e) => { if (e.pointerType === 'touch') return; const b = of(e); if (b === on) return; hide(); if (b) tm = setTimeout(() => show(b), 250); });
+    document.addEventListener('focusin', (e) => { const b = of(e); if (b && b.matches(':focus-visible')) { hide(); show(b); } });
+    document.addEventListener('focusout', hide); document.addEventListener('pointerdown', hide, true); document.addEventListener('click', hide, true); window.addEventListener('scroll', hide, true); document.addEventListener('pointerleave', hide);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+  })();
+
   window.SUGX = {
     parse, RULE,
     prepare(ctx) { CTX = ctx; if (ST === 'idle' && ctx.api && ctx.waiting.length) load(); if (ST === 'ok') build(); },
@@ -252,7 +290,7 @@
       const s = OUT.get(x.sid); if (ST !== 'ok' || !s) return; const t = L();
       const el = (tag, cls, par, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; par.appendChild(n); return n; };
       const no = NO.get(), key = x.sid + '|' + x.nh;
-      if (no[key]) { const b = el('button', 'linkbtn sgx-back', box, t.back); b.type = 'button'; b.addEventListener('click', () => { delete no[key]; NO.set(no); h.redraw(); }); return; }
+      if (no[key]) { const b = el('button', 'linkbtn sgx-back', box, t.back); b.type = 'button'; b.dataset.gt = 'back'; b.addEventListener('click', () => { delete no[key]; NO.set(no); h.redraw(); }); return; }
       const c = el('section', 'sgx sgx-' + s.conf, box); c.setAttribute('aria-label', t.title);
       const hd = el('div', 'sgx-h', c); el('b', '', hd, t.title); el('span', 'sgx-cf', hd, t[s.conf]); el('span', 'sgx-by', hd, t.by);
       const names = s.tests.map((k) => CTX.tn(k)).join(' + ');
@@ -267,15 +305,21 @@
           const tx = el('span', '', r); el('b', '', tx, t.rep + ': '); const hr = window.ETT && window.ETT.sampleHref ? window.ETT.sampleHref(s.rep.sid) : '';
           const n = el(hr ? 'a' : 'span', 'ett-slink', tx, s.rep.sid); if (hr) n.href = hr;
           tx.appendChild(document.createTextNode(' · ' + s.rep.from.toFixed(1) + ' м · ' + s.rep.cm + ' см · ' + (s.rep.r || '') + ' — ' + fmt(t.repWhy, ...a)));
-          const line = 'Гурван тэнхлэгийг ' + s.rep.sid + ' дээжээр нөхнө.', has = h.form.cm.includes(line), b = el('button', 'btn sgx-b', r, has ? t.added : t.add); b.type = 'button'; b.disabled = has;
+          const line = 'Гурван тэнхлэгийг ' + s.rep.sid + ' дээжээр нөхнө.', has = h.form.cm.includes(line), b = el('button', 'btn sgx-b', r, has ? t.added : t.add); b.type = 'button'; b.dataset.gt = 'add'; b.disabled = has;
           b.addEventListener('click', () => { h.form.cm = (h.form.cm.trim() + ' ' + line).trim(); h.redraw(); });
         } else el('span', '', r, fmt(s.rep.st === 'enough' ? t.repEnough : t.repNo, ...a));
       }
       const row = el('div', 'sgx-row', c);
-      if (s.dec) { const b = el('button', 'btn primary sgx-b', row, t.use); b.type = 'button'; b.addEventListener('click', () => { const extra = (/Гурван тэнхлэгийг \S+ дээжээр нөхнө\./.exec(h.form.cm) || [''])[0]; h.form.dec = s.dec; h.form.tests = new Set(s.tests); h.form.cm = (s.comment + ' ' + extra).trim(); h.form.auto = s.comment; h.form.cutT = null; h.form.sp = h.form.spDec = h.form.spSig = h.form.mode = null; h.form.sug = true; h.redraw(); }); }
+      if (s.dec) { const b = el('button', 'btn primary sgx-b', row, t.use); b.type = 'button'; b.dataset.gt = 'use'; b.addEventListener('click', () => { const extra = (/Гурван тэнхлэгийг \S+ дээжээр нөхнө\./.exec(h.form.cm) || [''])[0]; h.form.dec = s.dec; h.form.tests = new Set(s.tests); h.form.cm = (s.comment + ' ' + extra).trim(); h.form.auto = s.comment; h.form.cutT = null; h.form.sp = h.form.spDec = h.form.spSig = h.form.mode = null; h.form.sug = true; h.redraw(); }); }
       if (!s.dec) { row.remove(); return; }
-      const nb = el('button', 'btn sgx-b', row, t.no); nb.type = 'button'; nb.addEventListener('click', () => { no[key] = 1; NO.set(no); h.redraw(); });
+      const nb = el('button', 'btn sgx-b', row, t.no); nb.type = 'button'; nb.dataset.gt = 'no'; nb.addEventListener('click', () => { no[key] = 1; NO.set(no); h.redraw(); });
       if (s.alt.length) el('span', 'sgx-alt', row, t.alt + ': ' + s.alt.map((k) => t.a[k]).join(' · '));
+      const hp = el('div', 'sgx-hp', c); el('span', '', hp, t.h.line + ' ');
+      const mb = el('button', 'linkbtn', hp, t.h.more); mb.type = 'button'; mb.dataset.gt = 'more'; mb.setAttribute('aria-expanded', String(!!h.form.help));
+      const hb = el('div', 'sgx-hb', hp), ol = el('ol', '', hb); hb.hidden = !h.form.help; mb.addEventListener('click', () => { h.form.help = hb.hidden; hb.hidden = !hb.hidden; mb.setAttribute('aria-expanded', String(!hb.hidden)); });
+      const li = (a, b) => { const q = el('li', '', ol, a); if (b) el('b', '', q, b); };
+      li(t.h.dec, t.h.d[s.dec]); if (s.tests.length) li(t.h.tests, names); li(t.h.cm); if (window.CUTX) { const w = CTX.wo.get(x.sid); li(s.p.saw && w && w.o.tri ? t.h.cut : t.h.photo); }
+      el('div', '', hb, t.h.end);
       if (h.form.sug) { const m = el('div', 'sgx-ok', c, t.filled); m.setAttribute('role', 'status'); if (window.CUTX && s.dec) cut(c, box, x, s, h); }
     }
   };
