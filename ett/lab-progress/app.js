@@ -1771,23 +1771,23 @@
       window.SUGX.card(c, x, { form: FORM.get(x.sid), redraw: renderInsp });
     }
     if (st !== 'done' || IS.open.has(x.sid)) ansForm(el('div', { class: 'qf' }, c), x, [x.sid]);
-    else { const b = el('button', { type: 'button', class: 'linkbtn qchg' }, c, t('si.change')); b.addEventListener('click', () => { IS.open.add(x.sid); renderInsp(); }); }
+    else { const b = el('button', { type: 'button', class: 'linkbtn qchg', 'data-gt': 'change' }, c, t('si.change')); b.addEventListener('click', () => { IS.open.add(x.sid); renderInsp(); }); }
   }
   function ansForm(box, x, sids) {
     const key = x ? x.sid : 'bulk';
     const f = FORM.get(key) || { dec: '', tests: new Set(), cm: '' }; FORM.set(key, f);
     if (!x) el('div', { class: 'qk' }, box, t('si.bulkFor', fmtI(sids.length)));
     const db = el('div', { class: 'qd' }, box); el('span', { class: 'qk' }, db, t('si.dec'));
-    DEC.forEach((k) => { const b = el('button', { type: 'button', class: 'wtg', 'aria-pressed': String(f.dec === k) }, db, t('si.d.' + k)); b.addEventListener('click', () => { f.dec = k; renderInsp(); }); });
+    DEC.forEach((k) => { const b = el('button', { type: 'button', class: 'wtg', 'data-gt': k, 'aria-pressed': String(f.dec === k) }, db, t('si.d.' + k)); b.addEventListener('click', () => { f.dec = k; renderInsp(); }); });
     if (f.dec === 'substitute') {
       const tb = el('div', { class: 'qd' }, box); el('span', { class: 'qk' }, tb, t('si.tests'));
-      TK.filter((k) => k !== 'prep').forEach((k) => { const b = el('button', { type: 'button', class: 'wtg', 'aria-pressed': String(f.tests.has(k)) }, tb, t('t.' + k)); b.addEventListener('click', () => { if (f.tests.has(k)) f.tests.delete(k); else f.tests.add(k); renderInsp(); }); });
+      TK.filter((k) => k !== 'prep').forEach((k) => { const b = el('button', { type: 'button', class: 'wtg', 'data-gt': 'test', 'aria-pressed': String(f.tests.has(k)) }, tb, t('t.' + k)); b.addEventListener('click', () => { if (f.tests.has(k)) f.tests.delete(k); else f.tests.add(k); renderInsp(); }); });
     }
     const row = el('div', { class: 'qrow' }, box);
     const ta = el('textarea', { rows: 2, maxlength: 2000, placeholder: t('si.cmPh'), 'aria-label': t('si.cm') }, row); ta.value = f.cm;
     ta.addEventListener('input', () => { f.cm = ta.value; });
-    const sv = el('button', { type: 'button', class: 'btn primary' }, row, t('si.save'));
-    if (x && IS.open.has(x.sid)) { const cx = el('button', { type: 'button', class: 'btn' }, row, t('cancel')); cx.addEventListener('click', () => { IS.open.delete(x.sid); FORM.delete(key); renderInsp(); }); }
+    const sv = el('button', { type: 'button', class: 'btn primary', 'data-gt': 'save' }, row, t('si.save'));
+    if (x && IS.open.has(x.sid)) { const cx = el('button', { type: 'button', class: 'btn', 'data-gt': 'cancel' }, row, t('cancel')); cx.addEventListener('click', () => { IS.open.delete(x.sid); FORM.delete(key); renderInsp(); }); }
     const msg = el('div', { class: 'qmsg', role: 'status' }, box);
     const bad = (k) => { msg.textContent = t(k); msg.className = 'qmsg err'; };
     sv.addEventListener('click', async () => {
