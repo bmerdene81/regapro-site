@@ -38,6 +38,17 @@
     SCR[src] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = () => (ok() ? res() : rej(new Error(src))); s.onerror = () => { delete SCR[src]; rej(new Error(src)); }; document.head.appendChild(s); });
     return SCR[src];
   }
+  // ExcelJS: газрын зургийн сангийн define-д хүрэхгүйгээр ажиллуулна — script-ээр ачаалбал AMD модуль болж бүртгэгдэн window.ExcelJS үүсэхгүй
+  let XLP = null;
+  function xl() {
+    if (window.ExcelJS) return Promise.resolve(window.ExcelJS);
+    if (XLP) return XLP;
+    XLP = fetch('../shared/lib/exceljs.min.js').then((r) => { if (!r.ok) throw new Error('ExcelJS ' + r.status); return r.text(); }).then((t) => {
+      new Function('define', 'module', 'exports', t + '\n//# sourceURL=exceljs.min.js').call(window);
+      if (!window.ExcelJS) throw new Error('ExcelJS'); return window.ExcelJS;
+    }).catch((e) => { XLP = null; throw e; });
+    return XLP;
+  }
   async function collars() {
     const api = X.api(), out = [];
     await Promise.all(PROGS.map(async (u) => {
@@ -63,7 +74,7 @@
     return api.buf(sh + '/content/items/' + it.id + '/data');
   }
   async function parse(buf) {
-    const XL = await X.excel(), wb = new XL.Workbook(); await wb.xlsx.load(buf);
+    const XL = await xl(), wb = new XL.Workbook(); await wb.xlsx.load(buf);
     const xv = (v) => (v == null ? null : typeof v === 'object' && !(v instanceof Date) ? (v.result != null ? v.result : v.richText ? v.richText.map((r) => r.text).join('') : v.text != null ? v.text : null) : v);
     const rows = (n) => { const o = [], w = wb.getWorksheet(n); if (w) w.eachRow((r, i) => { if (i > 1) o.push(r.values.slice(1).map(xv)); }); return o; };
     return { LITH: rows('LITH'), TRIG: rows('TRIG') };
