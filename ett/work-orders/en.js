@@ -362,5 +362,6 @@ window.WO_EN = {
   "1 бүтэн, ≥ {2} см ({0} × {1} мм + зүсэлт)": "1 piece solid, ≥ {2} cm ({0} × {1} mm + cutting)",
   "Гурван тэнхлэгийн шахалтын бат бөхийн 1 туршилтад {0} дээж (тус бүр {1} мм) зүсдэг тул 1 бүтэн, ≥ {2} см (зүсэлтийн илүүтэй) дээж сонгоно. 1 ан цавтай дээжийг зөвхөн бүлэгт бүтэн дээж байхгүй, зайлшгүй үед, ≥ {3} см бол авна (ан цав хаана ч байсан {0} × {1} мм гарна) — зургаас шалгана. 2 ба түүнээс олон хэсэгтэй, хагархай, төлөв тодорхойгүй дээж дээр хийхгүй.": "One triaxial test needs {0} specimens of {1} mm each, so pick 1-piece-solid samples ≥ {2} cm long (including a cutting allowance). Use a 1-piece-fractured sample only when unavoidable — no solid sample in the group — and only if ≥ {3} cm (then {0} × {1} mm can be cut wherever the fracture is); check the photo. Never on samples in 2 or more pieces, broken samples or samples with unknown condition.",
   "<tr><td>Гурван тэнх. б.б. — хамгийн бага урт<span class=\"cn\">1 бүтэн; дээжний урт + зүсэлт</span></td><td>": "<tr><td>Triaxial — minimum length<span class=\"cn\">1 piece solid; specimens + cutting</span></td><td>",
-  "<tr><td>Гурван тэнх. б.б. — 1 туршилтын дээж<span class=\"cn\">тоо × урт</span></td><td>": "<tr><td>Triaxial — specimens per test<span class=\"cn\">count × length</span></td><td>"
+  "<tr><td>Гурван тэнх. б.б. — 1 туршилтын дээж<span class=\"cn\">тоо × урт</span></td><td>": "<tr><td>Triaxial — specimens per test<span class=\"cn\">count × length</span></td><td>",
+  "Давхаргын тулгалт": "Seam correlation"
 };
