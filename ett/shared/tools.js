@@ -66,8 +66,8 @@ window.ETT_TOOLS = [
     mn: { name: 'Цооногийн 3D орчин', short: '3D орчин', desc: 'Бүх цооног газрын гадаргатай хамт гурван хэмжээст орчинд: гүн, төлөв, лог багана, дээж.' },
     en: { name: 'Drillhole 3D', short: '3D', desc: 'All drillholes in 3D with the terrain: depth, status, log columns, samples.' } },
   { id: 'model', section: 'strata', path: 'model/', status: 'ready', icon: 'model',
-    mn: { name: 'Модел', short: 'Модел', desc: 'Өрөмдсөн цооногоос нүүрсний давхаргын блок модел: зузаан, гүн, тонн, таазны бат бөх, найдвар. Далд уурхайн панелийн төлөвлөлт, хувилбар харьцуулах. PDF · Excel · CSV · DXF.', tabs: ['Геологийн модел', 'Газрын зураг ба зүсэлт', 'Уурхайн төлөвлөлт', 'Давхаргын тулгалт', 'Тооцоо ба шалгалт', 'Тооцооны арга'] },
-    en: { name: 'Model', short: 'Model', desc: 'Coal seam block model from the drilled holes: thickness, depth, tonnes, roof strength, confidence. Underground panel planning and option comparison. PDF · Excel · CSV · DXF.', tabs: ['Geological model', 'Map and section', 'Mine planning', 'Seam correlation', 'Results and checks', 'Method'] } }
+    mn: { name: 'Модел', short: 'Модел', desc: 'Өрөмдсөн цооногоос нүүрсний давхаргын блок модел: зузаан, гүн, тонн, таазны бат бөх, найдвар. Далд уурхайн панелийн төлөвлөлт, хувилбар харьцуулах. PDF · Excel · CSV · DXF.', tabs: ['Геологийн модел', 'Газрын зураг ба зүсэлт', 'Уурхайн төлөвлөлт', 'Давхаргын тулгалт', 'Тооцоо ба шалгалт', 'Тооцооны арга', 'Нэмэлт мэдээлэл'] },
+    en: { name: 'Model', short: 'Model', desc: 'Coal seam block model from the drilled holes: thickness, depth, tonnes, roof strength, confidence. Underground panel planning and option comparison. PDF · Excel · CSV · DXF.', tabs: ['Geological model', 'Map and section', 'Mine planning', 'Seam correlation', 'Results and checks', 'Method', 'More information'] } }
 ];
 
 /* Бүтээгдэхүүний хэсгүүд. tools — харагдах дараалал. Тоог хуудас өөрөө тоолно. */
