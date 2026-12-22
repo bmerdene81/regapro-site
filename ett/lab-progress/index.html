@@ -629,6 +629,21 @@ body.is-sum .layout{grid-template-columns:minmax(0,1fr)}
 .sgx-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.sgx .sgx-b{padding:6px 12px;font-size:12.5px}.sgx-alt{font-size:12px;color:#5b6670}
 .sgx-ok{margin-top:8px;font-size:12.5px;font-weight:600;color:#1e5e2c}.sgx-head{font-size:12.5px;font-weight:600;color:#33414c;margin:2px 0 8px}.sgx-back{font-size:12px;margin-top:6px}
 [data-theme="dark"] .sgx{background:#12293a;border-color:#2b5573}[data-theme="dark"] .sgx-low{background:#33260f;border-color:#7a5a1c}[data-theme="dark"] .sgx-dec{color:#e8eef3}[data-theme="dark"] .sgx-rep{background:#0f2230;border-color:#2b4353}[data-theme="dark"] .sgx-ck li{color:#FAC775}
+/* Дээжийн хуваарь — cutx.js */
+.ctx{margin-top:12px;padding-top:10px;border-top:1px dashed #b9cfe2}.ctx ol{margin:4px 0 8px;padding-left:20px}
+.ctx-ph{position:relative;aspect-ratio:3/1;overflow:hidden;border-radius:8px;background:#dfe5ea}.ctx-ph.all{aspect-ratio:3/2}.ctx-ph.np{aspect-ratio:auto;height:64px}
+.ctx-ph img{position:absolute;left:0;bottom:0;width:100%;height:auto;user-select:none}.ctx-m{position:absolute;inset:0;display:grid;place-items:center;font-size:12.5px;color:#33414c;padding:0 10px;text-align:center}
+.ctx-ov{position:absolute;inset:0;cursor:crosshair;touch-action:pan-y;user-select:none}
+.ctx-h{position:absolute;top:0;bottom:0;width:0;outline:0}.ctx-h::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#e5484d;box-shadow:0 0 0 1px rgba(255,255,255,.85)}.ctx-h::after{content:"";position:absolute;top:4px;left:-6px;width:12px;height:12px;border-radius:50%;background:#e5484d;border:2px solid #fff;box-sizing:border-box;cursor:ew-resize}
+.ctx-h.z::before{display:none}.ctx-h.e::before,.ctx-h.e::after{background:#2fa84f}.ctx-want{font-size:12.5px;font-weight:600;color:#7a4a05}[data-theme="dark"] .ctx-want{color:#FAC775}.ctx-h:focus-visible::after{box-shadow:0 0 0 3px #185FA5}.ctx-z{position:absolute;top:0;bottom:0;background:rgba(229,72,77,.32)}
+.ctx-dg{margin-top:10px}.ctx-bar{position:relative;height:38px}.ctx-s{position:absolute;top:0;bottom:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:11.5px;white-space:nowrap;color:#16232d}
+.ctx-s.rest{background:#cfd4d8}.ctx-s.frag{background:#bfe0c6}.ctx-s.ucs{background:#85b7eb}.ctx-s.tri{background:#b9a5e8}.ctx-s.bts{background:#ef9f27}.ctx-s.lost{background:repeating-linear-gradient(45deg,#f0b9ba 0 4px,#fbe6e6 4px 8px)}.ctx-bar .rest,.ctx-bar .frag{border:solid #fff;border-width:0 2px;border-radius:5px}
+.ctx-lab{position:relative;height:18px;margin-top:2px}.ctx-l{position:absolute;text-align:center;font-size:11.5px;color:#5b6670;white-space:nowrap;overflow:hidden}
+.ctx-lg{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:11.5px;color:#33414c}.ctx-lg i{position:static;display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.ctx-tl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:10px;font-size:12.5px}.ctx-tl input{width:62px;font:inherit;padding:3px 6px;border:1px solid #cfd8e0;border-radius:6px;background:#fff;color:#16232d;color-scheme:light}
+.ctx-ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ctx-c{font:inherit;font-size:12px;border:1px solid #e3a5a7;background:#fff;color:#8f2226;border-radius:14px;padding:2px 10px;cursor:pointer}.ctx-no{font-size:12px;color:#5b6670}
+.ctx-nt{font-size:12px;color:#5b6670}.ctx-nt .w{color:#7a4a05;font-weight:600}.qa .ctx-v{max-width:640px;margin:6px 0}
+[data-theme="dark"] .ctx-l,[data-theme="dark"] .ctx-lg,[data-theme="dark"] .ctx-no,[data-theme="dark"] .ctx-nt{color:#b9c5cf}[data-theme="dark"] .ctx-nt .w{color:#FAC775}[data-theme="dark"] .ctx-bar .rest,[data-theme="dark"] .ctx-bar .frag{border-color:#12293a}[data-theme="dark"] .ctx-c{background:#2a1d22;color:#f3b6b8}
 [data-theme="dark"] .px-warn{background:#412402;color:#FAC775;border-color:#854F0B}
 .px-od{font-size:11.5px;color:#185FA5;margin-left:2px;text-decoration:underline;white-space:nowrap}
 .px-bar{align-items:flex-end;gap:12px;padding:10px 12px;border:1px solid #dbe3ea;border-radius:10px;background:#fff}
@@ -977,8 +992,9 @@ body.is-sum .layout{grid-template-columns:minmax(0,1fr)}
 <script src="speedx.js?v=20261214n"></script>
 <script src="pdfcore.js?v=20261221a"></script>
 <script src="pdfx.js?v=20261221n"></script>
-<script src="sugx.js?v=20261222a"></script>
-<script src="app.js?v=20261222s"></script>
+<script src="cutx.js?v=20261222a"></script>
+<script src="sugx.js?v=20261222b"></script>
+<script src="app.js?v=20261222t"></script>
 <script src="tooltip.js?v=20261214n"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'lab-progress', base: '../' }); LP.boot();</script>
