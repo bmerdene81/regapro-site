@@ -1,5 +1,5 @@
 /* RegaPro · ЭТТ · Лаборатори · «Санал болгосон хариу» (2026-12-22)
-   Лабын асуулга бүрд дүрмээр хариу санал болгоно. Өөрөө юу ч хадгалахгүй — мэргэжилтэн «Ашиглах» дарж, хянаад «Хариу хадгалах» дарна.
+   Лабын асуулга бүрд дүрмээр хариу санал болгоно. Өөрөө юу ч хадгалахгүй — мэргэжилтэн «Загвар ашиглах» дарж, хянаад «Хариу хадгалах» дарна.
    Эх: лабын тэмдэглэл, дээжлэлтийн бүртгэл (урт, бүтэн эсэх, хатуулаг, литологи), захиалга, хийгдсэн туршилт. Гадагш юу ч илгээхгүй.
    ctx: { api, fphUrl, sumQuery, key, lang, tn(k), wo: Map sid→захиалга, si: бүртгэлийн мөрүүд, waiting: хүлээж буй асуулгууд, ready() } */
 (function () {
@@ -10,8 +10,8 @@
       title: 'Санал болгосон хариу', by: 'Дүрмээр бэлдсэн · ЭТТ хадгалснаар хүчинтэй', wait: 'Санал бэлдэж байна…', err: 'Санал бэлдэж чадсангүй: {0}',
       high: 'Итгэлцэл: өндөр', mid: 'Итгэлцэл: дунд', low: 'Мэргэжилтэн үзэх шаардлагатай', sum: 'Санал бэлэн {0} · Мэргэжилтэн үзэх {1}',
       sub: 'Өөр туршилтаар солих', exist: 'Байгаа 2 дээжээр, 2 даралтаар хийх', why: 'Яагаад', check: 'Шалгах', alt: 'Өөр хувилбар',
-      use: 'Ашиглах', no: 'Тохирохгүй', back: 'Саналыг харуулах', add: 'Тайлбарт нэмэх', added: 'Нэмсэн', filled: 'Маягтад бөглөлөө. Хянаад «Хариу хадгалах» дарна уу.',
-      h: { line: '«Ашиглах» дарвал доорх маягт энэ саналаар бөглөгдөнө. Хариу хадгалагдахгүй.', more: 'Юу хийгдэх вэ?', dec: 'Шийдвэр сонгогдоно: ', tests: 'Солих туршилт сонгогдоно: ', cm: 'Лабд очих тайлбар бичигдэнэ. Өмнө нь тайлбар бичсэн бол солигдоно.', photo: 'Гол дээжийн зураг нээгдэнэ. Хагарлыг тэмдэглэхэд аль хэсгээс ямар туршилт авах зураглал гарч, тайлбарт нэмэгдэнэ.', cut: 'Зүссэн 3 дээж нээгдэнэ. Бүтэн, гэмтсэнийг нь тэмдэглэхэд аль дээжээр ямар туршилт хийх нь гарч, шийдвэр, тайлбар дагаж өөрчлөгдөнө.', end: 'Дараа нь бүгдийг гараар засаж болно. «Хариу хадгалах» дарж байж ЭТТ-ийн хариу болж, лабд илгээх Excel файлд орно.', d: { existing: 'Байгаа дээжээр хийх', substitute: 'Өөр туршилтаар солих', order: 'Захиалгаар хийх' } },
+      use: 'Загвар ашиглах', no: 'Тохирохгүй', back: 'Саналыг харуулах', add: 'Тайлбарт нэмэх', added: 'Нэмсэн', filled: 'Маягтад бөглөлөө. Хянаад «Хариу хадгалах» дарна уу.',
+      h: { line: '«Загвар ашиглах» дарвал доорх маягт энэ саналаар бөглөгдөнө. Хариу хадгалагдахгүй.', more: 'Юу хийгдэх вэ?', dec: 'Шийдвэр сонгогдоно: ', tests: 'Солих туршилт сонгогдоно: ', cm: 'Лабд очих тайлбар бичигдэнэ. Өмнө нь тайлбар бичсэн бол солигдоно.', photo: 'Гол дээжийн зураг нээгдэнэ. Хагарлыг тэмдэглэхэд аль хэсгээс ямар туршилт авах зураглал гарч, тайлбарт нэмэгдэнэ.', cut: 'Зүссэн 3 дээж нээгдэнэ. Бүтэн, гэмтсэнийг нь тэмдэглэхэд аль дээжээр ямар туршилт хийх нь гарч, шийдвэр, тайлбар дагаж өөрчлөгдөнө.', end: 'Дараа нь бүгдийг гараар засаж болно. «Хариу хадгалах» дарж байж ЭТТ-ийн хариу болж, лабд илгээх Excel файлд орно.', d: { existing: 'Байгаа дээжээр хийх', substitute: 'Өөр туршилтаар солих', order: 'Захиалгаар хийх' } },
       f: { len: 'Дээж {0} см', pcs: '{0} хэсэг', rem: 'лаб: {0} дээж гарна', cond: { '1 piece solid': '1 бүтэн', '2 pieces solid': '2 бүтэн', '3 pieces solid': '3 бүтэн', '1 piece fractured': '1 ан цавтай', '2 pieces fractured': '2 ан цавтай', '3 pieces fractured': '3 ан цавтай', 'Broken pieces': 'бутархай' }, at: 'дээж авахад {0}', now: 'лабд {0}' },
       w: {
         pcs: '{0} хэсэг болсон тул гурван тэнхлэгийн дүрэм (1 бүтэн, {1} см-ээс урт) хангахгүй', rem: 'Гурван тэнхлэгт 3 дээж хэрэгтэй, {0} л гарна', short: 'Гурван тэнхлэгт 3 × 12.5 см, зүсэлттэй нь {0} см хэрэгтэй', brk: 'Бэлтгэх явцад гэмтсэн тул 3 дээж гарахгүй',
@@ -30,8 +30,8 @@
       title: 'Suggested reply', by: 'Prepared by rules · valid only once ETT saves it', wait: 'Preparing suggestions…', err: 'Could not prepare suggestions: {0}',
       high: 'Confidence: high', mid: 'Confidence: medium', low: 'Needs a specialist', sum: 'Suggestion ready {0} · Needs a specialist {1}',
       sub: 'Replace with other tests', exist: 'Test the 2 remaining specimens at 2 pressures', why: 'Why', check: 'Check', alt: 'Alternatives',
-      use: 'Use', no: 'Not suitable', back: 'Show suggestion', add: 'Add to comment', added: 'Added', filled: 'Filled in the form. Review it, then press «Save reply».',
-      h: { line: '«Use» fills in the form below with this suggestion. It does not save the reply.', more: 'What will happen?', dec: 'The decision is selected: ', tests: 'The replacement tests are selected: ', cm: 'The comment for the lab is written. It replaces any comment you typed before.', photo: 'The core photo opens. Mark the breaks to see which test to take from which piece; this is added to the comment.', cut: 'The 3 cut specimens open. Mark them intact or damaged to see which test each one gets; the decision and comment follow.', end: 'You can change everything by hand. It becomes the ETT reply, and goes into the Excel file for the lab, only when you press «Save reply».', d: { existing: 'Test the remaining specimens', substitute: 'Replace with other tests', order: 'Test as ordered' } },
+      use: 'Use template', no: 'Not suitable', back: 'Show suggestion', add: 'Add to comment', added: 'Added', filled: 'Filled in the form. Review it, then press «Save reply».',
+      h: { line: '«Use template» fills in the form below with this suggestion. It does not save the reply.', more: 'What will happen?', dec: 'The decision is selected: ', tests: 'The replacement tests are selected: ', cm: 'The comment for the lab is written. It replaces any comment you typed before.', photo: 'The core photo opens. Mark the breaks to see which test to take from which piece; this is added to the comment.', cut: 'The 3 cut specimens open. Mark them intact or damaged to see which test each one gets; the decision and comment follow.', end: 'You can change everything by hand. It becomes the ETT reply, and goes into the Excel file for the lab, only when you press «Save reply».', d: { existing: 'Test the remaining specimens', substitute: 'Replace with other tests', order: 'Test as ordered' } },
       f: { len: 'Sample {0} cm', pcs: '{0} pieces', rem: 'lab: {0} specimens possible', cond: {}, at: 'when sampled: {0}', now: 'at the lab: {0}' },
       w: {
         pcs: 'In {0} pieces, so it does not meet the triaxial rule (1 solid piece longer than {1} cm)', rem: 'Triaxial needs 3 specimens; only {0} can be cut', short: 'Triaxial needs 3 × 12.5 cm, {0} cm with cutting', brk: 'Damaged during preparation, so 3 specimens cannot be cut',
@@ -183,7 +183,7 @@
     OUT = new Map(); const taken = new Set();
     CTX.waiting.forEach((x) => OUT.set(x.sid, suggest(x, taken)));
   }
-  // «Ашиглах» дарсны дараа: дээжийн хуваарь (cutx.js) → маягтын тайлбар, туршилтыг тааруулна
+  // «Загвар ашиглах» дарсны дараа: дээжийн хуваарь (cutx.js) → маягтын тайлбар, туршилтыг тааруулна
   function cut(c, box, x, s, h) {
     const f = h.form, wo = CTX.wo.get(x.sid) || { o: {} }, keep = ['mc', 'dens', 'sg', 'slk', 'msn'].filter((k) => wo.o[k] && !(wo.d && wo.d[k]));
     const canS = !!(CTX.wo.get(x.sid) && wo.o.tri), mode = f.mode || (s.p.saw && canS ? 's' : 'p');
@@ -244,7 +244,7 @@
   /* ---------- товчны тайлбар: [data-gt="түлхүүр"] дээр хулгана аваачих эсвэл Tab-аар очиход ---------- */
   const TIPS = {
     mn: {
-      use: 'Доорх маягтыг энэ саналаар бөглөнө: шийдвэр, туршилт, тайлбар. Хариу хадгалагдахгүй.', no: 'Энэ саналыг нууна. Зөвхөн энэ хөтөч дээр нуугдана, хариунд нөлөөлөхгүй. Дараа нь буцааж харуулж болно.', back: 'Нуусан саналыг буцааж харуулна.', add: 'Гурван тэнхлэгийг энэ нөөц дээжээр нөхнө гэсэн өгүүлбэрийг тайлбарт нэмнэ.', more: '«Ашиглах» дарахад юу өөрчлөгдөхийг алхмаар харуулна.',
+      use: 'Доорх маягтыг энэ саналаар бөглөнө: шийдвэр, туршилт, тайлбар. Хариу хадгалагдахгүй.', no: 'Энэ саналыг нууна. Зөвхөн энэ хөтөч дээр нуугдана, хариунд нөлөөлөхгүй. Дараа нь буцааж харуулж болно.', back: 'Нуусан саналыг буцааж харуулна.', add: 'Гурван тэнхлэгийг энэ нөөц дээжээр нөхнө гэсэн өгүүлбэрийг тайлбарт нэмнэ.', more: '«Загвар ашиглах» дарахад юу өөрчлөгдөхийг алхмаар харуулна.',
       order: 'Захиалгын хуудсанд бичсэн туршилтыг өөрчлөлтгүй хийнэ.', existing: 'Бүтэн үлдсэн дээжээр захиалсан туршилтыг хийнэ. Дээжийн тоо захиалснаас цөөн байж болно.', substitute: 'Захиалсан туршилтын оронд өөр туршилт хийнэ. Дарахад туршилтын жагсаалт гарна.', skip: 'Энэ дээжид асуулгад дурдсан туршилтыг хийхгүй.',
       't-mc': 'Чулуун дахь усны хэмжээг (%) тодорхойлно. Хагарсан хэсгээр хийж болно.', 't-dens': 'Нэгж эзэлхүүний массыг (г/см³) тодорхойлно. Жижиг боловч бүтэн хэсэг хэрэгтэй.', 't-sg': 'Чулууны нягтыг усны нягттай харьцуулсан харьцаа. Хагарсан хэсгээр хийж болно.',
       't-bts': 'Суналтад тэсэх бат бөхийг (МПа) тодорхойлно. ≈ 3.6 см зузаан 1 дээж: 5 см-ээс урт бүтэн хэсэг хэрэгтэй.', 't-ucs': 'Хажуугийн даралтгүй үеийн шахалтын бат бөхийг (МПа) тодорхойлно. 12.5 см-ийн бүтэн 1 дээж: 14.5 см-ээс урт бүтэн хэсэг байвал найдвартай.', 't-tri': 'Хажуугийн даралттай үеийн бат бөхийг 3 өөр даралтаар тодорхойлно. 12.5 см-ийн бүтэн 3 дээж: 40 см-ээс урт, 1 бүтэн дээж хэрэгтэй.',
@@ -255,7 +255,7 @@
       toP: 'Гол дээжийн зураг нээж, хагарлыг тэмдэглэнэ. Одоогийн тэмдэглэгээ арилна.', toS: 'Зургийн оронд зүссэн 3 дээж гаргана. Бүтэн, гэмтсэнийг нь тэмдэглэнэ.', full: 'Зургийг бүхэлд нь эсвэл зөвхөн дээжийн хэсгийг харуулна.', clr: 'Тэмдэглэсэн бүх хагарал, хаягдлыг арилгана.', whole: 'Дээжид хагарал байхгүй гэж тэмдэглэж, зураглал гаргана.', crack: 'Дарвал энэ тэмдэглэгээг арилгана.'
     },
     en: {
-      use: 'Fills in the form below with this suggestion: decision, tests, comment. It does not save the reply.', no: 'Hides this suggestion in this browser only. It does not affect the reply, and you can show it again.', back: 'Shows the hidden suggestion again.', add: 'Adds a sentence to the comment: replace the triaxial with this spare sample.', more: 'Shows step by step what «Use» changes.',
+      use: 'Fills in the form below with this suggestion: decision, tests, comment. It does not save the reply.', no: 'Hides this suggestion in this browser only. It does not affect the reply, and you can show it again.', back: 'Shows the hidden suggestion again.', add: 'Adds a sentence to the comment: replace the triaxial with this spare sample.', more: 'Shows step by step what «Use template» changes.',
       order: 'Run the tests in the work order without changes.', existing: 'Run the ordered test with the intact specimens. There may be fewer than ordered.', substitute: 'Run other tests instead of the ordered one. A list of tests appears.', skip: 'Do not run the test asked about on this sample.',
       't-mc': 'Water content of the rock (%). Broken pieces can be used.', 't-dens': 'Mass per unit volume (g/cm³). Needs a small but solid piece.', 't-sg': 'Ratio of the rock density to that of water. Broken pieces can be used.',
       't-bts': 'Tensile strength (MPa). One disc about 3.6 cm thick: needs a solid piece longer than 5 cm.', 't-ucs': 'Compressive strength without confining pressure (MPa). One solid 12.5 cm specimen: a solid piece over 14.5 cm is safe.', 't-tri': 'Strength under confining pressure, at 3 pressures. Three solid 12.5 cm specimens: needs one solid piece over 40 cm.',
@@ -315,12 +315,12 @@
           b.addEventListener('click', () => { h.form.cm = (h.form.cm.trim() + ' ' + line).trim(); h.redraw(); });
         } else el('span', '', r, fmt(s.rep.st === 'enough' ? t.repEnough : t.repNo, ...a));
       }
-      const row = el('div', 'sgx-row', c);
-      if (s.dec) { const b = el('button', 'btn primary sgx-b', row, t.use); b.type = 'button'; b.dataset.gt = 'use'; b.addEventListener('click', () => { const extra = (/Гурван тэнхлэгийг \S+ дээжээр нөхнө\./.exec(h.form.cm) || [''])[0]; h.form.dec = s.dec; h.form.tests = new Set(s.tests); h.form.cm = (s.comment + ' ' + extra).trim(); h.form.auto = s.comment; h.form.cutT = null; h.form.sp = h.form.spDec = h.form.spSig = h.form.mode = null; h.form.sug = true; h.redraw(); }); }
-      if (!s.dec) { row.remove(); return; }
+      const go = el('div', 'sgx-go', c), row = el('div', 'sgx-row', c);
+      if (s.dec) { const b = el('button', 'btn primary sgx-b', go, t.use); b.type = 'button'; b.dataset.gt = 'use'; b.addEventListener('click', () => { const extra = (/Гурван тэнхлэгийг \S+ дээжээр нөхнө\./.exec(h.form.cm) || [''])[0]; h.form.dec = s.dec; h.form.tests = new Set(s.tests); h.form.cm = (s.comment + ' ' + extra).trim(); h.form.auto = s.comment; h.form.cutT = null; h.form.sp = h.form.spDec = h.form.spSig = h.form.mode = null; h.form.sug = true; h.redraw(); }); }
+      if (!s.dec) { go.remove(); row.remove(); return; }
       const nb = el('button', 'btn sgx-b', row, t.no); nb.type = 'button'; nb.dataset.gt = 'no'; nb.addEventListener('click', () => { no[key] = 1; NO.set(no); h.redraw(); });
       if (s.alt.length) el('span', 'sgx-alt', row, t.alt + ': ' + s.alt.map((k) => t.a[k]).join(' · '));
-      const hp = el('div', 'sgx-hp', c); el('span', '', hp, t.h.line + ' ');
+      const hp = el('div', 'sgx-hp', go); el('span', '', hp, t.h.line + ' ');
       const mb = el('button', 'linkbtn', hp, t.h.more); mb.type = 'button'; mb.dataset.gt = 'more'; mb.setAttribute('aria-expanded', String(!!h.form.help));
       const hb = el('div', 'sgx-hb', hp), ol = el('ol', '', hb); hb.hidden = !h.form.help; mb.addEventListener('click', () => { h.form.help = hb.hidden; hb.hidden = !hb.hidden; mb.setAttribute('aria-expanded', String(!hb.hidden)); });
       const li = (a, b) => { const q = el('li', '', ol, a); if (b) el('b', '', q, b); };
