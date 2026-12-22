@@ -66,7 +66,7 @@ window.ETT_TOOLS = [
     mn: { name: 'Цооногийн 3D орчин', short: '3D орчин', desc: 'Бүх цооног газрын гадаргатай хамт гурван хэмжээст орчинд: гүн, төлөв, лог багана, дээж.' },
     en: { name: 'Drillhole 3D', short: '3D', desc: 'All drillholes in 3D with the terrain: depth, status, log columns, samples.' } },
   { id: 'model', section: 'strata', path: 'model/', status: 'ready', icon: 'model', adminOnly: true,
-    mn: { name: 'Модел', short: 'Модел', desc: 'Өрөмдсөн цооногоос нүүрсний давхаргын блок модел: зузаан, гүн, тонн, таазны бат бөх, найдвар. Далд уурхайн панелийн төлөвлөлт, хувилбар харьцуулах. PDF · Excel · CSV · DXF.', tabs: ['Геологийн модел', 'Газрын зураг ба зүсэлт', 'Уурхайн төлөвлөлт', 'Давхаргын тулгалт', 'Тооцоо ба шалгалт', 'Тооцооны арга', 'Нэмэлт мэдээлэл'] },
+    mn: { name: 'Модель', short: 'Модель', desc: 'Өрөмдсөн цооногоос нүүрсний давхаргын блок модель: зузаан, гүн, тонн, таазны бат бөх, найдвар. Далд уурхайн панелийн төлөвлөлт, хувилбар харьцуулах. PDF · Excel · CSV · DXF.', tabs: ['Геологийн модель', 'Газрын зураг ба зүсэлт', 'Уурхайн төлөвлөлт', 'Давхаргын тулгалт', 'Тооцоо ба шалгалт', 'Тооцооны арга', 'Нэмэлт мэдээлэл'] },
     en: { name: 'Model', short: 'Model', desc: 'Coal seam block model from the drilled holes: thickness, depth, tonnes, roof strength, confidence. Underground panel planning and option comparison. PDF · Excel · CSV · DXF.', tabs: ['Geological model', 'Map and section', 'Mine planning', 'Seam correlation', 'Results and checks', 'Method', 'More information'] } }
 ];
 
@@ -102,7 +102,7 @@ window.ETT_NAV = [
     items: ['drilling-map'] },
   { id: '3d', band: 'strata', color: '#f48fc0', icon: 'block', mn: { name: 'Цооногийн 3D орчин', short: '3D орчин' }, en: { name: 'Drillhole 3D', short: '3D' },
     items: ['3d'] },
-  { id: 'model', band: 'strata', color: '#f2c230', icon: 'model', mn: { name: 'Модел', short: 'Модел' }, en: { name: 'Model', short: 'Model' },
+  { id: 'model', band: 'strata', color: '#f2c230', icon: 'model', mn: { name: 'Модель', short: 'Модель' }, en: { name: 'Model', short: 'Model' },
     items: ['model'] },
   { id: 'feedback', band: 'foot', color: '#6cc04a', icon: 'chat', mn: { name: 'Асуулт, хүсэлт илгээх', short: 'Асуулт, хүсэлт' }, en: { name: 'Questions and requests', short: 'Feedback' },
     items: ['feedback'] }
@@ -146,7 +146,7 @@ window.ETT_TEST_NAMES = {
 };
 
 window.ETT_NEWS = [
-  { date: '2026-12-22', tool: 'model', mn: 'Шинэ функц: «Модел» — өрөмдсөн цооногоос нүүрсний давхаргын 3D блок модел (зузаан, гүн, тонн, таазны бат бөх, найдвар), далд уурхайн панелийн төлөвлөлт, хувилбар харьцуулах, тайлан', en: 'New tool: «Model» — 3D block model of the coal seams from drilled holes (thickness, depth, tonnes, roof strength, confidence), underground panel planning, option comparison, reports' },
+  { date: '2026-12-22', tool: 'model', mn: 'Шинэ функц: «Модель» — өрөмдсөн цооногоос нүүрсний давхаргын 3D блок модель (зузаан, гүн, тонн, таазны бат бөх, найдвар), далд уурхайн панелийн төлөвлөлт, хувилбар харьцуулах, тайлан', en: 'New tool: «Model» — 3D block model of the coal seams from drilled holes (thickness, depth, tonnes, roof strength, confidence), underground panel planning, option comparison, reports' },
   { date: '2026-12-10', tool: 'guides', mn: 'Шинэ хэсэг: «Ашиглах заавар» — функц бүрийн видео заавар ангиллаар, агуулгын цагаар үсэрч үзнэ', en: 'New: «User guides» — video guides for each tool by category, jump by chapter' },
   { date: '2026-12-07', tool: 'sampling-plan', mn: 'Шинэ функц: дээжлэлтийн төлөвлөгөө — цооногийн логоос бүс, ТҮ дээж, PLT-ийн тоог ерөнхий зааврын дагуу тооцож, лог, Excel, PDF гаргана; өмнөх төлөвлөгөөнүүдийг харьцуулна.', en: 'New tool: sampling plan — zones, lab samples and PLT tests from a hole log by the General Guideline, as a log, Excel and PDF; compare the existing plans.' },
   { date: '2026-12-09', tool: 'lab-progress', mn: 'Лаборатори: «Нэгдсэн хүснэгт» таб — Summary Sheet-ийн 10 туршилт нэг дор: литологиор статистик, гүнээр график, дээжийн нэгдсэн хүснэгт, дээжийн паспорт', en: 'Laboratory: new «Summary sheet» tab — all 10 tests from the Summary Sheet: stats by lithology, depth plots, a unified sample table and sample passports' },
