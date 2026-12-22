@@ -31,6 +31,8 @@ a.ett-fly-i[aria-current=page]{background:var(--ett-navy-600);color:#fff;box-sha
 .ett-rail .ett-home b{font:800 11px/1 var(--ett-font-head);letter-spacing:.06em}
 .ett-rail hr{border:0;border-top:1px solid #1e3b4f;margin:6px 6px;width:auto}
 .ett-rail .ett-fill{flex:1 1 auto}
+/* Цэс цонхонд багтахгүй бол: зүйлс шахагдахгүй, гүйлгэх зурвас өргөнийг идэхгүй (хулганы дугуйгаар гүйнэ). Намхан цонхонд нягтруулна (2026-12-22) */
+.ett-rail{overflow-x:hidden;scrollbar-width:none}.ett-rail::-webkit-scrollbar{display:none}.ett-rail>*{flex-shrink:0}
 /* GeoLog / GeoPulse / GeoStrata бүлгийн хүрээ (2026-12-15) */
 .ett-rail .ett-band{--bk:#3fd0b0;--bc:#1f6b5e;--bb:#0f3138;display:flex;flex-direction:column;gap:1px;margin:6px 2px;padding:2px 0 4px;border:1.5px solid var(--bc);border-radius:12px;background:var(--bb)}
 .ett-rail .ett-b-log{--bk:#e8892b;--bc:#8a5a2c;--bb:#1d2a30}
@@ -41,6 +43,7 @@ a.ett-fly-i[aria-current=page]{background:var(--ett-navy-600);color:#fff;box-sha
 .ett-rail .ett-band a svg{color:var(--bk)}
 .ett-rail .ett-band a[aria-current=page]{box-shadow:inset 3px 0 0 var(--bk)}
 .ett-rail .ett-band a[aria-current=page] svg{color:#fff}
+@media (max-height:1120px){.ett-rail{padding:6px 6px;gap:0}.ett-rail a,.ett-rail .ett-g{padding:5px 2px 4px;gap:2px;min-height:40px}.ett-rail .ett-band{margin:4px 2px;padding:0 0 2px;gap:0}.ett-rail .ett-band a{padding:4px 1px 3px}.ett-rail .ett-bl{margin:5px 0 1px}.ett-rail svg{width:19px;height:19px}.ett-rail hr{margin:3px 6px}}
 /* Хуудасны таб мөр (2026-12-06): үндсэн загвар (цагаан, саарал бичиг, сонгосон нь бараан + ногоон зураас).
    Хэрэгсэл бүрийн нэр бүлгийн өнгөн тууз дээр төвлөрсөн; одоогийн хэрэгслийнх тод. --gcd: цайвар дээр уншигдах бараан хувилбар. */
 body.ett-gc{--gcd:color-mix(in srgb,var(--gc) 55%,#000)}
