@@ -306,14 +306,14 @@
   }
 
   /* ---------- рендер: таб ---------- */
-  const TABS = ['past', 'make', 'rules'];
+  const TABS = ['past', 'make', 'corr', 'rules'];
   function render() {
     document.querySelectorAll('#tabs [data-t]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.t === S.tab)));
     document.querySelector('.layout').classList.toggle('full', S.tab === 'past');
     $('aside').style.maxHeight = '';
     hideTip(); closePicker();
     if (!LOADED && S.tab !== 'rules') { $('aside').innerHTML = ''; $('main').innerHTML = ''; return; }
-    if (S.tab === 'past') renderPast(); else if (S.tab === 'make') renderMake(); else renderRules();
+    if (S.tab === 'past') renderPast(); else if (S.tab === 'make') renderMake(); else if (S.tab === 'corr') renderCorr(); else renderRules();
   }
   function setTab(t) {
     if (!TABS.includes(t)) return; S.tab = t;
@@ -1031,9 +1031,15 @@
     const rb = $('refreshBtn'); if (rb) rb.disabled = true;
     try {
       const [ps, ss, ws] = await Promise.all([queryAll(CONFIG.svc + '/0', P_FIELDS, 'objectid'), queryAll(CONFIG.svc + '/1', S_FIELDS, 'objectid'), queryAll(CONFIG.wo, W_FIELDS, 'ObjectId')]);
-      ingest(ps, ss, ws); showError(''); $('loading').style.display = 'none'; applyDeep(); render();
+      ingest(ps, ss, ws); showError(''); $('loading').style.display = 'none'; if (window.WOCORR) window.WOCORR.reset(); applyDeep(); render();
     } catch (e) { showError($f('Өгөгдөл ачаалж чадсангүй: {0}', (e && e.message) || e)); }
     finally { if (rb) rb.disabled = false; }
+  }
+
+  /* ---------- «Давхаргын тулгалт» (corr.js) ---------- */
+  function renderCorr() {
+    if (!window.WOCORR) { $('aside').innerHTML = ''; $('main').innerHTML = '<div class="card"><p class="hint" style="margin:0">' + $t('Шаардлагатай сан ачаалагдсангүй. Холболтоо шалгаад дахин ачаална уу.') + '</p></div>'; return; }
+    window.WOCORR.render({ lang: () => LANG, tab: () => S.tab, esc, fmt, pct, list, R: () => R, S: () => S, WO: () => WO, ETT: () => ETT, ZC, ZN, LC, LN, PKG, pkgOf, T, normSid, LAB_ONLY, api: () => API, portal: CONFIG.portalUrl, excel, toast });
   }
 
   /* ---------- хэл, эхлэл ---------- */
@@ -1061,7 +1067,8 @@
           if (/queryAttachments$/.test(url)) { const ids = String((q || {}).objectIds || '').split(',').map(Number); return Promise.resolve({ attachmentGroups: ids.filter((i) => fx.att[i]).map((i) => ({ parentObjectId: i, attachmentInfos: Array.from({ length: fx.att[i] }, (x, j) => ({ id: j + 1, contentType: 'image/jpeg' })) })) }); }
           return Promise.reject(new Error('fixture'));
         },
-        blob: (url) => fetch(fx.photo(url)).then((r) => r.blob())
+        blob: (url) => fetch(fx.photo(url)).then((r) => r.blob()),
+        buf: () => Promise.reject(new Error('fixture'))
       };
       USER = fx.user || ''; if (USER) { $('userBtn').hidden = false; $('userBtn').textContent = USER + ' · ' + $t('Гарах'); }
       ingest(fx.parents, fx.samples, fx.orders); $('loading').style.display = 'none'; applyDeep(); render();
@@ -1074,7 +1081,8 @@
       API = {
         query: (url, q) => esriRequest(url + '/query', { query: Object.assign({ f: 'json' }, q), responseType: 'json' }).then((r) => r.data),
         get: (url, q) => esriRequest(url, { query: Object.assign({ f: 'json' }, q), responseType: 'json' }).then((r) => r.data),
-        blob: (url) => esriRequest(url, { responseType: 'blob' }).then((r) => r.data)
+        blob: (url) => esriRequest(url, { responseType: 'blob' }).then((r) => r.data),
+        buf: (url) => esriRequest(url, { responseType: 'array-buffer' }).then((r) => r.data)
       };
       let started = false;
       const start = () => {
