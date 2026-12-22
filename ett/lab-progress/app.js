@@ -509,7 +509,7 @@
       "sm.samplesWord": "samples"
   });
   Object.assign(I18N.mn, {
-    'tab.qa': 'Боловсруулалтын хяналт', 'tab.pdf': 'Тайлан (PDF)', 'tab.qcx': 'Чанарын хяналт QC/QA', 'qx.wait': 'Шинжилгээний үр дүнг ачаалж байна…', 'qa.err': 'QC/QA жагсаалт ачаалагдсангүй: {0}', 'qa.wait': 'QC/QA жагсаалтыг ачаалж байна…',
+    'tab.qa': 'Боловсруулалтын хяналт', 'tab.pdf': 'Тайлан (PDF)', 'tab.left': 'Үлдсэн дээж', 'tab.qcx': 'Чанарын хяналт QC/QA', 'qx.wait': 'Шинжилгээний үр дүнг ачаалж байна…', 'qa.err': 'QC/QA жагсаалт ачаалагдсангүй: {0}', 'qa.wait': 'QC/QA жагсаалтыг ачаалж байна…',
     'qa.src': 'Зөвхөн мэдээлэл: QC Checker-ийн тайлангуудаас (сарын QA-1, QC ажиллалт, бие даасан шалгалт) уншсан алдаа. Сонгосон хугацаанд туршсан огноогоор (огноогүй бол илэрсэн огноогоор) харуулна, сард нэг удаа шинэчлэгдэнэ', 'qa.built': 'файл {0}',
     'qa.k.total': 'Илэрсэн алдаа', 'qa.k.totalSub': '{0}', 'qa.k.samples': 'Дээж', 'qa.k.samplesSub': '{0} цооногт', 'qa.per.all': 'бүх хугацаанд', 'qa.byMonth': 'Сараар', 'qa.monthSub': 'дарвал тэр сарыг сонгоно', 'qa.c.total': 'Нийт', 'qa.c.samples': 'Дээж', 'qa.c.dates': 'Огноо', 'qa.c.date': 'Огноо', 'qa.found': '(илэрсэн)',
     'qa.k.sevSub.N': 'үр дүнд нөлөөлөх', 'qa.k.sevSub.E': 'засах ёстой', 'qa.k.sevSub.W': 'шалгах',
@@ -527,7 +527,7 @@
     'qa.t.daily': 'Өдрийн тайлан', 'qa.t.other': 'Бусад'
   });
   Object.assign(I18N.en, {
-    'tab.qa': 'Processing control', 'tab.pdf': 'Reports (PDF)', 'tab.qcx': 'Quality control QC/QA', 'qx.wait': 'Loading the test results…', 'qa.err': 'QC/QA list did not load: {0}', 'qa.wait': 'Loading the QC/QA list…',
+    'tab.qa': 'Processing control', 'tab.pdf': 'Reports (PDF)', 'tab.left': 'Remaining samples', 'tab.qcx': 'Quality control QC/QA', 'qx.wait': 'Loading the test results…', 'qa.err': 'QC/QA list did not load: {0}', 'qa.wait': 'Loading the QC/QA list…',
     'qa.src': 'Information only: errors read from the QC Checker reports (monthly QA-1, QC runs, independent checks), shown by test date in the selected period (detection date when no test date), updated monthly', 'qa.built': 'file {0}',
     'qa.k.total': 'Errors detected', 'qa.k.totalSub': '{0}', 'qa.k.samples': 'Samples', 'qa.k.samplesSub': 'in {0} holes', 'qa.per.all': 'all time', 'qa.byMonth': 'By month', 'qa.monthSub': 'click to select the month', 'qa.c.total': 'Total', 'qa.c.samples': 'Samples', 'qa.c.dates': 'Dates', 'qa.c.date': 'Date', 'qa.found': '(detected)',
     'qa.k.sevSub.N': 'affects results', 'qa.k.sevSub.E': 'must be fixed', 'qa.k.sevSub.W': 'to check',
@@ -853,7 +853,7 @@
 
   /* ---------------- Табууд ---------------- */
   // «Цооногоор» (holes) таб 2026-12-14-нд хасагдсан — #holes / ?tab=holes нь «Өдөр тутмын бүртгэл» рүү очно
-  const TABS = ['days', 'overview', 'orders', 'insp', 'qa', 'qcx', 'sum', 'rel', 'pdf', 'dq'];
+  const TABS = ['days', 'overview', 'orders', 'insp', 'qa', 'qcx', 'sum', 'rel', 'pdf', 'left', 'dq'];
   let ADMIN = false, WANT_DQ = false;
   function setAdmin(v) {
     ADMIN = !!v; document.body.classList.toggle('is-admin', ADMIN);
@@ -865,7 +865,7 @@
     if (!TABS.includes(name)) name = 'days';
     if (name === 'dq' && !ADMIN) { WANT_DQ = true; name = 'days'; noHash = true; } else WANT_DQ = false;
     TAB = name;
-    document.body.classList.toggle('is-sum', name === 'sum' || name === 'rel' || name === 'qcx' || name === 'pdf');
+    document.body.classList.toggle('is-sum', name === 'sum' || name === 'rel' || name === 'qcx' || name === 'pdf' || name === 'left');
     document.querySelectorAll('.tabs [role=tab]').forEach((b) => b.setAttribute('aria-selected', String(b.id === 't-' + name)));
     document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('on', p.id === 'p-' + name));
     if (!noHash) history.replaceState(null, '', '#' + name);
@@ -883,6 +883,7 @@
     else if (TAB === 'rel') renderRel();
     else if (TAB === 'qcx') renderQcx();
     else if (TAB === 'pdf') renderPdf();
+    else if (TAB === 'left') renderLeft();
     else if (TAB === 'dq') renderDQ();
   }
   // Цооногийн холбоос (бусад хэрэгсэл, хүснэгтийн мөр): «Өдөр тутмын бүртгэл»-ийг тухайн цооногоор шүүж нээнэ
@@ -2259,7 +2260,7 @@
     } catch (e) { SM.st = 'err'; SM.err = (e && e.message) || String(e); }
     if (window.SUMTAB) { window.SUMTAB.state.cache = {}; window.SUMTAB.state.stat = {}; }
     RL.st = 'idle'; QX.st = 'idle';
-    if (TAB === 'sum') renderSum(); else if (TAB === 'rel') renderRel(); else if (TAB === 'qcx') renderQcx(); else if (TAB === 'pdf') renderPdf();
+    if (TAB === 'sum') renderSum(); else if (TAB === 'rel') renderRel(); else if (TAB === 'qcx') renderQcx(); else if (TAB === 'pdf') renderPdf(); else if (TAB === 'left') renderLeft();
   }
   async function sumLoadData(k) {   // тухайн туршилтын бүх багана
     if (SM.dataSt[k] === 'ok' || SM.dataSt[k] === 'load') return;
@@ -2908,6 +2909,14 @@
     window.PDFX.render($('pxBody'), { api: phApi(), url: CONFIG.rep, odBase: CONFIG.repOd, admin: ADMIN, get lang() { return LANG; }, idb,
       tested: () => (SM.st === 'ok' ? SM.rows : null), sumState: () => ({ st: SM.st, err: SM.err }), onSample: (sid) => sumOpen(sid),
       isLab: (h) => typeOf(String(h || '').trim().toUpperCase()) === 'lab', tip: bindTip, tipHide });
+  }
+
+  /* ---------------- «Үлдсэн дээж» (leftx.js) — захиалга − Нэгдсэн хүснэгт − Дээжийн бүртгэл ---------------- */
+  function renderLeft() {
+    if (!window.LEFTX) { $('lxBody').textContent = t('err.lib'); return; }
+    if (SM.st === 'idle') loadSum();
+    window.LEFTX.render($('lxBody'), { wo: WO, si: SI, siErr: SI_ERR, resp: RESP, waiting: siWaiting, sum: () => (SM.st === 'ok' ? SM.rows : null), sumState: () => ({ st: SM.st, err: SM.err }), today: ubDate(Date.now()),
+      get lang() { return LANG; }, loadLib, saveBlob, href: (sid) => (window.ETT && window.ETT.sampleHref ? window.ETT.sampleHref(sid) : ''), lith: lithName });
   }
 
   /* ---------------- 5. Өгөгдлийн чанар ---------------- */
