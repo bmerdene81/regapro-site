@@ -128,6 +128,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://regapro.com/standartchilal.html"/>
   </url>
   <url>
+    <loc>https://regapro.com/3d-model/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="mn" href="https://regapro.com/3d-model/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://regapro.com/3d-model/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://regapro.com/3d-model/"/>
+  </url>
+  <url>
     <loc>https://regapro.com/3d-durslel.html</loc>
     <lastmod>2026-11-20</lastmod>
     <xhtml:link rel="alternate" hreflang="mn" href="https://regapro.com/3d-durslel.html"/>
