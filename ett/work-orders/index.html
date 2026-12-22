@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../shared/ett.css?v=20261215e">
 <link rel="stylesheet" href="../shared/tool.css?v=20261128b">
-<link rel="stylesheet" href="wo.css?v=20261207h">
+<link rel="stylesheet" href="wo.css?v=20261222a">
 </head>
 <body>
 <header class="top">
@@ -34,6 +34,7 @@
 <nav class="tabs" role="tablist" id="tabs" aria-label="Хэсгүүд">
   <button role="tab" id="t-past" data-t="past" aria-selected="true" data-i18n>Өмнөх захиалга</button>
   <button role="tab" id="t-make" data-t="make" aria-selected="false" data-i18n>Захиалга бэлдэх</button>
+  <button role="tab" id="t-corr" data-t="corr" aria-selected="false" data-i18n>Давхаргын тулгалт</button>
   <button role="tab" id="t-rules" data-t="rules" aria-selected="false" data-i18n>Дүрэм ба зарчим</button>
 </nav>
 <div id="errbox" role="alert"></div>
@@ -51,8 +52,9 @@
 
 <script src="../shared/tools.js?v=20261221n"></script>
 <script src="../shared/ett.js?v=20261216a"></script>
-<script src="en.js?v=20261221n"></script>
-<script src="app.js?v=20261221n"></script>
+<script src="en.js?v=20261222a"></script>
+<script src="corr.js?v=20261222a"></script>
+<script src="app.js?v=20261222a"></script>
 <script src="https://js.arcgis.com/4.32/"></script>
 <script>if (window.ETT) ETT.mountNav({ active: 'work-orders', base: '../' }); WOT.boot();</script>
 </body>
