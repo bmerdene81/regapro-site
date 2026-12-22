@@ -112,6 +112,7 @@
     crackcore: '<ellipse cx="12" cy="5" rx="5" ry="2"/><path d="M7 5v14a5 2 0 0 0 10 0V5"/><path d="M11.2 8l1.6 2.8-1.8 2.6 1.8 2.6-1 1.8"/>',
     maph: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><circle cx="6" cy="11" r="1.1"/><circle cx="12" cy="13.5" r="1.1"/><circle cx="17.5" cy="9.5" r="1.1"/>',
     block: '<path d="M12 3l8.5 4.3L12 11.6 3.5 7.3z"/><path d="M3.5 7.3v9.4L12 21l8.5-4.3V7.3"/><path d="M3.5 12l8.5 4.3 8.5-4.3M12 11.6V21"/>',
+    model: '<path d="M12 2.5l4 2v4.6l-4 2-4-2V4.5z"/><path d="M7.5 11.5l4 2v4.6l-4 2-4-2v-4.6z"/><path d="M16.5 11.5l4 2v4.6l-4 2-4-2v-4.6z"/><path d="M8 4.5l4 2 4-2M3.5 13.5l4 2 4-2M12.5 13.5l4 2 4-2M12 6.5v4.6M7.5 15.5v4.6M16.5 15.5v4.6"/>',
     trend: '<path d="M3 20h18"/><path d="M4 16l4-5 4 3 5-6"/><circle cx="19" cy="6" r="2"/>',
     stamp: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3v5h5v3"/><path d="M8.5 10h5M8.5 13h3"/><circle cx="17" cy="17" r="3.8"/><path d="M15.4 17l1.1 1.1 2-2.2"/>',
     order: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
