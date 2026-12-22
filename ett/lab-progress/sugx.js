@@ -15,7 +15,7 @@
       w: {
         pcs: '{0} хэсэг болсон тул гурван тэнхлэгийн дүрэм (1 бүтэн, {1} см-ээс урт) хангахгүй', rem: 'Гурван тэнхлэгт 3 дээж хэрэгтэй, {0} л гарна', short: 'Гурван тэнхлэгт 3 × 12.5 см, зүсэлттэй нь {0} см хэрэгтэй', brk: 'Бэлтгэх явцад гэмтсэн тул 3 дээж гарахгүй',
         ucsRem: 'Гарах {0} дээжээс нэг тэнхлэг хийх боломжтой', ucsLab: 'Лаб нэг тэнхлэг хийх боломжтой гэсэн', ucsPig: '{0} см дээж {1} хэсэг болсон тул хамгийн урт нь дор хаяж {2} см: нэг тэнхлэгт хүрэлцэнэ', ucsMay: 'Дээж {0} см тул нэг тэнхлэгийн 1 дээж ({1} см) гарах магадлал өндөр',
-        ucsAvg: '{0} см дээж {1} хэсэг болсон (дунджаар {2} см): нэг тэнхлэгийн 12.5 см хэсэг гарч болох ч баталгаагүй', noUcs: '{0} см дээж {1} хэсэг болсон тул 12.5 см-ийн бүтэн хэсэг гарах магадлал бага', bts: 'Богино хэсгээс суналт хийнэ', ms: 'Шаварлаг чулуу: усанд задрах тэсвэр, чийгэнд мэдрэмтгий байдлыг хэсэг дээжээр хийж болно',
+        ucsAvg: '{0} см дээж {1} хэсэг болсон (дунджаар {2} см): нэг тэнхлэгийн 12.5 см хэсэг гарч болох ч баталгаагүй', noUcs: '{0} см дээж {1} хэсэг болсон тул 12.5 см-ийн бүтэн хэсэг гарах магадлал бага', bts: 'Үлдсэн хэсгээс суналт хийнэ', ms: 'Шаварлаг чулуу: усанд задрах тэсвэр, чийгэнд мэдрэмтгий байдлыг хэсэг дээжээр хийж болно',
         dsh: 'Байгалийн ан цавгүй тул шилжилт хийх гадаргуу алга', scarce: 'Энэ цооногт {0} литологийн гурван тэнхлэг цөөн ({1}), нөөц дээж алга. Иймд үлдсэн 2 дээжээр хийх нь илүү үнэ цэнтэй'
       },
       c: {
@@ -34,7 +34,7 @@
       w: {
         pcs: 'In {0} pieces, so it does not meet the triaxial rule (1 solid piece longer than {1} cm)', rem: 'Triaxial needs 3 specimens; only {0} can be cut', short: 'Triaxial needs 3 × 12.5 cm, {0} cm with cutting', brk: 'Damaged during preparation, so 3 specimens cannot be cut',
         ucsRem: 'A UCS specimen can be cut from the {0} possible', ucsLab: 'The lab says UCS is possible', ucsPig: '{0} cm in {1} pieces means the longest is at least {2} cm: enough for UCS', ucsMay: 'At {0} cm, one UCS specimen ({1} cm) is likely',
-        ucsAvg: '{0} cm in {1} pieces ({2} cm on average): a 12.5 cm UCS piece is possible but not guaranteed', noUcs: '{0} cm in {1} pieces: a solid 12.5 cm piece is unlikely', bts: 'Tensile discs from the short pieces', ms: 'Mudstone: slake durability and moisture sensitivity can use fragments',
+        ucsAvg: '{0} cm in {1} pieces ({2} cm on average): a 12.5 cm UCS piece is possible but not guaranteed', noUcs: '{0} cm in {1} pieces: a solid 12.5 cm piece is unlikely', bts: 'Tensile disc from the remaining core', ms: 'Mudstone: slake durability and moisture sensitivity can use fragments',
         dsh: 'No natural joint, so there is no surface for direct shear', scarce: 'Few triaxial tests for {0} in this hole ({1}) and no spare sample, so testing the 2 remaining specimens is worth more'
       },
       c: {
@@ -166,6 +166,32 @@
     OUT = new Map(); const taken = new Set();
     CTX.waiting.forEach((x) => OUT.set(x.sid, suggest(x, taken)));
   }
+  // «Ашиглах» дарсны дараа: дээжийн хуваарь (cutx.js) → маягтын тайлбар, туршилтыг тааруулна
+  function cut(c, box, x, s, h) {
+    const f = h.form, wo = CTX.wo.get(x.sid) || { o: {} }, keep = ['mc', 'dens', 'sg', 'slk', 'msn'].filter((k) => wo.o[k] && !(wo.d && wo.d[k]));
+    if (f.dec !== s.dec) return;
+    const base = f.cutT || [...f.tests], p = CTX.photo && CTX.photo(x); let dirty = false;
+    window.CUTX.mount(c, {
+      key: x.sid + '|' + x.nh, cm: s.facts.cm, pcs: s.facts.pcs, lang: CTX.lang, photo: p || null, tri: !!wo.o.tri && s.dec === 'substitute',
+      need: () => (s.dec === 'existing' ? { spec: 'tri', n: 2, bts: 0, frag: keep } : { spec: 'ucs', n: base.includes('ucs') ? 1 : 0, bts: base.includes('bts') ? 1 : 0, frag: [...new Set(base.filter((k) => ['mc', 'dens', 'sg', 'slk', 'msn'].includes(k)).concat(keep))] }),
+      change(r) {
+        const old = f.cm;
+        if (!r.any) { if (f.auto && f.cm.startsWith(f.auto)) { f.cm = s.comment + f.cm.slice(f.auto.length); f.auto = s.comment; } else f.cm = f.cm.replace(window.CUTX.BLOCK, '').trim(); }
+        else {
+          let sc = s.comment;   // хэсэг хүрэлцэхгүй туршилтыг тайлбараас ч хасна
+          if (r.miss.includes('ucs')) sc = sc.replace(/нэг тэнхлэгийн шахалт \([^)]*\)(, )?/, '').replace(/ Нэг тэнхлэгт хагаралгүй[^.]*\./, '');
+          if (r.miss.includes('bts')) sc = sc.replace(/(, )?суналт \([^)]*\)/, '');
+          sc = sc.replace(/^(.+?)ийн туршилтын оронд: \./, '$1ийн туршилт хийхгүй: хүрэлцэх урт хэсэг алга.');
+          const auto = sc.replace(/ \((хамгийн урт|үлдсэн хэсгээс)[^)]*\)/g, '').replace(/ 12\.5 см-ийн бүтэн хэсэг гарахгүй бол[^.]*\./, '') + ' ' + r.text;
+          if (f.auto && f.cm.startsWith(f.auto)) { f.cm = auto + f.cm.slice(f.auto.length); f.auto = auto; }
+          else f.cm = window.CUTX.BLOCK.test(f.cm) ? f.cm.replace(window.CUTX.BLOCK, () => r.text) : (f.cm.trim() + ' ' + r.text).trim();
+        }
+        if (s.dec === 'substitute') { const T = r.any ? base.filter((k) => !r.miss.includes(k)) : base; f.cutT = base; if (T.join() !== [...f.tests].join()) { f.tests = new Set(T); dirty = true; } }
+        if (f.cm !== old) { const ta = box.querySelector('.qrow textarea'); if (ta) ta.value = f.cm; }
+      },
+      end() { if (dirty) { dirty = false; h.redraw(); } }
+    });
+  }
   const NO = { get() { try { return JSON.parse(localStorage.getItem('dr_lp_sugno') || '{}'); } catch (e) { return {}; } }, set(o) { try { localStorage.setItem('dr_lp_sugno', JSON.stringify(o)); } catch (e) { /* хаалттай */ } } };
 
   window.SUGX = {
@@ -201,11 +227,11 @@
         } else el('span', '', r, fmt(s.rep.st === 'enough' ? t.repEnough : t.repNo, ...a));
       }
       const row = el('div', 'sgx-row', c);
-      if (s.dec) { const b = el('button', 'btn primary sgx-b', row, t.use); b.type = 'button'; b.addEventListener('click', () => { const extra = (/Гурван тэнхлэгийг \S+ дээжээр нөхнө\./.exec(h.form.cm) || [''])[0]; h.form.dec = s.dec; h.form.tests = new Set(s.tests); h.form.cm = (s.comment + ' ' + extra).trim(); h.form.sug = true; h.redraw(); }); }
+      if (s.dec) { const b = el('button', 'btn primary sgx-b', row, t.use); b.type = 'button'; b.addEventListener('click', () => { const extra = (/Гурван тэнхлэгийг \S+ дээжээр нөхнө\./.exec(h.form.cm) || [''])[0]; h.form.dec = s.dec; h.form.tests = new Set(s.tests); h.form.cm = (s.comment + ' ' + extra).trim(); h.form.auto = s.comment; h.form.cutT = null; h.form.sug = true; h.redraw(); }); }
       if (!s.dec) { row.remove(); return; }
       const nb = el('button', 'btn sgx-b', row, t.no); nb.type = 'button'; nb.addEventListener('click', () => { no[key] = 1; NO.set(no); h.redraw(); });
       if (s.alt.length) el('span', 'sgx-alt', row, t.alt + ': ' + s.alt.map((k) => t.a[k]).join(' · '));
-      if (h.form.sug) { const m = el('div', 'sgx-ok', c, t.filled); m.setAttribute('role', 'status'); }
+      if (h.form.sug) { const m = el('div', 'sgx-ok', c, t.filled); m.setAttribute('role', 'status'); if (window.CUTX && s.dec) cut(c, box, x, s, h); }
     }
   };
 })();
