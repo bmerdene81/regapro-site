@@ -141,8 +141,77 @@
       const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key], h = e.target; if (!d || !h.__set) return; e.preventDefault();
       const i = [...lay.querySelectorAll('.ctx-h')].indexOf(h); h.__set(parseFloat(h.style.left) / 100 + d * (S.b - S.a) / S.len / 2); up(); const n = lay.querySelectorAll('.ctx-h')[i]; if (n) n.focus();
     });
+    if (o.swap) { const b = el('button', 'linkbtn', tools, T9S[o.lang === 'en' ? 'en' : 'mn'].toS); b.type = 'button'; b.addEventListener('click', o.swap); }
     up(); requestAnimationFrame(() => { if (dg.isConnected) up(); });
   }
-  function view(box, cm, lang) { const r = read(cm); if (!r) return false; const d = el('div', 'ctx-dg ctx-v', box); draw(d, r.P, r.len, T9N[lang === 'en' ? 'en' : 'mn']); return true; }
-  window.CUTX = { mount, view, read, plan, pieces, text, BLOCK };
+  /* ---------- зүссэн дээж ----------
+     Хөрөөдөх, өнгөлөх, даралт өгөх үед гэмтсэн бол зураг (зүсэхээс өмнөх) хэрэг болохгүй → A, B, C дээжийн байдлаар шийднэ.
+     Тайлбар: «Зүссэн дээжээр: бүтэн 2 (A, B) – гурван тэнхлэг 2 дээж (1, 5 МПа); гэмтсэн 1 (C) – чийг, нягт.» */
+  const T9S = {
+    mn: { ttl: 'Зүссэн дээж', press: 'Дээж даралт өгөх үед гэмтсэн. Зураг туршилтаас өмнөх тул лабын бичсэнээр тэмдэглэнэ.', saw: 'Дээж бэлтгэх үед гэмтсэн. Зураг хөрөөдөхөөс өмнөх тул лабын бичсэнээр тэмдэглэнэ.', nm: 'Дээж {0}', ok: 'Бүтэн', bad: 'Гэмтсэн', unk: 'Тодорхойгүй', spare: 'Нөөц', frag: 'хэсгээр',
+      ask: 'Лаб хэдэн дээж бүтэн үлдсэнийг бичээгүй. Лабаас асуугаад тэмдэглэнэ үү. Тэмдэглэхгүй бол тайлбар «бүтэн хэсэг гарахгүй бол алгасна» гэсэн нөхцөлтэй хэвээр үлдэнэ.', which: 'Лаб аль дээж нь гэмтсэнийг бичээгүй тул дугаар нь зөвхөн тоолоход зориулагдсан.', opt: '2 бүтэн дээжээр', oT: 'Гурван тэнхлэг, 2 даралт', oU: 'Нэг тэнхлэг, 1 нөөц', all: '3 дээж бүтэн: захиалгаар хийнэ.', bts: 'Суналтад гэмтсэн дээжийн 5 см-ээс урт бүтэн хэсэг хэрэгтэй.', mpa: 'МПа', toP: 'Зураг дээр тэмдэглэх (дээжийг хараахан зүсээгүй бол)', toS: 'Дээжийг аль хэдийн зүссэн бол энд дарна' },
+    en: { ttl: 'Cut specimens', press: 'Damaged while applying pressure. The photo was taken before the test, so mark what the lab wrote.', saw: 'Damaged during preparation. The photo was taken before sawing, so mark what the lab wrote.', nm: 'Specimen {0}', ok: 'Intact', bad: 'Damaged', unk: 'Unknown', spare: 'Spare', frag: 'from pieces',
+      ask: 'The lab did not say how many specimens are intact. Ask the lab, then mark them. If you leave them unmarked, the comment stays conditional.', which: 'The lab did not say which specimen was damaged; the numbers are only for counting.', opt: 'With 2 intact specimens', oT: 'Triaxial at 2 pressures', oU: 'UCS, 1 spare', all: 'All 3 are intact: test as ordered.', bts: 'Tensile needs a solid piece longer than 5 cm from the damaged specimen.', mpa: 'MPa', toP: 'Mark on the photo (if not cut yet)', toS: 'Press here if the sample is already cut' }
+  };
+  const BLOCK_S = /Зүссэн дээжээр:[\s\S]*?\.(?=\s|$)/;
+  // st: ['ok'|'bad'|'?' ×3]; use: 'tri' | 'ucs' | 'order' | ''; cp: сонгосон даралтууд
+  function planS(st, o) {
+    const S = st.map((k, i) => ({ i, st: k, k: '', p: '', frag: null })), ok = S.filter((q) => q.st === 'ok'), bad = S.filter((q) => q.st === 'bad');
+    if (o.use === 'tri' || o.use === 'order') ok.forEach((q, i) => { q.k = 'tri'; q.p = o.cp[i] || ''; });
+    else if (o.use === 'ucs' && ok[0]) ok[0].k = 'ucs';
+    if (o.bts && bad[0]) bad[0].k = 'bts'; const f = bad[bad.length - 1]; if (f && o.frag.length) f.frag = o.frag;
+    return S;
+  }
+  function textS(S, letters) {
+    const g = (k, name) => {
+      const q = S.filter((x) => x.st === k); if (!q.length) return ''; const n = {}, w = []; q.forEach((x) => { if (x.k) n[x.k] = (n[x.k] || 0) + 1; });
+      Object.keys(n).forEach((t) => { const p = q.map((x) => x.p).filter(Boolean); w.push(NAME[t] + ' ' + n[t] + ' дээж' + (t === 'tri' && p.length ? ' (' + p.join(', ') + ' МПа)' : t === 'bts' ? ' (5 см-ээс урт бүтэн хэсгээс)' : '')); });
+      const r = q.filter((x) => !x.k && !(x.frag && x.frag.length)).length; if (k === 'ok' && r) w.push('нөөц ' + r + ' дээж');
+      q.forEach((x) => (x.frag || []).forEach((t) => w.push(NAME[t])));
+      return name + ' ' + q.length + (letters ? ' (' + q.map((x) => 'ABC'[x.i]).join(', ') + ')' : '') + ' – ' + (w.length ? w.join(', ') : 'туршихгүй');
+    };
+    return 'Зүссэн дээжээр: ' + [g('ok', 'бүтэн'), g('bad', 'гэмтсэн')].filter(Boolean).join('; ') + '.';
+  }
+  function readS(cm) {
+    const b = BLOCK_S.exec(cm || ''); if (!b) return null; const S = []; let letters = false, m; const re = /(бүтэн|гэмтсэн) (\d)(?: \(([A-C, ]+)\))? – ([^;]*)/g;
+    while ((m = re.exec(b[0]))) {
+      const L = m[3] ? m[3].split(', ') : null, w = m[4].replace(/\.$/, ''), st = m[1] === 'бүтэн' ? 'ok' : 'bad', ks = [], fr = []; if (L) letters = true; const p = (/\(([\d., ]+) МПа\)/.exec(w) || ['', ''])[1].split(', ').filter(Boolean);
+      w.replace(/\([^)]*\)/g, '').split(',').map((q) => q.trim()).forEach((q) => { const d = /^(.*?) (\d) дээж$/.exec(q), k = Object.keys(NAME).find((z) => NAME[z] === (d ? d[1] : q)); if (!k) return; if (d) for (let i = 0; i < +d[2]; i++) ks.push(k); else fr.push(k); });
+      for (let i = 0; i < +m[2]; i++) S.push({ i: L ? 'ABC'.indexOf(L[i]) : S.length, st, k: ks[i] || '', p: ks[i] === 'tri' ? p[i] || '' : '', frag: st === 'bad' && i === +m[2] - 1 && fr.length ? fr : null });
+    }
+    return S.length ? { S: S.sort((a, c) => a.i - c.i), letters } : null;
+  }
+  function drawS(box, S, t, ts, letters, pick) {
+    box.innerHTML = ''; const row = el('div', 'cts-row', box);
+    S.forEach((q) => {
+      const c = el('div', 'cts-c', row), nm = fmt(ts.nm, letters ? 'ABC'[q.i] : q.i + 1); el('div', 'cts-n', c, nm);
+      const b = el('div', 'cts-b ' + (q.st === '?' ? 'unk' : q.st + ' ' + (q.k || (q.frag ? 'frag' : 'rest'))), c), tx = el('div', 'cts-t', b);
+      if (q.st === '?') tx.textContent = '?';
+      else { if (q.k) el('b', '', tx, t.n[q.k] + (q.p ? ' · ' + q.p + ' ' + ts.mpa : '')); if (q.frag && q.frag.length) el('span', '', tx, q.frag.map((k) => t.n[k]).join(', ')); if (!q.k && !(q.frag && q.frag.length)) el('span', '', tx, q.st !== 'ok' ? ts.bad : S.some((z) => z.st === '?') ? ts.ok : ts.spare); }
+      if (!pick) { el('div', 'ctx-l2', c, q.st === 'ok' ? ts.ok : ts.bad); return; }
+      const g = el('div', 'cts-g', c); g.setAttribute('role', 'group'); g.setAttribute('aria-label', nm);
+      [['ok', ts.ok], ['bad', ts.bad]].forEach(([k, n]) => { const z = el('button', 'cts-k ' + (k === 'ok' ? 'y' : 'x'), g, n); z.type = 'button'; z.setAttribute('aria-pressed', String(q.st === k)); z.addEventListener('click', () => pick(q.i, q.st === k ? '?' : k)); });
+    });
+  }
+  /* o: { lang, st: [..3], letters, press, cp: [3 даралт] | [], rec(n) → use, use, bts, frag, change({text, any, n, use}), end() } */
+  function mountS(box, o) {
+    const lg = o.lang === 'en' ? 'en' : 'mn', t = T9N[lg], ts = T9S[lg], M = o.mem, c = el('section', 'ctx', box); c.setAttribute('aria-label', ts.ttl);
+    el('b', 'ctx-ttl', c, ts.ttl); el('div', 'cts-w', c, o.press ? ts.press : ts.saw);
+    const dg = el('div', 'cts', c), op = el('div', 'cts-o', c), nt = el('ul', 'ctx-nt', c);
+    const cps = (n) => (o.cp.length !== 3 ? [] : n === 3 ? o.cp : n === 2 ? (o.press ? [o.cp[0], o.cp[1]] : [o.cp[0], o.cp[2]]) : [o.cp[1]]);
+    function up(fire) {
+      const n = M.st.filter((k) => k === 'ok').length, any = !M.st.includes('?'), use = any ? (n === 2 && M.use ? M.use : o.rec(n)) : '';
+      const S = planS(M.st, { use, cp: cps(n), bts: any && use !== 'tri' && use !== 'order' && o.bts, frag: any && use !== 'order' ? o.frag(use) : [] });
+      drawS(dg, S, t, ts, o.letters, (i, k) => { M.st[i] = k; M.use = ''; up(true); });
+      op.innerHTML = '';
+      if (any && n === 2) { el('span', 'qk', op, ts.opt + ':'); [['tri', ts.oT], ['ucs', ts.oU]].forEach(([k, nm]) => { const b = el('button', 'wtg', op, nm); b.type = 'button'; b.setAttribute('aria-pressed', String(use === k)); b.addEventListener('click', () => { M.use = k; up(true); }); }); }
+      nt.innerHTML = ''; if (!any) el('li', 'w', nt, ts.ask); if (any && n === 3) el('li', 'w', nt, ts.all); if (any && S.some((q) => q.k === 'bts')) el('li', '', nt, ts.bts); if (any && !o.letters && n < 3) el('li', '', nt, ts.which);
+      o.change({ text: textS(S, o.letters), any, n, use }); if (fire) o.end();
+    }
+    up(false);
+    if (o.swap) { const b = el('button', 'linkbtn', el('div', 'ctx-sw', c), ts.toP); b.type = 'button'; b.addEventListener('click', o.swap); }
+  }
+  function viewS(box, cm, lang) { const r = readS(cm); if (!r) return false; const lg = lang === 'en' ? 'en' : 'mn'; drawS(el('div', 'cts cts-v', box), r.S, T9N[lg], T9S[lg], r.letters, null); return true; }
+  function view(box, cm, lang) { if (viewS(box, cm, lang)) return true; const r = read(cm); if (!r) return false; const d = el('div', 'ctx-dg ctx-v', box); draw(d, r.P, r.len, T9N[lang === 'en' ? 'en' : 'mn']); return true; }
+  window.CUTX = { mount, mountS, view, read, readS, plan, pieces, text, BLOCK, BLOCK_S };
 })();
