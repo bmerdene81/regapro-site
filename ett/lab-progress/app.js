@@ -1781,7 +1781,7 @@
     DEC.forEach((k) => { const b = el('button', { type: 'button', class: 'wtg', 'data-gt': k, 'aria-pressed': String(f.dec === k) }, db, t('si.d.' + k)); b.addEventListener('click', () => { f.dec = k; renderInsp(); }); });
     if (f.dec === 'substitute') {
       const tb = el('div', { class: 'qd' }, box); el('span', { class: 'qk' }, tb, t('si.tests'));
-      TK.filter((k) => k !== 'prep').forEach((k) => { const b = el('button', { type: 'button', class: 'wtg', 'data-gt': 'test', 'aria-pressed': String(f.tests.has(k)) }, tb, t('t.' + k)); b.addEventListener('click', () => { if (f.tests.has(k)) f.tests.delete(k); else f.tests.add(k); renderInsp(); }); });
+      TK.filter((k) => k !== 'prep').forEach((k) => { const b = el('button', { type: 'button', class: 'wtg', 'data-gt': 't-' + k, 'aria-pressed': String(f.tests.has(k)) }, tb, t('t.' + k)); b.addEventListener('click', () => { if (f.tests.has(k)) f.tests.delete(k); else f.tests.add(k); renderInsp(); }); });
     }
     const row = el('div', { class: 'qrow' }, box);
     const ta = el('textarea', { rows: 2, maxlength: 2000, placeholder: t('si.cmPh'), 'aria-label': t('si.cm') }, row); ta.value = f.cm;
