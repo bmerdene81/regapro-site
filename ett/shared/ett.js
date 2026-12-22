@@ -1193,7 +1193,9 @@ html[data-theme="dark"] .card,html[data-theme="dark"] .filters{box-shadow:none}
         SIGNOUT = () => { esriId.destroyCredentials(); location.reload(); };
         show('hub'); applyHub();
         new Portal({ url: CFG.portalUrl, authMode: 'immediate' }).load().then((p) => {
-          USER = (p.user && (p.user.fullName || p.user.username)) || ''; applyHub();
+          USER = (p.user && (p.user.fullName || p.user.username)) || '';
+          try { sessionStorage.setItem('ett_admin', p.user && p.user.role === 'org_admin' ? '1' : '0'); } catch (e) { /* хаалттай */ }   // adminOnly картууд нүүр хуудаснаас шууд гарна
+          applyHub();
         }).catch(() => { /* нэр заавал биш */ });
         loadSummary(api);
       };
