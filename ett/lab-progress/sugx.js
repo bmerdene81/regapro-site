@@ -19,7 +19,7 @@
         dsh: 'Байгалийн ан цавгүй тул шилжилт хийх гадаргуу алга', scarce: 'Энэ цооногт {0} литологийн гурван тэнхлэг цөөн ({1}), нөөц дээж алга. Иймд үлдсэн 2 дээжээр хийх нь илүү үнэ цэнтэй'
       },
       c: {
-        vert: 'Босоо хагаралтай: нэг тэнхлэгт зөвхөн хагаралгүй хэсгийг авна', dia: 'Диаметр шаардлага хангахгүй хэсгийг шахалтын туршилтад хэрэглэхгүй', two: '2 цэгээр гаргасан бат бөхийн муруйн нарийвчлал бага', photo: 'Хамгийн урт бүтэн хэсэг 12.5 см-ээс урт эсэхийг зургаас шалгана', weak: 'Хатуулаг {0}: дээж бэлтгэхэд дахин хагарч магадгүй',
+        vert: 'Босоо хагаралтай: нэг тэнхлэгт зөвхөн хагаралгүй хэсгийг авна', dia: 'Диаметр шаардлага хангахгүй хэсгийг шахалтын туршилтад хэрэглэхгүй', two: '2 цэгээр гаргасан бат бөхийн муруйн нарийвчлал бага', photo: 'Хамгийн урт бүтэн хэсэг 12.5 см-ээс урт эсэхийг зургаас шалгана', saw: 'Зураг хөрөөдөхөөс өмнөх тул гэмтэл харагдахгүй. Хэдэн дээж бүтэн үлдсэнийг лабаас асууна.', weak: 'Хатуулаг {0}: дээж бэлтгэхэд дахин хагарч магадгүй',
         press: 'Зураг туршилтын өмнөх тул хагарал харагдахгүй. Лабаас асуух: бүтэн үлдсэн {0} дээж туршигдсан уу, ямар даралтад хагарсан бэ?', other: 'Тэмдэглэлээс туршилтын төрлийг таньсангүй. Мэргэжилтэн шийднэ.', nodata: 'Дээжлэлтийн бүртгэл олдсонгүй: урт, бүтэн эсэх тодорхойгүй'
       },
       a: { tri2: '2 даралтаар гурван тэнхлэг (муруй сул гарна)', ucsbts: 'Нэг тэнхлэг + суналт', dsh: 'Ан цав байгалийнх, гадаргуу нь бүтэн бол шилжилт', skip: 'Хийхгүй' },
@@ -38,7 +38,7 @@
         dsh: 'No natural joint, so there is no surface for direct shear', scarce: 'Few triaxial tests for {0} in this hole ({1}) and no spare sample, so testing the 2 remaining specimens is worth more'
       },
       c: {
-        vert: 'Vertical fracture: use only an unfractured part for UCS', dia: 'Do not use the part with the wrong diameter in compression tests', two: 'A strength envelope from 2 points is less accurate', photo: 'Check on the photo that the longest solid piece is over 12.5 cm', weak: 'Strength {0}: may break again during preparation',
+        vert: 'Vertical fracture: use only an unfractured part for UCS', dia: 'Do not use the part with the wrong diameter in compression tests', two: 'A strength envelope from 2 points is less accurate', photo: 'Check on the photo that the longest solid piece is over 12.5 cm', saw: 'The photo was taken before sawing, so the damage is not visible. Ask the lab how many specimens are intact.', weak: 'Strength {0}: may break again during preparation',
         press: 'The photo was taken before the test, so the break is not visible. Ask the lab: were the {0} intact specimens tested, and at what pressure did it break?', other: 'The note does not say which test. A specialist decides.', nodata: 'No sampling record: length and condition unknown'
       },
       a: { tri2: 'Triaxial at 2 pressures (weaker envelope)', ucsbts: 'UCS + tensile', dsh: 'Direct shear, if the joint is natural and its surface intact', skip: 'Do not test' },
@@ -61,7 +61,8 @@
     m = /(\d)\s*ш?\s*дээж[^\d.,?]{0,24}?үлдсэн/.exec(n) || /үлдсэн\s*(\d)\s*ш?\s*дээж/.exec(n) || /(\d)\s*ш?\s*дээж\s*(?:нь\s*)?(?:гарсан|гарах(?!\s*боломжгүй))/.exec(n);
     if (m && +m[1] < 3) o.rem = +m[1];
     o.press = /даралт\s*өг/.test(n);
-    if (o.press) { const q = /([a-cавс](?:\s*,\s*[a-cавс])*)\s*дээж/.exec(n); o.left = q ? Math.max(0, 3 - q[1].split(',').length) : null; }
+    if (o.press) { const q = /([a-cавс](?:\s*,\s*[a-cавс])*)\s*дээж/.exec(n); o.left = q ? Math.max(0, 3 - q[1].split(',').length) : null; if (q) o.bad = q[1].replace(/[^a-cавс]/g, '').split('').map((k) => ({ a: 0, 'а': 0, b: 1, 'в': 1, c: 2, 'с': 2 })[k]); }
+    o.saw = o.press || /хөрөө|өнгөл|бэлтгэх\s*явц/.test(n);   // зүсэх, өнгөлөх, турших үед гэмтсэн — зүсэхээс өмнөх зурагт харагдахгүй
     o.vert = /босоо/.test(n); o.dia = /диаметр/.test(n); o.brk = /эвдэр|имтэр|бутар|өнгөл|хөрөө/.test(n);
     o.ucs = /(^|[^\d])1\s*тэнхлэг[^.?]*боломжтой/.test(n); o.dsh = /shear|зүсэлт|шилжээс|шилжилт/.test(n); o.tri = /тэнхлэг|тэнхэлг|даралт/.test(n);
     return o;
@@ -72,9 +73,13 @@
     const k = CTX.key(x.sid), f = F.get(k) || {}, wo = CTX.wo.get(x.sid) || { o: {} }, p = parse(x.note), W = [], C = [], A = [];
     const cm = f.thk != null ? Math.round(f.thk * 100) : wo.thk != null ? Math.round(wo.thk * 100) : null;
     const lith = String(f.lith || wo.lith || '?').toUpperCase(), z = f.from != null ? f.from : wo.from, b = band(z);
-    const s = { sid: x.sid, facts: { cm, pcs: p.pcs, rem: p.rem, cond: f.cond }, lith, b, why: W, check: C, alt: A, dec: '', tests: [], conf: 'high', rep: null, cm: '' };
+    const s = { sid: x.sid, facts: { cm, pcs: p.pcs, rem: p.rem, cond: f.cond }, lith, b, why: W, check: C, alt: A, dec: '', tests: [], conf: 'high', rep: null, cm: '', p, cp: pres(wo.cp) };
     const g = x.hole + '|' + lith + '|' + b; s.triN = TRI.get(g) || 0; s.triP = PLAN.get(g) || 0;
-    if (p.press) { s.conf = 'low'; C.push(['press', p.left == null ? '' : p.left]); return s; }
+    if (p.press) {   // даралт өгөхөд хагарсан: бүтэн үлдсэн тоогоор саналын эх, мэргэжилтэн заавал үзнэ
+      s.conf = 'low'; C.push(['press', p.left == null ? '' : p.left]); s.few = s.triN + s.triP < RULE.need; if (p.left == null) return s;
+      const u = pick(s, p.left, wo); s.dec = u.dec; s.tests = u.tests; if (p.left === 2) { W.push(['rem', 2]); A.push('ucsbts'); C.push(['two']); } else { W.push(['rem', p.left]); }
+      A.push('skip'); s.comment = comment(s, wo, p, s.tests.includes('ucs')); return s;
+    }
     const isTri = wo.o.tri || p.tri, isDsh = !isTri && (wo.o.dsh || p.dsh);
     if (!isTri && !isDsh) { s.conf = 'low'; C.push(['other']); return s; }
     if (cm == null) { s.conf = 'mid'; C.push(['nodata']); }
@@ -107,8 +112,18 @@
       if (p.pcs > 1 && !p.vert) A.push('dsh');
     }
     A.push('skip');
+    if (p.saw && p.rem == null) for (let i = 0; i < C.length; i++) if (C[i][0] === 'photo') C[i] = ['saw'];
+    s.few = isTri && s.rep.st === 'none';
     s.comment = comment(s, wo, p, ucs);
     return s;
+  }
+  const pres = (v) => { const a = String(v || '').split(/[,;/\s]+/).filter(Boolean); return a.length === 3 && a.every((q) => +q > 0) && +a[0] < +a[1] && +a[1] < +a[2] ? a : []; };
+  // Бүтэн үлдсэн n дээжээр: 3 → захиалгаар; 2 → гурван тэнхлэг цөөн бол 2 даралт, үгүй бол нэг тэнхлэг; 1 → нэг тэнхлэг; 0 → зөвхөн хэсгээр хийх туршилт
+  function pick(s, n, wo, use) {
+    if (n >= 3) return { dec: 'order', tests: [], use: 'order' };
+    if (n === 2 && (use ? use === 'tri' : s.few)) return { dec: 'existing', tests: [], use: 'tri' };
+    const T = (n ? ['ucs'] : []).concat(s.lith === 'MS' ? ['slk', 'msn'] : ['bts']).filter((k) => !wo.o[k]);
+    return { dec: 'substitute', tests: T, use: n ? 'ucs' : '' };
   }
   // Лабд ирсэн, туршилтад хөндөгдөөгүй, ижил цооног / литологи / гүний бүсийн 1 бүтэн, ≥ 40 см дээж (хамгийн ойр гүн)
   function spare(x, f, lith, z, taken) {
@@ -169,10 +184,13 @@
   // «Ашиглах» дарсны дараа: дээжийн хуваарь (cutx.js) → маягтын тайлбар, туршилтыг тааруулна
   function cut(c, box, x, s, h) {
     const f = h.form, wo = CTX.wo.get(x.sid) || { o: {} }, keep = ['mc', 'dens', 'sg', 'slk', 'msn'].filter((k) => wo.o[k] && !(wo.d && wo.d[k]));
+    const canS = !!(CTX.wo.get(x.sid) && wo.o.tri), mode = f.mode || (s.p.saw && canS ? 's' : 'p');
+    const swap = !canS ? null : () => { f.mode = mode === 's' ? 'p' : 's'; f.dec = s.dec; f.tests = new Set(s.tests); f.cm = f.auto && f.cm.startsWith(f.auto) ? s.comment + f.cm.slice(f.auto.length) : f.cm.replace(window.CUTX.BLOCK, '').replace(window.CUTX.BLOCK_S, '').trim(); f.auto = f.cm.startsWith(s.comment) ? s.comment : null; f.cutT = f.sp = f.spDec = f.spSig = null; h.redraw(); };
+    if (mode === 's') return cutS(c, box, x, s, h, wo, keep, swap);
     if (f.dec !== s.dec) return;
     const base = f.cutT || [...f.tests], p = CTX.photo && CTX.photo(x); let dirty = false;
     window.CUTX.mount(c, {
-      key: x.sid + '|' + x.nh, cm: s.facts.cm, pcs: s.facts.pcs, lang: CTX.lang, photo: p || null, tri: !!wo.o.tri && s.dec === 'substitute',
+      swap, key: x.sid + '|' + x.nh, cm: s.facts.cm, pcs: s.facts.pcs, lang: CTX.lang, photo: p || null, tri: !!wo.o.tri && s.dec === 'substitute',
       need: () => (s.dec === 'existing' ? { spec: 'tri', n: 2, bts: 0, frag: keep } : { spec: 'ucs', n: base.includes('ucs') ? 1 : 0, bts: base.includes('bts') ? 1 : 0, frag: [...new Set(base.filter((k) => ['mc', 'dens', 'sg', 'slk', 'msn'].includes(k)).concat(keep))] }),
       change(r) {
         const old = f.cm;
@@ -190,6 +208,33 @@
         if (f.cm !== old) { const ta = box.querySelector('.qrow textarea'); if (ta) ta.value = f.cm; }
       },
       end() { if (dirty) { dirty = false; h.redraw(); } }
+    });
+  }
+  // Зүссэн дээжээр шийдэх (зураггүй): төлөв солигдоход шийдвэр, туршилт, тайлбар дагана
+  function cutS(c, box, x, s, h, wo, keep, swap) {
+    const f = h.form, p = s.p, n0 = p.press ? p.left : p.rem, FR = ['mc', 'dens', 'sg', 'slk', 'msn'];
+    if (!f.sp) f.sp = { st: p.bad ? [0, 1, 2].map((i) => (p.bad.includes(i) ? 'bad' : 'ok')) : n0 != null ? [0, 1, 2].map((i) => (i < n0 ? 'ok' : 'bad')) : ['?', '?', '?'], use: '' };
+    if (f.spDec && f.dec !== f.spDec) return;   // шийдвэрийг гараар сольсон
+    let dirty = false;
+    window.CUTX.mountS(c, {
+      swap, lang: CTX.lang, mem: f.sp, letters: !!p.bad, press: p.press, cp: s.cp, bts: s.lith !== 'MS' && !wo.o.bts, rec: (n) => pick(s, n, wo).use,
+      frag: (use) => [...new Set((s.lith === 'MS' && use !== 'tri' ? ['slk', 'msn'] : []).concat(keep))].filter((k) => FR.includes(k)),
+      change(r) {
+        const u = r.any ? pick(s, r.n, wo, r.use) : { dec: s.dec, tests: s.tests };
+        let a = s.comment;
+        if (r.any) {
+          a = u.dec === 'order' ? 'Захиалгын дагуу гурван тэнхлэгийн туршилт хийнэ.' : u.dec === 'existing' ? 'Үлдсэн 2 бүтэн дээжээр гурван тэнхлэгийн туршилт хийнэ.' : 'Гурван тэнхлэгийн туршилтыг хийхгүй, оронд нь доорхыг хийнэ.';
+          a += ' ' + r.text; if (p.press && r.n) a += ' Бүтэн дээжийг аль хэдийн туршсан бол үр дүнг нь тайланд оруулна.';
+        }
+        const old = f.cm;
+        if (f.auto && f.cm.startsWith(f.auto)) f.cm = a + f.cm.slice(f.auto.length);
+        else if (r.any) f.cm = window.CUTX.BLOCK_S.test(f.cm) ? f.cm.replace(window.CUTX.BLOCK_S, () => r.text) : (f.cm.trim() + ' ' + r.text).trim();
+        else f.cm = f.cm.replace(window.CUTX.BLOCK_S, '').trim();
+        f.auto = f.cm.startsWith(a) ? a : null;
+        const sig = u.dec + u.tests.join(), now = f.dec + [...f.tests].join(); if (sig !== now && (f.spSig !== sig || !f.spDec)) { f.dec = u.dec; f.tests = new Set(u.tests); dirty = true; } f.spDec = f.dec; f.spSig = sig;
+        if (f.cm !== old) { const ta = box.querySelector('.qrow textarea'); if (ta) ta.value = f.cm; }
+      },
+      end() { if (dirty) dirty = false; h.redraw(); }
     });
   }
   const NO = { get() { try { return JSON.parse(localStorage.getItem('dr_lp_sugno') || '{}'); } catch (e) { return {}; } }, set(o) { try { localStorage.setItem('dr_lp_sugno', JSON.stringify(o)); } catch (e) { /* хаалттай */ } } };
@@ -227,7 +272,7 @@
         } else el('span', '', r, fmt(s.rep.st === 'enough' ? t.repEnough : t.repNo, ...a));
       }
       const row = el('div', 'sgx-row', c);
-      if (s.dec) { const b = el('button', 'btn primary sgx-b', row, t.use); b.type = 'button'; b.addEventListener('click', () => { const extra = (/Гурван тэнхлэгийг \S+ дээжээр нөхнө\./.exec(h.form.cm) || [''])[0]; h.form.dec = s.dec; h.form.tests = new Set(s.tests); h.form.cm = (s.comment + ' ' + extra).trim(); h.form.auto = s.comment; h.form.cutT = null; h.form.sug = true; h.redraw(); }); }
+      if (s.dec) { const b = el('button', 'btn primary sgx-b', row, t.use); b.type = 'button'; b.addEventListener('click', () => { const extra = (/Гурван тэнхлэгийг \S+ дээжээр нөхнө\./.exec(h.form.cm) || [''])[0]; h.form.dec = s.dec; h.form.tests = new Set(s.tests); h.form.cm = (s.comment + ' ' + extra).trim(); h.form.auto = s.comment; h.form.cutT = null; h.form.sp = h.form.spDec = h.form.spSig = h.form.mode = null; h.form.sug = true; h.redraw(); }); }
       if (!s.dec) { row.remove(); return; }
       const nb = el('button', 'btn sgx-b', row, t.no); nb.type = 'button'; nb.addEventListener('click', () => { no[key] = 1; NO.set(no); h.redraw(); });
       if (s.alt.length) el('span', 'sgx-alt', row, t.alt + ': ' + s.alt.map((k) => t.a[k]).join(' · '));
